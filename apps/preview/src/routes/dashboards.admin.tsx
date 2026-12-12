@@ -148,7 +148,10 @@ function AdminDashboard() {
 			<header className="sl-demo-intro">
 				<div className="sl-demo-intro__copy">
 					<h1>{copy.adminTitle}</h1>
-					<p>{copy.adminLede}</p>
+					<details className="dashboard-notes">
+						<summary>{copy.howItWorks}</summary>
+						<p>{copy.adminLede}</p>
+					</details>
 				</div>
 				<div className="sl-demo-intro__actions">
 					<Button variant="soft" size="sm" pill render={<Link to="/dashboards/home" search={search} />}>

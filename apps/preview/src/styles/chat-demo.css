@@ -154,9 +154,6 @@
 		font-size: var(--ts-text-2xs-font-size);
 		font-weight: 500;
 	}
-	.chat-demo__header button {
-		white-space: nowrap;
-	}
 
 	/* Scrollable thread with dedicated inline-end pin gutter */
 	.chat-demo__surface > .ts-chat__log {

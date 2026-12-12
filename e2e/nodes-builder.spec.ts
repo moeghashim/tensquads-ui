@@ -297,7 +297,15 @@ test("drag to add a step, connect it, move it, and undo", async ({ page }) => {
 	await expect(edge(page, "step-1", "end")).toHaveCount(1);
 	const before = await positions(page);
 	const box = (await inserted.boundingBox())!;
-	await drag(page, inserted, { x: box.x + box.width / 2 + 40, y: box.y + box.height / 2 - 40 });
+	const hint = page.getByRole("button", { name: "Show next step" });
+	await expect(hint).toBeVisible();
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 - 40, { steps: 4 });
+	await expect(inserted).toHaveAttribute("data-dragging", "");
+	await expect(hint).toBeHidden();
+	await page.mouse.up();
+	await expect(hint).toBeVisible();
 	await expect.poll(() => positions(page)).not.toEqual(before);
 	await page.getByRole("button", { name: "Undo (⌘Z)" }).click();
 	await expect.poll(() => positions(page)).toEqual(before);
@@ -308,6 +316,7 @@ test("jump and tidy from commands and shortcut, with one undo per layout", async
 	await page.goto("/nodes");
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const guide = page.getByRole("button", { name: "Guide", exact: true });
+	await guide.click();
 	await page.getByRole("button", { name: "Hide guide" }).click();
 	await expect(guide).toBeFocused();
 	await expect(guide).toHaveAttribute("aria-pressed", "false");
@@ -431,6 +440,7 @@ test("shared site header and builder toolbar row on /nodes/support in en", async
 	await expect(page.locator("#builder-palette .builder-palette-search kbd")).toHaveText("A");
 
 	// Guide reflects A for Add and ⌘K for Commands.
+	await bar.getByRole("button", { name: "Guide", exact: true }).click();
 	const guide = page.locator(".builder-guide");
 	await expect(guide.locator("kbd", { hasText: /^A$/ })).toHaveCount(1);
 	await expect(guide.locator("kbd", { hasText: "⌘K" })).toHaveCount(1);
@@ -647,4 +657,126 @@ test("Workflows Arabic page formats metrics with Arabic digits and Markdown twin
 	expect(workflowsText).toContain("**Runs in 7 days**: 24");
 	expect(workflowsText).toContain("**Grader pass rate**: 96%");
 	expect(workflowsText).toContain("**Last run**: Yesterday");
+});
+
+for (const width of [390, 1440]) {
+	test(`Nodes ${width === 390 ? "opens on the list and fits the first Graph view" : "opens on a fitted graph"} at ${width}px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+		await expect(page.locator(".builder-guide")).toHaveCount(0);
+		const hint = page.getByRole("button", { name: "Show next step" });
+		const graphView = page.getByRole("button", { name: "Graph view", exact: true });
+		const listView = page.getByRole("button", { name: "List of steps", exact: true });
+		if (width === 390) {
+			await expect(page.locator(".builder-phone-step")).toHaveCount(6);
+			await expect(hint).toHaveCount(0);
+			await graphView.press("Enter");
+			await expect(listView).toBeFocused();
+		}
+		await expect(steps(page)).toHaveCount(6);
+		await expect
+			.poll(() =>
+				steps(page).evaluateAll((nodes) => {
+					const canvas = nodes[0]?.closest('[data-slot="workflow-canvas"]')?.getBoundingClientRect();
+					return (
+						!!canvas &&
+						nodes.length === 6 &&
+						nodes.every((node) => {
+							const box = node.getBoundingClientRect();
+							return (
+								box.left >= canvas.left &&
+								box.right <= canvas.right &&
+								box.top >= canvas.top &&
+								box.bottom <= canvas.bottom
+							);
+						})
+					);
+				}),
+			)
+			.toBe(true);
+		await expect(hint).toHaveCount(1);
+		if (width === 390) {
+			await listView.press("Space");
+			await expect(graphView).toBeFocused();
+			await expect(page.locator(".builder-phone-step")).toHaveCount(6);
+			await expect(hint).toHaveCount(0);
+			await graphView.press("Enter");
+			await expect(listView).toBeFocused();
+		}
+		if (width === 390) {
+			await listView.press("Escape");
+			await expect(hint).toHaveCount(0);
+			await expect(step(page, "refund")).toBeFocused();
+		}
+		if (width === 1440) {
+			const guide = page.getByRole("button", { name: "Guide", exact: true });
+			await guide.click();
+			await step(page, "refund").press("Escape");
+			await expect(guide).toHaveAttribute("aria-pressed", "false");
+			await expect(guide).toBeFocused();
+			await expect(step(page, "refund")).toHaveAttribute("aria-selected", "true");
+			await expect(hint).toBeVisible();
+			await page.getByRole("banner").getByRole("button", { name: "Search ⌘K" }).press("Escape");
+			await expect(hint).toBeHidden();
+			await expect(step(page, "refund")).toBeFocused();
+		}
+		for (const id of ["approval", "faq", "refund"]) {
+			const node = step(page, id);
+			await node.click();
+			await expect(hint).toHaveAccessibleDescription("End");
+			if (width === 390) {
+				const box = (await node.boundingBox())!;
+				const anchor = (await hint.boundingBox())!;
+				const centerY = anchor.y + anchor.height / 2;
+				expect(centerY).toBeGreaterThanOrEqual(box.y);
+				expect(centerY).toBeLessThanOrEqual(box.y + box.height);
+			}
+			if (id === "approval") {
+				await node.press("Escape");
+				await expect(hint).toHaveCount(0);
+				await expect(node).toBeFocused();
+				await expect(node).toHaveAttribute("aria-selected", "true");
+			}
+		}
+		await hint.press("Escape");
+		await expect(hint).toHaveCount(0);
+		await expect(step(page, "refund")).toBeFocused();
+		await step(page, "classify").click();
+		await hint.press("Enter");
+		await expect(step(page, "refund")).toHaveAttribute("aria-selected", "true");
+		await expect(step(page, "refund")).toBeFocused();
+	});
+}
+
+test("clicking Show next step reveals its destination after zooming in", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/nodes");
+	const source = step(page, "refund");
+	const destination = step(page, "end");
+	const reachable = () =>
+		destination.evaluate((node) => {
+			const box = node.getBoundingClientRect();
+			return node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+		});
+	await source.hover();
+	await page.keyboard.down("Control");
+	for (let count = 0; count < 8; count++) await page.mouse.wheel(0, -200);
+	await page.keyboard.up("Control");
+	await expect.poll(reachable).toBe(false);
+	const mask = page.getByRole("region", { name: "Minimap" }).locator("[data-viewport-mask]");
+	const initialX = await mask.getAttribute("x");
+	await mask.hover();
+	const position = (await mask.boundingBox())!;
+	await page.mouse.down();
+	await page.mouse.move(position.x + position.width / 2 + 6, position.y + position.height / 2, { steps: 4 });
+	await expect(mask).not.toHaveAttribute("x", initialX!);
+	await page.keyboard.press("Escape");
+	await page.mouse.up();
+	await expect(mask).toHaveAttribute("x", initialX!);
+	await page.getByRole("button", { name: "Show next step" }).click();
+	await expect(destination).toHaveAttribute("aria-selected", "true");
+	await expect(destination).toBeFocused();
+	await expect.poll(reachable).toBe(true);
 });

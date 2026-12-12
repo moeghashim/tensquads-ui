@@ -195,11 +195,7 @@ test("WebMCP tools register on /nodes and /dashboards/home and clean up on navig
 		.toBe(builderRegisteredCount);
 
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/home");
-	await expect(
-		page.getByText(
-			"In a WebMCP browser, an assistant can read this dashboard and answer questions. It cannot approve money without you.",
-		),
-	).toBeVisible();
+	await expect(page.getByText("An assistant cannot approve money without you.")).toBeVisible();
 	await expect
 		.poll(() => page.evaluate(() => (window as Window & { __webmcp?: WebMcpLog }).__webmcp?.registered.length ?? 0))
 		.toBeGreaterThanOrEqual(3);
@@ -218,11 +214,7 @@ test("390 px builder Petra log and store dashboard pass axe with no horizontal o
 	await page.setViewportSize({ width: 390, height: 844 });
 
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/home");
-	await expect(
-		page.getByText(
-			"In a WebMCP browser, an assistant can read this dashboard and answer questions. It cannot approve money without you.",
-		),
-	).toBeVisible();
+	await expect(page.getByText("An assistant cannot approve money without you.")).toBeVisible();
 	await expectAccessible(page);
 	await expectNoHorizontalScroll(page);
 

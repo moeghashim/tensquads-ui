@@ -1423,9 +1423,14 @@ describe("RecordTable editing, save marks, drag select, and selection bar", () =
 			act(() => vi.advanceTimersToNextFrame());
 			expect(selectionCell(start)).not.toBeNull();
 			selectionCell(start)!.focus();
-			for (let step = 1; step <= 45; step++) {
+			const direction = key === "ArrowDown" ? 1 : -1;
+			let destination = start + direction;
+			while (selectionCell(destination)) destination += direction;
+			expect(data[destination]).toBeDefined();
+			let index = start;
+			while (index !== destination) {
+				index += direction;
 				fireEvent.keyDown(document.activeElement!, { key, shiftKey: true });
-				const index = start + (key === "ArrowDown" ? step : -step);
 				act(() => vi.advanceTimersToNextFrame());
 				expect(selectionCell(index)).toHaveFocus();
 				expect(selectionCell(index)!.closest("tr")).toHaveAttribute("aria-selected", "true");

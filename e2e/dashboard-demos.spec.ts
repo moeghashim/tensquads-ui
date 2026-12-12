@@ -231,3 +231,18 @@ test("Arabic dashboard metrics, counts and chart labels use Arabic-Indic digits"
 		}
 	}
 });
+
+for (const route of ["home", "admin"]) {
+	test(`Dashboard implementation notes start collapsed on ${route}`, async ({ page }) => {
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/dashboards/${route}`);
+		const summary = page.getByText("How it works", { exact: true });
+		const notes = page.getByText(/Full-width demo/);
+		await expect(notes).toBeHidden();
+		if (route === "home")
+			await expect(page.getByText("An assistant cannot approve money without you.")).toBeVisible();
+		await summary.press("Enter");
+		await expect(notes).toBeVisible();
+		await summary.press("Space");
+		await expect(notes).toBeHidden();
+	});
+}

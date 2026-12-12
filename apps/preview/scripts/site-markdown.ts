@@ -207,6 +207,7 @@ function routePages(locale: Locale): RoutePages {
 			blocks(
 				link(builder.workflows, markdownPath("/workflows", locale)),
 				heading(2, builder.guideTitle),
+				builder.guideIntro,
 				builder.steps.map(([step, description, key]) => `- **${step}** · ${description} (${code(key)})`).join("\n"),
 				heading(2, copy.nav.nodes),
 				workflow.document.graph.nodes.map(({ title, meta }) => `- ${title}${meta ? ` · ${meta}` : ""}`).join("\n"),
@@ -514,6 +515,7 @@ function routePages(locale: Locale): RoutePages {
 				chat.intro,
 				blocks(
 					chat.localOnly,
+					locale === "ar" ? "يتابع الدليل المرقّم الرد الحالي. يوجد زر إعادة العرض في مقدمة الصفحة فقط. اضغط عليه لبدء المحادثة من جديد." : "The numbered guide follows the current reply. The hero contains the only Replay button. Use it to restart the conversation.",
 					`> ${chatFixture.request}`,
 					chatFixture.reply,
 					heading(2, chat.sideHeading),
@@ -531,6 +533,9 @@ function routePages(locale: Locale): RoutePages {
 				blocks(
 					store.demo,
 					admin.storeAgentNote,
+					heading(2, admin.howItWorks),
+					admin.storeLede,
+					admin.storeAccess,
 					stats("home"),
 					heading(2, admin.revenueChartTitle),
 					admin.lastFourteenDays,
@@ -547,6 +552,8 @@ function routePages(locale: Locale): RoutePages {
 				admin.companiesSubtitle,
 				blocks(
 					store.demo,
+					heading(2, admin.howItWorks),
+					admin.adminLede,
 					heading(2, admin.companies),
 					stats("admin"),
 					[item(admin.imagesTitle, "/dashboards/admin?view=images", admin.imagesSubtitle)].join("\n"),
