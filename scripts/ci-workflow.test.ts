@@ -345,7 +345,7 @@ describe("CI workflow coverage", () => {
 		try {
 			mkdirSync(join(fixture, "scripts"));
 			mkdirSync(join(fixture, "e2e"));
-			for (const script of ["e2e-select.mjs", "e2e-shards.mjs"]) {
+			for (const script of ["e2e-select.mjs", "e2e-shards.mjs", "e2e-durations.mjs"]) {
 				copyFileSync(resolve("scripts", script), join(fixture, "scripts", script));
 			}
 			const allSpecs = ["e2e/a.spec.ts", "e2e/b.spec.ts", "e2e/c.spec.ts", "e2e/d.spec.ts"];
