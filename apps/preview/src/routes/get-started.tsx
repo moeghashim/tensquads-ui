@@ -99,7 +99,7 @@ function GetStartedPage() {
 			</SegmentedControl>
 			<details className="setup-agent">
 				<summary>{copy.agentSetup}</summary>
-				<CopyableCode code={prompt} label={pathTitle} copy={copy} wrap />
+				<CopyableCode code={prompt} label={`${pathTitle} — ${copy.agentSetup}`} copy={copy} wrap />
 			</details>
 			<section className="get-started-section" aria-labelledby="project-heading">
 				<StepHeading step={1} id="project-heading" title={pathTitle} lead={`${copy.prerequisites} ${pathLead}`} />

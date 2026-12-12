@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { buildCommit } from "../apps/preview/src/build-commit";
 import pkg from "../package.json" with { type: "json" };
-import { openPreview, type PreviewState } from "./helpers/preview";
+import { expectAccessible, openPreview, type PreviewState } from "./helpers/preview";
 
 const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
 
@@ -126,6 +126,7 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	await expect(instructions).toContainText("npm ls react react-dom");
 	await expect(instructions).not.toContainText("npm create vite");
 	await expect(instructions).toContainText("@layer ui-sdk, tensquads");
+	await expectAccessible(page);
 	await details.locator("summary").press("Space");
 	await expect(instructions).toBeHidden();
 	await page.getByRole("link", { name: "Colour", exact: true }).focus();
