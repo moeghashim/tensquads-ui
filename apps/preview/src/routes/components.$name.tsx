@@ -474,6 +474,7 @@ function ComponentPage() {
 		stageWidth === "phone" ? (
 			<PhonePreview
 				title={name}
+				siteSearch={guide ? guideSiteSearch(search) : undefined}
 				locale={previewLocale}
 				direction={previewDirection}
 				theme={previewThemeValue}
@@ -495,7 +496,7 @@ function ComponentPage() {
 				basePrompt,
 				taskPhrase(guide.task, locale),
 				guide.instruction[locale],
-				`${guide.task.route}.md#${guide.task.example}`,
+				`${markdownPath(guide.task.route, locale)}#${guide.task.example}`,
 				guide.code,
 			].join("\n\n")
 		: basePrompt;
@@ -1195,14 +1196,25 @@ function CompaniesPreview({ locale, stream, empty }: { locale: "en" | "ar"; stre
 	);
 }
 
-function PhonePreview({ title, locale, direction, theme, onThemeChange }: ComponentExampleProps & { title: string }) {
+function guideSiteSearch({ locale, dir, theme }: Record<string, unknown>) {
+	return { locale, dir, theme };
+}
+
+function PhonePreview({
+	title,
+	siteSearch,
+	locale,
+	direction,
+	theme,
+	onThemeChange,
+}: ComponentExampleProps & { title: string; siteSearch?: ReturnType<typeof guideSiteSearch> }) {
 	const router = useRouter();
 	const frameRef = useRef<HTMLIFrameElement>(null);
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const src = router.buildLocation({
 		to: "/components/$name",
 		params: { name: title },
-		search: { ...search, siteSearch: search, frame: true, locale, dir: direction, theme },
+		search: { ...search, siteSearch, frame: true, locale, dir: direction, theme },
 	}).href;
 	useEffect(() => {
 		const receiveMessage = (event: MessageEvent) => {
@@ -1250,7 +1262,7 @@ function PreviewGuide({ locale, direction }: Pick<ComponentExampleProps, "locale
 			locale={locale}
 			direction={direction}
 			frame={frame}
-			siteSearch={frame ? (search.siteSearch ?? {}) : search}
+			siteSearch={guideSiteSearch(frame ? (search.siteSearch ?? {}) : search)}
 		/>
 	) : null;
 }

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { expectAccessible } from "./helpers/preview";
+import { expectAccessible, openPreview } from "./helpers/preview";
 
 async function openExample(page: Page, name: string, id: string, title: string) {
 	await page.goto(`/components/${name}?example=${id}&locale=en&theme=light`);
@@ -128,8 +128,7 @@ test("stage source, stream and phone prompt describe the selected guide", async 
 });
 test("task jumps and rail content fit behind site search", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await page.goto("/components?locale=en&theme=light");
-	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");
 	await expect(page.getByRole("link", { name: "Edit a price" })).toHaveAttribute("href", /example=edit-price/);
 	await page.getByRole("button", { name: "Search ⌘K" }).click();
 	const dialog = page.getByRole("dialog", { name: "Search" });
