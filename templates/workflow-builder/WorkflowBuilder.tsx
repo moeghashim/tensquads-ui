@@ -766,7 +766,8 @@ export function WorkflowBuilder({
 				event.key !== "Escape" ||
 				event.defaultPrevented ||
 				event.isComposing ||
-				document.querySelector(':popover-open:not([role="tooltip"]), :modal') ||
+				// A closed menu can still match :popover-open during its exit animation.
+				document.querySelector(':popover-open:not([role="tooltip"], [data-closed][inert]), :modal') ||
 				(event.target instanceof Element && event.target.closest('[role="menu"], [role="dialog"]')) ||
 				stage.current?.querySelector('[data-dragging], .ts-canvas__connection[data-active="true"]')
 			)

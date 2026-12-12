@@ -584,7 +584,7 @@ function TemplatePage() {
 		function observe(event?: Event) {
 			iframe?.contentWindow?.addEventListener("keydown", closeOnEscape);
 			if (!observer) return;
-			iframe?.contentDocument?.documentElement.toggleAttribute(
+			iframe?.contentDocument?.documentElement?.toggleAttribute(
 				"data-isolated-stage",
 				!expanded && stageWidth === "native",
 			);

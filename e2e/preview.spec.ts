@@ -493,6 +493,7 @@ test("Petra’s sample refund returns focus on Undo and forgets the decision on 
 	}
 	await sample.getByRole("button", { name: "Decline" }).click();
 	await page.reload();
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	await expect(sample.getByRole("button", { name: "Decline" })).toBeEnabled();
 	await sample.getByRole("button", { name: "Approve" }).click();
 	await sample.getByRole("link", { name: "See how it works" }).click();
