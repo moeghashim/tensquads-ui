@@ -285,7 +285,7 @@ Templates: `templates/workflow-builder/` ([Workflow builder demo](https://tensqu
 | Delete confirmation | `AlertDialog` with `AlertDialogBackdrop`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription` and `alert-dialog-actions` (`soft` Cancel `Button`, `danger` Confirm delete `Button` with `data-agent-confirm`) | opens when a scripted agent delete requests confirmation; Cancel or Escape cancels; backdrop clicks leave the confirmation open |
 | Toolbar | `Toolbar` | bottom centre, 56 px minimum height (measured, `toolbar.css`), `--ts-toolbar-bg`, `--ts-shadow-toolbar` |
 | MiniMap | `MiniMap` | bottom inline-end by default; the template uses inline-start (`templates/workflow-builder/WorkflowBuilder.tsx`) aligned to `--builder-panel-gutter`. The map appears only when the graph is larger than the view. |
-| Commands | `CommandPalette` | On builder pages, `⌘K` / `Ctrl+K` and the header Search button open the builder palette, which lists Add node, Jump to, Actions (including Add a step) and site pages. `A` focuses the Palette when not typing. |
+| Commands | `BuilderSearch` | On builder pages, `⌘K` / `Ctrl+K` and the header Search button open the builder palette, which lists Add node, Jump to, Actions (including Add a step) and site search results. `A` focuses the Palette when not typing. |
 
 When the canvas is shown, panels float over it without pushing it. Their inline gutter (`--builder-panel-gutter`) matches the header (`--ts-space-6` at 1024 px and up, `--ts-space-4` below), and their block offset (`--builder-panel-gap`) is `--ts-space-5`, reduced to `--ts-space-3` at 71rem and below, where the palette and inspector become sheets (measured, `templates/workflow-builder/workflow-builder.css`). Below 1024 px, the header Menu button opens the site-navigation drawer and the builder actions collapse into a Workflow actions `Menu`. On phones (`<= 40rem`), a vertical step summary replaces the canvas. See the [Workflow builder README](templates/workflow-builder/README.md) for the scripted Petra run, confirmation policy, shortcuts and responsive behaviour.
 
@@ -346,7 +346,7 @@ Outside builder pages, `⌘K` / `Ctrl+K` and the Search button open the site pal
 | `Pages` / `الصفحات` | Home / الرئيسية (`/`), Get started / البدء (`/get-started`), Foundations / الأسس (`/foundations`), Components / المكوّنات (`/components`), Templates / القوالب (`/templates`), Nodes / العُقَد (`/nodes`), Chat demo / عرض المحادثة (`/chat`), Admin dashboard / لوحة الإدارة (`/dashboards/admin`), Store owner dashboard / لوحة صاحب المتجر (`/dashboards/home`) |
 | `Foundations` / `الأسس` | Design guide (`/foundations/guide`), then one item per foundation page in `foundationNames` (`/foundations/$name`) |
 | `Design reference` / `مرجع التصميم` | One item per section in `referenceSections`, one per screen in `productScreens` (`/reference/screens/$id`), and one per design in `pageDesigns` (`/reference/pages/$id`) |
-| `Components` / `المكوّنات` | One item per component in the task index (`/components/$name`) |
+| `Components` / `المكوّنات` | Components in the task index (`/components/$name`) and any registered guided examples |
 | `Templates` / `القوالب` | Templates in the task index and any registered stages |
 | `Settings` / `الإعدادات` | Switch to Arabic / التبديل إلى العربية, Switch to English / التبديل إلى الإنجليزية, Theme: Light / السمة: فاتحة, Theme: Dark / السمة: داكنة, Theme: System / السمة: النظام |
 
@@ -417,7 +417,7 @@ Right rail (`.sl-rail`, 15 rem / 240 px on article pages at 1280 px and up): hol
   import "../styles/site-layout.css";
   import "../../../../templates/workflows/workflows.css";
   ```
-- **`/nodes` and `/nodes/<id>`** (`apps/preview/src/components/nodes/builder.tsx`): `BuilderRoute` passes `key={`${id}-${locale}-${direction}`}`, `workflow`, `locale`, `dir`, `theme`, `onTheme`, `breadcrumbLabel` (`Nodes` / `العُقَد`), `renderBreadcrumbLink` (a `<Link to="/workflows" search={search}>` preserving search parameters), `extraCommands` (the `Pages` group from `SitePageCommands`), and `searchEventName="tensquads:site-search"`.
+- **`/nodes` and `/nodes/<id>`** (`apps/preview/src/components/nodes/builder.tsx`): `BuilderRoute` passes `key={`${id}-${locale}-${direction}`}`, `workflow`, `locale`, `dir`, `theme`, `onTheme`, `breadcrumbLabel` (`Nodes` / `العُقَد`), `renderBreadcrumbLink` (a `<Link to="/workflows" search={search}>` preserving search parameters), `commandPalette={BuilderSearch}`, and `searchEventName="tensquads:site-search"`.
 
 #### Builder theme storage
 
