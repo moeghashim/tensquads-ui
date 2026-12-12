@@ -25,13 +25,30 @@ function receiptPath(cwd, temp) {
 function snapshot(cwd, file) {
 	const dir = mkdtempSync(join(dirname(file), "snapshot-"));
 	try {
-		const index = execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-path", "index"], {
+		const gitPath = (name) =>
+			execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-path", name], {
+				cwd,
+				encoding: "utf8",
+			}).trimEnd();
+		const copy = join(dir, "index");
+		cpSync(gitPath("index"), copy, { preserveTimestamps: true });
+		const objects = join(dir, "objects");
+		mkdirSync(objects);
+		const options = {
 			cwd,
 			encoding: "utf8",
-		}).trimEnd();
-		const copy = join(dir, "index");
-		cpSync(index, copy, { preserveTimestamps: true });
-		const options = { cwd, encoding: "utf8", env: { ...process.env, GIT_INDEX_FILE: copy } };
+			env: {
+				...process.env,
+				GIT_INDEX_FILE: copy,
+				GIT_OBJECT_DIRECTORY: objects,
+				GIT_ALTERNATE_OBJECT_DIRECTORIES: gitPath("objects"),
+			},
+		};
+		if (
+			execFileSync("git", ["ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", "design"], options)
+		) {
+			return undefined;
+		}
 		// Git can silently skip changes to assume-unchanged or sparse entries.
 		const entries = execFileSync("git", ["ls-files", "-v", "-z"], options);
 		if (entries.split("\0").some((entry) => entry && !entry.startsWith("H "))) {
@@ -91,9 +108,7 @@ export async function gateCheck(
 
 	const receipt = optional(() => {
 		if (!lstatSync(file).isFile()) return undefined;
-		const value = readFileSync(file, "utf8");
-		rmSync(file);
-		return value;
+		return readFileSync(file, "utf8");
 	});
 	const hit = receipt && receipt === (await key());
 	console.log(hit ? "[gate] Matching check:all receipt" : "[gate] Full lint checks required");

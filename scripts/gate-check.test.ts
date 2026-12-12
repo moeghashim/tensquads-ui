@@ -25,11 +25,40 @@ beforeEach(() => {
 
 afterEach(() => rmSync(temp, { recursive: true, force: true }));
 
-it("runs only Next after check:all passes on the same tree and consumes the receipt", async () => {
+it("requires a passing test and reuses its receipt across lint retries", async () => {
+	await gate("lint");
+	await gate("test");
+	execute.mockReturnValueOnce(2);
+	expect(await gate("lint")).toBe(2);
+	await gate("lint");
+	await gate("lint");
+	expect(execute.mock.calls.flat()).toEqual(["check", "check:all", "check:next", "check:next", "check:next"]);
+});
+
+it("requires full lint checks when design contains an ignored file", async () => {
+	writeFileSync(join(cwd, ".gitignore"), ".DS_Store\n");
+	mkdirSync(join(cwd, "design"));
+	await gate("test");
+	const ignored = join(cwd, "design", ".DS_Store");
+	writeFileSync(ignored, "ignored");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+
+	await gate("test");
+	rmSync(ignored);
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("leaves the repository object database unchanged after dirty snapshots", async () => {
+	const countObjects = () => execFileSync("git", ["count-objects", "-v"], { cwd, encoding: "utf8" });
+	const before = countObjects();
+	writeFileSync(join(cwd, "tracked"), "unstaged");
+	writeFileSync(join(cwd, "extra"), "untracked");
 	await gate("test");
 	await gate("lint");
-	await gate("lint");
-	expect(execute.mock.calls).toEqual([["check:all"], ["check:next"], ["check"]]);
+	expect(execute).toHaveBeenLastCalledWith("check:next");
+	expect(countObjects()).toBe(before);
 });
 
 it.each(["tracked", "new file", "pnpm-lock.yaml"])("falls back after changing %s", async (name) => {
