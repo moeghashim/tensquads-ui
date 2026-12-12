@@ -52,6 +52,15 @@ for (const route of filterRoutes(routes, (route) => route)) {
 					text: (element.textContent ?? "").replace(/\s+/g, " ").trim(),
 				})),
 		);
+		if (route === "/get-started") {
+			// The static twin includes the first step from both interactive paths.
+			const newApp = htmlHeadings.findIndex(({ level, text }) => level === 2 && text === "New app");
+			expect(newApp).toBeGreaterThan(-1);
+			await main.getByRole("radio", { name: "Existing app" }).click();
+			const existing = main.getByRole("heading", { level: 2, name: "Existing app" });
+			await expect(existing).toBeVisible();
+			htmlHeadings.splice(newApp + 1, 0, { level: 2, text: await existing.innerText() });
+		}
 		const response = await request.get(markdownPath(route));
 		expect(response.ok()).toBe(true);
 		expect(markdownHeadings(await response.text())).toEqual(htmlHeadings);
