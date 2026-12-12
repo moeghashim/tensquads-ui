@@ -266,10 +266,13 @@ for (const [name, file, english] of templates) {
 		await expect(page.locator(".stage-box .doc-comp-link")).toHaveText([...templateDocs[name].components]);
 		await stage.getByRole("radio", { name: "Preview", exact: true }).click();
 		await expect(page.frameLocator(".stage-frame").getByRole("heading", { name: english, level: 1 })).toBeVisible();
+		if (name === "team-board" || name === "onboarding")
+			await stage.getByRole("button", { name: "More", exact: true }).click();
 		await expect(page.getByRole("link", { name: /GitHub/ }).first()).toHaveAttribute(
 			"href",
 			`https://github.com/moeghashim/tensquads-ui/tree/main/templates/${name}`,
 		);
+		if (name === "team-board" || name === "onboarding") await page.keyboard.press("Escape");
 		const directory = fileURLToPath(new URL(`../templates/${name}/`, import.meta.url));
 		const expectedCodeFiles = (await readdir(directory, { recursive: true, withFileTypes: true }))
 			.filter((entry) => entry.isFile() && entry.name !== "README.md" && !/\.test\.tsx?$/.test(entry.name))
@@ -292,6 +295,8 @@ for (const [name, file, english] of templates) {
 		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
 		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+		if (name === "team-board" || name === "onboarding")
+			await page.getByRole("button", { name: "More", exact: true }).click();
 		const base = new URL(`../templates/${name}/`, import.meta.url);
 		for (const [button, filename] of [
 			["Copy source", file],
@@ -343,7 +348,7 @@ for (const [name, file, english] of templates) {
 		}
 		await page.goto(route);
 
-		const htmlHeadings = await page.locator("main h1, main h2, main h3").evaluateAll((nodes) =>
+		const htmlHeadings = await page.locator("main :is(h1,h2,h3):not(.tpl-stage-info h2)").evaluateAll((nodes) =>
 			nodes.map((node) => ({
 				level: Number(node.tagName.slice(1)),
 				text: (node.textContent ?? "").trim(),
@@ -408,7 +413,9 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 
 	await stageBar.getByRole("radio", { name: "Preview", exact: true }).click();
 	await expect(page.locator(".stage-frame")).toBeVisible();
+	await stageBar.getByRole("button", { name: "View", exact: true }).click();
 	await stageBar.getByRole("radio", { name: "390px" }).click();
+	await page.keyboard.press("Escape");
 	await expect(page.locator(".stage-frame--phone")).toBeVisible();
 
 	await page.getByRole("button", { name: "Copy prompt", exact: true }).click();
@@ -424,7 +431,9 @@ test("phone selector isolates template behavior", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	for (const name of phoneTemplates) {
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/templates/${name}`);
+		if (name === "team-board") await page.getByRole("button", { name: "View", exact: true }).click();
 		await page.locator(".stage-bar").getByRole("radio", { name: "390px", exact: true }).click();
+		if (name === "team-board") await page.keyboard.press("Escape");
 		const preview = page.frameLocator(".stage-frame");
 		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
 		await expect(preview.locator("html")).toHaveAttribute("lang", "en");
@@ -807,6 +816,8 @@ test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand 
 	await expect(frame.getByRole("navigation", { name: "Workspace navigation" })).toBeVisible();
 
 	// Expand opens full-viewport dialog, Escape closes and returns focus to Expand button
+	const viewButton = page.getByRole("button", { name: "View", exact: true });
+	await viewButton.click();
 	const expandButton = page.getByRole("button", { name: "Expand", exact: true });
 	await expandButton.click();
 	const expandDialog = page.getByRole("dialog", { name: "Team board" });
@@ -829,6 +840,9 @@ test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand 
 	await page.keyboard.press("Escape");
 	await expect(expandDialog).toHaveCount(0);
 	await expect(expandButton).toBeFocused();
+	await page.keyboard.press("Escape");
+	await expect(viewButton).toBeFocused();
+	await expect(page.getByRole("dialog", { name: "View" })).toHaveCount(0);
 
 	// 1024px: right rail hides and inline "On this page" disclosure appears
 	await page.setViewportSize({ width: 1024, height: 900 });
@@ -855,8 +869,10 @@ test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand 
 	});
 	expect(mobileControlsSingleRow).toBe(true);
 
+	await viewButton.click();
 	await expect(page.locator(".stage-bar").getByRole("radio", { name: "390px", exact: true })).toBeChecked();
 	await page.locator(".stage-bar").getByRole("radio", { name: "Fit", exact: true }).click();
+	await page.keyboard.press("Escape");
 	const mobileScaleOuter = page.locator(".sl-scale-outer");
 	await expect(mobileScaleOuter).toHaveAttribute("data-natural-width", "1280");
 	await expect(mobileScaleOuter).toHaveAttribute("data-stage-scaled", "true");
@@ -872,4 +888,106 @@ test("template page satisfies D50 full-width edges, Fit desktop scaling, Expand 
 	await page.keyboard.press("Escape");
 	await expect(drawer).toHaveCount(0);
 	await expect(menuButton).toBeFocused();
+});
+
+test("Market opens the completed report, restores focus on Back and copies only its guide", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
+	await page.addInitScript(() => {
+		const writes: string[] = [];
+		Object.defineProperty(navigator, "clipboard", {
+			value: {
+				writeText: async (text: string) => {
+					writes.push(text);
+				},
+				readText: async () => writes,
+			},
+		});
+	});
+	await page.goto("/templates/onboarding?stage=market&locale=en&theme=light");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const report = page
+		.frameLocator(".stage-frame")
+		.getByRole("heading", { name: "Olaya District burger market research", level: 1 });
+	const market = page.getByRole("heading", { name: "Machu · Market", exact: true });
+	await expect(market).toBeFocused();
+	await expect(report).toBeVisible();
+	await page.keyboard.press("ControlOrMeta+k");
+	await expect(page.getByRole("dialog", { name: "Search", exact: true })).toBeVisible();
+	await expectAccessible(page);
+	await page.keyboard.press("Escape");
+	await expect(page.getByRole("dialog", { name: "Search", exact: true })).toHaveCount(0);
+	await expect(page.locator(".stage-frame")).toHaveAttribute("data-width", "native");
+	const stages = page.getByRole("navigation", { name: "Template stages" });
+	await stages.getByRole("link", { name: "Launch" }).press("Enter");
+	await expect(page).toHaveURL(/stage=launch/);
+	await expect(page.getByRole("heading", { name: "Rio · Launch" })).toBeFocused();
+	await expect(page.frameLocator(".stage-frame").getByRole("button", { name: "Start over" })).toBeVisible();
+	await page.goBack();
+	await expect(market).toBeFocused();
+	await expect(report).toBeVisible();
+	await expect(page.getByRole("status").filter({ hasText: "Current stage: Market" })).toHaveCount(1);
+	await page.getByRole("button", { name: "Copy stage guide" }).click();
+	await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
+	const readme = await readFile(new URL("../templates/onboarding/README.md", import.meta.url), "utf8");
+	const guide = readme.slice(readme.indexOf("### Market"), readme.indexOf("### Website")).trim();
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual([guide]);
+	const frame = page.frameLocator(".stage-frame");
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await frame.getByRole("button", { name: "Build website with these insights" }).click();
+	await expect(frame.locator("[data-onboarding-stage]")).toHaveAttribute("data-onboarding-stage", "website");
+	await expect(page).toHaveURL(/stage=website/);
+	await expect(page.getByRole("heading", { name: "Angkor · Website" })).toBeFocused();
+	await expect(page.locator(".tpl-stage-info code")).toHaveText("WebsiteStage.tsx");
+	await page.getByRole("radio", { name: "Code", exact: true }).click();
+	await page.getByRole("radio", { name: "Preview", exact: true }).click();
+	await expect(page.frameLocator(".stage-frame").locator("[data-onboarding-stage]")).toHaveAttribute(
+		"data-onboarding-stage",
+		"website",
+	);
+});
+
+test("a refused clipboard selects the guide for manual copying", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
+	await page.addInitScript(() =>
+		Object.defineProperty(navigator, "clipboard", {
+			value: {
+				writeText: async () => {
+					throw new Error("Denied");
+				},
+			},
+		}),
+	);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/templates/onboarding?stage=menu&locale=en&theme=light");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await expect(
+		page.frameLocator(".stage-frame").getByRole("heading", { name: "Night Griddle", level: 2 }),
+	).toBeVisible();
+	await page.getByRole("button", { name: "Copy stage guide" }).click();
+	const guide = page.getByRole("textbox", { name: "Guide selected for manual copying" });
+	await expect(guide).toBeFocused();
+	await expect(guide).toHaveValue(/menu\/MenuKiosk.tsx/);
+	expect(
+		await guide.evaluate((el: HTMLTextAreaElement) => el.selectionStart === 0 && el.selectionEnd === el.value.length),
+	).toBe(true);
+	await expectNoHorizontalScroll(page);
+});
+
+test("Team board links open the requested phone pane and keep the guide in sync", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/team-board"), "Team board route not selected");
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/templates/team-board?stage=live-work&locale=en&theme=light");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const frame = page.frameLocator(".stage-frame");
+	await expect(frame.getByRole("treegrid")).toBeVisible();
+	await expect(frame.getByRole("radio", { name: /Live work/ })).toBeChecked();
+	await expectNoHorizontalScroll(page);
+	await page.getByRole("navigation", { name: "Template stages" }).getByRole("link", { name: "Thread" }).click();
+	await expect(frame.getByRole("radio", { name: "Thread" })).toBeChecked();
+	await expect(frame.getByRole("heading", { name: "Order fulfillment" })).toBeVisible();
+	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await frame.getByRole("radio", { name: /Live work/ }).click();
+	await expect(page).toHaveURL(/stage=live-work/);
+	await expect(page.getByRole("heading", { name: "Team board · Live work" })).toBeFocused();
+	await expect(frame.getByRole("treegrid")).toBeVisible();
 });

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { Icon } from "@tensquads/ui/icons";
 import {
 	Button,
 	CopyButton,
@@ -22,12 +23,13 @@ import { ListDetail, type ListDetailProps, type Order } from "../../../../templa
 import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo";
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
-import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
+import { TeamBoard, TeamBoardInitialTab } from "../../../../templates/team-board/TeamBoard";
 import { MarkdownProse, slugifyHeading } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../components/docs-rail";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { computeStageScale } from "../components/stage-scale";
+import { TemplateStages, TemplateTools, templateStages } from "../components/template-stages";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
@@ -50,6 +52,7 @@ import {
 	extractReadmeSection,
 	isTemplateSourceFile,
 	parseTemplateReadmeFiles,
+	readStageGuide,
 } from "../template-readme";
 import "../../../../templates/app-shell/app-shell.css";
 import "../../../../templates/chat/chat.css";
@@ -239,6 +242,22 @@ function PhoneIcon() {
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+function TemplateFrame({
+	initialUrl,
+	title,
+	mode,
+}: {
+	initialUrl: string;
+	title: string;
+	mode: "native" | "fit" | "phone";
+}) {
+	// A running demo owns its answers and cart until the visitor opens a different view.
+	const [src] = useState(initialUrl);
+	if (mode === "native")
+		return <iframe title={title} className="stage-frame stage-frame--native" src={src} data-width="native" />;
+	return <ScaledStageFrame src={src} title={title} mode={mode} />;
+}
+
 function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mode: "fit" | "phone" }) {
 	const hostRef = useRef<HTMLDivElement | null>(null);
 	const [hostWidth, setHostWidth] = useState(0);
@@ -359,10 +378,17 @@ function TemplateCodeCard({
 
 function TemplatePage() {
 	const { name, markdown } = Route.useLoaderData();
-	const search = Route.useSearch() as Record<string, unknown>;
+	const { stage: requestedStage, ...search } = Route.useSearch() as Record<string, unknown>;
 	const router = useRouter();
 	const { locale, theme } = getPreviewState(search);
 	const copy = templateCopy[locale];
+	const stages = templateStages(name, locale);
+	const linked = stages.find((stage) => stage.id === requestedStage);
+	const current = linked ?? stages[0];
+	const ar = locale === "ar";
+	const more = ar ? "المزيد" : "More";
+	const view = ar ? "العرض" : "View";
+	const native = ar ? "العرض الأصلي" : "Native width";
 	const groupLabels = templateGroupCopy[locale];
 	const entry = templates[name];
 	const localized = entry[locale];
@@ -399,11 +425,14 @@ function TemplatePage() {
 	const [stageTab, setStageTab] = useState<"preview" | "code" | "components">("preview");
 	const [stageLocale, setStageLocale] = useState<Locale | null>(null);
 	const [stageTheme, setStageTheme] = useState<"light" | "dark" | null>(null);
-	const [stageWidthChoice, setStageWidthChoice] = useState<"fit" | "phone" | null>(null);
+	const [stageWidthChoice, setStageWidthChoice] = useState<"native" | "fit" | "phone" | null>(null);
 	const [compactViewport, setCompactViewport] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [codeFile, setCodeFile] = useState<string>(codeFiles[0]?.path ?? entry.file);
-	const prevNameRef = useRef(name);
+
+	const progress = useRef<string | undefined | null>(linked?.id);
+	const [frameRevision, setFrameRevision] = useState(0);
+	const stageId = linked?.id;
 
 	useIsomorphicLayoutEffect(() => {
 		const media = window.matchMedia("(max-width: 63.9375rem)");
@@ -413,15 +442,21 @@ function TemplatePage() {
 		return () => media.removeEventListener("change", update);
 	}, []);
 
-	const stageWidth = stageWidthChoice ?? (compactViewport ? "phone" : "fit");
+	const stageWidth = stageWidthChoice ?? (linked ? "native" : compactViewport ? "phone" : "fit");
+	useIsomorphicLayoutEffect(() => {
+		if (progress.current !== stageId) {
+			setFrameRevision((previous) => previous + 1);
+			setStageWidthChoice(null);
+			setStageTab("preview");
+			setExpanded(false);
+		}
+		progress.current = null;
+	}, [name, stageId]);
 
+	const firstFile = linked ? readStageGuide(readme, linked.id).file : (codeFiles[0]?.path ?? entry.file);
 	useEffect(() => {
-		if (prevNameRef.current === name) return;
-		prevNameRef.current = name;
-		setStageTab("preview");
-		setCodeFile(codeFiles[0]?.path ?? entry.file);
-		setExpanded(false);
-	}, [name, codeFiles, entry.file]);
+		setCodeFile(firstFile);
+	}, [firstFile]);
 
 	const previewLocale = stageLocale ?? locale;
 	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
@@ -481,17 +516,55 @@ function TemplatePage() {
 		};
 	});
 
-	const previewUrl = router.buildLocation({
-		to: "/templates/$name",
-		params: { name },
-		search: {
-			locale: previewLocale,
-			theme: previewThemeValue,
-			...(previewDir ? { dir: previewDir } : {}),
-			frame: true,
-		},
-	}).href;
+	const frameUrl = (stage: string | undefined, isolated = false) =>
+		router.buildLocation({
+			to: "/templates/$name",
+			params: { name },
+			search: {
+				locale: previewLocale,
+				theme: previewThemeValue,
+				...(previewDir ? { dir: previewDir } : {}),
+				stage,
+				isolated: isolated || undefined,
+				frame: true,
+			},
+		}).href;
 
+	// Keep the running frame alive when a demo advances so its answers and cart survive.
+	function observeStage(canvas: HTMLDivElement | null) {
+		const iframe = canvas?.querySelector("iframe");
+		if (!iframe || !current) return;
+		function syncStage(element: HTMLElement) {
+			const stage = element.dataset.onboardingStage ?? element.dataset.boardStage;
+			if (!stage || stage === current?.id || !stages.some((item) => item.id === stage)) return;
+			progress.current = stage;
+			setStageWidthChoice(stageWidth);
+			void router.navigate({
+				to: "/templates/$name",
+				params: { name },
+				search: { ...search, stage } as never,
+				resetScroll: false,
+			});
+		}
+		const observer = new MutationObserver(([change]) => {
+			if (change) syncStage(change.target as HTMLElement);
+		});
+		function observe(event?: Event) {
+			const root = iframe?.contentDocument?.querySelector<HTMLElement>(
+				"[data-onboarding-stage], [data-board-stage]",
+			);
+			if (!root) return;
+			observer.observe(root, { attributeFilter: ["data-onboarding-stage", "data-board-stage"] });
+			// A hydrated frame can accept input before its images finish loading.
+			if (event) syncStage(root);
+		}
+		observe();
+		iframe.addEventListener("load", observe);
+		return () => {
+			iframe.removeEventListener("load", observe);
+			observer.disconnect();
+		};
+	}
 	const tocItems = [
 		{ id: "overview", label: copy.toc.overview, active: true },
 		{ id: "when-to-use", label: copy.toc.whenToUse },
@@ -507,10 +580,22 @@ function TemplatePage() {
 			return <Products locale={locale} links={{ ...links, products: href(name) }} />;
 		}
 		if (name === "team-board") {
-			return <TeamBoard locale={locale} links={{ ...links, board: href(name) }} />;
+			return (
+				<TeamBoardInitialTab value={linked?.id === "live-work" ? "work" : "thread"}>
+					<TeamBoard locale={locale} links={{ ...links, board: href(name) }} />
+				</TeamBoardInitialTab>
+			);
 		}
 		if (name === "onboarding") {
-			return <OnboardingDemo locale={locale} />;
+			return (
+				<div data-isolated-stage={search.isolated === true ? "" : undefined}>
+					<OnboardingDemo
+						locale={locale}
+						initialStage={linked?.meta?.id}
+						initialResearchPhase={linked?.id === "market" ? "result" : undefined}
+					/>
+				</div>
+			);
 		}
 		return (
 			<AppShell current={destinations[name]} locale={locale} links={links}>
@@ -519,6 +604,124 @@ function TemplatePage() {
 		);
 	}
 
+	const controls = (
+		<div className="stage-controls">
+			<SegmentedControl
+				className="stage-seg"
+				aria-label={copy.previewLanguage}
+				value={previewLocale}
+				onValueChange={(value) => {
+					if (value === "en" || value === "ar") setStageLocale(value);
+				}}
+			>
+				<SegmentedControlIndicator />
+				<SegmentedControlItem value="en" lang="en">
+					English
+				</SegmentedControlItem>
+				<SegmentedControlItem value="ar" lang="ar">
+					العربية
+				</SegmentedControlItem>
+			</SegmentedControl>
+			<SegmentedControl
+				className="stage-seg"
+				aria-label={copy.previewTheme}
+				value={previewThemeValue}
+				onValueChange={(value) => {
+					if (value === "light" || value === "dark") setStageTheme(value);
+				}}
+			>
+				<SegmentedControlIndicator />
+				<SegmentedControlItem value="light" aria-label={copy.light}>
+					<SunIcon />
+				</SegmentedControlItem>
+				<SegmentedControlItem value="dark" aria-label={copy.dark}>
+					<MoonIcon />
+				</SegmentedControlItem>
+			</SegmentedControl>
+			<SegmentedControl
+				className="stage-seg"
+				aria-label={copy.previewWidth}
+				value={stageWidth}
+				onValueChange={(value) => {
+					if (value === "fit" || value === "phone" || value === "native") setStageWidthChoice(value);
+				}}
+			>
+				<SegmentedControlIndicator />
+				{current && <SegmentedControlItem value="native">{native}</SegmentedControlItem>}
+				<SegmentedControlItem value="fit">
+					<DesktopIcon />
+					<span>{copy.widthFit}</span>
+				</SegmentedControlItem>
+				<SegmentedControlItem value="phone">
+					<PhoneIcon />
+					<span>{copy.widthPhone}</span>
+				</SegmentedControlItem>
+			</SegmentedControl>
+			<Dialog open={expanded} onOpenChange={setExpanded}>
+				<DialogTrigger
+					render={<Button variant="outline" size="sm" className="sl-expand-btn" aria-label={copy.expand} />}
+				>
+					<ExpandIcon />
+					<span className="sl-expand-btn__label">{copy.expand}</span>
+				</DialogTrigger>
+				<DialogBackdrop />
+				<DialogContent className="sl-expand-dialog">
+					<div className="sl-expand-dialog__head">
+						<DialogTitle>{localized.title}</DialogTitle>
+						<DialogClose render={<Button variant="soft" size="sm" />}>{copy.close}</DialogClose>
+					</div>
+					{expanded && (
+						<iframe
+							title={`${localized.title} — ${copy.expand}`}
+							className="sl-expand-dialog__frame"
+							src={frameUrl(stageId)}
+							onLoad={(event) => {
+								event.currentTarget.contentWindow?.addEventListener("keydown", (event) => {
+									if (event.key === "Escape" && !event.defaultPrevented) {
+										event.preventDefault();
+										setExpanded(false);
+									}
+								});
+							}}
+						/>
+					)}
+				</DialogContent>
+			</Dialog>
+		</div>
+	);
+	const actions = (
+		<div className="doc-actions">
+			<CopyButton
+				value={source}
+				variant="solid"
+				size="sm"
+				pill
+				labels={{ copy: copy.source, copied: clipboard.copied, failed: copy.copyFailed }}
+			/>
+			<CopyButton
+				value={styles}
+				variant="soft"
+				size="sm"
+				pill
+				labels={{ copy: copy.styles, copied: clipboard.copied, failed: copy.copyFailed }}
+			/>
+			<CopyButton
+				value={markdown}
+				variant="outline"
+				size="sm"
+				pill
+				labels={{ copy: copy.copyPage, copied: clipboard.copied, failed: copy.copyFailed }}
+			/>
+			<Button
+				variant="ghost"
+				size="sm"
+				pill
+				render={<a href={`https://github.com/moeghashim/tensquads-ui/tree/main/${path}`} />}
+			>
+				{copy.github}
+			</Button>
+		</div>
+	);
 	return (
 		<DocsLayout
 			className="template-preview"
@@ -568,43 +771,13 @@ function TemplatePage() {
 						<span className="idx-card__pill">{formatComponentCount(entry.components.length, locale)}</span>
 					</div>
 					<p className="doc-head__lead">{localized.description}</p>
-					<div className="doc-actions">
-						<CopyButton
-							value={source}
-							variant="solid"
-							size="sm"
-							pill
-							labels={{ copy: copy.source, copied: clipboard.copied, failed: copy.copyFailed }}
-						/>
-						<CopyButton
-							value={styles}
-							variant="soft"
-							size="sm"
-							pill
-							labels={{ copy: copy.styles, copied: clipboard.copied, failed: copy.copyFailed }}
-						/>
-						<CopyButton
-							value={markdown}
-							variant="outline"
-							size="sm"
-							pill
-							labels={{ copy: copy.copyPage, copied: clipboard.copied, failed: copy.copyFailed }}
-						/>
-						<Button
-							variant="ghost"
-							size="sm"
-							pill
-							render={<a href={`https://github.com/moeghashim/tensquads-ui/tree/main/${path}`} />}
-						>
-							{copy.github}
-						</Button>
-					</div>
+					{!current && actions}
 				</section>
 
 				<DocsTocDisclosure title={copy.onPage} items={tocItems} />
 			</div>
 
-			<div className="stage-box">
+			<div className="stage-box" data-staged={current ? "" : undefined}>
 				<section className="stage-bar" aria-label={copy.tabs.preview}>
 					<SegmentedControl
 						className="stage-tabs"
@@ -617,105 +790,56 @@ function TemplatePage() {
 						<SegmentedControlIndicator />
 						<SegmentedControlItem value="preview">{copy.tabs.preview}</SegmentedControlItem>
 						<SegmentedControlItem value="code">{copy.tabs.code}</SegmentedControlItem>
-						<SegmentedControlItem value="components">{copy.tabs.components}</SegmentedControlItem>
+						<SegmentedControlItem value="components" aria-label={copy.tabs.components}>
+							{current ? (ar ? "الأجزاء" : "Parts") : copy.tabs.components}
+						</SegmentedControlItem>
 					</SegmentedControl>
 
-					{stageTab === "preview" && (
-						<div className="stage-controls">
-							<SegmentedControl
-								className="stage-seg"
-								aria-label={copy.previewLanguage}
-								value={previewLocale}
-								onValueChange={(value) => {
-									if (value === "en" || value === "ar") setStageLocale(value);
-								}}
+					{stageTab === "preview" &&
+						(current ? (
+							<TemplateTools
+								label={
+									<>
+										<Icon name="layout" size={16} />
+										{view}
+									</>
+								}
+								title={view}
 							>
-								<SegmentedControlIndicator />
-								<SegmentedControlItem value="en" lang="en">
-									English
-								</SegmentedControlItem>
-								<SegmentedControlItem value="ar" lang="ar">
-									العربية
-								</SegmentedControlItem>
-							</SegmentedControl>
-							<SegmentedControl
-								className="stage-seg"
-								aria-label={copy.previewTheme}
-								value={previewThemeValue}
-								onValueChange={(value) => {
-									if (value === "light" || value === "dark") setStageTheme(value);
-								}}
-							>
-								<SegmentedControlIndicator />
-								<SegmentedControlItem value="light" aria-label={copy.light}>
-									<SunIcon />
-								</SegmentedControlItem>
-								<SegmentedControlItem value="dark" aria-label={copy.dark}>
-									<MoonIcon />
-								</SegmentedControlItem>
-							</SegmentedControl>
-							<SegmentedControl
-								className="stage-seg"
-								aria-label={copy.previewWidth}
-								value={stageWidth}
-								onValueChange={(value) => {
-									if (value === "fit" || value === "phone") setStageWidthChoice(value);
-								}}
-							>
-								<SegmentedControlIndicator />
-								<SegmentedControlItem value="fit">
-									<DesktopIcon />
-									<span>{copy.widthFit}</span>
-								</SegmentedControlItem>
-								<SegmentedControlItem value="phone">
-									<PhoneIcon />
-									<span>{copy.widthPhone}</span>
-								</SegmentedControlItem>
-							</SegmentedControl>
-							<Dialog open={expanded} onOpenChange={setExpanded}>
-								<DialogTrigger
-									render={
-										<Button variant="outline" size="sm" className="sl-expand-btn" aria-label={copy.expand} />
-									}
-								>
-									<ExpandIcon />
-									<span className="sl-expand-btn__label">{copy.expand}</span>
-								</DialogTrigger>
-								<DialogBackdrop />
-								<DialogContent className="sl-expand-dialog">
-									<div className="sl-expand-dialog__head">
-										<DialogTitle>{localized.title}</DialogTitle>
-										<DialogClose render={<Button variant="soft" size="sm" />}>{copy.close}</DialogClose>
-									</div>
-									{expanded && (
-										<iframe
-											title={`${localized.title} — ${copy.expand}`}
-											className="sl-expand-dialog__frame"
-											src={previewUrl}
-											onLoad={(event) => {
-												event.currentTarget.contentWindow?.addEventListener("keydown", (event) => {
-													if (event.key === "Escape" && !event.defaultPrevented) {
-														event.preventDefault();
-														setExpanded(false);
-													}
-												});
-											}}
-										/>
-									)}
-								</DialogContent>
-							</Dialog>
-						</div>
+								{controls}
+							</TemplateTools>
+						) : (
+							controls
+						))}
+					{current && (
+						<TemplateTools title={more} label={<Icon name="more" size={16} />}>
+							{actions}
+						</TemplateTools>
 					)}
 				</section>
 
 				{stageTab === "preview" && (
-					<div className="stage-canvas--template">
-						<ScaledStageFrame
-							title={`${localized.title} — ${copy.tabs.preview}`}
-							src={previewUrl}
-							mode={stageWidth}
-						/>
-					</div>
+					<>
+						{current && (
+							<TemplateStages
+								name={name}
+								locale={locale}
+								search={search}
+								stages={stages}
+								current={current}
+								linked={!!linked}
+								readme={readme}
+							/>
+						)}
+						<div ref={observeStage} className="stage-canvas--template">
+							<TemplateFrame
+								key={`${frameUrl(undefined, stageWidth === "native")}:${frameRevision}`}
+								initialUrl={frameUrl(stageId, stageWidth === "native")}
+								title={`${localized.title} — ${copy.tabs.preview}`}
+								mode={stageWidth}
+							/>
+						</div>
+					</>
 				)}
 
 				{stageTab === "code" && (

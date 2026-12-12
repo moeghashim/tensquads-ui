@@ -4,6 +4,8 @@ Guided five-stage onboarding demo showing how Petra and the squad research a loc
 
 ## What it shows
 
+Stage guides: [Idea](#idea), [Market](#market), [Website](#website), [Menu](#menu), [Launch](#launch).
+
 A five-stage multi-agent onboarding journey with a sticky top bar (brand mark at inline start, Petra squad panel `Popover` centred, **Demo data** badge at inline end) and a persistent `StageTrack`. Visual reference: the approved comp folder [onboarding-demo](../../apps/preview/.impeccable/mocks/onboarding-demo/).
 
 1. **Idea (Petra)**: Calm interview with quick-reply chips and a composer. Burger words open **Burgers**, café or coffee words open **Café**, and Mexican or taco words open **Cantina**. Any other answer replies honestly with the three sample menus and asks which is closest.
@@ -14,6 +16,51 @@ A five-stage multi-agent onboarding journey with a sticky top bar (brand mark at
 4. **Menu (Alexandria)** and **Launch (Rio)**: Mounts the tap-only `MenuKiosk` (`burgers`, `cafe` or `cantina`) with category tabs, item customisation `Drawer`, 15% VAT order summary, checkout confirmation and launch completion.
 
 On both the **Market** and **Website** stages (`stage === "market" || stage === "website"`), `OnboardingDemo` docks Petra's composer (`.ob-petra-dock`, rendering `InterviewStage` with `working`) at the bottom of the stage.
+
+### Idea
+
+- Files: `InterviewStage.tsx`, `OnboardingDemo.tsx` and `onboarding-logic.ts` in `templates/onboarding/`. Copy the folder for the full flow.
+- Data: Use `INTERVIEW_COPY` and `COMMON_COPY` from `data/onboarding-data.ts`. Keep the three menu keys from `data/menus.ts`.
+- Styles: Load `onboarding.css` and `menu/menu-kiosk.css` after the library styles.
+- Public imports: Use `Button`, `Input`, `Squadmate` and `StageTrack` from `@tensquads/ui/react`, `Icon` from `@tensquads/ui/icons` and `Locale` from `@tensquads/ui/schemas`.
+- State: Start `OnboardingDemo` with `initialStage="idea"` and `INITIAL_INTERVIEW_STATE`. Keep the selected menu, fallback query, answers and extra notes together. Pass the chosen path to research.
+- Checks: Enter an unknown idea and choose Café from the fallback. Answer the remaining questions by keyboard. Start research and check that the café report opens.
+
+### Market
+
+- Files: `ResearchStage.tsx`, `OnboardingDemo.tsx`, `InterviewStage.tsx` and `onboarding-logic.ts` in `templates/onboarding/`. Copy the folder to keep the website handoff.
+- Data: Read the Burgers dataset from `data/onboarding-data.ts` with `getPathDataset`. Keep competitor IDs identical across the pins, table, hours and prices. Use `getDefaultAppliedGapIds` for the starting selection.
+- Styles: Load `onboarding.css` and `menu/menu-kiosk.css` after the library styles. Keep the report scroll area above Petra’s composer. At 48rem and wider, show all four metrics in one row. Let their footnotes wrap.
+- Public imports: Use `ActivityFeed`, `Badge`, `Bars`, `Button`, `Card`, `CompetitorMap`, `DataTable`, `EmptyState`, `HoursGrid`, `InsightCard`, `ScatterPlot`, `SegmentedControl`, `Skeleton`, `StatTile`, `Switch`, `SwitchThumb` and `squadmateCharacterName` from `@tensquads/ui/react`. Import `Locale` from `@tensquads/ui/schemas`.
+- State: Render `<OnboardingDemo initialStage="market" initialPath="burgers" initialResearchPhase="result" />` for Machu’s completed report. Use `live` for the feed. Share the selected competitor across views. Pass `appliedGapIds` to the website.
+- Checks: Open a pin and check the matching row and detail. Filter by price and clear the filter. Toggle a gap with Use this and verify its explanation on the website. Check the Arabic report at phone width.
+
+### Website
+
+- Files: `WebsiteStage.tsx`, `OnboardingDemo.tsx`, `InterviewStage.tsx`, `onboarding-logic.ts` and `menu/menu-logic.ts` in `templates/onboarding/`. Copy the folder with its photos.
+- Data: Resolve the research gaps and sections from `data/onboarding-data.ts` with `resolveWebsiteSections`. Read menu photos and prices from `data/menus.ts`.
+- Styles: Load `onboarding.css` and `menu/menu-kiosk.css` after the library styles.
+- Public imports: Use `WebsiteBuildFrame`, `WebsiteBuildDevice`, `WebsiteBuildSection`, `WebsiteBuildSectionState` and `Button` from `@tensquads/ui/react`, `Icon` from `@tensquads/ui/icons` and `Locale` from `@tensquads/ui/schemas`.
+- State: Start `OnboardingDemo` with `initialStage="website"`. Keep the menu path and applied gap IDs from research. Track the build step, device, site language and selected explanation separately.
+- Checks: Switch to Mobile and Arabic. Open a section’s explanation and check its finding. Return to research and verify the selected gaps remain.
+
+### Menu
+
+- Files: `menu/MenuKiosk.tsx`, `menu/menu-logic.ts` and `OnboardingDemo.tsx` in `templates/onboarding/`. Keep the folder structure and photo assets.
+- Data: Load items, modifiers and allergen IDs from `data/menus.ts`. Use the imported WebP photos and the menu’s own categories.
+- Styles: Load `onboarding.css` and `menu/menu-kiosk.css` after the library styles.
+- Public imports: Use `Badge`, `Button`, `Card`, `Drawer`, `SegmentedControl`, `Squadmate` and `Switch` with their parts from `@tensquads/ui/react`. Use `Icon` from `@tensquads/ui/icons` and `Locale` from `@tensquads/ui/schemas`.
+- State: Start `OnboardingDemo` with `initialStage="menu"`. Keep category, item options, quantities and cart lines local to the kiosk. Preserve the receipt through checkout.
+- Checks: Customise an item, add it twice and change the quantity. Check the subtotal, 15% VAT, total and checkout receipt. Try the Cantina filters with `initialPath="cantina"`.
+
+### Launch
+
+- Files: `OnboardingDemo.tsx`, `menu/MenuKiosk.tsx` and `menu/menu-logic.ts` in `templates/onboarding/`. Copy the folder to support Start over.
+- Data: Use the launch copy and Rio’s stage from `data/onboarding-data.ts`. A checkout uses the selected menu from `data/menus.ts`.
+- Styles: Load `onboarding.css` and `menu/menu-kiosk.css` after the library styles.
+- Public imports: Use `Badge`, `Button`, `Card`, `Squadmate` and `StageTrack` from `@tensquads/ui/react` and `Icon` from `@tensquads/ui/icons`.
+- State: Start `OnboardingDemo` with `initialStage="launch"` for the published sample. During checkout, keep the kiosk mounted until Publish sets `published`. Start over resets the path, answers, selected gaps and publication state.
+- Checks: Confirm that Rio and the launch message appear. Activate Start over and check that Petra asks the first question. No action publishes a real store.
 
 ## Files
 

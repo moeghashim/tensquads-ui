@@ -49,7 +49,7 @@ import {
 	ToastRegion,
 } from "@tensquads/ui/react";
 import type { AgentSlug, AgentState, Locale } from "@tensquads/ui/schemas";
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, useContext, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AppShell, type AppShellProps, appShellCopy } from "../app-shell/AppShell";
 
 export type TeamBoardMember = {
@@ -148,6 +148,8 @@ export type TeamBoardProps = {
 	onJobAction?: (jobId: string, action: RunWaterfallAction, payload?: { stepId?: string }) => void;
 	onBoardRules?: () => void;
 };
+
+export const TeamBoardInitialTab = createContext<"thread" | "work">("thread");
 
 const desktopQuery = "(min-width: 1024px)";
 function subscribeToDesktop(change: () => void) {
@@ -1046,7 +1048,7 @@ export function TeamBoard({
 	const jobs = propJobs ?? localJobs;
 	const sampleMode = !propMembers && !propMessages && !propRuns && !propJobs;
 
-	const [mobileTab, setMobileTab] = useState<"thread" | "work">("thread");
+	const [mobileTab, setMobileTab] = useState(useContext(TeamBoardInitialTab));
 	const [selectedRunId, setSelectedRunId] = useState<string>(runs[0]?.id ?? "");
 	const [sheetOpen, setSheetOpen] = useState(false);
 	const timelineTriggerRef = useRef<HTMLElement | null>(null);
@@ -1367,7 +1369,7 @@ export function TeamBoard({
 				</div>
 			)}
 
-			<div className="template-board__layout">
+			<div className="template-board__layout" data-board-stage={mobileTab === "work" ? "live-work" : "thread"}>
 				{showThread && (
 					<Chat className="template-board__thread" aria-label={threadTitle ?? t.threadTitle}>
 						<header className="template-board__thread-head">

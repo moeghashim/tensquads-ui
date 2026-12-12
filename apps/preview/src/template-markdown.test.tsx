@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { createElement } from "react";
@@ -22,6 +22,7 @@ import {
 	extractReadmeSection,
 	parseTemplateReadmeFiles,
 	REQUIRED_TEMPLATE_README_SECTIONS,
+	readStageGuide,
 } from "./template-readme";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
@@ -387,5 +388,26 @@ describe("repository documentation link destinations", () => {
 			expect(rewriteRepoLink(href, sourceDir, { mode: "markdown", locale: "en" })).toBe(markdownEn);
 			expect(rewriteRepoLink(href, sourceDir, { mode: "markdown", locale: "ar" })).toBe(markdownAr);
 		});
+	}
+});
+
+test("each registered stage links to a complete guide with real files in both twins", () => {
+	const { files } = buildMarkdown();
+	for (const task of taskIndex) {
+		if (task.kind !== "stage") continue;
+		const root = repoRoot + templatePath(task.name);
+		const readme = readFileSync(`${root}/README.md`, "utf8");
+		const guide = readStageGuide(readme, task.stage);
+		expect(parseTemplateReadmeFiles(readme)).toContain(guide.file);
+		for (const part of ["Files", "Data", "Styles", "Public imports", "State", "Checks"])
+			expect(guide.text).toContain(`- ${part}: `);
+		for (const [, file] of guide.text.matchAll(/`([^`]+\.(?:tsx?|css|webp|md))`/g)) {
+			expect(statSync(`${root}/${file}`).isFile(), file).toBe(true);
+		}
+		for (const locale of ["en", "ar"] as const) {
+			const twin = files[markdownPath(task.route, locale)] ?? "";
+			expect(twin).toContain(`](#${task.stage})`);
+			expect(readStageGuide(twin, task.stage)).toEqual(guide);
+		}
 	}
 });

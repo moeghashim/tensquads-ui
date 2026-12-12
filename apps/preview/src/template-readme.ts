@@ -65,3 +65,14 @@ export function parseTemplateSiblingDependencies(markdown: string, templateName:
 	}
 	return [...siblings].sort();
 }
+
+export function readStageGuide(readme: string, id: string) {
+	const sections = extractReadmeSection(readme, "What it shows").split(/^### /m).slice(1);
+	const section = sections.find(
+		(section) => section.split("\n", 1)[0]?.trim().toLowerCase().replaceAll(" ", "-") === id,
+	);
+	if (!section) throw new Error(`Missing stage guide: ${id}`);
+	const file = /^- Files: `([^`]+)`/m.exec(section)?.[1];
+	if (!file) throw new Error(`Missing stage file: ${id}`);
+	return { file, text: `### ${section.trim()}` };
+}

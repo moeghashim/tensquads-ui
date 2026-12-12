@@ -87,7 +87,7 @@ export function OnboardingDemo({
 	const [interviewState, setInterviewState] = useState<InterviewState>(initialInterviewState);
 	const [researchPhase, setResearchPhase] = useState<ResearchPhase>(initialResearchPhase ?? "live");
 	const [appliedGapIds, setAppliedGapIds] = useState<string[]>(() => getDefaultAppliedGapIds(initialPath));
-	const [published, setPublished] = useState(false);
+	const [published, setPublished] = useState(initialStage === "launch");
 
 	const [squadOpen, setSquadOpen] = useState(initialSquadOpen);
 	const [runningTasks, setRunningTasks] = useState<SquadRunningTask[]>(() => [...INITIAL_RUNNING_TASKS]);
