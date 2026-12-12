@@ -421,26 +421,30 @@ jobs:
         with:
           pattern: playwright-json-shard-*
           path: reports
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: needs.e2e.outputs.mode == 'full'
+        with:
+          node-version: 26.13.1
       - name: Resolve producer commit
         id: producer
         if: needs.e2e.outputs.mode == 'full'
         run: |
-          sha=$(jq -ers '
-            if length == 14 and (map(.commitSha) | unique | length == 1)
-              and (.[0].commitSha | type == "string" and test("^[0-9a-f]{40}\\z"))
-            then .[0].commitSha else error("Expected 14 manifests from one commit") end
-          ' reports/playwright-json-shard-*/manifest.json)
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          node -e '
+            const { readFileSync } = require("node:fs");
+            const commits = process.argv.slice(1).map(path => JSON.parse(readFileSync(path, "utf8")).commitSha);
+            const [sha] = commits;
+            if (commits.length !== 14 || typeof sha !== "string" || !/^[0-9a-f]{40}$/.test(sha)
+              || !commits.every(commit => commit === sha)) {
+              throw new Error("Expected 14 manifests from one commit");
+            }
+            console.log("sha=" + sha);
+          ' reports/playwright-json-shard-*/manifest.json >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         if: needs.e2e.outputs.mode == 'full'
         with:
           ref: ${{ steps.producer.outputs.sha }}
           path: producer
           sparse-checkout: scripts
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        if: needs.e2e.outputs.mode == 'full'
-        with:
-          node-version: 26.13.1
       - name: Verify full Playwright inventory
         if: needs.e2e.outputs.mode == 'full'
         run: |

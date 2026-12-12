@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, matchesGlob, resolve } from "node:path";
 import { runInNewContext } from "node:vm";
@@ -470,10 +470,13 @@ describe("CI workflow coverage", () => {
 				writeFileSync(join(dir, "playwright-report.json"), JSON.stringify(i ? { suites: [] } : report));
 			}
 			const output = join(fixture, "output");
+			const nodeBin = join(fixture, "bin");
+			mkdirSync(nodeBin);
+			symlinkSync(process.execPath, join(nodeBin, "node"));
 			const resolveRevision = () =>
-				spawnSync("sh", ["-ec", resolveCommit.run!], {
+				spawnSync("/bin/sh", ["-ec", resolveCommit.run!], {
 					cwd: fixture,
-					env: { ...process.env, GITHUB_OUTPUT: output },
+					env: { ...process.env, PATH: nodeBin, GITHUB_OUTPUT: output },
 				});
 			expect(resolveRevision().status).toBe(0);
 			const outputs = Object.fromEntries([readFileSync(output, "utf8").trim().split("=")]);
@@ -483,6 +486,7 @@ describe("CI workflow coverage", () => {
 			writeFileSync(join(dirs[13]!, "manifest.json"), JSON.stringify({ ...manifest, commitSha: "b".repeat(40) }));
 			expect(resolveRevision().status).toBeGreaterThan(0);
 			rmSync(dirs[13]!, { recursive: true });
+			expect(resolveRevision().status).toBeGreaterThan(0);
 			const missing = verifyUnion();
 			expect(missing.status).toBe(1);
 			expect(missing.stderr).toContain("Missing shard reports");
