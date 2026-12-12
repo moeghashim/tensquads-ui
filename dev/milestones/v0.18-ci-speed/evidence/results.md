@@ -10,12 +10,13 @@ Opus measured these on 2026-12-12. Wall time spans GitHub run creation to the la
 | Milestone PR into `main` | 49000639378 | 412 s | 49031334969 (#315) | 217 s | 47% |
 | Push to `main` | 49001552461 | 485 s | 49031739245 (b24461f4) | 222 s | 54% |
 | Selected-plan PR | none | — | 49018822306 (#311, before 006) | 126 s | — |
-| Docs-only PR | 49002027236 | 80 s | pending (this close PR) | — | — |
+| Docs-only PR | 49002027236 | 80 s | 49032549005 (#316) | 90 s | none |
 
 - The e2e jobs are the critical path. On the push to `main` they took 141–200 s each (median 166 s), against 307–476 s before.
 - `unit (3/3)` (58–83 s) and `git-install` (60–65 s) now run in parallel with e2e and are not on the critical path.
 - Selected plans keep the D49 file schedule on up to four jobs. They changed only by the native runner. No selected-plan PR ran after task 006, so the 126 s figure is from the container setup. The next component PR gives the figure on the final setup.
 - Run 49023566506 (task 004) took 673 s because one job got a slow runner (container start 332 s, install 165 s). Width does not cause this, and the native runner removes the container start. See `ci-width.md`.
+- On the docs-only PR, `unit (3/3)` (78 s, 73 s before) is the critical path. D64 did not change it. The skipped e2e jobs now take 6–17 s each, against 31–38 s with the container. The 10 s difference is runner variation in `unit (3/3)` and `verify`.
 - A preview deploy took 15 s end to end (frozen install and `pnpm run deploy:preview`), as before. D64 did not target it.
 
 ## Every check still runs
@@ -32,9 +33,11 @@ Main push 49031739245 on b24461f4, compared with the same-commit runner trial on
 
 | Step | Baseline | After | Run |
 |---|---:|---:|---|
-| Gate test, docs-only plan | about 40 s | pending (this close PR) | — |
-| Gate lint | 37 s | pending (this close PR) | — |
+| Gate test, docs-only plan | about 40 s | 84 s step, of which install 3.2 s, root Vitest 29.2 s, preview Vitest 7.6 s, `e2e:gate` mode none | 01M9P4PRJ0ED9E1GDRCDPM4MFE |
+| Gate lint | 37 s | 13.6 s | 01M9P4PRJ0ED9E1GDRCDPM4MFE |
 
+- The lint step found the receipt from the test step (`[gate] Matching check:all receipt`) and ran only `check:next`. The lint step is 63% shorter.
+- The test step time includes the gate agent's live-evidence review, which the baseline command time does not. Its commands are the same as before, plus about 0.5–0.9 s for the receipt.
 - A full-plan gate still runs the selected browser tests locally, as Moe chose. Its browser stage does not change. The lint step saves the same time there.
 
 ## Not reached
