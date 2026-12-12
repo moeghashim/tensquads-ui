@@ -1,3 +1,4 @@
+import { slugifyHeading } from "../../markdown-path";
 import { CopyCodeButton } from "../copy-code-button";
 
 type MarkdownBlock = { lineNumber: number } & (
@@ -155,14 +156,6 @@ function InlineMarkdown({ text, resolveHref }: { text: string; resolveHref?: (hr
 			})}
 		</>
 	);
-}
-
-export function slugifyHeading(text: string): string {
-	return text
-		.toLowerCase()
-		.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-		.replace(/[^\p{L}\p{M}\p{N}_\- ]/gu, "")
-		.replaceAll(" ", "-");
 }
 
 export function extractMarkdownToc(markdown: string, level = 2): { id: string; label: string }[] {

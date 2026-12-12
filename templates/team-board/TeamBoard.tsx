@@ -136,6 +136,7 @@ export type TeamBoardProps = {
 	title?: string;
 	subtitle?: string;
 	threadTitle?: string;
+	initialMobileTab?: "thread" | "work";
 	members?: readonly TeamBoardMember[];
 	messages?: readonly TeamBoardMessage[];
 	runs?: readonly TeamBoardRun[];
@@ -1018,6 +1019,7 @@ export function TeamBoard({
 	title,
 	subtitle,
 	threadTitle,
+	initialMobileTab = "thread",
 	members: propMembers,
 	messages: propMessages,
 	runs: propRuns,
@@ -1046,7 +1048,7 @@ export function TeamBoard({
 	const jobs = propJobs ?? localJobs;
 	const sampleMode = !propMembers && !propMessages && !propRuns && !propJobs;
 
-	const [mobileTab, setMobileTab] = useState<"thread" | "work">("thread");
+	const [mobileTab, setMobileTab] = useState(initialMobileTab);
 	const [selectedRunId, setSelectedRunId] = useState<string>(runs[0]?.id ?? "");
 	const [sheetOpen, setSheetOpen] = useState(false);
 	const timelineTriggerRef = useRef<HTMLElement | null>(null);
@@ -1367,7 +1369,7 @@ export function TeamBoard({
 				</div>
 			)}
 
-			<div className="template-board__layout">
+			<div className="template-board__layout" data-board-stage={mobileTab === "work" ? "live-work" : "thread"}>
 				{showThread && (
 					<Chat className="template-board__thread" aria-label={threadTitle ?? t.threadTitle}>
 						<header className="template-board__thread-head">

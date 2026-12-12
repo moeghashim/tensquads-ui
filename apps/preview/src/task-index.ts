@@ -230,6 +230,10 @@ export function componentExample(name: string, id?: unknown) {
 	return componentExamples.find((task) => task.name === name && (id === undefined || task.example === id));
 }
 
+function stage(name: TemplateName, stage: string, phrases: Phrases): GalleryTask {
+	return { kind: "stage", name, route: `/templates/${name}`, stage, phrases };
+}
+
 export const taskIndex: GalleryTask[] = [
 	...(Object.keys(components) as ComponentName[]).map((name) => ({
 		kind: "component" as const,
@@ -244,6 +248,41 @@ export const taskIndex: GalleryTask[] = [
 		route: `/templates/${name}`,
 		phrases: templates[name],
 	})),
+	stage(
+		"onboarding",
+		"idea",
+		phrases("describe a business idea", "start Petra’s interview", "وصف فكرة المشروع", "بدء المقابلة مع بترا"),
+	),
+	stage(
+		"onboarding",
+		"market",
+		phrases("research a market", "compare local competitors", "دراسة السوق", "مقارنة المنافسين في الحي"),
+	),
+	stage(
+		"onboarding",
+		"website",
+		phrases("build a store website", "preview a mobile site", "إنشاء موقع للمتجر", "معاينة الموقع على الهاتف"),
+	),
+	stage(
+		"onboarding",
+		"menu",
+		phrases("customize a menu order", "try checkout", "تخصيص طلب من القائمة", "تجربة إتمام الطلب"),
+	),
+	stage(
+		"onboarding",
+		"launch",
+		phrases("review the store launch", "check launch status", "مراجعة إطلاق المتجر", "التحقق من حالة الإطلاق"),
+	),
+	stage(
+		"team-board",
+		"thread",
+		phrases("reply in the team thread", "mention a teammate", "الرد في نقاش الفريق", "الإشارة إلى عضو في الفريق"),
+	),
+	stage(
+		"team-board",
+		"live-work",
+		phrases("inspect live work", "follow a job timeline", "متابعة العمل الجاري", "تتبّع مراحل المهمة"),
+	),
 ];
 
 export function commandId(task: GalleryTask) {

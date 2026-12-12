@@ -55,6 +55,7 @@ export interface ConfirmedOrder {
 export interface MenuKioskProps {
 	readonly menu: MenuKind;
 	readonly locale?: Locale;
+	readonly initialConfirmed?: boolean;
 	readonly initialItems?: readonly OrderLineItem[];
 	readonly onCheckout?: (order: ConfirmedOrder) => void;
 	readonly onPublish?: () => void;
@@ -69,6 +70,7 @@ function getItemById(items: readonly MenuItem[], itemId: string): MenuItem | und
 export function MenuKiosk({
 	menu,
 	locale = "en",
+	initialConfirmed = false,
 	initialItems,
 	onCheckout,
 	onPublish,
@@ -88,7 +90,9 @@ export function MenuKiosk({
 	const [activeAllergens, setActiveAllergens] = useState<AllergenId[]>([]);
 	const [customisingItemId, setCustomisingItemId] = useState<string | null>(null);
 	const [draft, setDraft] = useState<MenuCustomisation>({ options: {}, toggles: [] });
-	const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(null);
+	const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(() =>
+		initialConfirmed ? { menu, lines, totals: calculateOrderTotals(lines) } : null,
+	);
 
 	const lastTriggerRef = useRef<HTMLElement | null>(null);
 
