@@ -1,22 +1,38 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { themePreference } from "@tensquads/ui/react";
+import { type CommandPaletteProps, themePreference } from "@tensquads/ui/react";
 import { createLocalStorage } from "@ui-sdk/core";
 import { useContext, useMemo } from "react";
 import { demoWorkflow, type WorkflowId } from "../../../../../templates/workflow-builder/demo-workflows";
 import { WorkflowBuilder } from "../../../../../templates/workflow-builder/WorkflowBuilder";
 import { siteCopy } from "../../copy";
 import { getPreviewState } from "../../state";
-import { SitePageCommands, siteSearchEvent } from "../site-page-commands";
+import { GalleryCommandDialog } from "../site-command-palette";
+import { SiteCommandGroups, siteSearchEvent } from "../site-page-commands";
 import { SITE_THEME_STORAGE_KEY } from "../site-shell-data";
 import { BuilderTheme } from "../site-theme";
 
 const themeStorage = createLocalStorage(SITE_THEME_STORAGE_KEY);
 
+function BuilderSearch({ open, onOpenChange, groups, labels, locale = "en" }: CommandPaletteProps) {
+	const siteGroups = useContext(SiteCommandGroups);
+	const search = useRouterState({ select: (state) => state.location.search });
+	return (
+		<GalleryCommandDialog
+			open={open}
+			onOpenChange={onOpenChange}
+			groups={siteGroups}
+			primaryGroups={groups}
+			labels={labels}
+			locale={locale}
+			search={search}
+		/>
+	);
+}
+
 export function BuilderRoute({ id }: { id: WorkflowId }) {
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const { locale, direction } = getPreviewState(search);
 	const theme = useContext(BuilderTheme);
-	const sitePages = useContext(SitePageCommands);
 	const navigate = useNavigate();
 	const workflow = useMemo(() => demoWorkflow(id, locale), [id, locale]);
 	const site = siteCopy[locale];
@@ -39,7 +55,7 @@ export function BuilderRoute({ id }: { id: WorkflowId }) {
 					{children}
 				</Link>
 			)}
-			extraCommands={sitePages ? [sitePages] : []}
+			commandPalette={BuilderSearch}
 			searchEventName={siteSearchEvent}
 		/>
 	);

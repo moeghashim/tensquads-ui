@@ -4,7 +4,27 @@ People and squadmates in one live thread, with presence in the header, inline `A
 
 ## What it shows
 
+Stage guides: [Thread](#thread), [Live work](#live-work).
+
 A transport-agnostic collaborative workspace wrapped in `AppShell` where people and squadmates share one live thread beside a Live work pane containing a `RunWaterfall` timeline, attention `AgentRun` cards and a chronological `Timeline`. Follows the [Team board layout](../../DESIGN.md#47-team-board).
+
+### Thread
+
+- Files: `TeamBoard.tsx` in `templates/team-board/` and `../app-shell/AppShell.tsx`. Copy both folders side by side.
+- Data: Use `createTeamBoardSampleData(locale)` for members, messages, runs and jobs. Link mentions to member IDs and inline cards to run IDs.
+- Styles: Load `../app-shell/app-shell.css` then `team-board.css` after the library styles.
+- Public imports: Use `Chat`, `ChatLog`, `ChatAssistantMessage`, `ChatComposer`, `Avatar`, `AgentRun`, `Menu` and `ToastRegion` from `@tensquads/ui/react`, `Icon` from `@tensquads/ui/icons` and `Locale` from `@tensquads/ui/schemas`.
+- State: Render `TeamBoard`. The phone tab starts on `thread`. Keep the draft, reply target, mention ranges and selected member IDs together. Connect `onPost` and `onReply` to the host for real messages.
+- Checks: At 390 px choose a mention with the arrow keys and Enter. Continue typing and send. Check the message and the run action notice. Switch to Live work and back.
+
+### Live work
+
+- Files: `TeamBoard.tsx` in `templates/team-board/` and `../app-shell/AppShell.tsx`. Copy both folders side by side.
+- Data: Use jobs, runs and messages from `createTeamBoardSampleData(locale)`. Exclude inline runs from the attention list. Keep the job’s step IDs stable.
+- Styles: Load `../app-shell/app-shell.css` then `team-board.css` after the library styles. Keep the timeline sheet inside the phone viewport.
+- Public imports: Use `RunWaterfall`, `AgentRun`, `Timeline`, `SegmentedControl`, `Dialog` and their parts from `@tensquads/ui/react`, `Icon` from `@tensquads/ui/icons` and `Locale` from `@tensquads/ui/schemas`.
+- State: Render `<TeamBoard initialMobileTab="work" />` from the template to open Live work on phones. Desktop shows both panes. Keep the selected run ID and sheet state local. Route step actions through `onJobAction`.
+- Checks: At 390 px check that the waterfall opens first. Select a step with Enter. Open a run timeline and press Escape to restore focus to its trigger. Check both panes at desktop width.
 
 ## Files
 
@@ -29,6 +49,7 @@ Sample English and Arabic board data lives in `templates/team-board/TeamBoard.ts
 - `title`: `string` (optional; defaults to `"Team board"` in English and `"لوحة الفريق"` in Arabic).
 - `subtitle`: `string` (optional; defaults to `"Order fulfillment and background jobs in one thread."` in English and `"تنفيذ الطلبات ومهام الخلفية في محادثة واحدة."` in Arabic).
 - `threadTitle`: `string` (optional; defaults to `"Order fulfillment"` in English and `"تنفيذ الطلبات"` in Arabic).
+- Optional `initialMobileTab` selects the first phone tab. It defaults to `"thread"`. The gallery uses `"work"` for Live work. People can switch tabs at any time.
 - `members`: `readonly TeamBoardMember[]` (people and squadmates with presence status).
 - `messages`: `readonly TeamBoardMessage[]` (messages with optional `invokedBy`, reactions and inline `AgentRun`).
 - `runs`: `readonly TeamBoardRun[]` (attention runs with timeline events).

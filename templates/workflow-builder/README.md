@@ -10,7 +10,7 @@ A full-viewport workflow editor for building and inspecting multi-step agent gra
 
 - `WorkflowBuilder.tsx` — client file (`"use client"`). Main builder component, state and undo history, keyboard shortcuts, custom palette ordering (`paletteSections`), command palette groups, scripted "Watch Petra build" `agent.act` runner with `AlertDialog` delete confirmation, and phone step list.
 - `StepInspector.tsx` — client file (`"use client"`). Selected step editor wrapping `Inspector` with a kind-icon tile, Title, Squadmate (for `agent` nodes), Instructions, From/To connection rows, multi-select `+ Connect to a step` triggers per output port, Duplicate step, and Delete step.
-- `BuilderGuide.tsx` — client file (`"use client"`). Floating how-to guide card (`aside.builder-guide`) showing desktop or phone instructions and keyboard hints.
+- `BuilderGuide.tsx` — client file (`"use client"`). Floating how-to guide card (`aside.builder-guide`) showing instructions and keyboard hints for the current view (graph or step list).
 - `PetraRunPanel.tsx` — client file (`"use client"`). Side log (`aside.builder-petra-log`) showing Petra's `Squadmate` in `planning`, `running`, `waiting`, `done`, and `idle` states alongside an `AgentRun` step list with Stop and Close controls.
 - `agent.ts` — client file (`"use client"`). Creates one browser UI SDK agent bridge (`getBuilderAgent`), registers WebMCP tools with `registerTools(agent, { allow: (step) => !step.confirm })` via `registerBuilderAgentTools`, and wires the confirmation handler for scripted deletes (`setBuilderAgentConfirmHandler`).
 - `copy.ts` — shared module (not client-only). Localized English and Arabic labels, guide steps, command palette labels, and palette item overrides.
@@ -43,6 +43,7 @@ The gallery renders `WorkflowBuilder` inside its shared site header (`64px` tall
 - The active `workflow` document, `locale` (`"en"` or `"ar"`), `dir` (`"ltr"` or `"rtl"`), `theme` (`"light"` or `"dark"`), and an optional `onTheme` callback to persist or apply theme changes.
 - Optional `breadcrumbLabel` (defaults to Nodes / العقد) and `renderBreadcrumbLink` (or `workflowsHref`, default `"/workflows"`) to link the breadcrumb back to the workflows list.
 - Optional `extraCommands` (such as site page navigation) and `searchEventName` if an external header Search button should open the builder's `CommandPalette`.
+- Optional `commandPalette` to render the builder's commands with a host palette that accepts the same props as `CommandPalette`; the gallery uses it to add site search under the builder commands.
 
 ```tsx
 import { WorkflowBuilder } from "./WorkflowBuilder";
@@ -114,15 +115,15 @@ Below 1024px, the builder actions move into the "Workflow actions" menu, whose l
 - **Stage (`.builder-stage`)**: sets `--builder-panel-gutter: var(--ts-space-6)` (`24px`), `--builder-panel-gap: var(--ts-space-5)` (`20px`), `--builder-palette-width: calc(var(--ts-palette-width) + var(--ts-space-4))`, `--builder-inspector-width: var(--ts-inspector-width)`.
 - **Nodes**: capped at `max-inline-size: 16rem` (`256px`), with title and meta ellipsized.
 - **MiniMap**: `placement="start"`, `inline-size: min(180px, 36vw)`, aligned to `--builder-panel-gutter` and `--builder-panel-gap`. When `.ts-minimap` is present, `.builder-palette` shortens by `110px` (`max-block-size: calc(100% - 2 * var(--builder-panel-gap) - 110px)`).
-- **Guide card (`.builder-guide`)**: open by default (`guideOpen = true`). Centered between the palette and inspector, `max-inline-size: 38.75rem`, `background: var(--ts-surface-elevated)`, `border-radius: var(--ts-radius-2xl)`, `box-shadow: var(--ts-shadow-overlay)`, 3-column step grid (`repeat(3, minmax(0, 1fr))`).
+- **Guide card (`.builder-guide`)**: closed by default. Open Guide in the header and press Escape to close it. Centered between the palette and inspector, `max-inline-size: 38.75rem`, `background: var(--ts-surface-elevated)`, `border-radius: var(--ts-radius-2xl)`, `box-shadow: var(--ts-shadow-overlay)`, 3-column step grid (`repeat(3, minmax(0, 1fr))`).
 - **Petra side log (`.builder-petra-log`)**: opens when "Watch Petra build" runs (closing the guide). Floats beside the Inspector at `inset-block-start: var(--builder-panel-gap)`, `inset-inline-end: calc(var(--builder-inspector-width) + var(--builder-panel-gutter) + var(--ts-space-3))`, `inline-size` capped at `19rem`, `max-block-size: calc(100% - 2 * var(--builder-panel-gap) - var(--ts-space-14))`, `padding: var(--ts-space-3)`, `--ts-panel` background, `--ts-radius-2xl`, and `--ts-shadow-overlay`.
-- **Initial viewport**: stays at `{ x: 0, y: 0, zoom: 1 }` only when the stage is at least `1380 × 620` px; otherwise `fitSteps` fits all nodes within the unobstructed stage area at zoom `0.5` to `1`.
+- **Initial viewport**: The public `viewport` and `onViewportChange` control Canvas. `fitSteps` fits measured steps between panels at 50–100% when the graph opens. Manual zoom can reach 200%. Show next step selects the first outgoing destination. Escape hides the hint and focuses its step.
 
 ### Breakpoints
 
 - **`<= 71rem` (`1136px`)**: `--builder-panel-gap` drops to `--ts-space-3` (`12px`); `--builder-inspector-width` becomes `min(21rem, calc(100% - 2 * var(--builder-panel-gutter)))`; `.builder-mobile-switches` (`Add a step` and `Inspector` buttons) appears; Palette and Inspector become toggleable overlay sheets (`data-sheet-open="true"`); `.builder-petra-log` sits at `inset-inline-end: var(--builder-panel-gutter)` with `inline-size: min(20rem, calc(100% - 2 * var(--builder-panel-gutter)))`.
 - **`<= 63.9375rem` (`1023px`)**: `.builder-bar` inline padding drops to `--ts-space-4` (`16px`); `--builder-panel-gutter` drops to `--ts-space-4` (`16px`); `.builder-bar__actions` hides and `.builder-bar__overflow` (`Workflow actions` menu) appears.
-- **`<= 40rem` (`640px`, phone)**: `window.matchMedia("(max-width: 40rem)")` switches the idle stage from `Canvas` to the vertical `.builder-phone-flow` step list (`data-phone="true"`), with switches and `.builder-petra-log` (`position: static`, `order: 1`), step list (`order: 2`), and guide (`order: 3`).
+- **`<= 40rem` (phone)**: The vertical list of steps opens first with Guide closed. **Graph view** opens the fitted canvas. Only the graph shows **Show next step**. **List of steps** returns to the list. Focus stays on the toggle after each switch. In either view, choosing Guide from Workflow actions scrolls the guide into view and moves focus to its Hide guide button.
 - **`<= 34rem` (`544px`)**: `.builder-guide ol` switches to 2 columns (`repeat(2, minmax(0, 1fr))`) and `.builder-guide` padding reduces to `--ts-space-2`.
 
 ### Palette order, placement rules, and shortcuts
@@ -149,7 +150,7 @@ Below 1024px, the builder actions move into the "Workflow actions" menu, whose l
 
 - **Pause / Resume icon pop**: `.builder-icon-swap` runs `builder-icon-pop` (opacity `0 → 1`, scale `0.5 → 1`) over `--ts-duration-basic` with `--ts-ease-move`.
 - **Guide entrance**: `.builder-guide` and `.builder-petra-log` run `builder-guide-enter` (`translateY(-var(--ts-space-2)) → none`, opacity `0 → 1`) over `--ts-duration-enter` with `--ts-ease-enter`.
-- **Petra scripted run**: desktop (above `1136px`) uses the visible panels; tablet (`641–1136px`) and phone (`640px` and below) open and restore sheets for each step. On phones, the active run uses `Canvas`, then returns to the step list when it completes, stops, or fails. The run proceeds at a `450ms` step pace with Petra's `Squadmate` animated in `planning` and `running` states.
+- **Petra scripted run**: desktop (above `1136px`) uses the visible panels; tablet (`641–1136px`) and phone (`640px` and below) open and restore sheets for each step. On phones, the active run uses `Canvas`, then returns to the chosen view when it completes, stops, or fails. The run proceeds at a `450ms` step pace with Petra's `Squadmate` animated in `planning` and `running` states.
 - **Tidy layout transition**: `data-tidying` is set on `.builder-stage` for `200ms`, transitioning `.ts-canvas__node` (`inset-inline-start`, `inset-block-start`) and `.ts-canvas__world` (`transform`) over `--ts-duration-basic` with `--ts-ease-move`.
 - **Reduced motion**: under `@media (prefers-reduced-motion: reduce)`, icon pop, `.builder-petra-log` entrance, `Squadmate` motion, and tidy transitions do not run; `.builder-guide` fades in (`builder-fade`) without vertical movement; and the Petra scripted run steps execute immediately without waiting delays.
 

@@ -1,6 +1,7 @@
 // @vitest-environment node
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
@@ -9,18 +10,35 @@ import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/d
 import { WorkflowBuilder } from "../../../templates/workflow-builder/WorkflowBuilder";
 import { buildMarkdown } from "../scripts/site-markdown";
 import { catalogGroups } from "./catalog-groups";
+import { TaskJumps } from "./components/task-jumps";
 import { siteCopy } from "./copy";
 import { rewriteRepoLink } from "./markdown-links";
 import { markdownPath } from "./markdown-path";
+import { commandId, taskIndex } from "./task-index";
+import { rankedComponents } from "./task-search";
 import { templateCopy, templateNames, templatePath, templates } from "./template-catalog";
 import {
 	extractReadmeH2Headings,
 	extractReadmeSection,
 	parseTemplateReadmeFiles,
 	REQUIRED_TEMPLATE_README_SECTIONS,
+	readStageGuide,
 } from "./template-readme";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
+
+function parseIndex(markdown: string) {
+	let section = "";
+	const entries: { section: string; title: string; url: string; description: string }[] = [];
+	for (const line of markdown.split(/\r?\n/)) {
+		if (line.startsWith("## ")) section = line.slice(3);
+		const entry = /^- \[([^\]]+)\]\(([^)]+)\): (.*)$/.exec(line);
+		if (entry?.[1] && entry[2]) {
+			entries.push({ section, title: entry[1], url: entry[2], description: entry[3] ?? "" });
+		}
+	}
+	return entries;
+}
 
 function withoutLinkTargets(markdown: string): string {
 	return markdown.replace(/\]\([^)]*\)/g, "](LINK)");
@@ -111,20 +129,53 @@ describe("template Markdown twins", () => {
 	}
 });
 
+test("index sidebars and Markdown twins expose the same registered task destinations", () => {
+	const router = createRouter({ routeTree: createRootRoute(), history: createMemoryHistory() });
+	const phrases = { en: ["inspect stock", "count stock"], ar: ["فحص المخزون", "عد المخزون"] } as const;
+	const start = taskIndex.length;
+	try {
+		taskIndex.push(
+			{ kind: "component", name: "RecordTable", route: "/components/RecordTable", phrases, example: "stock" },
+			{ kind: "stage", name: "onboarding", route: "/templates/onboarding", phrases, stage: "stock" },
+		);
+		const { files } = buildMarkdown();
+		const rows = taskIndex.filter((task) => task.kind === "component" && task.name === "RecordTable");
+		expect(new Set(rows.map(commandId)).size).toBe(rows.length);
+		for (const phrase of ["edit prices", "تعديل الأسعار", ...phrases.en, ...phrases.ar]) {
+			expect(rankedComponents(phrase).filter(({ name }) => name === "RecordTable")).toHaveLength(1);
+			for (const locale of ["en", "ar"] as const)
+				expect(files[markdownPath("/components/RecordTable", locale)]).toContain(phrase);
+		}
+		for (const locale of ["en", "ar"] as const) {
+			for (const area of ["components", "templates"] as const) {
+				const search = locale === "ar" ? { locale } : {};
+				const label = locale === "en" ? "Inspect stock" : "فحص المخزون";
+				const html = renderToStaticMarkup(
+					<RouterContextProvider router={router}>
+						<TaskJumps area={area} locale={locale} search={search} />
+					</RouterContextProvider>,
+				);
+				const link = Array.from(html.matchAll(/<a[^>]* href="([^"]+)"[^>]*>([^<]+)<\/a>/g)).find(
+					(match) => match[2] === label,
+				);
+				const target = area === "components" ? "/components/RecordTable" : "/templates/onboarding";
+				const params = area === "components" ? "example=stock" : "stage=stock";
+				const href = target + (locale === "ar" ? "?locale=ar&" : "?") + params;
+				expect(link?.[1]?.replaceAll("&amp;", "&")).toBe(href);
+				const twin = files[markdownPath(`/${area}`, locale)] ?? "";
+				const title = locale === "en" ? "Jump to a task" : "الانتقال إلى مهمة";
+				expect(extractReadmeSection(twin, title)).toContain(`- [${label}](${href})`);
+			}
+		}
+	} finally {
+		taskIndex.splice(start);
+	}
+});
+
 describe("documentation indexes", () => {
 	const { files } = buildMarkdown();
 
 	test("repo and live indexes publish the same complete ordered inventory", () => {
-		const parseIndex = (markdown: string) => {
-			let section = "";
-			const entries: { section: string; title: string; url: string }[] = [];
-			for (const line of markdown.split(/\r?\n/)) {
-				if (line.startsWith("## ")) section = line.slice(3);
-				const entry = /^- \[([^\]]+)\]\(([^)]+)\):/.exec(line);
-				if (entry?.[1] && entry[2]) entries.push({ section, title: entry[1], url: entry[2] });
-			}
-			return entries;
-		};
 		const repo = parseIndex(readFileSync(`${repoRoot}llms.txt`, "utf8"));
 		const live = parseIndex(files["/llms.txt"] ?? "");
 		const orderedTitles = (entries: typeof repo) => entries.map(({ section, title }) => [section, title]);
@@ -258,6 +309,19 @@ describe("workflow Markdown copy contract", () => {
 describe("component Markdown twins", () => {
 	const { files } = buildMarkdown();
 
+	test("component twins and both indexes include the bilingual search phrases", () => {
+		const indexes = [parseIndex(files["/llms.txt"] ?? ""), parseIndex(readFileSync(`${repoRoot}llms.txt`, "utf8"))];
+		for (const task of taskIndex) {
+			if (task.kind !== "component") continue;
+			const url = `https://tensquads-ui-preview.mohanadgh.workers.dev/components/${task.name}.md`;
+			const descriptions = indexes.map((entries) => entries.find((entry) => entry.url === url)?.description);
+			for (const phrase of [...task.phrases.en, ...task.phrases.ar]) {
+				for (const locale of ["en", "ar"] as const)
+					expect(files[markdownPath(task.route, locale)]).toContain(phrase);
+				for (const description of descriptions) expect(description, url).toContain(phrase);
+			}
+		}
+	});
 	test("every component twin rewrites all repository-relative links", () => {
 		for (const name of Object.values(catalogGroups).flat()) {
 			const twin = files[markdownPath(`/components/${name}`)] ?? "";
@@ -324,5 +388,46 @@ describe("repository documentation link destinations", () => {
 			expect(rewriteRepoLink(href, sourceDir, { mode: "markdown", locale: "en" })).toBe(markdownEn);
 			expect(rewriteRepoLink(href, sourceDir, { mode: "markdown", locale: "ar" })).toBe(markdownAr);
 		});
+	}
+});
+
+test("each registered stage links to a complete guide with real files in both twins", () => {
+	const { files } = buildMarkdown();
+	const registered = taskIndex.filter((task) => task.kind === "stage");
+	const expected: Record<string, Record<string, [string, string]>> = {
+		onboarding: {
+			idea: ["Idea", "InterviewStage.tsx"],
+			market: ["Market", "ResearchStage.tsx"],
+			website: ["Website", "WebsiteStage.tsx"],
+			menu: ["Menu", "menu/MenuKiosk.tsx"],
+			launch: ["Launch", "OnboardingDemo.tsx"],
+		},
+		"team-board": { thread: ["Thread", "TeamBoard.tsx"], "live-work": ["Live work", "TeamBoard.tsx"] },
+	};
+	for (const [name, guides] of Object.entries(expected)) {
+		const stages = registered.filter((task) => task.name === name);
+		expect(stages.map((task) => task.stage).sort()).toEqual(Object.keys(guides).sort());
+		for (const task of stages) expect(task.route).toBe(`/templates/${name}`);
+	}
+	for (const task of registered) {
+		const root = repoRoot + templatePath(task.name);
+		const readme = readFileSync(`${root}/README.md`, "utf8");
+		const guide = readStageGuide(readme, task.stage);
+		const match = expected[task.name]?.[task.stage];
+		if (!match) throw new Error(`Unexpected stage ${task.name}/${task.stage}`);
+		const [heading, file] = match;
+		expect(guide.text.split("\n", 1)[0]).toBe(`### ${heading}`);
+		expect(guide.file).toBe(file);
+		expect(parseTemplateReadmeFiles(readme)).toContain(guide.file);
+		for (const part of ["Files", "Data", "Styles", "Public imports", "State", "Checks"])
+			expect(guide.text).toContain(`- ${part}: `);
+		for (const [, file] of guide.text.matchAll(/`([^`]+\.(?:tsx?|css|webp|md))`/g)) {
+			expect(statSync(`${root}/${file}`).isFile(), file).toBe(true);
+		}
+		for (const locale of ["en", "ar"] as const) {
+			const twin = files[markdownPath(task.route, locale)] ?? "";
+			expect(twin).toContain(`](#${task.stage})`);
+			expect(readStageGuide(twin, task.stage)).toEqual(guide);
+		}
 	}
 });

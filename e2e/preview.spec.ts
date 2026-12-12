@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
 import pkg from "../package.json" with { type: "json" };
 import { isAnyRouteSelected, isRouteSelected } from "./helpers/e2e-filters";
+import { pinnedCommand } from "./helpers/install-command";
 import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
 
 const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
@@ -42,7 +43,7 @@ for (const failure of ["denied", "unavailable"] as const) {
 		await button.click();
 		await expect(card.getByRole("status")).toHaveText("Could not copy. Select and copy the command above.");
 		await expect(button).toHaveAccessibleName("Copy");
-		await expect(card.locator("code")).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
+		await expect(card.locator("code")).toHaveText(pinnedCommand);
 		await page.evaluate(() => {
 			Object.defineProperty(navigator, "clipboard", {
 				configurable: true,
@@ -56,9 +57,7 @@ for (const failure of ["denied", "unavailable"] as const) {
 		await button.click();
 		await expect(button).toHaveAccessibleName("Copied");
 		await expect(card.getByRole("status")).toHaveText("Copied");
-		expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(
-			"npm install github:moeghashim/tensquads-ui#<commit-sha>",
-		);
+		expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(pinnedCommand);
 		await expect(button).toHaveAccessibleName("Copy");
 		expect(errors).toEqual([]);
 	});
@@ -185,7 +184,7 @@ test("homepage aligns the install bar and stream panes and switches browse group
 	const numbers = page.locator(".stream-code__number");
 	await expect(numbers).toHaveText(["1", "2", "3", "4", "5", "6", "7"]);
 	const installCommand = page.locator(".home-install code");
-	await expect(installCommand).toHaveText("npm install github:moeghashim/tensquads-ui#<commit-sha>");
+	await expect(installCommand).toHaveText(pinnedCommand);
 	expect(await installCommand.evaluate((element) => element.getClientRects().length)).toBe(1);
 	const dataTab = page.locator(".home-browse").getByRole("tab", { name: /Data and charts/ });
 	await dataTab.click();
@@ -194,9 +193,6 @@ test("homepage aligns the install bar and stream panes and switches browse group
 		catalogGroups.data.length,
 	);
 	await expect(page.locator(".home-browse__panel:not([hidden])")).toContainText("StatTile");
-	const wallApproval = page.locator(".wall-approval");
-	await wallApproval.getByRole("button", { name: "Approve" }).click();
-	await expect(wallApproval.getByRole("button", { name: "Approve" })).toBeDisabled();
 	const paneHeaders = page.locator(".stream-demo__pane-heading");
 	const [code, rendered] = await paneHeaders.evaluateAll((headers) =>
 		headers.map((header) => header.getBoundingClientRect().top),
@@ -276,13 +272,15 @@ test("catalog filters and links without interactive specimens", async ({ page })
 	await expect(page.getByRole("link", { name: /^WorkflowCard / })).toHaveCount(0);
 	await expect(page.getByRole("link", { name: /^Canvas / })).toBeVisible();
 	await filter.fill("bar");
-	await expect(cards).toHaveCount(2);
+	await expect(page.getByRole("link", { name: /^Sidebar / })).toBeVisible();
 	await expect(page.getByRole("link", { name: /^Toolbar / })).toBeVisible();
 	await page.getByRole("radio", { name: "OpenUI", exact: true }).click();
-	await expect(cards).toHaveCount(2);
-	await expect(page.locator(".component-card__stage[inert]")).toHaveCount(2);
+	await expect(cards.getByText("BarChart", { exact: true })).toBeVisible();
+	await expect(cards.getByText("Bars", { exact: true })).toBeVisible();
+	await expect(cards.locator(".component-card__stage[inert]")).toHaveCount(await cards.count());
 	await filter.fill("no such component");
-	await expect(page.getByRole("status")).toHaveText("No components match your search.");
+	await expect(page.getByRole("status")).toHaveText("0 results");
+	await expect(page.getByRole("main").getByText("No components match your search.")).toBeVisible();
 	await filter.clear();
 	const chart = page.getByRole("link", { name: /^BarChart / });
 	await expect(chart.locator(".ts-bar-chart__tick")).toHaveText(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
@@ -469,4 +467,34 @@ test("catalog sidebar mirrors to the inline-start edge in RTL", async ({ page })
 	expect(Math.round((sidebarBox?.x ?? 0) + (sidebarBox?.width ?? 0))).toBe(1440);
 	expect(Math.round(sidebarBox?.width ?? 0)).toBe(248);
 	await expect(page.locator(".sl-rail")).toHaveCount(0);
+});
+
+test("Petra’s sample refund returns focus on Undo and forgets the decision on reload", async ({ page }) => {
+	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
+	await openPreview(page, enLight);
+	const url = page.url();
+	const sample = page.locator(".wall-approval");
+	for (const [action, result] of [
+		["Approve", "Refund approved"],
+		["Decline", "Refund declined"],
+	] as const) {
+		const button = sample.getByRole("button", { name: action, exact: true });
+		await button.press("Enter");
+		const receipt = sample.getByRole("article", { name: result });
+		await expect(receipt).toBeFocused();
+		await expect(receipt).toContainText("No money moved");
+		await expect(page).toHaveURL(url);
+		await page.keyboard.press("Tab");
+		const undo = receipt.getByRole("button", { name: "Undo" });
+		await expect(undo).toBeFocused();
+		await undo.press("Space");
+		await expect(button).toBeFocused();
+		await expect(receipt).toBeHidden();
+	}
+	await sample.getByRole("button", { name: "Decline" }).click();
+	await page.reload();
+	await expect(sample.getByRole("button", { name: "Decline" })).toBeEnabled();
+	await sample.getByRole("button", { name: "Approve" }).click();
+	await sample.getByRole("link", { name: "See how it works" }).click();
+	await expect(page).toHaveURL(/\/components\/ApprovalCard(?:\?|$)/);
 });

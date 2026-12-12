@@ -5,6 +5,7 @@ import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
 import { builderCopy } from "../../../templates/workflow-builder/copy";
 import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/demo-workflows";
+import { buildCommit } from "../src/build-commit";
 import { catalogGroups, componentDocumentName } from "../src/catalog-groups";
 import { openUIComponents } from "../src/catalog";
 import { partPages } from "../src/chat-parts";
@@ -17,17 +18,22 @@ import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
 import {
 	agentBridgeExample,
 	agentInstallExample,
-	installExample,
+	checkExample,
+	createExample,
+	installCommand,
+	localeExample,
 	nextLayoutExample,
 	nextRouteExample,
 	openuiClientExample,
 	openuiProgramExample,
 	reactExample,
+	runExample,
 	skillInstallExample,
 	styleExample,
 	uiSdkVersion,
 	workerExample,
 } from "../src/get-started-examples";
+import { taskDescription, taskJumps, taskParams, taskText } from "../src/task-index";
 import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
 import { markdownPath } from "../src/markdown-path";
 import { getMascotHeroCopy } from "../src/mascot-hero-copy";
@@ -52,6 +58,16 @@ import {
 } from "../src/template-readme";
 import { foundationMarkdown, mascotMotionMarkdown, mascotStates } from "./foundation-markdown";
 import { blocks, code, fence, heading, item, link } from "./markdown-format";
+
+function jumpSection(area: "components" | "templates", locale: Locale) {
+	const { title, entries } = taskJumps(area, locale);
+	if (!entries.length) return "";
+	return blocks(heading(2, title), entries.map(({ task, label }) => {
+		const params = new URLSearchParams(locale === "ar" ? { locale } : {});
+		for (const [key, value] of Object.entries(taskParams(task))) params.set(key, value);
+		return item(label, `${task.route}?${params}`);
+	}).join("\n"));
+}
 
 const repo = new URL("../../../", import.meta.url);
 const origin = "https://tensquads-ui-preview.mohanadgh.workers.dev";
@@ -121,10 +137,12 @@ function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { 
 	);
 }
 
-function routePages(locale: Locale): RoutePages {
+function routePages(locale: Locale, commit: string): RoutePages {
 	const copy = siteCopy[locale];
 	const design = copy.designSystem;
 	const gettingStarted = copy.getStartedPage;
+	const installExample = installCommand(commit);
+	const fallback = gettingStarted.fallback.replace("<commit-sha>", "`<commit-sha>`");
 	const reference = copy.reference;
 	const mascotHero = getMascotHeroCopy(locale);
 	const guide = design.foundationsIndex.guide;
@@ -196,6 +214,7 @@ function routePages(locale: Locale): RoutePages {
 			blocks(
 				link(builder.workflows, markdownPath("/workflows", locale)),
 				heading(2, builder.guideTitle),
+				builder.guideIntro,
 				builder.steps.map(([step, description, key]) => `- **${step}** · ${description} (${code(key)})`).join("\n"),
 				heading(2, copy.nav.nodes),
 				workflow.document.graph.nodes.map(({ title, meta }) => `- ${title}${meta ? ` · ${meta}` : ""}`).join("\n"),
@@ -238,6 +257,16 @@ function routePages(locale: Locale): RoutePages {
 					home.pillVersion(pkgVersion, totalComponents),
 					heading(2, design.install),
 					fence("sh", installExample),
+					commit ? "" : fallback,
+					heading(2, home.wall.approvalAction),
+					home.wall.approvalContent,
+					home.wall.sample,
+					[
+						home.wall.approved,
+						home.wall.declined,
+						home.wall.undo,
+						link(home.wall.learn, markdownPath("/components/ApprovalCard", locale)),
+					].join(" / "),
 					heading(2, home.statsHeading),
 					[
 						`- **${formatNumber(totalComponents, locale)}** — ${home.stats.components}`,
@@ -305,6 +334,7 @@ function routePages(locale: Locale): RoutePages {
 				componentsLead,
 				blocks(
 					catalogSummary,
+					jumpSection("components", locale),
 					...(Object.keys(catalogGroups) as (keyof typeof catalogGroups)[]).map((group) =>
 						blocks(
 							heading(2, `${design.groups[group]} (${countNumbers.format(catalogGroups[group].length)})`),
@@ -321,17 +351,21 @@ function routePages(locale: Locale): RoutePages {
 				path: `/components/${name}`,
 				title: name,
 				description: design.componentLeads[name],
-				body: componentMarkdown(name),
+				body: blocks(
+					componentMarkdown(name),
+					heading(2, locale === "ar" ? "المهام" : "Tasks"),
+					taskText(`/components/${name}`),
+				),
 			})),
 		"/templates/": [
 			page(
 				"/templates",
 				templateListing.title,
 				templateListing.lead,
-				templateNames.map((name) => {
+				blocks(jumpSection("templates", locale), templateNames.map((name) => {
 					const { title, description } = templates[name][locale];
 					return item(title, markdownPath(`/templates/${name}`, locale), description);
-				}).join("\n"),
+				}).join("\n")),
 			),
 		],
 		"/templates/$name": templateNames.map((name) => {
@@ -344,6 +378,8 @@ function routePages(locale: Locale): RoutePages {
 				localized.title,
 				localized.description,
 				blocks(
+					heading(2, locale === "ar" ? "المهام" : "Tasks"),
+					taskText(`/${path}`),
 					heading(2, templateListing.whenTitle),
 					templateListing.whenLead(localized.title),
 					heading(3, templateListing.useTitle),
@@ -360,14 +396,36 @@ function routePages(locale: Locale): RoutePages {
 				gettingStarted.title,
 				gettingStarted.intro,
 				blocks(
+					gettingStarted.prerequisites,
+					heading(2, gettingStarted.newApp),
+					gettingStarted.newLead,
+					fence("sh", createExample),
+					heading(2, gettingStarted.existingApp),
+					gettingStarted.existingLead,
+					fence("sh", checkExample),
 					heading(2, gettingStarted.installTitle),
-					gettingStarted.installLead,
+					commit ? gettingStarted.installLead : fallback,
 					fence("sh", installExample),
 					gettingStarted.installNote,
+					gettingStarted.pnpmNote,
 					heading(2, gettingStarted.stylesTitle),
 					gettingStarted.stylesLead,
+					`**${gettingStarted.newApp}** — ${gettingStarted.starterStyles}`,
+					`**${gettingStarted.existingApp}** — ${gettingStarted.migration}`,
 					fence("css", styleExample),
 					gettingStarted.stylesNote,
+					link(gettingStarted.typography, markdownPath("/foundations/typography", locale)),
+					`**${gettingStarted.localeTitle}**`,
+					gettingStarted.localeLead,
+					fence("html", localeExample),
+					link(gettingStarted.direction, markdownPath("/foundations/guide", locale)),
+					link(gettingStarted.colour, markdownPath("/foundations/colour", locale)),
+					heading(3, gettingStarted.proof),
+					gettingStarted.proofLead,
+					gettingStarted.proofButton,
+					gettingStarted.proofResult,
+					`**${gettingStarted.agentSetup}**`,
+					gettingStarted.agentTask,
 					heading(2, gettingStarted.skillsTitle),
 					gettingStarted.skillsLead,
 					`- ${code(".agents/skills/tensquads-ui/SKILL.md")} — ${gettingStarted.tensquadsSkill}\n- ${code(".agents/skills/ui-sdk/SKILL.md")} — ${gettingStarted.uiSdkSkill}`,
@@ -375,8 +433,11 @@ function routePages(locale: Locale): RoutePages {
 					gettingStarted.skillsNote,
 					link(gettingStarted.llmsLink, `${sourceUrl}/llms.txt`),
 					heading(2, gettingStarted.reactTitle),
-					gettingStarted.reactLead,
+					`**${gettingStarted.newApp}** — ${gettingStarted.newReactLead}`,
+					`**${gettingStarted.existingApp}** — ${gettingStarted.reactLead}`,
 					fence("tsx", reactExample),
+					`**${gettingStarted.newApp}** — ${gettingStarted.runLabel}`,
+					fence("sh", runExample),
 					heading(2, gettingStarted.openuiClientTitle),
 					gettingStarted.openuiClientLead,
 					fence("tsx", openuiClientExample),
@@ -496,6 +557,7 @@ function routePages(locale: Locale): RoutePages {
 				chat.intro,
 				blocks(
 					chat.localOnly,
+					locale === "ar" ? "يتابع الدليل المرقّم الرد الحالي. يوجد زر إعادة العرض في مقدمة الصفحة فقط. اضغط عليه لبدء المحادثة من جديد." : "The numbered guide follows the current reply. The hero contains the only Replay button. Use it to restart the conversation.",
 					`> ${chatFixture.request}`,
 					chatFixture.reply,
 					heading(2, chat.sideHeading),
@@ -513,6 +575,9 @@ function routePages(locale: Locale): RoutePages {
 				blocks(
 					store.demo,
 					admin.storeAgentNote,
+					heading(2, admin.howItWorks),
+					admin.storeLede,
+					admin.storeAccess,
 					stats("home"),
 					heading(2, admin.revenueChartTitle),
 					admin.lastFourteenDays,
@@ -529,6 +594,8 @@ function routePages(locale: Locale): RoutePages {
 				admin.companiesSubtitle,
 				blocks(
 					store.demo,
+					heading(2, admin.howItWorks),
+					admin.adminLede,
 					heading(2, admin.companies),
 					stats("admin"),
 					[item(admin.imagesTitle, "/dashboards/admin?view=images", admin.imagesSubtitle)].join("\n"),
@@ -562,9 +629,9 @@ const groups: PageGroup[] = [
 	},
 ];
 
-export function buildMarkdown() {
+export function buildMarkdown(commit = buildCommit) {
 	const index = documentationIndex();
-	const routes = { en: routePages("en"), ar: routePages("ar") };
+	const routes = { en: routePages("en", commit), ar: routePages("ar", commit) };
 	const routePatterns = groups.flatMap(({ routes }) => routes);
 	for (const [pattern, pages] of Object.entries(routes.en)) {
 		if (!routePatterns.includes(pattern as keyof RoutePages) || !pages.length) {
@@ -588,7 +655,7 @@ export function buildMarkdown() {
 		...index.sections.map(({ title, entries }) =>
 			blocks(
 				heading(2, title),
-				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), entry.description)).join("\n"),
+				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), taskDescription(entry))).join("\n"),
 			),
 		),
 	)}\n`;

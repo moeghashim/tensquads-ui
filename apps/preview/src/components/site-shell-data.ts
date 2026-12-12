@@ -25,17 +25,13 @@ export function getSiteNavLinks(locale: Locale): readonly SiteNavLinkItem[] {
 	];
 }
 
-export type SiteSearchPageItem = {
-	id: string;
-	label: string;
-	path: string;
-};
+export type SiteSearchPageItem = ReturnType<typeof getSiteSearchPages>[number];
 
-export function getSiteSearchPages(locale: Locale): readonly SiteSearchPageItem[] {
+export function getSiteSearchPages(locale: Locale) {
 	const copy = siteCopy[locale];
 	return [
 		{ id: "home", label: locale === "ar" ? "الرئيسية" : "Home", path: "/" },
-		{ id: "get-started", label: locale === "ar" ? "البدء" : "Get started", path: "/get-started" },
+		{ id: "get-started", label: copy.getStartedPage.title, path: "/get-started" },
 		{ id: "foundations", label: copy.designSystem.foundations, path: "/foundations" },
 		{ id: "components", label: copy.nav.components, path: "/components" },
 		{ id: "templates", label: templateCopy[locale].title, path: "/templates" },
@@ -47,7 +43,7 @@ export function getSiteSearchPages(locale: Locale): readonly SiteSearchPageItem[
 			label: locale === "ar" ? "لوحة صاحب المتجر" : "Store owner dashboard",
 			path: "/dashboards/home",
 		},
-	];
+	] as const;
 }
 
 export function getSiteSearchGroupLabels(locale: Locale) {
@@ -65,16 +61,14 @@ export function getSiteSearchLabels(locale: Locale) {
 	return locale === "ar"
 		? {
 				title: "البحث",
-				placeholder: "ابحث في الصفحات والمكوّنات…",
-				empty: "لا توجد نتائج",
+				placeholder: "بحث باسم أو مهمة…",
 				navigate: "تنقّل",
 				select: "اختيار",
 				close: "إغلاق",
 			}
 		: {
 				title: "Search",
-				placeholder: "Search pages and components…",
-				empty: "No matches",
+				placeholder: "Search by name or task…",
 				navigate: "navigate",
 				select: "select",
 				close: "close",

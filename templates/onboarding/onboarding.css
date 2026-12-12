@@ -489,6 +489,16 @@
 	margin-block-end: var(--ts-space-5);
 }
 
+.ob-research-stats .ts-stat-tile__foot {
+	white-space: normal;
+}
+
+@media (min-width: 48rem) {
+	.ob-research-stats {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
 .ob-filter-bar {
 	display: flex;
 	align-items: center;

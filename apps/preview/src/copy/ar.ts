@@ -405,21 +405,47 @@ const ar = {
 	back: "العودة إلى الرئيسية",
 	getStartedTitle: "البدء",
 	getStartedPage: {
-		eyebrow: "لوكلاء البرمجة",
-		title: "عقد الواجهة لوكلاء البرمجة",
-		intro: "يتطلب إعداد المكتبة تثبيت المكوّنات المشتركة وإضافة أنماطها وإتاحة مهارات المشروع وفهرس المكوّنات لوكيل البرمجة.",
+		eyebrow: "React 19.2+",
+		title: "البدء",
+		intro: "إعداد التطبيق ثم تجربة زر باستخدام لوحة المفاتيح.",
+		pathLabel: "إعداد التطبيق",
+		newApp: "تطبيق جديد",
+		existingApp: "تطبيق قائم",
+		newLead: "إنشاء تطبيق React باستخدام Vite وTypeScript، ثم تنفيذ بقية الأوامر في مجلد my-app.",
+		existingLead: "التحقق من الإصدارات في مجلد المشروع وتحديث React وReact DOM معًا عند الحاجة.",
+		prerequisites:
+			"يتطلب الإعداد Node 20.20 أو أحدث، وReact وReact DOM بالإصدار 19.2 أو أحدث ضمن سلسلة 19.x. ويتطلب App Router إصدار Next.js 16 أو أحدث.",
+		createLabel: "إنشاء المشروع",
+		checkLabel: "التحقق من الاعتمادات",
 		installTitle: "التثبيت من إصدار محدد",
-		installLead:
-			"يضمن تثبيت الاعتماد على إيداع من الفرع main استخدام إصدار المكتبة نفسه في كل عملية تثبيت. ويُستبدل <commit-sha> بمعرّف ذلك الإيداع.",
+		installLead: "يثبّت هذا الأمر الإصدار نفسه المستخدم في هذا الموقع.",
+		fallback: "قبل تنفيذ الأمر، يجب استبدال <commit-sha> بمعرّف SHA الكامل لأحد الإيداعات في الفرع main.",
 		installCodeLabel: "أمر التثبيت",
-		installNote:
-			"تعمل التطبيقات المستهلكة على Node 20.20 أو أحدث (تطوير هذا المستودع يستخدم Node 26) مع React وReact DOM 19 كاعتمادات نظيرة. تُبنى ملفات الحزمة أثناء التثبيت من git، ويتطلب ذلك Node 20.20 أو أحدث.",
+		installNote: "تُبنى الحزمة أثناء التثبيت من Git. تحذير npm 11 بشأن نصوص التثبيت التي لم تُراجع هو للإحاطة فقط.",
+		pnpmNote:
+			"إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.",
 		stylesTitle: "تحميل الأنماط",
-		stylesLead:
-			"تُضاف الشيفرة إلى ملف الأنماط العام في التطبيق، مع استيراد layer.css أولاً (قبل tailwindcss عند استخدامه) ثم الخطوط والرموز وأنماط المكوّنات وملف base.css للإعدادات الافتراضية للمستند.",
+		stylesLead: "يأتي استيراد layer.css أولًا في ملف الأنماط العام، قبل Tailwind عند استخدامه.",
+		starterStyles: "تحل هذه الاستيرادات محل الأنماط الأولية في src/index.css، ويُحذف استيراد App.css من src/App.tsx.",
+		migration:
+			"يحل استيراد layer.css محل السطر القديم @layer ui-sdk, tensquads;‎. يمكن الاستغناء عن base.css فقط إذا كان التطبيق يحدّد أنماط المستند الافتراضية.",
 		stylesCodeLabel: "ملف الأنماط العام",
 		stylesNote:
-			"يستضيف fonts.css خطوط IBM Plex Sans وIBM Plex Sans Arabic وJetBrains Mono محلياً. يُحدّد lang وdir على عنصر html، وتضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme إلى light أو dark على html واحذف themeInitScript وThemeToggle.",
+			"يحمّل fonts.css خطوط IBM Plex Sans وIBM Plex Sans Arabic وJetBrains Mono. ويضيف base.css إطار التركيز عند التنقل بلوحة المفاتيح.",
+		localeTitle: "اللغة والمظهر",
+		localeLead:
+			"يكفي أحد الوسمين لبدء المستند. تُحدَّد اللغة والاتجاه عبر lang وdir على عنصر html. يقبل data-theme القيمة light أو dark، وعند حذفه يتبع المظهر إعدادات النظام.",
+		typography: "الخطوط",
+		colour: "الألوان",
+		direction: "اتجاه الكتابة",
+		proof: "اختبار لوحة المفاتيح",
+		proofLead: "يُظهر الانتقال إلى الزر بمفتاح Tab إطار التركيز. للتجربة، يكفي الضغط على Enter أو مفتاح المسافة.",
+		proofButton: "تجربة الزر",
+		proofResult: "تم تفعيل الزر",
+		agentSetup: "تعليمات الإعداد لوكيل البرمجة",
+		agentLeadIn: "نسخ خطوات إعداد التطبيق المحدّد، بما فيها الأنماط ومهارات الوكيل.",
+		agentTask:
+			"تبدأ المراجعة بملف DESIGN.md ثم القوالب ثم llms.txt ومهارة tensquads-ui. يُستورد Button من ‎@tensquads/ui/react ويُختبر إطار التركيز بمفتاح Tab.",
 		skillsTitle: "تثبيت مهارات الوكيل",
 		skillsLead: "توجد المهارتان في المستودع ضمن .agents/skills. وتبني مهارة tensquads-ui على مهارة UI SDK.",
 		tensquadsSkill: "إرشادات استخدام المكتبة واختيار المكوّنات وOpenUI.",
@@ -430,7 +456,8 @@ const ar = {
 		llmsLink: "قراءة فهرس المكوّنات في llms.txt",
 		reactTitle: "استخدام المكوّنات في React",
 		reactLead: "استورد المكوّنات من مدخل React العام وركّبها في الشاشة.",
-		reactCodeLabel: "ProfileForm.tsx",
+		newReactLead: "استبدل محتوى src/App.tsx بهذا النموذج.",
+		runLabel: "شغّل تطبيق Vite",
 		openuiClientTitle: "عرض الواجهة المتدفقة",
 		openuiClientLead:
 			"اعرض تدفق OpenUI Lang مستقل عبر TensquadsRenderer من @tensquads/ui/openui، أو اعرض ردود المحادثة التي تجمع Markdown وكتل openui عبر ChatReply وuseChat من @tensquads/ui/react.",
@@ -450,7 +477,7 @@ const ar = {
 			"تقبل buildSystemPrompt الخيارات locale وmode (ui أو chat) وlibrary وpersona وextra (استخدم extra لتوجيه النموذج نحو مكوّنات مسمّاة). يُخزّن ANTHROPIC_API_KEY كسرّ في Worker وتبقى بيانات الاعتماد خارج شيفرة المتصفح.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"ثبّت الإصدار المحدد، واستورد ملفات الأنماط الأربعة في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
+			"ثبّت الإصدار المحدد، واستورد ملفات الأنماط الخمسة الواردة في «تحميل الأنماط» في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:

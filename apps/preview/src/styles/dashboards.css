@@ -44,7 +44,12 @@
 		line-height: var(--ts-text-sm-line-height);
 	}
 
-	.sl-demo-intro__copy .dashboard-agent-note {
+	.dashboard-notes summary {
+		inline-size: fit-content;
+		cursor: pointer;
+		color: var(--ts-text-emphasis);
+		padding-block: var(--ts-space-1);
+		font-weight: 500;
 		font-size: var(--ts-text-xs-font-size);
 		line-height: var(--ts-text-xs-line-height);
 	}

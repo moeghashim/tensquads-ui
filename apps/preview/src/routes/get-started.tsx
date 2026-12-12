@@ -1,5 +1,12 @@
-import { createFileRoute, useRouterState } from "@tanstack/react-router";
-import { CopyButton } from "@tensquads/ui/react";
+import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
+import {
+	Button,
+	CopyButton,
+	SegmentedControl,
+	SegmentedControlIndicator,
+	SegmentedControlItem,
+} from "@tensquads/ui/react";
+import { useState } from "react";
 import { DocsLayout } from "../components/docs-layout";
 import {
 	DocsArticleRail,
@@ -12,12 +19,17 @@ import { siteCopy } from "../copy";
 import {
 	agentBridgeExample,
 	agentInstallExample,
+	checkExample,
+	createExample,
 	installExample,
+	localeExample,
 	nextLayoutExample,
 	nextRouteExample,
 	openuiClientExample,
 	openuiProgramExample,
 	reactExample,
+	revision,
+	runExample,
 	skillInstallExample,
 	styleExample,
 	uiSdkVersion,
@@ -31,8 +43,16 @@ function GetStartedPage() {
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale].getStartedPage;
+	const [existing, setExisting] = useState(false);
+	const [activated, setActivated] = useState(false);
+	const pathTitle = existing ? copy.existingApp : copy.newApp;
+	const pathLead = existing ? copy.existingLead : copy.newLead;
+	const pathCode = existing ? checkExample : createExample;
+	const reactLead = existing ? copy.reactLead : copy.newReactLead;
+	const installLead = revision ? copy.installLead : copy.fallback;
 	const toc = [
-		{ id: "install-heading", label: copy.installTitle, active: true },
+		{ id: "project-heading", label: pathTitle, active: true },
+		{ id: "install-heading", label: copy.installTitle },
 		{ id: "styles-heading", label: copy.stylesTitle },
 		{ id: "skills-heading", label: copy.skillsTitle },
 		{ id: "react-heading", label: copy.reactTitle },
@@ -41,12 +61,27 @@ function GetStartedPage() {
 		{ id: "nextjs-heading", label: copy.nextjsTitle },
 		{ id: "agent-heading", label: copy.agentTitle },
 	];
-	const askLead =
-		locale === "ar"
-			? "انسخ هذا الأمر لوكيل البرمجة لتثبيت @tensquads/ui واستيراد الأنماط والمهارات."
-			: "Paste this prompt into your coding agent to install @tensquads/ui, styles and agent skills.";
-	const prompt =
-		"Set up @tensquads/ui following /get-started: install from the pinned commit, import layer.css first, then fonts.css, tokens.css, styles.css and base.css, and read DESIGN.md and llms.txt.";
+	const prompt = [
+		copy.prerequisites,
+		pathLead,
+		pathCode,
+		installLead,
+		installExample,
+		copy.installNote,
+		copy.pnpmNote,
+		copy.stylesLead,
+		existing ? copy.migration : copy.starterStyles,
+		styleExample,
+		copy.localeLead,
+		localeExample,
+		skillInstallExample,
+		reactLead,
+		reactExample,
+		...(existing ? [] : [copy.runLabel, runExample]),
+		copy.agentTask,
+	]
+		.filter(Boolean)
+		.join("\n\n");
 
 	return (
 		<DocsLayout
@@ -54,48 +89,69 @@ function GetStartedPage() {
 			railLabel={docsRailLabel(locale)}
 			mainClassName="docs-main get-started-page"
 			sidebar={<SiblingAreasSidebar locale={locale} search={search} active="get-started" />}
-			rail={<DocsArticleRail locale={locale} toc={toc} askLead={askLead} prompt={prompt} />}
+			rail={<DocsArticleRail locale={locale} toc={toc} askLead={copy.agentLeadIn} prompt={prompt} />}
 		>
 			<DocsPageHeader locale={locale} eyebrow={copy.eyebrow} title={copy.title} lead={copy.intro} toc={toc} />
 
-			<section className="get-started-section" aria-labelledby="install-heading">
-				<div className="get-started-section__heading">
-					<span className="get-started-step" aria-hidden="true">
-						01
-					</span>
-					<div>
-						<h2 id="install-heading">{copy.installTitle}</h2>
-						<p>{copy.installLead}</p>
-					</div>
-				</div>
-				<CopyableCode code={installExample} label={copy.installCodeLabel} copy={copy} />
-				<p className="get-started-note">{copy.installNote}</p>
+			<SegmentedControl
+				className="setup-path"
+				aria-label={copy.pathLabel}
+				value={existing ? "existing" : "new"}
+				onValueChange={(value) => setExisting(value === "existing")}
+			>
+				<SegmentedControlIndicator />
+				<SegmentedControlItem value="new">{copy.newApp}</SegmentedControlItem>
+				<SegmentedControlItem value="existing">{copy.existingApp}</SegmentedControlItem>
+			</SegmentedControl>
+			<details className="setup-agent">
+				<summary>{copy.agentSetup}</summary>
+				<CopyableCode code={prompt} label={`${pathTitle} — ${copy.agentSetup}`} copy={copy} wrap />
+			</details>
+			<section className="get-started-section" aria-labelledby="project-heading">
+				<StepHeading step={1} id="project-heading" title={pathTitle} lead={`${copy.prerequisites} ${pathLead}`} />
+				<CopyableCode code={pathCode} label={existing ? copy.checkLabel : copy.createLabel} copy={copy} />
 			</section>
-
+			<section className="get-started-section" aria-labelledby="install-heading">
+				<StepHeading step={2} id="install-heading" title={copy.installTitle} lead={installLead} />
+				<CopyableCode code={installExample} label={copy.installCodeLabel} copy={copy} wrap />
+				<p className="get-started-note">{copy.installNote}</p>
+				<p className="get-started-note">{copy.pnpmNote}</p>
+			</section>
 			<section className="get-started-section" aria-labelledby="styles-heading">
-				<div className="get-started-section__heading">
-					<span className="get-started-step" aria-hidden="true">
-						02
-					</span>
-					<div>
-						<h2 id="styles-heading">{copy.stylesTitle}</h2>
-						<p>{copy.stylesLead}</p>
+				<StepHeading step={3} id="styles-heading" title={copy.stylesTitle} lead={copy.stylesLead} />
+				<p className="get-started-note">{existing ? copy.migration : copy.starterStyles}</p>
+				<div className="setup-grid">
+					<div className="setup-rules">
+						<CopyableCode code={styleExample} label={copy.stylesCodeLabel} copy={copy} />
+						<p className="get-started-note">
+							{copy.stylesNote}{" "}
+							<Link to="/foundations/$name" params={{ name: "typography" }} search={search}>
+								{copy.typography}
+							</Link>
+						</p>
+						<CopyableCode code={localeExample} label={copy.localeTitle} copy={copy} />
+						<p className="get-started-note">
+							{copy.localeLead}{" "}
+							<Link to="/foundations/guide" search={search}>
+								{copy.direction}
+							</Link>
+							{" / "}
+							<Link to="/foundations/$name" params={{ name: "colour" }} search={search}>
+								{copy.colour}
+							</Link>
+						</p>
+					</div>
+					<div className="setup-proof ts-card">
+						<h3>{copy.proof}</h3>
+						<p className="get-started-note">{copy.proofLead}</p>
+						<Button onClick={() => setActivated(true)}>{copy.proofButton}</Button>
+						<span role="status">{activated && copy.proofResult}</span>
 					</div>
 				</div>
-				<CopyableCode code={styleExample} label={copy.stylesCodeLabel} copy={copy} />
-				<p className="get-started-note">{copy.stylesNote}</p>
 			</section>
 
 			<section className="get-started-section" aria-labelledby="skills-heading">
-				<div className="get-started-section__heading">
-					<span className="get-started-step" aria-hidden="true">
-						03
-					</span>
-					<div>
-						<h2 id="skills-heading">{copy.skillsTitle}</h2>
-						<p>{copy.skillsLead}</p>
-					</div>
-				</div>
+				<StepHeading step={4} id="skills-heading" title={copy.skillsTitle} lead={copy.skillsLead} />
 				<ul className="get-started-list">
 					<li>
 						<code>.agents/skills/tensquads-ui/SKILL.md</code>
@@ -116,28 +172,18 @@ function GetStartedPage() {
 			</section>
 
 			<section className="get-started-section" aria-labelledby="react-heading">
-				<div className="get-started-section__heading">
-					<span className="get-started-step" aria-hidden="true">
-						04
-					</span>
-					<div>
-						<h2 id="react-heading">{copy.reactTitle}</h2>
-						<p>{copy.reactLead}</p>
-					</div>
-				</div>
-				<CopyableCode code={reactExample} label={copy.reactCodeLabel} copy={copy} language="tsx" />
+				<StepHeading step={5} id="react-heading" title={copy.reactTitle} lead={reactLead} />
+				<CopyableCode code={reactExample} label="App.tsx" copy={copy} language="tsx" />
+				{!existing && <CopyableCode code={runExample} label={copy.runLabel} copy={copy} language="sh" />}
 			</section>
 
 			<section className="get-started-section" aria-labelledby="openui-client-heading">
-				<div className="get-started-section__heading">
-					<span className="get-started-step" aria-hidden="true">
-						05
-					</span>
-					<div>
-						<h2 id="openui-client-heading">{copy.openuiClientTitle}</h2>
-						<p>{copy.openuiClientLead}</p>
-					</div>
-				</div>
+				<StepHeading
+					step={6}
+					id="openui-client-heading"
+					title={copy.openuiClientTitle}
+					lead={copy.openuiClientLead}
+				/>
 				<CopyableCode code={openuiClientExample} label={copy.openuiClientCodeLabel} copy={copy} language="tsx" />
 				<p className="get-started-note">{copy.openuiClientNote}</p>
 				<CopyableCode
@@ -150,30 +196,14 @@ function GetStartedPage() {
 			</section>
 
 			<section className="get-started-section" aria-labelledby="server-heading">
-				<div className="get-started-section__heading">
-					<span className="get-started-step" aria-hidden="true">
-						06
-					</span>
-					<div>
-						<h2 id="server-heading">{copy.serverTitle}</h2>
-						<p>{copy.serverLead}</p>
-					</div>
-				</div>
+				<StepHeading step={7} id="server-heading" title={copy.serverTitle} lead={copy.serverLead} />
 				<CopyableCode code={workerExample} label={copy.workerCodeLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.sdkNote}</p>
 				<p className="get-started-note">{copy.serverNote}</p>
 			</section>
 
 			<section className="get-started-section" aria-labelledby="nextjs-heading">
-				<div className="get-started-section__heading">
-					<span className="get-started-step" aria-hidden="true">
-						07
-					</span>
-					<div>
-						<h2 id="nextjs-heading">{copy.nextjsTitle}</h2>
-						<p>{copy.nextjsLead}</p>
-					</div>
-				</div>
+				<StepHeading step={8} id="nextjs-heading" title={copy.nextjsTitle} lead={copy.nextjsLead} />
 				<CopyableCode code={nextLayoutExample} label={copy.nextLayoutLabel} copy={copy} language="tsx" />
 				<CopyableCode code={nextRouteExample} label={copy.nextRouteLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.nextjsBoundariesNote}</p>
@@ -181,15 +211,7 @@ function GetStartedPage() {
 			</section>
 
 			<section className="get-started-section" aria-labelledby="agent-heading">
-				<div className="get-started-section__heading">
-					<span className="get-started-step" aria-hidden="true">
-						08
-					</span>
-					<div>
-						<h2 id="agent-heading">{copy.agentTitle}</h2>
-						<p>{copy.agentLead(uiSdkVersion)}</p>
-					</div>
-				</div>
+				<StepHeading step={9} id="agent-heading" title={copy.agentTitle} lead={copy.agentLead(uiSdkVersion)} />
 				<CopyableCode code={agentInstallExample} label={copy.agentInstallLabel} copy={copy} language="sh" />
 				<CopyableCode code={agentBridgeExample} label={copy.agentBridgeLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.agentConfirmNote}</p>
@@ -227,6 +249,20 @@ function GetStartedPage() {
 	);
 }
 
+function StepHeading({ step, id, title, lead }: { step: number; id: string; title: string; lead: string }) {
+	return (
+		<div className="get-started-section__heading">
+			<span className="get-started-step" aria-hidden="true">
+				{String(step).padStart(2, "0")}
+			</span>
+			<div>
+				<h2 id={id}>{title}</h2>
+				<p>{lead}</p>
+			</div>
+		</div>
+	);
+}
+
 type CopyLabels = { copy: string; copied: string; copyFailed: string };
 
 function CopyableCode({
@@ -234,11 +270,13 @@ function CopyableCode({
 	label,
 	copy,
 	language,
+	wrap,
 }: {
 	code: string;
 	label: string;
 	copy: CopyLabels;
 	language?: string;
+	wrap?: boolean;
 }) {
 	return (
 		<div className="get-started-code">
@@ -253,7 +291,7 @@ function CopyableCode({
 			</div>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll long code samples. */}
 			<section aria-label={label} className="get-started-code__scroll" dir="ltr" tabIndex={0}>
-				<pre dir="ltr">
+				<pre dir={wrap ? "auto" : "ltr"} data-wrap={wrap || undefined}>
 					<code className={language ? `language-${language}` : undefined}>{code}</code>
 				</pre>
 			</section>

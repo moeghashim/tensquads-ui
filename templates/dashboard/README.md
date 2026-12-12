@@ -23,6 +23,8 @@ Copy `templates/dashboard/` into your app. For a complete workspace page inside 
 
 Omit `../app-shell/app-shell.css` if you mount `Dashboard` inside your own shell.
 
+The store and admin demos put implementation notes in a closed **How it works** disclosure. Keep the store approval restriction visible outside it. An assistant cannot approve money without the owner.
+
 Follow the [agent bridge dependency setup](../../README.md#agent-ready-screens). Call `useDashboardAgentTools()` from `./agent` in your dashboard page to register WebMCP tools on mount and remove them on unmount. `Dashboard` does not call this hook itself. Browsers without `document.modelContext` see no change. Steps marked with `data-agent-confirm` (such as money approvals) are refused by `allow: (step) => !step.confirm`.
 
 ## Data

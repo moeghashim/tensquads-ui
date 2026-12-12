@@ -27,7 +27,7 @@ import { getPreviewState, type Theme } from "../state";
 
 type PartId = keyof typeof partPages;
 type ActivationSource = "hover" | "focus";
-type PartActivation = { partId: PartId; sequence: number };
+type PartActivation = { partId: PartId; sequence: number; pin?: HTMLButtonElement };
 type DemoStep = { agent: "pisa" | "angkor" | "petra"; responseId: string; seconds: number };
 type ChatFixture = {
 	request: string;
@@ -119,13 +119,21 @@ function ChatExperience({
 	const activePart = lockedPart ?? latestPart?.partId ?? null;
 	const resolvedTheme = theme === "system" ? systemTheme : theme;
 
-	const activateTransient = useCallback((partId: PartId, source: ActivationSource) => {
+	const activateTransient = useCallback((partId: PartId, source: ActivationSource, pin?: HTMLButtonElement) => {
 		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
-		setPart({ partId, sequence: ++activationSequence.current });
+		setPart({ partId, pin, sequence: ++activationSequence.current });
 	}, []);
 	const clearTransient = useCallback((partId: PartId, source: ActivationSource) => {
 		const setPart = source === "hover" ? setHoveredPart : setFocusedPart;
 		setPart((current) => (current?.partId === partId ? null : current));
+	}, []);
+
+	const pinRef = useCallback((pin: HTMLButtonElement | null) => {
+		if (!pin) return;
+		return () => {
+			setHoveredPart((current) => (current?.pin === pin ? null : current));
+			setFocusedPart((current) => (current?.pin === pin ? null : current));
+		};
 	}, []);
 
 	const changeSetting = (key: "locale" | "theme", value: string) => {
@@ -180,6 +188,15 @@ function ChatExperience({
 	const firstReply = chat.turns[1];
 	const plan = firstReply?.role === "assistant" && firstReply.content ? splitScriptedPlan(firstReply.content) : null;
 
+	const reply = chat.turns.filter((turn) => turn.role === "assistant" && turn.content).at(-1);
+	const currentPart: PartId = waiting
+		? "steps"
+		: !reply
+			? "composer"
+			: reply === firstReply && plan?.stream
+				? "plan"
+				: "reply";
+	const guidePart = activePart ?? currentPart;
 	const renderPin = (partId: PartId, className?: string) => {
 		const num = formatNumber(partNumbers[partId], locale);
 		const title = copy.parts[partId].title;
@@ -189,14 +206,15 @@ function ChatExperience({
 			<button
 				type="button"
 				className={className ? `chat-pin ${className}` : "chat-pin"}
+				ref={pinRef}
 				data-pin={partId}
 				data-active={isActive ? "true" : undefined}
 				aria-label={label}
 				aria-pressed={lockedPart === partId}
 				title={title}
-				onMouseEnter={() => activateTransient(partId, "hover")}
+				onMouseEnter={(event) => activateTransient(partId, "hover", event.currentTarget)}
 				onMouseLeave={() => clearTransient(partId, "hover")}
-				onFocus={() => activateTransient(partId, "focus")}
+				onFocus={(event) => activateTransient(partId, "focus", event.currentTarget)}
 				onBlur={() => clearTransient(partId, "focus")}
 				onClick={(event) => {
 					event.stopPropagation();
@@ -270,7 +288,8 @@ function ChatExperience({
 			<MobileGuideBar
 				locale={locale}
 				search={search}
-				activePart={activePart}
+				currentPart={currentPart}
+				activePart={guidePart}
 				lockedPart={lockedPart}
 				onActivatePart={activateTransient}
 				onClearPart={clearTransient}
@@ -289,10 +308,6 @@ function ChatExperience({
 							<small>{copy.leadRole}</small>
 						</div>
 						<span className="chat-demo__scripted">{copy.scripted}</span>
-						<Button variant="soft" size="sm" pill onClick={replay}>
-							<ReplayIcon />
-							{copy.newChat}
-						</Button>
 					</header>
 					<ChatLog>
 						{chat.turns.map((turn, position) => {
@@ -308,26 +323,29 @@ function ChatExperience({
 							if (turn.role === "user") {
 								return <ChatUserMessage key={turnId}>{turn.content}</ChatUserMessage>;
 							}
+							if (!turn.content) return null;
+							const isReplyTarget = turn === reply;
 							if (position === 1) {
 								return (
 									<ChatAssistantMessage
 										key={turnId}
 										className="chat-demo__turn chat-demo__turn--opening chat-annotated"
-										data-part-target="reply"
-										data-highlighted={activePart === "reply" ? "true" : undefined}
+										data-part-target={isReplyTarget ? "reply" : undefined}
+										data-highlighted={isReplyTarget && activePart === "reply" ? "true" : undefined}
 									>
 										<div className="chat-demo__turn-rail">
 											<span className="chat-demo__turn-avatar" aria-hidden="true">
 												<Squadmate agent="petra" state="idle" size={30} locale={locale} />
 											</span>
-											{renderPin("reply", "chat-pin--inline")}
+											{isReplyTarget && renderPin("reply", "chat-pin--inline")}
 										</div>
 										<div className="chat-demo__turn-body">
 											<RoutedSteps
 												steps={fixture.steps}
 												locale={locale}
-												highlighted={activePart === "steps"}
-												pin={renderPin("steps")}
+												isTarget={!waiting}
+												highlighted={!waiting && activePart === "steps"}
+												pin={!waiting && renderPin("steps")}
 											/>
 											{plan && (
 												<ChatReply
@@ -368,12 +386,19 @@ function ChatExperience({
 									</ChatAssistantMessage>
 								);
 							}
-							if (!turn.content) return null;
 							return (
-								<div className="chat-demo__turn" key={turnId}>
-									<span className="chat-demo__turn-avatar" aria-hidden="true">
-										<Squadmate agent="petra" state="done" size={30} locale={locale} />
-									</span>
+								<div
+									className="chat-demo__turn chat-annotated"
+									key={turnId}
+									data-part-target={isReplyTarget ? "reply" : undefined}
+									data-highlighted={isReplyTarget && activePart === "reply" ? "true" : undefined}
+								>
+									<div className="chat-demo__turn-rail">
+										<span className="chat-demo__turn-avatar" aria-hidden="true">
+											<Squadmate agent="petra" state="done" size={30} locale={locale} />
+										</span>
+										{isReplyTarget && renderPin("reply", "chat-pin--inline")}
+									</div>
 									{turn.content === fixture.freeReply ? (
 										<OwnerMessageView
 											locale={locale}
@@ -399,10 +424,17 @@ function ChatExperience({
 							);
 						})}
 						{waiting && (
-							<ChatWorking
-								locale={locale}
-								glyph={<Squadmate agent="petra" state="planning" size={24} locale={locale} animated />}
-							/>
+							<div
+								className="chat-annotated"
+								data-part-target="steps"
+								data-highlighted={activePart === "steps" ? "true" : undefined}
+							>
+								<ChatWorking
+									locale={locale}
+									glyph={<Squadmate agent="petra" state="planning" size={24} locale={locale} animated />}
+								/>
+								{renderPin("steps")}
+							</div>
 						)}
 						{chat.error && (
 							<ChatError locale={locale} onRetry={() => void chat.retry()}>
@@ -448,7 +480,8 @@ function ChatExperience({
 					locale={locale}
 					search={search}
 					direction={direction}
-					activePart={activePart}
+					currentPart={currentPart}
+					activePart={guidePart}
 					onActivatePart={activateTransient}
 					onClearPart={clearTransient}
 				/>
@@ -471,11 +504,13 @@ function splitScriptedPlan(content: string) {
 function RoutedSteps({
 	steps,
 	locale,
+	isTarget,
 	highlighted,
 	pin,
 }: {
 	steps: DemoStep[];
 	locale: Locale;
+	isTarget: boolean;
 	highlighted: boolean;
 	pin: React.ReactNode;
 }) {
@@ -484,7 +519,7 @@ function RoutedSteps({
 	return (
 		<section
 			className="chat-demo__steps chat-annotated"
-			data-part-target="steps"
+			data-part-target={isTarget ? "steps" : undefined}
 			data-highlighted={highlighted ? "true" : undefined}
 			aria-label={copy.workSteps}
 		>
@@ -515,6 +550,7 @@ function RoutedSteps({
 function MobileGuideBar({
 	locale,
 	search,
+	currentPart,
 	activePart,
 	lockedPart,
 	onActivatePart,
@@ -524,7 +560,8 @@ function MobileGuideBar({
 }: {
 	locale: Locale;
 	search: Record<string, unknown>;
-	activePart: PartId | null;
+	currentPart: PartId;
+	activePart: PartId;
 	lockedPart: PartId | null;
 	onActivatePart: (partId: PartId, source: ActivationSource) => void;
 	onClearPart: (partId: PartId, source: ActivationSource) => void;
@@ -544,6 +581,7 @@ function MobileGuideBar({
 								type="button"
 								className="chat-guide-chip"
 								data-guide-chip={id}
+								aria-current={currentPart === id ? "step" : undefined}
 								data-active={isActive ? "true" : undefined}
 								aria-pressed={lockedPart === id}
 								onPointerEnter={() => onActivatePart(id, "hover")}
@@ -605,6 +643,7 @@ function ChatGuide({
 	locale,
 	search,
 	direction,
+	currentPart,
 	activePart,
 	onActivatePart,
 	onClearPart,
@@ -612,7 +651,8 @@ function ChatGuide({
 	locale: Locale;
 	search: Record<string, unknown>;
 	direction: Direction;
-	activePart: PartId | null;
+	currentPart: PartId;
+	activePart: PartId;
 	onActivatePart: (partId: PartId, source: ActivationSource) => void;
 	onClearPart: (partId: PartId, source: ActivationSource) => void;
 }) {
@@ -629,6 +669,7 @@ function ChatGuide({
 						key={id}
 						className="chat-guide__item"
 						data-part={id}
+						aria-current={currentPart === id ? "step" : undefined}
 						data-active={activePart === id ? "true" : undefined}
 						onMouseEnter={() => onActivatePart(id, "hover")}
 						onMouseLeave={() => onClearPart(id, "hover")}

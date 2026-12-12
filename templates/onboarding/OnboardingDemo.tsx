@@ -358,6 +358,7 @@ export function OnboardingDemo({
 							<>
 								<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
 								<MenuKiosk
+									initialConfirmed={stage === "launch"}
 									menu={path}
 									locale={locale}
 									onCheckout={() => {

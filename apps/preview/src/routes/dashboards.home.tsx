@@ -122,8 +122,12 @@ function StoreDashboard() {
 			<header className="sl-demo-intro">
 				<div className="sl-demo-intro__copy">
 					<h1>{c.storeTitle}</h1>
-					<p>{c.storeLede}</p>
-					<p className="dashboard-agent-note">{c.storeAgentNote}</p>
+					<p>{c.storeAgentNote}</p>
+					<details className="dashboard-notes">
+						<summary>{c.howItWorks}</summary>
+						<p>{c.storeLede}</p>
+						<p>{c.storeAccess}</p>
+					</details>
 				</div>
 				<div className="sl-demo-intro__actions">
 					<Button variant="soft" size="sm" pill render={<Link to="/dashboards/admin" search={search} />}>

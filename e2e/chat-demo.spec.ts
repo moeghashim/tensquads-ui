@@ -75,13 +75,64 @@ test("chat replay stays in its reserved panel and typed messages get the local s
 	await openPreview(page, enState, "/chat");
 	const surface = page.locator(".chat-demo__surface");
 	const initialBounds = await surface.boundingBox();
-	await page.locator(".chat-demo__header").getByRole("button", { name: "Replay", exact: true }).click();
+	const replay = page.getByRole("button", { name: "Replay", exact: true });
+	await expect(replay).toHaveCount(1);
+	await replay.click();
 	await expect(page.getByRole("button", { name: "Approve plan" })).toBeVisible();
 	expect(await surface.boundingBox()).toMatchObject({ height: initialBounds?.height });
+	const current = page.locator('.chat-guide [aria-current="step"]');
+	await expect(current).toHaveAttribute("data-part", "plan");
 	const message = page.getByRole("textbox", { name: "Try a message" });
 	await message.fill("Can you connect inventory?");
 	await page.getByRole("button", { name: "Send", exact: true }).click();
 	await expect(page.locator(".ts-chat__log").getByText(enState.freeReply)).toBeVisible();
+	await expect(current).toHaveAttribute("data-part", "reply");
+	await expect(page.locator('[data-part-target="reply"]')).toContainText(enState.freeReply);
+});
+
+test("stopping chat keeps the guide on rendered content", async ({ page }) => {
+	await openPreview(page, enState, "/chat");
+	const approve = page.getByRole("button", { name: "Approve plan" });
+	await expect(approve).toBeVisible();
+	await page.clock.install({ time: new Date("2026-01-01T12:00:00Z") });
+	await page.clock.pauseAt(new Date("2026-01-01T12:01:00Z"));
+	const current = page.locator('.chat-guide [aria-current="step"]');
+	const chip = page.locator('.chat-guide-mobile [aria-current="step"]');
+	const target = page.locator('[data-part-target="reply"]');
+	const stop = page.getByRole("button", { name: "Stop", exact: true });
+	await approve.click();
+	const stepsTarget = page.locator('[data-part-target="steps"]');
+	await expect(stepsTarget).toHaveCount(1);
+	await expect(stepsTarget.getByRole("status")).toHaveText("Working");
+	await expect(current).toHaveAttribute("data-part", "steps");
+	await expect(chip).toHaveAttribute("data-guide-chip", "steps");
+	await stop.click();
+	await expect(stepsTarget).toHaveCount(1);
+	await expect(stepsTarget).toContainText("orders-204");
+	await expect(current).toHaveAttribute("data-part", "plan");
+	await expect(chip).toHaveAttribute("data-guide-chip", "plan");
+	await expect(target).toContainText("Approve plan");
+	await expect(target.locator('[data-pin="reply"]')).toHaveCount(1);
+	await page.getByRole("button", { name: "Replay", exact: true }).click();
+	await stop.click();
+	await expect(target).toHaveCount(0);
+	await expect(current).toHaveAttribute("data-part", "composer");
+	await expect(chip).toHaveAttribute("data-guide-chip", "composer");
+});
+
+test("a removed working pin releases its guide highlight", async ({ page }) => {
+	await openPreview(page, enState, "/chat");
+	const approve = page.getByRole("button", { name: "Approve plan" });
+	await expect(approve).toBeVisible();
+	await page.clock.install({ time: new Date("2026-01-01T12:00:00Z") });
+	await page.clock.pauseAt(new Date("2026-01-01T12:01:00Z"));
+	await approve.click();
+	const pin = page.locator('[data-part-target="steps"] [data-pin="steps"]');
+	await pin.focus();
+	await expect(pin).toBeFocused();
+	await page.clock.runFor(1000);
+	await expect(page.locator('.chat-guide [data-active="true"]')).toHaveAttribute("data-part", "reply");
+	await expect(page.locator('.chat-guide-mobile [data-active="true"]')).toHaveAttribute("data-guide-chip", "reply");
 });
 
 test("chat reduced motion presents the completed fixture", async ({ page }) => {
@@ -164,6 +215,8 @@ test("chat guide and pins link bidirectionally on hover, focus, and keyboard", a
 	await expect(page.locator(".chat-demo__steps")).toHaveAttribute("data-highlighted", "true");
 	await stepsPin.click();
 	await expect(stepsPin).toHaveAttribute("aria-pressed", "true");
+	await expect(guide.locator('[aria-current="step"]')).toHaveAttribute("data-part", "plan");
+	await expect(page.locator('.chat-guide-mobile [aria-current="step"]')).toHaveAttribute("data-guide-chip", "plan");
 	await page.keyboard.press("Escape");
 	await expect(stepsPin).toHaveAttribute("aria-pressed", "false");
 

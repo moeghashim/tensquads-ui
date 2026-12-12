@@ -393,21 +393,49 @@ const en = {
 	back: "Back to home",
 	getStartedTitle: "Get started",
 	getStartedPage: {
-		eyebrow: "For coding agents",
-		title: "Give your agent the UI contract",
-		intro: "Install the shared components, add their styles, and give your coding agent the project skills and component index.",
+		eyebrow: "React 19.2+",
+		title: "Get started",
+		intro: "Set up your app, then test a Button with the keyboard.",
+		pathLabel: "App setup",
+		newApp: "New app",
+		existingApp: "Existing app",
+		newLead: "Create a React app with Vite and TypeScript. Run the remaining commands in my-app.",
+		existingLead: "Check the versions in your project folder. Update React and React DOM together if needed.",
+		prerequisites:
+			"Use Node 20.20 or newer with React and React DOM 19.2 or newer within 19.x. For the App Router, use Next.js 16 or newer.",
+		createLabel: "Create the project",
+		checkLabel: "Check dependencies",
 		installTitle: "Install from a pinned commit",
-		installLead:
-			"Pin the dependency to a commit on main so installs resolve to the same library version. Replace <commit-sha> with that commit.",
+		installLead: "This command installs the same revision as this site.",
+		fallback: "Replace <commit-sha> with the full SHA of a commit on main before running the command.",
 		installCodeLabel: "Install command",
 		installNote:
-			"Consumer apps run on Node 20.20 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies. Git installation builds the package and requires Node 20.20 or newer.",
+			"Git installation builds the package. The npm 11 warning about unreviewed install scripts is informational.",
+		pnpmNote:
+			"If pnpm 10 reports ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED, add the entry that the error suggests (for example, @tensquads/ui) to onlyBuiltDependencies in your app’s pnpm-workspace.yaml. Then retry the install.",
 		stylesTitle: "Load the styles",
-		stylesLead:
-			"Add this to the consumer app's global stylesheet. Import layer.css first (above tailwindcss when used), then fonts, tokens, component styles, and base.css document defaults.",
+		stylesLead: "Import layer.css first in your global stylesheet, above Tailwind if you use it.",
+		starterStyles:
+			"Replace the starter styles in src/index.css with these imports. Remove the App.css import from src/App.tsx.",
+		migration:
+			"Replace the old @layer ui-sdk, tensquads; line with the layer.css import. Keep base.css unless your app supplies its own document defaults.",
 		stylesCodeLabel: "Global stylesheet",
 		stylesNote:
-			"fonts.css self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. Set lang and dir on the html element. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme to light or dark on html and omit themeInitScript and ThemeToggle.",
+			"fonts.css loads IBM Plex Sans, IBM Plex Sans Arabic and JetBrains Mono. base.css includes the keyboard focus ring.",
+		localeTitle: "Language and theme",
+		localeLead:
+			"Choose one opening tag for your document. Set lang and dir on html. Set data-theme to light or dark, or omit it to follow the system.",
+		typography: "Typography",
+		colour: "Colour",
+		direction: "Direction",
+		proof: "Keyboard check",
+		proofLead: "Tab to the button to see the focus ring. Press Enter or Space to try it.",
+		proofButton: "Test button",
+		proofResult: "Button activated",
+		agentSetup: "Setup instructions for your agent",
+		agentLeadIn: "Copy the steps for the selected app, including styles and agent skills.",
+		agentTask:
+			"Read DESIGN.md, browse templates, then read llms.txt and the tensquads-ui skill. Import Button from @tensquads/ui/react. Verify its focus ring with Tab.",
 		skillsTitle: "Install the agent skills",
 		skillsLead:
 			"The repository keeps both skills under .agents/skills. The tensquads-ui skill builds on the UI SDK skill.",
@@ -419,7 +447,8 @@ const en = {
 		llmsLink: "Read the component index in llms.txt",
 		reactTitle: "Use components in React",
 		reactLead: "Import components from the public React entry and compose them in your screen.",
-		reactCodeLabel: "ProfileForm.tsx",
+		newReactLead: "Replace src/App.tsx with this form.",
+		runLabel: "Start the Vite app",
 		openuiClientTitle: "Render streamed UI",
 		openuiClientLead:
 			"Render a standalone OpenUI Lang stream with TensquadsRenderer from @tensquads/ui/openui, or render mixed Markdown and fenced openui chat replies with ChatReply and useChat from @tensquads/ui/react.",
@@ -439,7 +468,7 @@ const en = {
 			"buildSystemPrompt accepts locale, mode (ui or chat), library, persona, and extra (use extra to steer the model toward named components). Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"Install the pinned commit, import the four stylesheets in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
+			"Install the pinned commit, import the five stylesheets from “Load the styles” in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:

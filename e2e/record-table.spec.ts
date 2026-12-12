@@ -382,6 +382,8 @@ test.describe("RecordTable", () => {
 
 		const priceBtn = grid.locator('thead th[data-th="price"] button');
 		const statusTh = grid.locator('thead th[data-th="status"]');
+		await priceBtn.scrollIntoViewIfNeeded();
+		await expect(priceBtn).toBeInViewport();
 		const priceBox = await priceBtn.boundingBox();
 		const statusBox = await statusTh.boundingBox();
 		expect(priceBox).not.toBeNull();

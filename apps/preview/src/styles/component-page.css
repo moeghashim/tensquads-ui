@@ -177,3 +177,103 @@
 		}
 	}
 }
+
+.comp-more-panel nav,
+.guided-example {
+	display: grid;
+	gap: var(--ts-space-3);
+}
+.comp-more-panel nav a {
+	color: var(--ts-text-emphasis);
+	font-size: var(--ts-text-sm-font-size);
+	text-decoration: none;
+}
+.comp-more-panel nav a[aria-current="location"] {
+	font-weight: 600;
+}
+.comp-more-panel nav a:hover {
+	text-decoration: underline;
+}
+.comp-more-panel [data-slot="popover-title"] {
+	margin-block: var(--ts-space-4) var(--ts-space-2);
+}
+@media (min-width: 80rem) {
+	.doc-actions .comp-more {
+		display: none;
+	}
+}
+.guided-example {
+	grid-template-columns: minmax(0, 1fr);
+	font-size: var(--ts-text-sm-font-size);
+	color: var(--ts-text-secondary);
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-border-subtle);
+	border-radius: var(--ts-radius-xl);
+	padding: var(--ts-space-4);
+	box-shadow: var(--ts-shadow-100);
+}
+.guided-example :is(header, footer) {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--ts-space-2);
+}
+.guided-example header {
+	justify-content: space-between;
+}
+.guided-example > button {
+	justify-self: start;
+}
+.guided-example > p,
+.guided-example h3 {
+	margin: 0;
+}
+.guided-example h3,
+.guided-full {
+	font-size: var(--ts-text-lg-font-size);
+	font-weight: 600;
+	color: var(--ts-text-emphasis);
+}
+.guided-example > [role="status"] {
+	color: var(--ts-text-emphasis);
+	font-variant-numeric: tabular-nums;
+}
+.guided-example footer {
+	border-block-start: 1px solid var(--ts-border-subtle);
+	padding-block-start: var(--ts-space-3);
+}
+.guided-example footer a {
+	text-decoration: none;
+}
+.guided-full {
+	margin-block: var(--ts-space-6) var(--ts-space-3);
+}
+@media (max-width: 30rem) {
+	.guided-example {
+		padding: var(--ts-space-3);
+	}
+}
+.comp-doc-page .comp-view {
+	display: none;
+}
+@media (max-width: 42rem) {
+	.comp-doc-page .stage-bar {
+		flex-wrap: wrap;
+	}
+	.comp-doc-page .comp-view {
+		display: inline-flex;
+	}
+	.comp-doc-page .stage-controls {
+		flex-wrap: wrap;
+		max-inline-size: 100%;
+	}
+	.comp-doc-page .stage-controls[data-open="false"] {
+		display: none;
+	}
+}
+.comp-doc-page fieldset.stage-controls {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}

@@ -84,13 +84,19 @@ function RootPage() {
 function Document({ children }: { readonly children: ReactNode }) {
 	const pathname = useRouterState({ select: (state) => state.location.pathname });
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const templateFrame = search.frame === true && /^\/templates\/[^/]+$/.test(pathname);
 	const attributes = getPreviewAttributes(search);
 	const markdownHref = useMarkdownHref(attributes.lang);
 	return (
-		<html lang={attributes.lang} dir={attributes.dir} data-theme={attributes["data-theme"]}>
+		<html
+			lang={attributes.lang}
+			dir={attributes.dir}
+			data-theme={attributes["data-theme"]}
+			data-isolated-stage={templateFrame && search.isolated === true ? "" : undefined}
+		>
 			<head>
 				<HeadContent />
-				{search.frame === true && /^\/templates\/[^/]+$/.test(pathname) && <base target="_top" />}
+				{templateFrame && <base target="_top" />}
 				{markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
 			</head>
 			<body>

@@ -292,7 +292,20 @@
 	.builder-inspector-actions button {
 		gap: var(--ts-space-1);
 	}
+	.builder-stage:has([data-dragging]) .builder-hint {
+		visibility: hidden;
+	}
+	.builder-stage .builder-hint[hidden] {
+		display: none;
+	}
+	.builder-stage .builder-hint {
+		position: absolute;
+		margin-block-start: calc(-1 * var(--ts-space-3));
+		box-shadow: var(--ts-shadow-overlay);
+	}
 	.builder-guide-position {
+		max-block-size: calc(100% - 2 * var(--builder-panel-gap) - var(--ts-control-md));
+		overflow-y: auto;
 		inset-inline: calc(var(--builder-palette-width) + var(--builder-panel-gutter) + var(--builder-panel-gap))
 			calc(var(--builder-inspector-width) + var(--builder-panel-gutter) + var(--builder-panel-gap));
 		max-inline-size: 38.75rem;
@@ -609,6 +622,9 @@
 		}
 	}
 	@media (max-width: 40rem) {
+		.builder-stage .builder-hint {
+			margin-block-start: 0;
+		}
 		.builder-stage[data-phone="true"] {
 			display: flex;
 			flex-direction: column;
@@ -625,11 +641,6 @@
 			block-size: auto;
 			overflow: visible;
 			order: 2;
-		}
-		.builder-stage[data-phone="true"] .builder-guide-position {
-			position: static;
-			margin: 0 var(--ts-space-4) var(--ts-space-4);
-			order: 3;
 		}
 		.builder-stage[data-phone="true"] .builder-petra-log {
 			position: static;

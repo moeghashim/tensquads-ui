@@ -1,10 +1,43 @@
 import pkg from "../../../package.json";
 
 export const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
-export const installExample = "npm install github:moeghashim/tensquads-ui#<commit-sha>";
+declare const __BUILD_COMMIT__: string;
+
+export function installCommand(commit: string) {
+	return `npm install github:moeghashim/tensquads-ui#${commit || "<commit-sha>"}`;
+}
+
+export const revision = typeof __BUILD_COMMIT__ === "string" ? __BUILD_COMMIT__ : "";
+export const installExample = installCommand(revision);
+export const createExample = `npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install`;
+export const checkExample = "node --version\nnpm ls react react-dom";
+export const localeExample = `<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-theme="dark">`;
 export const styleExample = `@import "@tensquads/ui/layer.css";\n@import "@tensquads/ui/fonts.css";\n@import "@tensquads/ui/tokens.css";\n@import "@tensquads/ui/styles.css";\n@import "@tensquads/ui/base.css";`;
 export const skillInstallExample = `npx skills@latest add moeghashim/tensquads-ui --skill tensquads-ui\nnpx skills@latest add vercel-labs/ui --skill ui-sdk`;
-export const reactExample = `import { Button, Field, FieldLabel, Input } from "@tensquads/ui/react";\n\nexport function ProfileForm() {\n  return (\n    <form>\n      <Field name="displayName">\n        <FieldLabel>Display name</FieldLabel>\n        <Input placeholder="Your name" />\n      </Field>\n      <Button type="submit">Save profile</Button>\n    </form>\n  );\n}`;
+export const runExample = "npm run dev";
+export const reactExample = `import { useState } from "react";
+import { Button, Field, FieldLabel, Input } from "@tensquads/ui/react";
+
+export default function App() {
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <form onSubmit={(event) => {
+      event.preventDefault();
+      setSaved(true);
+    }}>
+      <Field name="displayName">
+        <FieldLabel>Display name</FieldLabel>
+        <Input placeholder="Your name" onChange={() => setSaved(false)} />
+      </Field>
+      <Button type="submit">Save profile</Button>
+      <span role="status">{saved && "Profile saved"}</span>
+    </form>
+  );
+}`;
 export const openuiClientExample = `import { TensquadsRenderer } from "@tensquads/ui/openui";\n\nexport function GeneratedPanel({ stream }: { stream: string | null }) {\n  return (\n    <TensquadsRenderer\n      stream={stream}\n      locale="en"\n      onError={(errors) => {\n        if (errors.length > 0) console.error(errors);\n      }}\n    />\n  );\n}`;
 export const openuiProgramExample = `root = Card("Store summary", "Today", null, [status, orders])\nstatus = Badge("Ready", "success")\norders = StatTile("Orders", "142")`;
 export const workerExample = `import {\n  buildSystemPrompt,\n  OpenUIServerError,\n  readOpenUIRequest,\n  streamOpenUIResponse,\n} from "@tensquads/ui/openui/server";\nimport { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";\n\ntype Env = { ANTHROPIC_API_KEY: string };\n\nexport default {\n  async fetch(request: Request, env: Env): Promise<Response> {\n    try {\n      const { turns, locale } = await readOpenUIRequest(request);\n      if (turns.length === 0 || turns.at(-1)?.role !== "user") {\n        return new Response("A user turn is required.", { status: 400 });\n      }\n      const system = buildSystemPrompt({ locale });\n      const provider = createAnthropicProvider(env.ANTHROPIC_API_KEY);\n      return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });\n    } catch (error) {\n      if (error instanceof OpenUIServerError) {\n        return Response.json({ error: error.code }, { status: error.status });\n      }\n      throw error;\n    }\n  },\n};`;

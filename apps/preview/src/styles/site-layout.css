@@ -162,8 +162,13 @@
 		background: var(--ts-canvas);
 	}
 
+	.sl-sidebar:has(> .sl-sidebar-search) > .sl-sidebar__groups {
+		overflow-y: auto;
+	}
+
 	.sl-sidebar-search {
 		display: flex;
+		min-inline-size: 0;
 		align-items: center;
 		gap: var(--ts-space-2);
 		block-size: var(--ts-control-md);
@@ -527,12 +532,12 @@
 		transform-origin: top right;
 	}
 
-	.sl-scale-outer--phone {
+	.sl-scale-outer--unscaled {
 		background: transparent;
 		overflow: visible;
 	}
 
-	.sl-scale-inner--phone {
+	.sl-scale-inner--unscaled {
 		position: static;
 		transform: none;
 	}

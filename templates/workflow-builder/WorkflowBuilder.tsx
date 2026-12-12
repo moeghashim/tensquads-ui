@@ -40,7 +40,7 @@ import {
 	tidyLayout,
 } from "@tensquads/ui/react";
 import { WORKFLOW_KIND_ICON, type WorkflowNode, type WorkflowNodeKind } from "@tensquads/ui/schemas";
-import { type ReactNode, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { getBuilderAgent, registerBuilderAgentTools, setBuilderAgentConfirmHandler } from "./agent";
 import { BuilderGuide } from "./BuilderGuide";
@@ -85,6 +85,7 @@ export interface WorkflowBuilderProps {
 	breadcrumbLabel?: string;
 	workflowsHref?: string;
 	renderBreadcrumbLink?: (props: { children: ReactNode }) => ReactNode;
+	commandPalette?: typeof CommandPalette;
 	extraCommands?: readonly CommandPaletteGroup[];
 	searchEventName?: string;
 }
@@ -127,6 +128,7 @@ export function WorkflowBuilder({
 	breadcrumbLabel,
 	workflowsHref = "/workflows",
 	renderBreadcrumbLink,
+	commandPalette: SearchPalette = CommandPalette,
 	extraCommands = [],
 	searchEventName,
 }: WorkflowBuilderProps) {
@@ -136,7 +138,9 @@ export function WorkflowBuilder({
 	const [viewport, setViewport] = useState<CanvasViewport>(homeViewport);
 	const [selection, setSelection] = useState<CanvasSelection>({ nodes: [workflow.initialSelection], edges: [] });
 	const [mode, setMode] = useState<"pan" | "select">("select");
-	const [guideOpen, setGuideOpen] = useState(true);
+	const [guideOpen, setGuideOpen] = useState(false);
+	const [listView, setListView] = useState(true);
+	const [dismissedHint, setDismissedHint] = useState<string>();
 	const [commandOpen, setCommandOpen] = useState(false);
 	const [sheet, setSheet] = useState<"palette" | "inspector" | null>(null);
 	const [tidying, setTidying] = useState(false);
@@ -148,7 +152,7 @@ export function WorkflowBuilder({
 	const [petraReducedMotion, setPetraReducedMotion] = useState(false);
 	const [pendingConfirm, setPendingConfirm] = useState<PendingConfirm | null>(null);
 	const petraActive = petraOpen && (petraPhase === "planning" || petraPhase === "running" || petraPhase === "waiting");
-	const phoneFlow = isPhone && !petraActive;
+	const phoneFlow = isPhone && listView && !petraActive;
 	const sheetRef = useRef(sheet);
 	sheetRef.current = sheet;
 	const petraAbort = useRef<AbortController | null>(null);
@@ -178,6 +182,7 @@ export function WorkflowBuilder({
 	}, []);
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<CanvasHandle>(null);
+	const focusGuide = useRef(false);
 	const guideButton = useRef<HTMLButtonElement>(null);
 	const overflowButton = useRef<HTMLButtonElement>(null);
 	const palettePanel = useRef<HTMLDivElement>(null);
@@ -188,7 +193,7 @@ export function WorkflowBuilder({
 	const restoreInspectorFocus = useRef(false);
 	const commandFromNode = useRef(false);
 	const commandDestination = useRef<WorkflowNode | null>(null);
-	const guide = useRef<HTMLDivElement>(null);
+	const hint = useRef<HTMLButtonElement>(null);
 	const fieldGroup = useRef<object | undefined>(undefined);
 	const viewEdited = useRef(false);
 	const sequence = useRef(0);
@@ -232,9 +237,9 @@ export function WorkflowBuilder({
 		const height = stage.current?.clientHeight ?? 1;
 		const compact = Boolean(mobileControls.current?.getClientRects().length);
 		const gutter = 24;
-		const start = compact ? gutter : (palettePanel.current?.offsetWidth ?? 0) + gutter;
-		const end = compact ? gutter : (inspectorPanel.current?.offsetWidth ?? 0) + gutter;
-		const top = (guide.current?.offsetHeight ?? 0) + gutter * (compact ? 3 : 1);
+		const start = compact ? 8 : (palettePanel.current?.offsetWidth ?? 0) + 2 * gutter;
+		const end = compact ? 8 : (inspectorPanel.current?.offsetWidth ?? 0) + 2 * gutter;
+		const top = gutter * (compact ? 4 : 3);
 		const bottom = 88;
 		return { x: start, y: top, width: Math.max(1, width - start - end), height: Math.max(1, height - top - bottom) };
 	};
@@ -242,25 +247,65 @@ export function WorkflowBuilder({
 	areaOnResize.current = resizeArea;
 	useEffect(() => {
 		const element = stage.current;
-		if (!element) return;
+		if (!element || phoneFlow) return;
 		const observer = new ResizeObserver(() => {
 			if (viewEdited.current) return;
-			if (element.clientWidth >= 1380 && element.clientHeight >= 620) {
-				setViewport(homeViewport);
-				return;
-			}
-			const next = fitSteps(
-				workflow.document.graph.nodes,
-				canvas.current?.getNodeSizes() ?? {},
-				areaOnResize.current(),
-				1,
-			);
+			const next = fitSteps(graphRef.current.nodes, canvas.current?.getNodeSizes() ?? {}, areaOnResize.current(), 1);
 			if (next) setViewport(next);
 		});
 		observer.observe(element);
+		for (const node of element.querySelectorAll("[data-node-id]")) observer.observe(node);
 		return () => observer.disconnect();
-	}, [workflow.document.graph.nodes]);
+	}, [phoneFlow]);
 
+	const nextId = graph.edges.find((edge) => edge.from === active?.id)?.to;
+	const nextStep = graph.nodes.find((node) => node.id === nextId);
+	const showHint =
+		active &&
+		nextStep &&
+		selection.nodes.length === 1 &&
+		dismissedHint !== active.id &&
+		!phoneFlow &&
+		!guideOpen &&
+		!sheet &&
+		!petraOpen &&
+		!tidying &&
+		mode === "select";
+	const nodeElement = useCallback(
+		(id: string) => stage.current?.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(id)}"]`),
+		[],
+	);
+	useLayoutEffect(() => {
+		if (!showHint) return;
+		const node = nodeElement(active.id);
+		const button = hint.current;
+		const container = stage.current;
+		if (!node || !button || !container) return;
+		const position = () => {
+			const center = viewport.x + (active.position.x + node.offsetWidth / 2) * viewport.zoom;
+			const top = viewport.y + active.position.y * viewport.zoom;
+			button.hidden = center < 0 || center > container.clientWidth || top < 0 || top > container.clientHeight;
+			const halfWidth = (node.offsetWidth * viewport.zoom) / 2;
+			const inlineStart = isPhone
+				? center + (center < container.clientWidth / 2 ? halfWidth : -halfWidth - button.offsetWidth)
+				: center - button.offsetWidth / 2;
+			button.style.insetInlineStart = `clamp(0px, ${inlineStart}px, 100% - ${button.offsetWidth}px)`;
+			const blockStart = isPhone
+				? top + (node.offsetHeight * viewport.zoom - button.offsetHeight) / 2
+				: top - button.offsetHeight;
+			button.style.insetBlockStart = `${Math.max(0, blockStart)}px`;
+		};
+		position();
+		const observer = new ResizeObserver(position);
+		observer.observe(node);
+		observer.observe(button);
+		observer.observe(container);
+		return () => observer.disconnect();
+	}, [active, showHint, viewport, nodeElement, isPhone]);
+	const hideGuide = () => {
+		setGuideOpen(false);
+		(guideButton.current?.getClientRects().length ? guideButton.current : overflowButton.current)?.focus();
+	};
 	const placeInView = (nodes: WorkflowNode[], maxZoom: number) => {
 		if (phoneFlow) {
 			const node = nodes[0];
@@ -274,6 +319,20 @@ export function WorkflowBuilder({
 		}
 		const next = fitSteps(nodes, canvas.current?.getNodeSizes() ?? {}, resizeArea(), maxZoom);
 		if (next) moveViewport(next);
+	};
+	const revealIfNeeded = (node: WorkflowNode) => {
+		const area = resizeArea();
+		const size = canvas.current?.getNodeSizes()[node.id];
+		const left = viewport.x + node.position.x * viewport.zoom;
+		const top = viewport.y + node.position.y * viewport.zoom;
+		if (
+			phoneFlow ||
+			left < area.x ||
+			left + (size?.width ?? DEFAULT_NODE_WIDTH) * viewport.zoom > area.x + area.width ||
+			top < area.y ||
+			top + (size?.height ?? nodeHeight(node)) * viewport.zoom > area.y + area.height
+		)
+			placeInView([node], viewport.zoom);
 	};
 	const openCommands = () => {
 		commandFromNode.current = Boolean(document.activeElement?.closest("[data-node-id]"));
@@ -325,20 +384,7 @@ export function WorkflowBuilder({
 				: { x: Math.round(anchor.x - DEFAULT_NODE_WIDTH / 2), y: Math.round(anchor.y - nodeHeight(node) / 2) };
 		edit((doc) => ({ ...doc, graph: { ...doc.graph, nodes: [...doc.graph.nodes, node] } }));
 		setSelection({ nodes: [id], edges: [] });
-		if (!drop) {
-			const end = viewport.x + (node.position.x + DEFAULT_NODE_WIDTH) * viewport.zoom;
-			const start = viewport.x + node.position.x * viewport.zoom;
-			const top = viewport.y + node.position.y * viewport.zoom;
-			if (
-				phoneFlow ||
-				start < area.x ||
-				end > area.x + area.width ||
-				top < area.y ||
-				top + nodeHeight(node) * viewport.zoom > area.y + area.height
-			) {
-				placeInView([node], viewport.zoom);
-			}
-		}
+		if (!drop) revealIfNeeded(node);
 		return node;
 	};
 	const duplicate = () => {
@@ -714,6 +760,30 @@ export function WorkflowBuilder({
 	}, [tidying]);
 
 	useEffect(() => {
+		if ((!showHint && !guideOpen) || sheet || pendingConfirm || commandOpen) return;
+		const dismissGuide = (event: KeyboardEvent) => {
+			if (
+				event.key !== "Escape" ||
+				event.defaultPrevented ||
+				event.isComposing ||
+				document.querySelector(':popover-open:not([role="tooltip"]), :modal') ||
+				(event.target instanceof Element && event.target.closest('[role="menu"], [role="dialog"]')) ||
+				stage.current?.querySelector('[data-dragging], .ts-canvas__connection[data-active="true"]')
+			)
+				return;
+			if (guideOpen) hideGuide();
+			else if (active && hint.current && !hint.current.hidden) {
+				setDismissedHint(active.id);
+				nodeElement(active.id)?.focus();
+			} else return;
+			event.preventDefault();
+			event.stopPropagation();
+		};
+		document.body.addEventListener("keydown", dismissGuide, true);
+		return () => document.body.removeEventListener("keydown", dismissGuide, true);
+	});
+
+	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
 			if (pendingConfirm) return;
 			if (
@@ -884,6 +954,7 @@ export function WorkflowBuilder({
 		<main
 			id="main"
 			className="builder"
+			dir={dir}
 			onFocus={(event) => {
 				const node = commandDestination.current;
 				if (!node || !(event.target instanceof Element) || !event.target.closest("[data-node-id]")) return;
@@ -988,13 +1059,27 @@ export function WorkflowBuilder({
 							>
 								<Icon name="more" size={16} />
 							</MenuTrigger>
-							<MenuContent side="bottom" align="end">
+							<MenuContent
+								side="bottom"
+								align="end"
+								finalFocus={() => {
+									if (!focusGuide.current) return overflowButton.current;
+									focusGuide.current = false;
+									const guide = stage.current?.querySelector(".builder-guide-position");
+									guide?.scrollIntoView({ block: "nearest" });
+									return guide?.querySelector("button") ?? overflowButton.current;
+								}}
+							>
 								<MenuItem value="watch-petra">{copy.watchPetra}</MenuItem>
 								{hasFlow && <MenuItem value="toggle-pause">{paused ? copy.resume : copy.pause}</MenuItem>}
 								<MenuCheckboxItem
 									value="toggle-guide"
+									closeOnSelect
 									checked={guideOpen}
-									onCheckedChange={() => setGuideOpen((current) => !current)}
+									onCheckedChange={(open) => {
+										focusGuide.current = open;
+										setGuideOpen(open);
+									}}
 								>
 									<MenuItemIndicator />
 									{copy.guide}
@@ -1119,6 +1204,23 @@ export function WorkflowBuilder({
 						<Toolbar label={copy.toolbar} className="builder-toolbar" items={tools} />
 					</Canvas>
 				)}
+				{showHint && (
+					<Button
+						ref={hint}
+						aria-description={nameOf(nextStep)}
+						className="builder-hint"
+						size="sm"
+						pill
+						variant="solid"
+						onClick={() => {
+							setSelection({ nodes: [nextStep.id], edges: [] });
+							nodeElement(nextStep.id)?.focus();
+							revealIfNeeded(nextStep);
+						}}
+					>
+						{copy.nextStep}
+					</Button>
+				)}
 				<div className="builder-mobile-switches" ref={mobileControls}>
 					<Button
 						size="sm"
@@ -1130,6 +1232,19 @@ export function WorkflowBuilder({
 					>
 						{copy.palette}
 					</Button>
+					{isPhone && !petraActive && (
+						<Button
+							size="sm"
+							variant="soft"
+							onClick={() => {
+								setSheet(null);
+								if (phoneFlow) viewEdited.current = false;
+								setListView(!listView);
+							}}
+						>
+							{phoneFlow ? copy.graphView : copy.listView}
+						</Button>
+					)}
 					<Button
 						size="sm"
 						variant="soft"
@@ -1161,18 +1276,8 @@ export function WorkflowBuilder({
 					/>
 				</div>
 				{guideOpen && (
-					<div className="builder-guide-position" ref={guide}>
-						<BuilderGuide
-							locale={locale}
-							phone={isPhone}
-							onHide={() => {
-								setGuideOpen(false);
-								(guideButton.current?.getClientRects().length
-									? guideButton.current
-									: overflowButton.current
-								)?.focus();
-							}}
-						/>
+					<div className="builder-guide-position">
+						<BuilderGuide locale={locale} phone={phoneFlow} onHide={hideGuide} />
 					</div>
 				)}
 				{petraOpen && (
@@ -1216,7 +1321,7 @@ export function WorkflowBuilder({
 					/>
 				</div>
 			</div>
-			<CommandPalette
+			<SearchPalette
 				open={commandOpen}
 				onOpenChange={setCommandOpen}
 				groups={commands}

@@ -57,10 +57,11 @@ const en = {
 	commandSent: "ApprovalDecision command sent",
 	revenue: "Revenue",
 	storeTitle: "Store owner dashboard",
+	howItWorks: "How it works",
 	storeLede:
 		"Full-width demo of the tensquads AppShell, StatTile grid, 14-day revenue BarChart and ApprovalCard queue.",
-	storeAgentNote:
-		"In a WebMCP browser, an assistant can read this dashboard and answer questions. It cannot approve money without you.",
+	storeAgentNote: "An assistant cannot approve money without you.",
+	storeAccess: "In a WebMCP browser, an assistant can read this dashboard and answer questions.",
 	adminTitle: "Platform admin dashboard",
 	adminLede:
 		"Full-width demo of the platform admin workspace with company filters, BarChart trends, Bars and Squad images.",
@@ -129,9 +130,10 @@ const ar = {
 	commandSent: "تم إرسال أمر قرار الموافقة",
 	revenue: "الإيرادات",
 	storeTitle: "لوحة صاحب المتجر",
+	howItWorks: "كيف تعمل اللوحة؟",
 	storeLede: "عرض بعرض الشاشة لهيكل التطبيق وشبكة بطاقات الإحصاء ومخطط الإيرادات لـ ١٤ يومًا وقائمة الموافقات.",
-	storeAgentNote:
-		"في متصفّح يدعم WebMCP، يمكن للمساعد قراءة هذه اللوحة والإجابة عن الأسئلة، ولا يمكنه الموافقة على أي مبلغ من دونك.",
+	storeAgentNote: "لا يمكن للمساعد الموافقة على أي مبلغ من دونك.",
+	storeAccess: "في متصفّح يدعم WebMCP، يمكن للمساعد قراءة هذه اللوحة والإجابة عن الأسئلة.",
 	adminTitle: "لوحة إدارة المنصة",
 	adminLede: "عرض بعرض الشاشة لمساحة عمل إدارة المنصة مع تصفية الشركات ومخطط الاتجاهات وصور الفرق.",
 	adminAction: "لوحة الإدارة",
