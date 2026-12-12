@@ -338,7 +338,7 @@
     },
     {
       "id": "v0.18-ci-speed",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-onboarding-error",
@@ -346,7 +346,8 @@
         "004-ci-shards",
         "005-gate-lint",
         "006-runner-setup",
-        "007-accept"
+        "007-accept",
+        "008-ci-flakes"
       ]
     }
   ]
