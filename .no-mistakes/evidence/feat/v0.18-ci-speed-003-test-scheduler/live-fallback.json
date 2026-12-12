@@ -1,0 +1,152 @@
+[
+  {
+    "input": "serial",
+    "reason": "non-parallel suite",
+    "shards": [
+      {
+        "arguments": [
+          "\\x652e\\/a\\.spec\\.ts$"
+        ],
+        "executions": [
+          "P\u00004bb17c2992a2b9ccc470-121fd7028d864663a98d",
+          "P\u00004bb17c2992a2b9ccc470-ffcea0978a83d9d6b57d"
+        ]
+      },
+      {
+        "arguments": [
+          "--grep",
+          "(?!)",
+          "--pass-with-no-tests"
+        ],
+        "executions": []
+      }
+    ],
+    "verifyExit": 0
+  },
+  {
+    "input": "project override",
+    "reason": "non-parallel suite",
+    "shards": [
+      {
+        "arguments": [
+          "\\x652e\\/a\\.spec\\.ts$"
+        ],
+        "executions": [
+          "P\u00004bb17c2992a2b9ccc470-121fd7028d864663a98d",
+          "P\u00004bb17c2992a2b9ccc470-ffcea0978a83d9d6b57d"
+        ]
+      },
+      {
+        "arguments": [
+          "--grep",
+          "(?!)",
+          "--pass-with-no-tests"
+        ],
+        "executions": []
+      }
+    ],
+    "verifyExit": 0
+  },
+  {
+    "input": "multiple projects",
+    "reason": "multiple projects",
+    "shards": [
+      {
+        "arguments": [
+          "\\x652e\\/a\\.spec\\.ts$"
+        ],
+        "executions": [
+          "P\u00004bb17c2992a2b9ccc470-121fd7028d864663a98d",
+          "P\u00004bb17c2992a2b9ccc470-ffcea0978a83d9d6b57d",
+          "Q\u00004bb17c2992a2b9ccc470-03cf50d62f59b110e733",
+          "Q\u00004bb17c2992a2b9ccc470-41a37fa2d99ed2ee7bc9"
+        ]
+      },
+      {
+        "arguments": [
+          "--grep",
+          "(?!)",
+          "--pass-with-no-tests"
+        ],
+        "executions": []
+      }
+    ],
+    "verifyExit": 0
+  },
+  {
+    "input": "explicit duplicate tag",
+    "reason": "ambiguous filter",
+    "shards": [
+      {
+        "arguments": [
+          "\\x652e\\/a\\.spec\\.ts$"
+        ],
+        "executions": [
+          "P\u00004bb17c2992a2b9ccc470-121fd7028d864663a98d",
+          "P\u00004bb17c2992a2b9ccc470-a0b3efabfe607ca294e4",
+          "P\u00004bb17c2992a2b9ccc470-ffcea0978a83d9d6b57d"
+        ]
+      },
+      {
+        "arguments": [
+          "--grep",
+          "(?!)",
+          "--pass-with-no-tests"
+        ],
+        "executions": []
+      }
+    ],
+    "verifyExit": 0
+  },
+  {
+    "input": "duplicate flattened titles",
+    "reason": "duplicate titles",
+    "shards": [
+      {
+        "arguments": [
+          "\\x652e\\/a\\.spec\\.ts$"
+        ],
+        "executions": [
+          "P\u00004bb17c2992a2b9ccc470-09371d9106770f20c43f",
+          "P\u00004bb17c2992a2b9ccc470-121fd7028d864663a98d",
+          "P\u00004bb17c2992a2b9ccc470-74709a422ff6aae1a3f9",
+          "P\u00004bb17c2992a2b9ccc470-ffcea0978a83d9d6b57d"
+        ]
+      },
+      {
+        "arguments": [
+          "--grep",
+          "(?!)",
+          "--pass-with-no-tests"
+        ],
+        "executions": []
+      }
+    ],
+    "verifyExit": 0
+  },
+  {
+    "input": "long argument",
+    "reason": "command too long",
+    "shards": [
+      {
+        "arguments": [
+          "\\x652e\\/a\\.spec\\.ts$"
+        ],
+        "executions": [
+          "P\u00004bb17c2992a2b9ccc470-121fd7028d864663a98d",
+          "P\u00004bb17c2992a2b9ccc470-c3e27183c2785b4d6e03",
+          "P\u00004bb17c2992a2b9ccc470-ffcea0978a83d9d6b57d"
+        ]
+      },
+      {
+        "arguments": [
+          "--grep",
+          "(?!)",
+          "--pass-with-no-tests"
+        ],
+        "executions": []
+      }
+    ],
+    "verifyExit": 0
+  }
+]

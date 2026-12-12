@@ -1,0 +1,410 @@
+[
+  {
+    "manifest": {
+      "shardIndex": 1,
+      "shardCount": 2,
+      "inventoryDigest": "31eb0295d5cfd1eec34c262346b5e8381665abd728f1e0f08773844e5f744a77",
+      "planDigest": "a4207f72997f80a422355e0e9d26ef99b9f690292b16c6d6e7146f40175a073c",
+      "inventory": [
+        "Chrome\u00004bb17c2992a2b9ccc470-076d01b2cccd53c9e0f4",
+        "Chrome\u00004bb17c2992a2b9ccc470-3d23db0a7bfbec190d0a",
+        "Chrome\u00004bb17c2992a2b9ccc470-73ebb391e7a4a7d3e56e",
+        "Chrome\u00004bb17c2992a2b9ccc470-c0b68a7d865384f7acb2"
+      ],
+      "kind": "tests",
+      "ids": [
+        "Chrome\u00004bb17c2992a2b9ccc470-3d23db0a7bfbec190d0a",
+        "Chrome\u00004bb17c2992a2b9ccc470-c0b68a7d865384f7acb2"
+      ],
+      "args": [
+        "--grep",
+        "^ *(\\x43hrome\\x20a\\.spec\\.ts\\x20two|\\x43hrome\\x20a\\.spec\\.ts\\x20ten\\x20\\x40smoke)$"
+      ]
+    },
+    "report": {
+      "config": {
+        "argv": [
+          "~/.local/share/mise/installs/node/26.13.1/bin/node",
+          "{run-worktree}/.scheduler-live/lab/node_modules/@playwright/test/cli.js",
+          "test",
+          "--reporter=json",
+          "--grep",
+          "^ *(\\x43hrome\\x20a\\.spec\\.ts\\x20two|\\x43hrome\\x20a\\.spec\\.ts\\x20ten\\x20\\x40smoke)$"
+        ],
+        "configFile": "{run-worktree}/.scheduler-live/lab/playwright.config.cjs",
+        "rootDir": "{run-worktree}/.scheduler-live/lab/e2e",
+        "failOnFlakyTests": false,
+        "forbidOnly": false,
+        "fullyParallel": true,
+        "globalSetup": null,
+        "globalTeardown": null,
+        "globalTimeout": 0,
+        "grep": {},
+        "grepInvert": null,
+        "maxFailures": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "preserveOutput": "always",
+        "projects": [
+          {
+            "outputDir": "{run-worktree}/.scheduler-live/lab/test-results",
+            "repeatEach": 1,
+            "retries": 0,
+            "metadata": {
+              "actualWorkers": 1
+            },
+            "id": "Chrome",
+            "name": "Chrome",
+            "testDir": "{run-worktree}/.scheduler-live/lab/e2e",
+            "testIgnore": [],
+            "testMatch": [
+              "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+            ],
+            "timeout": 30000
+          }
+        ],
+        "filteredProjects": [
+          {
+            "grep": {},
+            "grepInvert": null,
+            "outputDir": "{run-worktree}/.scheduler-live/lab/test-results",
+            "repeatEach": 1,
+            "retries": 0,
+            "metadata": {
+              "actualWorkers": 1
+            },
+            "name": "Chrome",
+            "testDir": "{run-worktree}/.scheduler-live/lab/e2e",
+            "snapshotDir": "{run-worktree}/.scheduler-live/lab/e2e",
+            "testIgnore": [],
+            "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+            "timeout": 30000,
+            "use": {},
+            "dependencies": [],
+            "ignoreSnapshots": false,
+            "__projectId": "Chrome"
+          }
+        ],
+        "quiet": false,
+        "reporter": [
+          [
+            "json"
+          ]
+        ],
+        "reportSlowTests": {
+          "max": 5,
+          "threshold": 300000
+        },
+        "shard": null,
+        "tags": [],
+        "updateSnapshots": "default",
+        "updateSourceMethod": "patch",
+        "version": "1.64.1",
+        "workers": 1,
+        "webServer": null
+      },
+      "suites": [
+        {
+          "title": "a.spec.ts",
+          "file": "a.spec.ts",
+          "column": 0,
+          "line": 0,
+          "specs": [
+            {
+              "title": "ten @smoke",
+              "ok": true,
+              "tags": [
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Chrome",
+                  "projectName": "Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T18:06:29.875Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4bb17c2992a2b9ccc470-c0b68a7d865384f7acb2",
+              "file": "a.spec.ts",
+              "line": 2,
+              "column": 1
+            },
+            {
+              "title": "two",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "{run-worktree}/.scheduler-live/lab/e2e/a.spec.ts",
+                        "line": 2,
+                        "column": 32
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "Chrome",
+                  "projectName": "Chrome",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T18:06:29.886Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "location": {
+                            "file": "{run-worktree}/.scheduler-live/lab/e2e/a.spec.ts",
+                            "line": 2,
+                            "column": 32
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4bb17c2992a2b9ccc470-3d23db0a7bfbec190d0a",
+              "file": "a.spec.ts",
+              "line": 2,
+              "column": 32
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stats": {
+        "startTime": "2026-12-12T18:06:29.726Z",
+        "duration": 164.94299999999998,
+        "expected": 1,
+        "skipped": 1,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  },
+  {
+    "manifest": {
+      "shardIndex": 2,
+      "shardCount": 2,
+      "inventoryDigest": "31eb0295d5cfd1eec34c262346b5e8381665abd728f1e0f08773844e5f744a77",
+      "planDigest": "a4207f72997f80a422355e0e9d26ef99b9f690292b16c6d6e7146f40175a073c",
+      "inventory": [
+        "Chrome\u00004bb17c2992a2b9ccc470-076d01b2cccd53c9e0f4",
+        "Chrome\u00004bb17c2992a2b9ccc470-3d23db0a7bfbec190d0a",
+        "Chrome\u00004bb17c2992a2b9ccc470-73ebb391e7a4a7d3e56e",
+        "Chrome\u00004bb17c2992a2b9ccc470-c0b68a7d865384f7acb2"
+      ],
+      "kind": "tests",
+      "ids": [
+        "Chrome\u00004bb17c2992a2b9ccc470-076d01b2cccd53c9e0f4",
+        "Chrome\u00004bb17c2992a2b9ccc470-73ebb391e7a4a7d3e56e"
+      ],
+      "args": [
+        "--grep",
+        "^ *(\\x43hrome\\x20a\\.spec\\.ts\\x20unknown\\x201\\x20\\(\\.\\*\\)|\\x43hrome\\x20a\\.spec\\.ts\\x20unknown\\x202)$"
+      ]
+    },
+    "report": {
+      "config": {
+        "argv": [
+          "~/.local/share/mise/installs/node/26.13.1/bin/node",
+          "{run-worktree}/.scheduler-live/lab/node_modules/@playwright/test/cli.js",
+          "test",
+          "--reporter=json",
+          "--grep",
+          "^ *(\\x43hrome\\x20a\\.spec\\.ts\\x20unknown\\x201\\x20\\(\\.\\*\\)|\\x43hrome\\x20a\\.spec\\.ts\\x20unknown\\x202)$"
+        ],
+        "configFile": "{run-worktree}/.scheduler-live/lab/playwright.config.cjs",
+        "rootDir": "{run-worktree}/.scheduler-live/lab/e2e",
+        "failOnFlakyTests": false,
+        "forbidOnly": false,
+        "fullyParallel": true,
+        "globalSetup": null,
+        "globalTeardown": null,
+        "globalTimeout": 0,
+        "grep": {},
+        "grepInvert": null,
+        "maxFailures": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "preserveOutput": "always",
+        "projects": [
+          {
+            "outputDir": "{run-worktree}/.scheduler-live/lab/test-results",
+            "repeatEach": 1,
+            "retries": 0,
+            "metadata": {
+              "actualWorkers": 1
+            },
+            "id": "Chrome",
+            "name": "Chrome",
+            "testDir": "{run-worktree}/.scheduler-live/lab/e2e",
+            "testIgnore": [],
+            "testMatch": [
+              "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+            ],
+            "timeout": 30000
+          }
+        ],
+        "filteredProjects": [
+          {
+            "grep": {},
+            "grepInvert": null,
+            "outputDir": "{run-worktree}/.scheduler-live/lab/test-results",
+            "repeatEach": 1,
+            "retries": 0,
+            "metadata": {
+              "actualWorkers": 1
+            },
+            "name": "Chrome",
+            "testDir": "{run-worktree}/.scheduler-live/lab/e2e",
+            "snapshotDir": "{run-worktree}/.scheduler-live/lab/e2e",
+            "testIgnore": [],
+            "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+            "timeout": 30000,
+            "use": {},
+            "dependencies": [],
+            "ignoreSnapshots": false,
+            "__projectId": "Chrome"
+          }
+        ],
+        "quiet": false,
+        "reporter": [
+          [
+            "json"
+          ]
+        ],
+        "reportSlowTests": {
+          "max": 5,
+          "threshold": 300000
+        },
+        "shard": null,
+        "tags": [],
+        "updateSnapshots": "default",
+        "updateSourceMethod": "patch",
+        "version": "1.64.1",
+        "workers": 1,
+        "webServer": null
+      },
+      "suites": [
+        {
+          "title": "a.spec.ts",
+          "file": "a.spec.ts",
+          "column": 0,
+          "line": 0,
+          "specs": [
+            {
+              "title": "unknown 1 (.*)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Chrome",
+                  "projectName": "Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T18:06:30.669Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4bb17c2992a2b9ccc470-076d01b2cccd53c9e0f4",
+              "file": "a.spec.ts",
+              "line": 2,
+              "column": 51
+            },
+            {
+              "title": "unknown 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Chrome",
+                  "projectName": "Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T18:06:30.682Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4bb17c2992a2b9ccc470-73ebb391e7a4a7d3e56e",
+              "file": "a.spec.ts",
+              "line": 2,
+              "column": 118
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stats": {
+        "startTime": "2026-12-12T18:06:30.511Z",
+        "duration": 177.93499999999997,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  }
+]

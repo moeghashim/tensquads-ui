@@ -1,0 +1,110 @@
+{
+  "inventoryCount": 881,
+  "weightedIds": 881,
+  "planDigest": "3559b1fab8f4c643d4afa2a8e7d519e6c9e3417cadb85ecca14b6b5afdab5d90",
+  "shards": [
+    {
+      "index": 1,
+      "count": 61,
+      "knownSeconds": 161.85,
+      "archivedFailures": [
+        {
+          "id": "bc1e6a43cda6152c754e-c4abe4a29b9c94933888",
+          "title": "RunWaterfall keyboard fold/unfold and sheets in en"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "count": 62,
+      "knownSeconds": 161.85,
+      "archivedFailures": []
+    },
+    {
+      "index": 3,
+      "count": 63,
+      "knownSeconds": 161.81,
+      "archivedFailures": []
+    },
+    {
+      "index": 4,
+      "count": 63,
+      "knownSeconds": 161.81,
+      "archivedFailures": [
+        {
+          "id": "c25aef109a77a58aa34c-626c7ad6cf910a05e941",
+          "title": "Drawer opens inline-end on desktop and as a bottom sheet on phones"
+        },
+        {
+          "id": "c25aef109a77a58aa34c-0372a06bd693e7df1497",
+          "title": "AlertDialog focuses safe action, carries data-agent-confirm, and passes axe"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "count": 63,
+      "knownSeconds": 161.82,
+      "archivedFailures": []
+    },
+    {
+      "index": 6,
+      "count": 62,
+      "knownSeconds": 161.86,
+      "archivedFailures": []
+    },
+    {
+      "index": 7,
+      "count": 63,
+      "knownSeconds": 161.85,
+      "archivedFailures": []
+    },
+    {
+      "index": 8,
+      "count": 63,
+      "knownSeconds": 161.84,
+      "archivedFailures": []
+    },
+    {
+      "index": 9,
+      "count": 63,
+      "knownSeconds": 161.83,
+      "archivedFailures": []
+    },
+    {
+      "index": 10,
+      "count": 63,
+      "knownSeconds": 161.83,
+      "archivedFailures": []
+    },
+    {
+      "index": 11,
+      "count": 63,
+      "knownSeconds": 161.85,
+      "archivedFailures": []
+    },
+    {
+      "index": 12,
+      "count": 64,
+      "knownSeconds": 161.83,
+      "archivedFailures": [
+        {
+          "id": "c88648056942dba76546-4443bda03658a4029254",
+          "title": "Dialog covers closed and open states, axe, and viewport bounds"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "count": 65,
+      "knownSeconds": 161.8,
+      "archivedFailures": []
+    },
+    {
+      "index": 14,
+      "count": 63,
+      "knownSeconds": 161.86,
+      "archivedFailures": []
+    }
+  ]
+}

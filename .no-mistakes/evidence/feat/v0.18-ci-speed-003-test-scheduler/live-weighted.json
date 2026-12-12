@@ -1,0 +1,153 @@
+{
+  "configuredSeconds": {
+    "slow (.+) @text": 10,
+    "fast": 2
+  },
+  "medianSeconds": 6,
+  "shards": [
+    {
+      "manifest": {
+        "shardIndex": 1,
+        "shardCount": 2,
+        "inventoryDigest": "8122cf868e5ba2f19004bf9b48cffb3e4862687daafe8b1b8f361ecbc5f968be",
+        "planDigest": "288dd45657ed6d5b0ad2cda1bcd2dd551db7f9713ea2a06bf1f63c9b5351c82f",
+        "inventory": [
+          "Chrome\u00004bb17c2992a2b9ccc470-516f89e565579143ff26",
+          "Chrome\u00004bb17c2992a2b9ccc470-8377bf78bebd948e6639",
+          "Chrome\u00004bb17c2992a2b9ccc470-e7a4b5b60343d9705d68",
+          "Chrome\u00004bb17c2992a2b9ccc470-f74bd88ac3e4e07396e7"
+        ],
+        "kind": "tests",
+        "ids": [
+          "Chrome\u00004bb17c2992a2b9ccc470-516f89e565579143ff26",
+          "Chrome\u00004bb17c2992a2b9ccc470-8377bf78bebd948e6639"
+        ],
+        "args": [
+          "--grep",
+          "^ *(\\x43hrome\\x20a\\.spec\\.ts\\x20slow\\x20\\(\\.\\+\\)\\x20\\x40text|\\x43hrome\\x20a\\.spec\\.ts\\x20fast)$"
+        ]
+      },
+      "results": [
+        {
+          "title": "slow (.+) @text",
+          "key": "Chrome\u00004bb17c2992a2b9ccc470-516f89e565579143ff26",
+          "expectedStatus": "passed",
+          "status": "expected",
+          "results": [
+            {
+              "workerIndex": 0,
+              "parallelIndex": 0,
+              "status": "passed",
+              "duration": 1,
+              "errors": [],
+              "stdout": [],
+              "stderr": [],
+              "retry": 0,
+              "startTime": "2026-12-12T18:15:37.184Z",
+              "annotations": [],
+              "attachments": []
+            }
+          ]
+        },
+        {
+          "title": "fast",
+          "key": "Chrome\u00004bb17c2992a2b9ccc470-8377bf78bebd948e6639",
+          "expectedStatus": "passed",
+          "status": "expected",
+          "results": [
+            {
+              "workerIndex": 0,
+              "parallelIndex": 0,
+              "status": "passed",
+              "duration": 9,
+              "errors": [],
+              "stdout": [],
+              "stderr": [],
+              "retry": 0,
+              "startTime": "2026-12-12T18:15:37.197Z",
+              "annotations": [],
+              "attachments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "shardIndex": 2,
+        "shardCount": 2,
+        "inventoryDigest": "8122cf868e5ba2f19004bf9b48cffb3e4862687daafe8b1b8f361ecbc5f968be",
+        "planDigest": "288dd45657ed6d5b0ad2cda1bcd2dd551db7f9713ea2a06bf1f63c9b5351c82f",
+        "inventory": [
+          "Chrome\u00004bb17c2992a2b9ccc470-516f89e565579143ff26",
+          "Chrome\u00004bb17c2992a2b9ccc470-8377bf78bebd948e6639",
+          "Chrome\u00004bb17c2992a2b9ccc470-e7a4b5b60343d9705d68",
+          "Chrome\u00004bb17c2992a2b9ccc470-f74bd88ac3e4e07396e7"
+        ],
+        "kind": "tests",
+        "ids": [
+          "Chrome\u00004bb17c2992a2b9ccc470-e7a4b5b60343d9705d68",
+          "Chrome\u00004bb17c2992a2b9ccc470-f74bd88ac3e4e07396e7"
+        ],
+        "args": [
+          "--grep",
+          "^ *(\\x43hrome\\x20a\\.spec\\.ts\\x20unknown|\\x43hrome\\x20a\\.spec\\.ts\\x20planned\\x20skip)$"
+        ]
+      },
+      "results": [
+        {
+          "title": "planned skip",
+          "key": "Chrome\u00004bb17c2992a2b9ccc470-f74bd88ac3e4e07396e7",
+          "expectedStatus": "skipped",
+          "status": "skipped",
+          "results": [
+            {
+              "workerIndex": -1,
+              "parallelIndex": -1,
+              "status": "skipped",
+              "duration": 0,
+              "errors": [],
+              "stdout": [],
+              "stderr": [],
+              "retry": 0,
+              "startTime": "2026-12-12T18:15:37.425Z",
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "{run-worktree}/.scheduler-live/e2e/a.spec.ts",
+                    "line": 4,
+                    "column": 6
+                  }
+                }
+              ],
+              "attachments": []
+            }
+          ]
+        },
+        {
+          "title": "unknown",
+          "key": "Chrome\u00004bb17c2992a2b9ccc470-e7a4b5b60343d9705d68",
+          "expectedStatus": "passed",
+          "status": "expected",
+          "results": [
+            {
+              "workerIndex": 0,
+              "parallelIndex": 0,
+              "status": "passed",
+              "duration": 1,
+              "errors": [],
+              "stdout": [],
+              "stderr": [],
+              "retry": 0,
+              "startTime": "2026-12-12T18:15:37.569Z",
+              "annotations": [],
+              "attachments": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verifyExit": 0
+}

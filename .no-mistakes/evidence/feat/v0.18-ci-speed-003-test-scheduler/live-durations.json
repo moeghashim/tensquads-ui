@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "tests",
+    "playwrightMilliseconds": {
+      "Chrome\u00004bb17c2992a2b9ccc470-516f89e565579143ff26": 1,
+      "Chrome\u00004bb17c2992a2b9ccc470-8377bf78bebd948e6639": 9,
+      "Chrome\u00004bb17c2992a2b9ccc470-f74bd88ac3e4e07396e7": 0,
+      "Chrome\u00004bb17c2992a2b9ccc470-e7a4b5b60343d9705d68": 1
+    },
+    "generatedSeconds": {
+      "Chrome\u00004bb17c2992a2b9ccc470-516f89e565579143ff26": 0,
+      "Chrome\u00004bb17c2992a2b9ccc470-8377bf78bebd948e6639": 0.01,
+      "Chrome\u00004bb17c2992a2b9ccc470-e7a4b5b60343d9705d68": 0,
+      "Chrome\u00004bb17c2992a2b9ccc470-f74bd88ac3e4e07396e7": 0
+    }
+  },
+  {
+    "mode": "files",
+    "playwrightMilliseconds": {
+      "e2e/a.spec.ts": 11
+    },
+    "generatedSeconds": {
+      "e2e/a.spec.ts": 0.01
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "different inventory at planning": {
+    "exit": 1,
+    "diagnostic": "Inventory digest mismatch"
+  },
+  "absent report": {
+    "exit": 1,
+    "diagnostic": "Missing shard reports"
+  },
+  "reused shard": {
+    "exit": 1,
+    "diagnostic": "Invalid or duplicate shard index"
+  },
+  "missing execution": {
+    "exit": 1,
+    "diagnostic": "Missing, extra or duplicate Playwright IDs"
+  },
+  "extra execution": {
+    "exit": 1,
+    "diagnostic": "Missing, extra or duplicate Playwright IDs"
+  },
+  "runtime skip": {
+    "exit": 1,
+    "diagnostic": "Reported inventory digest mismatch"
+  },
+  "duplicated result": {
+    "exit": 1,
+    "diagnostic": "Missing, extra or duplicate Playwright IDs"
+  }
+}

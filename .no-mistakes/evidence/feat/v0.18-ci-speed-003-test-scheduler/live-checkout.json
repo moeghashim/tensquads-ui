@@ -1,0 +1,99 @@
+{
+  "independentPlaywrightList": 881,
+  "inventoryDigest": "8c38a182b953bcb77b404e4e58a2b85d89de830ba8126eca88c482180f7e9242",
+  "planDigest": "3559b1fab8f4c643d4afa2a8e7d519e6c9e3417cadb85ecca14b6b5afdab5d90",
+  "jobs": [
+    {
+      "shard": 1,
+      "checkedIDs": 61,
+      "weightSeconds": 161.85
+    },
+    {
+      "shard": 2,
+      "checkedIDs": 62,
+      "weightSeconds": 161.85
+    },
+    {
+      "shard": 3,
+      "checkedIDs": 63,
+      "weightSeconds": 161.81
+    },
+    {
+      "shard": 4,
+      "checkedIDs": 63,
+      "weightSeconds": 161.81
+    },
+    {
+      "shard": 5,
+      "checkedIDs": 63,
+      "weightSeconds": 161.82
+    },
+    {
+      "shard": 6,
+      "checkedIDs": 62,
+      "weightSeconds": 161.86
+    },
+    {
+      "shard": 7,
+      "checkedIDs": 63,
+      "weightSeconds": 161.85
+    },
+    {
+      "shard": 8,
+      "checkedIDs": 63,
+      "weightSeconds": 161.84
+    },
+    {
+      "shard": 9,
+      "checkedIDs": 63,
+      "weightSeconds": 161.83
+    },
+    {
+      "shard": 10,
+      "checkedIDs": 63,
+      "weightSeconds": 161.83
+    },
+    {
+      "shard": 11,
+      "checkedIDs": 63,
+      "weightSeconds": 161.85
+    },
+    {
+      "shard": 12,
+      "checkedIDs": 64,
+      "weightSeconds": 161.83
+    },
+    {
+      "shard": 13,
+      "checkedIDs": 65,
+      "weightSeconds": 161.8
+    },
+    {
+      "shard": 14,
+      "checkedIDs": 63,
+      "weightSeconds": 161.86
+    }
+  ],
+  "run48969643308": [
+    {
+      "id": "c88648056942dba76546-4443bda03658a4029254",
+      "title": "Dialog covers closed and open states, axe, and viewport bounds",
+      "onlyShard": 12
+    },
+    {
+      "id": "c25aef109a77a58aa34c-626c7ad6cf910a05e941",
+      "title": "Drawer opens inline-end on desktop and as a bottom sheet on phones",
+      "onlyShard": 4
+    },
+    {
+      "id": "c25aef109a77a58aa34c-0372a06bd693e7df1497",
+      "title": "AlertDialog focuses safe action, carries data-agent-confirm, and passes axe",
+      "onlyShard": 4
+    },
+    {
+      "id": "bc1e6a43cda6152c754e-c4abe4a29b9c94933888",
+      "title": "RunWaterfall keyboard fold/unfold and sheets in en",
+      "onlyShard": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "changes": [
+      "README.md"
+    ],
+    "mode": "none",
+    "assigned": [],
+    "width": 0
+  },
+  {
+    "changes": [
+      "e2e/canvas-flow.spec.ts",
+      "e2e/preview.spec.ts"
+    ],
+    "mode": "selected",
+    "assigned": [
+      "e2e/preview.spec.ts",
+      "e2e/canvas-flow.spec.ts"
+    ],
+    "width": 2
+  }
+]
