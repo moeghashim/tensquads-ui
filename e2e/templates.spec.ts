@@ -960,12 +960,47 @@ test("advancing the expanded Market preview restores Website on close", async ({
 	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
 	await frame.getByRole("button", { name: "Build website with these insights" }).click();
 	await expect(page).toHaveURL(/stage=website/);
+	await expect(dialog.getByRole("heading", { name: "Angkor · Website" })).toBeFocused();
+	await expect(dialog.getByRole("status")).toHaveText("Current stage: Website");
 	await dialog.getByRole("button", { name: "Close", exact: true }).click();
 	await expect(page.getByRole("heading", { name: "Angkor · Website" })).toBeFocused();
 	await expect(page.frameLocator(".stage-frame").locator("[data-onboarding-stage]")).toHaveAttribute(
 		"data-onboarding-stage",
 		"website",
 	);
+});
+
+test("view changes preserve the checkout receipt until the visitor publishes", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
+	await page.goto("/templates/onboarding?stage=menu&locale=en&theme=light");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const view = page.getByRole("button", { name: "View", exact: true });
+	await view.click();
+	await page.getByRole("button", { name: "Expand", exact: true }).click();
+	const dialog = page.locator(".sl-expand-dialog");
+	const expanded = dialog.frameLocator("iframe");
+	await expect(expanded.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await expanded.getByRole("button", { name: "Place order" }).click();
+	await expect(page).toHaveURL(/stage=launch/);
+	await expect(expanded.getByText("Order confirmed", { exact: true })).toBeVisible();
+	await dialog.getByRole("button", { name: "Close", exact: true }).click();
+	const frame = page.frameLocator(".stage-frame");
+	const receipt = frame.getByText("Order confirmed", { exact: true });
+	await expect(receipt).toBeVisible();
+	for (const tab of ["Code", "Parts"]) {
+		await page.getByRole("radio", { name: tab, exact: true }).click();
+		await page.getByRole("radio", { name: "Preview", exact: true }).click();
+		await expect(receipt).toBeVisible();
+	}
+	await view.click();
+	await page.getByRole("radio", { name: "Fit", exact: true }).click();
+	await expect(receipt).toBeVisible();
+	await page.getByRole("button", { name: "Expand", exact: true }).click();
+	await expect(expanded.getByText("Order confirmed", { exact: true })).toBeVisible();
+	await dialog.getByRole("button", { name: "Close", exact: true }).click();
+	await page.keyboard.press("Escape");
+	await page.getByRole("navigation", { name: "Template stages" }).getByRole("link", { name: "Launch" }).click();
+	await expect(frame.getByRole("button", { name: "Start over" })).toBeVisible();
 });
 
 test("a refused clipboard selects the guide for manual copying", async ({ page }) => {
@@ -1008,8 +1043,10 @@ test("Team board links open the requested phone pane and keep the guide in sync"
 	await expect(frame.getByRole("radio", { name: "Thread" })).toBeChecked();
 	await expect(frame.getByRole("heading", { name: "Order fulfillment" })).toBeVisible();
 	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await page.locator("#code").getByRole("button", { name: "team-board.css", exact: true }).click();
 	await frame.getByRole("radio", { name: /Live work/ }).click();
 	await expect(page).toHaveURL(/stage=live-work/);
 	await expect(page.getByRole("heading", { name: "Team board · Live work" })).toBeFocused();
+	await expect(page.locator("#code").getByRole("button", { name: "TeamBoard.tsx", pressed: true })).toBeVisible();
 	await expect(frame.getByRole("treegrid")).toBeVisible();
 });

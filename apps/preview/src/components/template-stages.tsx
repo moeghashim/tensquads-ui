@@ -54,6 +54,46 @@ export function TemplateTools({ label, title, children }: { label: ReactNode; ti
 
 type Stage = ReturnType<typeof templateStages>[number];
 
+export function StageHeading({
+	current,
+	locale,
+	active,
+	focusOnMount,
+}: {
+	current: Stage;
+	locale: Locale;
+	active: boolean;
+	focusOnMount: boolean;
+}) {
+	const heading = useRef<HTMLHeadingElement>(null);
+	const [announced, setAnnounced] = useState(false);
+	const previous = useRef<string | undefined>(undefined);
+	useEffect(() => {
+		const target = `${current.id}/${focusOnMount}`;
+		if (!active || previous.current === target) return;
+		if (focusOnMount || previous.current) {
+			heading.current?.focus({ preventScroll: true });
+			if (heading.current?.closest(".stage-box") && window.matchMedia("(max-width: 40rem)").matches)
+				heading.current?.closest(".stage-box")?.scrollIntoView({ block: "start" });
+			else heading.current?.scrollIntoView({ block: "nearest" });
+			setAnnounced(true);
+		}
+		previous.current = target;
+	}, [current.id, active, focusOnMount]);
+	return (
+		<>
+			<h2 tabIndex={-1} ref={heading}>
+				{current.title}
+			</h2>
+			<span role="status" className="tpl-announcement">
+				{active &&
+					announced &&
+					(locale === "ar" ? `المرحلة الحالية: ${current.label}` : `Current stage: ${current.label}`)}
+			</span>
+		</>
+	);
+}
+
 export function TemplateStages({
 	name,
 	locale,
@@ -61,6 +101,8 @@ export function TemplateStages({
 	stages,
 	current,
 	linked,
+	active,
+	onReselect,
 	readme,
 }: {
 	name: TemplateName;
@@ -69,23 +111,12 @@ export function TemplateStages({
 	stages: Stage[];
 	current: Stage;
 	linked: boolean;
+	active: boolean;
+	onReselect: () => void;
 	readme: string;
 }) {
 	const ar = locale === "ar";
-	const heading = useRef<HTMLHeadingElement>(null);
-	const [status, setStatus] = useState("");
-	const previous = useRef<string | undefined>(undefined);
 	const guide = readStageGuide(readme, current.id);
-	useEffect(() => {
-		if (linked || previous.current) {
-			heading.current?.focus({ preventScroll: true });
-			if (window.matchMedia("(max-width: 40rem)").matches)
-				heading.current?.closest(".stage-box")?.scrollIntoView({ block: "start" });
-			else heading.current?.scrollIntoView({ block: "nearest" });
-			setStatus(ar ? `المرحلة الحالية: ${current.label}` : `Current stage: ${current.label}`);
-		}
-		previous.current = current.id;
-	}, [current.id, current.label, linked, ar]);
 	return (
 		<>
 			<nav className="tpl-picker" aria-label={ar ? "مراحل القالب" : "Template stages"}>
@@ -96,6 +127,10 @@ export function TemplateStages({
 						params={{ name }}
 						search={{ ...search, stage: id } as never}
 						resetScroll={false}
+						onClick={(event) => {
+							if (linked && id === current.id && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
+								onReselect();
+						}}
 						aria-current={id === current.id ? "step" : undefined}
 					>
 						{meta && (
@@ -113,12 +148,7 @@ export function TemplateStages({
 				))}
 			</nav>
 			<div className="tpl-stage-info">
-				<h2 tabIndex={-1} ref={heading}>
-					{current.title}
-				</h2>
-				<span role="status" className="tpl-announcement">
-					{status}
-				</span>
+				<StageHeading current={current} locale={locale} active={active} focusOnMount={linked} />
 				<StageCopy key={current.id} guide={guide} locale={locale} />
 			</div>
 		</>

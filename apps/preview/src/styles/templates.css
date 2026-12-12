@@ -1412,6 +1412,12 @@
 		stroke-linejoin: round;
 	}
 
+	.tpl-expanded-frame {
+		display: flex;
+		flex: 1;
+		min-block-size: 0;
+	}
+
 	.stage-canvas--template {
 		padding: var(--ts-space-4);
 		background: var(--ts-surface-secondary);

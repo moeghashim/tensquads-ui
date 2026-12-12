@@ -14,7 +14,7 @@ import {
 	SegmentedControlIndicator,
 	SegmentedControlItem,
 } from "@tensquads/ui/react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppShell } from "../../../../templates/app-shell/AppShell";
 import { ChatPage } from "../../../../templates/chat/ChatPage";
 import { Dashboard } from "../../../../templates/dashboard/Dashboard";
@@ -29,7 +29,7 @@ import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../components/docs-rail";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { computeStageScale } from "../components/stage-scale";
-import { TemplateStages, TemplateTools, templateStages } from "../components/template-stages";
+import { StageHeading, TemplateStages, TemplateTools, templateStages } from "../components/template-stages";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
@@ -243,22 +243,21 @@ function PhoneIcon() {
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function TemplateFrame({
-	initialUrl,
+	stage,
+	urlForStage,
 	title,
 	mode,
+	observe,
 }: {
-	initialUrl: string;
+	stage: string | undefined;
+	urlForStage: (stage: string | undefined) => string;
 	title: string;
-	mode: "native" | "fit" | "phone";
+	mode: "native" | "fit" | "phone" | "expanded";
+	observe: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
-	// A running demo owns its answers and cart until the visitor opens a different view.
-	const [src] = useState(initialUrl);
-	if (mode === "native")
-		return <iframe title={title} className="stage-frame stage-frame--native" src={src} data-width="native" />;
-	return <ScaledStageFrame src={src} title={title} mode={mode} />;
-}
-
-function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mode: "fit" | "phone" }) {
+	const [initialStage] = useState(stage);
+	const url = urlForStage(initialStage);
+	const [src] = useState(url);
 	const hostRef = useRef<HTMLDivElement | null>(null);
 	const [hostWidth, setHostWidth] = useState(0);
 
@@ -278,21 +277,22 @@ function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mo
 
 	const scaleInfo = computeStageScale(hostWidth);
 	const isPhone = mode === "phone";
+	const fit = mode === "fit";
 
 	return (
 		<div
 			ref={hostRef}
-			className={isPhone ? "sl-scale-outer sl-scale-outer--phone" : "sl-scale-outer"}
-			data-natural-width={isPhone ? undefined : String(scaleInfo.frameWidth)}
-			data-stage-scaled={isPhone ? "false" : scaleInfo.scaled ? "true" : "false"}
-			data-stage-scale={isPhone ? "1.0000" : scaleInfo.scale.toFixed(4)}
-			data-stage-ready={isPhone || hostWidth > 0 ? "true" : "false"}
-			style={isPhone ? undefined : { blockSize: `${scaleInfo.scaledHeight}px` }}
+			className={fit ? "sl-scale-outer" : isPhone ? "sl-scale-outer sl-scale-outer--phone" : undefined}
+			data-natural-width={fit ? String(scaleInfo.frameWidth) : undefined}
+			data-stage-scaled={fit && scaleInfo.scaled ? "true" : "false"}
+			data-stage-scale={fit ? scaleInfo.scale.toFixed(4) : "1.0000"}
+			data-stage-ready={!fit || hostWidth > 0 ? "true" : "false"}
+			style={fit ? { blockSize: `${scaleInfo.scaledHeight}px` } : undefined}
 		>
 			<div
-				className={isPhone ? "sl-scale-inner sl-scale-inner--phone" : "sl-scale-inner"}
+				className={fit ? "sl-scale-inner" : isPhone ? "sl-scale-inner sl-scale-inner--phone" : undefined}
 				style={
-					isPhone
+					!fit
 						? undefined
 						: {
 								inlineSize: `${scaleInfo.frameWidth}px`,
@@ -303,10 +303,13 @@ function ScaledStageFrame({ src, title, mode }: { src: string; title: string; mo
 			>
 				<iframe
 					title={title}
-					className={isPhone ? "stage-frame stage-frame--phone" : "stage-frame"}
+					ref={observe}
+					data-preview-url={url}
+					data-width={mode}
+					className={mode === "expanded" ? "sl-expand-dialog__frame" : `stage-frame stage-frame--${mode}`}
 					src={src}
 					style={
-						isPhone
+						!fit
 							? undefined
 							: {
 									inlineSize: `${scaleInfo.frameWidth}px`,
@@ -427,10 +430,23 @@ function TemplatePage() {
 	const [stageTheme, setStageTheme] = useState<"light" | "dark" | null>(null);
 	const [stageWidthChoice, setStageWidthChoice] = useState<"native" | "fit" | "phone" | null>(null);
 	const [compactViewport, setCompactViewport] = useState(false);
-	const [expandedUrl, setExpandedUrl] = useState<string | null>(null);
+	const [expanded, setExpanded] = useState(false);
+	const inlineCanvas = useRef<HTMLDivElement>(null);
+	const mountExpandedFrame = useCallback((host: HTMLDivElement | null) => {
+		const iframe = inlineCanvas.current?.querySelector("iframe");
+		const original = iframe?.parentElement;
+		if (!host || !iframe || !original) return;
+		host.moveBefore(iframe, null);
+		return () => {
+			if (original.isConnected) original.moveBefore(iframe, null);
+		};
+	}, []);
 	const expandedAdvanced = useRef(false);
 	const firstFile = current ? readStageGuide(readme, current.id).file : (codeFiles[0]?.path ?? entry.file);
-	const [codeFile, setCodeFile] = useState(firstFile);
+	const fileScope = `${name}/${current?.id ?? ""}`;
+	const [selection, setSelection] = useState({ scope: fileScope, file: firstFile });
+	if (selection.scope !== fileScope) setSelection({ scope: fileScope, file: firstFile });
+	const setCodeFile = (file: string) => setSelection({ scope: fileScope, file });
 
 	const progress = useRef<string | undefined | null>(linked?.id);
 	const [frameRevision, setFrameRevision] = useState(0);
@@ -450,14 +466,23 @@ function TemplatePage() {
 			setFrameRevision((previous) => previous + 1);
 			setStageWidthChoice(null);
 			setStageTab("preview");
-			setExpandedUrl(null);
+			setExpanded(false);
 		}
 		progress.current = null;
 	}, [name, stageId]);
 
 	useEffect(() => {
-		setCodeFile(firstFile);
-	}, [firstFile]);
+		const frame = window.frameElement;
+		if (!search.frame || !frame) return;
+		const syncView = () => {
+			const href = frame.getAttribute("data-preview-url");
+			if (href && href !== router.history.location.href) void router.navigate({ href, replace: true });
+		};
+		const observer = new MutationObserver(syncView);
+		observer.observe(frame, { attributes: true, attributeFilter: ["data-preview-url"] });
+		syncView();
+		return () => observer.disconnect();
+	}, [router, search.frame]);
 
 	const previewLocale = stageLocale ?? locale;
 	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
@@ -517,7 +542,7 @@ function TemplatePage() {
 		};
 	});
 
-	const frameUrl = (stage: string | undefined, isolated = false) =>
+	const frameUrl = (stage: string | undefined) =>
 		router.buildLocation({
 			to: "/templates/$name",
 			params: { name },
@@ -526,19 +551,19 @@ function TemplatePage() {
 				theme: previewThemeValue,
 				...(previewDir ? { dir: previewDir } : {}),
 				stage,
-				isolated: isolated || undefined,
+				isolated: (!expanded && stageWidth === "native") || undefined,
 				frame: true,
 			},
 		}).href;
 
 	// Keep the running frame alive when a demo advances so its answers and cart survive.
 	function observeStage(iframe: HTMLIFrameElement | null) {
-		if (!iframe || !current) return;
+		if (!iframe) return;
 		function syncStage(element: HTMLElement) {
 			const stage = element.dataset.onboardingStage ?? element.dataset.boardStage;
 			if (!stage || stage === current?.id || !stages.some((item) => item.id === stage)) return;
 			progress.current = stage;
-			if (expandedUrl) expandedAdvanced.current = true;
+			if (expanded) expandedAdvanced.current = true;
 			setStageWidthChoice(stageWidth);
 			void router.navigate({
 				to: "/templates/$name",
@@ -550,7 +575,14 @@ function TemplatePage() {
 		const observer = new MutationObserver(([change]) => {
 			if (change) syncStage(change.target as HTMLElement);
 		});
+		function closeOnEscape(event: KeyboardEvent) {
+			if (expanded && event.key === "Escape" && !event.defaultPrevented) {
+				event.preventDefault();
+				setExpanded(false);
+			}
+		}
 		function observe(event?: Event) {
+			iframe?.contentWindow?.addEventListener("keydown", closeOnEscape);
 			const root = iframe?.contentDocument?.querySelector<HTMLElement>(
 				"[data-onboarding-stage], [data-board-stage]",
 			);
@@ -563,17 +595,13 @@ function TemplatePage() {
 		iframe.addEventListener("load", observe);
 		return () => {
 			iframe.removeEventListener("load", observe);
+			iframe.contentWindow?.removeEventListener("keydown", closeOnEscape);
 			observer.disconnect();
 		};
 	}
 	function changeExpanded(open: boolean) {
-		if (open) {
-			expandedAdvanced.current = false;
-			setExpandedUrl(frameUrl(stageId));
-		} else {
-			setExpandedUrl(null);
-			if (expandedAdvanced.current) setFrameRevision((previous) => previous + 1);
-		}
+		if (open) expandedAdvanced.current = false;
+		setExpanded(open);
 	}
 
 	const tocItems = [
@@ -670,7 +698,7 @@ function TemplatePage() {
 					<span>{copy.widthPhone}</span>
 				</SegmentedControlItem>
 			</SegmentedControl>
-			<Dialog open={expandedUrl !== null} onOpenChange={changeExpanded}>
+			<Dialog open={expanded} onOpenChange={changeExpanded}>
 				<DialogTrigger
 					render={<Button variant="outline" size="sm" className="sl-expand-btn" aria-label={copy.expand} />}
 				>
@@ -686,24 +714,10 @@ function TemplatePage() {
 				>
 					<div className="sl-expand-dialog__head">
 						<DialogTitle>{localized.title}</DialogTitle>
+						{current && expanded && <StageHeading current={current} locale={locale} active focusOnMount={false} />}
 						<DialogClose render={<Button variant="soft" size="sm" />}>{copy.close}</DialogClose>
 					</div>
-					{expandedUrl && (
-						<iframe
-							title={`${localized.title} — ${copy.expand}`}
-							className="sl-expand-dialog__frame"
-							ref={observeStage}
-							src={expandedUrl}
-							onLoad={(event) => {
-								event.currentTarget.contentWindow?.addEventListener("keydown", (event) => {
-									if (event.key === "Escape" && !event.defaultPrevented) {
-										event.preventDefault();
-										changeExpanded(false);
-									}
-								});
-							}}
-						/>
-					)}
+					{expanded && <div className="tpl-expanded-frame" ref={mountExpandedFrame} />}
 				</DialogContent>
 			</Dialog>
 		</div>
@@ -837,38 +851,35 @@ function TemplatePage() {
 					)}
 				</section>
 
-				{stageTab === "preview" && (
-					<>
-						{current && (
-							<TemplateStages
-								name={name}
-								locale={locale}
-								search={search}
-								stages={stages}
-								current={current}
-								linked={!!linked}
-								readme={readme}
-							/>
-						)}
-						<div
-							ref={expandedUrl ? undefined : (canvas) => observeStage(canvas?.querySelector("iframe") ?? null)}
-							className="stage-canvas--template"
-						>
-							<TemplateFrame
-								key={`${frameUrl(undefined, stageWidth === "native")}:${frameRevision}`}
-								initialUrl={frameUrl(stageId, stageWidth === "native")}
-								title={`${localized.title} — ${copy.tabs.preview}`}
-								mode={stageWidth}
-							/>
-						</div>
-					</>
+				{stageTab === "preview" && current && (
+					<TemplateStages
+						name={name}
+						locale={locale}
+						search={search}
+						stages={stages}
+						current={current}
+						linked={!!linked}
+						active={!expanded}
+						onReselect={() => setFrameRevision((previous) => previous + 1)}
+						readme={readme}
+					/>
 				)}
+				<div hidden={stageTab !== "preview"} ref={inlineCanvas} className="stage-canvas--template">
+					<TemplateFrame
+						key={`${name}:${frameRevision}`}
+						stage={stageId}
+						urlForStage={frameUrl}
+						title={`${localized.title} — ${expanded ? copy.expand : copy.tabs.preview}`}
+						mode={expanded ? "expanded" : stageWidth}
+						observe={observeStage}
+					/>
+				</div>
 
 				{stageTab === "code" && (
 					<div className="stage-panel--inset">
 						<TemplateCodeCard
 							files={codeFiles}
-							activeFile={codeFile}
+							activeFile={selection.file}
 							onFileChange={setCodeFile}
 							copyLabel={copy.copyCode}
 							copiedLabel={clipboard.copied}
@@ -948,7 +959,7 @@ function TemplatePage() {
 				</div>
 				<TemplateCodeCard
 					files={codeFiles}
-					activeFile={codeFile}
+					activeFile={selection.file}
 					onFileChange={setCodeFile}
 					copyLabel={copy.copyCode}
 					copiedLabel={clipboard.copied}
