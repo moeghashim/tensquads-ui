@@ -1,0 +1,14 @@
+en Inspect stock → http://127.0.0.1:18176/components/RecordTable?locale=en&dir=ltr&theme=light&example=stock
+Back → http://127.0.0.1:18176/components?locale=en&dir=ltr&theme=light&group=data&item=RecordTable
+- [Inspect stock](/components/RecordTable?example=stock)
+en Inspect the market → http://127.0.0.1:18176/templates/onboarding?locale=en&dir=ltr&theme=light&stage=market
+Back → http://127.0.0.1:18176/templates?locale=en&dir=ltr&theme=light&group=conversation&item=onboarding
+- [Inspect the market](/templates/onboarding?stage=market)
+Try it → http://127.0.0.1:18176/components/RecordTable?locale=en&dir=ltr&theme=light&example=stock
+ar فحص المخزون → http://127.0.0.1:18176/components/RecordTable?locale=ar&dir=rtl&theme=dark&example=stock
+Back → http://127.0.0.1:18176/components?locale=ar&dir=rtl&theme=dark&group=data&item=RecordTable
+- [فحص المخزون](/components/RecordTable?locale=ar&example=stock)
+ar فحص السوق → http://127.0.0.1:18176/templates/onboarding?locale=ar&dir=rtl&theme=dark&stage=market
+Back → http://127.0.0.1:18176/templates?locale=ar&dir=rtl&theme=dark&group=conversation&item=onboarding
+- [فحص السوق](/templates/onboarding?locale=ar&stage=market)
+Try it → http://127.0.0.1:18176/components/RecordTable?locale=ar&dir=rtl&theme=dark&example=stock

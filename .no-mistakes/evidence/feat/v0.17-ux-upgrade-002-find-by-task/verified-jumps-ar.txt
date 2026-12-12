@@ -1,0 +1,7 @@
+فحص المخزون → /components/RecordTable?locale=ar&dir=rtl&theme=dark&example=stock
+Back → /components?locale=ar&dir=rtl&theme=dark&group=data&item=RecordTable
+- [فحص المخزون](/components/RecordTable?locale=ar&example=stock)
+فحص السوق → /templates/onboarding?locale=ar&dir=rtl&theme=dark&stage=market
+Back → /templates?locale=ar&dir=rtl&theme=dark&group=conversation&item=onboarding
+- [فحص السوق](/templates/onboarding?locale=ar&stage=market)
+Try it → /components/RecordTable?locale=ar&dir=rtl&theme=dark&example=stock

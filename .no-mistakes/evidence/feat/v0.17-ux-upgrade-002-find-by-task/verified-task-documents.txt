@@ -1,0 +1,4 @@
+/components/RecordTable.md?locale=en → edit prices • update inventory • تعديل الأسعار • تحديث المخزون
+/components/RecordTable.md?locale=ar → edit prices • update inventory • تعديل الأسعار • تحديث المخزون
+/templates/onboarding.md?locale=en → research a market • launch a store • دراسة السوق • إطلاق متجر
+/templates/onboarding.md?locale=ar → research a market • launch a store • دراسة السوق • إطلاق متجر

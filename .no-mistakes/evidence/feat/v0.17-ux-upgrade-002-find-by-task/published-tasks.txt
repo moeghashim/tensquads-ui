@@ -1,0 +1,8 @@
+/components/RecordTable.md?locale=ar
+edit prices • update inventory • تعديل الأسعار • تحديث المخزون
+/components/RecordTable.md?locale=en
+edit prices • update inventory • تعديل الأسعار • تحديث المخزون
+/components/CurrencyInput.md?locale=ar
+enter a price • edit prices in SAR • إدخال سعر • تعديل الأسعار بالريال
+/components/CurrencyInput.md?locale=en
+enter a price • edit prices in SAR • إدخال سعر • تعديل الأسعار بالريال

@@ -1,0 +1,7 @@
+Inspect stock → /components/RecordTable?locale=en&dir=ltr&theme=light&example=stock
+Back → /components?locale=en&dir=ltr&theme=light&group=data&item=RecordTable
+- [Inspect stock](/components/RecordTable?example=stock)
+Inspect the market → /templates/onboarding?locale=en&dir=ltr&theme=light&stage=market
+Back → /templates?locale=en&dir=ltr&theme=light&group=conversation&item=onboarding
+- [Inspect the market](/templates/onboarding?stage=market)
+Try it → /components/RecordTable?locale=en&dir=ltr&theme=light&example=stock

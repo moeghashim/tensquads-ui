@@ -1,0 +1,15 @@
+GET /components/RecordTable.md
+## Tasks
+edit prices • update inventory • تعديل الأسعار • تحديث المخزون
+
+GET /components/RecordTable.md?locale=ar
+## المهام
+edit prices • update inventory • تعديل الأسعار • تحديث المخزون
+
+GET /templates/onboarding.md
+## Tasks
+research a market • launch a store • دراسة السوق • إطلاق متجر
+
+GET /templates/onboarding.md?locale=ar
+## المهام
+research a market • launch a store • دراسة السوق • إطلاق متجر
