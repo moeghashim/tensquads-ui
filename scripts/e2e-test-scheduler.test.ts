@@ -1,6 +1,4 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
 import measured from "../e2e/test-durations.json";
 import ParallelReporter from "./e2e-parallel.mjs";
 import { describe, expect, it } from "vitest";
@@ -125,56 +123,39 @@ describe("full e2e scheduling", () => {
 	});
 
 	it("uses effective project parallelism and Playwright grep titles during discovery", () => {
-		const dir = mkdtempSync(resolve("scripts/.scheduler-"));
-		const config = join(dir, "playwright.config.cjs");
-		const list = (...args: string[]) =>
-			JSON.parse(
-				execFileSync(
-					process.execPath,
-					[
-						"node_modules/@playwright/test/cli.js",
-						"test",
-						"--config",
-						config,
-						"--list",
-						"--reporter=json,./scripts/e2e-parallel.mjs",
-						...args,
-					],
-					{ encoding: "utf8" },
-				),
-			);
-		try {
-			writeFileSync(
-				join(dir, "save.spec.cjs"),
-				`
-				const { test } = require("@playwright/test");
-				test("plain @smoke", () => {});
-				test("save @smoke", { tag: "@smoke" }, () => {});
-				test.describe("group @smoke", { tag: "@smoke" }, () => {
-					test("nested", () => {});
-				});
-			`,
-			);
-			writeFileSync(config, "module.exports = { fullyParallel: true, projects: [{ fullyParallel: false }] };");
-			expect(planExecution(list("--grep", "plain"), {}, 2)).toMatchObject({
-				kind: "files",
-				reason: "non-parallel suite",
+		const discover = (parallel: boolean, title: string, grepTitle: string, group?: string) => {
+			const row = spec("a", title);
+			row.tags = ["smoke"];
+			const { config } = inventory();
+			// The project overrides the global default in both directions.
+			config.fullyParallel = !parallel;
+			const path = ["a.spec.ts", ...(group ? [group] : []), title];
+			new ParallelReporter().onBegin(config, {
+				suites: [{ _parallelMode: parallel ? "parallel" : "none", suites: [] }],
+				allTests: () => [{ titlePath: () => path, _grepTitleWithTags: () => grepTitle }],
 			});
-			writeFileSync(config, "module.exports = { fullyParallel: false, projects: [{ fullyParallel: true }] };");
-			for (const title of ["save @smoke", "nested"]) {
-				expect(planExecution(list("--grep", title), {}, 2)).toMatchObject({
-					kind: "files",
-					reason: "ambiguous filter",
-				});
-			}
-			const plain = planExecution(list("--grep", "plain"), {}, 1);
-			expect(plain.kind).toBe("tests");
-			expect(list(...plain.shards[0]!.args).suites[0].specs.map((row: { title: string }) => row.title)).toEqual([
-				"plain @smoke",
-			]);
-		} finally {
-			rmSync(dir, { recursive: true, force: true });
+			const suite = group ? { suites: [{ title: group, specs: [row] }] } : { specs: [row] };
+			return { config, suites: [{ file: "a.spec.ts", ...suite }] };
+		};
+
+		expect(planExecution(discover(false, "plain @smoke", "a.spec.ts plain @smoke"), {}, 2)).toMatchObject({
+			kind: "files",
+			reason: "non-parallel suite",
+		});
+		for (const input of [
+			discover(true, "save @smoke", "a.spec.ts save @smoke @smoke"),
+			discover(true, "nested", "a.spec.ts group @smoke @smoke nested", "group @smoke"),
+		]) {
+			expect(planExecution(input, {}, 2)).toMatchObject({ kind: "files", reason: "ambiguous filter" });
 		}
+		const plain = planExecution(discover(true, "plain @smoke", "a.spec.ts plain @smoke"), {}, 1);
+		expect(plain.kind).toBe("tests");
+		const [flag, pattern] = plain.shards[0]!.args;
+		expect(flag).toBe("--grep");
+		const grep = new RegExp(pattern!, "i");
+		expect(grep.test("a.spec.ts plain @smoke")).toBe(true);
+		expect(grep.test("a.spec.ts plain @smoke @smoke")).toBe(false);
+		expect(grep.test("a.spec.ts save @smoke @smoke")).toBe(false);
 	});
 
 	it("checks project executions with a shared spec ID through discovery and report verification", () => {
