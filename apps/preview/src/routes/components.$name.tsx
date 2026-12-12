@@ -157,6 +157,7 @@ import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import { ScatterPlotPreview } from "../components/scatter-plot-preview";
 import { SearchRecovery } from "../components/search-recovery";
+import { tryExampleEvent } from "../components/site-page-commands";
 import { StageTrackPreview } from "../components/stage-track-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
@@ -429,6 +430,14 @@ function ComponentPage() {
 		setStageWidth("fit");
 		setViewOpen(false);
 		setExpanded(false);
+	}, [name]);
+
+	useEffect(() => {
+		const showExample = (event: Event) => {
+			if ((event as CustomEvent<string>).detail === name) setStageTab("preview");
+		};
+		window.addEventListener(tryExampleEvent, showExample);
+		return () => window.removeEventListener(tryExampleEvent, showExample);
 	}, [name]);
 
 	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
@@ -1228,7 +1237,7 @@ function useSelectedExample() {
 	return selectedExample(name, id);
 }
 
-function PreviewGuide({ locale }: { locale: Locale }) {
+function PreviewGuide({ locale, direction }: Pick<ComponentExampleProps, "locale" | "direction">) {
 	const guide = useSelectedExample();
 	const search = useRouterState({
 		select: (state) => state.location.search as Record<string, unknown> & { siteSearch?: Record<string, unknown> },
@@ -1239,6 +1248,7 @@ function PreviewGuide({ locale }: { locale: Locale }) {
 			key={guide.task.example + locale}
 			guide={guide}
 			locale={locale}
+			direction={direction}
 			frame={frame}
 			siteSearch={frame ? (search.siteSearch ?? {}) : search}
 		/>
@@ -1255,7 +1265,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "AgentRun")
 		return (
 			<>
-				<PreviewGuide locale={locale} />
+				<PreviewGuide locale={locale} direction={direction} />
 				<AgentRunPreview locale={locale} stream={stream ?? null} />
 			</>
 		);
@@ -1326,7 +1336,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "RecordTable") {
 		return (
 			<>
-				<PreviewGuide locale={locale} />
+				<PreviewGuide locale={locale} direction={direction} />
 				<RecordTablePreview key={locale} locale={locale} stream={stream ?? null} />
 			</>
 		);
@@ -1933,7 +1943,7 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 		const sizes = ["sm", "md", "lg"] as const;
 		return (
 			<>
-				<PreviewGuide locale={locale} />
+				<PreviewGuide locale={locale} direction={direction} />
 				<div className="gallery button-preview">
 					<Link className="route-example" to="/components" search={search as never}>
 						{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}

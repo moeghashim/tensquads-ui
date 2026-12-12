@@ -42,6 +42,36 @@ test("Enter saves a price and moves down, Retry saves the retained draft", async
 	await expect(silk).toContainText("520");
 	await expect(status).toContainText("Edit Silk Abaya");
 });
+test("a corrected price saves with Enter after the first failure", async ({ page }) => {
+	const guide = await openExample(page, "RecordTable", "edit-price", "Edit a price");
+	const grid = guide.getByRole("grid");
+	const silk = grid.getByRole("row", { name: /Silk Abaya/ }).locator('[data-col="price"]');
+	const status = guide.locator('p[role="status"]');
+	await silk.click();
+	await grid.getByRole("textbox").fill("490");
+	await page.keyboard.press("Enter");
+	await expect(status).toContainText("save failed. Draft: SAR 490");
+	await silk.click();
+	await grid.getByRole("textbox").fill("480");
+	await page.keyboard.press("Enter");
+	await expect(status).toHaveText("Saved Silk Abaya locally at SAR 480.");
+	await expect(silk).toContainText("480");
+	await expect(guide.getByRole("button", { name: "Retry" })).toHaveCount(0);
+});
+
+test("Try it opens Preview when the same guide is already selected", async ({ page }) => {
+	const guide = await openExample(page, "Button", "submit-once", "Submit once");
+	const stage = page.locator(".stage-box");
+	await stage.getByRole("radio", { name: "Code", exact: true }).click();
+	await expect(guide).toBeHidden();
+	await page.keyboard.press("ControlOrMeta+k");
+	const palette = page.getByRole("dialog", { name: "Search", exact: true });
+	await palette.getByRole("combobox").fill("Button");
+	await palette.getByRole("link", { name: "Try it" }).click();
+	await expect(stage.getByRole("radio", { name: "Preview", exact: true })).toBeChecked();
+	await expect(guide).toBeVisible();
+});
+
 test("pending Submit ignores a second press and Reset restores the count", async ({ page }) => {
 	await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
 	const guide = await openExample(page, "Button", "submit-once", "Submit once");

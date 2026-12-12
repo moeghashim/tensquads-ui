@@ -22,6 +22,7 @@ import { componentExample, type GalleryTask } from "../task-index";
 import { resultCount, score } from "../task-search";
 import { useCloseDocsDrawer } from "./docs-drawer-context";
 import { SearchRecovery } from "./search-recovery";
+import { tryExampleEvent } from "./site-page-commands";
 import { getSiteSearchLabels } from "./site-shell-data";
 import { reason, TaskPreview } from "./task-preview";
 
@@ -221,6 +222,7 @@ export function GalleryCommandDialog({
 															event.altKey
 														)
 															return;
+														window.dispatchEvent(new CustomEvent(tryExampleEvent, { detail: guide.name }));
 														closeDrawer();
 														close();
 													}}

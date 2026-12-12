@@ -15,11 +15,12 @@ export function EditPrice({ locale = "en" }: { locale?: "en" | "ar" }) {
 	const ar = locale === "ar";
 	const [rows, setRows] = useState(() => products(ar));
 	const [draft, setDraft] = useState<number | null>(null);
-	const [retried, setRetried] = useState(false);
+	const [failedOnce, setFailedOnce] = useState(false);
 	const [saved, setSaved] = useState("");
 	const [message, setMessage] = useState("");
 	function save(id: string, price: number) {
 		setRows((current) => current.map((row) => (row.id === id ? { ...row, price } : row)));
+		if (id === "silk") setDraft(null);
 		setSaved(id);
 		const product = rows.find((row) => row.id === id)?.product;
 		const amount = price.toLocaleString(ar ? "ar-EG" : "en-US");
@@ -61,7 +62,8 @@ export function EditPrice({ locale = "en" }: { locale?: "en" | "ar" }) {
 						setMessage(ar ? "السعر مطلوب." : "Enter a price.");
 						return;
 					}
-					if (id === "silk" && !retried) {
+					if (id === "silk" && !failedOnce) {
+						setFailedOnce(true);
 						setDraft(Number(value));
 						setSaved("");
 						setMessage("");
@@ -78,14 +80,7 @@ export function EditPrice({ locale = "en" }: { locale?: "en" | "ar" }) {
 						(ar ? "لتجربة إعادة المحاولة، يمكن تعديل سعر العباءة." : "Edit Silk Abaya to try a failed save.")}
 			</p>
 			{draft !== null && (
-				<Button
-					size="sm"
-					onClick={() => {
-						save("silk", draft);
-						setDraft(null);
-						setRetried(true);
-					}}
-				>
+				<Button size="sm" onClick={() => save("silk", draft)}>
 					{ar ? "إعادة المحاولة" : "Retry"}
 				</Button>
 			)}

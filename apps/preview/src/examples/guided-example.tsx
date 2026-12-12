@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
 import { useState } from "react";
-import type { Locale } from "../state";
+import type { Direction, Locale } from "../state";
 import { componentExample, componentExamples, taskPhrase } from "../task-index";
 import { EditPrice, products } from "./edit-price";
 import priceCode from "./edit-price.tsx?raw";
@@ -59,11 +59,13 @@ export function selectedExample(name: string, id: unknown) {
 export function GuidedExample({
 	guide,
 	locale,
+	direction,
 	frame,
 	siteSearch,
 }: {
 	guide: NonNullable<ReturnType<typeof selectedExample>>;
 	locale: Locale;
+	direction: Direction;
 	frame: boolean;
 	siteSearch: Record<string, unknown>;
 }) {
@@ -103,7 +105,7 @@ export function GuidedExample({
 						}
 					>
 						{ar ? "المثال التالي" : "Next example"}
-						<span aria-hidden="true">{ar ? "←" : "→"}</span>
+						<span aria-hidden="true">{direction === "rtl" ? "←" : "→"}</span>
 					</Button>
 					<span>{taskPhrase(next, locale)}</span>
 				</footer>
