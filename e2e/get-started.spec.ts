@@ -1,14 +1,16 @@
 import { expect, test } from "@playwright/test";
+import { buildCommit } from "../apps/preview/src/build-commit";
 import pkg from "../package.json" with { type: "json" };
 import { openPreview, type PreviewState } from "./helpers/preview";
 
 const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
 
+const pinnedCommand = `npm install github:moeghashim/tensquads-ui#${buildCommit || "<commit-sha>"}`;
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 
 test("getting started covers agent setup", async ({ page }) => {
 	await openPreview(page, enLight, "/get-started");
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Give your agent the UI contract");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Get started");
 	await expect(page.getByRole("heading", { name: "Install the agent skills" })).toBeVisible();
 	await expect(page.getByRole("link", { name: /component index in llms.txt/ })).toHaveAttribute(
 		"href",
@@ -16,20 +18,21 @@ test("getting started covers agent setup", async ({ page }) => {
 	);
 	await expect(page.getByRole("heading", { name: "Render streamed UI" })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Agent-ready screens" })).toBeVisible();
-	await expect(page.locator(".get-started-code pre[dir='ltr']")).toHaveCount(11);
-	await expect(page.locator(".get-started-code code").first()).toContainText("tensquads-ui#<commit-sha>");
-	await expect(page.locator(".get-started-code code").nth(1)).toContainText("@tensquads/ui/layer.css");
-	await expect(page.locator(".get-started-code code").nth(1)).toContainText("@tensquads/ui/base.css");
-	await expect(page.locator(".get-started-code code").nth(2)).toContainText("vercel-labs/ui --skill ui-sdk");
-	await expect(page.locator(".get-started-code code").nth(4)).toContainText("TensquadsRenderer");
-	await expect(page.locator(".get-started-code code").nth(5)).toContainText('root = Card("Store summary"');
-	await expect(page.locator(".get-started-code code").nth(6)).toContainText(
+	const samples = page.locator(".get-started-section .get-started-code code");
+	for (const snippet of [
+		"@tensquads/ui/layer.css",
+		"@tensquads/ui/base.css",
+		"vercel-labs/ui --skill ui-sdk",
+		"TensquadsRenderer",
+		'root = Card("Store summary"',
 		"createAnthropicProvider(env.ANTHROPIC_API_KEY)",
-	);
-	await expect(page.locator(".get-started-code code").nth(6)).toContainText("@tensquads/ui/openui/server/anthropic");
-	await expect(page.locator(".get-started-code code").nth(7)).toContainText("SquadmatePortraits");
-	await expect(page.locator(".get-started-code code").nth(8)).toContainText("createAnthropicProvider(apiKey");
-	await expect(page.locator(".get-started-code code").nth(9)).toContainText(`@ui-sdk/react@${uiSdkVersion}`);
+		"SquadmatePortraits",
+		"createAnthropicProvider(apiKey",
+		`@ui-sdk/react@${uiSdkVersion}`,
+		"allow: (step) => !step.confirm",
+	]) {
+		await expect(samples.filter({ hasText: snippet }).first()).toBeVisible();
+	}
 	await expect(page.locator("[aria-labelledby='agent-heading']")).toContainText(`(${uiSdkVersion})`);
 	await expect(page.locator(".get-started-code code").last()).toContainText("allow: (step) => !step.confirm");
 	await expect(page.locator(".get-started-note").filter({ hasText: "@anthropic-ai/sdk" })).toContainText("1.10.0");
@@ -59,13 +62,13 @@ test("getting started code blocks copy their content", async ({ page }) => {
 			value: { writeText: async (text: string) => sessionStorage.setItem("copied-code", text) },
 		});
 	});
-	const codeBlock = page.locator(".get-started-code").first();
+	const codeBlock = page.locator("section[aria-labelledby=install-heading] .get-started-code");
 	await codeBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(codeBlock.getByRole("status")).toHaveText("Copied");
 	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toContain(
 		"github:moeghashim/tensquads-ui#",
 	);
-	const workerBlock = page.locator(".get-started-code").nth(8);
+	const workerBlock = page.locator(".get-started-code").filter({ hasText: "createAnthropicProvider(apiKey" });
 	await workerBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(workerBlock.getByRole("status")).toHaveText("Copied");
 	const workerCode = await page.evaluate(() => sessionStorage.getItem("copied-code"));
@@ -83,7 +86,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 				value: { writeText: async (text: string) => sessionStorage.setItem("copied-code", text) },
 			});
 		});
-		const codeBlock = page.locator(".get-started-code").first();
+		const codeBlock = page.locator("section[aria-labelledby=install-heading] .get-started-code");
 		const button = codeBlock.getByRole("button");
 		const width = await button.evaluate((element) => element.getBoundingClientRect().width);
 		await button.click();
@@ -98,3 +101,39 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 			.toBeCloseTo(width, 1);
 	});
 }
+
+test("both setup paths show the build pin and matching agent instructions", async ({ page }) => {
+	await openPreview(page, enLight, "/get-started");
+	const app = page.getByRole("radio", { name: "New app" });
+	await expect(app).toBeChecked();
+	const project = page.locator("[aria-labelledby=project-heading]");
+	await expect(project).toContainText("npm create vite");
+	const install = page.locator("[aria-labelledby=install-heading]");
+	await expect(install.locator("code")).toHaveText(pinnedCommand);
+	if (buildCommit) expect(buildCommit).toMatch(/^[a-f0-9]{40}$/);
+	else await expect(install).toContainText("Replace <commit-sha>");
+	const details = page.locator(".setup-agent");
+	const instructions = details.locator("code");
+	await expect(instructions).toBeHidden();
+	await details.locator("summary").press("Enter");
+	await expect(instructions).toBeVisible();
+	await expect(instructions).toContainText("npm create vite");
+	await expect(instructions).toContainText(pinnedCommand);
+	await expect(instructions).toContainText((await page.locator(".setup-rules code").first().textContent())!);
+	await app.press("ArrowRight");
+	await expect(page.getByRole("radio", { name: "Existing app" })).toBeChecked();
+	await expect(project).toContainText("npm ls react react-dom");
+	await expect(instructions).toContainText("npm ls react react-dom");
+	await expect(instructions).not.toContainText("npm create vite");
+	await expect(instructions).toContainText("@layer ui-sdk, tensquads");
+	await details.locator("summary").press("Space");
+	await expect(instructions).toBeHidden();
+	await page.getByRole("link", { name: "Colour", exact: true }).focus();
+	await page.keyboard.press("Tab");
+	const proof = page.getByRole("button", { name: "Test button" });
+	await expect(proof).toBeFocused();
+	await proof.press("Enter");
+	await expect(page.locator(".setup-proof").getByRole("status")).toHaveText("Button activated (1)");
+	const twin = await page.request.get("/get-started.md");
+	expect(await twin.text()).toContain(pinnedCommand);
+});

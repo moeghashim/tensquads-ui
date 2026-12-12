@@ -393,21 +393,46 @@ const en = {
 	back: "Back to home",
 	getStartedTitle: "Get started",
 	getStartedPage: {
-		eyebrow: "For coding agents",
-		title: "Give your agent the UI contract",
-		intro: "Install the shared components, add their styles, and give your coding agent the project skills and component index.",
+		eyebrow: "React 19",
+		title: "Get started",
+		intro: "Set up your app, then test a Button with the keyboard.",
+		pathLabel: "App setup",
+		newApp: "New app",
+		existingApp: "Existing app",
+		newLead: "Create a React app with Vite and TypeScript. Run the remaining commands in my-app.",
+		existingLead: "Check the versions in your project folder. Update React and React DOM together if needed.",
+		prerequisites: "Use Node 20.20 or newer with React and React DOM 19.",
+		createLabel: "Create the project",
+		checkLabel: "Check dependencies",
 		installTitle: "Install from a pinned commit",
-		installLead:
-			"Pin the dependency to a commit on main so installs resolve to the same library version. Replace <commit-sha> with that commit.",
+		installLead: "This command installs the same revision as this site.",
+		fallback: "Replace <commit-sha> with the full SHA of a commit on main before running the command.",
 		installCodeLabel: "Install command",
 		installNote:
-			"Consumer apps run on Node 20.20 or newer (working on this repository uses Node 26) with React and React DOM 19 as peer dependencies. Git installation builds the package and requires Node 20.20 or newer.",
+			"Git installation builds the package. The npm 11 warning about unreviewed install scripts is informational.",
 		stylesTitle: "Load the styles",
-		stylesLead:
-			"Add this to the consumer app's global stylesheet. Import layer.css first (above tailwindcss when used), then fonts, tokens, component styles, and base.css document defaults.",
+		stylesLead: "Import layer.css first in your global stylesheet, above Tailwind if you use it.",
+		starterStyles:
+			"Replace the starter styles in src/index.css with these imports. Remove the App.css import from src/App.tsx.",
+		migration:
+			"Replace the old @layer ui-sdk, tensquads; line with the layer.css import. Keep base.css unless your app supplies its own document defaults.",
 		stylesCodeLabel: "Global stylesheet",
 		stylesNote:
-			"fonts.css self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. Set lang and dir on the html element. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme to light or dark on html and omit themeInitScript and ThemeToggle.",
+			"fonts.css loads IBM Plex Sans, IBM Plex Sans Arabic and JetBrains Mono. base.css includes the keyboard focus ring.",
+		localeTitle: "Language and theme",
+		localeLead:
+			"Choose one opening tag for your document. Set lang and dir on html. Set data-theme to light or dark, or omit it to follow the system.",
+		typography: "Typography",
+		colour: "Colour",
+		direction: "Direction",
+		proof: "Keyboard check",
+		proofLead: "Tab to the button to see the focus ring. Press Enter or Space to try it.",
+		proofButton: "Test button",
+		proofResult: "Button activated",
+		agentSetup: "Setup instructions for your agent",
+		agentLeadIn: "Copy the steps for the selected app, including styles and agent skills.",
+		agentTask:
+			"Read DESIGN.md, browse templates, then read llms.txt and the tensquads-ui skill. Import Button from @tensquads/ui/react. Verify its focus ring with Tab.",
 		skillsTitle: "Install the agent skills",
 		skillsLead:
 			"The repository keeps both skills under .agents/skills. The tensquads-ui skill builds on the UI SDK skill.",

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import {
 	ApprovalCard,
 	Badge,
@@ -16,7 +17,7 @@ import {
 	SwitchThumb,
 	squadmateCharacterName,
 } from "@tensquads/ui/react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../../../../packages/ui/src/icons/Icon";
 import { formatNumber, formatSar, homeCopy } from "../copy/home";
 import type { Locale } from "../state";
@@ -45,7 +46,8 @@ function countInclusiveDays(range: DateRange | null) {
 	return Math.round((end - start) / 86_400_000) + 1;
 }
 
-export function HomeWall({ locale }: { locale: Locale }) {
+type WallProps = { locale: Locale; search: Record<string, unknown> };
+export function HomeWall({ locale, search }: WallProps) {
 	const copy = homeCopy[locale];
 	const w = copy.wall;
 	const [range, setRange] = useState<DateRange | null>(defaultRange);
@@ -115,26 +117,7 @@ export function HomeWall({ locale }: { locale: Locale }) {
 				</div>
 
 				<div className="wall-col wall-col--approval">
-					<div className="wall-approval">
-						<ApprovalCard
-							key={locale}
-							locale={locale}
-							squadmates={{ "bot-petra": "petra" }}
-							actionLabels={{ refund: w.approvalAction }}
-							ruleLabels={{ refund_limit: w.approvalRule }}
-							request={{
-								approvalId: "home-approval-1042",
-								action: "refund",
-								content: w.approvalContent,
-								contentHash: "sha256-home-1042",
-								rule: "refund_limit",
-								limit: null,
-								amount: null,
-								bot: "bot-petra",
-								taskId: "task-1042",
-							}}
-						/>
-					</div>
+					<RefundSample locale={locale} search={search} />
 
 					<article className="ts-card wall-mini">
 						<div className="wall-mini__row">
@@ -248,5 +231,68 @@ export function HomeWall({ locale }: { locale: Locale }) {
 				</div>
 			</div>
 		</section>
+	);
+}
+
+function RefundSample({ locale, search }: WallProps) {
+	const w = homeCopy[locale].wall;
+	const [decision, setDecision] = useState<"approve" | "reject">();
+	const trigger = useRef<HTMLButtonElement | null>(null);
+	const receipt = useRef<HTMLElement>(null);
+	useLayoutEffect(() => {
+		if (decision) receipt.current?.focus();
+		else trigger.current?.focus();
+	}, [decision]);
+	const outcome = decision === "approve" ? w.approved : w.declined;
+	return (
+		<div className="wall-approval">
+			<div
+				inert={!!decision}
+				onClickCapture={(event) => {
+					if (event.target instanceof Element) trigger.current = event.target.closest("button");
+				}}
+			>
+				<ApprovalCard
+					onDecision={(command) => {
+						setDecision(command.decision);
+						// Keep the sample editable when Undo reveals the same controls.
+						return false;
+					}}
+					locale={locale}
+					squadmates={{ "bot-petra": "petra" }}
+					actionLabels={{ refund: w.approvalAction }}
+					ruleLabels={{ refund_limit: w.approvalRule }}
+					request={{
+						approvalId: "home-approval-1042",
+						action: "refund",
+						content: w.approvalContent,
+						contentHash: "sha256-home-1042",
+						rule: "refund_limit",
+						limit: null,
+						amount: null,
+						bot: "bot-petra",
+						taskId: "task-1042",
+					}}
+				/>
+			</div>
+			{decision && (
+				<article className="ts-card wall-receipt" tabIndex={-1} aria-label={outcome} ref={receipt}>
+					<div className="wall-mini__row">
+						<Squadmate agent="petra" state="done" size={32} locale={locale} />
+						<Badge tone={decision === "approve" ? "success" : "default"}>{outcome}</Badge>
+					</div>
+					<strong>{w.approvalContent}</strong>
+					<span>{w.sample}</span>
+					<div className="wall-mini__row">
+						<Button variant="soft" pill onClick={() => setDecision(undefined)}>
+							{w.undo}
+						</Button>
+						<Link to="/components/$name" params={{ name: "ApprovalCard" }} search={search}>
+							{w.learn}
+						</Link>
+					</div>
+				</article>
+			)}
+		</div>
 	);
 }

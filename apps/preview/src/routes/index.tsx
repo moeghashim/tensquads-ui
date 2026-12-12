@@ -10,7 +10,7 @@ import { StreamDemo } from "../components/stream-demo";
 import { siteCopy } from "../copy";
 import { formatNumber, homeCopy } from "../copy/home";
 import { credits, creditsTitles } from "../credits";
-import { installExample } from "../get-started-examples";
+import { installExample, revision } from "../get-started-examples";
 import { getPreviewState } from "../state";
 import "../styles/home.css";
 
@@ -37,8 +37,8 @@ function HomePage() {
 			<section className="home-hero">
 				<Link className="home-pill" to="/components" search={search}>
 					<span className="home-pill__ver">
-						<bdi dir="ltr">v{pkg.version}</bdi> · {formatNumber(totalComponents, locale)}{" "}
-						{locale === "ar" ? "مكوّنًا" : "components"}
+						<bdi dir="ltr">v{pkg.version}</bdi> {locale === "ar" ? "—" : "·"}{" "}
+						{formatNumber(totalComponents, locale)} {locale === "ar" ? "مكوّنًا" : "components"}
 					</span>
 					<span className="home-pill__sep" aria-hidden="true" />
 					<span className="home-pill__go">
@@ -81,9 +81,10 @@ function HomePage() {
 					copiedLabel={copy.copied}
 					failedLabel={copy.copyFailed}
 				/>
+				{!revision && <p className="get-started-note">{copy.getStartedPage.fallback}</p>}
 			</section>
 
-			<HomeWall locale={locale} />
+			<HomeWall locale={locale} search={search} />
 
 			<section className="home-stats" aria-label={home.statsLabel}>
 				{stats.map((stat) => (

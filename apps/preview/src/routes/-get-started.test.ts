@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
 import { createAgent, registerTools } from "@ui-sdk/react/agent";
 import { transformWithOxc } from "vite";
@@ -27,17 +28,33 @@ import { siteCopy } from "../copy";
 import {
 	agentBridgeExample,
 	agentInstallExample,
+	checkExample,
+	createExample,
+	installCommand,
+	localeExample,
 	nextLayoutExample,
 	nextRouteExample,
 	openuiClientExample,
 	openuiProgramExample,
 	reactExample,
+	styleExample,
 	uiSdkVersion,
 	workerExample,
 } from "../get-started-examples";
 import { markdownPath } from "../markdown-path";
 
 describe("getting started example exports", () => {
+	it("uses an explicit placeholder only when there is no build revision", () => {
+		expect(installCommand("")).toBe("npm install github:moeghashim/tensquads-ui#<commit-sha>");
+		const sha = "a".repeat(40);
+		expect(installCommand(sha)).toBe(`npm install github:moeghashim/tensquads-ui#${sha}`);
+	});
+
+	it("keeps the global stylesheet in README order", () => {
+		const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "utf8");
+		expect(readme).toContain(styleExample);
+	});
+
 	it("exports each React, OpenUI, Next.js, Worker, and agent API shown in the examples", () => {
 		expect(
 			[Button, ChatReply, Field, FieldLabel, Input, SquadmatePortraits, TensquadsRenderer, useChat].every(
@@ -66,6 +83,18 @@ describe("getting started example exports", () => {
 			const twin = files[markdownPath("/get-started", locale)];
 			const copy = siteCopy[locale].getStartedPage;
 			expect(twin, `missing twin for ${locale}`).toBeDefined();
+			for (const text of [
+				copy.newApp,
+				createExample,
+				copy.existingApp,
+				checkExample,
+				styleExample,
+				localeExample,
+				copy.proof,
+				copy.agentTask,
+			]) {
+				expect(twin).toContain(text);
+			}
 			expect(twin).toContain(`## ${copy.openuiClientTitle}`);
 			expect(twin).toContain(`## ${copy.agentTitle}`);
 			expect(twin).toContain(copy.agentLead(uiSdkVersion));
