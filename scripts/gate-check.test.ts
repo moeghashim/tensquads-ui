@@ -70,6 +70,40 @@ it("declines reuse when Git normalizes CRLF", async () => {
 	expect(execute).toHaveBeenLastCalledWith("check");
 });
 
+it("keys staged files on raw bytes despite user attributes", async () => {
+	vi.stubEnv("XDG_CONFIG_HOME", temp);
+	mkdirSync(join(temp, "git"));
+	writeFileSync(join(temp, "git", "attributes"), "*.txt text\n");
+	const file = join(cwd, "llms.txt");
+	writeFileSync(file, "line\n");
+	execFileSync("git", ["add", "llms.txt"], { cwd });
+	await gate("test");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check:next");
+	writeFileSync(file, "line\r\n");
+	execFileSync("git", ["add", "llms.txt"], { cwd });
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("detects template backups excluded by personal Git settings", async () => {
+	vi.stubEnv("XDG_CONFIG_HOME", temp);
+	mkdirSync(join(temp, "git"));
+	writeFileSync(join(temp, "git", "ignore"), "*~\n");
+	mkdirSync(join(cwd, "templates/dashboard"));
+	await gate("test");
+	writeFileSync(join(cwd, "templates/dashboard/README.md~"), "backup");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
+it("declines reuse with an active repository exclude rule", async () => {
+	await gate("test");
+	writeFileSync(join(cwd, ".git/info/exclude"), "# backups\n*~\n");
+	await gate("lint");
+	expect(execute).toHaveBeenLastCalledWith("check");
+});
+
 it("detects a new ignored empty template directory", async () => {
 	writeFileSync(join(cwd, ".gitignore"), "/templates/draft/\n");
 	await gate("test");
@@ -78,8 +112,8 @@ it("detects a new ignored empty template directory", async () => {
 	expect(execute).toHaveBeenLastCalledWith("check");
 });
 
-it.each(["test-results/report", "apps/preview/.wrangler/deploy/config.json"])("reuses the receipt after writing %s", async (path) => {
-	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n.wrangler/\n");
+it.each(["test-results/report", "apps/preview/.wrangler/deploy/config.json", "templates/.DS_Store"])("reuses the receipt after writing %s", async (path) => {
+	writeFileSync(join(cwd, ".gitignore"), "/test-results/\n.wrangler/\n.DS_Store\n");
 	await gate("test");
 	mkdirSync(dirname(join(cwd, path)), { recursive: true });
 	writeFileSync(join(cwd, path), "updated");

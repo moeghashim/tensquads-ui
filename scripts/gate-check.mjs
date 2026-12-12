@@ -44,50 +44,55 @@ function designFiles(root) {
 	return files.sort();
 }
 
-// Seed a disposable index with Git's stat cache. Include staged, unstaged and
-// non-ignored untracked changes without disturbing the caller's staged work.
 function snapshot(cwd, file) {
 	const dir = mkdtempSync(join(dirname(file), "snapshot-"));
 	try {
-		const gitPath = (name) =>
-			execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-path", name], {
-				cwd,
-				encoding: "utf8",
-			}).trimEnd();
-		const copy = join(dir, "index");
-		cpSync(gitPath("index"), copy, { preserveTimestamps: true });
-		const objects = join(dir, "objects");
-		mkdirSync(objects);
-		const options = {
-			cwd,
-			encoding: "utf8",
-			env: {
-				...process.env,
-				GIT_INDEX_FILE: copy,
-				GIT_OBJECT_DIRECTORY: objects,
-				GIT_ALTERNATE_OBJECT_DIRECTORIES: gitPath("objects"),
-			},
+		const settings = join(dir, "settings");
+		mkdirSync(settings);
+		const env = {
+			PATH: process.env.PATH,
+			HOME: settings,
+			XDG_CONFIG_HOME: settings,
+			GIT_CONFIG_NOSYSTEM: "1",
+			GIT_ATTR_NOSYSTEM: "1",
+			GIT_CONFIG_GLOBAL: "/dev/null",
 		};
+		const options = { cwd, encoding: "utf8", env };
 		const git = (...args) => execFileSync("git", args, options);
+		const gitPath = (name) => git("rev-parse", "--path-format=absolute", "--git-path", name).trimEnd();
 		const config = git("config", "--null", "--list").split("\0");
 		if (
 			config.some((entry) => {
 				const [key, value] = entry.split("\n");
 				if (key === "core.autocrlf") return !["false", "no", "off", "0"].includes(value?.toLowerCase());
-				return key === "core.eol" || key === "core.attributesfile";
+				return key === "core.eol" || key === "core.attributesfile" || key === "core.excludesfile";
 			})
 		)
 			return undefined;
 		if (lstatSync(gitPath("info/attributes"), { throwIfNoEntry: false })?.size) return undefined;
 
+		const exclude = gitPath("info/exclude");
+		if (
+			lstatSync(exclude, { throwIfNoEntry: false }) &&
+			readFileSync(exclude, "utf8")
+				.split("\n")
+				.some((line) => line.trim() && !line.startsWith("#"))
+		)
+			return undefined;
+
 		// Git can silently skip changes to assume-unchanged or sparse entries.
 		const entries = git("ls-files", "-v", "--cached", "--others", "--exclude-standard", "-z");
 		const directories = new Set();
+		const contents = [];
 		for (const entry of entries.split("\0")) {
 			if (!entry) continue;
 			if (!entry.startsWith("H ") && !entry.startsWith("? ")) return undefined;
 			const path = entry.slice(2);
 			if (path === ".gitattributes" || path.endsWith("/.gitattributes")) return undefined;
+			const diskPath = join(cwd, path);
+			if (lstatSync(diskPath, { throwIfNoEntry: false })?.isFile()) {
+				contents.push(path + "\0" + hash("sha256", readFileSync(diskPath)));
+			}
 			let parent = dirname(path);
 			while (!directories.has(parent)) {
 				if (lstatSync(join(cwd, parent, ".gitattributes"), { throwIfNoEntry: false })) return undefined;
@@ -95,14 +100,22 @@ function snapshot(cwd, file) {
 				parent = dirname(parent);
 			}
 		}
+		const copy = join(dir, "index");
+		cpSync(gitPath("index"), copy, { preserveTimestamps: true });
+		const objects = join(dir, "objects");
+		mkdirSync(objects);
+		env.GIT_ALTERNATE_OBJECT_DIRECTORIES = gitPath("objects");
+		env.GIT_OBJECT_DIRECTORY = objects;
+		env.GIT_INDEX_FILE = copy;
 		git("add", "-A");
 		const tree = git("write-tree").trim();
 		const lock = hash("sha256", readFileSync(join(cwd, "pnpm-lock.yaml")));
 		const design = designFiles(join(cwd, "design"));
 		const templates = readdirSync(join(cwd, "templates"), { withFileTypes: true })
-			.map((entry) => (entry.isDirectory() ? entry.name + "/" : entry.name))
+			.filter((entry) => entry.isDirectory())
+			.map((entry) => entry.name)
 			.sort();
-		return hash("sha256", JSON.stringify([tree, lock, design, templates]));
+		return hash("sha256", JSON.stringify([tree, lock, design, templates, contents.sort()]));
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
