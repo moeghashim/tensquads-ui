@@ -13,6 +13,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "../Dialog/Dialog.js";
+import { AutoHeight } from "../internal/AutoHeight.js";
 
 export type CommandPaletteItem = {
 	id: string;
@@ -123,40 +124,42 @@ export function CommandPalette({ open, onOpenChange, groups, locale = "en", labe
 						<CommandInput aria-label={labels.placeholder} placeholder={labels.placeholder} />
 						<kbd>esc</kbd>
 					</div>
-					<CommandEmpty>{labels.empty}</CommandEmpty>
-					<CommandList className="ts-command-palette__list">
-						{rankGroups(groups, query).map((group) => {
-							// A group without icons drops the icon column, so its labels align with the group label.
-							const hasIcons = group.items.some((item) => item.icon);
-							return (
-								<CommandGroup key={group.id}>
-									<CommandGroupLabel>{group.label}</CommandGroupLabel>
-									{group.items.map((item) => (
-										<CommandItem
-											key={item.id}
-											value={item.id}
-											label={item.label}
-											keywords={[...(item.keywords ?? [])]}
-										>
-											{hasIcons && (
-												<span className="ts-command-palette__icon-slot">
-													{item.icon && <CommandItemIcon>{item.icon}</CommandItemIcon>}
-												</span>
-											)}
-											<span className="ts-command-palette__item-label">{item.label}</span>
-											{item.hint && (
-												<span className="ts-command-palette__hint">
-													{item.hint.map((key) => (
-														<kbd key={key}>{key}</kbd>
-													))}
-												</span>
-											)}
-										</CommandItem>
-									))}
-								</CommandGroup>
-							);
-						})}
-					</CommandList>
+					<AutoHeight preset="snappy">
+						<CommandEmpty>{labels.empty}</CommandEmpty>
+						<CommandList className="ts-command-palette__list">
+							{rankGroups(groups, query).map((group) => {
+								// A group without icons drops the icon column, so its labels align with the group label.
+								const hasIcons = group.items.some((item) => item.icon);
+								return (
+									<CommandGroup key={group.id}>
+										<CommandGroupLabel>{group.label}</CommandGroupLabel>
+										{group.items.map((item) => (
+											<CommandItem
+												key={item.id}
+												value={item.id}
+												label={item.label}
+												keywords={[...(item.keywords ?? [])]}
+											>
+												{hasIcons && (
+													<span className="ts-command-palette__icon-slot">
+														{item.icon && <CommandItemIcon>{item.icon}</CommandItemIcon>}
+													</span>
+												)}
+												<span className="ts-command-palette__item-label">{item.label}</span>
+												{item.hint && (
+													<span className="ts-command-palette__hint">
+														{item.hint.map((key) => (
+															<kbd key={key}>{key}</kbd>
+														))}
+													</span>
+												)}
+											</CommandItem>
+										))}
+									</CommandGroup>
+								);
+							})}
+						</CommandList>
+					</AutoHeight>
 					<div className="ts-command-palette__footer">
 						<span>
 							<kbd>↑↓</kbd> {labels.navigate}

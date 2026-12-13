@@ -24,7 +24,7 @@
 		transition-timing-function: var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-pop), var(--ts-ease-enter), var(--ts-ease-enter);
 	}
 	@starting-style {
-		.ts-chat-launcher {
+		.ts-chat-launcher:not([data-ts-dock-morph]) {
 			opacity: 0;
 			transform: var(--motion-launcher-offset, scale(0.96) translateY(var(--ts-space-2)));
 		}

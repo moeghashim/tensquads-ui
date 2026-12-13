@@ -6,7 +6,8 @@ import {
 	SegmentedControlItem as UiSegmentedControlItem,
 } from "@ui-sdk/react/segmented-control";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
-import { animateLayout, stopLayoutMotion } from "../internal/motion/layout.js";
+import { flushSync } from "react-dom";
+import { animateLayoutFromRect, stopLayoutMotion } from "../internal/motion/layout.js";
 
 export type SegmentedControlProps = ComponentProps<typeof UiSegmentedControl>;
 export type SegmentedControlItemProps = ComponentProps<typeof UiSegmentedControlItem>;
@@ -49,13 +50,13 @@ export function SegmentedControl({
 					if (!details.canceled && uncontrolled) setLocalValue(next ?? undefined);
 				};
 				const scope = rootRef.current;
-				const hasIndicator = scope?.querySelector('[data-slot="segmented-control-indicator"][data-ts-layout-key]');
-				if (scope && hasIndicator && details.reason !== "reset") {
-					const reduced = Boolean(scope.closest("[data-ts-motion-reduced]"));
-					animateLayout(scope, commit, reduced, true);
-				} else {
-					commit();
-				}
+				const indicator = scope?.querySelector<HTMLElement>(
+					'[data-slot="segmented-control-indicator"][data-ts-layout-key]',
+				);
+				if (!scope || !indicator || details.reason === "reset") return commit();
+				const from = indicator.getBoundingClientRect();
+				flushSync(commit);
+				animateLayoutFromRect(indicator, from, scope);
 			}}
 			className={
 				typeof className === "function"

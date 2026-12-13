@@ -1,7 +1,9 @@
+"use client";
 import type { ComponentProps, ReactNode } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
+import { useChatDock } from "../internal/useChatDock.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
 
 export type ChatLauncherProps = Omit<ComponentProps<typeof Button>, "children" | "variant" | "pill" | "className"> & {
@@ -22,6 +24,7 @@ export function ChatLauncher({ label, waiting, locale = "en", className, childre
 	return (
 		<Button
 			{...props}
+			ref={useChatDock("launcher", props.ref)}
 			type={props.type ?? "button"}
 			variant="solid"
 			pill

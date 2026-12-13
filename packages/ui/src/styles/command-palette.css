@@ -2,6 +2,7 @@
 	[data-slot="dialog-backdrop"].ts-command-palette__backdrop { background: var(--ts-backdrop); }
 	[data-slot="dialog-content"].ts-command-palette {
 		inset-block-start: 12vh;
+		transform-origin: 50% 0%;
 		inset-inline: 0;
 		translate: 0;
 		inline-size: min(560px, calc(100vw - 2 * var(--ts-space-4)));
@@ -29,6 +30,7 @@
 	.ts-command-palette__footer { opacity: 1; }
 	.ts-command-palette [data-slot="command-empty"]:empty { display: none; }
 	.ts-command-palette [data-slot="command-empty"] { padding: var(--ts-space-6); color: var(--ts-text-secondary); text-align: center; }
+	.ts-command-palette .ts-motion-auto-height { min-block-size: 0; overflow: auto; }
 	.ts-command-palette__list { max-block-size: 60vh; overflow-y: auto; padding: var(--ts-space-2); }
 	.ts-command-palette [data-slot="command-group"] { padding-block: var(--ts-space-1); }
 	.ts-command-palette [data-slot="command-group-label"] { padding: var(--ts-space-2) var(--ts-space-3); color: var(--ts-text-emphasis); font-size: var(--ts-text-xs-font-size); }

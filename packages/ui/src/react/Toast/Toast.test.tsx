@@ -13,6 +13,41 @@ beforeEach(() => {
 });
 
 describe("Toast", () => {
+	it.each(["ltr", "rtl"])("swipes only the selected notice toward inline end in %s", async (direction) => {
+		const toaster = createToaster({ duration: Number.POSITIVE_INFINITY });
+		render(<ToastRegion toaster={toaster} />);
+		act(() => {
+			toaster("Earlier");
+			toaster("Newest");
+		});
+		const item = (await screen.findByText("Newest")).closest("li")!;
+		item.setAttribute("data-ts-motion-reduced", "");
+		item.style.direction = direction;
+		Object.defineProperty(item, "offsetWidth", { value: 200 });
+		Object.assign(item, {
+			setPointerCapture: vi.fn(),
+			hasPointerCapture: () => true,
+			releasePointerCapture: vi.fn(),
+		});
+		function pointer(type: string, clientX: number) {
+			fireEvent(
+				item,
+				new PointerEvent(type, {
+					pointerId: 7,
+					button: 0,
+					isPrimary: true,
+					bubbles: true,
+					cancelable: true,
+					clientX,
+				}),
+			);
+		}
+		const end = direction === "ltr" ? 100 : -100;
+		pointer("pointerdown", 0);
+		pointer("pointermove", end);
+		pointer("pointerup", end);
+		expect(toaster.toasts().map((notice) => notice.title)).toEqual(["Earlier"]);
+	});
 	it.each(["global", "isolated"] as const)("runs the cancel callback and closes a %s notice", async (queue) => {
 		const onCancel = vi.fn();
 		const toaster = queue === "global" ? toast : createToaster();

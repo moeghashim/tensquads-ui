@@ -5,10 +5,18 @@ import type { ComponentProps, FormEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Button } from "../Button/Button.js";
+import { useChatDock } from "../internal/useChatDock.js";
 
 export type ChatProps = ComponentProps<"section">;
 export function Chat({ className, ...props }: ChatProps) {
-	return <section {...props} className={["ts-chat", className].filter(Boolean).join(" ")} />;
+	return (
+		<section
+			{...props}
+			tabIndex={props.tabIndex ?? -1}
+			ref={useChatDock("panel", props.ref)}
+			className={["ts-chat", className].filter(Boolean).join(" ")}
+		/>
+	);
 }
 
 export type ChatHeaderProps = ComponentProps<"header"> & {
@@ -215,7 +223,10 @@ export function ChatStep({
 }: ChatStepProps) {
 	const attribution = resolveAttribution(invokedBy, attributionLabel, locale);
 	return (
-		<article {...props} className={["ts-chat__step", className].filter(Boolean).join(" ")}>
+		<article
+			{...props}
+			className={["ts-chat__step", running && "ts-motion-stream-enter", className].filter(Boolean).join(" ")}
+		>
 			<div className="ts-chat__step-glyph" aria-hidden="true">
 				{running ? <span className="ts-chat__spinner" /> : glyph}
 			</div>

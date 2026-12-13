@@ -14,9 +14,10 @@ import {
 	ToastRegion as UiToastRegion,
 	ToastTitle as UiToastTitle,
 } from "@ui-sdk/react/toast";
-import type { ComponentProps } from "react";
+import { type ComponentProps, createContext, useContext } from "react";
 import { Icon } from "../../icons/Icon.js";
 import type { Locale } from "../../schemas/index.js";
+import { useSurfaceDrag } from "../internal/useSurfaceDrag.js";
 
 export type { Toaster, ToastItem, ToastOptions, ToastType };
 export { createToaster, toast };
@@ -93,34 +94,56 @@ export type ToastRegionProps = ComponentProps<typeof UiToastRegion> & {
 	closeLabel?: string;
 };
 
-export function ToastRegion({ locale = "en", closeLabel, className, children, ...props }: ToastRegionProps) {
+const SwipeContext = createContext<(() => void) | undefined>(undefined);
+
+export function ToastRegion({ ref, locale = "en", closeLabel, className, children, ...props }: ToastRegionProps) {
 	const dismissLabel = closeLabel ?? (locale === "ar" ? "إغلاق الإشعار" : "Dismiss notice");
 	const regionLabel = props["aria-label"] ?? (locale === "ar" ? "الإشعارات" : "Notifications");
 	return (
-		<UiToastRegion {...props} aria-label={regionLabel} className={classes(className, "ts-toast-region")}>
-			{children ??
-				((item) => (
-					<Toast>
-						<ToastStatusIcon type={item.type} />
-						<div className="ts-toast__copy">
-							<ToastTitle />
-							<ToastDescription />
-						</div>
-						<div className="ts-toast__actions">
-							{item.action ? <ToastAction /> : null}
-							{item.cancel ? (
-								<ToastClose action={item.cancel.onCancel} className="ts-toast__cancel">
-									{item.cancel.label}
-								</ToastClose>
-							) : null}
-							{item.dismissible !== false ? (
-								<ToastClose aria-label={dismissLabel}>
-									<Icon name="close" size={14} />
-								</ToastClose>
-							) : null}
-						</div>
-					</Toast>
-				))}
+		<UiToastRegion
+			{...props}
+			ref={(node) => {
+				node?.querySelector('[data-slot="toast-list"]')?.classList.add("ts-motion-toast-deck");
+				if (typeof ref === "function") return ref(node);
+				if (ref) ref.current = node;
+			}}
+			aria-label={regionLabel}
+			className={classes(className, "ts-toast-region")}
+		>
+			{(item, state) => (
+				<SwipeContext.Provider
+					value={
+						item.dismissible === false || item.onDismiss || state.leaving
+							? undefined
+							: () => (props.toaster ?? toast).dismiss(item.id)
+					}
+				>
+					{children ? (
+						children(item, state)
+					) : (
+						<Toast>
+							<ToastStatusIcon type={item.type} />
+							<div className="ts-toast__copy">
+								<ToastTitle />
+								<ToastDescription />
+							</div>
+							<div className="ts-toast__actions">
+								{item.action ? <ToastAction /> : null}
+								{item.cancel ? (
+									<ToastClose action={item.cancel.onCancel} className="ts-toast__cancel">
+										{item.cancel.label}
+									</ToastClose>
+								) : null}
+								{item.dismissible !== false ? (
+									<ToastClose aria-label={dismissLabel}>
+										<Icon name="close" size={14} />
+									</ToastClose>
+								) : null}
+							</div>
+						</Toast>
+					)}
+				</SwipeContext.Provider>
+			)}
 		</UiToastRegion>
 	);
 }
@@ -128,7 +151,16 @@ export function ToastRegion({ locale = "en", closeLabel, className, children, ..
 export type ToastProps = ComponentProps<typeof UiToast>;
 
 export function Toast({ className, ...props }: ToastProps) {
-	return <UiToast {...props} className={classes(className, "ts-toast")} />;
+	const dismiss = useContext(SwipeContext);
+	const drag = useSurfaceDrag<HTMLLIElement>(props, "end", dismiss);
+	return (
+		<UiToast
+			{...props}
+			{...drag}
+			data-ts-swipe={dismiss ? "" : undefined}
+			className={classes(className, "ts-toast")}
+		/>
+	);
 }
 
 export type ToastTitleProps = ComponentProps<typeof UiToastTitle>;

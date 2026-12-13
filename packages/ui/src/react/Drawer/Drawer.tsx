@@ -14,7 +14,10 @@ import {
 	DrawerTitle as UiDrawerTitle,
 	DrawerTrigger as UiDrawerTrigger,
 } from "@ui-sdk/react/drawer";
-import { type ComponentProps, useEffect, useState } from "react";
+import { type ComponentProps, createContext, useContext, useEffect, useState } from "react";
+
+import { SPRING_PRESETS } from "../internal/motion/spring.js";
+import { useSurfaceDrag } from "../internal/useSurfaceDrag.js";
 
 function classes<State>(className: string | ((state: State) => string | undefined) | undefined, own: string) {
 	return typeof className === "function"
@@ -37,7 +40,10 @@ function useIsPhone() {
 
 export type DrawerSide = "inline-end" | "inline-start" | "bottom" | UiDrawerSide;
 
-function resolveSide(side: DrawerSide | undefined, isPhone: boolean): UiDrawerSide {
+function resolveSide(
+	side: DrawerSide | undefined,
+	isPhone: boolean,
+): Exclude<UiDrawerSide, "inline-start" | "inline-end"> {
 	const requested = side ?? "inline-end";
 	if (isPhone && (requested === "inline-end" || requested === "inline-start")) return "bottom";
 	if (requested === "inline-end") return "end";
@@ -51,9 +57,39 @@ export type DrawerProps = Omit<ComponentProps<typeof UiDrawer>, "side"> & {
 	side?: DrawerSide;
 };
 
+const SheetContext = createContext<{ edge: "start" | "end" | "top" | "bottom"; dismiss: () => void } | null>(null);
+const { stiffness, damping, mass } = SPRING_PRESETS.smooth;
+const smooth = {
+	response: 2 * Math.PI * Math.sqrt(mass / stiffness),
+	dampingRatio: damping / (2 * Math.sqrt(mass * stiffness)),
+};
+
 export function Drawer({ side = "inline-end", ...props }: DrawerProps) {
 	const isPhone = useIsPhone();
-	return <UiDrawer {...props} side={resolveSide(side, isPhone)} />;
+	const [localController] = useState(() => createDrawerController());
+	const controller = props.controller ?? localController;
+	const edge = resolveSide(side, isPhone);
+	// The SDK owns physical edges, snap points and custom drivers.
+	const sheet =
+		edge === "left" ||
+		edge === "right" ||
+		props.snapPoints ||
+		props.driver ||
+		props.dismissible === false ||
+		props.physics
+			? null
+			: { edge, dismiss: () => controller.close({ reason: "swipe" }) };
+	return (
+		<SheetContext.Provider value={sheet}>
+			<UiDrawer
+				{...props}
+				side={edge}
+				controller={controller}
+				driver={sheet ? "pointer" : props.driver}
+				physics={{ ...smooth, ...props.physics }}
+			/>
+		</SheetContext.Provider>
+	);
 }
 
 export type DrawerTriggerProps = ComponentProps<typeof UiDrawerTrigger>;
@@ -68,7 +104,17 @@ export function DrawerBackdrop({ className, ...props }: DrawerBackdropProps) {
 
 export type DrawerContentProps<Payload = unknown> = ComponentProps<typeof UiDrawerContent<Payload>>;
 export function DrawerContent<Payload = unknown>({ className, ...props }: DrawerContentProps<Payload>) {
-	return <UiDrawerContent {...props} className={classes(className, "ts-drawer__content")} />;
+	const sheet = useContext(SheetContext);
+	const drag = useSurfaceDrag<HTMLDivElement>(props, sheet?.edge ?? "end", sheet?.dismiss);
+	return (
+		<UiDrawerContent
+			{...props}
+			{...drag}
+			data-drawer-no-drag={sheet ? "" : undefined}
+			data-ts-swipe={sheet ? "" : undefined}
+			className={classes(className, "ts-drawer__content")}
+		/>
+	);
 }
 
 export type DrawerHandleProps = ComponentProps<typeof UiDrawerHandle>;
