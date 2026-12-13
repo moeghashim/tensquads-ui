@@ -6,6 +6,8 @@ The `mascot-hero/` folder contains light and dark comps of the "Meet the squad" 
 
 The `motion/` comp plays each D36 recipe on real component classes; use Play and the Reduced motion switch. It reuses `date-range/kit.mjs`. Recipe ideas come from UI Stacks (MIT); nothing is copied.
 
+The `motion-craft/` folder holds the interactive Motion Engine v2 prototype approved by Moe on 2026-12-13 ([PLAN.md D65](../../../../PLAN.md#13-decisions-log)): four RK4-generated CSS `linear()` spring tokens (`snappy`, `smooth`, `bouncy`, `gentle`), a live speed scrubber (`1× / 0.5× / 0.25×`), reduced-motion toggle, and interactive specimens for all five pillars (OpenUI stream + auto-height morph, depth-stacked swipeable toasts + rubber-band drawer, Squadmate state transitions + handoff, and physical Workflow Canvas). Run `node apps/preview/.impeccable/mocks/motion-craft/motion-craft.mjs` from the repository root to rebuild `motion-craft-en-light.html`, `motion-craft-en-dark.html` and `motion-craft-ar-light.html`.
+
 The `date-range/` and `list-detail/` folders hold English light, English dark and Arabic light comps. `date-range/kit.mjs` holds the shared page setup, the calendar model and the picker's CSS, which is the spec for task 003. Both scripts inline the library and template CSS, so the comps use real component classes.
 
 The `mascot-motion/` folder contains one motion guide comp. Run `node apps/preview/.impeccable/mocks/mascot-motion/mascot-motion.mjs` from the repository root to rebuild `mascot-motion.html` from the generated token CSS, [bundled fonts](../../../../packages/ui/src/fonts/README.md) and library squadmate drawing source.
