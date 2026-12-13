@@ -123,7 +123,7 @@ export function foundationMarkdown(name: FoundationName, locale: Locale) {
 			const lab = labCopy[locale];
 			return blocks(
 				heading(2, lab.title),
-				lab.compare,
+				heading(3, lab.compare),
 				lab.hint,
 				table(
 					[motion.name, motion.value, motion.use],
