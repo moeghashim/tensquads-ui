@@ -9,6 +9,10 @@ Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates`
 
 The state badge sits on the portrait for states that carry one (`planning`, `done`, `blocked`, `escalated`, and `dropped`), using the library's status tokens and the same shapes at every size.
 
+## Motion
+
+Above 24 px, an animated portrait gives a short spring impulse when its state changes. At 64 px and above, pointer movement tilts the animated portrait with a smooth spring on non-touch devices.
+
 Set `animated` to play whole-portrait motion for the current state. Import `@tensquads/ui/styles.css` for the layout, badge, and motion styles. Changing `state` restarts the motion immediately. The host owns crossfades between states and pausing motion off-screen or in hidden tabs. `done` plays once on entry. `sentback` droops once, then loops a quiet sigh.
 
 In a list, animate only the active or focused squadmate (PLAN.md D33). At 24 px and below, only the state badge moves while the portrait stays still. With `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`, the portrait and badge show the state and all motion stops. See the [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) for examples and timings.

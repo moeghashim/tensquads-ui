@@ -16,6 +16,7 @@ async function recordMotion(page: Page, fallback = false) {
 		function recipeFor(element: Element) {
 			return (
 				element.closest("[data-recipe]")?.getAttribute("data-recipe") ??
+				element.closest("[data-curve]")?.getAttribute("data-curve") ??
 				(element.closest(".ts-motion-popup") ? "enter" : null)
 			);
 		}
@@ -216,7 +217,57 @@ test("Motion and Credits links and Markdown twins work", async ({ page, request 
 	const section = page.getByRole("region", { name: "Credits" });
 	await expect(section.getByRole("link")).toHaveText(["UI SDK", "Agent-UI", "OpenUI", "UI Stacks", "Signalt's table"]);
 	const markdown = await request.get(`${motionPath}.md?locale=en`);
-	expect(await markdown.text()).toContain("## Rolling digits");
+	const body = await markdown.text();
+	expect(body).toContain("## Rolling digits");
+	expect(body).toContain("## Motion Engine v2 recipes");
+	for (const name of ["snappy", "smooth", "bouncy", "gentle"]) {
+		expect(body).toContain(`--ts-spring-${name}`);
+		expect(body).toContain(`--ts-duration-spring-${name}`);
+	}
 	const markdownAr = await request.get(`${motionPath}.md?locale=ar`);
-	expect(await markdownAr.text()).toContain("## الأرقام الدوّارة");
+	const arabic = await markdownAr.text();
+	expect(arabic).toContain("## الأرقام الدوّارة");
+	expect(arabic).toContain("## مختبر الحركة");
+});
+
+test("Motion Lab compares the selected spring at the chosen speed and fades under reduced motion", async ({ page }) => {
+	await recordMotion(page);
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, motionPath);
+	const lab = page.locator("#motion-lab");
+	const slow = page.getByRole("button", { name: "0.25×", exact: true });
+	await slow.click();
+	await expect(slow).toHaveAttribute("aria-pressed", "true");
+	await expect(lab).toHaveAttribute("data-speed", "0.25");
+	const gentle = lab.getByRole("button", { name: /Gentle/ });
+	await gentle.click();
+	await expect(gentle).toHaveAttribute("aria-pressed", "true");
+	await lab.getByRole("button", { name: "Run comparison" }).click();
+	const lane = lab.locator('[data-curve="gentle"]');
+	await expect
+		.poll(() => lane.evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.effect?.getTiming().duration)))
+		.toContain(636 * 4);
+	await page.getByRole("switch", { name: "Reduced motion" }).click();
+	await lab.getByRole("button", { name: "Reverse comparison" }).click();
+	await expect
+		.poll(() => effects(page))
+		.toEqual(expect.arrayContaining(["gentle:ts-motion-fade", "bezier:ts-motion-fade"]));
+	await expect(lab.locator("[data-end]")).toHaveAttribute("data-end", "false");
+	await expect
+		.poll(() => lane.evaluate((el) => el.getAnimations({ subtree: true }).some((a) => a instanceof CSSTransition)))
+		.toBe(false);
+});
+
+test("Motion Lab exercises streamed replies, squadmates and overlays", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, motionPath);
+	const lab = page.locator("#motion-lab");
+	await lab.getByRole("button", { name: "Add reply block" }).click();
+	await expect(lab.getByText(/report includes paid orders/)).toBeVisible();
+	await lab.getByRole("button", { name: "Finish work" }).click();
+	await expect(lab.locator('[data-state="done"]')).toBeVisible();
+	await lab.getByRole("button", { name: "Open drawer" }).click();
+	await expect(page.getByRole("dialog")).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(page.getByRole("dialog")).toBeHidden();
+	await lab.getByRole("button", { name: "Show three notices" }).click();
+	await expect(page.locator('[data-slot="toast"]')).toHaveCount(3);
 });

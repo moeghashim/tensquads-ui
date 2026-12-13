@@ -5,10 +5,10 @@ import { AGENT_ROLE_TO_SLUG } from "../../../packages/ui/src/schemas";
 import { AGENT_LOOP_STATES } from "../../../packages/ui/src/squadmates/roster";
 import { tokens as resolvedTokens, type TokenName } from "../../../packages/ui/src/tokens/tokens";
 import { siteCopy } from "../src/copy";
-import { colourGroups, logoGroups, motionTokenRows, primitives, type Token, variable } from "../src/foundations";
+import { colourGroups, logoGroups, motionTokenRows, springs, primitives, type Token, variable } from "../src/foundations";
 import { alarmSizes, mascotMotionCopy, mascotMotionPath, motionSizes, motionStates, motionSteps } from "../src/mascot-motion-copy";
 import { markdownPath } from "../src/markdown-path";
-import { motionCopy, recipes, recipeSpecs } from "../src/motion-copy";
+import { labCopy, motionCopy, recipes, recipeSpecs } from "../src/motion-copy";
 import type { FoundationName } from "../src/reference";
 import type { Locale } from "../src/state";
 import { blocks, code, heading, item, table } from "./markdown-format";
@@ -120,7 +120,20 @@ export function foundationMarkdown(name: FoundationName, locale: Locale) {
 			return tokenTable(tokens[name].tokens, locale);
 		case "motion": {
 			const motion = motionCopy[locale];
+			const lab = labCopy[locale];
 			return blocks(
+				heading(2, lab.title),
+				lab.compare,
+				lab.hint,
+				table(
+					[motion.name, motion.value, motion.use],
+					springs.flatMap(({ name, duration, easing }) =>
+						[easing, duration].map((token) => [code(variable(token.name)), code(token.value), lab.names[name]]),
+					),
+				),
+				heading(2, lab.engine),
+				lab.fallback,
+				...lab.demos.map(([title, hint]) => blocks(heading(3, title), hint)),
 				`**${motion.tokensHeading}**`,
 				table(
 					[motion.name, motion.value, motion.use],

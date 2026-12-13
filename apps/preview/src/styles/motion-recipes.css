@@ -199,3 +199,101 @@
 		.motion-recipes__tokens :is(th, td) { padding-inline: var(--ts-space-1); }
 	}
 }
+@layer tensquads {
+	fieldset.motion-recipes__preference {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-inline-size: 0;
+	}
+	.motion-lab {
+		container-type: inline-size;
+	}
+	.motion-lab__curves,
+	.motion-lab__demos,
+	.motion-lab__race {
+		display: grid;
+		gap: var(--ts-space-3);
+		margin-block: var(--ts-space-4);
+	}
+	.motion-lab__curves {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.motion-lab__demos {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.motion-lab__curves button,
+	.motion-lab__race,
+	.motion-lab__demos section {
+		min-inline-size: 0;
+		padding: var(--ts-space-4);
+		background: var(--ts-surface);
+		border-radius: var(--ts-radius-xl);
+		font-size: var(--ts-text-sm-font-size);
+	}
+	.motion-lab h3 {
+		margin: 0;
+		font-size: var(--ts-panel-title-font-size);
+	}
+	.motion-lab__curves button {
+		cursor: pointer;
+		font: inherit;
+		color: inherit;
+		text-align: start;
+		border: thin solid var(--ts-border-subtle);
+	}
+	.motion-lab__curves button[aria-pressed="true"] {
+		border-color: var(--ts-primary-solid);
+	}
+	.motion-lab__curves svg {
+		display: block;
+		inline-size: 100%;
+		margin-block: var(--ts-space-2);
+		color: var(--ts-primary-solid);
+	}
+	.motion-lab__curves code {
+		display: block;
+		overflow-wrap: anywhere;
+		font-size: var(--ts-text-xs-font-size);
+		color: var(--ts-text-secondary);
+	}
+	.motion-lab__race button {
+		justify-self: start;
+	}
+	.motion-lab__lane {
+		margin-block: var(--ts-space-2);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-canvas);
+	}
+	.motion-lab__lane span {
+		display: block;
+		position: relative;
+		block-size: var(--ts-space-5);
+		inline-size: var(--ts-space-5);
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-primary-solid);
+		inset-inline-start: 15%;
+		transition: inset-inline-start var(--lab-duration) var(--lab-spring);
+	}
+	.motion-lab__lane[data-curve="bezier"] span {
+		background: var(--ts-text-secondary);
+		transition-timing-function: var(--ts-ease-move);
+	}
+	.motion-lab__race[data-end="true"] .motion-lab__lane span {
+		inset-inline-start: calc(85% - var(--ts-space-5));
+	}
+	[data-ts-motion-reduced] .motion-lab__lane span {
+		transition: none;
+		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+	@container (max-width: 48rem) {
+		.motion-lab__curves {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@container (max-width: 34rem) {
+		.motion-lab__demos {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+}

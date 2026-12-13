@@ -28,4 +28,6 @@ Set `plainText` to preserve whitespace and render Markdown, HTML, and OpenUI fen
 
 Use [Form](../Form/Form.md) inside an OpenUI block to submit its supported controls as the next action turn. Its contract lists the supported controls and submitted value types.
 
-Motion recipe: Content resolve (`--ts-duration-enter`, `--ts-ease-enter`) on reply blocks when `isStreaming` is true on the first render. New blocks animate as they appear, including a final block added when streaming ends. Updating text within an existing block does not replay its animation. Replies first rendered without `isStreaming` stay at rest, even if it becomes true later. Reduced motion removes blur and fades resolved content as one block when content first appears. Motion recipes adapt ideas from UI Stacks.
+## Motion
+
+Pass `isStreaming` on the first render to enable stream motion. New blocks enter with `--ts-spring-gentle`, including the last block when streaming ends. A smooth spring follows measured height changes as text wraps. Updating an existing block does not replay its entrance. Replies mounted without streaming stay at rest. Reduced motion updates height immediately and fades in content.

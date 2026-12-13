@@ -32,11 +32,13 @@ The OpenUI definition uses the same React card. Use `ApprovalCard(approvalId, ac
 
 The host saves any standing rule before accepting an Always allow decision. The card only reports the scope and displays the outcome; it does not persist rules. Expiry locks the card without emitting a decision or cancellation command. The host handles any platform cancellation.
 
-## Keyboard, agent confirmation, and motion
+## Keyboard and agent confirmation
 
 Use Tab to move between decision buttons and press Enter or Space to decide. Every decision button carries `data-agent-confirm` naming the action, amount, and task so agent bridges require a person's confirmation (PLAN.md D31). Once decided or expired, all buttons are disabled.
 
-Motion recipes: Press on the action buttons and Drawn marks (`--ts-ease-enter`) on the approved and declined result marks after a decision lands. Restored decisions render at rest. Reduced motion replaces stroke drawing with a fade.
+## Motion
+
+When a decision lands, the details area follows its measured height with a smooth spring. The result mark draws with `--ts-spring-bouncy`. Restored decisions render at rest. Reduced motion updates height immediately and fades in the mark.
 
 ## Credits
 

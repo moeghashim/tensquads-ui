@@ -66,3 +66,16 @@ export function motionTokenRows(locale: Locale) {
 		return token ? [{ ...token, usage: uses[locale === "ar" ? 1 : 0] }] : [];
 	});
 }
+
+export const springs = (["snappy", "smooth", "bouncy", "gentle"] as const).map((name) => {
+	const easing = tokens.easing.tokens.find((token) => token.name === `spring-${name}`);
+	const duration = tokens.duration.tokens.find((token) => token.name === `duration-spring-${name}`);
+	if (!easing || !duration) throw new Error(`Missing spring tokens for ${name}`);
+	const samples = easing.value.slice("linear(".length, -1).split(",").map(Number);
+	return {
+		name,
+		easing,
+		duration,
+		points: samples.map((y, i) => `${(100 * i) / (samples.length - 1)},${36 - y * 28}`).join(" "),
+	};
+});
