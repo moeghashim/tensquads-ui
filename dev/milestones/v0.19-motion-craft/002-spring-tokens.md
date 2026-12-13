@@ -16,6 +16,6 @@ Add the four D65 spring curves and settle durations to `tensquads-design-system`
 - `spring-gentle` (`k=180, d=24, m=1`) + `duration-spring-gentle` (`636ms`)
 
 ## Acceptance criteria
-- [ ] PR merged in `tensquads-design-system` with the 8 tokens and updated `tokens.css` / `index.html`.
-- [ ] `pnpm run design:sync -- <full-sha>` and `pnpm run tokens` committed on its own PR against `v0.19-motion-craft`.
-- [ ] `pnpm run check` passes (`design:check` and `tokens:check` green).
+- [x] PR merged in `tensquads-design-system` with the 8 tokens and updated `tokens.css` / `index.html` (`moeghashim/tensquads-design-system#17`, `9e5041b1d50972472e0afcde0f06ac4182b6642c`).
+- [x] `pnpm run design:sync -- 9e5041b1d50972472e0afcde0f06ac4182b6642c` and `pnpm run tokens` committed on `v0.19-motion-craft`.
+- [x] `pnpm run check` passes (`design:check` and `tokens:check` green, exit 0).

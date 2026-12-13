@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/moeghashim/tensquads-design-system.git",
-  "commit": "f9af04b0bbb5b2ec895f17589848cc17a48aaee9",
-  "syncedAt": "2026-12-08",
+  "commit": "9e5041b1d50972472e0afcde0f06ac4182b6642c",
+  "syncedAt": "2026-12-13",
   "files": {
     "agent-ui/components/Badge/README.md": "5e1cb91a0f85b9748f825eccc43256869135227e704773aeaef2e641c5f38d8a",
     "agent-ui/components/BarChart/README.md": "90a5c454181d65c015641cc67a780cd0d432166ad7827529c8886f88f08fc8b1",
@@ -424,6 +424,6 @@
     "screens/SignIn.dc.html": "c6673bcafb07fde4804f4330e8fee197e4256f549e62fbd870dbd15066cf36da",
     "screens/support.js": "3b3c0f20ed460a820ce57471ac05fb674ee978f3a7a118d4fa227b49c757008c",
     "screens/Traffic.dc.html": "1e084bf939dec51d1eb287f6cb3160581ec4b9e449cfb7a66354505eb96b8eae",
-    "tokens.json": "e453fc1339a4abe27f5bcfb37cb8731307c4246d804917d8c883b724ac0eae68"
+    "tokens.json": "7615123e1b3f143076c65d0a2d9f9db55d197e3989cced98fb514b667dcc27bd"
   }
 }
