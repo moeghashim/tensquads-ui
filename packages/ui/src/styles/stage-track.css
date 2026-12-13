@@ -60,7 +60,7 @@
 		flex: none;
 		transition:
 			opacity var(--ts-duration-basic) var(--ts-ease-basic),
-			transform var(--ts-duration-enter) var(--ts-ease-move);
+			transform var(--ts-duration-spring-smooth) var(--ts-spring-smooth);
 	}
 
 	.ts-stage-track__owner img,
@@ -75,7 +75,7 @@
 
 	.ts-stage-track__item[data-state="current"] .ts-stage-track__owner {
 		transform: translateY(calc(-1 * var(--ts-space-0-5)));
-		animation: ts-stage-track-owner-enter var(--ts-duration-enter) var(--ts-ease-pop);
+		animation: ts-stage-track-owner-enter var(--ts-duration-spring-snappy) var(--ts-spring-snappy);
 	}
 
 	@keyframes ts-stage-track-owner-enter {
@@ -105,7 +105,8 @@
 		border-radius: var(--ts-radius-full);
 		background: var(--ts-primary-solid);
 		transition:
-			inline-size var(--ts-duration-enter) var(--ts-ease-move),
+			background-color var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
+			inline-size var(--ts-duration-spring-smooth) var(--ts-spring-smooth),
 			opacity var(--ts-duration-basic) var(--ts-ease-basic);
 	}
 

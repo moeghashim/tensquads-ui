@@ -99,7 +99,7 @@
 	}
 
 	.ts-live-runs__row[data-ts-entering] {
-		animation: var(--ts-live-runs-enter, ts-live-runs-slide) var(--ts-duration-enter) var(--ts-ease-enter) backwards;
+		animation: var(--ts-live-runs-enter, ts-live-runs-slide) var(--ts-duration-spring-smooth) var(--ts-spring-smooth) backwards;
 	}
 
 	.ts-live-runs__avatar {
@@ -226,6 +226,16 @@
 	.ts-live-runs__empty strong {
 		color: var(--ts-text-emphasis);
 		font-weight: 600;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.ts-live-runs__check[data-ts-play]:not([data-ts-motion-reduced] *) {
+			animation: ts-live-runs-check var(--ts-duration-spring-bouncy) var(--ts-spring-bouncy);
+		}
+	}
+
+	@keyframes ts-live-runs-check {
+		from { scale: 0.6; }
 	}
 
 	@keyframes ts-live-runs-slide {

@@ -6,6 +6,7 @@ import type { ComponentProps, ReactNode } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
+import { useAutoHeight } from "../internal/motion/useAutoHeight.js";
 import { Progress } from "../Progress/Progress.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
@@ -296,6 +297,7 @@ export function AgentRun({
 	"aria-label": ariaLabel,
 	...props
 }: AgentRunProps) {
+	const { outerRef, innerRef } = useAutoHeight("smooth");
 	const resolvedAgentName = agentName ?? squadmateCharacterName(agent, locale);
 	const resolvedStatusLabel = statusLabel ?? STATE_LABELS[locale][state];
 	const showProgress = state === "working" || progress !== undefined;
@@ -335,96 +337,102 @@ export function AgentRun({
 				.filter(Boolean)
 				.join(" ")}
 		>
-			<header className="ts-agent-run__header">
-				<div className="ts-agent-run__identity">
-					<span className="ts-agent-run__mate">
-						<Squadmate
-							agent={agent}
-							state={RUN_MATE_STATE[state]}
-							size={24}
-							locale={locale}
-							animated={animated}
-						/>
-					</span>
-					<div className="ts-agent-run__heading">
-						<strong className="ts-agent-run__title">{title}</strong>
-						<span className="ts-agent-run__agent">{resolvedAgentName}</span>
-					</div>
-				</div>
-				<span className="ts-agent-run__meta">
-					{elapsed && <time className="ts-agent-run__elapsed">{elapsed}</time>}
-					<Badge key={state} tone={RUN_TONE[state]} className="ts-agent-run__badge">
-						{resolvedStatusLabel}
-					</Badge>
-				</span>
-			</header>
-
-			{showProgress && (
-				<div className="ts-agent-run__progress">
-					<Progress
-						value={progressValue}
-						tone={state === "failed" ? "danger" : state === "done" ? "success" : "default"}
-						locale={locale}
-						aria-label={resolvedProgressLabel ?? title}
-					/>
-					{resolvedProgressLabel && <span className="ts-agent-run__progress-label">{resolvedProgressLabel}</span>}
-				</div>
-			)}
-
-			{steps.length > 0 && (
-				<ol className="ts-agent-run__steps">
-					{steps.map((step) => (
-						<li
-							key={step.id ?? step.label}
-							className={`ts-agent-run__step ts-agent-run__step--${step.status}`}
-							data-status={step.status}
-						>
-							{renderStepMark(step.status)}
-							<span className="ts-agent-run__step-label">
-								<span className="ts-agent-run__sr">{STEP_STATUS_LABELS[locale][step.status]}: </span>
-								<span>{step.label}</span>
+			<div ref={outerRef}>
+				<div ref={innerRef} className="ts-agent-run__body">
+					<header className="ts-agent-run__header">
+						<div className="ts-agent-run__identity">
+							<span className="ts-agent-run__mate">
+								<Squadmate
+									agent={agent}
+									state={RUN_MATE_STATE[state]}
+									size={24}
+									locale={locale}
+									animated={animated}
+								/>
 							</span>
-						</li>
-					))}
-				</ol>
-			)}
+							<div className="ts-agent-run__heading">
+								<strong className="ts-agent-run__title">{title}</strong>
+								<span className="ts-agent-run__agent">{resolvedAgentName}</span>
+							</div>
+						</div>
+						<span className="ts-agent-run__meta">
+							{elapsed && <time className="ts-agent-run__elapsed">{elapsed}</time>}
+							<Badge key={state} tone={RUN_TONE[state]} className="ts-agent-run__badge">
+								{resolvedStatusLabel}
+							</Badge>
+						</span>
+					</header>
 
-			{note != null && <p className="ts-agent-run__note">{note}</p>}
-			{error != null && (
-				<p className="ts-agent-run__error" role="alert">
-					{error}
-				</p>
-			)}
+					{showProgress && (
+						<div className="ts-agent-run__progress">
+							<Progress
+								value={progressValue}
+								tone={state === "failed" ? "danger" : state === "done" ? "success" : "default"}
+								locale={locale}
+								aria-label={resolvedProgressLabel ?? title}
+							/>
+							{resolvedProgressLabel && (
+								<span className="ts-agent-run__progress-label">{resolvedProgressLabel}</span>
+							)}
+						</div>
+					)}
 
-			{(action || secondaryAction) && (
-				<footer className="ts-agent-run__footer">
-					{action && (
-						<Button
-							type="button"
-							variant={state === "done" ? "solid" : "soft"}
-							size="sm"
-							disabled={disabled || action.disabled}
-							onClick={() => invokeAction(action)}
-						>
-							{primaryIcon !== "ship" && renderActionIcon(primaryIcon)}
-							{action.label}
-							{primaryIcon === "ship" && renderActionIcon(primaryIcon)}
-						</Button>
+					{steps.length > 0 && (
+						<ol className="ts-agent-run__steps">
+							{steps.map((step) => (
+								<li
+									key={step.id ?? step.label}
+									className={`ts-agent-run__step ts-agent-run__step--${step.status}`}
+									data-status={step.status}
+								>
+									{renderStepMark(step.status)}
+									<span className="ts-agent-run__step-label">
+										<span className="ts-agent-run__sr">{STEP_STATUS_LABELS[locale][step.status]}: </span>
+										<span>{step.label}</span>
+									</span>
+								</li>
+							))}
+						</ol>
 					)}
-					{secondaryAction && (
-						<Button
-							type="button"
-							variant="ghost"
-							size="sm"
-							disabled={disabled || secondaryAction.disabled}
-							onClick={() => invokeAction(secondaryAction)}
-						>
-							{renderActionIcon(secondaryIcon)}
-							{secondaryAction.label}
-						</Button>
+
+					{note != null && <p className="ts-agent-run__note">{note}</p>}
+					{error != null && (
+						<p className="ts-agent-run__error" role="alert">
+							{error}
+						</p>
 					)}
-				</footer>
-			)}
+
+					{(action || secondaryAction) && (
+						<footer className="ts-agent-run__footer">
+							{action && (
+								<Button
+									type="button"
+									variant={state === "done" ? "solid" : "soft"}
+									size="sm"
+									disabled={disabled || action.disabled}
+									onClick={() => invokeAction(action)}
+								>
+									{primaryIcon !== "ship" && renderActionIcon(primaryIcon)}
+									{action.label}
+									{primaryIcon === "ship" && renderActionIcon(primaryIcon)}
+								</Button>
+							)}
+							{secondaryAction && (
+								<Button
+									type="button"
+									variant="ghost"
+									size="sm"
+									disabled={disabled || secondaryAction.disabled}
+									onClick={() => invokeAction(secondaryAction)}
+								>
+									{renderActionIcon(secondaryIcon)}
+									{secondaryAction.label}
+								</Button>
+							)}
+						</footer>
+					)}
+				</div>
+			</div>
 		</AgentRunRoot>
 	);
 }

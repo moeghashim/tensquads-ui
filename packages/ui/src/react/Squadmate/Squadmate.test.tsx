@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -124,6 +124,7 @@ describe("Squadmate portrait image", () => {
 	it("restarts motion on state change and preserves the node when only locale changes", () => {
 		const { container, rerender } = render(<Squadmate agent="petra" state="planning" animated />);
 		const initialRoot = container.querySelector(".ts-squadmate");
+		expect(initialRoot?.querySelector("[data-impulse]")).toBeNull();
 		expect(initialRoot).toHaveAttribute("data-animated", "");
 		expect(initialRoot).toHaveAttribute("data-state", "planning");
 
@@ -134,9 +135,31 @@ describe("Squadmate portrait image", () => {
 		rerender(<Squadmate agent="petra" state="done" locale="ar" animated />);
 		const nextRoot = container.querySelector(".ts-squadmate");
 		expect(nextRoot).not.toBe(initialRoot);
+		expect(nextRoot?.querySelector("[data-impulse]")).toBeInTheDocument();
 		expect(nextRoot).toHaveAttribute("data-state", "done");
 		expect(nextRoot).toHaveAttribute("data-animated", "");
 		expect(screen.getByRole("img", { name: "بترا، تم" })).toBeInTheDocument();
+	});
+
+	it("clamps the hero tilt, releases it on leave and keeps tiny and reduced portraits still", () => {
+		const { container, rerender } = render(<Squadmate agent="petra" state="idle" animated />);
+		const move = () => {
+			const root = container.querySelector<HTMLElement>(".ts-squadmate")!;
+			vi.spyOn(root, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 64, 64));
+			fireEvent.pointerMove(root, { pointerType: "mouse", clientX: 100, clientY: 100 });
+			return root.style.getPropertyValue("--ts-portrait-tilt");
+		};
+		expect(move()).toContain("rotateY(4deg)");
+		const hero = container.querySelector<HTMLElement>(".ts-squadmate")!;
+		fireEvent.pointerLeave(hero);
+		expect(hero.style.getPropertyValue("--ts-portrait-tilt")).toBe("");
+		rerender(<Squadmate agent="petra" state="planning" size={24} animated />);
+		expect(move()).toBe("");
+		expect(container.querySelector("[data-impulse]")).toBeNull();
+		container.setAttribute("data-ts-motion-reduced", "");
+		rerender(<Squadmate agent="petra" state="done" animated />);
+		expect(move()).toBe("");
+		expect(container.querySelector("[data-impulse]")).toBeNull();
 	});
 
 	it("renders distinct accessible names in SSR and in sibling instances", () => {

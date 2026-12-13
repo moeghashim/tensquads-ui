@@ -525,7 +525,20 @@
 		block-size: var(--ts-space-2-5);
 		border-radius: var(--ts-radius-full);
 		background: var(--rw-bar-neutral);
-		transition: inline-size var(--ts-duration-enter) var(--ts-ease-move);
+		transition: inline-size var(--ts-duration-spring-smooth) var(--ts-spring-smooth), inset-inline-start var(--ts-duration-spring-smooth) var(--ts-spring-smooth);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.ts-wf-bar[data-status="done"]:not([data-ts-motion-reduced] *) {
+			animation: ts-wf-finish var(--ts-duration-spring-bouncy) var(--ts-spring-bouncy);
+		}
+		.ts-wf-dur:not([data-ts-motion-reduced] *) {
+			transition: inset-inline-start var(--ts-duration-spring-smooth) var(--ts-spring-smooth);
+		}
+	}
+
+	@keyframes ts-wf-finish {
+		from { scale: 1 0.7; }
 	}
 
 	.ts-wf-bar--child {
@@ -595,7 +608,7 @@
 	.ts-wf-detail-wrap {
 		border-block-start: 1px solid var(--ts-border-subtle);
 		background: var(--ts-surface-secondary);
-		animation: ts-wf-detail-enter var(--ts-duration-enter) var(--ts-ease-enter);
+		animation: ts-wf-detail-enter var(--ts-duration-spring-smooth) var(--ts-spring-smooth);
 	}
 
 	.ts-wf-detail {
