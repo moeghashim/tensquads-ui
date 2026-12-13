@@ -104,10 +104,10 @@
 		background: var(--ts-primary-solid);
 		pointer-events: none;
 		transition:
-			inset-inline-start var(--ts-duration-basic) var(--ts-ease-move),
-			inline-size var(--ts-duration-basic) var(--ts-ease-move),
-			inset-block-start var(--ts-duration-basic) var(--ts-ease-move),
-			block-size var(--ts-duration-basic) var(--ts-ease-move);
+			inset-inline-start var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
+			inline-size var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
+			inset-block-start var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
+			block-size var(--ts-duration-spring-snappy) var(--ts-spring-snappy);
 	}
 
 	[dir="rtl"] [data-slot="tabs-indicator"].ts-tabs__indicator {

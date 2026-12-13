@@ -4,6 +4,7 @@ import type { ActionEvent } from "@openuidev/react-lang";
 import { type ElementType, type ReactNode, useState } from "react";
 import { TensquadsRenderer, type TensquadsRendererProps } from "../../openui/TensquadsRenderer.js";
 import type { Locale } from "../../schemas/index.js";
+import { AutoHeight } from "../internal/AutoHeight.js";
 
 type ReplyBlock = { kind: "markdown" | "openui"; value: ReactNode };
 
@@ -36,13 +37,14 @@ export function ChatReply({
 		: { className: "ts-chat-reply" };
 	const contentAttr = streamed ? "" : undefined;
 
+	const wrap = (content: ReactNode) => (streamed ? <AutoHeight>{content}</AutoHeight> : content);
 	if (plainText) {
-		return (
+		return wrap(
 			<div {...resolveAttrs} dir="auto">
 				<div className="ts-chat-reply__plain" data-ts-content={contentAttr}>
 					{plainTextLinks(reply)}
 				</div>
-			</div>
+			</div>,
 		);
 	}
 	const blocks = renderBlocks(
@@ -51,10 +53,9 @@ export function ChatReply({
 			const isLocked = typeof locked === "function" ? locked(key) : locked;
 			return (
 				<div
-					className="ts-chat-reply__openui"
+					className={streamed ? "ts-chat-reply__openui ts-motion-stream-enter" : "ts-chat-reply__openui"}
 					key={key}
 					data-locked={isLocked ? "" : undefined}
-					data-ts-content={contentAttr}
 				>
 					<TensquadsRenderer
 						{...rendererProps}
@@ -92,7 +93,7 @@ export function ChatReply({
 		if (block.kind === "markdown" && previous?.kind === "markdown") previous.values.push(block.value);
 		else groups.push({ kind: block.kind, values: [block.value] });
 	}
-	return (
+	return wrap(
 		<div {...resolveAttrs} dir="auto">
 			{groups.map((group, index) =>
 				group.kind === "markdown" ? (
@@ -103,7 +104,7 @@ export function ChatReply({
 					group.values
 				),
 			)}
-		</div>
+		</div>,
 	);
 }
 
@@ -254,6 +255,12 @@ function renderBlocks(
 	const lines = source.split("\n");
 	const lineAt = (lineIndex: number) => lines[lineIndex] ?? "";
 	const nodes: ReplyBlock[] = [];
+	const entrance = () =>
+		contentAttr === undefined
+			? undefined
+			: nodes.length === 0
+				? { "data-ts-content": contentAttr }
+				: { className: "ts-motion-stream-enter" };
 	let index = 0;
 	const pendingFence = (lineIndex: number) => {
 		const candidate = lineAt(lineIndex).replace(/^ {0,3}/, "");
@@ -269,17 +276,20 @@ function renderBlocks(
 			const body = readListBody(lines, index, item);
 			index = body.end;
 			items.push(
-				<li key={itemKey}>
+				<li
+					key={itemKey}
+					className={contentAttr !== undefined && items.length > 0 ? "ts-motion-stream-enter" : undefined}
+				>
 					{renderBlocks(body.lines.join("\n"), renderOpenUI, `${itemKey}/`).map((block) => block.value)}
 				</li>,
 			);
 		}
 		return first.ordered ? (
-			<ol key={key} start={first.start} data-ts-content={contentAttr}>
+			<ol key={key} start={first.start} {...entrance()}>
 				{items}
 			</ol>
 		) : (
-			<ul key={key} data-ts-content={contentAttr}>
+			<ul key={key} {...entrance()}>
 				{items}
 			</ul>
 		);
@@ -301,7 +311,7 @@ function renderBlocks(
 				nodes.push({
 					kind: "markdown",
 					value: (
-						<pre dir="ltr" key={key} data-ts-content={contentAttr}>
+						<pre dir="ltr" key={key} {...entrance()}>
 							<code>{block.value}</code>
 						</pre>
 					),
@@ -315,7 +325,7 @@ function renderBlocks(
 			nodes.push({
 				kind: "markdown",
 				value: (
-					<Tag key={`heading-${index}`} data-ts-content={contentAttr}>
+					<Tag key={`heading-${index}`} {...entrance()}>
 						{inline(heading[2] ?? "")}
 					</Tag>
 				),
@@ -337,7 +347,7 @@ function renderBlocks(
 		nodes.push({
 			kind: "markdown",
 			value: (
-				<p key={key} data-ts-content={contentAttr}>
+				<p key={key} {...entrance()}>
 					{inline(paragraph.join(" "))}
 				</p>
 			),

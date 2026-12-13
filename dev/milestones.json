@@ -349,6 +349,19 @@
         "007-accept",
         "008-ci-flakes"
       ]
+    },
+    {
+      "id": "v0.19-motion-craft",
+      "status": "active",
+      "tasks": [
+        "001-prototype-and-plan",
+        "002-spring-tokens",
+        "003-motion-engine-v2",
+        "004-surfaces-and-streaming",
+        "005-squadmates-ops-canvas",
+        "006-motion-lab-and-docs",
+        "007-accept"
+      ]
     }
   ]
 }

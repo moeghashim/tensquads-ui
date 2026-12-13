@@ -31,7 +31,7 @@
 		color: var(--ts-text);
 		opacity: 1;
 		scale: 1;
-		transition: var(--motion-popup-transition, opacity var(--ts-duration-enter) var(--ts-ease-enter), scale var(--ts-duration-enter) var(--ts-ease-enter));
+		transition: var(--motion-popup-transition, opacity var(--ts-duration-enter) var(--ts-ease-enter), scale var(--ts-duration-spring-smooth) var(--ts-spring-smooth));
 	}
 	[data-slot="dialog-content"].ts-dialog__content:is([data-starting-style], [data-ending-style]) { opacity: 0; scale: var(--motion-dialog-scale, 0.96); }
 	[data-slot="dialog-content"].ts-dialog__content[data-ending-style] {

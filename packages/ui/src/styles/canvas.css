@@ -8,6 +8,42 @@
 		user-select: none;
 		background-color: var(--ts-canvas);
 	}
+	@media (prefers-reduced-motion: no-preference) {
+		.ts-canvas:not([data-ts-motion-reduced], [data-ts-motion-reduced] *) {
+			--ts-canvas-travel: var(--ts-duration-spring-gentle) var(--ts-spring-gentle);
+			--ts-canvas-camera: var(--ts-duration-spring-smooth) var(--ts-spring-smooth);
+
+			&:not([data-direct-camera]) {
+				transition: background-position var(--ts-canvas-camera), background-size var(--ts-canvas-camera);
+			}
+			&:not([data-direct-camera]) .ts-canvas__world {
+				transition: transform var(--ts-canvas-camera);
+			}
+			&:not([data-direct-layout]) .ts-canvas__node {
+				transition: inset-inline-start var(--ts-canvas-travel), inset-block-start var(--ts-canvas-travel);
+			}
+			&:not([data-direct-layout]) .ts-canvas__edge {
+				transition: d var(--ts-canvas-travel), var(--ts-canvas-edge-colors);
+			}
+			&:not([data-direct-layout]) .ts-canvas__edge-hit {
+				transition: d var(--ts-canvas-travel);
+			}
+			&:not([data-direct-layout]) .ts-canvas__flow-dot {
+				transition: offset-path var(--ts-canvas-travel);
+			}
+		}
+		.ts-canvas__node[data-connect="target"]:not([data-ts-motion-reduced] *) [data-port="in"] {
+			animation: ts-canvas-capture var(--ts-duration-spring-bouncy) var(--ts-spring-bouncy);
+		}
+	}
+	/* Cancel in-flight travel even when a builder supplies its own tidy transition. */
+	.ts-canvas[data-slot="workflow-canvas"]:is([data-direct-camera], [data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-canvas__world,
+	.ts-canvas[data-slot="workflow-canvas"]:is([data-direct-layout], [data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-canvas__node {
+		transition: none;
+	}
+	@keyframes ts-canvas-capture {
+		from { scale: 1.45; }
+	}
 	.ts-canvas[data-grid="true"] {
 		background-image: radial-gradient(circle, var(--ts-dot-grid) 1px, transparent 1px);
 	}
@@ -34,7 +70,8 @@
 		fill: none;
 		stroke: var(--ts-edge);
 		stroke-width: 1.5px;
-		transition: stroke var(--ts-duration-enter) var(--ts-ease-move), opacity var(--ts-duration-enter) var(--ts-ease-move);
+		--ts-canvas-edge-colors: stroke var(--ts-duration-enter) var(--ts-ease-move), opacity var(--ts-duration-enter) var(--ts-ease-move);
+		transition: var(--ts-canvas-edge-colors);
 	}
 	.ts-canvas__connection { fill: none; stroke: var(--ts-connection-line); stroke-width: 1px; stroke-dasharray: 4 4; pointer-events: none; vector-effect: non-scaling-stroke; }
 	.ts-canvas__connection:not([data-active="true"]) { display: none; }
@@ -76,8 +113,11 @@
 		fill: var(--ts-gray-400);
 	}
 	@keyframes ts-canvas-flow {
-		from { offset-distance: 0%; }
-		to { offset-distance: 100%; }
+		0% { offset-distance: 0%; scale: 0.55; }
+		18% { scale: 1; }
+		50% { scale: 1.12; }
+		82% { scale: 1; }
+		100% { offset-distance: 100%; scale: 0.55; }
 	}
 	.ts-canvas__node {
 		position: absolute;
@@ -122,6 +162,9 @@
 		from { opacity: 0; scale: 0.9; }
 	}
 	[data-ts-motion-reduced] .ts-canvas__flow-dot { animation: none; }
+	[data-ts-motion-reduced] .ts-canvas,
+	[data-ts-motion-reduced] .ts-canvas__edge-hit,
+	[data-ts-motion-reduced] .ts-canvas__flow-dot,
 	[data-ts-motion-reduced] .ts-canvas__edge,
 	[data-ts-motion-reduced] .ts-canvas__node > .ts-node,
 	[data-ts-motion-reduced] .ts-canvas__node .ts-node__title,

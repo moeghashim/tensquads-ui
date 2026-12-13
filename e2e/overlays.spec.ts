@@ -1,6 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { openPreview, type PreviewState } from "./helpers/preview";
+import { expectAccessible, openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
@@ -20,10 +19,7 @@ test("Popover covers open/closed states, overflow, and axe", async ({ page }) =>
 		await trigger.click();
 		const popover = page.getByRole("dialog", { name: "Dispatch settings" });
 		await expect(popover).toBeVisible();
-		await expect(popover).not.toHaveAttribute("data-starting-style");
-		await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
-		const axe = await new AxeBuilder({ page }).analyze();
-		expect(axe.violations).toEqual([]);
+		await expectAccessible(page);
 		const dimensions = await page.evaluate(() => ({
 			viewport: document.documentElement.clientWidth,
 			content: document.documentElement.scrollWidth,
@@ -47,10 +43,7 @@ test("HoverCard opens on hover/focus, passes axe, and avoids overflow", async ({
 		await trigger.hover();
 		const card = page.locator('[data-slot="hover-card-content"]');
 		await expect(card).toBeVisible();
-		await expect(card).not.toHaveAttribute("data-starting-style");
-		await card.evaluate((el) => Promise.allSettled(el.getAnimations().map((animation) => animation.finished)));
-		const axe = await new AxeBuilder({ page }).analyze();
-		expect(axe.violations).toEqual([]);
+		await expectAccessible(page);
 		const dimensions = await page.evaluate(() => ({
 			viewport: document.documentElement.clientWidth,
 			content: document.documentElement.scrollWidth,
@@ -80,8 +73,7 @@ test("Drawer opens inline-end on desktop and as a bottom sheet on phones", async
 		} else {
 			await expect(drawer).toHaveAttribute("data-side", "bottom");
 		}
-		const axe = await new AxeBuilder({ page }).analyze();
-		expect(axe.violations).toEqual([]);
+		await expectAccessible(page);
 		const dimensions = await page.evaluate(() => ({
 			viewport: document.documentElement.clientWidth,
 			content: document.documentElement.scrollWidth,
@@ -112,8 +104,7 @@ test("AlertDialog focuses safe action, carries data-agent-confirm, and passes ax
 		const confirmButton = dialog.getByRole("button", { name: "Confirm refund" });
 		await expect(safeButton).toBeFocused();
 		await expect(confirmButton).toHaveAttribute("data-agent-confirm", /.+/);
-		const axe = await new AxeBuilder({ page }).analyze();
-		expect(axe.violations).toEqual([]);
+		await expectAccessible(page);
 		const dimensions = await page.evaluate(() => ({
 			viewport: document.documentElement.clientWidth,
 			content: document.documentElement.scrollWidth,

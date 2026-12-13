@@ -16,7 +16,7 @@ import { animateLayout, stopLayoutMotion } from "../../../../packages/ui/src/rea
 import { RollingDigits } from "../../../../packages/ui/src/react/internal/motion/RollingDigits";
 import { siteCopy } from "../copy";
 import { motionTokenRows } from "../foundations";
-import { motionCopy, type Recipe, recipeSpecs, recipes } from "../motion-copy";
+import { labCopy, motionCopy, type Recipe, recipeSpecs, recipes } from "../motion-copy";
 import type { Locale, PreviewSearch } from "../state";
 import { llmsUrl } from "./design-reference";
 import { DocsLayout } from "./docs-layout";
@@ -27,6 +27,7 @@ import {
 	FoundationsSidebar,
 	foundationsSidebarLabel,
 } from "./docs-nav";
+import { MotionLab, PlaybackSpeed } from "./motion-lab";
 import "../styles/motion-recipes.css";
 
 const totals = [12480, 12960, 13105, 9870] as const;
@@ -78,11 +79,13 @@ export function MotionRecipes({
 	const copy = motionCopy[locale];
 	const design = siteCopy[locale].designSystem;
 	const toc = [
-		{ id: "motion-tokens", label: copy.tokensHeading, active: true },
+		{ id: "motion-lab", label: labCopy[locale].title, active: true },
+		{ id: "motion-tokens", label: copy.tokensHeading },
 		{ id: "motion-recipes", label: copy.recipesHeading },
 	];
 	const number = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
 	const stage = useRef<HTMLDivElement>(null);
+	const [speed, setSpeed] = useState(1);
 	const [reducePreview, setReducePreview] = useState(false);
 	const systemReduced = useSystemReducedMotion();
 	const reduced = systemReduced || reducePreview;
@@ -261,6 +264,7 @@ export function MotionRecipes({
 				toc={toc}
 				actions={
 					<div className="motion-recipes__controls">
+						<PlaybackSpeed locale={locale} speed={speed} onChange={setSpeed} />
 						<span className="motion-recipes__preference">
 							<span id="motion-reduced-label">{copy.reduced}</span>
 							<Switch
@@ -281,6 +285,7 @@ export function MotionRecipes({
 				}
 			/>
 			<div className="foundation-sections" data-ts-motion-reduced={reduced ? "" : undefined}>
+				<MotionLab locale={locale} direction={direction} speed={speed} reduced={reduced} />
 				<section id="motion-tokens">
 					<table className="foundation-table motion-recipes__tokens" aria-label={copy.tokensHeading}>
 						<thead>

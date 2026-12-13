@@ -122,6 +122,19 @@ describe("ChatReply", () => {
 		).toEqual(["markdown", "openui", "markdown", "openui", "markdown"]);
 	});
 
+	it("keeps mounted stream blocks as the reply grows and finishes", () => {
+		const { container, rerender } = render(<ChatReply reply="First" isStreaming />);
+		const first = screen.getByText("First");
+		const reply = 'First paragraph\n\n```openui\nroot = Badge("Ready", "success")\n```';
+		rerender(<ChatReply reply={reply} isStreaming />);
+		expect(screen.getByText("First paragraph")).toBe(first);
+		const block = container.querySelector(".ts-chat-reply__openui");
+		expect(block).toHaveClass("ts-motion-stream-enter");
+		rerender(<ChatReply reply={`${reply}\n\nDone`} isStreaming={false} />);
+		expect(container.querySelector(".ts-chat-reply__openui")).toBe(block);
+		expect(screen.getByText("Done")).toHaveClass("ts-motion-stream-enter");
+	});
+
 	it("streams an open OpenUI fence without showing fence text", () => {
 		const { rerender, container } = render(<ChatReply reply="" />);
 		const stream = `Status\n\n\`\`\`openui\nroot = Badge("Ready", "success")\n\`\`\`\nDone`;

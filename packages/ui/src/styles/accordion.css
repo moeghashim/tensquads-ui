@@ -59,7 +59,7 @@
 		block-size: var(--ts-icon-sm);
 		color: var(--ts-text-secondary);
 		flex: none;
-		transition: transform var(--ts-duration-enter) var(--ts-ease-enter);
+		transition: transform var(--ts-duration-spring-snappy) var(--ts-spring-snappy);
 	}
 
 	.ts-accordion__chevron svg {
@@ -83,7 +83,7 @@
 		font-size: var(--ts-text-sm-font-size);
 		line-height: var(--ts-text-sm-line-height);
 		transition:
-			block-size var(--ts-duration-enter) var(--ts-ease-enter),
+			block-size var(--ts-duration-spring-smooth) var(--ts-spring-smooth),
 			opacity var(--ts-duration-enter) var(--ts-ease-enter);
 	}
 

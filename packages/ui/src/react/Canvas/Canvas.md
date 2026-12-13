@@ -24,7 +24,11 @@ The Canvas agent bridge exposes `select(nodes, edges?)`, `move(node, x, y)`, and
 
 Use `ref` with `CanvasHandle` and call `getNodeSizes()` to read measured node sizes for `tidyLayout`. `pointAt(clientX, clientY)` returns the rounded logical graph position under a client point, or `null` outside the Canvas, on an overlay, or when another element is topmost there. Before a node is measured, its edge uses the shared width estimate (`DEFAULT_NODE_WIDTH`, `180` graph units).
 
-## Flow motion
+## Motion
+
+Layout changes move nodes with `--ts-spring-gentle`. Camera changes use `--ts-spring-smooth`. Direct dragging and panning track the pointer. A target port pulses with `--ts-spring-bouncy` when a connection reaches it. Reduced motion skips travel and the port pulse.
+
+### Flow motion
 
 Pass the optional flow props to show live execution on the workflow canvas. When these props are omitted, Canvas output does not change.
 

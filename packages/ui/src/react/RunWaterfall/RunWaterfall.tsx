@@ -17,6 +17,7 @@ import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "../Dialog/Dialog.js";
+import { useAutoHeight } from "../internal/motion/useAutoHeight.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
 export type RunWaterfallState = "working" | "paused" | "done" | "failed";
@@ -740,6 +741,8 @@ export function RunWaterfall({
 }: RunWaterfallProps) {
 	const copy = COPY[locale];
 	const headingId = useId();
+	const detail = useAutoHeight("smooth");
+	const rows = useAutoHeight("smooth");
 	const hostRef = useRef<HTMLDivElement | null>(null);
 	const rowRefs = useRef(new Map<string, HTMLDivElement>());
 	const [containerWidth, setContainerWidth] = useState<number>(0);
@@ -999,6 +1002,7 @@ export function RunWaterfall({
 						/>
 					) : null}
 					<div
+						data-status={step.status}
 						className={barClass}
 						style={{
 							insetInlineStart: `${startPct.toFixed(2)}%`,
@@ -1166,44 +1170,49 @@ export function RunWaterfall({
 							</div>
 						</div>
 
-						<div className="ts-wf-rows">
-							{steps.map((step) => (
-								<Group key={step.id} className="ts-wf-group">
-									{renderStepTree(step, 1)}
-								</Group>
-							))}
+						<div ref={rows.outerRef}>
+							<div ref={rows.innerRef} className="ts-wf-rows">
+								{steps.map((step) => (
+									<Group key={step.id} className="ts-wf-group">
+										{renderStepTree(step, 1)}
+									</Group>
+								))}
+							</div>
 						</div>
 					</div>
 				</Grid>
 
-				{selectedStep && resolvedDetailMode === "inline" ? (
-					<div
-						className="ts-wf-detail-wrap"
-						ref={(element) => {
-							if (!element) return;
-							return () => {
-								if (!element.contains(document.activeElement)) return;
-								queueMicrotask(() => {
-									if (!element.isConnected && document.activeElement === document.body) {
-										detailFocusTarget(selectedStep.id)?.focus();
-									}
-								});
-							};
-						}}
-					>
-						<DetailBody
-							step={selectedStep}
-							unit={unit}
-							locale={locale}
-							now={now}
-							inSheet={false}
-							disabled={disabled}
-							onClose={closeSelection}
-							onAction={onAction}
-						/>
+				<div ref={detail.outerRef}>
+					<div ref={detail.innerRef}>
+						{selectedStep && resolvedDetailMode === "inline" ? (
+							<div
+								className="ts-wf-detail-wrap"
+								ref={(element) => {
+									if (!element) return;
+									return () => {
+										if (!element.contains(document.activeElement)) return;
+										queueMicrotask(() => {
+											if (!element.isConnected && document.activeElement === document.body) {
+												detailFocusTarget(selectedStep.id)?.focus();
+											}
+										});
+									};
+								}}
+							>
+								<DetailBody
+									step={selectedStep}
+									unit={unit}
+									locale={locale}
+									now={now}
+									inSheet={false}
+									disabled={disabled}
+									onClose={closeSelection}
+									onAction={onAction}
+								/>
+							</div>
+						) : null}
 					</div>
-				) : null}
-
+				</div>
 				<footer className="ts-wf-foot">
 					<div className="ts-wf-legend">
 						<span className="ts-wf-legend__item">

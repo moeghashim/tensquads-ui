@@ -16,14 +16,14 @@
 		transform-origin: var(--transform-origin);
 		opacity: 1;
 		scale: 1;
-		transition:
+		transition: var(--motion-popup-transition,
 			opacity var(--ts-duration-enter) var(--ts-ease-enter),
-			scale var(--ts-duration-enter) var(--ts-ease-enter);
+			scale var(--ts-duration-spring-snappy) var(--ts-spring-snappy));
 	}
 
 	[data-slot="popover-content"].ts-popover__content:is([data-starting-style], [data-ending-style]) {
 		opacity: 0;
-		scale: 0.96;
+		scale: var(--motion-dialog-scale, 0.96);
 	}
 
 	[data-slot="popover-content"].ts-popover__content[data-ending-style] {

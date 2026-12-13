@@ -8,6 +8,7 @@ import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { animateReorderedItems, measureOffsets, stopLayoutMotion } from "../internal/motion/layout.js";
 import { RollingDigits } from "../internal/motion/RollingDigits.js";
+import { useAutoHeight } from "../internal/motion/useAutoHeight.js";
 import {
 	SegmentedControl,
 	SegmentedControlIndicator,
@@ -164,6 +165,7 @@ function LiveRunsContent({
 }) {
 	const ar = locale === "ar";
 
+	const { outerRef, innerRef } = useAutoHeight("smooth");
 	const listRef = useRef<HTMLUListElement | null>(null);
 	const previousOffsetsRef = useRef<ReadonlyMap<string, number>>(new Map());
 	const previousOrderKeyRef = useRef<string>("");
@@ -359,127 +361,135 @@ function LiveRunsContent({
 				</SegmentedControl>
 			</div>
 
-			{visibleRuns.length === 0 ? (
-				<div className="ts-live-runs__empty" data-slot="live-runs-empty">
-					<strong>{copy.emptyTitle}</strong>
-					<span>{copy.emptyDescription}</span>
-				</div>
-			) : (
-				<List className="ts-live-runs__list" ref={listRef}>
-					{visibleRuns.map((run) => {
-						const seconds = elapsedSeconds(run, nowMs);
-						const timerText = seconds !== null ? formatDuration(seconds, locale) : null;
-						const justEntered = enteringIds.has(run.id);
-						const justSettled = settledIds.has(run.id);
+			<div ref={outerRef}>
+				<div ref={innerRef}>
+					{visibleRuns.length === 0 ? (
+						<div className="ts-live-runs__empty" data-slot="live-runs-empty">
+							<strong>{copy.emptyTitle}</strong>
+							<span>{copy.emptyDescription}</span>
+						</div>
+					) : (
+						<List className="ts-live-runs__list" ref={listRef}>
+							{visibleRuns.map((run) => {
+								const seconds = elapsedSeconds(run, nowMs);
+								const timerText = seconds !== null ? formatDuration(seconds, locale) : null;
+								const justEntered = enteringIds.has(run.id);
+								const justSettled = settledIds.has(run.id);
 
-						return (
-							<li
-								key={run.id}
-								className="ts-live-runs__row"
-								data-slot="live-runs-item"
-								data-state={run.state}
-								data-ts-layout-key={run.id}
-								data-ts-entering={justEntered ? "" : undefined}
-							>
-								<span className="ts-live-runs__avatar">
-									<Squadmate agent={run.agent} state={SQUAD_STATE[run.state]} size={30} locale={locale} />
-								</span>
-								<div className="ts-live-runs__main">
-									<p className="ts-live-runs__row-title">{run.title}</p>
-									{(run.meta || run.reference) && (
-										<div className="ts-live-runs__meta">
-											{run.meta && <span>{run.meta}</span>}
-											{run.reference && (
-												<bdi dir="ltr" className="ts-live-runs__ref">
-													{run.reference}
-												</bdi>
+								return (
+									<li
+										key={run.id}
+										className="ts-live-runs__row"
+										data-slot="live-runs-item"
+										data-state={run.state}
+										data-ts-layout-key={run.id}
+										data-ts-entering={justEntered ? "" : undefined}
+									>
+										<span className="ts-live-runs__avatar">
+											<Squadmate
+												agent={run.agent}
+												state={SQUAD_STATE[run.state]}
+												size={30}
+												locale={locale}
+											/>
+										</span>
+										<div className="ts-live-runs__main">
+											<p className="ts-live-runs__row-title">{run.title}</p>
+											{(run.meta || run.reference) && (
+												<div className="ts-live-runs__meta">
+													{run.meta && <span>{run.meta}</span>}
+													{run.reference && (
+														<bdi dir="ltr" className="ts-live-runs__ref">
+															{run.reference}
+														</bdi>
+													)}
+												</div>
 											)}
 										</div>
-									)}
-								</div>
-								<div className="ts-live-runs__end">
-									{run.state === "running" && (
-										<>
-											{timerText && (
-												<span className="ts-live-runs__timer">
-													<bdi dir="ltr">
-														<RollingDigits value={timerText} live="off" />
-													</bdi>
-												</span>
+										<div className="ts-live-runs__end">
+											{run.state === "running" && (
+												<>
+													{timerText && (
+														<span className="ts-live-runs__timer">
+															<bdi dir="ltr">
+																<RollingDigits value={timerText} live="off" />
+															</bdi>
+														</span>
+													)}
+													<span className="ts-live-runs__spinner ts-motion-loading" aria-hidden="true" />
+													<span className="ts-motion-sr-text">{copy.running}</span>
+												</>
 											)}
-											<span className="ts-live-runs__spinner ts-motion-loading" aria-hidden="true" />
-											<span className="ts-motion-sr-text">{copy.running}</span>
-										</>
-									)}
-									{run.state === "needs" && (
-										<>
-											<Badge tone="warning">{copy.needsYou}</Badge>
-											<Button
-												variant="solid"
-												size="sm"
-												disabled={disabled}
-												focusableWhenDisabled
-												aria-label={`${copy.open}: ${run.title}`}
-												onClick={() => {
-													if (disabled) return;
-													onOpen?.(run);
-												}}
-											>
-												{copy.open}
-											</Button>
-										</>
-									)}
-									{run.state === "done" && (
-										<>
-											{timerText && (
-												<span className="ts-live-runs__timer">
-													<bdi dir="ltr">{timerText}</bdi>
-												</span>
+											{run.state === "needs" && (
+												<>
+													<Badge tone="warning">{copy.needsYou}</Badge>
+													<Button
+														variant="solid"
+														size="sm"
+														disabled={disabled}
+														focusableWhenDisabled
+														aria-label={`${copy.open}: ${run.title}`}
+														onClick={() => {
+															if (disabled) return;
+															onOpen?.(run);
+														}}
+													>
+														{copy.open}
+													</Button>
+												</>
 											)}
-											<span
-												className="ts-live-runs__check ts-motion-mark"
-												data-ts-play={justSettled ? "" : undefined}
-												aria-hidden="true"
-											>
-												<svg
-													viewBox="0 0 24 24"
-													fill="none"
-													stroke="currentColor"
-													strokeWidth="2.1"
-													strokeLinecap="round"
-													strokeLinejoin="round"
-													aria-hidden="true"
-												>
-													<path data-ts-stroke="" pathLength={1} d="M5 12.5 9.5 17 19 7.5" />
-												</svg>
-											</span>
-											<span className="ts-motion-sr-text">{copy.done}</span>
-										</>
-									)}
-									{run.state === "failed" && (
-										<>
-											<Badge tone="danger">{copy.failed}</Badge>
-											<span className="ts-live-runs__fail-mark" aria-hidden="true">
-												<svg
-													viewBox="0 0 24 24"
-													fill="none"
-													stroke="currentColor"
-													strokeWidth="1.9"
-													strokeLinecap="round"
-													aria-hidden="true"
-												>
-													<path d="M7 7l10 10M17 7 7 17" />
-												</svg>
-											</span>
-										</>
-									)}
-								</div>
-							</li>
-						);
-					})}
-				</List>
-			)}
-
+											{run.state === "done" && (
+												<>
+													{timerText && (
+														<span className="ts-live-runs__timer">
+															<bdi dir="ltr">{timerText}</bdi>
+														</span>
+													)}
+													<span
+														className="ts-live-runs__check ts-motion-mark"
+														data-ts-play={justSettled ? "" : undefined}
+														aria-hidden="true"
+													>
+														<svg
+															viewBox="0 0 24 24"
+															fill="none"
+															stroke="currentColor"
+															strokeWidth="2.1"
+															strokeLinecap="round"
+															strokeLinejoin="round"
+															aria-hidden="true"
+														>
+															<path data-ts-stroke="" pathLength={1} d="M5 12.5 9.5 17 19 7.5" />
+														</svg>
+													</span>
+													<span className="ts-motion-sr-text">{copy.done}</span>
+												</>
+											)}
+											{run.state === "failed" && (
+												<>
+													<Badge tone="danger">{copy.failed}</Badge>
+													<span className="ts-live-runs__fail-mark" aria-hidden="true">
+														<svg
+															viewBox="0 0 24 24"
+															fill="none"
+															stroke="currentColor"
+															strokeWidth="1.9"
+															strokeLinecap="round"
+															aria-hidden="true"
+														>
+															<path d="M7 7l10 10M17 7 7 17" />
+														</svg>
+													</span>
+												</>
+											)}
+										</div>
+									</li>
+								);
+							})}
+						</List>
+					)}
+				</div>
+			</div>
 			<div className="ts-motion-sr-text" role="status" aria-live="polite" aria-atomic="true">
 				{announcement}
 			</div>

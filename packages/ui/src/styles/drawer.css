@@ -16,6 +16,33 @@
 		color: var(--ts-text);
 		padding: var(--ts-space-5);
 		overflow: auto;
+		transition: opacity var(--ts-duration-spring-smooth) var(--ts-spring-smooth);
+	}
+
+	/* The SDK animates translate directly and only reads the OS preference. */
+	[data-ts-motion-reduced] .ts-drawer__content[data-ts-swipe],
+	.ts-drawer__content[data-ts-swipe][data-ts-motion-reduced] {
+		translate: none !important;
+		transition: opacity var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	[data-slot="drawer-content"].ts-drawer__content[data-starting-style] { opacity: 0; }
+	[data-slot="drawer-content"].ts-drawer__content[data-ending-style] {
+		opacity: 0;
+		transition: opacity var(--ts-duration-exit) var(--ts-ease-exit);
+	}
+
+	[data-slot="drawer-content"].ts-drawer__content[data-ts-thrown][data-ending-style] {
+		visibility: hidden;
+		transition: none;
+	}
+
+	[data-ts-swipe]:is([data-side="left"], [data-side="right"]).ts-drawer__content {
+		touch-action: pan-y;
+	}
+
+	[data-ts-swipe]:is([data-side="top"], [data-side="bottom"]).ts-drawer__content :is(.ts-drawer__title, .ts-drawer__description) {
+		touch-action: pan-x;
 	}
 
 	[data-slot="drawer-content"].ts-drawer__content:is([data-side="left"], [data-side="right"]) {

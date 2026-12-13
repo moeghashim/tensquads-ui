@@ -1,12 +1,33 @@
 @layer tensquads {
 	.ts-agent-run {
 		display: grid;
-		gap: var(--ts-space-3);
+		grid-template-columns: minmax(0, 1fr);
 		padding: var(--ts-space-4);
 		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-xl);
 		background: var(--ts-surface-secondary);
 		min-inline-size: 0;
+	}
+
+	.ts-agent-run__body {
+		display: grid;
+		gap: var(--ts-space-3);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.ts-agent-run__step:not([data-ts-motion-reduced] *) {
+			transition: color var(--ts-duration-spring-smooth) var(--ts-spring-smooth);
+		}
+		.ts-agent-run__mark--done:not([data-ts-motion-reduced] *) {
+			animation: ts-agent-run-check var(--ts-duration-spring-bouncy) var(--ts-spring-bouncy);
+		}
+		.ts-agent-run__step--active:not([data-ts-motion-reduced] *) .ts-agent-run__step-label {
+			animation: ts-agent-run-badge-pop var(--ts-duration-spring-snappy) var(--ts-spring-snappy);
+		}
+	}
+
+	@keyframes ts-agent-run-check {
+		from { scale: 0.65; }
 	}
 
 	.ts-agent-run--failed {
@@ -78,7 +99,7 @@
 	}
 
 	.ts-agent-run__badge {
-		animation: var(--agent-run-badge-animation, ts-agent-run-badge-pop) var(--ts-duration-basic) var(--ts-ease-pop);
+		animation: var(--agent-run-badge-animation, ts-agent-run-badge-pop) var(--ts-duration-spring-bouncy) var(--ts-spring-bouncy);
 	}
 
 	@keyframes ts-agent-run-badge-pop {

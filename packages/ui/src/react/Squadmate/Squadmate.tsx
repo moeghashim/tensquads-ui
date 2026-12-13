@@ -1,9 +1,18 @@
 "use client";
 
-import { type CSSProperties, createContext, type ReactNode, useContext } from "react";
+import {
+	type CSSProperties,
+	createContext,
+	type PointerEvent,
+	type ReactNode,
+	useContext,
+	useLayoutEffect,
+	useRef,
+} from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { squadmatePortraitCrop } from "../../squadmates/portraits.js";
 import { SQUADMATES } from "../../squadmates/roster.js";
+import { prefersReducedMotion } from "../internal/motion/spring.js";
 import { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel } from "./labels.js";
 
 export { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel };
@@ -59,6 +68,23 @@ export type SquadmateProps = {
 	animated?: boolean;
 };
 
+function followPointer({ currentTarget, pointerType, clientX, clientY }: PointerEvent<HTMLSpanElement>) {
+	if (pointerType === "touch" || prefersReducedMotion(currentTarget)) return;
+	const box = currentTarget.getBoundingClientRect();
+	if (!box.width || !box.height) return;
+	const clamp = (value: number) => Math.max(-1, Math.min(1, value));
+	const x = clamp((2 * (clientX - box.left)) / box.width - 1);
+	const y = clamp((2 * (clientY - box.top)) / box.height - 1);
+	currentTarget.style.setProperty(
+		"--ts-portrait-tilt",
+		`perspective(500px) translate(${x * 2}px, ${y * 2}px) rotateY(${x * 4}deg) rotateX(${-y * 3}deg)`,
+	);
+}
+
+function resetTilt({ currentTarget }: PointerEvent<HTMLSpanElement>) {
+	currentTarget.style.removeProperty("--ts-portrait-tilt");
+}
+
 export function Squadmate({ agent, state, size = 64, locale = "en", animated = false }: SquadmateProps) {
 	const mate = SQUADMATES.find((entry) => entry.name.toLowerCase() === agent);
 	if (!mate) throw new Error(`Unknown squadmate agent: ${agent}`);
@@ -67,6 +93,15 @@ export function Squadmate({ agent, state, size = 64, locale = "en", animated = f
 	const baseUrl = useContext(SquadmatePortraitsContext);
 	const isBust = size < 64;
 	const isSmall = size <= 24;
+	const interactive = animated && !isBust;
+	const frame = useRef<HTMLSpanElement>(null);
+	const previous = useRef(state);
+	useLayoutEffect(() => {
+		if (animated && !isSmall && previous.current !== state && frame.current && !prefersReducedMotion(frame.current)) {
+			frame.current.dataset.impulse = "";
+		}
+		previous.current = state;
+	}, [state, animated, isSmall]);
 	const crop = squadmatePortraitCrop(agent, isBust ? "bust" : "full", baseUrl);
 	const name = squadmateAccessibleName(agent, state, locale);
 	const rootStyle = { "--ts-squadmate-size": `${size}px` } as CSSProperties;
@@ -75,6 +110,9 @@ export function Squadmate({ agent, state, size = 64, locale = "en", animated = f
 		<span
 			key={animated ? state : undefined}
 			className="ts-squadmate"
+			onPointerMove={interactive ? followPointer : undefined}
+			onPointerLeave={interactive ? resetTilt : undefined}
+			onPointerCancel={interactive ? resetTilt : undefined}
 			style={rootStyle}
 			data-state={state}
 			data-size={size}
@@ -84,7 +122,7 @@ export function Squadmate({ agent, state, size = 64, locale = "en", animated = f
 			data-animated={animated ? "" : undefined}
 		>
 			<span className="ts-squadmate__motion">
-				<span className="ts-squadmate__frame">
+				<span ref={frame} className="ts-squadmate__frame">
 					<img
 						className="ts-squadmate__img"
 						src={crop.x1}

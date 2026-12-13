@@ -18,7 +18,8 @@ for (const name of ["ApprovalCard", "OwnerMessageView"] as const) {
 			for (const card of await cards.all()) {
 				const gaps = await card.evaluate((element) => {
 					const header = element.querySelector("header")!.getBoundingClientRect();
-					const body = element.querySelector(".ts-card__body")!;
+					const body =
+						element.querySelector(".ts-approval-card__details") ?? element.querySelector(".ts-card__body")!;
 					const children = [...body.children];
 					const rects = children.map((child) => child.getBoundingClientRect());
 					const footerIndex = children.findIndex((child) => child.classList.contains("ts-approval-card__footer"));

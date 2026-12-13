@@ -16,4 +16,6 @@ The palette uses UI SDK `Dialog` and `Command` for focus management, dismissal, 
 
 Call `useCommandPaletteShortcut(() => setOpen(true))` in the host component to open the palette with `⌘K` on Apple platforms or `Ctrl+K` elsewhere. The hook attaches its listener in an effect and removes it on cleanup. It prevents the browser default for the shortcut and ignores events during IME composition.
 
-Motion recipe: Enter and exit on the palette dialog and backdrop (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit). Reduced motion replaces scale with a fade. Motion recipes adapt ideas from UI Stacks.
+## Motion
+
+The dialog scales in with `--ts-spring-smooth` as the backdrop fades. A snappy spring follows the measured height of the results as the query changes. Reduced motion fades the dialog and updates result height immediately.

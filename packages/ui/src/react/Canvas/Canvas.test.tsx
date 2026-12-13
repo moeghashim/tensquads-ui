@@ -530,6 +530,37 @@ describe("Canvas", () => {
 		expect(container.querySelector(".ts-canvas__connection")).toBeTruthy();
 	});
 
+	it.each(["ltr", "rtl"] as const)("snaps outside an input port in %s and rejects duplicates", async (dir) => {
+		const onConnect = vi.fn();
+		const { getByRole, rerender } = render(
+			<Canvas dir={dir} graph={{ ...graph, edges: [] }} label="Workflow" onConnect={onConnect} />,
+		);
+		const source = getByRole("option", { name: "Start" });
+		const target = getByRole("option", { name: "End" });
+		const input = target.querySelector('[data-port="in"]')!;
+		const x = dir === "ltr" ? 200 : 320;
+		vi.spyOn(target, "getBoundingClientRect").mockReturnValue(new DOMRect(200, 0, 120, 90));
+		vi.spyOn(input, "getBoundingClientRect").mockReturnValue(new DOMRect(x - 4, 35, 8, 8));
+		const drag = async () => {
+			const pointer = { pointerId: 1, pointerType: "mouse", button: 0, isPrimary: true, clientY: 39 };
+			fireEvent.pointerDown(source.querySelector('[data-port="out"]')!, {
+				...pointer,
+				clientX: dir === "ltr" ? 100 : 420,
+			});
+			const near = { ...pointer, clientX: x + (dir === "ltr" ? -18 : 18) };
+			fireEvent.pointerMove(document, { ...near, buttons: 1 });
+			await act(async () => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))));
+			const snapped = target.getAttribute("data-connect");
+			fireEvent.pointerUp(document, near);
+			return snapped;
+		};
+		expect(await drag()).toBe("target");
+		expect(onConnect).toHaveBeenCalledTimes(1);
+		rerender(<Canvas dir={dir} graph={graph} label="Workflow" onConnect={onConnect} />);
+		expect(await drag()).not.toBe("target");
+		expect(onConnect).toHaveBeenCalledTimes(1);
+	});
+
 	it("neither selects nor connects when an output port is clicked without a drag", () => {
 		const onConnect = vi.fn();
 		const onSelectionChange = vi.fn();

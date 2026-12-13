@@ -117,7 +117,7 @@
 		transition: var(
 			--motion-popup-transition,
 			opacity var(--ts-duration-enter) var(--ts-ease-enter),
-			transform var(--ts-duration-enter) var(--ts-ease-enter)
+			transform var(--ts-duration-spring-snappy) var(--ts-spring-snappy)
 		);
 	}
 

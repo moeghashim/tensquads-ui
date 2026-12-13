@@ -158,28 +158,38 @@ const canvas = definePrimitive({
 		let fromWidth = DEFAULT_NODE_WIDTH;
 		let pointerPoint = { x: 0, y: 0 };
 		const nodeOf = (id: string) => context.options().graph?.nodes.find((node) => node.id === id);
-		// createConnect snaps to a target's center. Here a drop anywhere on a node connects, so each draft gets the node
-		// under the pointer before it is stored.
+		// Measure in screen pixels so zoom and RTL don't change the capture radius.
+		// A direct hit on the topmost card takes precedence over nearby ports.
 		const targetUnderPointer = (from: string) => {
 			const graph = context.options().graph;
 			if (!graph) return null;
-			const contains = (element: Element | null | undefined) => {
-				const box = element?.getBoundingClientRect();
-				const { x, y } = pointerPoint;
-				return !!box && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
-			};
-			const node = [...graph.nodes].reverse().find(({ id }) => {
+			const { x, y } = pointerPoint;
+			let nearest: string | null = null;
+			let radius = 24;
+			for (const { id } of [...graph.nodes].reverse()) {
 				const element = context.element("node", id);
-				return contains(element) || contains(element?.querySelector('[data-port="in"]'));
-			});
-			return node && canConnect(graph, from, fromPort, node.id) ? node.id : null;
+				if (!element) continue;
+				const box = element.getBoundingClientRect();
+				if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)
+					return canConnect(graph, from, fromPort, id) ? id : null;
+				const port = element.querySelector('[data-port="in"]')?.getBoundingClientRect();
+				if (!port?.width || !port.height) continue;
+				const distance = Math.hypot(x - port.left - port.width / 2, y - port.top - port.height / 2);
+				if (distance < radius && canConnect(graph, from, fromPort, id)) {
+					radius = distance;
+					nearest = id;
+				}
+			}
+			return nearest;
 		};
 		const connectStore = {
 			...context.store,
 			set: (patch: Partial<CanvasState>, delivered?: boolean) => {
 				const draft = patch.connecting;
 				context.store.set(
-					draft ? { ...patch, connecting: { ...draft, to: targetUnderPointer(draft.from) } } : patch,
+					draft && !draft.keyboard && context.store.get().connecting
+						? { ...patch, connecting: { ...draft, to: targetUnderPointer(draft.from) } }
+						: patch,
 					delivered,
 				);
 			},
@@ -246,12 +256,19 @@ const canvas = definePrimitive({
 				return { ...state, positions: mirror(state.positions) };
 			},
 		};
+		// Controlled props may arrive after the SDK clears its live drag draft.
+		// Keep the committed gesture instant, including the final inset update.
+		let directPositions: CanvasState["positions"] | undefined;
+		let directViewport: CanvasViewport | undefined;
 		const moving = createMove(
 			{ store: physicalStore, onDestroy: context.onDestroy },
 			{
 				key: "positions",
 				draft: "moving",
-				set: (positions, details) => change("positions", mirror(positions), details),
+				set: (positions, details) => {
+					directPositions = mirror(positions);
+					return change("positions", directPositions, details);
+				},
 				step: () => 1,
 				scale: () => context.store.get().viewport.zoom,
 				disabled: () => !context.options().movable || context.options().mode === "pan",
@@ -301,7 +318,11 @@ const canvas = definePrimitive({
 					context.options().locale === "ar"
 						? `التكبير ${Math.round(zoom * 100)}%`
 						: `Zoom ${Math.round(zoom * 100)}%`,
-				set: (value, details) => change("viewport", toLogical(value, width(), rtl()), details),
+				set: (value, details) => {
+					const next = toLogical(value, width(), rtl());
+					directViewport = details.reason === "imperative" || details.reason === "zoom-key" ? undefined : next;
+					return change("viewport", next, details);
+				},
 			},
 		);
 		const toGraph = (clientX: number, clientY: number) => {
@@ -372,6 +393,17 @@ const canvas = definePrimitive({
 			},
 		});
 		return {
+			directCamera: (view: CanvasViewport) =>
+				directViewport?.x === view.x && directViewport.y === view.y && directViewport.zoom === view.zoom,
+			directLayout: ({ moving, positions }: CanvasState) =>
+				Boolean(
+					moving ||
+						(directPositions &&
+							Object.entries(positions).every(([id, point]) => {
+								const target = directPositions?.[id];
+								return target?.x === point.x && target.y === point.y;
+							})),
+				),
 			pointAt,
 			pan: (value: CanvasViewport, reason: "drag" | "imperative", event: Event) => {
 				viewport.setViewport(toPhysical(value, width(), rtl()), { reason, event });
@@ -390,7 +422,11 @@ const canvas = definePrimitive({
 				const to = draft.to === null ? undefined : nodeOf(draft.to);
 				const start = portPosition(from, { out: fromPort ?? 0 }, fromWidth);
 				const end = to ? portPosition(to, "in", DEFAULT_NODE_WIDTH) : draft;
-				return edgePath(start.x, start.y, end.x, end.y);
+				// The free end pulls both handles outward as the wire stretches.
+				// Once captured, match the resting edge exactly.
+				if (to) return edgePath(start.x, start.y, end.x, end.y);
+				const reach = Math.min(180, Math.hypot(end.x - start.x, end.y - start.y) * 0.45);
+				return `M${start.x},${start.y} C${start.x + reach},${start.y} ${end.x - reach},${end.y} ${end.x},${end.y}`;
 			},
 			moveEnabled: () => !!context.options().movable && context.options().mode !== "pan",
 			isMoving: () => context.store.get().moving !== null,
@@ -452,8 +488,10 @@ const canvas = definePrimitive({
 			props: { label: "string", nodeCount: "number" },
 			role: "region",
 			// Panning writes the style to the element. It renders nothing, and the server markup has it too.
-			direct: direct(["style"]),
+			direct: direct(["style", "data-direct-camera", "data-direct-layout"]),
 			attrs: (state, { props, api }) => ({
+				"data-direct-camera": api.directCamera(state.viewport) ? "" : undefined,
+				"data-direct-layout": api.directLayout(state) ? "" : undefined,
 				dir: api.rtl() ? "rtl" : "ltr",
 				"aria-label": props.label,
 				tabindex: props.nodeCount === 0 ? "0" : "-1",

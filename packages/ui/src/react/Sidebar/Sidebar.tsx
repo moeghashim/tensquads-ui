@@ -1,10 +1,21 @@
 "use client";
 
 import { Button as UiButton } from "@ui-sdk/react/button";
-import { type ComponentProps, createContext, type ReactNode, useContext, useState } from "react";
+import {
+	type ComponentProps,
+	createContext,
+	type ReactNode,
+	type RefObject,
+	useContext,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "../Dialog/Dialog.js";
+import { animateLayoutFromRect } from "../internal/motion/layout.js";
+import { useSurfaceDrag } from "../internal/useSurfaceDrag.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
 
 export type SidebarProps = {
@@ -16,15 +27,34 @@ export type SidebarProps = {
 
 const SidebarCloseContext = createContext<() => void>(() => undefined);
 
+const IndicatorContext = createContext<RefObject<DOMRect | null> | null>(null);
+
+function ActiveIndicator() {
+	const previous = useContext(IndicatorContext);
+	const ref = useRef<HTMLSpanElement>(null);
+	useLayoutEffect(() => {
+		const indicator = ref.current;
+		if (!indicator || !previous) return;
+		if (previous.current) animateLayoutFromRect(indicator, previous.current);
+		return () => {
+			previous.current = indicator.getBoundingClientRect();
+		};
+	}, [previous]);
+	return <span aria-hidden="true" className="ts-sidebar-indicator" ref={ref} />;
+}
+
 export function Sidebar({ children, label, mobileLabel = "Open navigation", className }: SidebarProps) {
 	const [open, setOpen] = useState(false);
+	const desktopRect = useRef<DOMRect | null>(null);
+	const mobileRect = useRef<DOMRect | null>(null);
+	const drag = useSurfaceDrag<HTMLDivElement>({}, "start", () => setOpen(false));
 	const nav = (mobile = false) => (
 		<SidebarCloseContext.Provider value={mobile ? () => setOpen(false) : () => undefined}>
 			<nav
 				aria-label={label}
 				className={["ts-sidebar", mobile && "ts-sidebar--sheet", className].filter(Boolean).join(" ")}
 			>
-				{children}
+				<IndicatorContext.Provider value={mobile ? mobileRect : desktopRect}>{children}</IndicatorContext.Provider>
 			</nav>
 		</SidebarCloseContext.Provider>
 	);
@@ -53,7 +83,7 @@ export function Sidebar({ children, label, mobileLabel = "Open navigation", clas
 			{nav()}
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogBackdrop className="ts-sidebar-backdrop" />
-				<DialogContent className="ts-sidebar-dialog">
+				<DialogContent {...drag} className="ts-sidebar-dialog">
 					<DialogTitle className="ts-sidebar-dialog-title">{label}</DialogTitle>
 					{nav(true)}
 				</DialogContent>
@@ -124,6 +154,7 @@ export function SidebarItem({
 			<span className="ts-sidebar-item-icon" aria-hidden="true">
 				{icon}
 			</span>
+			{active && <ActiveIndicator />}
 			<span className="ts-sidebar-item-label">{children}</span>
 			{count !== undefined && (
 				<Badge className="ts-sidebar-count" tone="danger">

@@ -8,6 +8,7 @@ import { approvalDecisionCommand, formatMillionths } from "../../schemas/platfor
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { Card } from "../Card/Card.js";
+import { AutoHeight } from "../internal/AutoHeight.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
 export type ApprovalCardRisk = "low" | "medium" | "high";
@@ -290,142 +291,146 @@ export function ApprovalCard({
 			title={actionTitle}
 			actions={headerActions}
 		>
-			{agent.success || request.taskId ? (
-				<div className="ts-approval-card__meta">
-					{agent.success && (
-						<span className="ts-approval-card__agent">
-							<Squadmate agent={agent.data} state={locked ? "done" : "waiting"} size={20} locale={locale} />
-							{squadmateCharacterName(agent.data, locale)}
-						</span>
-					)}
-					{request.taskId && (
-						<span className="ts-approval-card__task">
-							{labels.task}: <bdi dir="ltr">{request.taskId}</bdi>
-						</span>
-					)}
-				</div>
-			) : null}
-			<p className="ts-approval-card__content">{request.content}</p>
-			{(request.amount !== null || ruleLabel !== undefined || request.limit !== null) && (
-				<p className="ts-approval-card__limit">
-					{request.amount !== null && (
-						<span>
-							<span>{labels.amount} </span>
-							<strong className="ts-approval-card__amount">{formatMillionths(request.amount, locale)}</strong>
-						</span>
-					)}
-					{(ruleLabel !== undefined || request.limit !== null) && (
-						<span>
-							{request.limit === null
-								? ruleLabel
-								: `${ruleLabel ?? labels.limit} ${formatMillionths(request.limit, locale)}`}
-						</span>
-					)}
-				</p>
-			)}
-			<div className="ts-approval-card__footer">
-				{selected && (
-					<span
-						className="ts-approval-card__outcome ts-motion-mark"
-						data-decision={selected}
-						data-ts-play={animateOutcome ? "" : undefined}
-					>
-						<svg
-							aria-hidden="true"
-							viewBox="0 0 16 16"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="1.7"
-							strokeLinecap="round"
-							strokeLinejoin="round"
+			<AutoHeight className="ts-approval-card__details">
+				{agent.success || request.taskId ? (
+					<div className="ts-approval-card__meta">
+						{agent.success && (
+							<span className="ts-approval-card__agent">
+								<Squadmate agent={agent.data} state={locked ? "done" : "waiting"} size={20} locale={locale} />
+								{squadmateCharacterName(agent.data, locale)}
+							</span>
+						)}
+						{request.taskId && (
+							<span className="ts-approval-card__task">
+								{labels.task}: <bdi dir="ltr">{request.taskId}</bdi>
+							</span>
+						)}
+					</div>
+				) : null}
+				<p className="ts-approval-card__content">{request.content}</p>
+				{(request.amount !== null || ruleLabel !== undefined || request.limit !== null) && (
+					<p className="ts-approval-card__limit">
+						{request.amount !== null && (
+							<span>
+								<span>{labels.amount} </span>
+								<strong className="ts-approval-card__amount">{formatMillionths(request.amount, locale)}</strong>
+							</span>
+						)}
+						{(ruleLabel !== undefined || request.limit !== null) && (
+							<span>
+								{request.limit === null
+									? ruleLabel
+									: `${ruleLabel ?? labels.limit} ${formatMillionths(request.limit, locale)}`}
+							</span>
+						)}
+					</p>
+				)}
+				<div className="ts-approval-card__footer">
+					{selected && (
+						<span
+							className="ts-approval-card__outcome ts-motion-mark"
+							data-decision={selected}
+							data-ts-play={animateOutcome ? "" : undefined}
 						>
-							{selected === "approve" ? (
-								<path data-ts-stroke="" pathLength={1} d="m3 8 3 3 7-7" />
-							) : (
-								<>
-									<path data-ts-stroke="" pathLength={1} d="m4 4 8 8" />
-									<path data-ts-stroke="" pathLength={1} d="m12 4-8 8" />
-								</>
+							<svg
+								aria-hidden="true"
+								viewBox="0 0 16 16"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="1.7"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							>
+								{selected === "approve" ? (
+									<path data-ts-stroke="" pathLength={1} d="m3 8 3 3 7-7" />
+								) : (
+									<>
+										<path data-ts-stroke="" pathLength={1} d="m4 4 8 8" />
+										<path data-ts-stroke="" pathLength={1} d="m12 4-8 8" />
+									</>
+								)}
+							</svg>
+							{selected === "approve" ? approveOutcomeText : rejectOutcomeText}
+						</span>
+					)}
+					{isExpired && (
+						<span className="ts-approval-card__outcome" data-decision="expired">
+							<svg
+								aria-hidden="true"
+								viewBox="0 0 16 16"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="1.5"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							>
+								<path d={ICON_PATHS.clock} />
+							</svg>
+							{labels.expiredOutcome}
+						</span>
+					)}
+					{upgraded ? (
+						<>
+							<Button
+								pill
+								size="md"
+								disabled={disabled || pending || locked}
+								data-agent-confirm={confirmApprove}
+								onClick={() => choose("approve", "once")}
+							>
+								{labels.allowOnce}
+							</Button>
+							{showAlwaysAllow && (
+								<Button
+									pill
+									size="md"
+									variant="soft"
+									disabled={disabled || pending || locked}
+									data-agent-confirm={confirmAlways}
+									onClick={() => choose("approve", "always")}
+								>
+									{labels.alwaysAllow}
+								</Button>
 							)}
-						</svg>
-						{selected === "approve" ? approveOutcomeText : rejectOutcomeText}
-					</span>
-				)}
-				{isExpired && (
-					<span className="ts-approval-card__outcome" data-decision="expired">
-						<svg
-							aria-hidden="true"
-							viewBox="0 0 16 16"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="1.5"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						>
-							<path d={ICON_PATHS.clock} />
-						</svg>
-						{labels.expiredOutcome}
-					</span>
-				)}
-				{upgraded ? (
-					<>
-						<Button
-							pill
-							size="md"
-							disabled={disabled || pending || locked}
-							data-agent-confirm={confirmApprove}
-							onClick={() => choose("approve", "once")}
-						>
-							{labels.allowOnce}
-						</Button>
-						{showAlwaysAllow && (
+							<Button
+								pill
+								size="md"
+								variant="outline"
+								disabled={disabled || pending || locked}
+								data-agent-confirm={confirmReject}
+								onClick={() => choose("reject")}
+							>
+								{labels.deny}
+							</Button>
+						</>
+					) : (
+						<>
+							<Button
+								pill
+								size="md"
+								disabled={disabled || pending || locked}
+								data-agent-confirm={confirmApprove}
+								onClick={() => choose("approve", "once")}
+							>
+								{labels.approve}
+							</Button>
 							<Button
 								pill
 								size="md"
 								variant="soft"
 								disabled={disabled || pending || locked}
-								data-agent-confirm={confirmAlways}
-								onClick={() => choose("approve", "always")}
+								data-agent-confirm={confirmReject}
+								onClick={() => choose("reject")}
 							>
-								{labels.alwaysAllow}
+								{labels.decline}
 							</Button>
-						)}
-						<Button
-							pill
-							size="md"
-							variant="outline"
-							disabled={disabled || pending || locked}
-							data-agent-confirm={confirmReject}
-							onClick={() => choose("reject")}
-						>
-							{labels.deny}
-						</Button>
-					</>
-				) : (
-					<>
-						<Button
-							pill
-							size="md"
-							disabled={disabled || pending || locked}
-							data-agent-confirm={confirmApprove}
-							onClick={() => choose("approve", "once")}
-						>
-							{labels.approve}
-						</Button>
-						<Button
-							pill
-							size="md"
-							variant="soft"
-							disabled={disabled || pending || locked}
-							data-agent-confirm={confirmReject}
-							onClick={() => choose("reject")}
-						>
-							{labels.decline}
-						</Button>
-					</>
+						</>
+					)}
+				</div>
+				{alwaysAllowHint && showAlwaysAllow && !locked && (
+					<p className="ts-approval-card__hint">{alwaysAllowHint}</p>
 				)}
-			</div>
-			{alwaysAllowHint && showAlwaysAllow && !locked && <p className="ts-approval-card__hint">{alwaysAllowHint}</p>}
+			</AutoHeight>
 		</Card>
 	);
 }
