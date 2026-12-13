@@ -2,6 +2,8 @@
 
 import { flushSync } from "react-dom";
 
+import { prefersReducedMotion } from "./spring.js";
+
 type LayoutRun = { stop: (commitPending?: boolean) => void };
 const nativeRuns = new WeakMap<Document, LayoutRun>();
 const layoutRuns = new WeakMap<HTMLElement, LayoutRun>();
@@ -27,7 +29,7 @@ export function stopLayoutMotion(scope: HTMLElement, commitPending = false) {
 export function animateLayout(scope: HTMLElement, update: () => void, reduceAnimation: boolean, synchronous = false) {
 	const document = scope.ownerDocument;
 	const preference = document.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
-	const reduced = reduceAnimation || (preference?.matches ?? false);
+	const reduced = reduceAnimation || prefersReducedMotion(scope);
 	nativeRuns.get(document)?.stop(true);
 	const before = items(scope);
 
@@ -106,58 +108,41 @@ export function measureLayout(scope: HTMLElement) {
 	return new Map(
 		Array.from(items(scope), ([key, element]) => {
 			const position = layoutPosition(element);
+			// Include only our active FLIP transform, excluding scroll and unrelated entrances.
+			const matrix =
+				moving.get(element)?.playState === "running" && typeof DOMMatrixReadOnly === "function"
+					? new DOMMatrixReadOnly(getComputedStyle(element).transform.replace(/^none$/, "") || undefined)
+					: undefined;
 			return [
 				key,
 				{
-					x: position.x - base.x,
-					y: position.y - base.y,
-					width: element.offsetWidth,
-					height: element.offsetHeight,
+					x: position.x - base.x + (matrix?.e ?? 0),
+					y: position.y - base.y + (matrix?.f ?? 0),
+					width: element.offsetWidth * (matrix?.a ?? 1),
+					height: element.offsetHeight * (matrix?.d ?? 1),
 				},
 			];
 		}),
 	);
 }
 
-export function animateLayoutChanges(
-	scope: HTMLElement,
-	first: ReturnType<typeof measureLayout>,
-	reduceAnimation = false,
-) {
-	const preference = scope.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
-	const reduced =
-		reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
-	stopLayoutMotion(scope);
-	const current = measureLayout(scope);
-	const moves = Array.from(items(scope), ([key, element]) => ({
-		element,
-		from: first.get(key),
-		to: current.get(key),
-	}));
+const moving = new WeakMap<HTMLElement, Animation>();
+
+function timing(scope: HTMLElement, reduced: boolean, preset: "smooth" | "snappy") {
 	const style = getComputedStyle(scope);
-	const timing = {
-		duration: duration(style, reduced ? "--ts-duration-basic" : "--ts-duration-enter"),
-		easing: style.getPropertyValue(reduced ? "--ts-ease-basic" : "--ts-ease-move").trim() || undefined,
+	return {
+		duration: duration(style, reduced ? "--ts-duration-basic" : `--ts-duration-spring-${preset}`) || 0,
+		easing: style.getPropertyValue(reduced ? "--ts-ease-basic" : `--ts-spring-${preset}`).trim() || undefined,
 	};
-	const animations: Animation[] = [];
-	for (const { element, from, to } of moves) {
-		if (!from || !to?.width || !to.height || typeof element.animate !== "function") continue;
-		const x = from.x - to.x;
-		const y = from.y - to.y;
-		const width = from.width / to.width;
-		const height = from.height / to.height;
-		if (x === 0 && y === 0 && width === 1 && height === 1) continue;
-		const frames = reduced
-			? [{ opacity: 0 }, { opacity: 1 }]
-			: [
-					{ transform: `translate(${x}px, ${y}px) scale(${width}, ${height})`, transformOrigin: "0 0" },
-					{ transform: "none", transformOrigin: "0 0" },
-				];
-		animations.push(element.animate(frames, timing));
-	}
+}
+
+function track(scope: HTMLElement, animations: Animation[], reduced: boolean) {
+	const preference = scope.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
 	if (!animations.length) return;
 	const run = {
 		stop: () => {
+			preference?.removeEventListener("change", onPreference);
+			layoutRuns.delete(scope);
 			for (const animation of animations) animation.cancel();
 		},
 	};
@@ -170,6 +155,53 @@ export function animateLayoutChanges(
 		preference?.removeEventListener("change", onPreference);
 		if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
 	});
+}
+
+type Box = Pick<DOMRect, "x" | "y" | "width" | "height">;
+
+function flip(element: HTMLElement, from: Box, to: Box, reduced: boolean, options: KeyframeAnimationOptions) {
+	if (!to.width || !to.height || !from.width || !from.height || typeof element.animate !== "function") return;
+	const x = from.x - to.x;
+	const y = from.y - to.y;
+	const width = from.width / to.width;
+	const height = from.height / to.height;
+	if (x === 0 && y === 0 && width === 1 && height === 1) return;
+	const frames = reduced
+		? [{ opacity: 0 }, { opacity: 1 }]
+		: [
+				{ transform: `translate(${x}px, ${y}px) scale(${width}, ${height})`, transformOrigin: "0 0" },
+				{ transform: "none", transformOrigin: "0 0" },
+			];
+
+	const animation = element.animate(frames, options);
+	if (!reduced) {
+		moving.set(element, animation);
+		const clean = () => {
+			if (moving.get(element) === animation) moving.delete(element);
+		};
+		void animation.finished.then(clean, clean);
+	}
+	return animation;
+}
+
+export function animateLayoutChanges(
+	scope: HTMLElement,
+	first: ReturnType<typeof measureLayout>,
+	reduceAnimation = false,
+) {
+	const reduced = reduceAnimation || prefersReducedMotion(scope);
+	stopLayoutMotion(scope);
+	const current = measureLayout(scope);
+	const options = timing(scope, reduced, "smooth");
+	const animations: Animation[] = [];
+	for (const [key, element] of items(scope)) {
+		const from = first.get(key);
+		const to = current.get(key);
+		if (!from || !to) continue;
+		const animation = flip(element, from, to, reduced, options);
+		if (animation) animations.push(animation);
+	}
+	track(scope, animations, reduced);
 }
 
 export function measureOffsets(scope: HTMLElement) {
@@ -186,17 +218,10 @@ export function animateReorderedItems(
 	previousOffsets: ReadonlyMap<string, number>,
 	reduceAnimation = false,
 ) {
-	const document = scope.ownerDocument;
-	const preference = document.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
-	const reduced =
-		reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
+	const reduced = reduceAnimation || prefersReducedMotion(scope);
 	stopLayoutMotion(scope);
 	const base = scope.getBoundingClientRect().top;
-	const style = getComputedStyle(scope);
-	const timing = {
-		duration: duration(style, reduced ? "--ts-duration-basic" : "--ts-duration-enter"),
-		easing: style.getPropertyValue(reduced ? "--ts-ease-basic" : "--ts-ease-move").trim() || undefined,
-	};
+	const options = timing(scope, reduced, "smooth");
 	const animations: Animation[] = [];
 	for (const [key, element] of items(scope)) {
 		if (!key || typeof element.animate !== "function") continue;
@@ -208,23 +233,9 @@ export function animateReorderedItems(
 		const frames = reduced
 			? [{ opacity: 0 }, { opacity: 1 }]
 			: [{ transform: `translateY(${delta}px)` }, { transform: "none" }];
-		animations.push(element.animate(frames, timing));
+		animations.push(element.animate(frames, options));
 	}
-	if (!animations.length) return;
-	const run = {
-		stop: () => {
-			for (const animation of animations) animation.cancel();
-		},
-	};
-	const onPreference = (event: MediaQueryListEvent) => {
-		if (event.matches && !reduced) run.stop();
-	};
-	preference?.addEventListener("change", onPreference);
-	layoutRuns.set(scope, run);
-	void Promise.allSettled(animations.map(({ finished }) => finished)).then(() => {
-		preference?.removeEventListener("change", onPreference);
-		if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
-	});
+	track(scope, animations, reduced);
 }
 
 export function animateLayoutFromRect(
@@ -233,45 +244,21 @@ export function animateLayoutFromRect(
 	scope: HTMLElement = element,
 	reduceAnimation = false,
 ) {
-	if (typeof element.animate !== "function") return;
-	const document = scope.ownerDocument;
-	const preference = document.defaultView?.matchMedia("(prefers-reduced-motion: reduce)");
-	const reduced =
-		reduceAnimation || (preference?.matches ?? false) || Boolean(scope.closest("[data-ts-motion-reduced]"));
-	const to = element.getBoundingClientRect();
-	if (!to.width || !to.height || !from.width || !from.height) return;
-	const x = from.x - to.x;
-	const y = from.y - to.y;
-	const width = from.width / to.width;
-	const height = from.height / to.height;
-	if (x === 0 && y === 0 && width === 1 && height === 1) return;
 	stopLayoutMotion(scope);
-	const style = getComputedStyle(scope);
-	const timing = {
-		duration: duration(style, "--ts-duration-basic") || 150,
-		easing: style.getPropertyValue(reduced ? "--ts-ease-basic" : "--ts-ease-move").trim() || undefined,
-	};
-	const frames = reduced
-		? [{ opacity: 0 }, { opacity: 1 }]
-		: [
-				{ transform: `translate(${x}px, ${y}px) scale(${width}, ${height})`, transformOrigin: "0 0" },
-				{ transform: "none", transformOrigin: "0 0" },
-			];
-	const animation = element.animate(frames, timing);
-	const run = { stop: () => animation.cancel() };
-	const onPreference = (event: MediaQueryListEvent) => {
-		if (event.matches && !reduced) run.stop();
-	};
-	preference?.addEventListener("change", onPreference);
-	layoutRuns.set(scope, run);
-	void animation.finished.then(
-		() => {
-			preference?.removeEventListener("change", onPreference);
-			if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
-		},
-		() => {
-			preference?.removeEventListener("change", onPreference);
-			if (layoutRuns.get(scope) === run) layoutRuns.delete(scope);
-		},
-	);
+	if (element !== scope) stopLayoutMotion(element);
+	const reduced = reduceAnimation || prefersReducedMotion(element) || prefersReducedMotion(scope);
+	const animation = flip(element, from, element.getBoundingClientRect(), reduced, timing(scope, reduced, "snappy"));
+	if (animation) track(scope, [animation], reduced);
+}
+
+// Read the visible source before cancelling its flight. The update may replace it entirely.
+export function morphElement(source: HTMLElement, update: () => HTMLElement) {
+	const from = source.getBoundingClientRect();
+	const sourceReduced = prefersReducedMotion(source);
+	stopLayoutMotion(source);
+	const target = update();
+	stopLayoutMotion(target);
+	const reduced = sourceReduced || prefersReducedMotion(target);
+	const animation = flip(target, from, target.getBoundingClientRect(), reduced, timing(target, reduced, "smooth"));
+	if (animation) track(target, [animation], reduced);
 }
