@@ -352,7 +352,7 @@
     },
     {
       "id": "v0.19-motion-craft",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-prototype-and-plan",
         "002-spring-tokens",
@@ -361,6 +361,17 @@
         "005-squadmates-ops-canvas",
         "006-motion-lab-and-docs",
         "007-accept"
+      ]
+    },
+    {
+      "id": "v0.20-3d-squadmates",
+      "status": "active",
+      "tasks": [
+        "001-prototype-and-plan",
+        "002-3d-engine-and-rig",
+        "003-squadmate-two-tier",
+        "004-mascot-stage-and-docs",
+        "005-accept"
       ]
     }
   ]
