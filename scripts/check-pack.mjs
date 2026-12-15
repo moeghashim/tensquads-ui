@@ -134,6 +134,8 @@ export function renderAll() {
 				output: {
 					format: "es",
 					entryFileNames: "consumer.mjs",
+					// Node also imports Vite's shared helpers when the consumer has lazy chunks.
+					chunkFileNames: "assets/[name]-[hash].mjs",
 				},
 			},
 		},

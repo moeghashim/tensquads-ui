@@ -369,6 +369,35 @@
 		animation: ts-sm-z 3s var(--ts-ease-move) 1.2s infinite both;
 	}
 
+	.ts-squadmate__canvas {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.ts-squadmate[data-3d-ready="true"] .ts-squadmate__canvas,
+	.ts-squadmate[data-3d-ready="true"] .ts-squadmate__img {
+		transition: opacity var(--ts-duration-basic) var(--ts-ease-basic);
+	}
+
+	.ts-squadmate[data-3d-ready="true"] .ts-squadmate__canvas {
+		opacity: 1;
+	}
+
+	.ts-squadmate[data-3d-ready="true"][data-interactive] .ts-squadmate__canvas {
+		pointer-events: auto;
+	}
+
+	.ts-squadmate[data-3d-ready="true"] .ts-squadmate__img {
+		opacity: 0;
+	}
+
+	.ts-squadmate[data-3d-ready="true"] .ts-squadmate__motion,
+	.ts-squadmate[data-3d-ready="true"] .ts-squadmate__frame {
+		animation: none !important;
+	}
+
 	/* D56: At 24 px and below, only the badge moves; the portrait stays still. */
 	.ts-squadmate[data-animated][data-small] .ts-squadmate__motion {
 		animation: none !important;

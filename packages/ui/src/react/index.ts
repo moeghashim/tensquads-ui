@@ -728,8 +728,8 @@ export {
 export type { SplitButtonItem, SplitButtonProps, SplitButtonVariant } from "./SplitButton/SplitButton.js";
 export { SplitButton } from "./SplitButton/SplitButton.js";
 export { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel } from "./Squadmate/labels.js";
-export type { SquadmatePortraitsProps, SquadmateProps } from "./Squadmate/Squadmate.js";
-export { Squadmate, SquadmatePortraits } from "./Squadmate/Squadmate.js";
+export type { SquadmateModelsProps, SquadmatePortraitsProps, SquadmateProps } from "./Squadmate/Squadmate.js";
+export { Squadmate, SquadmateModels, SquadmatePortraits } from "./Squadmate/Squadmate.js";
 export type {
 	StageTrackProps,
 	StageTrackStage,

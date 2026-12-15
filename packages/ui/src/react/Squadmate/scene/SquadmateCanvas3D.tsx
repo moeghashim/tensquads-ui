@@ -16,13 +16,14 @@ export type SquadmateCanvas3DProps = {
 	interactive?: boolean;
 	showSkeleton?: boolean;
 	speed?: number;
+	blendDuration?: number;
 	onReady?: () => void;
 	onFallback?: () => void;
 	className?: string;
 };
 
 function configure(stage: Stage, props: SquadmateCanvas3DProps) {
-	stage.setState(props.state, props.action);
+	stage.setState(props.state, props.action, props.blendDuration);
 	stage.setSpeed(props.speed ?? 1);
 	stage.setTheme(props.theme ?? "light");
 	stage.setDirection(props.direction ?? "ltr");

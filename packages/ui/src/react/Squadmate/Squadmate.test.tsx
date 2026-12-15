@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AGENT_ROLE_TO_SLUG, AGENT_SLUG_TO_ROLE, AgentRoleSchema, type AgentState } from "../../schemas/index.js";
 import {
 	AGENT_LOOP_STATES,
@@ -17,7 +17,8 @@ import {
 	UnknownSquadmateStateError,
 } from "../../squadmates/index.js";
 import { Avatar } from "../Avatar/Avatar.js";
-import { squadmateAccessibleName } from "./Squadmate.js";
+import { SquadmateModels, squadmateAccessibleName } from "./Squadmate.js";
+import type { SquadmateCanvas3DProps } from "./scene/SquadmateCanvas3D.js";
 
 const golden = JSON.parse(
 	readFileSync(join(process.cwd(), "packages/ui/src/squadmates/markup.golden.json"), "utf8"),
@@ -46,6 +47,124 @@ describe("squadmate source behavior", () => {
 		expect(() => squadmateMarkup("missing", "idle", 64)).toThrow(UnknownSquadmateError);
 		expect(() => squadmateMarkup("orders", "asleep", 64)).toThrow(UnknownSquadmateStateError);
 		expect(squadmateMarkup("support", "idle", 24)).toContain('width="24" height="24"');
+	});
+});
+
+const scene = vi.hoisted(() => ({
+	load: vi.fn(),
+	render: vi.fn<(props: SquadmateCanvas3DProps) => React.ReactElement>(),
+}));
+
+vi.mock(import("./scene/SquadmateCanvas3D.js"), async (importOriginal) => {
+	scene.load();
+	const original = await importOriginal();
+	scene.render.mockImplementation((props) => <original.SquadmateCanvas3D {...props} />);
+	return { ...original, SquadmateCanvas3D: scene.render };
+});
+
+describe("Squadmate rendering tiers", () => {
+	afterEach(() => {
+		cleanup();
+		scene.render.mockClear();
+		scene.load.mockClear();
+		vi.unstubAllGlobals();
+	});
+
+	it("does not import the canvas for SSR, small, still or reduced portraits", async () => {
+		expect(renderToString(<Squadmate agent="petra" state="done" animated />)).not.toContain("<canvas");
+		render(
+			<>
+				<Squadmate agent="petra" state="done" animated size={63} />
+				<Squadmate agent="petra" state="done" size={160} />
+				<div data-ts-motion-reduced="">
+					<Squadmate agent="petra" state="done" animated />
+				</div>
+			</>,
+		);
+		await act(async () => vi.dynamicImportSettled());
+		expect(scene.load).not.toHaveBeenCalled();
+		expect(scene.render).not.toHaveBeenCalled();
+	});
+
+	it("defers the scene until the system allows motion", async () => {
+		const reduced = Object.assign(new EventTarget(), { matches: true });
+		vi.stubGlobal("matchMedia", (query: string) => (query.includes("reduced-motion") ? reduced : { matches: true }));
+		render(<Squadmate agent="petra" state="idle" animated />);
+		await act(async () => vi.dynamicImportSettled());
+		expect(scene.load).not.toHaveBeenCalled();
+		expect(scene.render).not.toHaveBeenCalled();
+		act(() => {
+			reduced.matches = false;
+			reduced.dispatchEvent(new Event("change"));
+		});
+		await waitFor(() => expect(scene.render.mock.lastCall?.[0].theme).toBe("dark"));
+	});
+
+	it("keeps the named WebP and badge after the real canvas reports missing WebGL", async () => {
+		const errors = vi.spyOn(console, "error");
+		try {
+			const { container } = render(
+				<SquadmateModels baseUrl="/models">
+					<Squadmate agent="petra" state="planning" animated size={64} />
+				</SquadmateModels>,
+			);
+			await waitFor(() => expect(scene.render).toHaveBeenCalled());
+			expect(scene.render.mock.calls[0]?.[0].modelsBaseUrl).toBe("/models");
+			await waitFor(() => expect(container.querySelector("canvas, [data-3d-ready]")).toBeNull());
+			expect(screen.getByRole("img", { name: "Petra, Planning" }).getAttribute("src")).toMatch(
+				/petra-full-160.webp$/,
+			);
+			expect(container.querySelector('[data-badge="planning"]')).toBeInTheDocument();
+			expect(errors).not.toHaveBeenCalled();
+		} finally {
+			errors.mockRestore();
+		}
+	});
+
+	it("hands off to one live rig, follows its surroundings and restores the poster on reduced motion", async () => {
+		await import("./scene/SquadmateCanvas3D.js");
+		const original = scene.render.getMockImplementation();
+		scene.render.mockImplementation(({ className }) => <canvas className={className} />);
+		const latest = () => ({ ...scene.render.mock.lastCall?.[0] });
+		const mate = (state: AgentState) => (
+			<Squadmate
+				agent="petra"
+				state={state}
+				animated
+				action="wave"
+				speed={2}
+				blendDuration={0.4}
+				showSkeleton
+				interactive
+			/>
+		);
+		try {
+			const { container, rerender } = render(mate("planning"));
+			await waitFor(() => expect(container.querySelector("canvas")).toBeInTheDocument());
+			const canvas = container.querySelector("canvas");
+			expect(container.firstChild).not.toHaveAttribute("data-3d-ready");
+			expect(latest()).toMatchObject({
+				action: "wave",
+				speed: 2,
+				blendDuration: 0.4,
+				showSkeleton: true,
+				interactive: true,
+			});
+			act(() => latest()?.onReady?.());
+			rerender(mate("done"));
+			expect(container.querySelector("canvas")).toBe(canvas);
+			expect(container.firstChild).toHaveAttribute("data-3d-ready", "true");
+			expect(container.querySelector('[data-badge="done"]')).toBeInTheDocument();
+			container.dir = "rtl";
+			container.dataset.theme = "dark";
+			await waitFor(() => expect(latest()).toMatchObject({ state: "done", theme: "dark", direction: "rtl" }));
+			container.setAttribute("data-ts-motion-reduced", "");
+			await waitFor(() => expect(container.querySelector("canvas")).toBeNull());
+			expect(container.firstChild).not.toHaveAttribute("data-3d-ready");
+			expect(screen.getByRole("img", { name: "Petra, Done" })).toBeInTheDocument();
+		} finally {
+			if (original) scene.render.mockImplementation(original);
+		}
 	});
 });
 
