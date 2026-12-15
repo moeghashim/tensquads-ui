@@ -6,14 +6,18 @@ import {
 	type PointerEvent,
 	type ReactNode,
 	useContext,
+	useEffect,
 	useLayoutEffect,
 	useRef,
+	useState,
 } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { squadmatePortraitCrop } from "../../squadmates/portraits.js";
 import { SQUADMATES } from "../../squadmates/roster.js";
 import { prefersReducedMotion } from "../internal/motion/spring.js";
 import { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel } from "./labels.js";
+
+import type { SquadmateAction } from "./scene/clips.js";
 
 export { squadmateAccessibleName, squadmateCharacterName, squadmateStateLabel };
 
@@ -26,6 +30,17 @@ export type SquadmatePortraitsProps = {
 
 export function SquadmatePortraits({ baseUrl, children }: SquadmatePortraitsProps) {
 	return <SquadmatePortraitsContext.Provider value={baseUrl}>{children}</SquadmatePortraitsContext.Provider>;
+}
+
+const SquadmateModelsContext = createContext<string | undefined>(undefined);
+
+export type SquadmateModelsProps = {
+	baseUrl?: string;
+	children: ReactNode;
+};
+
+export function SquadmateModels({ baseUrl, children }: SquadmateModelsProps) {
+	return <SquadmateModelsContext.Provider value={baseUrl}>{children}</SquadmateModelsContext.Provider>;
 }
 
 const BOTTOM_BADGE_SIZES: Record<number, number> = {
@@ -66,6 +81,12 @@ export type SquadmateProps = {
 	size?: number;
 	locale?: Locale;
 	animated?: boolean;
+	action?: SquadmateAction;
+	interactive?: boolean;
+	showSkeleton?: boolean;
+	speed?: number;
+	/** Crossfade between rig animations, in seconds. */
+	blendDuration?: number;
 };
 
 function followPointer({ currentTarget, pointerType, clientX, clientY }: PointerEvent<HTMLSpanElement>) {
@@ -85,7 +106,97 @@ function resetTilt({ currentTarget }: PointerEvent<HTMLSpanElement>) {
 	currentTarget.style.removeProperty("--ts-portrait-tilt");
 }
 
-export function Squadmate({ agent, state, size = 64, locale = "en", animated = false }: SquadmateProps) {
+type CanvasComponent = typeof import("./scene/SquadmateCanvas3D.js").SquadmateCanvas3D;
+type Studio = { theme: "light" | "dark"; direction: "ltr" | "rtl" };
+
+function useSquadmateScene(enabled: boolean, agent: AgentSlug, modelsBaseUrl?: string) {
+	const root = useRef<HTMLSpanElement>(null);
+	const [studio, setStudio] = useState<Studio | null>(null);
+	const [Canvas, setCanvas] = useState<CanvasComponent | null>(null);
+	const [ready, setReady] = useState<{ agent: AgentSlug; modelsBaseUrl?: string } | null>(null);
+
+	useEffect(() => {
+		if (!enabled || !root.current) {
+			setStudio(null);
+			return;
+		}
+		const dark = window.matchMedia?.("(prefers-color-scheme: dark)");
+		const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+		function sync() {
+			const element = root.current;
+			if (!element || reduced?.matches || element.closest("[data-ts-motion-reduced]")) {
+				setStudio(null);
+				return;
+			}
+			const theme = element.closest("[data-theme]")?.getAttribute("data-theme");
+			const dir = element.closest("[dir]")?.getAttribute("dir");
+			setStudio({
+				theme: theme === "dark" || theme === "light" ? theme : dark?.matches ? "dark" : "light",
+				direction:
+					dir === "rtl" || dir === "ltr" ? dir : getComputedStyle(element).direction === "rtl" ? "rtl" : "ltr",
+			});
+		}
+		const observer = new MutationObserver(sync);
+		for (let parent = root.current.parentElement; parent; parent = parent.parentElement) {
+			observer.observe(parent, {
+				attributeFilter: ["data-theme", "dir", "data-ts-motion-reduced", "class", "style"],
+			});
+		}
+		dark?.addEventListener?.("change", sync);
+		reduced?.addEventListener?.("change", sync);
+		sync();
+		return () => {
+			observer.disconnect();
+			dark?.removeEventListener?.("change", sync);
+			reduced?.removeEventListener?.("change", sync);
+		};
+	}, [enabled]);
+
+	const active = enabled && studio !== null;
+	useEffect(() => {
+		if (!active) {
+			setCanvas(null);
+			setReady(null);
+			return;
+		}
+		let disposed = false;
+		import("./scene/SquadmateCanvas3D.js")
+			.then(({ SquadmateCanvas3D }) => {
+				if (!disposed) setCanvas(() => SquadmateCanvas3D);
+			})
+			.catch(() => {
+				/* Keep the poster if the scene chunk is unavailable. */
+			});
+		return () => {
+			disposed = true;
+		};
+	}, [active]);
+
+	return {
+		root,
+		studio,
+		Canvas: active ? Canvas : null,
+		ready: active && ready?.agent === agent && ready.modelsBaseUrl === modelsBaseUrl,
+		onReady: () => setReady({ agent, modelsBaseUrl }),
+		onFallback: () => {
+			setCanvas(null);
+			setReady(null);
+		},
+	};
+}
+
+export function Squadmate({
+	agent,
+	state,
+	size = 64,
+	locale = "en",
+	animated = false,
+	action,
+	interactive,
+	showSkeleton,
+	speed,
+	blendDuration,
+}: SquadmateProps) {
 	const mate = SQUADMATES.find((entry) => entry.name.toLowerCase() === agent);
 	if (!mate) throw new Error(`Unknown squadmate agent: ${agent}`);
 	if (typeof size !== "number") throw new TypeError("Squadmate size must be a number");
@@ -93,26 +204,42 @@ export function Squadmate({ agent, state, size = 64, locale = "en", animated = f
 	const baseUrl = useContext(SquadmatePortraitsContext);
 	const isBust = size < 64;
 	const isSmall = size <= 24;
-	const interactive = animated && !isBust;
+	const modelsBaseUrl = useContext(SquadmateModelsContext);
+	const { root, studio, Canvas, ready, onReady, onFallback } = useSquadmateScene(
+		animated && !isBust,
+		agent,
+		modelsBaseUrl,
+	);
+	const tilt = animated && !isBust && !ready;
 	const frame = useRef<HTMLSpanElement>(null);
 	const previous = useRef(state);
 	useLayoutEffect(() => {
-		if (animated && !isSmall && previous.current !== state && frame.current && !prefersReducedMotion(frame.current)) {
+		if (
+			!ready &&
+			animated &&
+			!isSmall &&
+			previous.current !== state &&
+			frame.current &&
+			!prefersReducedMotion(frame.current)
+		) {
 			frame.current.dataset.impulse = "";
 		}
 		previous.current = state;
-	}, [state, animated, isSmall]);
+	}, [state, animated, isSmall, ready]);
 	const crop = squadmatePortraitCrop(agent, isBust ? "bust" : "full", baseUrl);
 	const name = squadmateAccessibleName(agent, state, locale);
 	const rootStyle = { "--ts-squadmate-size": `${size}px` } as CSSProperties;
 
 	return (
 		<span
-			key={animated ? state : undefined}
+			ref={root}
+			key={animated && !Canvas ? state : undefined}
+			data-3d-ready={ready || undefined}
+			data-interactive={interactive && Canvas ? "" : undefined}
 			className="ts-squadmate"
-			onPointerMove={interactive ? followPointer : undefined}
-			onPointerLeave={interactive ? resetTilt : undefined}
-			onPointerCancel={interactive ? resetTilt : undefined}
+			onPointerMove={tilt ? followPointer : undefined}
+			onPointerLeave={tilt ? resetTilt : undefined}
+			onPointerCancel={tilt ? resetTilt : undefined}
 			style={rootStyle}
 			data-state={state}
 			data-size={size}
@@ -133,6 +260,23 @@ export function Squadmate({ agent, state, size = 64, locale = "en", animated = f
 					/>
 				</span>
 			</span>
+			{Canvas && studio ? (
+				<Canvas
+					key={`${agent}:${modelsBaseUrl}`}
+					{...studio}
+					slug={agent}
+					state={state}
+					modelsBaseUrl={modelsBaseUrl}
+					action={action}
+					interactive={interactive}
+					showSkeleton={showSkeleton}
+					speed={speed}
+					blendDuration={blendDuration}
+					className="ts-squadmate__canvas"
+					onReady={onReady}
+					onFallback={onFallback}
+				/>
+			) : null}
 			<SquadmateBadge state={state} size={size} animated={animated} />
 		</span>
 	);

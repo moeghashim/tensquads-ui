@@ -1,6 +1,6 @@
 # Squadmate
 
-Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates` or `@tensquads/ui/react`. The component renders an accessible v2 portrait image of a tensquads agent in an Agent loop state with optional whole-portrait motion (PLAN.md D56). It accepts an `agent` slug, an `AgentState`, a square pixel `size` (default `64`), a `locale` for the accessible name (default `en`), and `animated` (default `false`). The image is not interactive and is not in the tab order.
+Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates` or `@tensquads/ui/react`. The component renders an accessible v2 portrait image of a tensquads agent in an Agent loop state with optional CSS motion or a lazy-loaded 3D rig at 64 px and above. It accepts an `agent` slug, an `AgentState`, a square pixel `size` (default `64`), a `locale` for the accessible name (default `en`), and `animated` (default `false`). The image stays out of the tab order. Provide buttons for any essential stage actions.
 
 `Squadmate` renders an `<img>` with `width`, `height`, and a 1× and 2× `srcSet` from the synced WebP portrait crops shipped in `@tensquads/ui`:
 
@@ -11,11 +11,40 @@ The state badge sits on the portrait for states that carry one (`planning`, `don
 
 ## Motion
 
-Above 24 px, an animated portrait gives a short spring impulse when its state changes. At 64 px and above, pointer movement tilts the animated portrait with a smooth spring on non-touch devices.
+Import `@tensquads/ui/styles.css` for layout, badges and motion. With `animated` off, every size shows the WebP portrait. With `animated` on, the size selects the renderer.
 
-Set `animated` to play whole-portrait motion for the current state. Import `@tensquads/ui/styles.css` for the layout, badge, and motion styles. Changing `state` restarts the motion immediately. The host owns crossfades between states and pausing motion off-screen or in hidden tabs. `done` plays once on entry. `sentback` droops once, then loops a quiet sigh.
+- Below 64 px, CSS moves the WebP bust. At 24 px and below, only the badge moves.
+- At 64 px and above, the browser lazy-loads Three.js and fades from the full WebP portrait to a 3D clay rig after its first frame. All instances share one WebGL context. Each scene draws to its own canvas and blends between states as `state` changes.
 
-In a list, animate only the active or focused squadmate (PLAN.md D33). At 24 px and below, only the state badge moves while the portrait stays still. With `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`, the portrait and badge show the state and all motion stops. See the [Mascot motion guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) for examples and timings.
+Server rendering always produces the WebP portrait. The portrait remains visible if WebGL 2 is unavailable or the scene fails to load. With `prefers-reduced-motion: reduce` or a `[data-ts-motion-reduced]` ancestor, the scene stays off and the portrait and badge stay still.
+
+Animate only the active or focused squadmate in a list. Try the [interactive 3D stage](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) to compare actions and states.
+
+## 3D stage controls
+
+These optional React props affect the 3D scene. The accessible name and badge still follow `state`.
+
+- `action` selects `"walk"`, `"run"`, `"jump"` or `"wave"`. Clear it to follow the agent state again.
+- `interactive` enables cursor tracking and click-to-walk on the ground plane. It defaults to `false`.
+- `showSkeleton` displays the rig for inspection. It defaults to `false`.
+- `speed` multiplies playback speed. Use `1` for normal speed (the default), `0.5` for half speed or `0` to pause.
+- `blendDuration` sets the crossfade in seconds. It defaults to `0.24`.
+
+## Custom models
+
+Wrap the scene in `SquadmateModels` and serve a binary glTF file at `<baseUrl>/<slug>.glb` for each mascot you want to replace. This example requests `/squadmates/models/petra.glb`.
+
+```tsx
+import { Squadmate, SquadmateModels } from "@tensquads/ui/react";
+
+<SquadmateModels baseUrl="/squadmates/models">
+  <Squadmate agent="petra" state="idle" size={200} animated interactive action="wave" />
+</SquadmateModels>
+```
+
+Each of the 13 mascots has a built-in procedural clay rig. It appears while the file loads and stays in use if the file is missing or invalid. Omit the provider to use the built-in rigs without requesting model files. Configure WebP URLs separately with `SquadmatePortraits`.
+
+## Names and OpenUI
 
 The component takes a character slug such as `petra`. The roster APIs in `@tensquads/ui/squadmates` use role IDs such as `master`. Use `AGENT_ROLE_TO_SLUG` and `AGENT_SLUG_TO_ROLE` from `@tensquads/ui/schemas` to convert between them. That entry also exports `AgentRoleSchema`, `AgentSlugSchema`, and `AgentStateSchema` with their inferred types.
 
@@ -41,7 +70,7 @@ const labelAr = squadmateCharacterName("machu", "ar"); // "ماتشو"
 
 Arabic names follow the website copy in `tensquads-website/src/components/home/copy.ar.ts`. English names follow its `copy.en.ts` entries and match the roster. Arabic state labels follow PLAN.md D18.
 
-OpenUI is useful when an agent needs to include an identified squadmate image in a generated response. The definition exposes the same props and validates them with shared schemas.
+OpenUI is useful when an agent needs to include an identified squadmate image in a generated response. The OpenUI definition validates the portrait props with shared schemas. Stage controls are React-only.
 
 Use `Squadmate(agent, state, size?, locale?, animated?)`. When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`.
 
