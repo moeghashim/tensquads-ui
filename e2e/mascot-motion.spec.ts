@@ -1,9 +1,14 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { openPreview, type PreviewState } from "./helpers/preview";
 
 const path = "/foundations/mascots/motion";
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 const arLight: PreviewState = { locale: "ar", direction: "rtl", theme: "light" };
+
+// CSS keyframes belong to the WebP fallback. A ready 3D scene turns them off.
+async function usePortraitFallback(page: Page) {
+	await page.route("**/SquadmateCanvas3D-*.js", (route) => route.abort());
+}
 
 function runningAnimations(locator: Locator) {
 	return locator.evaluate(
@@ -13,6 +18,7 @@ function runningAnimations(locator: Locator) {
 }
 
 test("mascot motion respects reduced motion in en", async ({ page }) => {
+	await usePortraitFallback(page);
 	await openPreview(page, enLight, "/foundations/mascots");
 	await page.locator("main").getByRole("link", { name: "Mascot motion" }).click();
 	await expect(page).toHaveURL(new RegExp(`${path}\\?locale=en&dir=ltr&theme=light$`));
@@ -62,6 +68,7 @@ test("mascot motion respects reduced motion in en", async ({ page }) => {
 });
 
 test("the motion controls pause, replay one-shots, and reduce motion", async ({ page }) => {
+	await usePortraitFallback(page);
 	await openPreview(page, enLight, path);
 	const gallery = page.locator(".mascot-motion__states");
 	const done = gallery.locator('[data-state="done"]');
@@ -99,6 +106,7 @@ test("the motion controls pause, replay one-shots, and reduce motion", async ({ 
 });
 
 test("Pisa moves from Waiting to Planning after the state fades in", async ({ page }) => {
+	await usePortraitFallback(page);
 	await openPreview(page, enLight, path);
 	const flow = page.locator(".mascot-motion__flow");
 	await flow.scrollIntoViewIfNeeded();
@@ -110,6 +118,7 @@ test("Pisa moves from Waiting to Planning after the state fades in", async ({ pa
 });
 
 test("mascot motion mirrors inline direction in RTL", async ({ page }) => {
+	await usePortraitFallback(page);
 	await openPreview(page, arLight, path);
 	const checkingMotion = page.locator('.mascot-motion__states [data-state="checking"] .ts-squadmate__motion');
 	await checkingMotion.scrollIntoViewIfNeeded();
@@ -122,4 +131,31 @@ test("mascot motion mirrors inline direction in RTL", async ({ page }) => {
 		return motion.getBoundingClientRect().x - start;
 	});
 	expect(scan).toBeLessThan(0);
+});
+
+test("the 3D stage switches mascots, actions and states and preserves settings in reduced motion", async ({ page }) => {
+	await openPreview(page, enLight, path);
+	const stage = page.getByRole("region", { name: "Interactive 3D Stage" });
+	const canvas = stage.locator("[data-3d-ready][data-interactive] canvas");
+	await expect(canvas).toBeVisible();
+	await stage.getByRole("combobox").click();
+	await expect(page.getByRole("option")).toHaveCount(13);
+	await page.getByRole("option", { name: "Venice" }).click();
+	await expect(stage.getByRole("img", { name: "Venice, Idle" })).toBeVisible();
+
+	await expect(canvas).toBeVisible();
+	await canvas.click({ position: { x: 150, y: 175 } });
+	const button = (name: string) => stage.getByRole("button", { name, exact: true });
+	for (const name of ["Walk", "Run", "Jump", "Wave", "0.25×", "Show 3D skeleton"]) {
+		await button(name).click();
+		await expect(button(name)).toHaveAttribute("aria-pressed", "true");
+	}
+	await button("Planning").click();
+	await expect(button("Wave")).toHaveAttribute("aria-pressed", "false");
+	await expect(stage.getByRole("img", { name: "Venice, Planning" })).toBeVisible();
+	await button("Reduce motion").click();
+	await expect(stage.locator("canvas")).toHaveCount(0);
+	await expect(stage.getByRole("img", { name: "Venice, Planning" })).toBeVisible();
+	await expect(button("0.25×")).toHaveAttribute("aria-pressed", "true");
+	await expect(button("Show 3D skeleton")).toHaveAttribute("aria-pressed", "true");
 });

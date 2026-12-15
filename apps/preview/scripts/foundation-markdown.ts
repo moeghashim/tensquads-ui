@@ -1,12 +1,12 @@
 import mascots from "../../../design/mascots/mascots.json";
 import tokens from "../../../design/tokens.json";
 import { squadmateCharacterName, squadmateStateLabel } from "../../../packages/ui/src/react/Squadmate/Squadmate";
-import { AGENT_ROLE_TO_SLUG } from "../../../packages/ui/src/schemas";
+import { AGENT_ROLE_TO_SLUG, AgentSlugSchema } from "../../../packages/ui/src/schemas";
 import { AGENT_LOOP_STATES } from "../../../packages/ui/src/squadmates/roster";
 import { tokens as resolvedTokens, type TokenName } from "../../../packages/ui/src/tokens/tokens";
 import { siteCopy } from "../src/copy";
 import { colourGroups, logoGroups, motionTokenRows, springs, primitives, type Token, variable } from "../src/foundations";
-import { alarmSizes, mascotMotionCopy, mascotMotionPath, motionSizes, motionStates, motionSteps } from "../src/mascot-motion-copy";
+import { alarmSizes, mascotMotionCopy, mascotMotionPath, motionSizes, motionStates, motionSteps, stageActions, stageSpeeds } from "../src/mascot-motion-copy";
 import { markdownPath } from "../src/markdown-path";
 import { labCopy, motionCopy, recipes, recipeSpecs } from "../src/motion-copy";
 import type { FoundationName } from "../src/reference";
@@ -47,7 +47,15 @@ export function mascotStates(locale: Locale) {
 
 export function mascotMotionMarkdown(locale: Locale) {
 	const copy = mascotMotionCopy[locale];
+	const separator = locale === "ar" ? "، " : ", ";
 	return blocks(
+		heading(2, copy.stageTitle),
+		copy.hint,
+		`**${copy.mascot}** — ${AgentSlugSchema.options.map((slug) => squadmateCharacterName(slug, locale)).join(separator)}`,
+		`**${copy.moves}** — ${stageActions.map((action) => copy.actions[action]).join(separator)}`,
+		`**${copy.state}** — ${motionStates.map(({ state }) => copy.states[state][0]).join(separator)}`,
+		`**${copy.speed}** — ${stageSpeeds.map((speed) => `${speed.toLocaleString(locale)}×`).join(separator)}`,
+		[copy.skeleton, copy.reduce, copy.pause].map((label) => `- ${label}`).join("\n"),
 		heading(2, copy.principlesTitle),
 		copy.principlesLead,
 		...copy.principles.flatMap(([title, text]) => [heading(3, title), text]),

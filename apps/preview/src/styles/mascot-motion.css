@@ -9,6 +9,48 @@
 		gap: var(--ts-space-2);
 	}
 
+	.mascot-motion__studio,
+	.mascot-motion__subject,
+	.mascot-motion__settings {
+		display: grid;
+		gap: var(--ts-space-4);
+		align-content: center;
+		min-inline-size: 0;
+	}
+
+	.mascot-motion__studio {
+		margin-block-end: var(--ts-space-4);
+		gap: var(--ts-space-6);
+	}
+
+	@container (min-width: 40rem) {
+		.mascot-motion__studio {
+			grid-template-columns: minmax(14rem, 2fr) 3fr;
+		}
+	}
+
+	.mascot-motion__subject .mascot-motion__stage {
+		padding-block: var(--ts-space-4);
+	}
+
+	.mascot-motion__settings {
+		justify-items: start;
+	}
+
+	.mascot-motion__settings fieldset {
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.mascot-motion__settings legend {
+		margin-block-end: var(--ts-space-2);
+		padding: 0;
+		font-size: var(--ts-text-sm-font-size);
+		color: var(--ts-text-emphasis);
+	}
+
 	.mascot-motion__section {
 		margin-block-start: var(--ts-space-12);
 	}

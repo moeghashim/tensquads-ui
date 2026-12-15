@@ -29,6 +29,9 @@ export const motionSteps = [
 	{ id: "done", state: "done" },
 ] as const;
 
+export const stageActions = ["walk", "run", "jump", "wave"] as const;
+export const stageSpeeds = [1, 0.5, 0.25] as const;
+
 export const motionSizes = [160, 64, 32, 24, 16] as const;
 export const alarmSizes = [64, 24] as const;
 
@@ -37,7 +40,15 @@ type StateCopy = readonly [label: string, motion: string, reason: string, spec: 
 export const mascotMotionCopy = {
 	en: {
 		title: "Mascot motion",
-		lead: "One CSS animation per state moves the whole portrait and its state badge. Timing comes from the motion tokens, and every move stops under prefers-reduced-motion or [data-ts-motion-reduced].",
+		lead: "Choose a squadmate and try a move. Animated mascots use 3D at 64 px and above when WebGL is available. Reduced motion keeps the portrait still.",
+		stageTitle: "Interactive 3D Stage",
+		hint: "Move the pointer over the mascot to guide its gaze. Click the floor by its feet to make it walk there.",
+		mascot: "Mascot",
+		moves: "Actions",
+		actions: { walk: "Walk", run: "Run", jump: "Jump", wave: "Wave" },
+		state: "Agent state",
+		speed: "Speed",
+		skeleton: "Show 3D skeleton",
 		replay: "Replay one-shots",
 		reduce: "Reduce motion",
 		pause: "Pause",
@@ -50,7 +61,7 @@ export const mascotMotionCopy = {
 			],
 			[
 				"Move the whole portrait",
-				"Each state animates the portrait as one unit from `50% 86%` on full cut-outs (64 px and up) and `50% 65%` on bust crops (below 64 px). Sideways motion mirrors in RTL.",
+				"In the CSS fallback, each state animates the portrait as one unit from `50% 86%` on full cut-outs (64 px and up) and `50% 65%` on bust crops (below 64 px). Sideways motion mirrors in RTL.",
 			],
 			[
 				"Energy follows the state",
@@ -141,7 +152,7 @@ export const mascotMotionCopy = {
 		flowHold: "Each step holds for 2.2 s in this demo.",
 		sizeTitle: "Size",
 		sizeLead:
-			"At 64 px and up the full cut-out portrait moves. Below 64 px the round bust crop moves the same way. At 24 px and below only the state badge moves while the portrait stays still, so avatars in tables and chat stay calm.",
+			"At 64 px and up, the 3D scene replaces the full portrait when ready. Below 64 px, CSS moves the round bust crop. At 24 px and below only the state badge moves while the portrait stays still, so avatars in tables and chat stay calm.",
 		pixels: (size: number) => `${size} px`,
 		alarmSize: (size: number) => `Escalated ${size} px`,
 		specTitle: "Spec",
@@ -166,7 +177,15 @@ export const mascotMotionCopy = {
 	},
 	ar: {
 		title: "حركة الشخصيات",
-		lead: "تُحرّك حركة CSS واحدة لكل حالة الصورة الكاملة للزميل وشارتها. يأتي التوقيت من رموز الحركة، وتتوقف كل حركة عند تفعيل prefers-reduced-motion أو [data-ts-motion-reduced].",
+		lead: "اختر شخصية وجرّب حركاتها. عند توفّر WebGL تظهر الشخصيات المتحركة بأبعاد ثلاثية بدءًا من ٦٤ بكسل. عند تقليل الحركة تبقى الصورة ثابتة.",
+		stageTitle: "المسرح التفاعلي ثلاثي الأبعاد",
+		hint: "حرّك المؤشر فوق الشخصية لتتبعَه بنظرها. انقر على الأرض بجوار قدميها لتمشي إلى هناك.",
+		mascot: "الشخصية",
+		moves: "الحركات",
+		actions: { walk: "مشي", run: "ركض", jump: "قفز", wave: "تلويح" },
+		state: "حالة الوكيل",
+		speed: "السرعة",
+		skeleton: "إظهار الهيكل العظمي ثلاثي الأبعاد",
 		replay: "إعادة الحركات الفردية",
 		reduce: "تقليل الحركة",
 		pause: "إيقاف مؤقت",
@@ -179,7 +198,7 @@ export const mascotMotionCopy = {
 			],
 			[
 				"تحريك الصورة بالكامل",
-				"تتحرك الصورة كوحدة واحدة حول محور `50% 86%` للصورة الكاملة (٦٤ بكسل فأكثر) و`50% 65%` للقطة الجزء العلوي (أقل من ٦٤ بكسل). وتنعكس الحركة الأفقية في RTL.",
+				"عند استخدام CSS تتحرك الصورة كوحدة واحدة حول محور `50% 86%` للصورة الكاملة (٦٤ بكسل فأكثر) و`50% 65%` للقطة الجزء العلوي (أقل من ٦٤ بكسل). وتنعكس الحركة الأفقية في RTL.",
 			],
 			[
 				"النشاط يوافق الحالة",
@@ -270,7 +289,7 @@ export const mascotMotionCopy = {
 		flowHold: "تستمر كل خطوة في هذا العرض ٢٫٢ ثانية.",
 		sizeTitle: "الحجم",
 		sizeLead:
-			"عند ٦٤ بكسل فأكثر تتحرك الصورة الكاملة. وأقل من ٦٤ بكسل تتحرك لقطة الجزء العلوي الدائرية بالطريقة نفسها. عند ٢٤ بكسل فأقل تتحرك الشارة فقط وتبقى الصورة ساكنة كي تبقى الصور في الجداول والمحادثات هادئة.",
+			"عند ٦٤ بكسل فأكثر يحلّ المشهد ثلاثي الأبعاد محلّ الصورة الكاملة عند جاهزيته. وتحت ٦٤ بكسل تتحرك الصورة الدائرية باستخدام CSS. عند ٢٤ بكسل فأقل تتحرك الشارة فقط وتبقى الصورة ساكنة كي تبقى الصور في الجداول والمحادثات هادئة.",
 		pixels: (size: number) => `${new Intl.NumberFormat("ar").format(size)} بكسل`,
 		alarmSize: (size: number) => `بانتظار قرارك، ${new Intl.NumberFormat("ar").format(size)} بكسل`,
 		specTitle: "المواصفات",
@@ -298,6 +317,14 @@ export const mascotMotionCopy = {
 	{
 		title: string;
 		lead: string;
+		stageTitle: string;
+		hint: string;
+		mascot: string;
+		moves: string;
+		actions: Record<(typeof stageActions)[number], string>;
+		state: string;
+		speed: string;
+		skeleton: string;
 		replay: string;
 		reduce: string;
 		pause: string;

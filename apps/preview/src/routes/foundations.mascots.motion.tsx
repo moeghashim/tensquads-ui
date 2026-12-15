@@ -1,5 +1,19 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
-import { Badge, Button, Squadmate } from "@tensquads/ui/react";
+import {
+	Badge,
+	Button,
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectItemIndicator,
+	SelectLabel,
+	SelectList,
+	SelectTrigger,
+	SelectValue,
+	Squadmate,
+	squadmateCharacterName,
+} from "@tensquads/ui/react";
+import { type AgentSlug, AgentSlugSchema, type AgentState } from "@tensquads/ui/schemas";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { llmsUrl } from "../components/design-reference";
 import { DocsLayout } from "../components/docs-layout";
@@ -11,7 +25,15 @@ import {
 	foundationsSidebarLabel,
 } from "../components/docs-nav";
 import { siteCopy } from "../copy";
-import { alarmSizes, mascotMotionCopy, motionSizes, motionStates, motionSteps } from "../mascot-motion-copy";
+import {
+	alarmSizes,
+	mascotMotionCopy,
+	motionSizes,
+	motionStates,
+	motionSteps,
+	stageActions,
+	stageSpeeds,
+} from "../mascot-motion-copy";
 import { getPreviewState, type Locale } from "../state";
 import "../styles/mascot-motion.css";
 
@@ -59,7 +81,8 @@ function MascotMotionPage() {
 	}, []);
 
 	const toc = [
-		{ id: "principles", label: copy.principlesTitle, active: true },
+		{ id: "stage", label: copy.stageTitle, active: true },
+		{ id: "principles", label: copy.principlesTitle },
 		{ id: "states", label: copy.statesTitle },
 		{ id: "flow", label: copy.flowTitle },
 		{ id: "sizes", label: copy.sizeTitle },
@@ -100,28 +123,32 @@ function MascotMotionPage() {
 					resourceHref={llmsUrl}
 					toc={toc}
 				/>
-				<div className="mascot-motion__controls">
-					<Button pill variant="soft" onClick={() => setReplay((value) => value + 1)}>
-						{copy.replay}
-					</Button>
-					<Button
-						pill
-						variant={reduce ? "solid" : "soft"}
-						aria-pressed={reduce}
-						onClick={() => setReduce(!reduce)}
-					>
-						{copy.reduce}
-					</Button>
-					<Button
-						pill
-						variant={paused ? "solid" : "soft"}
-						aria-pressed={paused}
-						onClick={() => setPaused(!paused)}
-					>
-						{copy.pause}
-					</Button>
-				</div>
-
+				<section id="stage" aria-labelledby="stage-title" className="mascot-motion__section">
+					<h2 id="stage-title">{copy.stageTitle}</h2>
+					<p>{copy.hint}</p>
+					<InteractiveStage locale={locale} paused={paused || hidden} />
+					<div className="mascot-motion__controls">
+						<Button pill variant="soft" onClick={() => setReplay((value) => value + 1)}>
+							{copy.replay}
+						</Button>
+						<Button
+							pill
+							variant={reduce ? "solid" : "soft"}
+							aria-pressed={reduce}
+							onClick={() => setReduce(!reduce)}
+						>
+							{copy.reduce}
+						</Button>
+						<Button
+							pill
+							variant={paused ? "solid" : "soft"}
+							aria-pressed={paused}
+							onClick={() => setPaused(!paused)}
+						>
+							{copy.pause}
+						</Button>
+					</div>
+				</section>
 				<section id="principles" className="mascot-motion__section">
 					<h2>{copy.principlesTitle}</h2>
 					<p>{copy.principlesLead}</p>
@@ -153,6 +180,7 @@ function MascotMotionPage() {
 											agent="petra"
 											state={state}
 											size={128}
+											speed={paused || hidden ? 0 : 1}
 											locale={locale}
 											animated
 										/>
@@ -183,13 +211,27 @@ function MascotMotionPage() {
 					<div className="mascot-motion__sizes">
 						{motionSizes.map((size) => (
 							<figure data-motion-stage="" key={size}>
-								<Squadmate agent="delphi" state="running" size={size} locale={locale} animated />
+								<Squadmate
+									agent="delphi"
+									state="running"
+									size={size}
+									speed={paused || hidden ? 0 : 1}
+									locale={locale}
+									animated
+								/>
 								<figcaption>{copy.pixels(size)}</figcaption>
 							</figure>
 						))}
 						{alarmSizes.map((size) => (
 							<figure data-motion-stage="" key={`alarm-${size}`}>
-								<Squadmate agent="zurich" state="escalated" size={size} locale={locale} animated />
+								<Squadmate
+									agent="zurich"
+									state="escalated"
+									size={size}
+									speed={paused || hidden ? 0 : 1}
+									locale={locale}
+									animated
+								/>
 								<figcaption>{copy.alarmSize(size)}</figcaption>
 							</figure>
 						))}
@@ -254,6 +296,127 @@ function MascotMotionPage() {
 	);
 }
 
+function StageOptions<T extends string | number>({
+	label,
+	options,
+	selected,
+	format,
+	onSelect,
+}: {
+	label: string;
+	options: readonly T[];
+	selected: T | undefined;
+	format: (option: T) => string;
+	onSelect: (option: T) => void;
+}) {
+	return (
+		<fieldset>
+			<legend>{label}</legend>
+			<div className="mascot-motion__controls">
+				{options.map((option) => (
+					<Button
+						key={option}
+						size="sm"
+						variant={selected === option ? "solid" : "soft"}
+						aria-pressed={selected === option}
+						onClick={() => onSelect(option)}
+					>
+						<bdi>{format(option)}</bdi>
+					</Button>
+				))}
+			</div>
+		</fieldset>
+	);
+}
+
+function InteractiveStage({ locale, paused }: { locale: Locale; paused: boolean }) {
+	const copy = mascotMotionCopy[locale];
+	const [agent, setAgent] = useState<AgentSlug>("petra");
+	const [state, setState] = useState<AgentState>("idle");
+	const [action, setAction] = useState<(typeof stageActions)[number]>();
+	const [speed, setSpeed] = useState<number>(1);
+	const [skeleton, setSkeleton] = useState(false);
+	const items = AgentSlugSchema.options.map((value) => ({ value, label: squadmateCharacterName(value, locale) }));
+	return (
+		<div className="mascot-motion__studio mascot-motion__card">
+			<div className="mascot-motion__subject">
+				<div className="mascot-motion__stage" data-motion-stage="">
+					<Squadmate
+						animated
+						interactive
+						size={200}
+						locale={locale}
+						agent={agent}
+						state={state}
+						action={action}
+						speed={paused ? 0 : speed}
+						showSkeleton={skeleton}
+					/>
+				</div>
+				<div className="ts-select-field">
+					<Select
+						items={items}
+						value={agent}
+						onValueChange={(value) => {
+							if (value) setAgent(AgentSlugSchema.parse(value));
+						}}
+					>
+						<SelectLabel>{copy.mascot}</SelectLabel>
+						<SelectTrigger>
+							<SelectValue />
+							<span aria-hidden="true">▾</span>
+						</SelectTrigger>
+						<SelectContent>
+							<SelectList>
+								{items.map(({ value, label }) => (
+									<SelectItem key={value} value={value}>
+										{label}
+										<SelectItemIndicator />
+									</SelectItem>
+								))}
+							</SelectList>
+						</SelectContent>
+					</Select>
+				</div>
+			</div>
+			<div className="mascot-motion__settings">
+				<StageOptions
+					label={copy.moves}
+					options={stageActions}
+					selected={action}
+					format={(move) => copy.actions[move]}
+					onSelect={(move) => setAction(move === action ? undefined : move)}
+				/>
+				<StageOptions
+					label={copy.state}
+					options={motionStates.map((entry) => entry.state)}
+					selected={action ? undefined : state}
+					format={(value) => copy.states[value][0]}
+					onSelect={(value) => {
+						setState(value);
+						setAction(undefined);
+					}}
+				/>
+				<StageOptions
+					label={copy.speed}
+					options={stageSpeeds}
+					selected={speed}
+					format={(value) => `${value.toLocaleString(locale)}×`}
+					onSelect={setSpeed}
+				/>
+				<Button
+					size="sm"
+					variant={skeleton ? "solid" : "outline"}
+					aria-pressed={skeleton}
+					onClick={() => setSkeleton(!skeleton)}
+				>
+					{copy.skeleton}
+				</Button>
+			</div>
+		</div>
+	);
+}
+
 function MotionFlow({ locale, playing }: { locale: Locale; playing: boolean }) {
 	const copy = mascotMotionCopy[locale];
 	const [step, setStep] = useState(0);
@@ -290,7 +453,14 @@ function MotionFlow({ locale, playing }: { locale: Locale; playing: boolean }) {
 									else setEntered(true);
 								}}
 							>
-								<Squadmate agent="pisa" state={state} size={160} locale={locale} animated />
+								<Squadmate
+									agent="pisa"
+									state={state}
+									size={160}
+									speed={playing ? 1 : 0}
+									locale={locale}
+									animated
+								/>
 							</div>
 						);
 					})}
