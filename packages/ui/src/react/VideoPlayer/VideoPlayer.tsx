@@ -136,6 +136,7 @@ function Player({
 	const root = useRef<HTMLElement>(null);
 	const media = useRef<HTMLVideoElement>(null);
 	const preview = useRef(false);
+	const pendingSeek = useRef<number | null>(null);
 	const [playing, setPlaying] = useState(false);
 	const [silent, setSilent] = useState(muted);
 	const [duration, setDuration] = useState(0);
@@ -203,11 +204,29 @@ function Player({
 		void request?.catch(() => {});
 	}
 	function seek(value: number) {
-		if (!media.current || !duration) return;
+		const video = media.current;
+		if (!video || !duration) return;
 		stopPreview();
 		const next = Math.max(0, Math.min(duration, value));
-		media.current.currentTime = next;
+		const maxSeekable = video.seekable?.length ? video.seekable.end(video.seekable.length - 1) : 0;
+		if (video.readyState > 0 && next > 0 && maxSeekable < next) {
+			pendingSeek.current = next;
+			if (video.preload === "metadata") video.preload = "auto";
+		} else {
+			pendingSeek.current = null;
+			video.currentTime = next;
+		}
 		setPosition(next);
+	}
+	function flushPendingSeek(video: HTMLVideoElement) {
+		const target = pendingSeek.current;
+		if (target === null) return;
+		const maxSeekable = video.seekable?.length ? video.seekable.end(video.seekable.length - 1) : 0;
+		if (maxSeekable >= target) {
+			pendingSeek.current = null;
+			video.currentTime = target;
+			setPosition(target);
+		}
 	}
 	function keyboard(event: KeyboardEvent<HTMLElement>) {
 		onKeyDown?.(event);
@@ -324,11 +343,21 @@ function Player({
 							onLoadedMetadata={(event) => {
 								const length = event.currentTarget.duration;
 								setDuration(Number.isFinite(length) ? length : 0);
+								flushPendingSeek(event.currentTarget);
 							}}
-							onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)}
+							onCanPlay={(event) => flushPendingSeek(event.currentTarget)}
+							onTimeUpdate={(event) => {
+								if (!event.currentTarget.seeking && pendingSeek.current === null) {
+									setPosition(event.currentTarget.currentTime);
+								}
+							}}
+							onSeeked={(event) => {
+								if (pendingSeek.current === null) setPosition(event.currentTarget.currentTime);
+							}}
 							onProgress={(event) => {
 								const ranges = event.currentTarget.buffered;
 								setBuffer(ranges.length ? ranges.end(ranges.length - 1) : 0);
+								flushPendingSeek(event.currentTarget);
 							}}
 							onPlay={() => {
 								if (!preview.current) {
