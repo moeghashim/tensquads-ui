@@ -110,6 +110,7 @@ for (const name of registryOrder) {
 				"TokenInput",
 				"Toolbar",
 				"Tree",
+				"VideoPlayer",
 				"WebsiteBuildFrame",
 			].includes(name)
 		)

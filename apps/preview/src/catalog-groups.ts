@@ -64,6 +64,7 @@ export const catalogGroups = {
 		"RecordTable",
 		"Card",
 		"Timeline",
+		"VideoPlayer",
 	],
 	chat: [
 		"ActivityFeed",

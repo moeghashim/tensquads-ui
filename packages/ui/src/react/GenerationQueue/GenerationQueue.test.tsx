@@ -357,3 +357,68 @@ describe("GenerationQueue", () => {
 		}
 	});
 });
+
+describe("completed video jobs", () => {
+	const job: GenerationJob = {
+		id: "reel",
+		type: "video",
+		status: "done",
+		prompt: "Studio reel",
+		src: "/poster.png",
+		videoSrc: [{ src: "/clip.webm", type: "video/webm" }],
+	};
+	it("previews silently and rewinds on leave", () => {
+		const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+		const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+		render(<GenerationQueue jobs={[job]} />);
+		const tile = screen.getByRole("article");
+		const video = tile.querySelector("video");
+		if (!video) throw new Error("Missing video");
+		fireEvent.pointerEnter(tile);
+		expect(play).toHaveBeenCalledOnce();
+		expect(video.muted).toBe(true);
+		expect(video.hidden).toBe(false);
+		video.currentTime = 2;
+		fireEvent.pointerLeave(tile);
+		expect(pause).toHaveBeenCalledOnce();
+		expect(video.currentTime).toBe(0);
+		expect(video.hidden).toBe(true);
+	});
+	it("respects both reduced motion settings", () => {
+		const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+		render(<GenerationQueue jobs={[job]} />);
+		const tile = screen.getByRole("article");
+		tile.setAttribute("data-ts-motion-reduced", "");
+		fireEvent.pointerEnter(tile);
+		tile.removeAttribute("data-ts-motion-reduced");
+		vi.stubGlobal("matchMedia", () => ({ matches: true }));
+		fireEvent.pointerEnter(tile);
+		expect(play).not.toHaveBeenCalled();
+	});
+	it("opens and closes the player", async () => {
+		HTMLElement.prototype.showPopover = function () {
+			this.style.setProperty("display", "block", "important");
+		};
+		HTMLElement.prototype.hidePopover = function () {
+			this.style.display = "none";
+		};
+		Element.prototype.getAnimations = () => [];
+		Element.prototype.checkVisibility = () => true;
+		render(<GenerationQueue jobs={[job]} />);
+		fireEvent.click(screen.getByRole("button", { name: "Open" }));
+		const dialog = await screen.findByRole("dialog");
+		expect(dialog.querySelector("video")?.getAttribute("poster")).toBe(job.src);
+		fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+		expect(screen.queryByRole("dialog")).toBeNull();
+	});
+	it("defers to the host and rejects unsafe sources", () => {
+		const onOpen = vi.fn();
+		const { rerender } = render(<GenerationQueue jobs={[{ ...job, videoSrc: "/clip.mp4" }]} onOpen={onOpen} />);
+		fireEvent.click(screen.getByRole("button", { name: "Open" }));
+		expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ id: job.id }));
+		expect(screen.queryByRole("dialog")).toBeNull();
+		rerender(<GenerationQueue jobs={[{ ...job, videoSrc: "javascript:alert(1)" }]} />);
+		expect(screen.queryByRole("button", { name: "Open" })).toBeNull();
+		expect(document.querySelector("video")).toBeNull();
+	});
+});

@@ -176,6 +176,7 @@ import {
 	TimeInputPreview,
 	TokenInputPreview,
 } from "../components/text-entry-previews";
+import { VideoPlayerPreview } from "../components/video-player-preview";
 import { WebsiteBuildFrameExample } from "../components/website-build-frame-example";
 import { MiniMapExample, WorkflowCardExample } from "../components/workflow-examples";
 import { siteCopy } from "../copy";
@@ -1339,6 +1340,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "InlineEdit") return <InlineEditPreview locale={locale} />;
 	if (name === "LiveRuns") return <LiveRunsPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "TaskQueue") return <TaskQueuePreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "VideoPlayer") return <VideoPlayerPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "GenerationQueue")
 		return <GenerationQueuePreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "RollingNumber") return <RollingNumberPreview locale={locale} stream={stream ?? null} />;

@@ -18,12 +18,16 @@ import {
 import type { Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "../Dialog/Dialog.js";
 import { animateLayoutChanges, measureLayout, stopLayoutMotion } from "../internal/motion/layout.js";
+import { prefersReducedMotion } from "../internal/motion/spring.js";
 import {
 	SegmentedControl,
 	SegmentedControlIndicator,
 	SegmentedControlItem,
 } from "../SegmentedControl/SegmentedControl.js";
+import { VideoPlayer, type VideoSource } from "../VideoPlayer/VideoPlayer.js";
+import { isSafeMediaUrl } from "../VideoPlayer/VideoPlayer.openui.schema.js";
 
 export type GenerationJobType = "image" | "video" | "audio";
 export type GenerationJobStatus = "queued" | "running" | "done" | "failed";
@@ -38,6 +42,7 @@ export type GenerationJob = {
 	progress?: number;
 	eta?: number | string;
 	src?: string;
+	videoSrc?: string | readonly VideoSource[];
 	seconds?: number;
 	error?: string;
 	meta?: string;
@@ -288,8 +293,37 @@ type TileProps = {
 	onOpen?: (job: GenerationJob) => void;
 };
 
+function playableSource({ type, status, videoSrc }: GenerationJob) {
+	if (type !== "video" || status !== "done" || !videoSrc) return;
+	if (typeof videoSrc === "string") return isSafeMediaUrl(videoSrc) ? videoSrc : undefined;
+	return videoSrc.length && videoSrc.every((source) => isSafeMediaUrl(source.src)) ? videoSrc : undefined;
+}
+
 function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, onCancel, onRetry, onOpen }: TileProps) {
 	const titleId = useId();
+	const videoSrc = playableSource(job);
+	const preview = useRef<HTMLVideoElement>(null);
+	function stopPreview() {
+		const video = preview.current;
+		if (!video || video.hidden) return;
+		video.hidden = true;
+		video.pause();
+		video.currentTime = 0;
+	}
+	const openButton = (
+		<Button
+			size="sm"
+			variant="soft"
+			aria-describedby={titleId}
+			disabled={disabled}
+			onClick={() => {
+				stopPreview();
+				onOpen?.(job);
+			}}
+		>
+			{labels.open}
+		</Button>
+	);
 	const typeLabel =
 		job.type === "image" ? labels.typeImage : job.type === "video" ? labels.typeVideo : labels.typeAudio;
 	const tagText =
@@ -314,6 +348,17 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 			data-type={job.type}
 			data-state={job.status}
 			aria-labelledby={titleId}
+			onPointerEnter={(event) => {
+				const video = preview.current;
+				if (!video || disabled || event.pointerType === "touch" || prefersReducedMotion(video)) return;
+				video.hidden = false;
+				video.muted = true;
+				void video.play().catch(() => {
+					if (video.paused) video.hidden = true;
+				});
+			}}
+			onPointerLeave={stopPreview}
+			onPointerCancel={stopPreview}
 		>
 			<div
 				className={["ts-generation-queue__media", isMediaResolve && "ts-motion-resolve"].filter(Boolean).join(" ")}
@@ -355,6 +400,23 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 								<div className="ts-generation-queue__shape" aria-hidden="true">
 									<PlayIcon />
 								</div>
+							)}
+							{videoSrc && (
+								<video
+									key={JSON.stringify(videoSrc)}
+									ref={preview}
+									className="ts-generation-queue__preview"
+									hidden
+									muted
+									playsInline
+									loop
+									preload="none"
+									inert
+									src={typeof videoSrc === "string" ? videoSrc : undefined}
+								>
+									{typeof videoSrc !== "string" &&
+										videoSrc.map((source) => <source key={source.src} src={source.src} type={source.type} />)}
+								</video>
 							)}
 						</div>
 						<div className="ts-generation-queue__playhead" aria-hidden="true">
@@ -491,16 +553,25 @@ function GenerationTile({ job, locale, labels, disabled, resolvedFromRunning, on
 							)}
 							<Badge tone="success">{labels.ready}</Badge>
 						</span>
-						{job.type === "image" && (
-							<Button
-								size="sm"
-								variant="soft"
-								aria-describedby={titleId}
-								disabled={disabled}
-								onClick={() => onOpen?.(job)}
-							>
-								{labels.open}
-							</Button>
+						{videoSrc && !onOpen ? (
+							<Dialog>
+								<DialogTrigger render={openButton} />
+								<DialogBackdrop />
+								<DialogContent>
+									<DialogTitle>{job.prompt}</DialogTitle>
+									<VideoPlayer
+										src={videoSrc}
+										poster={job.src && isSafeMediaUrl(job.src) ? job.src : undefined}
+										title={job.prompt}
+										locale={locale}
+									/>
+									<DialogClose render={<Button variant="outline" />}>
+										{locale === "ar" ? "إغلاق" : "Close"}
+									</DialogClose>
+								</DialogContent>
+							</Dialog>
+						) : (
+							(job.type === "image" || videoSrc) && openButton
 						)}
 					</div>
 				)}

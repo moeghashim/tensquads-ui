@@ -257,6 +257,7 @@ const en = {
 			CurrencyInput: "Enter a locale-formatted SAR amount.",
 			Feedback: "Rate a reply with an optional note.",
 			GoalCard: "Track a squadmate goal with sub-goals, next step, and blockers.",
+			VideoPlayer: "Play video with captions and keyboard controls.",
 			GenerationQueue: "Track image, video and audio generation jobs.",
 			BulkGeneration: "Apply one instruction across many rows.",
 			OwnerMessageView: "Show updates from the platform.",

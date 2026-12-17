@@ -96,6 +96,7 @@ const components = {
 	HoursGrid: phrases("compare shift coverage", "show opening hours", "مقارنة تغطية المناوبات", "عرض أوقات الدوام"),
 	InsightCard: phrases("highlight an opportunity", "show a market gap", "إبراز فرصة", "عرض فجوة في السوق"),
 	Card: phrases("group related content", "summarize an order", "تجميع محتوى مترابط", "تلخيص طلب"),
+	VideoPlayer: phrases("play video", "video preview", "تشغيل فيديو", "معاينة فيديو"),
 	Timeline: phrases("show order history", "trace events", "عرض سجل الطلب", "تتبع الأحداث"),
 	ActivityFeed: phrases("follow recent activity", "monitor research", "متابعة النشاط الأخير", "مراقبة البحث"),
 	AgentRun: phrases("finish a step", "track agent progress", "إكمال خطوة", "تتبع تقدم الوكيل"),

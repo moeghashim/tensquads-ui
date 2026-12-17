@@ -301,7 +301,13 @@ export function MarkdownDocument({
 	const blocks = parseMarkdown(markdown).filter((block) => !(block.type === "heading" && block.level === 1));
 	const descriptionIndex = blocks.findIndex((block) => block.type === "paragraph");
 	const description = descriptionIndex >= 0 ? blocks[descriptionIndex] : undefined;
-	const props = blocks.filter((block, index) => index !== descriptionIndex && block.type !== "code");
+	// The localized section already supplies the Props heading and its fragment.
+	const props = blocks.filter(
+		(block, index) =>
+			index !== descriptionIndex &&
+			block.type !== "code" &&
+			!(block.type === "heading" && block.level === 2 && block.id === "props"),
+	);
 	const usage = blocks.filter((block): block is Extract<MarkdownBlock, { type: "code" }> => block.type === "code");
 
 	return (
