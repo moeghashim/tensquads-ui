@@ -517,6 +517,11 @@ for (const locale of ["en", "ar"] as const) {
 					"data-status",
 					"in-progress",
 				);
+			} else if (component.name === "VideoPlayer") {
+				await expect(fixtureRegion.locator('[data-slot="video-player"]')).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("button", { name: locale === "en" ? "Play" : "تشغيل" }).first(),
+				).toBeVisible();
 			} else {
 				const label =
 					component.name === "Input"
