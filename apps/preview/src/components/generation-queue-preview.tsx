@@ -3,6 +3,8 @@ import { type GenerationJob, GenerationQueue } from "@tensquads/ui/react";
 import { useState } from "react";
 import type { Locale } from "../state";
 
+import { reelPoster, reelSources } from "./video-player-preview";
+
 const placeholderImage =
 	"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23ededed'/%3E%3Crect x='96' y='56' width='128' height='128' rx='20' fill='%23ffffff' stroke='%23cdcdcd' stroke-width='2'/%3E%3Ccircle cx='140' cy='102' r='14' fill='%23dfdfdf'/%3E%3Cpath d='M110 166l36-36 28 28 18-18 18 26H110z' fill='%23cdcdcd'/%3E%3C/svg%3E";
 
@@ -21,7 +23,9 @@ const initialJobs: Record<Locale, GenerationJob[]> = {
 			type: "video",
 			prompt: "Pour-over steam reel",
 			status: "done",
-			seconds: 8,
+			seconds: 6,
+			src: reelPoster,
+			videoSrc: reelSources,
 			meta: "SKU-1042",
 		},
 		{
@@ -72,7 +76,9 @@ const initialJobs: Record<Locale, GenerationJob[]> = {
 			type: "video",
 			prompt: "مقطع قصير لصبّ القهوة",
 			status: "done",
-			seconds: 8,
+			seconds: 6,
+			src: reelPoster,
+			videoSrc: reelSources,
 			meta: "SKU-1042",
 		},
 		{
@@ -136,9 +142,6 @@ export function GenerationQueuePreview({ locale, stream }: { locale: Locale; str
 							),
 						);
 						setLastAction(ar ? `إعادة المحاولة: ${job.prompt}` : `Retrying: ${job.prompt}`);
-					}}
-					onOpen={(job) => {
-						setLastAction(ar ? `فتح: ${job.prompt}` : `Opened: ${job.prompt}`);
 					}}
 				/>
 				{lastAction && <p data-testid="generation-queue-action">{lastAction}</p>}

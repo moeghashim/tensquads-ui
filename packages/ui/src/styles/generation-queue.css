@@ -162,6 +162,15 @@
 		background: linear-gradient(135deg, var(--ts-info-surface) 0%, var(--ts-surface-secondary) 70%);
 	}
 
+	.ts-generation-queue__preview {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		pointer-events: none;
+	}
+
 	.ts-generation-queue__img {
 		display: block;
 		inline-size: 100%;

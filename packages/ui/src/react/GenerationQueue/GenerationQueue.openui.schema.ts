@@ -1,5 +1,20 @@
 import { z } from "zod/v4";
 
+const mediaUrl = z.string().refine((value) => {
+	if (value.startsWith("/") && !value.startsWith("//")) return true;
+	try {
+		const { protocol } = new URL(value);
+		return protocol === "http:" || protocol === "https:";
+	} catch {
+		return false;
+	}
+}, "Use an http, https or relative / media URL.");
+
+const videoSourceSchema = z.object({
+	src: mediaUrl,
+	type: z.string().min(1).optional(),
+});
+
 const jobSchema = z.object({
 	id: z.string().min(1),
 	type: z.enum(["image", "video", "audio"]),
@@ -12,6 +27,10 @@ const jobSchema = z.object({
 		.optional()
 		.describe("Estimated time remaining in seconds (for example 12) or display text"),
 	src: z.string().min(1).optional(),
+	videoSrc: z
+		.union([mediaUrl, z.array(videoSourceSchema).min(1)])
+		.optional()
+		.describe("Playable video URL or source list for completed video jobs"),
 	seconds: z.number().nonnegative().optional().describe("Duration in seconds for video or audio jobs"),
 	error: z.string().min(1).optional(),
 	meta: z.string().min(1).optional(),

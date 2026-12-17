@@ -1,0 +1,62 @@
+# VideoPlayer
+
+Play a clip inline with a poster, a seek bar and localized controls.
+
+## When to use
+
+Use VideoPlayer to inspect one finished clip. Give it a short title and supply timed captions for speech.
+
+## When not to use
+
+Use GenerationQueue to follow several jobs. Use a Card for a static image with a description.
+
+## Props
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `src` | `string \| readonly VideoSource[]` | A URL or ordered sources with `src` and optional MIME `type`. |
+| `poster` | `string` | Image shown before playback. |
+| `title`, `caption` | `string` | The title names the player and video. The caption sits below the controls. |
+| `aspectRatio` | `VideoAspectRatio` | Defaults to `16/9`. Also accepts `4/3`, `1/1` and `9/16`. |
+| `autoPlay`, `loop`, `muted`, `playsInline` | `boolean` | Native playback options. Only inline playback defaults to true. Browsers can block autoplay with sound. |
+| `previewOnHover` | `boolean` | Start a muted preview on hover. Leaving stops the preview and rewinds it. |
+| `tracks` | `readonly VideoTrack[]` | Supply WebVTT files with `src`, `srcLang`, `label`, optional `kind` (captions or subtitles) and `default`. The toggle uses the default or first track. |
+| `playbackRates` | `readonly number[]` | Cycle through speeds. Defaults to 0.5, 1, 1.5 and 2. |
+| `locale` | `"en" \| "ar"` | English by default. Arabic uses Arabic-Indic timecodes and RTL. |
+| `labels` | `Partial<VideoPlayerLabels>` | Override control names and the unavailable message. |
+| `onPlay`, `onPause`, `onEnded` | `() => void` | Receive playback events outside hover previews. |
+
+Other HTML attributes pass to the section. Media, poster and track URLs must start with HTTP, HTTPS or a single slash. Invalid input shows an unavailable message.
+
+```tsx
+import { VideoPlayer } from "@tensquads/ui/react";
+
+export function Reel() {
+  return <VideoPlayer src="/media/demo-reel.webm" poster="/media/demo-reel-poster.png" title="Studio reel" />;
+}
+```
+
+## Keyboard and accessibility
+
+| Key | Action |
+| --- | --- |
+| Tab | Focus the player, then its controls. |
+| Space or K | Play or pause. Space on a button activates that button. |
+| Left or Right | Seek five seconds. Left advances in RTL. |
+| Home or End | Seek to the start or end on the slider. |
+| M | Toggle mute. |
+| F | Toggle fullscreen where supported. |
+
+The slider announces elapsed and total time. Picture-in-picture appears in supported browsers.
+
+## Motion
+
+The play button and scrubber respond with springs. Reduced motion disables scaling and hover previews. The press interaction follows an idea from UI Stacks.
+
+## OpenUI
+
+Use `VideoPlayer(src, poster?, title?, caption?, aspectRatio?, autoPlay?, loop?, muted?, playsInline?, previewOnHover?, tracks?, playbackRates?)`. The renderer supplies the locale.
+
+## Agent prompt
+
+Show the finished studio reel with VideoPlayer. Use the supplied poster and caption tracks. Leave playback under the viewer's control.

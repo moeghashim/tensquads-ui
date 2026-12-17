@@ -365,13 +365,23 @@
     },
     {
       "id": "v0.20-3d-squadmates",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-prototype-and-plan",
         "002-3d-engine-and-rig",
         "003-squadmate-two-tier",
         "004-mascot-stage-and-docs",
         "005-accept"
+      ]
+    },
+    {
+      "id": "v0.21-video-player",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-video-player-component",
+        "003-generation-queue-and-gallery",
+        "004-accept"
       ]
     }
   ]

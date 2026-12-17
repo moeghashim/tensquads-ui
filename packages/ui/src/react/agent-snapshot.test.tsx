@@ -129,6 +129,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	TokenInput: ["token-input"],
 	Tooltip: ["button"],
 	Tree: ["tree"],
+	VideoPlayer: ["button"],
 	WebsiteBuildFrame: ["segmented-control"],
 	WorkflowCard: { noControls: "No host action handler or link in the streamed fixture" },
 };

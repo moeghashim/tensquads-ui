@@ -4,6 +4,8 @@ A gallery of image, video and audio generation jobs in their live states, with a
 
 Pass `jobs` in newest-first order. Each job has a unique `id`, `type` (`"image"`, `"video"`, or `"audio"`), `prompt`, and `status` (`"queued"`, `"running"`, `"done"`, or `"failed"`). Optional fields supply `position` for queued jobs, `progress` (0–100) and `eta` (seconds or display text) for running jobs, `src` for a completed image or video poster, `seconds` for video or audio duration, `error` for failed jobs, and `meta` for an identifier such as a SKU. Video posters must use an image URL. Audio uses a static waveform and does not consume `src`.
 
+For completed video jobs, pass `videoSrc` as a string or a readonly array of `VideoSource` objects with `src` and optional `type`. Use HTTP(S) or root-relative paths for playback. Keep the poster in `src`. Hover plays a muted inline preview that resets on pointer leave. Touch and reduced motion (`prefers-reduced-motion` or `data-ts-motion-reduced`) skip the preview. Open shows a VideoPlayer dialog unless you supply `onOpen`. Escape or Close returns focus to Open.
+
 The host owns job updates. Callbacks request an action; they do not remove jobs, retry generation, or open media automatically. Update `jobs` after Cancel or Retry, and handle image opening in `onOpen`.
 
 | Prop | Type | Behaviour |
@@ -14,7 +16,7 @@ The host owns job updates. Callbacks request an action; they do not remove jobs,
 | `onFilterChange` | `(filter: GenerationFilter) => void` | Called when the active media filter changes. |
 | `onCancel` | `(job: GenerationJob) => void` | Called when Cancel is pressed on a queued or running tile. |
 | `onRetry` | `(job: GenerationJob) => void` | Called when Retry is pressed on a failed tile. |
-| `onOpen` | `(job: GenerationJob) => void` | Called when Open is pressed on a completed image tile. |
+| `onOpen` | `(job: GenerationJob) => void` | Called when Open is pressed on a completed image or playable video tile. Overrides the video dialog. |
 | `locale` | `"en" \| "ar"` | Formats counts, percentages, durations, and default labels for the locale. |
 | `disabled` | `boolean` | Disables interactive tile actions. |
 | `labels` | `Partial<GenerationQueueLabels>` | Optional overrides for default UI strings. |

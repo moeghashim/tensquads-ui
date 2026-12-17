@@ -77,6 +77,7 @@ import { TimelineOpenUISpec } from "../../react/Timeline/Timeline.openui.schema.
 import { TokenInputOpenUISpec } from "../../react/TokenInput/TokenInput.openui.schema.js";
 import { TooltipOpenUISpec } from "../../react/Tooltip/Tooltip.openui.schema.js";
 import { TreeOpenUISpec } from "../../react/Tree/Tree.openui.schema.js";
+import { VideoPlayerOpenUISpec } from "../../react/VideoPlayer/VideoPlayer.openui.schema.js";
 import { WebsiteBuildFrameOpenUISpec } from "../../react/WebsiteBuildFrame/WebsiteBuildFrame.openui.schema.js";
 import { WorkflowCardOpenUISpec } from "../../react/WorkflowCard/WorkflowCard.openui.schema.js";
 import type { Locale } from "../../schemas/index.js";
@@ -157,6 +158,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	TooltipOpenUISpec,
 	GenerationQueueOpenUISpec,
 	TreeOpenUISpec,
+	VideoPlayerOpenUISpec,
 	WorkflowCardOpenUISpec,
 	AvatarOpenUISpec,
 	AvatarStackOpenUISpec,
