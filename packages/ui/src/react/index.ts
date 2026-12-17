@@ -878,6 +878,14 @@ export {
 	treeFromPaths,
 	visibleTreeRows,
 } from "./Tree/Tree.js";
+export {
+	type VideoAspectRatio,
+	VideoPlayer,
+	type VideoPlayerLabels,
+	type VideoPlayerProps,
+	type VideoSource,
+	type VideoTrack,
+} from "./VideoPlayer/VideoPlayer.js";
 export type {
 	WebsiteBuildDevice,
 	WebsiteBuildFrameLabels,

@@ -1,0 +1,1 @@
+root = VideoPlayer("/media/demo-reel.webm", "/media/demo-reel-poster.png", "عرض الاستوديو", "معاينة قصيرة للمجموعة.")
