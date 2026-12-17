@@ -56,6 +56,7 @@ export type VideoPlayerProps = Omit<
 > & {
 	src: string | readonly VideoSource[];
 	poster?: string;
+	crossOrigin?: "anonymous" | "use-credentials";
 	caption?: string;
 	aspectRatio?: VideoAspectRatio;
 	autoPlay?: boolean;
@@ -113,6 +114,7 @@ function Player({
 	title,
 	caption,
 	aspectRatio = "16/9",
+	crossOrigin,
 	autoPlay,
 	loop,
 	muted = false,
@@ -154,6 +156,8 @@ function Player({
 		!valid ||
 		(poster !== undefined && !isSafeMediaUrl(poster)) ||
 		tracks.some((track) => !isSafeMediaUrl(track.src));
+	const hasExternalTrack = tracks.some((track) => /^https?:\/\//i.test(track.src));
+	const mediaCrossOrigin = crossOrigin ?? (hasExternalTrack ? "anonymous" : undefined);
 	const clock = `${time(position, ar)} / ${time(duration, ar)}`;
 	useEffect(() => {
 		const update = () => setFull(document.fullscreenElement === root.current);
@@ -311,6 +315,7 @@ function Player({
 							aria-label={name}
 							src={typeof src === "string" ? src : undefined}
 							poster={poster}
+							crossOrigin={mediaCrossOrigin}
 							preload="metadata"
 							autoPlay={autoPlay}
 							loop={loop}
