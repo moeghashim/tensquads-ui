@@ -214,6 +214,7 @@ export function WebsiteStage({
 
 			<WebsiteBuildFrame
 				address={dataset.domain}
+				labels={{ mobile: locale === "en" ? "Phone" : "هاتف" }}
 				status={isReady ? "ready" : "building"}
 				agent="angkor"
 				device={device}

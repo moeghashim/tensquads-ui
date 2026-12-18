@@ -46,6 +46,22 @@ afterEach(() => {
 });
 
 describe("OnboardingDemo", () => {
+	test("keeps a single Petra conversation through stage navigation and expansion", () => {
+		const { container } = render(<OnboardingDemo />);
+		const nav = screen.getByRole("navigation");
+		expect(nav.querySelectorAll('[data-crop="bust"][data-size="24"]')).toHaveLength(5);
+		const chat = screen.getByRole("textbox", { name: "Message Petra" });
+		fireEvent.click(within(nav).getByRole("button", { name: "Menu" }));
+		fireEvent.click(screen.getByRole("button", { name: "Phone" }));
+		expect(container.querySelector('[data-phone="true"]')).toBeTruthy();
+		fireEvent.click(screen.getByRole("button", { name: "Full page" }));
+		expect(chat).not.toBeVisible();
+		fireEvent.click(screen.getByRole("button", { name: "Ask Petra" }));
+		expect(chat).toHaveFocus();
+		fireEvent.click(within(nav).getByRole("button", { name: "Launch" }));
+		expect(screen.getByText("Order confirmed")).toBeVisible();
+		expect(screen.getByRole("textbox", { name: "Message Petra" })).toBe(chat);
+	});
 	test.each(["market", "website"] as const)("hydrates %s before applying reduced motion", async (stage) => {
 		stubBrowser(false);
 		const ui = <OnboardingDemo initialStage={stage} />;
@@ -78,7 +94,7 @@ describe("OnboardingDemo", () => {
 		render(<OnboardingDemo locale="en" />);
 		expect(screen.getByText("Demo data")).toBeTruthy();
 
-		const trigger = screen.getByRole("button", { name: /Petra, Open squad panel/ });
+		const trigger = screen.getByRole("button", { name: /Petra · Master, Open squad panel/ });
 		fireEvent.click(trigger);
 
 		expect(screen.getByText("Scanning district competitors")).toBeTruthy();
@@ -181,11 +197,11 @@ describe("OnboardingDemo", () => {
 			const menu = getMenu(path, locale);
 			const view = render(<OnboardingDemo locale={locale} initialStage="menu" initialPath={path} />);
 			fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
-			expect(screen.getByRole("listitem", { current: "step" }).textContent).toContain(
+			expect(screen.getByRole("button", { current: "step" }).textContent).toContain(
 				locale === "en" ? "Launch" : "الإطلاق",
 			);
 			fireEvent.click(screen.getByRole("button", { name: menu.ui.startNew }));
-			expect(screen.getByRole("listitem", { current: "step" }).textContent).toContain(
+			expect(screen.getByRole("button", { current: "step" }).textContent).toContain(
 				locale === "en" ? "Menu" : "القائمة",
 			);
 			expect(screen.getByRole("button", { name: menu.ui.checkout })).toBeTruthy();

@@ -34,7 +34,7 @@ export const ONBOARDING_STAGES: readonly OnboardingStageMeta[] = [
 	},
 	{
 		id: "menu",
-		agent: "alexandria",
+		agent: "pisa",
 		en: { label: "Menu", title: "Interactive menu" },
 		ar: { label: "القائمة", title: "القائمة التفاعلية" },
 	},

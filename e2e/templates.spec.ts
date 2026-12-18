@@ -1016,14 +1016,14 @@ test("Market opens the completed report, restores focus on Back and copies only 
 test.describe("native stage before hydration", () => {
 	test.use({ javaScriptEnabled: false });
 
-	test("Market opens its report with the stage track hidden", async ({ page }) => {
+	test("Market opens its report with compact stage navigation", async ({ page }) => {
 		test.skip(!isRouteSelected("/templates/onboarding"), "Onboarding route not selected");
 		await page.goto("/templates/onboarding?stage=market&locale=en&theme=light");
 		const frame = page.frameLocator(".stage-frame");
 		await expect(
 			frame.getByRole("heading", { name: "Olaya District burger market research", level: 1 }),
 		).toBeVisible();
-		await expect(frame.locator(".ob-stage-track")).toBeHidden();
+		await expect(frame.locator(".ob-topbar nav")).toBeVisible();
 	});
 });
 
@@ -1041,12 +1041,12 @@ test("native, Fit and 390px keep interview answers, selected gaps and the runnin
 	await frame.getByRole("button", { name: "Late-night smash burgers" }).click();
 	await width("Fit");
 	await expect(frame.getByRole("button", { name: "Olaya District · open till 3 am" })).toBeVisible();
-	await expect(frame.locator(".ob-stage-track")).toBeVisible();
+	await expect(frame.locator(".ob-topbar nav")).toBeVisible();
 	const stages = page.getByRole("navigation", { name: "Template stages" });
 	await stages.getByRole("link", { name: "Market" }).click();
 	await expect(frame.locator("[data-onboarding-stage]")).toHaveAttribute("data-onboarding-stage", "market");
 	await expect(frame.locator("html")).toHaveAttribute("data-hydrated", "true");
-	await expect(frame.locator(".ob-stage-track")).toBeHidden();
+	await expect(frame.locator(".ob-topbar nav")).toBeVisible();
 	const gap = frame
 		.getByRole("article")
 		.filter({ hasText: "Complaints about slow delivery" })

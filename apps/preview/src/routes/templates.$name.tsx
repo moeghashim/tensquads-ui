@@ -572,7 +572,10 @@ function TemplatePage() {
 		}
 		const observer = current
 			? new MutationObserver(([change]) => {
-					if (change) syncStage(change.target as HTMLElement);
+					if (!change) return;
+					const root = change.target as HTMLElement;
+					iframe?.toggleAttribute("data-artifact-expanded", root.dataset.expanded === "true");
+					syncStage(root);
 				})
 			: undefined;
 		function closeOnEscape(event: KeyboardEvent) {
@@ -592,7 +595,7 @@ function TemplatePage() {
 				"[data-onboarding-stage], [data-board-stage]",
 			);
 			if (!root) return;
-			observer.observe(root, { attributeFilter: ["data-onboarding-stage", "data-board-stage"] });
+			observer.observe(root, { attributeFilter: ["data-onboarding-stage", "data-board-stage", "data-expanded"] });
 			// A hydrated frame can accept input before its images finish loading.
 			if (event) syncStage(root);
 		}
@@ -722,6 +725,7 @@ function TemplatePage() {
 				<DialogBackdrop />
 				<DialogContent
 					className="sl-expand-dialog"
+					data-template={name}
 					finalFocus={
 						expandedAdvanced.current ? () => document.querySelector<HTMLElement>(".tpl-stage-info h2") : undefined
 					}

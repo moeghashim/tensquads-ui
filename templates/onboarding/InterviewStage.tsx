@@ -49,9 +49,9 @@ export function InterviewStage({
 	const [draft, setDraft] = useState("");
 	const logRef = useRef<HTMLDivElement>(null);
 	useEffect(() => {
-		if (working && state.extraNotes.length > 0 && logRef.current)
+		if (logRef.current && (working || state.answer1 || state.fallbackQuery || state.extraNotes.length))
 			logRef.current.scrollTop = logRef.current.scrollHeight;
-	}, [working, state.extraNotes.length]);
+	}, [working, state]);
 	const common = COMMON_COPY[locale];
 	const copy = INTERVIEW_COPY[locale];
 	const pathCopy = state.selectedPath ? copy.byPath[state.selectedPath] : null;
@@ -67,7 +67,7 @@ export function InterviewStage({
 			answer1: answerText,
 			answer2: null,
 			answer3: null,
-			extraNotes: [],
+			extraNotes: state.extraNotes,
 		});
 	};
 
@@ -109,7 +109,7 @@ export function InterviewStage({
 					answer1: text,
 					answer2: null,
 					answer3: null,
-					extraNotes: [],
+					extraNotes: state.extraNotes,
 				});
 			} else {
 				onStateChange({
@@ -118,7 +118,7 @@ export function InterviewStage({
 					answer1: null,
 					answer2: null,
 					answer3: null,
-					extraNotes: [],
+					extraNotes: state.extraNotes,
 				});
 			}
 			return;
@@ -133,7 +133,7 @@ export function InterviewStage({
 	};
 
 	return (
-		<div className={`ob-interview${working ? " ob-interview--working" : ""}`}>
+		<div className="ob-interview">
 			<div ref={logRef} className="ob-chat-log" role="log" aria-live="polite" aria-label={common.composerLabel}>
 				{!working ? (
 					<>
@@ -287,7 +287,13 @@ export function InterviewStage({
 							</>
 						) : null}
 					</>
-				) : null}
+				) : (
+					<div className="ob-bubble-agent">
+						{locale === "ar"
+							? "أنا بترا. أخبرني بأي تغييرات تريدها وسأشاركها مع الفريق."
+							: "I’m Petra. Tell me what you’d like to change and I’ll share it with the squad."}
+					</div>
+				)}
 
 				{state.extraNotes.map((note) => (
 					<div key={note.id} className="ob-extra-pair">

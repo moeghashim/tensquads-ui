@@ -13,7 +13,7 @@ test.describe("onboarding demo", () => {
 		await expect(demoBadge).toBeVisible();
 
 		// Open and close Petra's squad panel
-		const petraTrigger = page.getByRole("button", { name: "Petra, Open squad panel" });
+		const petraTrigger = page.getByRole("button", { name: "Petra · Master, Open squad panel" });
 		await petraTrigger.click();
 		await expect(petraTrigger).toHaveAttribute("aria-expanded", "true");
 		await expect(page.getByText("Scanning district competitors")).toBeVisible();
@@ -21,7 +21,7 @@ test.describe("onboarding demo", () => {
 		await page.keyboard.press("Escape");
 		await expect(petraTrigger).toHaveAttribute("aria-expanded", "false");
 
-		const track = page.locator('[data-slot="stage-track"]');
+		const track = page.locator(".ob-topbar nav");
 		await page.setViewportSize({ width: 390, height: 844 });
 
 		// Interview stage: pick Burgers path
@@ -58,7 +58,7 @@ test.describe("onboarding demo", () => {
 		await composer.fill("Keep the menu simple");
 		await page.getByRole("button", { name: "Send", exact: true }).click();
 		await expect(page.getByRole("log").getByText("Keep the menu simple")).toBeVisible();
-		await expect(page.getByRole("listitem", { name: "Market, current" })).toHaveAttribute("aria-current", "step");
+		await expect(track.getByRole("button", { name: "Market" })).toHaveAttribute("aria-current", "step");
 		await page.setViewportSize({ width: 1440, height: 900 });
 
 		// Select a competitor from CompetitorMap and confirm DataTable & card follow
@@ -119,7 +119,7 @@ test.describe("onboarding demo", () => {
 
 		// Device and locale switches work
 		const frame = page.locator('[data-slot="website-build-frame"]');
-		await page.getByRole("radio", { name: "Mobile", exact: true }).click();
+		await page.getByRole("radio", { name: "Phone", exact: true }).click();
 		await expect(frame).toHaveAttribute("data-device", "mobile");
 		await page.getByRole("radio", { name: "العربية", exact: true }).click();
 		await expect(frame).toHaveAttribute("data-frame-locale", "ar");
@@ -139,9 +139,9 @@ test.describe("onboarding demo", () => {
 		await expect(track).toBeInViewport({ ratio: 1 });
 		await expect(page.getByText("Order confirmed")).toBeVisible();
 		await expect(demoBadge).toBeVisible();
-		await expect(page.getByRole("listitem", { name: "Launch, current" })).toHaveAttribute("aria-current", "step");
+		await expect(track.getByRole("button", { name: "Launch" })).toHaveAttribute("aria-current", "step");
 		await page.getByRole("button", { name: "Start new order" }).click();
-		await expect(page.getByRole("listitem", { name: "Menu, current" })).toHaveAttribute("aria-current", "step");
+		await expect(track.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-current", "step");
 		await expect(page.getByRole("button", { name: "Place order" })).toBeVisible();
 	});
 
@@ -165,3 +165,59 @@ test.describe("onboarding demo", () => {
 		await expect(page.locator("[data-onboarding-topbar]").getByText("Demo data", { exact: true })).toBeVisible();
 	});
 });
+
+test("navigates the studio and orders from both voice controls", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/templates/onboarding?locale=en&theme=light&frame=true");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const nav = page.locator(".ob-topbar nav");
+	await expect(nav.locator('[data-crop="bust"]')).toHaveCount(5);
+	await nav.getByRole("button", { name: "Website" }).press("Enter");
+	await page.getByRole("button", { name: "Full page" }).click();
+	await page.getByRole("button", { name: "Back to split" }).click();
+	await nav.getByRole("button", { name: "Menu" }).click();
+	await page.getByRole("button", { name: "Expand preview" }).click();
+	await expect(page.locator(".ob-petra-dock")).toBeHidden();
+	await page.getByRole("button", { name: "Simulate voice order" }).click();
+	await expect(page.locator("output")).toHaveText("Add Classic Smash");
+	await page.getByRole("button", { name: "Keyboard" }).click();
+	const input = page.getByRole("textbox", { name: "Type order" });
+	await input.fill("Add a Nashville Crispy");
+	await input.press("Enter");
+	await expect(page.locator(".ob-kiosk__order-list")).toContainText("Nashville Crispy");
+	await page.getByRole("button", { name: "Ask Petra" }).click();
+	await expect(page.getByRole("textbox", { name: "Message Petra" })).toBeFocused();
+	await expect(page.locator(".ob-kiosk__order-list")).toContainText("Nashville Crispy");
+});
+for (const locale of ["en", "ar"]) {
+	test(`mirrors the Petra rail and stacks on mobile in ${locale}`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(`/templates/onboarding?stage=menu&frame=true&locale=${locale}`);
+		const workspace = page.locator(".ob-workspace");
+		const rail = page.locator(".ob-petra-dock");
+		expect((await workspace.boundingBox())!.x < (await rail.boundingBox())!.x).toBe(locale === "en");
+		await page.setViewportSize({ width: 390, height: 844 });
+		expect((await workspace.boundingBox())!.y).toBeLessThan((await rail.boundingBox())!.y);
+		for (const target of [workspace, rail, page.locator(".ob-stage-content"), page.locator(".ob-topbar")]) {
+			expect(await target.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+		}
+	});
+}
+for (const viewport of [
+	{ width: 1440, height: 900 },
+	{ width: 390, height: 844 },
+]) {
+	test(`shows launch pickup details and dialog close at ${viewport.width}`, async ({ page }) => {
+		await page.setViewportSize(viewport);
+		await page.goto("/templates/onboarding?stage=launch&locale=en&theme=light");
+		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+		const pickup = "Estimated pickup in 12 minutes · Olaya counter";
+		await expect(page.frameLocator(".stage-frame").getByText(pickup)).toBeInViewport({ ratio: 1 });
+		await page.getByRole("button", { name: "View", exact: true }).click();
+		await page.getByRole("button", { name: "Expand", exact: true }).click();
+		const dialog = page.locator(".sl-expand-dialog");
+		await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeInViewport({ ratio: 1 });
+		await expect(dialog.frameLocator("iframe").getByText(pickup)).toBeInViewport({ ratio: 1 });
+		await expect(dialog.frameLocator("iframe").locator(".ob-kiosk__receipt-head")).toBeInViewport({ ratio: 1 });
+	});
+}

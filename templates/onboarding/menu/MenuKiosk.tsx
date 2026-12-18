@@ -11,6 +11,7 @@ import {
 	DrawerContent,
 	DrawerDescription,
 	DrawerTitle,
+	Input,
 	SegmentedControl,
 	SegmentedControlIndicator,
 	SegmentedControlItem,
@@ -67,6 +68,95 @@ function getItemById(items: readonly MenuItem[], itemId: string): MenuItem | und
 	return items.find((item) => item.id === itemId);
 }
 
+function VoiceBar({
+	items,
+	locale,
+	onAdd,
+}: {
+	items: readonly MenuItem[];
+	locale: Locale;
+	onAdd: (item: MenuItem) => void;
+}) {
+	const [typing, setTyping] = useState(false);
+	const [phrase, setPhrase] = useState("");
+	const [transcript, setTranscript] = useState("");
+	const input = useRef<HTMLInputElement>(null);
+	const ar = locale === "ar";
+	const demo = items[0];
+	useEffect(() => {
+		if (typing) input.current?.focus();
+	}, [typing]);
+	function submit(text: string) {
+		const query = text.trim().toLowerCase();
+		const match = items.find((item) => query.includes(item.name.toLowerCase()));
+		if (!match) {
+			setTranscript(ar ? "اكتب اسم الطبق كما يظهر في القائمة." : "Use a dish name from the menu.");
+			return;
+		}
+		onAdd(match);
+		setTranscript(text);
+		setPhrase("");
+		setTyping(false);
+	}
+	return (
+		<form
+			className="ob-voice"
+			onSubmit={(event) => {
+				event.preventDefault();
+				submit(phrase);
+			}}
+		>
+			<Button
+				type="button"
+				variant="ghost"
+				aria-label={ar ? "لوحة المفاتيح" : "Keyboard"}
+				aria-pressed={typing}
+				onClick={() => setTyping(!typing)}
+			>
+				<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" aria-hidden="true">
+					<rect x="1" y="1" width="18" height="14" rx="3" />
+					<path strokeWidth="2" strokeDasharray="2 2" d="M3 5h14M3 8h14" />
+					<path d="M6 11h8" />
+				</svg>
+			</Button>
+			<div className="ob-voice__body">
+				{typing ? (
+					<Input
+						ref={input}
+						aria-label={ar ? "طلب مكتوب" : "Type order"}
+						placeholder={demo?.name}
+						value={phrase}
+						onChange={(e) => setPhrase(e.target.value)}
+					/>
+				) : null}
+				<output>{transcript || (typing ? "" : ar ? "جرّب الطلب الصوتي" : "Try a voice order")}</output>
+			</div>
+			{typing ? (
+				<Button type="submit" size="sm" disabled={!phrase.trim()}>
+					{ar ? "أضف" : "Add"}
+				</Button>
+			) : (
+				<span className="ob-kiosk__tabular">
+					{formatNumber(240, locale)} {ar ? "ملث" : "ms"}
+				</span>
+			)}
+			<button
+				type="button"
+				className="ob-mic"
+				aria-label={ar ? "محاكاة طلب صوتي" : "Simulate voice order"}
+				onClick={() => {
+					if (demo) submit(ar ? `أضف ${demo.name}` : `Add ${demo.name}`);
+				}}
+			>
+				<span />
+				<span />
+				<span />
+				<span />
+				<span />
+			</button>
+		</form>
+	);
+}
 export function MenuKiosk({
 	menu,
 	locale = "en",
@@ -94,6 +184,12 @@ export function MenuKiosk({
 		initialConfirmed ? { menu, lines, totals: calculateOrderTotals(lines) } : null,
 	);
 
+	// Stage navigation can open the receipt directly without remounting the cart.
+	const [previousConfirmed, setPreviousConfirmed] = useState(initialConfirmed);
+	if (previousConfirmed !== initialConfirmed) {
+		setPreviousConfirmed(initialConfirmed);
+		setConfirmedOrder(initialConfirmed ? { menu, lines, totals: calculateOrderTotals(lines) } : null);
+	}
 	const lastTriggerRef = useRef<HTMLElement | null>(null);
 
 	// Reset local state when switching between menus
@@ -243,7 +339,7 @@ export function MenuKiosk({
 	const customisingPrice = customisingItem ? calculateUnitPrice(menuDef, customisingItem, draft) : 0;
 
 	return (
-		<section className={rootClass} aria-label={menuDef.brand}>
+		<section className={rootClass} data-theme="dark" aria-label={menuDef.brand}>
 			<div className="ob-kiosk__head">
 				<div className="ob-kiosk__head-copy">
 					<h2 className="ob-kiosk__title">{menuDef.brand}</h2>
@@ -324,7 +420,7 @@ export function MenuKiosk({
 
 			<div className="ob-kiosk__layout">
 				<div className="ob-kiosk__grid">
-					{visibleItems.map((item) => {
+					{visibleItems.map((item, index) => {
 						const exclusions = getExclusionReasons(item, activeDietary, activeAllergens, menuDef.ui);
 						const isExcluded = exclusions.length > 0;
 						const firstExclusion = exclusions[0];
@@ -344,8 +440,11 @@ export function MenuKiosk({
 										width={item.photo.width}
 										height={item.photo.height}
 										alt={item.name}
-										loading="lazy"
+										loading={index < 2 ? "eager" : "lazy"}
 									/>
+									<span className="ob-rating ob-kiosk__tabular">
+										★ {formatNumber(4.9 - (menuDef.items.indexOf(item) % 4) / 10, locale)}
+									</span>
 									{firstExclusion ? (
 										<span className="ob-kiosk-card__photo-badge">
 											<Badge tone="danger">{firstExclusion}</Badge>
@@ -492,6 +591,7 @@ export function MenuKiosk({
 				</aside>
 			</div>
 
+			<VoiceBar key={menu} items={menuDef.items} locale={locale} onAdd={handleQuickAdd} />
 			<Drawer
 				open={customisingItem !== null}
 				onOpenChange={(open) => {
@@ -639,7 +739,9 @@ export function MenuKiosk({
 									className="ob-kiosk__flex-btn"
 									onClick={handleAddCustomised}
 								>
-									{menuDef.ui.addToOrder} · {formatSar(customisingPrice, locale)}
+									{menuDef.ui.addToOrder}
+									{locale === "ar" ? "، " : " · "}
+									{formatSar(customisingPrice, locale)}
 								</Button>
 								<DrawerClose render={<Button type="button" variant="outline" size="lg" />}>
 									{menuDef.ui.cancel}

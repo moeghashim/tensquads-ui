@@ -30,6 +30,21 @@ beforeEach(() => {
 });
 
 describe("MenuKiosk", () => {
+	it.each(["en", "ar"] as const)("combines voice and typed orders in %s", (locale) => {
+		const menu = getMenu("burgers", locale);
+		const onCheckout = vi.fn();
+		render(<MenuKiosk menu="burgers" initialItems={[]} locale={locale} onCheckout={onCheckout} />);
+		fireEvent.click(
+			screen.getByRole("button", { name: locale === "en" ? "Simulate voice order" : "محاكاة طلب صوتي" }),
+		);
+		expect(screen.getByRole("status")).toHaveTextContent(menu.items[0]!.name);
+		fireEvent.click(screen.getByRole("button", { name: locale === "en" ? "Keyboard" : "لوحة المفاتيح" }));
+		const field = screen.getByRole("textbox");
+		fireEvent.change(field, { target: { value: menu.items[0]!.name } });
+		fireEvent.submit(field.closest("form")!);
+		fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
+		expect(onCheckout.mock.calls[0]?.[0].totals.itemCount).toBe(2);
+	});
 	it.each(["en", "ar"] as const)("charges the displayed Matcha default price in %s", (locale) => {
 		const menu = getMenu("cafe", locale);
 		const matcha = menu.items.find((item) => item.id === "matcha")!;
@@ -53,7 +68,11 @@ describe("MenuKiosk", () => {
 		fireEvent.click(within(card).getByRole("button", { name: `${menu.ui.add} ${item.name}` }));
 		fireEvent.click(within(card).getByRole("button", { name: `${menu.ui.customise} ${item.name}` }));
 		const dialog = await screen.findByRole("dialog", { name: item.name });
-		fireEvent.click(within(dialog).getByRole("button", { name: `${menu.ui.addToOrder} · ${formatSar(46, locale)}` }));
+		fireEvent.click(
+			within(dialog).getByRole("button", {
+				name: `${menu.ui.addToOrder}${locale === "ar" ? "، " : " · "}${formatSar(46, locale)}`,
+			}),
+		);
 		await act(async () => Promise.resolve());
 		fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
 		expect(onCheckout.mock.calls[0]?.[0].lines[0].unitPrice).toBe(46);
@@ -76,7 +95,9 @@ describe("MenuKiosk", () => {
 			const label = `${locale === "en" ? "Triple" : "تريبل"} (+${formatSar(increase, locale)})`;
 			fireEvent.click(within(dialog).getByRole("radio", { name: label }));
 			fireEvent.click(
-				within(dialog).getByRole("button", { name: `${menu.ui.addToOrder} · ${formatSar(price, locale)}` }),
+				within(dialog).getByRole("button", {
+					name: `${menu.ui.addToOrder}${locale === "ar" ? "، " : " · "}${formatSar(price, locale)}`,
+				}),
 			);
 			await act(async () => Promise.resolve());
 			fireEvent.click(screen.getByRole("button", { name: menu.ui.checkout }));
