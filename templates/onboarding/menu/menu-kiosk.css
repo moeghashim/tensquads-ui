@@ -1,4 +1,5 @@
 .ob-kiosk {
+	container-type: inline-size;
 	min-inline-size: 0;
 	color: var(--ts-text);
 	font-family: var(--ts-text-sm-font-family);
