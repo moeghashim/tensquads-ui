@@ -10,20 +10,18 @@ import {
 	PopoverTitle,
 	PopoverTrigger,
 	Squadmate,
-	StageTrack,
-	type StageTrackStage,
 	Switch,
 	SwitchThumb,
 	squadmateCharacterName,
 	type WebsiteBuildDevice,
 } from "@tensquads/ui/react";
 import type { AgentState, Locale } from "@tensquads/ui/schemas";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { MenuKind } from "./data/menus";
 import {
-	AGENT_ROLES,
 	COMMON_COPY,
 	getDefaultAppliedGapIds,
+	getPathDataset,
 	INITIAL_RUNNING_TASKS,
 	INITIAL_SCHEDULED_TASKS,
 	ONBOARDING_STAGES,
@@ -105,16 +103,6 @@ export function OnboardingDemo({
 		[stage],
 	);
 
-	const trackStages: StageTrackStage[] = useMemo(
-		() =>
-			ONBOARDING_STAGES.map((item) => ({
-				id: item.id,
-				label: item[locale].label,
-				owner: item.agent,
-			})),
-		[locale],
-	);
-
 	const activeAgentState: AgentState = useMemo(() => {
 		if (stage === "idea") return interviewState.answer3 ? "running" : "planning";
 		if (stage === "market") return researchPhase === "live" ? "running" : "planning";
@@ -123,10 +111,6 @@ export function OnboardingDemo({
 		return "planning";
 	}, [stage, interviewState.answer3, researchPhase]);
 
-	const roleLabel = AGENT_ROLES[activeStageMeta.agent]?.[locale] ?? "";
-	const ownerTag = roleLabel
-		? `${squadmateCharacterName(activeStageMeta.agent, locale)} · ${roleLabel}`
-		: squadmateCharacterName(activeStageMeta.agent, locale);
 	const petraName = squadmateCharacterName("petra", locale);
 
 	const handleStartResearch = useCallback(
@@ -177,12 +161,44 @@ export function OnboardingDemo({
 		setPublished(false);
 	}, [scrollTop]);
 
-	const isNarrow = stage === "idea";
-	const isWorking = stage === "market" || stage === "website";
-
+	const ar = locale === "ar";
+	const helperTitle = `${petraName} · ${ar ? "القائدة" : "Master"}`;
+	const [expanded, setExpanded] = useState(false);
+	const [phone, setPhone] = useState(false);
+	const preview = stage === "website" || stage === "menu";
+	const activeIndex = ONBOARDING_STAGES.indexOf(activeStageMeta);
+	const dock = useRef<HTMLElement>(null);
+	const expandButton = useRef<HTMLButtonElement>(null);
+	const backButton = useRef<HTMLButtonElement>(null);
+	const returnFocus = useRef<"chat" | "preview" | null>(null);
+	useLayoutEffect(() => {
+		if (expanded) backButton.current?.focus();
+		else if (returnFocus.current === "chat") dock.current?.querySelector("input")?.focus();
+		else if (returnFocus.current === "preview") expandButton.current?.focus();
+		returnFocus.current = null;
+	}, [expanded]);
+	function collapse(target: "chat" | "preview") {
+		returnFocus.current = target;
+		setExpanded(false);
+	}
+	function navigate(next: OnboardingStageId) {
+		if (next === stage) return;
+		setPublished(false);
+		setExpanded(false);
+		setPhone(false);
+		setStage(next);
+		scrollTop();
+	}
+	const fullLabel = ar ? "صفحة كاملة" : "Full page";
 	return (
-		<div className="ob-shell" data-onboarding-stage={stage} data-onboarding-path={path}>
-			<div className="ob-topbar" data-onboarding-topbar>
+		<div
+			className="ob-shell"
+			data-expanded={expanded}
+			dir={ar ? "rtl" : "ltr"}
+			data-onboarding-stage={stage}
+			data-onboarding-path={path}
+		>
+			<div hidden={expanded} className="ob-topbar" data-onboarding-topbar>
 				<div className="ob-topbar__start">
 					<span className="ob-brand">
 						<SignalBrandMark size={20} />
@@ -190,206 +206,260 @@ export function OnboardingDemo({
 					</span>
 				</div>
 
-				<div className="ob-topbar__center">
-					<Popover open={squadOpen} onOpenChange={setSquadOpen}>
-						<PopoverTrigger
-							render={
-								<button
-									type="button"
-									className="ob-agent-pill"
-									aria-label={`${petraName}, ${common.openSquad}`}
-								/>
-							}
+				<nav className="ob-stages" aria-label={ar ? "مراحل الإعداد" : "Setup stages"}>
+					{ONBOARDING_STAGES.map((item, index) => (
+						<button
+							type="button"
+							key={item.id}
+							aria-current={stage === item.id ? "step" : undefined}
+							aria-label={item[locale].label}
+							onClick={() => navigate(item.id)}
 						>
-							<Squadmate agent="petra" state="running" size={28} locale={locale} />
-							<span>{petraName}</span>
-							<span className="ob-agent-pill__chev">
-								<Icon name="chevron" size={14} />
+							<span aria-hidden="true">
+								<Squadmate
+									agent={item.agent}
+									size={24}
+									state={index < activeIndex ? "done" : index === activeIndex ? activeAgentState : "idle"}
+									locale={locale}
+								/>
 							</span>
-						</PopoverTrigger>
-						<PopoverContent className="ob-squad-popover">
-							<PopoverTitle className="ob-sr-only">{common.activeSquad}</PopoverTitle>
-
-							<section className="ob-squad-section" aria-label={common.running}>
-								<div className="ob-squad-section__head">
-									<h3 className="ob-squad-section__title">
-										{common.running} · {formatOnboardingNumber(runningTasks.length, locale)}
-									</h3>
-									<Button type="button" variant="outline" size="sm" onClick={handleAssignGoal}>
-										<Icon name="plus" size={14} />
-										{common.assignGoal}
-									</Button>
-								</div>
-								<div className="ob-squad-list">
-									{runningTasks.map((task) => (
-										<div key={task.id} className="ob-squad-row">
-											<Squadmate agent={task.agent} state={task.state} size={32} locale={locale} />
-											<div className="ob-squad-row__body">
-												<div className="ob-squad-row__title">{task[locale].title}</div>
-												<div className="ob-squad-row__meta">{task[locale].detail}</div>
-											</div>
-											<Badge tone={task.state === "running" ? "info" : "default"}>
-												{task.state === "running" ? common.statusRunning : common.statusPlanning}
-											</Badge>
-										</div>
-									))}
-								</div>
-							</section>
-
-							<section className="ob-squad-section" aria-label={common.scheduled}>
-								<div className="ob-squad-section__head">
-									<h3 className="ob-squad-section__title">
-										{common.scheduled} · {formatOnboardingNumber(scheduledTasks.length, locale)}
-									</h3>
-								</div>
-								<div className="ob-squad-list">
-									{scheduledTasks.map((task) => (
-										<div key={task.id} className="ob-squad-row">
-											<span className="ob-squad-icon-tile" aria-hidden="true">
-												<Icon name="clock" size={16} />
-											</span>
-											<div className="ob-squad-row__body">
-												<div className="ob-squad-row__title">{task[locale].title}</div>
-												<div className="ob-squad-row__meta">{task[locale].nextRun}</div>
-											</div>
-											<Switch
-												aria-label={task[locale].title}
-												checked={task.enabled}
-												onCheckedChange={(checked) => handleToggleScheduled(task.id, checked)}
-											>
-												<SwitchThumb />
-											</Switch>
-										</div>
-									))}
-								</div>
-							</section>
-						</PopoverContent>
-					</Popover>
-				</div>
-
+							{item[locale].label}
+						</button>
+					))}
+				</nav>
 				<div className="ob-topbar__end">
 					<Badge>{common.demoData}</Badge>
 				</div>
 			</div>
 
-			<main
-				className={`ob-main${isNarrow ? " ob-main--narrow" : ""}${isWorking ? " ob-main--working" : ""}`}
-				aria-label={activeStageMeta[locale].title}
-			>
-				<StageTrack
-					className="ob-stage-track"
-					stages={trackStages}
-					activeStageId={stage}
-					title={activeStageMeta[locale].title}
-					ownerTag={ownerTag}
-					activeState={activeAgentState}
-					locale={locale}
-				/>
-
-				<div ref={contentRef} className={`ob-stage-content${isWorking ? " ob-work-content" : ""}`}>
-					{stage === "idea" ? (
-						<>
-							<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
-							<InterviewStage
-								locale={locale}
-								state={interviewState}
-								onStateChange={setInterviewState}
-								onStartResearch={handleStartResearch}
-							/>
-						</>
-					) : null}
-
-					{stage === "market" ? (
-						<ResearchStage
-							key={path}
-							path={path}
-							locale={locale}
-							phase={researchPhase}
-							onPhaseChange={setResearchPhase}
-							appliedGapIds={appliedGapIds}
-							onToggleGap={handleToggleGap}
-							onContinueToWebsite={() => {
-								setStage("website");
-								scrollTop();
-							}}
-						/>
-					) : null}
-
-					{stage === "website" ? (
-						<WebsiteStage
-							key={path}
-							path={path}
-							locale={locale}
-							appliedGapIds={appliedGapIds}
-							onContinueToMenu={() => {
-								setPublished(false);
-								setStage("menu");
-								scrollTop();
-							}}
-							onBackToResearch={() => {
-								setResearchPhase("result");
-								setStage("market");
-								scrollTop();
-							}}
-							initialBuildStep={initialWebsiteBuildStep}
-							initialDevice={initialWebsiteDevice}
-							initialSelectedSectionId={initialWebsiteWhyId}
-						/>
-					) : null}
-					{stage === "menu" || stage === "launch" ? (
-						published ? (
-							<Card className="ob-launch-card">
-								<div className="ob-launch-card__head">
-									<Squadmate agent="rio" state="done" size={48} locale={locale} />
-									<div>
-										<Badge tone="success">
-											<Icon name="check" size={14} />
-											{activeStageMeta[locale].label}
-										</Badge>
-										<h1 className="ob-page-title">{common.publishedTitle}</h1>
-									</div>
+			<main className="ob-main" aria-label={activeStageMeta[locale].title}>
+				<div className="ob-workspace" data-preview={preview}>
+					{expanded ? (
+						<div className="ob-tools">
+							<Button ref={backButton} variant="outline" size="sm" onClick={() => collapse("preview")}>
+								{ar ? "العودة إلى التقسيم" : "Back to split"}
+							</Button>
+							<Button size="sm" onClick={() => collapse("chat")}>
+								{ar ? "اسأل بترا" : "Ask Petra"}
+							</Button>
+						</div>
+					) : preview ? (
+						<div className="ob-tools">
+							<bdi dir="ltr">
+								{getPathDataset(path).domain}
+								{stage === "menu" ? "/menu" : ""}
+							</bdi>
+							{stage === "menu" ? (
+								<div className="ob-devices">
+									<Button
+										size="sm"
+										variant={phone ? "ghost" : "soft"}
+										aria-pressed={!phone}
+										onClick={() => setPhone(false)}
+									>
+										{ar ? "حاسوب" : "Desktop"}
+									</Button>
+									<Button
+										size="sm"
+										variant={phone ? "soft" : "ghost"}
+										aria-pressed={phone}
+										onClick={() => setPhone(true)}
+									>
+										{ar ? "هاتف" : "Phone"}
+									</Button>
 								</div>
-								<p className="ob-launch-card__body">{common.publishedBody}</p>
-								<Button type="button" variant="solid" size="md" onClick={handleRestart}>
-									{common.restartDemo}
-								</Button>
+							) : null}
+							<Button ref={expandButton} size="sm" variant="outline" onClick={() => setExpanded(true)}>
+								{fullLabel} <span aria-hidden="true">↗</span>
+							</Button>
+						</div>
+					) : null}
+					<div
+						ref={contentRef}
+						className="ob-stage-content ob-work-content"
+						data-phone={phone && !expanded && stage === "menu"}
+					>
+						{stage === "idea" ? (
+							<Card className="ob-brief">
+								<h1 className="ob-page-title">{activeStageMeta[locale].title}</h1>
+								<dl>
+									{[
+										ar ? "المشروع" : "Business",
+										ar ? "الموقع وساعات العمل" : "Location and hours",
+										ar ? "السعر" : "Price range",
+									].map((label, i) => (
+										<div key={label}>
+											<dt>{label}</dt>
+											<dd>
+												{[interviewState.answer1, interviewState.answer2, interviewState.answer3][i] ?? "—"}
+											</dd>
+										</div>
+									))}
+								</dl>
+								<p className="ob-page-sub">
+									{ar
+										? "أجب عن أسئلة بترا لإكمال ملخص مشروعك."
+										: "Answer Petra’s questions to complete your business brief."}
+								</p>
 							</Card>
-						) : (
-							<>
-								<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
-								<MenuKiosk
-									initialConfirmed={stage === "launch"}
-									menu={path}
-									locale={locale}
-									onCheckout={() => {
-										setStage("launch");
-										scrollTop();
-									}}
-									onStartNewOrder={() => {
-										setStage("menu");
-										scrollTop();
-									}}
-									onPublish={() => {
-										setStage("launch");
-										scrollTop();
-										setPublished(true);
-									}}
-								/>
-							</>
-						)
+						) : null}
+						{stage === "market" ? (
+							<ResearchStage
+								key={path}
+								path={path}
+								locale={locale}
+								phase={researchPhase}
+								onPhaseChange={setResearchPhase}
+								appliedGapIds={appliedGapIds}
+								onToggleGap={handleToggleGap}
+								onContinueToWebsite={() => navigate("website")}
+							/>
+						) : null}
+
+						{stage === "website" ? (
+							<WebsiteStage
+								key={path}
+								path={path}
+								locale={locale}
+								appliedGapIds={appliedGapIds}
+								onContinueToMenu={() => navigate("menu")}
+								onBackToResearch={() => {
+									setResearchPhase("result");
+									navigate("market");
+								}}
+								initialBuildStep={initialWebsiteBuildStep}
+								initialDevice={initialWebsiteDevice}
+								initialSelectedSectionId={initialWebsiteWhyId}
+							/>
+						) : null}
+						{stage === "menu" || stage === "launch" ? (
+							published ? (
+								<Card className="ob-launch-card">
+									<div className="ob-launch-card__head">
+										<Squadmate agent="rio" state="done" size={48} locale={locale} />
+										<div>
+											<Badge tone="success">
+												<Icon name="check" size={14} />
+												{activeStageMeta[locale].label}
+											</Badge>
+											<h1 className="ob-page-title">{common.publishedTitle}</h1>
+										</div>
+									</div>
+									<p className="ob-launch-card__body">{common.publishedBody}</p>
+									<Button type="button" variant="solid" size="md" onClick={handleRestart}>
+										{common.restartDemo}
+									</Button>
+								</Card>
+							) : (
+								<>
+									<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
+									<MenuKiosk
+										initialConfirmed={stage === "launch"}
+										menu={path}
+										locale={locale}
+										onCheckout={() => navigate("launch")}
+										onStartNewOrder={() => navigate("menu")}
+										onPublish={() => {
+											scrollTop();
+											setPublished(true);
+										}}
+									/>
+								</>
+							)
+						) : null}
+					</div>
+					{preview && !expanded ? (
+						<button className="ob-expand" type="button" onClick={() => setExpanded(true)}>
+							{ar ? "توسيع المعاينة" : "Expand preview"} ↗
+						</button>
 					) : null}
 				</div>
-				{isWorking ? (
-					<div className="ob-petra-dock">
-						<InterviewStage
-							locale={locale}
-							state={interviewState}
-							onStateChange={setInterviewState}
-							onStartResearch={handleStartResearch}
-							working
-						/>
+				<aside ref={dock} hidden={expanded} className="ob-petra-dock" aria-label={petraName}>
+					<div className="ob-dock-header">
+						<Popover open={squadOpen} onOpenChange={setSquadOpen}>
+							<PopoverTrigger
+								render={
+									<button
+										type="button"
+										className="ob-agent-pill"
+										aria-label={`${helperTitle}, ${common.openSquad}`}
+									/>
+								}
+							>
+								<Squadmate agent="petra" state="running" size={28} locale={locale} />
+								<span>{helperTitle}</span>
+								<span className="ob-agent-pill__chev">
+									<Icon name="chevron" size={14} />
+								</span>
+							</PopoverTrigger>
+							<PopoverContent className="ob-squad-popover">
+								<PopoverTitle className="ob-sr-only">{common.activeSquad}</PopoverTitle>
+
+								<section className="ob-squad-section" aria-label={common.running}>
+									<div className="ob-squad-section__head">
+										<h3 className="ob-squad-section__title">
+											{common.running} ({formatOnboardingNumber(runningTasks.length, locale)})
+										</h3>
+										<Button type="button" variant="outline" size="sm" onClick={handleAssignGoal}>
+											<Icon name="plus" size={14} />
+											{common.assignGoal}
+										</Button>
+									</div>
+									<div className="ob-squad-list">
+										{runningTasks.map((task) => (
+											<div key={task.id} className="ob-squad-row">
+												<Squadmate agent={task.agent} state={task.state} size={32} locale={locale} />
+												<div className="ob-squad-row__body">
+													<div className="ob-squad-row__title">{task[locale].title}</div>
+													<div className="ob-squad-row__meta">{task[locale].detail}</div>
+												</div>
+												<Badge tone={task.state === "running" ? "info" : "default"}>
+													{task.state === "running" ? common.statusRunning : common.statusPlanning}
+												</Badge>
+											</div>
+										))}
+									</div>
+								</section>
+
+								<section className="ob-squad-section" aria-label={common.scheduled}>
+									<div className="ob-squad-section__head">
+										<h3 className="ob-squad-section__title">
+											{common.scheduled} ({formatOnboardingNumber(scheduledTasks.length, locale)})
+										</h3>
+									</div>
+									<div className="ob-squad-list">
+										{scheduledTasks.map((task) => (
+											<div key={task.id} className="ob-squad-row">
+												<span className="ob-squad-icon-tile" aria-hidden="true">
+													<Icon name="clock" size={16} />
+												</span>
+												<div className="ob-squad-row__body">
+													<div className="ob-squad-row__title">{task[locale].title}</div>
+													<div className="ob-squad-row__meta">{task[locale].nextRun}</div>
+												</div>
+												<Switch
+													aria-label={task[locale].title}
+													checked={task.enabled}
+													onCheckedChange={(checked) => handleToggleScheduled(task.id, checked)}
+												>
+													<SwitchThumb />
+												</Switch>
+											</div>
+										))}
+									</div>
+								</section>
+							</PopoverContent>
+						</Popover>
 					</div>
-				) : null}
+
+					<InterviewStage
+						locale={locale}
+						state={interviewState}
+						onStateChange={setInterviewState}
+						onStartResearch={handleStartResearch}
+						working={stage !== "idea"}
+					/>
+				</aside>
 			</main>
 		</div>
 	);
