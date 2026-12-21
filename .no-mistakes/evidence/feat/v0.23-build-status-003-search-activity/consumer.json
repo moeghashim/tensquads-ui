@@ -1,0 +1,30 @@
+{
+  "counts": [
+    "0 sources",
+    "1 source",
+    "41 sources",
+    "٠ مصدر",
+    "مصدر واحد",
+    "مصدران",
+    "٥ مصادر",
+    "٤١ مصدرًا",
+    "١٠٠ مصدر"
+  ],
+  "returningSourcesAndAnimations": [
+    [
+      "Site 8",
+      []
+    ],
+    [
+      "Site 0",
+      []
+    ]
+  ],
+  "messages": [
+    "Found: 9 cafés",
+    "Found: 9 cafés"
+  ],
+  "streamed": [
+    "Found: 657 reviews"
+  ]
+}

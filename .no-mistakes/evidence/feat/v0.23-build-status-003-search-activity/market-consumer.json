@@ -1,0 +1,58 @@
+{
+  "counts": [
+    "0 sources",
+    "1 source",
+    "41 sources",
+    "٠ مصدر",
+    "مصدر واحد",
+    "مصدران",
+    "٥ مصادر",
+    "٤١ مصدرًا",
+    "١٠٠ مصدر"
+  ],
+  "events": [
+    "Found: 9 cafés",
+    "Found: 9 cafés"
+  ],
+  "stream": [
+    {
+      "chips": [],
+      "live": ""
+    },
+    {
+      "chips": [],
+      "live": ""
+    },
+    {
+      "chips": [],
+      "live": ""
+    },
+    {
+      "chips": [
+        "657 reviews"
+      ],
+      "live": "Found: 657 reviews"
+    }
+  ],
+  "visible": [
+    "I",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "list": [
+    "I: Done",
+    "A: Done",
+    "B: Reading",
+    "C: Reading",
+    "D: Reading",
+    "E: Reading",
+    "F: Reading",
+    "G: Reading",
+    "H: Reading"
+  ]
+}
