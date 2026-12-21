@@ -16,6 +16,7 @@ const EMPTY: ReadonlySet<number> = new Set();
 const TRAVEL = "ob-finding-travel";
 const OUT = "ob-finding-out";
 const CHIP = '[data-slot="search-activity-finding"]';
+const ROLLING_FADE = "--motion-rolling-fade-animation";
 const TILE = '.ob-research-stats [data-slot="stat-tile"]';
 
 export interface FindingTravel {
@@ -94,7 +95,9 @@ function startTravel(shell: HTMLElement, index: number, chipIndex: number): Trav
 	shell.append(copy);
 	const origin = copy.getBoundingClientRect();
 	const centre = { x: from.left + from.width / 2, y: from.top + from.height / 2 };
-	const px = (value: number) => `${Math.round(value * 100) / 100}px`;
+	// Client rects include host CSS zoom. Translations use the copy's local CSS pixels.
+	const zoom = copy.currentCSSZoom || 1;
+	const px = (value: number) => `${value / zoom}px`;
 	copy.style.setProperty("--ob-finding-from-x", px(centre.x - origin.width / 2 - origin.left));
 	copy.style.setProperty("--ob-finding-from-y", px(centre.y - origin.height / 2 - origin.top));
 	copy.style.setProperty("--ob-finding-x", px(to.left + to.width / 2 - centre.x));
@@ -189,14 +192,28 @@ export function useFindingTravel(
 		return () => cancelAll(false);
 	}, [live, cancelAll]);
 
+	// RollingDigits keeps its play marker after a value change. Once a number has
+	// landed, a later switch to reduced motion must not start another entrance.
+	useLayoutEffect(() => {
+		const shell = shellRef.current;
+		if (!live || !shell) return;
+		const reduced = prefersReducedMotion() || shell.closest("[data-ts-motion-reduced]");
+		for (const [index, tile] of shell.querySelectorAll<HTMLElement>(TILE).entries()) {
+			if (!statsLanded[index] || held.has(index)) tile.style.removeProperty(ROLLING_FADE);
+			else if (!reduced) tile.style.setProperty(ROLLING_FADE, "none");
+		}
+	}, [held, live, shellRef, statsLanded]);
+
 	useLayoutEffect(() => {
 		const shell = shellRef.current;
 		if (!live || !shell) return;
 		const settle = (event: AnimationEvent) => {
 			if (!(event.target instanceof Element)) return;
-			const tile = event.target.closest(TILE);
+			const tile = event.target.closest<HTMLElement>(TILE);
 			if (!tile) return;
-			if (event.animationName === "ob-stat-edge") {
+			if (event.animationName === "ts-motion-fade" && tile.dataset.landed === "true") {
+				tile.style.setProperty(ROLLING_FADE, "none");
+			} else if (event.animationName === "ob-stat-edge") {
 				tile.removeAttribute("data-stat-edge");
 			} else if (event.animationName === "ob-stat-pop") {
 				const index = Array.from(shell.querySelectorAll(TILE)).indexOf(tile);
