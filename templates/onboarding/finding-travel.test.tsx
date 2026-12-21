@@ -227,6 +227,32 @@ describe("travelling finding (D73)", () => {
 		expect(tile(0)).toHaveAttribute("data-landed", "true");
 	});
 
+	test("external animation cancellation lands only the matching number and removes its copy", async () => {
+		stubMotion();
+		const view = render(<Harness live landed={[false, false]} />);
+		view.rerender(<Harness live landed={[true, true]} />);
+		const copy = copies()[0] as HTMLElement;
+		await act(async () => travelOf(copy, "ob-finding-travel").cancel());
+		expect(copy.isConnected).toBe(false);
+		expect(tile(0)).toHaveTextContent("1");
+		expect(tile(1)).toHaveTextContent("—");
+		expect(copies()).toHaveLength(1);
+	});
+
+	test.each(["resize", "scroll"])("%s lands all travelling numbers and removes the copies", (event) => {
+		stubMotion();
+		const view = render(<Harness live landed={[false, false]} />);
+		view.rerender(<Harness live landed={[true, true]} />);
+		expect(copies()).toHaveLength(2);
+		const target = event === "resize" ? window : screen.getByRole("list");
+		act(() => {
+			target.dispatchEvent(new Event(event));
+		});
+		expect(copies()).toHaveLength(0);
+		expect(tile(0)).toHaveTextContent("1");
+		expect(tile(1)).toHaveTextContent("2");
+	});
+
 	test("a travel cancelled by the end of the live run lands the number and removes the copy", () => {
 		stubMotion();
 		const view = render(<Harness live landed={[false, false, false, false]} />);

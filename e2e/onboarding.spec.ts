@@ -425,6 +425,29 @@ test.describe("onboarding build status rail (D70)", () => {
 		await openOnboarding(page);
 		await answerInterview(page);
 		await pauseClock(page);
+		const readCopies = await page.evaluateHandle(() => {
+			const records: unknown[] = [];
+			const observer = new MutationObserver((mutations) => {
+				for (const mutation of mutations) {
+					for (const node of mutation.addedNodes) {
+						if (!(node instanceof HTMLElement && node.matches(".ob-finding-copy"))) continue;
+						const tile = document.querySelector('.ob-research [data-slot="stat-tile"]');
+						records.push({
+							hidden: node.getAttribute("aria-hidden"),
+							inert: node.inert,
+							slot: node.getAttribute("data-slot"),
+							landed: tile?.getAttribute("data-landed"),
+							fits: document.documentElement.scrollWidth <= window.innerWidth,
+						});
+					}
+				}
+			});
+			observer.observe(document.body, { childList: true, subtree: true });
+			return () => {
+				observer.disconnect();
+				return records;
+			};
+		});
 		await page.getByRole("button", { name: "Start market research" }).click();
 		const chips = rail(page).locator('[data-slot="search-activity-finding"]');
 		const tile = page.locator('.ob-research [data-slot="stat-tile"]').first();
@@ -432,19 +455,11 @@ test.describe("onboarding build status rail (D70)", () => {
 		await expect(tile).toHaveAttribute("data-landed", "false");
 		for (let step = 0; step < 60 && (await chips.count()) === 0; step += 1) await page.clock.runFor(100);
 		await expect(chips.first()).toBeVisible();
-		// The copy is decoration: hidden from assistive technology, inert, and no horizontal scroll.
-		const travel = await page.evaluate(() => ({
-			copies: [...document.querySelectorAll(".ob-finding-copy")].map((copy) => ({
-				hidden: copy.getAttribute("aria-hidden"),
-				inert: copy.hasAttribute("inert"),
-				slot: copy.getAttribute("data-slot"),
-			})),
-			fits: document.documentElement.scrollWidth <= window.innerWidth,
-		}));
-		expect(travel.fits).toBe(true);
-		for (const copy of travel.copies) expect(copy).toEqual({ hidden: "true", inert: true, slot: null });
 		await expect(tile).toHaveAttribute("data-landed", "true");
 		await expect(copies).toHaveCount(0);
+		expect(await readCopies.evaluate((read) => read())).toEqual([
+			{ hidden: "true", inert: true, slot: null, landed: "false", fits: true },
+		]);
 		await expect(page.locator('.ob-research [data-landed="true"]')).toHaveCount(1);
 	});
 

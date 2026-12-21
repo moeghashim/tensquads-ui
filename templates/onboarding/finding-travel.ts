@@ -188,24 +188,33 @@ export function useFindingTravel(
 			travels.current.set(index, travel);
 			copies.current.add(travel.copy);
 			const { copy, animation } = travel;
+			const land = (completed: boolean) => {
+				if (travels.current.get(index) !== travel) return;
+				travels.current.delete(index);
+				setHeld((current) => remove(current, [index]));
+				setArrived((current) => add(current, [index]));
+				const done = () => {
+					copy.remove();
+					copies.current.delete(copy);
+				};
+				const out = completed && cssAnimation(copy, OUT);
+				if (out) out.finished.then(done, done);
+				else done();
+			};
 			animation.finished.then(
-				() => {
-					if (travels.current.get(index) !== travel) return;
-					travels.current.delete(index);
-					setHeld((current) => remove(current, [index]));
-					setArrived((current) => add(current, [index]));
-					const done = () => {
-						copy.remove();
-						copies.current.delete(copy);
-					};
-					const out = cssAnimation(copy, OUT);
-					if (out) out.finished.then(done, done);
-					else done();
-				},
-				() => {},
+				() => land(true),
+				() => land(false),
 			);
 		}
 		if (failed.length) setHeld((current) => remove(current, failed));
+		if (!shell || !travels.current.size) return;
+		const cancel = () => cancelAll.current();
+		window.addEventListener("resize", cancel);
+		shell.addEventListener("scroll", cancel, true);
+		return () => {
+			window.removeEventListener("resize", cancel);
+			shell.removeEventListener("scroll", cancel, true);
+		};
 	}, [held, shellRef, statsLanded]);
 
 	return { held: live ? held : EMPTY, arrived: live ? arrived : EMPTY };
