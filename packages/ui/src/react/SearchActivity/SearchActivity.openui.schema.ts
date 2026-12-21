@@ -11,16 +11,26 @@ const searchActivityFindingSchema = z.object({
 	label: z.string().min(1).describe("Short finding, such as 657 reviews"),
 });
 
+function uniqueIds(items: readonly { id: string }[]) {
+	return new Set(items.map((item) => item.id)).size === items.length;
+}
+
 export const searchActivityPropsSchema = z.object({
 	state: z.enum(["searching", "done"]).describe("searching while the web search runs, done when it has ended"),
 	sources: z
 		.array(searchActivitySourceSchema)
 		.min(1)
+		.refine(uniqueIds, { message: "Source IDs must be unique" })
 		.describe("Sources of the search; the first eight are drawn round the hub"),
 	query: z.string().nullable().optional().describe("The search that runs now"),
 	sourceCount: z.number().int().nonnegative().nullable().optional().describe("Sources read so far"),
 	status: z.string().nullable().optional().describe("One status sentence, such as Reading · Reviews"),
-	findings: z.array(searchActivityFindingSchema).nullable().optional().describe("Findings so far, one chip each"),
+	findings: z
+		.array(searchActivityFindingSchema)
+		.refine(uniqueIds, { message: "Finding IDs must be unique" })
+		.nullable()
+		.optional()
+		.describe("Findings so far, one chip each"),
 });
 
 export const SearchActivityOpenUISpec = {

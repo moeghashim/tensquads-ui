@@ -1,6 +1,18 @@
 import { expect, test } from "@playwright/test";
 import { openPreview } from "./helpers/preview";
 
+function packetTiming(scene: Element) {
+	const running = scene.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running");
+	const timings = (name: string) =>
+		running
+			.filter((animation) => animation instanceof CSSAnimation && animation.animationName === name)
+			.map((animation) => {
+				const { duration, delay, iterations } = animation.effect?.getTiming() ?? {};
+				return { duration, delay, loops: iterations === Number.POSITIVE_INFINITY };
+			});
+	return { packets: timings("ts-search-activity-packet"), beats: timings("ts-search-activity-beat") };
+}
+
 test("SearchActivity steps through a host-driven search and announces findings once", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/SearchActivity");
 
@@ -8,6 +20,8 @@ test("SearchActivity steps through a host-driven search and announces findings o
 	const scene = demo.locator('[data-slot="search-activity"]');
 	await expect(scene).toHaveAttribute("data-state", "searching");
 	await expect(scene.locator('[data-slot="search-activity-field"]')).toHaveAttribute("aria-hidden", "true");
+
+	expect(await scene.evaluate(packetTiming)).toEqual({ packets: [], beats: [] });
 
 	const live = scene.getByRole("status");
 	await expect(live).toHaveText("");
@@ -31,7 +45,15 @@ test("SearchActivity steps through a host-driven search and announces findings o
 	await expect(maps).toHaveAttribute("data-state", "reading");
 	await expect(maps).toHaveAttribute("data-from", "queued");
 
-	for (let step = 0; step < 4; step++) await next.click();
+	await next.click();
+	const pair = [
+		{ duration: 1000, delay: 100, loops: true },
+		{ duration: 1000, delay: 600, loops: true },
+	];
+	const expected = [...pair, ...pair];
+	expect(await scene.evaluate(packetTiming)).toEqual({ packets: expected, beats: expected });
+
+	for (let step = 0; step < 3; step++) await next.click();
 	await expect(maps).toHaveAttribute("data-state", "done");
 	await expect(scene.locator('[data-slot="search-activity-count"]')).toContainText("5 sources");
 	await expect(live).toHaveText("");
@@ -60,7 +82,7 @@ test("SearchActivity loops the reading state while it searches", async ({ page }
 		.locator('[data-slot="search-activity"]');
 	await expect(searching).toHaveAttribute("data-reading", "");
 	for (const part of [
-		".ts-search-activity__hub",
+		".ts-search-activity__beat",
 		".ts-search-activity__live-dot",
 		".ts-search-activity__packet",
 		'[data-slot="search-activity-pill"][data-state="reading"] .ts-search-activity__pulse',

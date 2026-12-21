@@ -162,7 +162,6 @@
 	}
 
 	.ts-search-activity__packet {
-		display: none;
 		fill: none;
 		stroke: var(--ts-info-solid);
 		stroke-width: 5.2;
@@ -172,12 +171,17 @@
 		opacity: 0;
 	}
 
-	[data-slot="search-activity"][data-state="searching"] .ts-search-activity__packet {
-		display: inline;
+	.ts-search-activity__packet,
+	.ts-search-activity__beat {
 		animation: ts-search-activity-packet 1s var(--ts-ease-move) 100ms infinite;
 	}
 
-	[data-slot="search-activity"][data-state="searching"] .ts-search-activity__packet[data-order="second"] {
+	.ts-search-activity__beat {
+		animation-name: ts-search-activity-beat;
+	}
+
+	.ts-search-activity__packet[data-order="second"],
+	.ts-search-activity__beat[data-order="second"] {
 		animation-delay: 600ms;
 	}
 
@@ -197,6 +201,7 @@
 		animation: ts-search-activity-flash 600ms var(--ts-ease-basic) calc(750ms + var(--search-activity-reach, 0) * 500ms);
 	}
 
+	.ts-search-activity__beat,
 	.ts-search-activity__hub {
 		position: absolute;
 		inset-block-start: 50%;
@@ -210,10 +215,6 @@
 		border-radius: var(--ts-radius-full);
 		background: var(--ts-primary-solid);
 		color: var(--ts-text-inverse);
-	}
-
-	[data-slot="search-activity"][data-reading] .ts-search-activity__hub {
-		animation: ts-search-activity-beat 500ms var(--ts-ease-move) infinite;
 	}
 
 	.ts-search-activity__pill {
@@ -482,8 +483,8 @@
 	}
 
 	@keyframes ts-search-activity-beat {
-		0%, 70%, 100% { scale: 1; }
-		85% { scale: 1.1; }
+		0%, 37.5%, 52.5%, 100% { scale: 1; }
+		45% { scale: 1.1; }
 	}
 
 	@keyframes ts-search-activity-pulse {
@@ -513,7 +514,7 @@
 	}
 
 	[data-ts-motion-reduced] .ts-search-activity__query-text[data-typing],
-	[data-ts-motion-reduced] .ts-search-activity__hub,
+	[data-ts-motion-reduced] .ts-search-activity__beat,
 	[data-ts-motion-reduced] .ts-search-activity__pulse,
 	[data-ts-motion-reduced] .ts-search-activity__live-dot,
 	[data-ts-motion-reduced] .ts-search-activity__dot[data-play],
@@ -537,7 +538,7 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.ts-search-activity__query-text[data-typing],
-		.ts-search-activity__hub,
+		.ts-search-activity__beat,
 		.ts-search-activity__pulse,
 		.ts-search-activity__live-dot,
 		.ts-search-activity__dot[data-play],

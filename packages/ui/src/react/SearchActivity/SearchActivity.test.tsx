@@ -4,6 +4,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { SearchActivity, type SearchActivityFinding, type SearchActivitySource } from "./SearchActivity.js";
+import { searchActivityPropsSchema } from "./SearchActivity.openui.schema.js";
 
 declare global {
 	var __UI_SDK_STRICT__: boolean | undefined;
@@ -138,6 +139,38 @@ describe("SearchActivity", () => {
 		expect(container.querySelectorAll(".ts-search-activity__line")).toHaveLength(8);
 		expect(screen.queryByText("Source 9", { selector: ".ts-search-activity__pill-label" })).toBeNull();
 		expect(within(screen.getByRole("list", { name: "Sources" })).getAllByRole("listitem")).toHaveLength(10);
+	});
+
+	it("keeps the hub still when only the ninth source reads", () => {
+		const ninth = { id: "extra", label: "Extra", state: "reading" } as const;
+		const { container, rerender } = render(<SearchActivity state="searching" sources={[...WAITING, ninth]} />);
+		expect(root(container)).not.toHaveAttribute("data-reading");
+		expect(container.querySelectorAll(".ts-search-activity__beat")).toHaveLength(0);
+		rerender(<SearchActivity state="searching" sources={[ninth, ...WAITING]} />);
+		expect(root(container)).toHaveAttribute("data-reading", "");
+		expect(container.querySelectorAll(".ts-search-activity__beat")).toHaveLength(2);
+		rerender(<SearchActivity state="done" sources={[ninth, ...WAITING]} />);
+		expect(root(container)).not.toHaveAttribute("data-reading");
+		expect(container.querySelectorAll(".ts-search-activity__beat, .ts-search-activity__packet")).toHaveLength(0);
+	});
+
+	it("rejects conflicting source IDs in OpenUI and renders one source in React", () => {
+		const duplicates = [...WAITING, ...READING];
+		expect(searchActivityPropsSchema.safeParse({ state: "searching", sources: duplicates }).success).toBe(false);
+		const { container, rerender } = render(<SearchActivity state="searching" sources={duplicates} />);
+		expect(pill(container, "Maps")).toHaveAttribute("data-state", "reading");
+		expect(screen.getAllByRole("listitem")).toHaveLength(8);
+		rerender(<SearchActivity state="searching" sources={READ} />);
+		expect(pill(container, "Maps")).toHaveAttribute("data-from", "reading");
+	});
+
+	it("rejects duplicate finding IDs in OpenUI and announces a repeated finding once in React", () => {
+		const props = { state: "searching", sources: READ, findings: [CAFES, CAFES] } as const;
+		expect(searchActivityPropsSchema.safeParse(props).success).toBe(false);
+		const { rerender } = render(<SearchActivity state="searching" sources={READ} />);
+		rerender(<SearchActivity {...props} />);
+		expect(screen.getByRole("status")).toHaveTextContent(/^Found: 9 cafés$/);
+		expect(within(screen.getByRole("list", { name: "Found so far" })).getAllByRole("listitem")).toHaveLength(1);
 	});
 
 	it("plays a transition only for a change seen after mount", () => {

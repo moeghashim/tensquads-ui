@@ -341,22 +341,30 @@ function SourceCount({ count, locale, labels }: { count: number; locale: Locale;
 	);
 }
 
+function byId<T extends { id: string }>(items: readonly T[]) {
+	return Array.from(new Map(items.map((item) => [item.id, item])).values());
+}
+
 export function SearchActivity({
 	state,
 	query,
-	sources,
+	sources: sourceItems,
 	sourceCount,
 	status,
-	findings = [],
+	findings: findingItems = [],
 	locale = "en",
 	labels: labelOverrides,
 	className,
 	...props
 }: SearchActivityProps) {
+	const sources = byId(sourceItems);
+	const findings = byId(findingItems);
 	const labels: SearchActivityLabels = { ...DEFAULT_LABELS[locale], ...labelOverrides };
 	const statusText = status ?? (state === "done" ? labels.done : labels.searching);
 	const memory = useMotionMemory(sources, findings, query, statusText);
 	const drawn = sources.slice(0, SEARCH_ACTIVITY_MAX_SOURCES);
+	const packetOrders = (source: SearchActivitySource) =>
+		state === "searching" && source.state === "reading" ? ["first", "second"] : [];
 	const count = sourceCount ?? sources.filter((source) => source.state === "done").length;
 	const stateWord = { queued: labels.queued, reading: labels.reading, done: labels.sourceDone };
 	const hubX = percent(FIELD.hubX, FIELD.width);
@@ -366,7 +374,7 @@ export function SearchActivity({
 		<SearchActivityRoot
 			{...props}
 			state={state}
-			sources={sources}
+			sources={drawn}
 			findings={findings}
 			locale={locale}
 			labels={labels}
@@ -419,20 +427,18 @@ export function SearchActivity({
 											y2={y2}
 											pathLength={1}
 										/>
-										{source.state === "reading"
-											? (["first", "second"] as const).map((order) => (
-													<line
-														key={order}
-														className="ts-search-activity__packet"
-														data-order={order}
-														x1={hubX}
-														y1={hubY}
-														x2={x2}
-														y2={y2}
-														pathLength={1}
-													/>
-												))
-											: null}
+										{packetOrders(source).map((order) => (
+											<line
+												key={order}
+												className="ts-search-activity__packet"
+												data-order={order}
+												x1={hubX}
+												y1={hubY}
+												x2={x2}
+												y2={y2}
+												pathLength={1}
+											/>
+										))}
 									</g>
 								);
 							})}
@@ -454,6 +460,11 @@ export function SearchActivity({
 								/>
 							);
 						})}
+						{drawn.flatMap((source) =>
+							packetOrders(source).map((order) => (
+								<span key={`${source.id}-${order}`} className="ts-search-activity__beat" data-order={order} />
+							)),
+						)}
 						<span className="ts-search-activity__hub" data-slot="search-activity-hub">
 							<SearchIcon />
 						</span>

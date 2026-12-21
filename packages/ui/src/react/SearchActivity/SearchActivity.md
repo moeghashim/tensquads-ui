@@ -13,7 +13,7 @@
 | `locale` | `"en" \| "ar"` | Locale for the built-in words, the plural forms and the digits (`en-US` or `ar-EG-u-nu-arab`). Defaults to `"en"`. |
 | `labels` | `Partial<SearchActivityLabels>` | Replaces built-in words. See [Labels](#labels). |
 
-Standard `div` props, such as `className`, `id` and `aria-label`, go to the root. Keep each `id` stable: it tracks state changes and React list items.
+Standard `div` props, such as `className`, `id` and `aria-label`, go to the root. Keep each `id` stable. IDs must be unique within the source list and within the findings list.
 
 ```tsx
 import { SearchActivity } from "@tensquads/ui/react";
@@ -44,7 +44,7 @@ import { SearchActivity } from "@tensquads/ui/react";
 | State | What shows |
 | --- | --- |
 | Waiting | `state="searching"`, no `query`, every source `queued`. The pills are quiet and no line is drawn. |
-| Searching | A `reading` source has info colours, a pulsing dot, a line from the hub, and dots that travel to the hub. The hub beats. A `done` source has success colours, a drawn tick and a quiet grey line. |
+| Searching | A `reading` source has info colours, a pulsing dot, a line from the hub, and dots that travel to the hub. The hub beats as each dot from a drawn source arrives. A `done` source has success colours, a drawn tick and a quiet grey line. |
 | Done | `state="done"`. Nothing loops: no pulsing dot, no travelling dots, no beat. The live dot is steady in the success colour. |
 
 ## Event-driven rule
@@ -103,7 +103,7 @@ Pills use `inset-inline-start`, so their places mirror in RTL. The lines, rings 
 | Line from the hub to a source | 0.35 s, `--ts-ease-enter` |
 | Source to reading or done | 0.18 s and 0.22 s fades |
 | Travelling dots (two for each reading source) | 0.45 s each in a 1 s loop, `--ts-ease-move` |
-| Hub beat while a source is reading | 0.5 s loop |
+| Hub beat for each travelling dot | Same 1 s loop and delay as the dot (0.1 s or 0.6 s), `--ts-ease-move`. The hub reaches 1.1 times its size at 45% of the loop. |
 | Tick on done | 0.32 s, `--ts-ease-enter` |
 | Count | `RollingNumber` digits, `--ts-ease-move` |
 | Finding chip | 0.32 s, `--ts-ease-pop` |
