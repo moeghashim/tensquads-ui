@@ -162,6 +162,7 @@ export function OnboardingDemo({
 		[stage],
 	);
 
+	const workTitle = published ? common.publishedTitle : activeStageMeta[locale].title;
 	const activeAgentState: AgentState = useMemo(() => {
 		if (stage === "idea") return interviewState.answer3 ? "running" : "planning";
 		if (stage === "market") return researchPhase === "live" ? "running" : "planning";
@@ -410,7 +411,7 @@ export function OnboardingDemo({
 				</div>
 			</header>
 
-			<main className="ob-main" aria-label={activeStageMeta[locale].title}>
+			<main className="ob-main" aria-label={workTitle}>
 				<Drawer open={statusOpen} onOpenChange={setStatusOpen}>
 					<DrawerTrigger
 						render={<button type="button" className="ob-status-strip" hidden={expanded} />}
@@ -491,7 +492,7 @@ export function OnboardingDemo({
 						{stage === "idea" ? (
 							<div className="ob-idea">
 								<div className="ob-idea__head">
-									<h1 className="ob-page-title">{activeStageMeta[locale].title}</h1>
+									<h1 className="ob-page-title">{workTitle}</h1>
 									{squad}
 								</div>
 								<InterviewStage
@@ -543,7 +544,7 @@ export function OnboardingDemo({
 												<Icon name="check" size={14} />
 												{activeStageMeta[locale].label}
 											</Badge>
-											<h1 className="ob-page-title">{common.publishedTitle}</h1>
+											<h1 className="ob-page-title">{workTitle}</h1>
 										</div>
 									</div>
 									<p className="ob-launch-card__body">{common.publishedBody}</p>
@@ -553,7 +554,7 @@ export function OnboardingDemo({
 								</Card>
 							) : (
 								<>
-									<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
+									<h1 className="ob-sr-only">{workTitle}</h1>
 									<MenuKiosk
 										initialConfirmed={stage === "launch"}
 										menu={path}

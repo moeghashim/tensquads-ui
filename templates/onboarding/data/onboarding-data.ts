@@ -113,9 +113,8 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		viewCompletedResearch: "View completed research",
 		restartDemo: "Start over",
 		backToResearch: "Back to research",
-		publishedTitle: "Your store is ready to launch",
-		publishedBody:
-			"Petra, Machu, Angkor, Alexandria, and Rio finished your demo launch kit. Start over to try another path.",
+		publishedTitle: "Your store is live",
+		publishedBody: "Rio published your demo store. Start over to try another path.",
 		statusRunning: "Running",
 		statusPlanning: "Planning",
 		statusLoading: "Loading",
@@ -145,9 +144,8 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		viewCompletedResearch: "عرض نتائج البحث المكتملة",
 		restartDemo: "ابدأ من جديد",
 		backToResearch: "العودة إلى البحث",
-		publishedTitle: "متجرك جاهز للإطلاق",
-		publishedBody:
-			"أكملت بترا وماتشو وأنغكور والإسكندرية وريو حزمة الإطلاق التجريبية. ابدأ من جديد لتجربة مسار آخر.",
+		publishedTitle: "متجرك متاح الآن",
+		publishedBody: "نشر ريو متجرك التجريبي. ابدأ من جديد لتجربة مسار آخر.",
 		statusRunning: "قيد العمل",
 		statusPlanning: "تخطيط",
 		statusLoading: "جاري التحميل",

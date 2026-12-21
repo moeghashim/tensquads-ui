@@ -896,10 +896,24 @@ describe("OnboardingDemo build status rail", () => {
 		expect(within(now()).getByText("Machu finished the market check")).toBeInTheDocument();
 	});
 
+	test.each([
+		["en", "Ready to launch", "Publish store with Petra", "Your store is live", "Rio published your demo store."],
+		["ar", "جاهز للإطلاق", "انشر المتجر مع بترا", "متجرك متاح الآن", "نشر ريو متجرك التجريبي."],
+	] as const)("Publish updates the Launch heading and main landmark in %s", (locale, ready, publish, live, body) => {
+		render(<OnboardingDemo initialStage="launch" locale={locale} />);
+		const main = screen.getByRole("main", { name: ready });
+		expect(within(main).getByRole("heading", { level: 1, name: ready })).toBeInTheDocument();
+		fireEvent.click(within(main).getByRole("button", { name: publish }));
+		expect(main).toHaveAccessibleName(live);
+		expect(within(main).getByRole("heading", { level: 1, name: live })).toBeVisible();
+		expect(main).toHaveTextContent(body);
+	});
+
 	test("Start over clears the brief, the findings and the conversation", () => {
 		render(<OnboardingDemo initialStage="launch" />);
 		fireEvent.click(screen.getByRole("button", { name: "What happens after launch?" }));
 		fireEvent.click(screen.getByRole("button", { name: "Publish store with Petra" }));
+		expect(screen.getByRole("heading", { level: 1, name: "Your store is live" })).toBeVisible();
 		expect(within(now()).getByText("Rio published your store")).toBeInTheDocument();
 		expect(screen.getByRole("log").textContent?.endsWith(PETRA_BAR_COPY.en.intro.published)).toBe(true);
 		fireEvent.click(screen.getByRole("button", { name: "Start over" }));
