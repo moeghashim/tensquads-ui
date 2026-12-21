@@ -20,7 +20,7 @@ import {
 	ONBOARDING_STAGES,
 	type OnboardingStageId,
 } from "./data/onboarding-data";
-import { interviewAnswers, type InterviewState } from "./InterviewStage";
+import { type InterviewState, interviewAnswers } from "./InterviewStage";
 import { formatOnboardingNumber } from "./onboarding-logic";
 
 export interface BuildRailInput {

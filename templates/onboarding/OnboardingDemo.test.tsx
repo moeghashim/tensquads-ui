@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { buildRailModel } from "./BuildRail.js";
 import {
 	BUILD_TICKS,
 	buildDelay,
@@ -13,7 +14,6 @@ import {
 	researchDelay,
 	researchSnapshot,
 } from "./build-progress.js";
-import { buildRailModel } from "./BuildRail.js";
 import { getMenu } from "./data/menus.js";
 import {
 	COMMON_COPY,
