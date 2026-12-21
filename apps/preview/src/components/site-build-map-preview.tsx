@@ -58,6 +58,9 @@ const COPY = {
 		building: "Building",
 		done: "Done",
 		fixture: "OpenUI fixture",
+		narrow: "Narrow container",
+		longAddress: "sara-cafe-and-bakery-midtown.tensquads.site",
+		longLabel: "Order, checkout, tips and pickup numbers",
 	},
 	ar: {
 		address: "sara-cafe.tensquads.site",
@@ -72,6 +75,9 @@ const COPY = {
 		building: "قيد البناء",
 		done: "مكتمل",
 		fixture: "عينة OpenUI",
+		narrow: "حاوية ضيقة",
+		longAddress: "sara-cafe-and-bakery-midtown.tensquads.site",
+		longLabel: "الطلب والدفع والإكرامية وأرقام الاستلام وخيارات التوصيل",
 	},
 } as const;
 
@@ -193,6 +199,29 @@ export function SiteBuildMapPreview({ locale, stream }: { locale: Locale; stream
 						/>
 					</figure>
 				))}
+				<figure
+					style={{
+						margin: 0,
+						display: "grid",
+						gap: "var(--ts-space-2)",
+						inlineSize: "14.5rem",
+						maxInlineSize: "100%",
+					}}
+				>
+					<figcaption style={{ color: "var(--ts-text-secondary)", fontSize: "var(--ts-text-xs-font-size)" }}>
+						{copy.narrow}
+					</figcaption>
+					<SiteBuildMap
+						address={copy.longAddress}
+						status={statusAt(sections, 4, copy.ready)}
+						sections={sectionsAt(sections, 4).map((section) =>
+							section.id === "orders"
+								? { ...section, label: copy.longLabel, shortLabel: copy.longLabel }
+								: section,
+						)}
+						locale={locale}
+					/>
+				</figure>
 			</section>
 
 			<section className="component-list" aria-label={copy.fixture}>

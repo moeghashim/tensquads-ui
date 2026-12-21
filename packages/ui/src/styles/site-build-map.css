@@ -52,8 +52,8 @@
 		background: var(--ts-surface-secondary);
 		color: var(--ts-text-secondary);
 		font-family: var(--ts-font-mono);
-		font-size: var(--ts-text-2xs-font-size);
-		line-height: var(--ts-text-2xs-line-height);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -71,7 +71,7 @@
 	.ts-sbm__page-in {
 		inline-size: 100%;
 		max-inline-size: 300px;
-		min-inline-size: 260px;
+		min-inline-size: 0;
 		display: flex;
 		flex-direction: column;
 		gap: var(--ts-space-1-5);
@@ -99,8 +99,8 @@
 	}
 
 	.ts-sbm__slot-label {
-		font-size: var(--ts-text-2xs-font-size);
-		line-height: var(--ts-text-2xs-line-height);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 		font-weight: 500;
 		color: var(--ts-text-tertiary);
 		white-space: nowrap;
@@ -305,14 +305,22 @@
 		border-radius: var(--ts-radius-full);
 		background: var(--ts-surface);
 		color: var(--ts-text-secondary);
-		font-size: var(--ts-text-2xs-font-size);
-		line-height: var(--ts-text-2xs-line-height);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
 		font-weight: 500;
 		white-space: nowrap;
+		max-inline-size: 100%;
+		min-inline-size: 0;
 		transition:
 			border-color 0.2s var(--ts-ease-basic),
 			background-color 0.2s var(--ts-ease-basic),
 			color 0.2s var(--ts-ease-basic);
+	}
+
+	.ts-sbm__chip-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		min-inline-size: 0;
 	}
 
 	.ts-sbm__chip-icon {

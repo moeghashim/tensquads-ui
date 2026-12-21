@@ -41,7 +41,7 @@ import { SiteBuildMap } from "@tensquads/ui/react";
 | `building` | Info outline. The label fades out. The parts drop in as placeholders one after the other while a light moves across the slot, then each part takes its final colour. | Info colours with a pulsing dot. |
 | `done` | Quiet solid outline. The parts show their final colours. | Success colours with a drawn tick. |
 
-The navigation row builds with the first section. The part layouts are fixed drawings: `hero` has two headline bars, a button and an image block; `grid` has a title bar and four tiles; `row` has an icon block, two lines and a button; `map` has a map block, two lines and a pill. The page map is 300 px wide at most and 260 px wide at least. Slot heights stay the same (hero 54 px, grid 42 px, row and map 28 px); the part boxes scale with the width.
+The navigation row builds with the first section. The part layouts are fixed drawings: `hero` has two headline bars, a button and an image block; `grid` has a title bar and four tiles; `row` has an icon block, two lines and a button; `map` has a map block, two lines and a pill. The page map is 300 px wide at most and follows its container below that, so nothing is cut in a narrow chat message. Slot heights stay the same (hero 54 px, grid 42 px, row and map 28 px); the part boxes scale with the width.
 
 ## Section limit
 

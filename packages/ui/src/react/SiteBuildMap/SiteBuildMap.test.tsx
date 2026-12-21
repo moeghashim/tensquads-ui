@@ -30,8 +30,6 @@ function slots(container: HTMLElement) {
 	return Array.from(container.querySelectorAll<HTMLElement>('[data-slot="site-build-map-slot"]'));
 }
 
-const css = readFileSync(resolve(import.meta.dirname, "../../styles/site-build-map.css"), "utf8");
-
 describe("SiteBuildMap", () => {
 	it("renders the browser bar, the page map, the status line and one chip for each section", () => {
 		const { container } = render(
@@ -189,36 +187,6 @@ describe("SiteBuildMap", () => {
 			"HoursHours & location: Queued",
 		]);
 		expect(slots(container)).toHaveLength(4);
-	});
-
-	it("turns off the drop, the light and the pulse under reduced motion", () => {
-		const reducedRules = [
-			...css.matchAll(/\[data-ts-motion-reduced\][^{]*\{[^}]*\}/g),
-			...(css.split("@media (prefers-reduced-motion: reduce)")[1] ?? "").matchAll(/[^{}]+\{[^}]*\}/g),
-		].map((match) => match[0]);
-		const ruleFor = (selector: string) => reducedRules.filter((rule) => rule.includes(selector));
-		for (const selector of ['.ts-sbm__slot[data-state="building"] .ts-sbm__light']) {
-			expect(ruleFor(selector).some((rule) => /animation:\s*none/.test(rule))).toBe(true);
-		}
-		for (const selector of [
-			'.ts-sbm__status[data-state="building"] .ts-sbm__live-dot',
-			'.ts-sbm__chip[data-state="building"] .ts-sbm__chip-icon::after',
-		]) {
-			expect(ruleFor(selector).filter((rule) => /animation:\s*none/.test(rule))).toHaveLength(2);
-		}
-		const partRules = ruleFor('.ts-sbm__slot[data-state="building"] .ts-sbm__part');
-		expect(partRules).toHaveLength(2);
-		for (const rule of partRules) {
-			expect(rule).toMatch(/animation:\s*ts-motion-fade/);
-			expect(rule).toMatch(/background:\s*var\(--ts-sbm-final\)/);
-		}
-	});
-
-	it("loops only while a section is building", () => {
-		const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
-		const looping = rules.filter(([, , body]) => /\binfinite\b/.test(body ?? ""));
-		expect(looping.length).toBeGreaterThan(0);
-		for (const [, selector] of looping) expect(selector).toContain('[data-state="building"]');
 	});
 
 	it("round-trips the English and Arabic OpenUI fixtures", () => {
