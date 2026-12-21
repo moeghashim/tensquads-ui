@@ -71,7 +71,7 @@ ubuntu_uri() {
 	esac
 }
 
-# Classify every file first, so that a failure leaves /etc/apt unchanged.
+# Check for mixed files and missing Ubuntu sources before renaming any files.
 kept=""
 turn_off=""
 for file in "$apt_dir/sources.list" "$apt_dir"/sources.list.d/*.list "$apt_dir"/sources.list.d/*.sources; do
