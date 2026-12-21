@@ -140,29 +140,35 @@ export function useFindingTravel(
 
 	const arrive = useCallback(
 		(indices: number[]) => {
-			const tiles = shellRef.current?.querySelectorAll(TILE);
-			for (const index of indices) tiles?.[index]?.setAttribute("data-stat-edge", "");
+			const shell = shellRef.current;
+			if (!shell || prefersReducedMotion() || shell.closest("[data-ts-motion-reduced]")) return;
+			const tiles = shell.querySelectorAll(TILE);
+			for (const index of indices) tiles[index]?.setAttribute("data-stat-edge", "");
 			setArrived((current) => add(current, indices));
 		},
 		[shellRef],
 	);
 
-	const cancelAll = useCallback((leaving = false) => {
+	const cancelAll = useCallback((animateArrival = true) => {
 		const cancelled = [...travels.current.keys()];
 		for (const travel of travels.current.values()) travel.animation.cancel();
 		for (const copy of copies.current) copy.remove();
 		travels.current.clear();
 		copies.current.clear();
 		setHeld(EMPTY);
-		if (leaving) setArrived(EMPTY);
-		else if (cancelled.length) arrive(cancelled);
-	}, [arrive]);
+		if (animateArrival) {
+			if (cancelled.length) arrive(cancelled);
+		} else {
+			setArrived(EMPTY);
+			for (const tile of shellRef.current?.querySelectorAll(TILE) ?? []) tile.removeAttribute("data-stat-edge");
+		}
+	}, [arrive, shellRef]);
 
 	// Read the motion preference after hydration, and stop every travel when it changes.
 	useEffect(() => {
 		const read = () => {
 			const allowed = canAnimate();
-			if (!allowed) cancelAll();
+			if (!allowed) cancelAll(false);
 			setMotion(allowed);
 		};
 		read();
@@ -180,7 +186,7 @@ export function useFindingTravel(
 	// number at once and removes the copies.
 	useEffect(() => {
 		if (!live) return;
-		return () => cancelAll(true);
+		return () => cancelAll(false);
 	}, [live, cancelAll]);
 
 	useLayoutEffect(() => {
@@ -192,7 +198,7 @@ export function useFindingTravel(
 			if (!tile) return;
 			if (event.animationName === "ob-stat-edge") {
 				tile.removeAttribute("data-stat-edge");
-			} else if (event.animationName === "ob-stat-pop" || event.animationName === "ob-fade") {
+			} else if (event.animationName === "ob-stat-pop") {
 				const index = Array.from(shell.querySelectorAll(TILE)).indexOf(tile);
 				setArrived((current) => remove(current, [index]));
 			}

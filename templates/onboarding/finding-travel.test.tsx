@@ -202,8 +202,9 @@ describe("travelling finding (D73)", () => {
 				document.documentElement.setAttribute("data-ts-motion-reduced", "");
 			});
 			expect(tile(0)).not.toHaveAttribute("data-arrived");
-			expect(tile(1)).toHaveAttribute("data-arrived");
-			settle(within(tile(1)).getByText("2"), "ob-fade");
+			expect(tile(1)).toHaveTextContent("2");
+			expect(tile(1)).not.toHaveAttribute("data-arrived");
+			expect(tile(1)).not.toHaveAttribute("data-stat-edge");
 			await act(async () => {
 				document.documentElement.removeAttribute("data-ts-motion-reduced");
 			});
@@ -308,6 +309,21 @@ describe("travelling finding (D73)", () => {
 		});
 		expect(copies()).toHaveLength(0);
 		expect(tile(0)).toHaveAttribute("data-landed", "true");
+	});
+
+	test("reduced motion clears an active pop and edge without waiting for animation events", async () => {
+		stubMotion();
+		const view = render(<Harness live landed={[false]} />);
+		view.rerender(<Harness live landed={[true]} />);
+		await finish(copies()[0] as HTMLElement, "ob-finding-travel");
+		expect(tile(0)).toHaveAttribute("data-arrived");
+		expect(tile(0)).toHaveAttribute("data-stat-edge");
+		await act(async () => {
+			document.documentElement.setAttribute("data-ts-motion-reduced", "");
+		});
+		expect(tile(0)).toHaveTextContent("1");
+		expect(tile(0)).not.toHaveAttribute("data-arrived");
+		expect(tile(0)).not.toHaveAttribute("data-stat-edge");
 	});
 
 	test("unmount removes a travelling copy", () => {
