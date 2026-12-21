@@ -66,7 +66,7 @@ The host supplies each section's build state. Changing `status` updates the over
 
 | State | Outline | What shows |
 | --- | --- | --- |
-| `queued` | Dashed, quiet | The tag, dimmed. Still placeholders (`Skeleton`) for the title, the body and the content block. The visible title is hidden; the section trigger reads "title — Queued". |
+| `queued` | Dashed, quiet | The tag, dimmed. Still placeholders (`Skeleton`) for the title, the body and the content block. The title is visually hidden. The trigger’s accessible name includes the tag followed by "title — Queued". |
 | `building` | Dashed, info colour, info surface | The tag and the "Building" label. The placeholders pulse. The title resolves first, then the body, then the content block appears from the top down (see "Motion"). |
 | `done` | Normal | The full content, with no placeholders. |
 
@@ -180,4 +180,4 @@ The build reveal follows the approved comp (PLAN.md D70, "Work view") and the "C
 
 A section that is `building` on mount plays the reveal once. Only the loading state loops: building placeholders and the building dot pulse; queued placeholders stay still. Sections that are `done` on mount never animate and show their final state, and a section that goes straight to `done` shows its content at once. Changing `selectedSectionId`, the device or the frame language does not replay the reveal. Frame width eases with `--ts-duration-enter` and `--ts-ease-move`, and "why" notes enter with `--ts-duration-enter` and `--ts-ease-enter`.
 
-Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no top-down reveal, no rise and no pulse. When a section starts building, its placeholders hide and its title, body and content fade in as one block (`--ts-duration-enter`). `followBuild` scrolls instantly. Every state stays readable from its outline, its label and its accessible name.
+Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no top-down reveal, no rise and no pulse. When a section starts building, the placeholders over supplied content disappear. The title and supplied content fade in together (`--ts-duration-enter`). If neither `body` nor `children` is available, the default placeholders stay visible as described in "Keep the frame size stable". `followBuild` scrolls instantly. Every state stays readable from its outline, its label and its accessible name.
