@@ -360,8 +360,12 @@ test.describe("onboarding build status rail (D70)", () => {
 		await expect(now(page).locator(".ts-squadmate[data-animated]")).toHaveCount(1);
 		// The feed shows Machu's portrait, still (task 008).
 		const feedMate = page.locator('.ob-research [data-slot="activity-feed-squadmate"] .ts-squadmate');
-		await expect(feedMate).toHaveAttribute("data-state", /^(waiting|running)$/);
-		await expect(feedMate.getByRole("img", { name: /Machu/ })).toBeVisible();
+		const expectStillMachu = async (state: "waiting" | "running" | "done") => {
+			await expect(feedMate).toHaveAttribute("data-state", state);
+			await expect(feedMate.getByRole("img", { name: /Machu/ })).toBeVisible();
+			expect(await feedMate.evaluate((mate) => mate.getAnimations({ subtree: true }).length)).toBe(0);
+		};
+		await expectStillMachu("waiting");
 		expect(
 			await page.evaluate(() =>
 				[...document.querySelectorAll<HTMLElement>(".ob-topbar .ts-squadmate, .ob-research .ts-squadmate")].flatMap(
@@ -382,18 +386,23 @@ test.describe("onboarding build status rail (D70)", () => {
 					feedDone: feed.filter((state) => state === "done").length,
 				};
 			});
+		let runningSteps = 0;
 		let state = await snapshot();
 		for (let step = 0; step < 200 && state.title !== "Machu finished the market check"; step += 1) {
 			expect(state.findings).toBe(state.feedDone);
 			expect(state.landed).toBe(state.feedDone);
+			if (state.feed[runningSteps] === "running") {
+				await expectStillMachu("running");
+				await expectOnePerformer(page);
+				runningSteps += 1;
+			}
 			await page.clock.runFor(100);
 			state = await snapshot();
 		}
+		expect(runningSteps).toBe(4);
 		expect(state).toMatchObject({ findings: 4, landed: 4, feed: ["done", "done", "done", "done"] });
 		await expect(rail(page)).toHaveAttribute("data-complete", "");
-		await expect(feedMate).toHaveAttribute("data-state", "done");
-		await expect(feedMate.getByRole("img", { name: /Machu/ })).toBeVisible();
-		expect(await feedMate.evaluate((mate) => mate.getAnimations({ subtree: true }).length)).toBe(0);
+		await expectStillMachu("done");
 		expect(
 			await rail(page).evaluate((root) =>
 				root
