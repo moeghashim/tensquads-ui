@@ -2,7 +2,7 @@
 
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/react/primitive";
-import { type ComponentProps, type CSSProperties, useLayoutEffect, useRef, useState } from "react";
+import { type ComponentProps, type CSSProperties, Fragment, useLayoutEffect, useRef, useState } from "react";
 import { ICON_PATHS } from "../../icons/icons.js";
 import type { Locale } from "../../schemas/index.js";
 import { formatRollingValue } from "../internal/motion/format.js";
@@ -42,8 +42,6 @@ export type SearchActivityProps = Omit<ComponentProps<"div">, "children"> & {
 	locale?: Locale;
 	labels?: Partial<SearchActivityLabels>;
 };
-
-const SEARCH_ACTIVITY_MAX_SOURCES = 8;
 
 const arabicPlural = new Intl.PluralRules("ar");
 
@@ -281,6 +279,23 @@ function useMotionMemory(
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? () => undefined : useLayoutEffect;
 
+function CheckIcon() {
+	return (
+		<svg
+			viewBox="0 0 16 16"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2.2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path d={ICON_PATHS.check} pathLength={1} />
+		</svg>
+	);
+}
+
 function SearchIcon() {
 	return (
 		<svg
@@ -362,7 +377,10 @@ export function SearchActivity({
 	const labels: SearchActivityLabels = { ...DEFAULT_LABELS[locale], ...labelOverrides };
 	const statusText = status ?? (state === "done" ? labels.done : labels.searching);
 	const memory = useMotionMemory(sources, findings, query, statusText);
-	const drawn = sources.slice(0, SEARCH_ACTIVITY_MAX_SOURCES);
+	const drawn = PLACES.flatMap(([x, y], index) => {
+		const source = sources[index];
+		return source ? [{ ...source, x: percent(x, FIELD.width), y: percent(y, FIELD.height) }] : [];
+	});
 	const packetOrders = (source: SearchActivitySource) =>
 		state === "searching" && source.state === "reading" ? ["first", "second"] : [];
 	const count = sourceCount ?? sources.filter((source) => source.state === "done").length;
@@ -385,13 +403,11 @@ export function SearchActivity({
 					<SearchIcon />
 					<span className="ts-search-activity__query">
 						{query ? (
-							<>
+							<Fragment key={memory.queryRun}>
 								<span className="ts-motion-sr-text">{`${labels.query}: `}</span>
-								<QueryText key={memory.queryRun} query={query} run={memory.queryRun} />
-								{memory.queryRun > 0 ? (
-									<span key={memory.queryRun} className="ts-search-activity__caret" aria-hidden="true" />
-								) : null}
-							</>
+								<QueryText query={query} run={memory.queryRun} />
+								{memory.queryRun > 0 ? <span className="ts-search-activity__caret" aria-hidden="true" /> : null}
+							</Fragment>
 						) : null}
 					</span>
 					<SourceCount count={count} locale={locale} labels={labels} />
@@ -410,10 +426,7 @@ export function SearchActivity({
 									r="17"
 								/>
 							) : null}
-							{drawn.map((source, index) => {
-								const place = PLACES[index] ?? PLACES[0];
-								const x2 = percent(place?.[0] ?? FIELD.hubX, FIELD.width);
-								const y2 = percent(place?.[1] ?? FIELD.hubY, FIELD.height);
+							{drawn.map((source) => {
 								const from = memory.from.get(source.id);
 								return (
 									<g key={source.id} data-state={source.state}>
@@ -423,8 +436,8 @@ export function SearchActivity({
 											data-from={from}
 											x1={hubX}
 											y1={hubY}
-											x2={x2}
-											y2={y2}
+											x2={source.x}
+											y2={source.y}
 											pathLength={1}
 										/>
 										{packetOrders(source).map((order) => (
@@ -434,8 +447,8 @@ export function SearchActivity({
 												data-order={order}
 												x1={hubX}
 												y1={hubY}
-												x2={x2}
-												y2={y2}
+												x2={source.x}
+												y2={source.y}
 												pathLength={1}
 											/>
 										))}
@@ -476,23 +489,13 @@ export function SearchActivity({
 									className="ts-search-activity__pill"
 									data-slot="search-activity-pill"
 									data-place={index}
+									style={{ "--search-activity-x": source.x, "--search-activity-y": source.y } as CSSProperties}
 									data-state={source.state}
 									data-from={from}
 								>
 									<span className="ts-search-activity__mark">
 										<span className="ts-search-activity__pulse" />
-										<svg
-											viewBox="0 0 16 16"
-											fill="none"
-											stroke="currentColor"
-											strokeWidth="2.2"
-											strokeLinecap="round"
-											strokeLinejoin="round"
-											aria-hidden="true"
-											focusable="false"
-										>
-											<path d={ICON_PATHS.check} pathLength={1} />
-										</svg>
+										<CheckIcon />
 									</span>
 									<span className="ts-search-activity__pill-label">{source.label}</span>
 								</span>
@@ -532,6 +535,7 @@ export function SearchActivity({
 								data-slot="search-activity-finding"
 								data-play={memory.fresh.has(finding.id) ? "" : undefined}
 							>
+								<CheckIcon />
 								{finding.label}
 							</li>
 						))}

@@ -219,6 +219,8 @@
 
 	.ts-search-activity__pill {
 		--search-activity-shift: -50%;
+		inset-inline-start: var(--search-activity-x);
+		inset-block-start: var(--search-activity-y);
 		position: absolute;
 		box-sizing: border-box;
 		display: inline-flex;
@@ -246,15 +248,6 @@
 	.ts-search-activity__pill:dir(rtl) {
 		--search-activity-shift: 50%;
 	}
-
-	.ts-search-activity__pill[data-place="0"] { inset-inline-start: 14.375%; inset-block-start: 20.27%; }
-	.ts-search-activity__pill[data-place="1"] { inset-inline-start: 36.875%; inset-block-start: 13.514%; }
-	.ts-search-activity__pill[data-place="2"] { inset-inline-start: 12.5%; inset-block-start: 56.757%; }
-	.ts-search-activity__pill[data-place="3"] { inset-inline-start: 26.25%; inset-block-start: 85.135%; }
-	.ts-search-activity__pill[data-place="4"] { inset-inline-start: 85%; inset-block-start: 20.27%; }
-	.ts-search-activity__pill[data-place="5"] { inset-inline-start: 63.75%; inset-block-start: 13.514%; }
-	.ts-search-activity__pill[data-place="6"] { inset-inline-start: 87.5%; inset-block-start: 58.108%; }
-	.ts-search-activity__pill[data-place="7"] { inset-inline-start: 72.5%; inset-block-start: 85.135%; }
 
 	.ts-search-activity__pill[data-state="reading"] {
 		border-color: var(--ts-info-solid);
@@ -405,17 +398,28 @@
 	.ts-search-activity__chip {
 		box-sizing: border-box;
 		display: inline-flex;
-		align-items: center;
-		block-size: var(--ts-control-3xs);
+		align-items: flex-start;
+		gap: var(--ts-space-1);
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		padding-block: var(--ts-space-0-5);
+		min-block-size: var(--ts-control-3xs);
 		padding-inline: var(--ts-space-2);
 		border-radius: var(--ts-radius-full);
 		background: var(--ts-success-surface);
 		color: var(--search-activity-success-text, var(--ts-success-text));
 		font-family: var(--ts-text-xs-font-family);
 		font-size: var(--ts-text-xs-font-size);
-		line-height: 1;
+		line-height: var(--ts-text-xs-line-height);
 		font-weight: 600;
-		white-space: nowrap;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.ts-search-activity__chip svg {
+		flex: none;
+		inline-size: var(--ts-icon-xs);
+		block-size: 1lh;
 	}
 
 	.ts-search-activity__chip[data-play] {

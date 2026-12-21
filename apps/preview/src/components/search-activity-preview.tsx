@@ -11,6 +11,7 @@ import type { Locale } from "../state";
 
 type Copy = {
 	query: string;
+	longFinding: string;
 	labels: readonly string[];
 	findings: readonly string[];
 	start: string;
@@ -23,6 +24,7 @@ type Copy = {
 const COPY: Record<Locale, Copy> = {
 	en: {
 		query: "specialty cafés within 3 km",
+		longFinding: "657 reviews mentioning weekday breakfast and specialty coffee",
 		labels: ["Maps", "Menus", "Reviews", "Social", "Delivery", "Blogs", "Trends", "News"],
 		findings: ["9 cafés", "657 reviews", "14 menu items", "4 channels"],
 		start: "Starting the search",
@@ -33,6 +35,7 @@ const COPY: Record<Locale, Copy> = {
 	},
 	ar: {
 		query: "مقاهٍ مختصة ضمن ٣ كم",
+		longFinding: "٦٥٧ تقييمًا تذكر وجبة الإفطار خلال أيام الأسبوع والقهوة المختصة",
 		labels: ["الخرائط", "القوائم", "التقييمات", "التواصل", "التوصيل", "المدونات", "الرائج", "الأخبار"],
 		findings: ["٩ مقاهٍ", "٦٥٧ تقييمًا", "١٤ صنفًا", "٤ قنوات"],
 		start: "بدء البحث",
@@ -209,7 +212,11 @@ export function SearchActivityPreview({ locale, stream }: { locale: Locale; stre
 				<div style={{ display: "flex", flexWrap: "wrap", gap: "var(--ts-space-4)", alignItems: "start" }}>
 					{(["14.5rem", "16.25rem"] as const).map((inlineSize) => (
 						<div key={inlineSize} data-narrow-specimen={inlineSize} style={{ inlineSize }}>
-							<SearchActivity {...midway(copy)} locale={locale} />
+							<SearchActivity
+								{...midway(copy)}
+								findings={[{ id: "breakfast", label: copy.longFinding }]}
+								locale={locale}
+							/>
 						</div>
 					))}
 				</div>

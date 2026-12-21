@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { openPreview } from "./helpers/preview";
 
 function packetTiming(scene: Element) {
@@ -131,8 +131,18 @@ test("SearchActivity stops loops and travel under reduced motion", async ({ page
 	await expect(scene.locator(".ts-search-activity__caret")).toBeHidden();
 });
 
+async function checkNarrowFindings(page: Page, label: string) {
+	const scenes = page.locator('[data-narrow-specimen] [data-slot="search-activity"]');
+	await expect(scenes).toHaveCount(2);
+	await expect(scenes.locator('[data-slot="search-activity-finding"]')).toHaveText([label, label]);
+	expect(await scenes.evaluateAll((items) => items.every((scene) => scene.scrollWidth <= scene.clientWidth))).toBe(
+		true,
+	);
+}
+
 test("SearchActivity mirrors source places in RTL", async ({ page }) => {
 	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/components/SearchActivity");
+	await checkNarrowFindings(page, "٦٥٧ تقييمًا تذكر وجبة الإفطار خلال أيام الأسبوع والقهوة المختصة");
 	const scene = page.locator('[data-slot="search-activity"]').first();
 	const field = await scene.locator('[data-slot="search-activity-field"]').boundingBox();
 	const first = await scene.locator('[data-slot="search-activity-pill"][data-place="0"]').boundingBox();
@@ -143,7 +153,7 @@ test("SearchActivity mirrors source places in RTL", async ({ page }) => {
 test("SearchActivity keeps every pill inside the field and apart at narrow and normal widths", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/SearchActivity");
 	const scenes = page.locator('[data-slot="search-activity"]');
-	await expect(page.locator("[data-narrow-specimen]")).toHaveCount(2);
+	await checkNarrowFindings(page, "657 reviews mentioning weekday breakfast and specialty coffee");
 	const problems = await scenes.evaluateAll((elements) =>
 		elements.flatMap((scene, index) => {
 			const field = scene.querySelector('[data-slot="search-activity-field"]')?.getBoundingClientRect();

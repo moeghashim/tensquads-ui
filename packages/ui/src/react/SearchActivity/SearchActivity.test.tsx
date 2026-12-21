@@ -212,6 +212,12 @@ describe("SearchActivity", () => {
 
 		rerender(<SearchActivity state="searching" query="café reviews" sources={READING} />);
 		expect(container.querySelector(".ts-search-activity__ring")).toBe(ring);
+
+		rerender(<SearchActivity state="searching" query="café reviews, weekday peaks" sources={READING} />);
+		const queries = container.querySelectorAll('[data-slot="search-activity-query"]');
+		expect(queries).toHaveLength(1);
+		expect(queries[0]?.textContent).toBe("café reviews, weekday peaks");
+		expect(container.querySelectorAll(".ts-search-activity__caret")).toHaveLength(1);
 	});
 
 	it("pops in only findings that arrive after mount", () => {
