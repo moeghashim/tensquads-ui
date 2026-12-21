@@ -1,0 +1,556 @@
+[
+  [
+    "input",
+    {
+      "border": "rgba(13, 13, 13, 0.2)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        337,
+        36,
+        "1px"
+      ],
+      "outline": "rgb(1, 105, 204) solid 2px 2px",
+      "dir": "ltr"
+    }
+  ],
+  [
+    "textarea",
+    {
+      "border": "rgba(0, 0, 0, 0)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        1267.1875,
+        84,
+        "1px"
+      ],
+      "outline": "rgb(1, 105, 204) solid 2px 2px",
+      "dir": "ltr"
+    }
+  ],
+  [
+    "link",
+    {
+      "border": "rgb(13, 13, 13)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        101.625,
+        24,
+        "0px"
+      ],
+      "outline": "rgb(1, 105, 204) solid 2px 2px",
+      "dir": "ltr"
+    }
+  ],
+  {
+    "id": "chat-light-en",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.05)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "button0": [
+      "Attach file",
+      "rgb(1, 105, 204) solid 2px 2px"
+    ],
+    "button1": [
+      "Send",
+      "rgb(1, 105, 204) solid 2px 2px"
+    ]
+  },
+  {
+    "id": "chat-light-ar",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.05)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "button0": [
+      "إرفاق ملف",
+      "rgb(1, 105, 204) solid 2px 2px"
+    ],
+    "button1": [
+      "إرسال",
+      "rgb(1, 105, 204) solid 2px 2px"
+    ]
+  },
+  {
+    "id": "chat-dark-en",
+    "rest": {
+      "border": "rgba(255, 255, 255, 0.06)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(220, 220, 220)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "button0": [
+      "Attach file",
+      "rgb(2, 133, 255) solid 2px 2px"
+    ],
+    "button1": [
+      "Send",
+      "rgb(2, 133, 255) solid 2px 2px"
+    ]
+  },
+  {
+    "id": "chat-dark-ar",
+    "rest": {
+      "border": "rgba(255, 255, 255, 0.06)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "focus": {
+      "border": "rgb(220, 220, 220)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "button0": [
+      "إرفاق ملف",
+      "rgb(2, 133, 255) solid 2px 2px"
+    ],
+    "button1": [
+      "إرسال",
+      "rgb(2, 133, 255) solid 2px 2px"
+    ]
+  },
+  {
+    "id": "message-light-en",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.1)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        704,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        704,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "button0": [
+      "Send",
+      "rgb(1, 105, 204) solid 2px 2px"
+    ]
+  },
+  {
+    "id": "message-light-ar",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.1)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        704,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        704,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "button0": [
+      "إرسال",
+      "rgb(1, 105, 204) solid 2px 2px"
+    ]
+  },
+  {
+    "id": "message-dark-en",
+    "rest": {
+      "border": "rgba(255, 255, 255, 0.12)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        704,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(220, 220, 220)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        704,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "button0": [
+      "Send",
+      "rgb(2, 133, 255) solid 2px 2px"
+    ]
+  },
+  {
+    "id": "message-dark-ar",
+    "rest": {
+      "border": "rgba(255, 255, 255, 0.12)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        704,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "focus": {
+      "border": "rgb(220, 220, 220)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        704,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "button0": [
+      "إرسال",
+      "rgb(2, 133, 255) solid 2px 2px"
+    ]
+  },
+  {
+    "id": "ask-light-en",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.1)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        985.203125,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        985.203125,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "button1": [
+      "Send",
+      "rgb(1, 105, 204) solid 2px 2px"
+    ],
+    "conversation": "rgb(1, 105, 204) solid 2px 2px",
+    "pointer": {
+      "border": "rgb(13, 13, 13)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        28,
+        28,
+        "0px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    }
+  },
+  {
+    "id": "ask-light-ar",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.1)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        985.203125,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        985.203125,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "button1": [
+      "إرسال",
+      "rgb(1, 105, 204) solid 2px 2px"
+    ],
+    "conversation": "rgb(1, 105, 204) solid 2px 2px",
+    "pointer": {
+      "border": "rgb(13, 13, 13)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        28,
+        28,
+        "0px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    }
+  },
+  {
+    "id": "ask-dark-en",
+    "rest": {
+      "border": "rgba(255, 255, 255, 0.12)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        985.203125,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(220, 220, 220)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        985.203125,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "button1": [
+      "Send",
+      "rgb(2, 133, 255) solid 2px 2px"
+    ],
+    "conversation": "rgb(2, 133, 255) solid 2px 2px",
+    "pointer": {
+      "border": "rgb(255, 255, 255)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        28,
+        28,
+        "0px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    }
+  },
+  {
+    "id": "ask-dark-ar",
+    "rest": {
+      "border": "rgba(255, 255, 255, 0.12)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        985.203125,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "focus": {
+      "border": "rgb(220, 220, 220)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        985.203125,
+        54,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    },
+    "button1": [
+      "إرسال",
+      "rgb(2, 133, 255) solid 2px 2px"
+    ],
+    "conversation": "rgb(2, 133, 255) solid 2px 2px",
+    "pointer": {
+      "border": "rgb(255, 255, 255)",
+      "text": "rgb(220, 220, 220)",
+      "size": [
+        28,
+        28,
+        "0px"
+      ],
+      "outline": "none",
+      "dir": "rtl"
+    }
+  },
+  {
+    "id": "demo-light-en",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.05)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        966,
+        50,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        966,
+        50,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    }
+  },
+  {
+    "id": "template-light-en",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.05)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        669.328125,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        669.328125,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    }
+  },
+  {
+    "id": "board-light-en",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.05)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        629,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        629,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    }
+  },
+  {
+    "id": "fallback-light-en",
+    "rest": {
+      "border": "rgba(13, 13, 13, 0.05)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    },
+    "focus": {
+      "border": "rgb(40, 40, 40)",
+      "text": "rgb(40, 40, 40)",
+      "size": [
+        768,
+        58,
+        "1px"
+      ],
+      "outline": "none",
+      "dir": "ltr"
+    }
+  }
+]
