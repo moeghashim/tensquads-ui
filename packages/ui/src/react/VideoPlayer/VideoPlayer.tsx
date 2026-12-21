@@ -103,6 +103,7 @@ function time(seconds: number, arabicDigits: boolean) {
 	return arabicDigits ? value.replace(/\d/g, (d) => String.fromCharCode(1632 + Number(d))) : value;
 }
 const defaultRates = [0.5, 1, 1.5, 2];
+const rootRelative = /^\/(?!\/)/;
 
 export function VideoPlayer(props: VideoPlayerProps) {
 	return <Player key={JSON.stringify(props.src)} {...props} />;
@@ -157,8 +158,13 @@ function Player({
 		!valid ||
 		(poster !== undefined && !isSafeMediaUrl(poster)) ||
 		tracks.some((track) => !isSafeMediaUrl(track.src));
+	// CORS mode applies to the video file too, so turn it on by default only when the video is same-origin.
+	const sameOriginVideo =
+		typeof src === "string"
+			? rootRelative.test(src)
+			: src.length > 0 && src.every((item) => rootRelative.test(item.src));
 	const hasExternalTrack = tracks.some((track) => /^https?:\/\//i.test(track.src));
-	const mediaCrossOrigin = crossOrigin ?? (hasExternalTrack ? "anonymous" : undefined);
+	const mediaCrossOrigin = crossOrigin ?? (sameOriginVideo && hasExternalTrack ? "anonymous" : undefined);
 	const clock = `${time(position, ar)} / ${time(duration, ar)}`;
 	useEffect(() => {
 		const update = () => setFull(document.fullscreenElement === root.current);

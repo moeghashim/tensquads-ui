@@ -166,4 +166,102 @@ describe("VideoPlayer", () => {
 		expect(video().getAttribute("src")).toBe("/media/demo-reel.webm");
 		expect(screen.getAllByRole("button", { name: locale === "en" ? "Play" : "تشغيل" })).toHaveLength(2);
 	});
+	describe("cross-origin default", () => {
+		const remote = "https://cdn.example/clip.mp4";
+		const remoteTrack = { ...track, src: "https://cdn.example/captions.vtt" };
+		const attribute = () => video().getAttribute("crossorigin");
+		it.each([
+			{ name: "relative video and relative tracks", src, tracks: [track] },
+			{ name: "absolute video and absolute tracks", src: remote, tracks: [remoteTrack] },
+			{ name: "absolute video in a source list", src: [{ src }, { src: remote }], tracks: [remoteTrack] },
+		])("adds no crossorigin for $name", (props) => {
+			render(<VideoPlayer src={props.src} tracks={props.tracks} />);
+			expect(video().hasAttribute("crossorigin")).toBe(false);
+		});
+		it.each([
+			{ name: "a string", src },
+			{ name: "a source list", src: [{ src, type: "video/webm" }, { src: "/clip.mp4" }] },
+		])("uses anonymous for a relative video as $name with an absolute track", (props) => {
+			render(<VideoPlayer src={props.src} tracks={[track, remoteTrack]} />);
+			expect(attribute()).toBe("anonymous");
+		});
+		it("lets an explicit prop win", () => {
+			const { unmount } = render(<VideoPlayer src={src} tracks={[remoteTrack]} crossOrigin="use-credentials" />);
+			expect(attribute()).toBe("use-credentials");
+			unmount();
+			render(<VideoPlayer src={remote} crossOrigin="anonymous" />);
+			expect(attribute()).toBe("anonymous");
+		});
+	});
+	describe("deferred seek", () => {
+		function setup() {
+			render(<VideoPlayer src={src} />);
+			const element = video();
+			let end = 2;
+			const writes: number[] = [];
+			let current = 0;
+			Object.defineProperty(element, "duration", { configurable: true, value: 10 });
+			Object.defineProperty(element, "readyState", { configurable: true, value: 1 });
+			Object.defineProperty(element, "seekable", {
+				configurable: true,
+				get: () => ({ length: 1, start: () => 0, end: () => end }),
+			});
+			Object.defineProperty(element, "currentTime", {
+				configurable: true,
+				get: () => current,
+				set: (value: number) => {
+					writes.push(value);
+					current = value;
+				},
+			});
+			fireEvent.loadedMetadata(element);
+			const slider = screen.getByRole("slider") as HTMLInputElement;
+			return {
+				element,
+				slider,
+				writes,
+				cover: () => {
+					end = 10;
+				},
+			};
+		}
+		it("holds the target until seekable covers it, then writes it once", () => {
+			const { element, slider, writes, cover } = setup();
+			fireEvent.change(slider, { target: { value: "8" } });
+			expect(writes).toEqual([]);
+			expect(slider.getAttribute("aria-valuenow")).toBe("8");
+			expect(element.preload).toBe("auto");
+			fireEvent.timeUpdate(element);
+			expect(slider.getAttribute("aria-valuenow")).toBe("8");
+			fireEvent.progress(element);
+			expect(writes).toEqual([]);
+			cover();
+			fireEvent.progress(element);
+			expect(writes).toEqual([8]);
+			fireEvent.canPlay(element);
+			fireEvent.progress(element);
+			expect(writes).toEqual([8]);
+			expect(slider.getAttribute("aria-valuenow")).toBe("8");
+		});
+		it("flushes on canplay", () => {
+			const { element, slider, writes, cover } = setup();
+			fireEvent.change(slider, { target: { value: "6" } });
+			cover();
+			fireEvent.canPlay(element);
+			expect(writes).toEqual([6]);
+		});
+		it("clears the pending seek on a seek to 0", () => {
+			const { element, slider, writes, cover } = setup();
+			fireEvent.change(slider, { target: { value: "8" } });
+			key("Home", slider);
+			expect(writes).toEqual([0]);
+			expect(slider.getAttribute("aria-valuenow")).toBe("0");
+			cover();
+			fireEvent.progress(element);
+			fireEvent.canPlay(element);
+			expect(writes).toEqual([0]);
+			fireEvent.timeUpdate(element);
+			expect(slider.getAttribute("aria-valuenow")).toBe("0");
+		});
+	});
 });

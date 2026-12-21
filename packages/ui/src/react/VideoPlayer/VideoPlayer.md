@@ -20,6 +20,7 @@ Use GenerationQueue to follow several jobs. Use a Card for a static image with a
 | `aspectRatio` | `VideoAspectRatio` | Defaults to `16/9`. Also accepts `4/3`, `1/1` and `9/16`. |
 | `autoPlay`, `loop`, `muted`, `playsInline` | `boolean` | Native playback options. Only inline playback defaults to true. Browsers can block autoplay with sound. |
 | `previewOnHover` | `boolean` | Start a muted preview on hover. Leaving stops the preview and rewinds it. |
+| `crossOrigin` | `"anonymous" \| "use-credentials"` | Sets CORS mode on the video. An explicit value always wins. See [Cross-origin captions](#cross-origin-captions). |
 | `tracks` | `readonly VideoTrack[]` | Supply WebVTT files with `src`, `srcLang`, `label`, optional `kind` (captions or subtitles) and `default`. The toggle uses the default or first track. |
 | `playbackRates` | `readonly number[]` | Cycle through speeds. Defaults to 0.5, 1, 1.5 and 2. |
 | `locale` | `"en" \| "ar"` | English by default. Arabic uses Arabic-Indic timecodes and RTL. |
@@ -27,6 +28,10 @@ Use GenerationQueue to follow several jobs. Use a Card for a static image with a
 | `onPlay`, `onPause`, `onEnded` | `() => void` | Receive playback events outside hover previews. |
 
 Other HTML attributes pass to the section. Media, poster and track URLs must start with HTTP, HTTPS or a single slash. Invalid input shows an unavailable message.
+
+### Cross-origin captions
+
+A caption file on another origin loads only in CORS mode. CORS mode also applies to the video file. The player turns CORS mode on by itself only when every video source is a root-relative path and a caption track has an absolute URL. For a video on another host, pass `crossOrigin`. That host must then send CORS headers, or the video does not load. Without `crossOrigin`, a video on another host plays, but its cross-origin captions do not load.
 
 ```tsx
 import { VideoPlayer } from "@tensquads/ui/react";
