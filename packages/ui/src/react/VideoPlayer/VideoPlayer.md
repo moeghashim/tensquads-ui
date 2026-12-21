@@ -20,8 +20,8 @@ Use GenerationQueue to follow several jobs. Use a Card for a static image with a
 | `aspectRatio` | `VideoAspectRatio` | Defaults to `16/9`. Also accepts `4/3`, `1/1` and `9/16`. |
 | `autoPlay`, `loop`, `muted`, `playsInline` | `boolean` | Native playback options. Only inline playback defaults to true. Browsers can block autoplay with sound. |
 | `previewOnHover` | `boolean` | Start a muted preview on hover. Leaving stops the preview and rewinds it. |
-| `crossOrigin` | `"anonymous" \| "use-credentials"` | Choose the CORS mode of the video yourself. The player then does not load the video again after a failure. See [Cross-origin captions](#cross-origin-captions). |
-| `tracks` | `readonly VideoTrack[]` | Supply WebVTT files with `src`, `srcLang`, `label`, optional `kind` (captions or subtitles) and `default`. The toggle uses the default or first track. |
+| `crossOrigin` | `"anonymous" \| "use-credentials"` | Override automatic CORS handling. See [Cross-origin captions](#cross-origin-captions). |
+| `tracks` | `readonly VideoTrack[]` | Supply WebVTT files with `src`, `srcLang`, `label`, optional `kind` (captions or subtitles) and `default`. The toggle skips failed tracks and prefers the default track over the first available track. |
 | `playbackRates` | `readonly number[]` | Cycle through speeds. Defaults to 0.5, 1, 1.5 and 2. |
 | `locale` | `"en" \| "ar"` | English by default. Arabic uses Arabic-Indic timecodes and RTL. |
 | `labels` | `Partial<VideoPlayerLabels>` | Override control names and the unavailable message. |
@@ -31,11 +31,11 @@ Other HTML attributes pass to the section. Media, poster and track URLs must sta
 
 ### Cross-origin captions
 
-Captions from another origin require CORS mode. The player enables CORS mode automatically when a caption track has an absolute URL. This mode also applies to the video.
+Captions from another origin require CORS mode. If you omit `crossOrigin` and any track has an absolute HTTP(S) URL, the player uses `"anonymous"` for the video and its tracks. With only root-relative tracks or no tracks, CORS is off by default.
 
 A same-origin video loads normally without CORS headers. A video from another origin fails to load in CORS mode if its host does not allow the request.
 
-In automatic mode, the player retries once without CORS if the video fails before its metadata loads. If the retry succeeds, the video plays without captions from other origins. If the retry fails, the player shows the unavailable message.
+When the player enables CORS automatically, it retries once without CORS if the video fails before its metadata loads. For a source list, the retry starts when the last source fails. If the retry succeeds, the video plays without captions from other origins. If the retry fails, the player shows the unavailable message.
 
 Pass `crossOrigin` to choose the CORS mode yourself. The player then shows the unavailable message on video failure without retrying.
 

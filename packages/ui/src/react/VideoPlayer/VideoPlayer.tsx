@@ -165,7 +165,7 @@ function Player({
 		(poster !== undefined && !isSafeMediaUrl(poster)) ||
 		tracks.some((track) => !isSafeMediaUrl(track.src));
 	const hasExternalTrack = tracks.some((track) => /^https?:\/\//i.test(track.src));
-	// Cross-origin captions need CORS mode. It also applies to the video, so a host without CORS headers gets one plain retry.
+	// An absolute track URL can be same-origin. Checking the URL form keeps server and client markup consistent.
 	const automatic = crossOrigin === undefined && hasExternalTrack;
 	const mediaCrossOrigin = crossOrigin ?? (automatic && !plain ? "anonymous" : undefined);
 	const clock = `${time(position, ar)} / ${time(duration, ar)}`;
