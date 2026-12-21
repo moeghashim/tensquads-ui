@@ -188,9 +188,29 @@ describe("VideoPlayer", () => {
 			expect(attribute()).toBeNull();
 			expect(video().getAttribute("src")).toBe(remote);
 		});
+		it.each([
+			{ name: "without CORS", tracks: [], expected: null },
+			{ name: "with automatic CORS", tracks: [remoteTrack], expected: "anonymous" },
+		])("keeps a fresh source list $name while the browser selects a candidate", ({ tracks, expected }) => {
+			const media = HTMLMediaElement.prototype;
+			const network = vi.spyOn(media, "networkState", "get").mockReturnValue(media.NETWORK_NO_SOURCE);
+			const candidate = vi.spyOn(media, "currentSrc", "get").mockReturnValue("");
+			render(<VideoPlayer src={list} tracks={tracks} />);
+			expect(status()).toBeNull();
+			expect(attribute()).toBe(expected);
+			const first = video();
+			network.mockReturnValue(media.NETWORK_LOADING);
+			candidate.mockReturnValue(new URL(src, document.baseURI).href);
+			fireEvent.loadStart(first);
+			Object.defineProperty(first, "duration", { value: 30 });
+			fireEvent.loadedMetadata(first);
+			expect(video()).toBe(first);
+			expect(screen.getByRole("slider").getAttribute("aria-valuemax")).toBe("30");
+		});
 		it("retries an exhausted source list before handling the plain attempt's failure", () => {
+			vi.spyOn(HTMLMediaElement.prototype, "networkState", "get").mockReturnValue(HTMLMediaElement.NETWORK_NO_SOURCE);
 			hydratePlayer(list, (element) => {
-				Object.defineProperty(element, "networkState", { value: element.NETWORK_NO_SOURCE });
+				Object.defineProperty(element, "currentSrc", { value: remote });
 			});
 			expect(attribute()).toBeNull();
 			fireEvent.error(lastSource());
