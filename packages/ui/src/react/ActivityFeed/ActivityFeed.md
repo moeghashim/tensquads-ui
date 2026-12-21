@@ -8,6 +8,7 @@
 | `steps` | `readonly ActivityFeedStep[]` | Ordered list of steps with `id`, `label`, `state` (`"queued" \| "running" \| "done"`), optional `count` (`number`), optional `countLabel` (`string`), and optional `detail` (`string`). |
 | `squadmate` | `AgentSlug` | Optional agent slug shown beside the heading with `Squadmate` in the matching state: `"running"` while any step is running, `"done"` when the list is nonempty and every step is done, and `"waiting"` otherwise. |
 | `subtitle` | `string` | Optional secondary line rendered under `heading` (for example `"Machu · Market researcher"`). |
+| `animated` | `boolean` | Defaults to `true`. The squadmate moves while a step runs and plays an animation once on entry to done. With `false`, the portrait stays still while the squadmate's state and accessible name continue to reflect the feed. Without `squadmate` this prop has no effect. |
 | `locale` | `"en" \| "ar"` | Locale for state labels, `Squadmate` accessible name, live-region announcements, and `Intl` count formatting (`en-US` or `ar-EG-u-nu-arab`). Defaults to `"en"`. |
 
 Keep each step's `id` unique and stable across updates. IDs track completion transitions as well as React list items. React accepts an empty `steps` list, which shows the queued overall state. Counts appear only for finite numbers. Standard section props, including `className` and an overriding `aria-label`, are forwarded.
@@ -54,6 +55,22 @@ import { ActivityFeed } from "@tensquads/ui/react";
 - Use `AgentRun` for a compact run card inside a chat turn with elapsed time and action buttons.
 - Use `Timeline` for a static history of dated past events.
 
+### A still squadmate
+
+Set `animated={false}` when another squadmate on the same screen is the performer. Only one squadmate moves at a time (D33). For example, the onboarding template shows Machu in the research feed, still, while Machu in the Build status "Now" card does the moving.
+
+```tsx
+<ActivityFeed
+	heading="Live research feed"
+	subtitle="Machu · Market researcher"
+	squadmate="machu"
+	animated={false}
+	steps={[{ id: "reviews", label: "Reading customer reviews", state: "running", count: 840, countLabel: "reviews" }]}
+/>;
+```
+
+The step markers, the rolling counts and the live region do not change with `animated`.
+
 ## Accessibility and live-region rules
 
 - Every step renders both an icon marker and visible state text (`Queued` / `Running` / `Done` in English, gender-neutral `في الانتظار` / `قيد العمل` / `تم` in Arabic). State never relies on colour alone.
@@ -68,10 +85,10 @@ import { ActivityFeed } from "@tensquads/ui/react";
 
 ## Motion
 
-The running step marker pulses on a 1.2 s busy cycle (`--ts-ease-move`, D33 busy range 0.5–1.6 s), and the optional `Squadmate` animates while running or on entry to done (D33, D56). Counts roll changed digits vertically through the D36 rolling-digits reel. Under `prefers-reduced-motion: reduce` and `[data-ts-motion-reduced]`, all animations stop and every state marker, label, and count remains readable.
+The running step marker pulses on a 1.2 s busy cycle (`--ts-ease-move`, D33 busy range 0.5–1.6 s), and the optional `Squadmate` animates while running or on entry to done (D33, D56) unless `animated={false}`. Counts roll changed digits vertically through the D36 rolling-digits reel. Under `prefers-reduced-motion: reduce` and `[data-ts-motion-reduced]`, all animations stop and every state marker, label, and count remains readable.
 
 ## OpenUI
 
-Use `ActivityFeed(heading, steps, squadmate?, subtitle?)` where each step has `{ id, label, state, count?, countLabel?, detail? }`. OpenUI requires a nonempty heading and at least one step with nonempty `id` and `label`. Optional fields accept `null` as absent, and counts must be finite. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
+Use `ActivityFeed(heading, steps, squadmate?, subtitle?, animated?)` where each step has `{ id, label, state, count?, countLabel?, detail? }`. OpenUI requires a nonempty heading and at least one step with nonempty `id` and `label`. Optional fields accept `null` as absent, and counts must be finite. `animated` is last so streams without it keep their meaning; `null` or a missing value means `true`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).
 
 During streaming, invalid partial props retain the last valid snapshot. Before the first valid snapshot, the component renders nothing. Invalid props after streaming ends raise a validation error.

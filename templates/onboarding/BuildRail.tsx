@@ -60,9 +60,13 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	const allDone = stage === "launch" && published;
 	const pathChip = INTERVIEW_COPY[locale].q1Chips.find((chip) => chip.path === path)?.label ?? "";
 	const separator = locale === "ar" ? "، " : " · ";
+	const answers = interviewAnswers(interview, locale)
+		.map((answer) => answer?.trim())
+		.filter(Boolean);
+	const samples = [pathChip, dataset.districtLabel[locale], COMMON_COPY[locale].researchPriceLevel];
 
 	const doneDetail: Record<OnboardingStageId, string> = {
-		idea: [pathChip, dataset.districtLabel[locale], COMMON_COPY[locale].researchPriceLevel].join(separator),
+		idea: (answers.length ? answers : samples).join(separator),
 		market: copy.details.marketDone(
 			[researchFinding(dataset, 0, locale), researchFinding(dataset, 1, locale)].join(separator),
 			number(input.appliedGapCount),
@@ -94,7 +98,7 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	let status = "";
 	let progress = 1;
 	if (stage === "idea") {
-		const count = interviewAnswers(interview, locale).filter(Boolean).length;
+		const count = answers.length;
 		const done = count === 3;
 		title = named(done ? copy.briefDoneTitle : copy.briefTitle, "petra", locale);
 		status = done ? copy.answersDone(number(3)) : copy.answers(number(count), number(3));

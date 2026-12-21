@@ -27,6 +27,8 @@ export type ActivityFeedProps = Omit<ComponentPropsWithoutRef<"section">, "title
 	squadmate?: AgentSlug;
 	subtitle?: string;
 	locale?: Locale;
+	/** Mascot motion on the feed's squadmate. Defaults to `true`. Set `false` when another squadmate on the screen is the performer (D33). */
+	animated?: boolean;
 };
 
 const STATE_LABELS: Record<Locale, Record<ActivityFeedStepState, string>> = {
@@ -189,6 +191,7 @@ export function ActivityFeed({
 	squadmate,
 	subtitle,
 	locale = "en",
+	animated = true,
 	className,
 	"aria-label": ariaLabel,
 	...props
@@ -196,7 +199,7 @@ export function ActivityFeed({
 	const overallState = resolveFeedState(steps);
 	const overallLabel = activityFeedStateLabel(overallState, locale);
 	const squadmateState = SQUADMATE_STATE[overallState];
-	const animateSquadmate = overallState === "running" || overallState === "done";
+	const animateSquadmate = animated && (overallState === "running" || overallState === "done");
 
 	return (
 		<ActivityFeedRoot

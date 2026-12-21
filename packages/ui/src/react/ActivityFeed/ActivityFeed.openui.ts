@@ -30,6 +30,7 @@ function ActivityFeedOpenUIView({ props }: { props: z.infer<typeof activityFeedP
 		})),
 		squadmate: data.squadmate ?? undefined,
 		subtitle: data.subtitle ?? undefined,
+		animated: data.animated ?? undefined,
 		locale,
 	});
 }

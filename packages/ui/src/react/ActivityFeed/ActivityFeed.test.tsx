@@ -130,6 +130,66 @@ describe("ActivityFeed", () => {
 		expect(container.querySelector(".ts-squadmate")).toHaveAttribute("data-animated");
 	});
 
+	it("keeps the squadmate still with animated={false} in the waiting, running and done states", () => {
+		const overall = [
+			["waiting", "queued"],
+			["running", "running"],
+			["done", "done"],
+		] as const;
+		for (const [mateState, stepState] of overall) {
+			const { container, unmount } = render(
+				<ActivityFeed
+					heading="Live research feed"
+					squadmate="machu"
+					animated={false}
+					steps={[{ id: "a", label: "Step A", state: stepState, count: 12, countLabel: "places" }]}
+				/>,
+			);
+			const squadmate = container.querySelector('[data-slot="activity-feed-squadmate"] .ts-squadmate');
+			expect(squadmate).toHaveAttribute("data-state", mateState);
+			expect(squadmate).not.toHaveAttribute("data-animated");
+			expect(screen.getByRole("img", { name: /Machu/ })).toBeInTheDocument();
+			expect(container.querySelector('[data-slot="activity-feed-step"]')).toHaveAttribute("data-state", stepState);
+			expect(container.querySelector('[data-slot="activity-feed-marker"] svg path')).toBeTruthy();
+			expect(container.querySelector('[data-slot="activity-feed-count"]')).toHaveTextContent("12");
+			expect(screen.getAllByRole("status")).toHaveLength(1);
+			unmount();
+		}
+	});
+
+	it("announces completions the same way with animated={false}", () => {
+		const step: ActivityFeedStep = { id: "a", label: "Step A", state: "running" };
+		const { rerender } = render(<ActivityFeed heading="Feed" squadmate="machu" animated={false} steps={[step]} />);
+		const liveRegion = screen.getByRole("status");
+		expect(liveRegion).toBeEmptyDOMElement();
+		rerender(<ActivityFeed heading="Feed" squadmate="machu" animated={false} steps={[{ ...step, state: "done" }]} />);
+		expect(liveRegion).toHaveTextContent("Step A: Done");
+	});
+
+	it("ignores animated without a squadmate", () => {
+		const { container } = render(<ActivityFeed heading="Feed" animated={false} steps={SAMPLE_STEPS_EN} />);
+		expect(container.querySelector(".ts-squadmate")).toBeNull();
+		expect(container.querySelectorAll('[data-slot="activity-feed-step"]')).toHaveLength(3);
+	});
+
+	it.each([
+		["present as false", ", false", false],
+		["present as true", ", true", true],
+		["null", ", null", true],
+		["missing", "", true],
+	] as const)("reads the OpenUI animated argument when %s", (_name, argument, moves) => {
+		const stream = `root = ActivityFeed("Feed", [{"id": "a", "label": "Step A", "state": "running"}], "machu", "Machu · Market researcher"${argument})`;
+		const errors: unknown[] = [];
+		const { container } = render(
+			<TensquadsRenderer stream={stream} locale="en" onError={(e) => errors.push(...e)} />,
+		);
+		expect(errors).toEqual([]);
+		const squadmate = container.querySelector('[data-slot="activity-feed-squadmate"] .ts-squadmate');
+		expect(squadmate).toHaveAttribute("data-state", "running");
+		if (moves) expect(squadmate).toHaveAttribute("data-animated");
+		else expect(squadmate).not.toHaveAttribute("data-animated");
+	});
+
 	it("keeps exactly one polite live region and announces only when a step becomes done", () => {
 		const { container, rerender } = render(<ActivityFeed heading="Live research feed" steps={SAMPLE_STEPS_EN} />);
 
