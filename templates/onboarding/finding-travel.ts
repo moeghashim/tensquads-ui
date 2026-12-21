@@ -89,8 +89,8 @@ function startTravel(shell: HTMLElement, index: number, chipIndex: number): Trav
 	copy.inert = true;
 	copy.append(...Array.from(chip.childNodes, (node) => node.cloneNode(true)));
 	// The chip may still be in its own pop, so take its layout size and the centre of its box.
-	const width = chip.offsetWidth || from.width;
-	copy.style.inlineSize = `${width}px`;
+	const inlineSize = getComputedStyle(chip).inlineSize;
+	copy.style.inlineSize = inlineSize.endsWith("px") ? inlineSize : `${from.width}px`;
 	shell.append(copy);
 	const origin = copy.getBoundingClientRect();
 	const centre = { x: from.left + from.width / 2, y: from.top + from.height / 2 };

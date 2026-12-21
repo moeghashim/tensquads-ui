@@ -157,6 +157,19 @@ function Harness({ live, landed }: { readonly live: boolean; readonly landed: re
 const tile = (index: number) => screen.getByTestId(`tile-${index}`);
 
 describe("travelling finding (D73)", () => {
+	test("the copy keeps the chip's fractional layout width during its entrance", () => {
+		stubMotion();
+		const scene = (landed: boolean) => (
+			<>
+				<style>{".ob-rail .ts-search-activity__chip { inline-size: 96.4px; }"}</style>
+				<Harness live landed={[landed]} />
+			</>
+		);
+		const view = render(scene(false));
+		view.rerender(scene(true));
+		expect(copies()[0]?.style.inlineSize).toBe("96.4px");
+	});
+
 	test("the number of tile i lands only when the travel ends", async () => {
 		stubMotion();
 		const view = render(<Harness live landed={[false, false, false, false]} />);
