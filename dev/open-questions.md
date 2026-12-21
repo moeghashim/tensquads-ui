@@ -111,3 +111,33 @@ Declined gate findings:
   2. Do nothing until it fails again.
 **Recommendation**: Option 1 in a small task. D49 forbids a retry or a longer timeout, and the failure can be a real fault: the canvas may stop its pan before the node is clear of the panel.
 **Status**: open
+
+## Q9 — Decisions during v0.24-status-motion
+
+**Context**: D73 approved the stage handoff and the travelling finding with no new public API. The task gates (#338 and #339) needed more decisions. Fable made them as the orchestrator on 2026-12-21. The public API did not change.
+
+Stage handoff (`BuildStatus`, task 002):
+1. The handoff plays only when one running stage gives way to a different running stage. Nothing plays on the first render, on a change to "every stage done", or when no stage runs. With no running stage the "Now" card shows a fallback stage, and a handoff from a fallback gave two elements the same layout key.
+2. The "Done" and "Next" headings glide with their rows. The task said that rows glide. The heading and its rows are one block, and the "Now" card changes height at a handoff. A heading that jumps sits on a row edge while the rows move. The comp shows the headings in motion.
+3. A stage change does not mount the scene or the footer again. State and announcements in the host's scene stay. The new scene still rises in, through CSS on the panel.
+4. A second change during a handoff starts from where each portrait is at that moment, also for a portrait inside a row that moves.
+5. A change of `data-ts-motion-reduced` on an ancestor during a handoff ends the travel. The component watches for it only while a handoff runs. The layout helper (`internal/motion/layout.ts`) did not change.
+6. With reduced motion the fade ends at the final look of each element, forward and back. A queued portrait keeps its dim state through the fade.
+7. The preview example has two buttons, "Previous stage" and "Next stage". They are disabled at the ends. It has no "all done" mode.
+
+Travelling finding (onboarding template, task 003):
+8. The template reads the `.ts-stat-tile__value` class for the place of the number, and falls back to the tile. `StatTile` has no `data-slot` for its number. The template already styles library classes.
+9. A travel that is cancelled lands its number at once and removes the copy. This covers a stage change, the finished research, unmount, a change of the motion preference, a window resize and a scroll inside the template.
+10. The copy takes its size from the chip and corrects for CSS zoom. It is appended to `.ob-shell` with `position: fixed`.
+11. With reduced motion the template adds no fade of its own. `RollingDigits` already fades a new number.
+12. After a number lands, the template sets the library variable `--motion-rolling-fade-animation` to `none` on that tile. Without it, a later change to reduced motion plays the fade of `RollingDigits` again. The variable is not documented API. A small library task can replace it.
+13. The hook sets the `data-stat-edge` attribute on the tile itself, and removes it when the edge animation ends. The pop marker (`data-arrived`) is cleared when the pop ends, so a change of the motion preference does not play it again.
+14. In the dark theme the template sets `--search-activity-success-text` on the copy, because the copy is outside `SearchActivity`.
+15. The browser test "stat tiles reach done together" now allows a tile to land after its feed row: the landed count is at most the count of done rows, and all four land at the end. The new travel test records the page with a `MutationObserver`, with no fixed wait (D49).
+
+Declined gate findings:
+16. Task 002, gate review and Codex on #339: remove the layout keys from the headings. Declined; see item 2.
+17. Task 003: do not read `.ts-stat-tile__value`. Declined; see item 8.
+18. Task 003: remove the scale to 1.06 at the middle of the path. Declined. It is in the comp.
+
+**Status**: answered — Fable decided all of them during the gates. D73 has a sentence for items 1, 2 and 8. Three small follow-ups are listed in `dev/milestones/v0.24-status-motion/004-accept.md`.
