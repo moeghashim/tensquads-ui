@@ -179,7 +179,7 @@ export function buildDelay(tick: number): number {
 	return tick % 2 === 1 ? SECTION_BUILD_TIME : SECTION_GAP_TIME;
 }
 
-/** The first tick for a stage that opens with `initialBuildStep` (the building section's index). */
+/** The first tick for a stage that opens with `initialWebsiteBuildStep` (the building section's index). */
 export function buildTickFromStep(step: number | undefined): number {
 	if (typeof step !== "number") return 1;
 	if (step >= WEBSITE_SECTIONS) return BUILD_TICKS;
