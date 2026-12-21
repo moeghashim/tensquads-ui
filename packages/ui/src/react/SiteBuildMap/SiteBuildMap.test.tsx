@@ -184,9 +184,26 @@ describe("SiteBuildMap", () => {
 		expect(status).toHaveAttribute("data-state", "queued");
 		rerender(<SiteBuildMap sections={withStates(["building", "queued", "queued", "queued"])} />);
 		expect(status).toHaveTextContent("Building · Hero");
+		rerender(<SiteBuildMap sections={withStates(["done", "queued"])} />);
+		expect(status).toHaveTextContent("Next · Menu");
+		rerender(<SiteBuildMap sections={SECTIONS} />);
+		expect(status).toHaveTextContent("Building · Menu");
+		rerender(<SiteBuildMap sections={withStates(["done", "done"])} />);
+		expect(status).toHaveTextContent("Next · Order & checkout");
 		rerender(<SiteBuildMap sections={withStates(["done", "done", "done", "done"])} />);
 		expect(status).toHaveTextContent("All sections ready");
 		expect(status).toHaveAttribute("data-state", "done");
+	});
+
+	it("names the next queued section in Arabic unless the host supplies a status", () => {
+		const sections: SiteBuildMapSection[] = [
+			{ id: "hero", label: "الواجهة", state: "done" },
+			{ id: "menu", label: "القائمة", state: "queued" },
+		];
+		const { rerender } = render(<SiteBuildMap sections={sections} locale="ar" />);
+		expect(screen.getByText("التالي · القائمة")).toBeInTheDocument();
+		rerender(<SiteBuildMap sections={sections} locale="ar" status="اكتملت الواجهة" />);
+		expect(screen.getByText("اكتملت الواجهة")).toBeInTheDocument();
 	});
 
 	it("animates status replacements even when returning to the initial text", () => {

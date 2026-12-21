@@ -22,6 +22,7 @@ export type SiteBuildMapLabels = {
 	building: string;
 	done: string;
 	sections: string;
+	next: string;
 	waiting: string;
 	allDone: string;
 };
@@ -42,6 +43,7 @@ const DEFAULT_LABELS: Record<Locale, SiteBuildMapLabels> = {
 		building: "Building",
 		done: "Done",
 		sections: "Site sections",
+		next: "Next",
 		waiting: "Waiting to start",
 		allDone: "All sections ready",
 	},
@@ -50,6 +52,7 @@ const DEFAULT_LABELS: Record<Locale, SiteBuildMapLabels> = {
 		building: "قيد البناء",
 		done: "تم",
 		sections: "أقسام الموقع",
+		next: "التالي",
 		waiting: "بانتظار بدء البناء",
 		allDone: "كل الأقسام جاهزة",
 	},
@@ -132,6 +135,19 @@ function overallState(sections: readonly SiteBuildMapSection[]): SiteBuildMapSec
 	if (sections.some((section) => section.state === "building")) return "building";
 	if (sections.length > 0 && sections.every((section) => section.state === "done")) return "done";
 	return "queued";
+}
+
+function defaultStatus(
+	sections: readonly SiteBuildMapSection[],
+	mapState: SiteBuildMapSectionState,
+	labels: SiteBuildMapLabels,
+): string {
+	if (mapState === "done") return labels.allDone;
+	const building = sections.find((section) => section.state === "building");
+	if (building) return `${labels.building} · ${building.label}`;
+	const next = sections.find((section) => section.state === "queued");
+	if (next && sections.some((section) => section.state === "done")) return `${labels.next} · ${next.label}`;
+	return labels.waiting;
 }
 
 function stateLabel(state: SiteBuildMapSectionState, labels: SiteBuildMapLabels): string {
@@ -268,10 +284,7 @@ export function SiteBuildMap({
 
 	const first = visible[0];
 	const firstKind = first ? siteBuildMapSectionKind(first, 0) : "hero";
-	const building = visible.find((section) => section.state === "building");
-	const statusText =
-		status ??
-		(mapState === "done" ? labels.allDone : building ? `${labels.building} · ${building.label}` : labels.waiting);
+	const statusText = status ?? defaultStatus(visible, mapState, labels);
 	// The status line rises in only when its text changes, never on mount.
 	const [initialStatus, setInitialStatus] = useState<string | null>(statusText);
 	if (initialStatus !== null && statusText !== initialStatus) setInitialStatus(null);

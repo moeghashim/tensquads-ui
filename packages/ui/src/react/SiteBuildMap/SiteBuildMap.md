@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | `sections` | `readonly SiteBuildMapSection[]` | Required. Ordered page sections with `id`, `label` (for example `"Order & checkout"`), optional `shortLabel` (chip text, for example `"Order"`; defaults to `label`), `state` (`"queued" \| "building" \| "done"`) and optional `kind` (`"hero" \| "grid" \| "row" \| "map"`). The first section defaults to `"hero"`, the others to `"row"`. |
 | `address` | `string` | Optional site address in the browser bar, for example `"sara-cafe.tensquads.site"`. It always reads left to right, also in Arabic. |
-| `status` | `string` | Optional status line, for example `"Placing the headline"`. Without it the line says `Building · <section>` while a section builds, `All sections ready` when every section is done, and `Waiting to start` otherwise. |
+| `status` | `string` | Optional status line, for example `"Placing the headline"`. Without it the line says `All sections ready` when every section is done, `Building · <section>` while a section builds, `Next · <section>` between sections, and `Waiting to start` before work begins. `Next` uses the full label of the first queued section in page order. |
 | `locale` | `"en" \| "ar"` | Locale of the state words, the list name, the default status lines and the live announcement. Defaults to `"en"`. |
-| `labels` | `Partial<SiteBuildMapLabels>` | Optional overrides for `queued`, `building`, `done` (state words), `sections` (name of the chip list), `waiting` and `allDone` (default status lines). |
+| `labels` | `Partial<SiteBuildMapLabels>` | Optional overrides for `queued`, `building`, `done` (state words), `sections` (name of the chip list), `waiting`, `next` and `allDone` (default status lines). |
 
 Keep each section `id` unique and stable. The map uses it to find a section that changes to done. Other `div` props, such as `className`, go to the root.
 
