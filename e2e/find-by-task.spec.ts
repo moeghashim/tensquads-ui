@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { expectNoHorizontalScroll, openPreview, waitForAnimationsToSettle } from "./helpers/preview";
 
 const enLight = { locale: "en", theme: "light", direction: "ltr" } as const;
 test("task search follows the highlighted result and restores focus", async ({ page }) => {
@@ -60,6 +60,7 @@ test("an unknown task offers groups and a fresh search", async ({ page }) => {
 	await field.fill("edit prices");
 	await expect(dialog.getByRole("heading", { name: "RecordTable" })).toBeVisible();
 	await expectNoHorizontalScroll(page);
+	await waitForAnimationsToSettle(page);
 	expect((await new AxeBuilder({ page }).include('[data-slot="dialog-content"]').analyze()).violations).toEqual([]);
 });
 test("the component filter and builder both find the price task", async ({ page }) => {
