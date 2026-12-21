@@ -46,6 +46,7 @@ import {
 	type SquadRunningTask,
 	type SquadScheduledTask,
 } from "./data/onboarding-data";
+import { useFindingTravel } from "./finding-travel";
 import { appendTurn, INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage";
 import { MenuKiosk } from "./menu/MenuKiosk";
 import { formatOnboardingNumber, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
@@ -265,6 +266,9 @@ export function OnboardingDemo({
 		() => researchSnapshot(researchPhase === "result" ? RESEARCH_TICKS : researchTick, dataset, locale),
 		[researchPhase, researchTick, dataset, locale],
 	);
+	// A finding travels from the rail to its stat tile; the tile shows its number when it lands (D73).
+	const shellRef = useRef<HTMLDivElement>(null);
+	const travel = useFindingTravel(shellRef, stage === "market" && researchPhase === "live", research.statsLanded);
 	const sections = useMemo(() => resolveWebsiteSections(path, locale, []), [path, locale]);
 	const build = useMemo(() => buildSnapshot(buildTick, sections, locale), [buildTick, sections, locale]);
 	const stageLine =
@@ -372,6 +376,7 @@ export function OnboardingDemo({
 	const fullLabel = ar ? "صفحة كاملة" : "Full page";
 	return (
 		<div
+			ref={shellRef}
 			className="ob-shell"
 			data-expanded={expanded}
 			dir={ar ? "rtl" : "ltr"}
@@ -514,6 +519,7 @@ export function OnboardingDemo({
 								locale={locale}
 								phase={researchPhase}
 								research={research}
+								travel={travel}
 								onViewCompleted={() => setResearchPhase("result")}
 								appliedGapIds={appliedGapIds}
 								onToggleGap={handleToggleGap}

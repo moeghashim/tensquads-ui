@@ -10,6 +10,56 @@ function infiniteAnimations(panel: Locator) {
 	);
 }
 
+function finiteAnimations(panel: Locator) {
+	return panel.evaluate(
+		(el) =>
+			el
+				.getAnimations({ subtree: true })
+				.filter((anim) => anim.playState !== "finished" && anim.effect?.getTiming().iterations !== Infinity).length,
+	);
+}
+
+test("BuildStatus hands the work from one stage to the next", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
+
+	const panel = page.getByRole("region", { name: "Build status · Stage handoff", exact: true });
+	await expect(panel.getByRole("img", { name: "Step 2 of 5, Market" })).toBeVisible();
+	await expect(panel.getByRole("list", { name: "Done" }).getByRole("listitem")).toHaveCount(1);
+	await expect.poll(() => finiteAnimations(panel)).toBe(0);
+
+	const next = page.getByRole("button", { name: "Next stage", exact: true });
+	// Read the panel right after React commits the click, while the handoff plays.
+	const started = await next.evaluate(async (button) => {
+		const root = document.querySelector('[data-testid="build-status-handoff"]');
+		if (!root || !(button instanceof HTMLElement)) throw new Error("Missing handoff preview");
+		await new Promise<void>((resolve) => {
+			const observer = new MutationObserver(() => {
+				observer.disconnect();
+				resolve();
+			});
+			observer.observe(root, { childList: true, subtree: true });
+			button.click();
+		});
+		const portraits = ['[data-slot="build-status-squadmate"]', '[data-ts-layout-key="mate:market"]'].map(
+			(selector) => root.querySelector(selector)?.getAnimations().length ?? 0,
+		);
+		return { handoff: root.hasAttribute("data-handoff"), portraits };
+	});
+	expect(started.handoff).toBe(true);
+	expect(started.portraits.every((count) => count > 0)).toBe(true);
+
+	await expect(panel.getByText("Step 3 of 5", { exact: true })).toBeVisible();
+	await expect(panel.getByRole("img", { name: "Step 3 of 5, Website" })).toBeVisible();
+	await expect(panel.getByRole("group", { name: "Now" }).getByText("Angkor is building your website")).toBeVisible();
+	const done = panel.getByRole("list", { name: "Done" }).getByRole("listitem");
+	await expect(done).toHaveCount(2);
+	await expect(done.nth(1)).toContainText("Market");
+	await expect(panel).not.toHaveAttribute("data-handoff");
+	await expect.poll(() => finiteAnimations(panel)).toBe(0);
+	await expect(panel.locator("[data-handoff-enter]")).toHaveCount(0);
+});
+
 test("BuildStatus shows the static preview states with no input or button", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
 

@@ -208,7 +208,7 @@
 		background: var(--ts-surface);
 	}
 
-	.ts-build-status__row[data-state="queued"] .ts-build-status__row-mate {
+	.ts-build-status__row[data-state="queued"] .ts-build-status__row-mate > .ts-squadmate {
 		opacity: 0.5;
 	}
 
@@ -244,6 +244,38 @@
 		overflow-wrap: anywhere;
 	}
 
+	/*
+	 * Stage handoff (D73). BuildStatus sets [data-handoff] on the root while the portraits and rows travel
+	 * with the internal layout helper, and [data-handoff-enter] on a row or portrait that has no old place.
+	 * Both attributes go away when the motion ends or is cancelled.
+	 */
+	[data-handoff] .ts-build-status__now-mate,
+	[data-handoff] .ts-build-status__row-mate {
+		position: relative;
+		z-index: 1;
+	}
+
+	[data-handoff] .ts-build-status__scene,
+	[data-handoff] .ts-build-status__footer {
+		animation: ts-build-status-rise var(--ts-duration-enter) var(--ts-ease-enter)
+			calc(var(--ts-duration-spring-smooth) * 0.6) both;
+	}
+
+	.ts-build-status__row[data-handoff-enter] .ts-build-status__row-text {
+		animation: ts-build-status-rise var(--ts-duration-enter) var(--ts-ease-enter)
+			calc(var(--ts-duration-spring-smooth) / 2) both;
+	}
+
+	.ts-build-status__row[data-handoff-enter][data-state="done"] {
+		animation: ts-build-status-tint var(--ts-duration-spring-gentle) var(--ts-ease-basic)
+			calc(var(--ts-duration-spring-smooth) / 2) both;
+	}
+
+	.ts-build-status__now-mate[data-handoff-enter],
+	.ts-build-status__row-mate[data-handoff-enter] {
+		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
+	}
+
 	.ts-build-status__live {
 		position: absolute;
 		inline-size: 1px;
@@ -257,6 +289,13 @@
 		from {
 			opacity: 0;
 			transform: translateY(var(--ts-space-1-5));
+		}
+	}
+
+	@keyframes ts-build-status-tint {
+		from {
+			border-color: var(--ts-success-surface);
+			background-color: var(--ts-success-surface);
 		}
 	}
 
@@ -285,6 +324,16 @@
 		content: none;
 	}
 
+	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__scene,
+	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__footer,
+	.ts-build-status__row[data-handoff-enter]:is([data-ts-motion-reduced] *) .ts-build-status__row-text {
+		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
+	}
+
+	.ts-build-status__row[data-handoff-enter][data-state="done"]:is([data-ts-motion-reduced] *) {
+		animation: none;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.ts-build-status__title[data-rise],
 		.ts-build-status__status[data-rise] {
@@ -300,6 +349,16 @@
 
 		.ts-build-status__bar [data-slot="progress-indicator"]::after {
 			content: none;
+		}
+
+		[data-handoff] .ts-build-status__scene,
+		[data-handoff] .ts-build-status__footer,
+		.ts-build-status__row[data-handoff-enter] .ts-build-status__row-text {
+			animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
+		}
+
+		.ts-build-status__row[data-handoff-enter][data-state="done"] {
+			animation: none;
 		}
 	}
 }

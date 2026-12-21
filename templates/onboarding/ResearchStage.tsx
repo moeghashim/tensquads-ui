@@ -31,6 +31,7 @@ import { useId, useMemo, useState } from "react";
 import type { ResearchSnapshot } from "./build-progress";
 import type { MenuKind } from "./data/menus";
 import { AGENT_ROLES, COMMON_COPY, getPathDataset, type PriceFilter } from "./data/onboarding-data";
+import type { FindingTravel } from "./finding-travel";
 import {
 	filterCompetitors,
 	formatOnboardingDecimal,
@@ -47,6 +48,8 @@ export interface ResearchStageProps {
 	readonly phase: ResearchPhase;
 	/** The shared research progress. The rail's `SearchActivity` reads the same snapshot. */
 	readonly research: ResearchSnapshot;
+	/** The travelling finding (D73): tiles that wait for their travel, and tiles that it just filled. */
+	readonly travel?: FindingTravel;
 	readonly onViewCompleted: () => void;
 	readonly appliedGapIds: readonly string[];
 	readonly onToggleGap: (gapId: string) => void;
@@ -59,6 +62,7 @@ export function ResearchStage({
 	locale,
 	phase,
 	research,
+	travel,
 	onViewCompleted,
 	appliedGapIds,
 	onToggleGap,
@@ -111,12 +115,13 @@ export function ResearchStage({
 
 				<div className="ts-stat-grid ob-research-stats">
 					{copy.liveStats.map((stat, index) => {
-						const landed = research.statsLanded[index] ?? false;
+						const landed = (research.statsLanded[index] ?? false) && !travel?.held.has(index);
 						return (
 							<StatTile
 								key={stat.label}
 								aria-live="off"
 								data-landed={landed}
+								data-arrived={landed && travel?.arrived.has(index) ? "" : undefined}
 								label={stat.label}
 								value={landed ? formatOnboardingNumber(stat.target, locale) : "—"}
 								delta={null}

@@ -390,7 +390,9 @@ test.describe("onboarding build status rail (D70)", () => {
 		let state = await snapshot();
 		for (let step = 0; step < 200 && state.title !== "Machu finished the market check"; step += 1) {
 			expect(state.findings).toBe(state.feedDone);
-			expect(state.landed).toBe(state.feedDone);
+			// A tile's number lands when its finding's travel ends (D73). The travel runs on the real
+			// animation timeline, not on the paused page clock, so a tile can only lag its finding.
+			expect(state.landed).toBeLessThanOrEqual(state.feedDone);
 			if (state.feed[runningSteps] === "running") {
 				await expectStillMachu("running");
 				await expectOnePerformer(page);
@@ -400,7 +402,8 @@ test.describe("onboarding build status rail (D70)", () => {
 			state = await snapshot();
 		}
 		expect(runningSteps).toBe(4);
-		expect(state).toMatchObject({ findings: 4, landed: 4, feed: ["done", "done", "done", "done"] });
+		await expect(page.locator('.ob-research [data-landed="true"]')).toHaveCount(4);
+		expect(state).toMatchObject({ findings: 4, feed: ["done", "done", "done", "done"] });
 		await expect(rail(page)).toHaveAttribute("data-complete", "");
 		await expectStillMachu("done");
 		expect(
@@ -413,6 +416,51 @@ test.describe("onboarding build status rail (D70)", () => {
 		await page.clock.runFor(2000);
 		await expect(page.locator('[data-research-phase="result"]')).toBeVisible();
 		await expect(rail(page).locator('[data-slot="search-activity-finding"]')).toHaveCount(4);
+	});
+
+	test("a finding travels from the rail to its stat tile, and the number lands when it arrives (D73)", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openOnboarding(page);
+		await answerInterview(page);
+		await pauseClock(page);
+		const readCopies = await page.evaluateHandle(() => {
+			const records: unknown[] = [];
+			const observer = new MutationObserver((mutations) => {
+				for (const mutation of mutations) {
+					for (const node of mutation.addedNodes) {
+						if (!(node instanceof HTMLElement && node.matches(".ob-finding-copy"))) continue;
+						const tile = document.querySelector('.ob-research [data-slot="stat-tile"]');
+						records.push({
+							hidden: node.getAttribute("aria-hidden"),
+							inert: node.inert,
+							slot: node.getAttribute("data-slot"),
+							landed: tile?.getAttribute("data-landed"),
+							fits: document.documentElement.scrollWidth <= window.innerWidth,
+						});
+					}
+				}
+			});
+			observer.observe(document.body, { childList: true, subtree: true });
+			return () => {
+				observer.disconnect();
+				return records;
+			};
+		});
+		await page.getByRole("button", { name: "Start market research" }).click();
+		const chips = rail(page).locator('[data-slot="search-activity-finding"]');
+		const tile = page.locator('.ob-research [data-slot="stat-tile"]').first();
+		const copies = page.locator(".ob-finding-copy");
+		await expect(tile).toHaveAttribute("data-landed", "false");
+		for (let step = 0; step < 60 && (await chips.count()) === 0; step += 1) await page.clock.runFor(100);
+		await expect(chips.first()).toBeVisible();
+		await expect(tile).toHaveAttribute("data-landed", "true");
+		await expect(copies).toHaveCount(0);
+		expect(await readCopies.evaluate((read) => read())).toEqual([
+			{ hidden: "true", inert: true, slot: null, landed: "false", fits: true },
+		]);
+		await expect(page.locator('.ob-research [data-landed="true"]')).toHaveCount(1);
 	});
 
 	test("the Website map and the frame show the same section in work", async ({ page }) => {

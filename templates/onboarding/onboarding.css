@@ -1133,8 +1133,102 @@
 	}
 }
 
+/*
+ * Travelling finding (D73). The copy has the chip's class and content, so it looks like the chip.
+ * It starts at the chip (`--ob-finding-from-*`) and travels to the number (`--ob-finding-*`).
+ * It waits for the chip's own pop, travels, then fades. The script lands the number on the end
+ * event of the travel.
+ */
+.ob-finding-copy {
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	z-index: 40;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+	user-select: none;
+	translate: var(--ob-finding-from-x, 0) var(--ob-finding-from-y, 0);
+}
+
+.ob-finding-copy[data-travel] {
+	animation:
+		ob-finding-travel var(--ts-duration-spring-smooth) var(--ts-ease-move) var(--ts-duration-enter) both,
+		ob-finding-out var(--ts-duration-basic) var(--ts-ease-basic)
+		calc(var(--ts-duration-enter) + var(--ts-duration-spring-smooth)) forwards;
+}
+
+[data-theme="dark"] .ob-finding-copy {
+	--search-activity-success-text: var(--ts-success-surface-text);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .ob-finding-copy {
+		--search-activity-success-text: var(--ts-success-surface-text);
+	}
+}
+
+@keyframes ob-finding-travel {
+	from {
+		opacity: 0;
+		transform: translate(0, 0);
+	}
+	8% {
+		opacity: 1;
+	}
+	50% {
+		transform: translate(calc(var(--ob-finding-x) / 2), calc(var(--ob-finding-y) / 2)) scale(1.06);
+	}
+	to {
+		opacity: 1;
+		transform: translate(var(--ob-finding-x), var(--ob-finding-y));
+	}
+}
+
+@keyframes ob-finding-out {
+	from {
+		opacity: 1;
+		transform: translate(var(--ob-finding-x), var(--ob-finding-y));
+	}
+	to {
+		opacity: 0;
+		transform: translate(var(--ob-finding-x), var(--ob-finding-y));
+	}
+}
+
+/* The tile whose copy landed: the number pops once and a success edge fades. */
+.ob-research-stats [data-slot="stat-tile"][data-stat-edge] {
+	animation: ob-stat-edge var(--ts-duration-spring-gentle) var(--ts-ease-basic);
+}
+
+.ob-research-stats [data-arrived] .ts-stat-tile__value {
+	animation: ob-stat-pop var(--ts-duration-enter) var(--ts-ease-pop) both;
+}
+
+@keyframes ob-stat-pop {
+	from {
+		transform: scale(0.86);
+	}
+}
+
+@keyframes ob-stat-edge {
+	from {
+		border-color: var(--ts-success-text);
+		box-shadow:
+			0 0 0 var(--ts-space-0-5) var(--ts-success-surface),
+			var(--ts-shadow-100);
+	}
+}
+
 /* Reduced motion (D36): loops stop, one-shot rises become fades. */
 @media (prefers-reduced-motion: reduce) {
+	.ob-finding-copy {
+		display: none;
+	}
+	.ob-research-stats [data-slot="stat-tile"][data-stat-edge],
+	.ob-research-stats [data-arrived] .ts-stat-tile__value {
+		animation: none;
+	}
 	.ob-working-dot {
 		animation: none;
 	}
@@ -1148,6 +1242,15 @@
 }
 
 [data-ts-motion-reduced] .ob-working-dot {
+	animation: none;
+}
+
+[data-ts-motion-reduced] .ob-finding-copy {
+	display: none;
+}
+
+[data-ts-motion-reduced] .ob-research-stats [data-slot="stat-tile"][data-stat-edge],
+[data-ts-motion-reduced] .ob-research-stats [data-arrived] .ts-stat-tile__value {
 	animation: none;
 }
 
