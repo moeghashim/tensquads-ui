@@ -111,8 +111,9 @@ export function OnboardingDemo({
 	);
 	const [researchTick, setResearchTick] = useState(0);
 	const buildFrozen = typeof initialWebsiteBuildStep === "number";
+	const initialBuildTick = buildTickFromStep(initialWebsiteBuildStep);
 	const [buildTick, setBuildTick] = useState(() =>
-		stageIndex(initialStage) > stageIndex("website") ? BUILD_TICKS : buildTickFromStep(initialWebsiteBuildStep),
+		stageIndex(initialStage) > stageIndex("website") ? BUILD_TICKS : initialBuildTick,
 	);
 	const [appliedGapIds, setAppliedGapIds] = useState<string[]>(() => getDefaultAppliedGapIds(initialPath));
 	const [published, setPublished] = useState(false);
@@ -174,8 +175,8 @@ export function OnboardingDemo({
 	function handleStartResearch() {
 		setResearchTick(0);
 		setResearchPhase(prefersReducedMotion() ? "result" : "live");
-		setBuildTick(buildTickFromStep(undefined));
-		navigate("market");
+		setBuildTick(initialBuildTick);
+		navigate("market", true);
 	}
 
 	const handleToggleGap = useCallback((gapId: string) => {
@@ -214,10 +215,10 @@ export function OnboardingDemo({
 		setAppliedGapIds(getDefaultAppliedGapIds("burgers"));
 		setResearchTick(0);
 		setResearchPhase("live");
-		setBuildTick(buildTickFromStep(undefined));
+		setBuildTick(initialBuildTick);
 		setConversationOpen(false);
 		setPublished(false);
-	}, [scrollTop]);
+	}, [initialBuildTick, scrollTop]);
 
 	const ar = locale === "ar";
 	const helperTitle = `${petraName} · ${ar ? "القائدة" : "Master"}`;
@@ -239,9 +240,9 @@ export function OnboardingDemo({
 		returnFocus.current = target;
 		setExpanded(false);
 	}
-	function navigate(next: OnboardingStageId) {
+	function navigate(next: OnboardingStageId, newRun = false) {
 		if (next === stage) return;
-		if (stage === "idea" && interviewState.selectedPath) {
+		if (stage === "idea" && interviewState.selectedPath && (newRun || interviewState.selectedPath !== path)) {
 			setPath(interviewState.selectedPath);
 			setAppliedGapIds(getDefaultAppliedGapIds(interviewState.selectedPath));
 		}

@@ -603,11 +603,58 @@ describe("OnboardingDemo build status rail", () => {
 		expect(screen.queryByRole("button", { name: "Start market research" })).toBeNull();
 	});
 
+	test("returning through Idea keeps the café insight on the site and in the rail until a new run", () => {
+		render(<OnboardingDemo />);
+		const nav = within(screen.getByRole("navigation"));
+		fireEvent.click(screen.getByRole("button", { name: "Specialty coffee & matcha café" }));
+		fireEvent.click(screen.getByRole("button", { name: "Cedar Quarter · open from 6 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 20–24)" }));
+		fireEvent.click(nav.getByRole("button", { name: "Market" }));
+		fireEvent.click(screen.getByRole("button", { name: "Use this", pressed: false }));
+		fireEvent.click(nav.getByRole("button", { name: "Idea" }));
+		fireEvent.click(nav.getByRole("button", { name: "Website" }));
+		expect(within(rail()).getByRole("list", { name: "Done" })).toHaveTextContent("3 insights picked");
+		expect(screen.getByText(/Every drink lets guests pick temperature/)).toBeInTheDocument();
+		fireEvent.click(nav.getByRole("button", { name: "Market" }));
+		expect(screen.getAllByRole("button", { name: "Use this", pressed: true })).toHaveLength(3);
+		fireEvent.click(nav.getByRole("button", { name: "Idea" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start market research" }));
+		expect(screen.getAllByRole("button", { name: "Use this", pressed: true })).toHaveLength(2);
+	});
+
+	test("starting research preserves a frozen completed website in the frame and map", () => {
+		const { container } = render(<OnboardingDemo initialWebsiteBuildStep={4} />);
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 32–36)" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start market research" }));
+		fireEvent.click(screen.getByRole("button", { name: "Build website with these insights" }));
+		expect(within(now()).getByText("Angkor finished your website")).toBeInTheDocument();
+		for (const slot of ["site-build-map-chip", "website-build-frame-section"]) {
+			expect(container.querySelectorAll(`[data-slot="${slot}"][data-state="done"]`)).toHaveLength(4);
+		}
+	});
+
+	test("Start over restores the frozen menu section before navigating directly to Website", () => {
+		const { container } = render(<OnboardingDemo initialStage="launch" initialWebsiteBuildStep={2} />);
+		fireEvent.click(screen.getByRole("button", { name: "Publish store with Petra" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start over" }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Website" }));
+		for (const slot of ["site-build-map-chip", "website-build-frame-section"]) {
+			expect(container.querySelector(`[data-slot="${slot}"][data-state="building"]`)).toHaveAttribute(
+				"data-section-id",
+				"menu",
+			);
+		}
+	});
+
 	test("Market navigation uses the café chosen in Idea for the report, Done list and log", () => {
 		render(<OnboardingDemo />);
 		fireEvent.click(screen.getByRole("button", { name: "Specialty coffee & matcha café" }));
 		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
-		expect(screen.getByRole("heading", { level: 1, name: /^Cedar Quarter café market research/ })).toBeInTheDocument();
+		expect(
+			screen.getByRole("heading", { level: 1, name: /^Cedar Quarter café market research/ }),
+		).toBeInTheDocument();
 		expect(within(rail()).getByRole("list", { name: "Done" })).toHaveTextContent(
 			"Specialty coffee & matcha café · Cedar Quarter",
 		);
