@@ -4,8 +4,9 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { BUILD_TICKS, buildDelay, RESEARCH_REPORT_HOLD, RESEARCH_TICKS, researchDelay } from "./build-progress.js";
 import { getMenu } from "./data/menus.js";
-import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
+import { COMMON_COPY, getPathDataset, INTERVIEW_COPY, PETRA_BAR_COPY } from "./data/onboarding-data.js";
 import { OnboardingDemo } from "./OnboardingDemo.js";
 import { formatOnboardingSar } from "./onboarding-logic.js";
 
@@ -46,12 +47,17 @@ afterEach(() => {
 });
 
 describe("OnboardingDemo", () => {
-	test("keeps a single Petra conversation through stage navigation and expansion", () => {
+	test("keeps one Petra text box through stage navigation and expansion", () => {
 		const { container } = render(<OnboardingDemo />);
 		const nav = screen.getByRole("navigation");
 		expect(nav.querySelectorAll('[data-crop="bust"][data-size="24"]')).toHaveLength(5);
-		const chat = screen.getByRole("textbox", { name: "Message Petra" });
+		// Idea: the interview is the work view and owns the only Petra text box.
+		expect(screen.getAllByRole("textbox")).toEqual([screen.getByRole("textbox", { name: "Message Petra" })]);
 		fireEvent.click(within(nav).getByRole("button", { name: "Menu" }));
+		// From Market on, the Petra bar owns the only text box.
+		expect(screen.queryByRole("textbox", { name: "Message Petra" })).toBeNull();
+		const chat = screen.getByRole("textbox", { name: "Ask Petra" });
+		expect(screen.getAllByRole("textbox", { name: /Petra/ })).toEqual([chat]);
 		fireEvent.click(screen.getByRole("button", { name: "Phone" }));
 		expect(container.querySelector('[data-phone="true"]')).toBeTruthy();
 		fireEvent.click(screen.getByRole("button", { name: "Full page" }));
@@ -60,7 +66,7 @@ describe("OnboardingDemo", () => {
 		expect(chat).toHaveFocus();
 		fireEvent.click(within(nav).getByRole("button", { name: "Launch" }));
 		expect(screen.getByText("Order confirmed")).toBeVisible();
-		expect(screen.getByRole("textbox", { name: "Message Petra" })).toBe(chat);
+		expect(screen.getByRole("textbox", { name: "Ask Petra" })).toBe(chat);
 	});
 	test.each(["market", "website"] as const)("hydrates %s before applying reduced motion", async (stage) => {
 		stubBrowser(false);
@@ -144,6 +150,7 @@ describe("OnboardingDemo", () => {
 	test.each(["en", "ar"] as const)("keeps Petra messaging independent of working stages in %s", (locale) => {
 		stubBrowser(false);
 		const common = COMMON_COPY[locale];
+		const bar = PETRA_BAR_COPY[locale];
 		const reply =
 			locale === "en"
 				? "Noted — I've shared that with the squad without interrupting their work."
@@ -158,11 +165,11 @@ describe("OnboardingDemo", () => {
 				/>,
 			);
 			const title = screen.getByRole("heading", { level: 1 }).textContent;
-			const composer = screen.getByRole("textbox", { name: common.composerLabel });
-			expect(composer.getAttribute("placeholder")).toBe(common.composerWorking);
+			const composer = screen.getByRole("textbox", { name: bar.inputLabel });
+			expect(composer.getAttribute("placeholder")).toBe(bar.inputLabel);
 			fireEvent.change(composer, { target: { value: "Please keep the menu simple" } });
 			fireEvent.submit(composer.closest("form")!);
-			const thread = screen.getByRole("log", { name: common.composerLabel });
+			const thread = screen.getByRole("log", { name: bar.logLabel });
 			expect(within(thread).getByText("Please keep the menu simple")).toBeTruthy();
 			expect(within(thread).getByText(reply)).toBeTruthy();
 			expect(view.container.querySelector("[data-onboarding-stage]")?.getAttribute("data-onboarding-stage")).toBe(
@@ -176,7 +183,7 @@ describe("OnboardingDemo", () => {
 			for (const text of ["Use large menu photos", "Keep the colours calm"]) {
 				const website = view.container.querySelector("[data-website-status]");
 				const status = website?.getAttribute("data-website-status");
-				const message = screen.getByRole("textbox", { name: common.composerLabel });
+				const message = screen.getByRole("textbox", { name: bar.inputLabel });
 				fireEvent.change(message, { target: { value: text } });
 				fireEvent.submit(message.closest("form")!);
 				expect(view.container.querySelector("[data-onboarding-stage]")?.getAttribute("data-onboarding-stage")).toBe(
@@ -469,5 +476,155 @@ describe("OnboardingDemo", () => {
 		expect(screen.getByText("بيانات تجريبية")).toBeTruthy();
 		const orderAsideAr = screen.getByRole("complementary", { name: "طلبك" });
 		expect(within(orderAsideAr).getByText("كلاسيك سماش")).toBeTruthy();
+	});
+});
+
+describe("OnboardingDemo build status rail", () => {
+	const stages = ["idea", "market", "website", "menu", "launch"] as const;
+	const rail = () => screen.getByRole("region", { name: "Build status" });
+	const now = () => within(rail()).getByRole("group", { name: "Now" });
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	test.each(stages)("the %s rail is read-only and one Petra text box exists", (stage) => {
+		render(<OnboardingDemo initialStage={stage} initialResearchPhase={stage === "market" ? "result" : undefined} />);
+		expect(screen.getAllByRole("region", { name: "Build status" })).toHaveLength(1);
+		expect(within(rail()).queryAllByRole("textbox")).toHaveLength(0);
+		expect(within(rail()).queryAllByRole("button")).toHaveLength(0);
+		expect(within(rail()).getAllByRole("listitem").length).toBeGreaterThan(0);
+		const petraBoxes = screen.getAllByRole("textbox", { name: /Petra/ });
+		expect(petraBoxes).toHaveLength(1);
+		expect(petraBoxes[0]).toHaveAccessibleName(stage === "idea" ? "Message Petra" : "Ask Petra");
+	});
+
+	test("fills the brief in the rail as Petra's answers arrive", () => {
+		render(<OnboardingDemo />);
+		expect(within(now()).getByText("Petra is writing your brief")).toBeInTheDocument();
+		expect(within(now()).getByText("0 of 3 answers")).toBeInTheDocument();
+		const field = (label: string) => within(now()).getByText(label).closest("[data-state]") as HTMLElement;
+		expect(field("Business")).toHaveAttribute("data-state", "waiting");
+		expect(field("Location and hours")).toHaveAttribute("data-state", "empty");
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		expect(field("Business")).toHaveAttribute("data-state", "filled");
+		expect(within(field("Business")).getByText("Late-night smash burgers")).toBeInTheDocument();
+		expect(field("Location and hours")).toHaveAttribute("data-state", "waiting");
+		expect(within(now()).getByText("1 of 3 answers")).toBeInTheDocument();
+		expect(screen.queryByText("Answer Petra’s questions to complete your business brief.")).toBeNull();
+	});
+
+	test("the Market scene, the feed and the stat tiles read one research tick", () => {
+		stubBrowser(false);
+		vi.useFakeTimers();
+		const { container } = render(
+			<OnboardingDemo initialStage="market" initialPath="burgers" initialResearchPhase="live" />,
+		);
+		const feedStates = () =>
+			within(screen.getByRole("region", { name: "Live research activity" }))
+				.getAllByRole("listitem")
+				.map((item) => item.getAttribute("data-state"));
+		const findings = () => container.querySelectorAll('[data-slot="search-activity-finding"]').length;
+		const landed = () => container.querySelectorAll('[data-landed="true"]').length;
+		expect(findings()).toBe(0);
+		for (let tick = 0; tick < RESEARCH_TICKS; tick += 1) {
+			act(() => {
+				vi.advanceTimersByTime(researchDelay(tick));
+			});
+			const done = feedStates().filter((state) => state === "done").length;
+			expect(findings()).toBe(done);
+			expect(landed()).toBe(done);
+		}
+		expect(feedStates()).toEqual(["done", "done", "done", "done"]);
+		expect(within(now()).getByText("Machu finished the market check")).toBeInTheDocument();
+		expect(within(now()).getByText("4 searches · 41 sources read")).toBeInTheDocument();
+		expect(rail()).toHaveAttribute("data-complete");
+		act(() => {
+			vi.advanceTimersByTime(RESEARCH_REPORT_HOLD);
+		});
+		expect(container.querySelector('[data-research-phase="result"]')).toBeInTheDocument();
+		expect(findings()).toBe(4);
+	});
+
+	test("the Website map and the frame show the same section in work", () => {
+		stubBrowser(false);
+		vi.useFakeTimers();
+		const { container } = render(<OnboardingDemo initialStage="website" />);
+		const inWork = (slot: string) =>
+			Array.from(container.querySelectorAll(`[data-slot="${slot}"][data-state="building"]`)).map((node) =>
+				node.getAttribute("data-section-id"),
+			);
+		for (let tick = 1; tick < BUILD_TICKS; tick += 1) {
+			expect(inWork("site-build-map-chip")).toEqual(inWork("website-build-frame-section"));
+			expect(inWork("site-build-map-chip")).toHaveLength(tick % 2);
+			act(() => {
+				vi.advanceTimersByTime(buildDelay(tick));
+			});
+		}
+		expect(inWork("site-build-map-chip")).toEqual([]);
+		expect(container.querySelector('[data-website-status="ready"]')).toBeInTheDocument();
+		expect(within(now()).getByText("Angkor finished your website")).toBeInTheDocument();
+	});
+
+	test("opens and closes the conversation above the Petra bar with focus restored", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		const toggle = screen.getByRole("button", { name: "Conversation" });
+		expect(toggle).toHaveAttribute("aria-expanded", "false");
+		expect(screen.queryByRole("log")).toBeNull();
+		fireEvent.click(toggle);
+		expect(toggle).toHaveAttribute("aria-expanded", "true");
+		const log = screen.getByRole("log", { name: "Conversation with Petra" });
+		fireEvent.keyDown(log, { key: "Escape" });
+		expect(toggle).toHaveAttribute("aria-expanded", "false");
+		expect(toggle).toHaveFocus();
+		const input = screen.getByRole("textbox", { name: "Ask Petra" });
+		fireEvent.change(input, { target: { value: "Keep it calm" } });
+		fireEvent.submit(input.closest("form")!);
+		expect(toggle).toHaveAttribute("aria-expanded", "true");
+		expect(within(screen.getByRole("log")).getByText("Keep it calm")).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "What are they checking?" }));
+		expect(
+			within(screen.getByRole("log")).getAllByText(/Machu reads maps, reviews, menus and social posts/),
+		).toHaveLength(1);
+	});
+
+	test("the phone status strip opens the panel in a drawer", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		const strip = screen.getByRole("button", { name: /^Build status · Step 2 of 5 · Machu finished/ });
+		fireEvent.click(strip);
+		const sheet = screen.getByRole("dialog", { name: "Build status" });
+		expect(within(sheet).getByRole("region", { name: "Build status" })).toBeInTheDocument();
+		expect(within(sheet).queryAllByRole("textbox")).toHaveLength(0);
+	});
+
+	test("a stage opened by URL shows earlier stages as done and never replays them", () => {
+		stubBrowser(false);
+		render(<OnboardingDemo initialStage="website" initialWebsiteBuildStep={4} />);
+		const done = within(rail()).getByRole("list", { name: "Done" });
+		expect(
+			within(done)
+				.getAllByRole("listitem")
+				.map((item) => item.textContent),
+		).toEqual([expect.stringContaining("Idea"), expect.stringContaining("Market")]);
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
+		expect(document.querySelector('[data-research-phase="result"]')).toBeInTheDocument();
+		expect(within(now()).getByText("Machu finished the market check")).toBeInTheDocument();
+	});
+
+	test("Start over clears the brief, the findings and the conversation", () => {
+		render(<OnboardingDemo initialStage="launch" />);
+		fireEvent.click(screen.getByRole("button", { name: "What happens after launch?" }));
+		fireEvent.click(screen.getByRole("button", { name: "Publish store with Petra" }));
+		expect(within(now()).getByText("Rio published your store")).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "Start over" }));
+		expect(within(now()).getByText("0 of 3 answers")).toBeInTheDocument();
+		expect(within(screen.getByRole("log")).queryByText("What happens after launch?")).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 32–36)" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start market research" }));
+		// Reduced motion opens the report at once; the rail shows the finished search.
+		expect(document.querySelector('[data-research-phase="result"]')).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Conversation" })).toHaveAttribute("aria-expanded", "false");
 	});
 });

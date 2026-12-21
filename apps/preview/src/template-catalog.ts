@@ -1247,6 +1247,27 @@ export const templates = {
 				},
 			},
 			{
+				name: "BuildStatus",
+				role: {
+					en: "Read-only rail that shows the stage meter, the working squadmate, one work scene and the done and next stages.",
+					ar: "لوحة للقراءة فقط تعرض مقياس المراحل وعضو الفريق العامل ومشهد العمل والمراحل المنجزة والتالية.",
+				},
+			},
+			{
+				name: "SearchActivity",
+				role: {
+					en: "Market scene in the rail: the query, the sources Machu reads and the findings, from the same events as the feed.",
+					ar: "مشهد السوق في اللوحة: البحث والمصادر التي يقرؤها ماتشو والنتائج، من أحداث السجل نفسها.",
+				},
+			},
+			{
+				name: "SiteBuildMap",
+				role: {
+					en: "Website scene in the rail: a small map of the page that fills section by section with the preview.",
+					ar: "مشهد الموقع في اللوحة: خريطة صغيرة للصفحة تمتلئ قسماً تلو الآخر مع المعاينة.",
+				},
+			},
+			{
 				name: "ActivityFeed",
 				role: {
 					en: "Host-driven live research feed with Machu, step states, rolling counts and a single polite status region.",

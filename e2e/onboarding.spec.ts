@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+import { expectAccessible } from "./helpers/preview";
 
 test.describe("onboarding demo", () => {
 	test("walks the Burgers path end to end with synced map/table, gap card, why note, and checkout", async ({
@@ -29,8 +30,10 @@ test.describe("onboarding demo", () => {
 		await page.getByRole("button", { name: "Olaya District · open till 3 am" }).click();
 		await page.getByRole("button", { name: "Mid-range (SAR 32–36)" }).click();
 
-		const composer = page.getByRole("textbox", { name: "Message Petra" });
-		await expect(composer).toHaveAttribute("placeholder", "Message Petra without interrupting…");
+		const interviewComposer = page.getByRole("textbox", { name: "Message Petra" });
+		await expect(interviewComposer).toHaveAttribute("placeholder", "Message Petra without interrupting…");
+		// From Market on, the Petra bar under the work view is the one place to talk to Petra (D70).
+		const composer = page.getByRole("textbox", { name: "Ask Petra" });
 
 		await page.getByRole("button", { name: "Start market research" }).scrollIntoViewIfNeeded();
 		await expect(track).toBeInViewport({ ratio: 1 });
@@ -43,6 +46,7 @@ test.describe("onboarding demo", () => {
 			page.getByRole("heading", { name: "Olaya District burger market research", level: 1 }),
 		).toBeVisible();
 		await expect(demoBadge).toBeVisible();
+		await expect(interviewComposer).toHaveCount(0);
 
 		await page.setViewportSize({ width: 390, height: 844 });
 		await expect(composer).toBeVisible();
@@ -177,7 +181,9 @@ test("navigates the studio and orders from both voice controls", async ({ page }
 	await page.getByRole("button", { name: "Back to split" }).click();
 	await nav.getByRole("button", { name: "Menu" }).click();
 	await page.getByRole("button", { name: "Expand preview" }).click();
-	await expect(page.locator(".ob-petra-dock")).toBeHidden();
+	await expect(page.getByRole("region", { name: "Build status" })).toBeHidden();
+	await expect(page.getByRole("textbox", { name: "Ask Petra" })).toBeHidden();
+	await expectAccessible(page);
 	await page.getByRole("button", { name: "Simulate voice order" }).click();
 	await expect(page.locator("output")).toHaveText("Add Classic Smash");
 	await page.getByRole("button", { name: "Keyboard" }).click();
@@ -186,19 +192,25 @@ test("navigates the studio and orders from both voice controls", async ({ page }
 	await input.press("Enter");
 	await expect(page.locator(".ob-kiosk__order-list")).toContainText("Nashville Crispy");
 	await page.getByRole("button", { name: "Ask Petra" }).click();
-	await expect(page.getByRole("textbox", { name: "Message Petra" })).toBeFocused();
+	await expect(page.getByRole("textbox", { name: "Ask Petra" })).toBeFocused();
 	await expect(page.locator(".ob-kiosk__order-list")).toContainText("Nashville Crispy");
 });
 for (const locale of ["en", "ar"]) {
-	test(`mirrors the Petra rail and stacks on mobile in ${locale}`, async ({ page }) => {
+	test(`mirrors the build status rail and stacks on mobile in ${locale}`, async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(`/templates/onboarding?stage=menu&frame=true&locale=${locale}`);
 		const workspace = page.locator(".ob-workspace");
-		const rail = page.locator(".ob-petra-dock");
+		const rail = page.locator(".ob-rail");
 		expect((await workspace.boundingBox())!.x < (await rail.boundingBox())!.x).toBe(locale === "en");
 		await page.setViewportSize({ width: 390, height: 844 });
-		expect((await workspace.boundingBox())!.y).toBeLessThan((await rail.boundingBox())!.y);
-		for (const target of [workspace, rail, page.locator(".ob-stage-content"), page.locator(".ob-topbar")]) {
+		await expect(rail).toBeHidden();
+		const strip = page.locator(".ob-status-strip");
+		const bar = page.locator(".ob-petra-bar");
+		const content = page.locator(".ob-stage-content");
+		expect((await strip.boundingBox())!.y).toBeLessThan((await content.boundingBox())!.y);
+		const contentBox = (await content.boundingBox())!;
+		expect(contentBox.y + contentBox.height).toBeLessThanOrEqual((await bar.boundingBox())!.y);
+		for (const target of [workspace, strip, bar, content, page.locator(".ob-topbar")]) {
 			expect(await target.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
 		}
 	});
@@ -221,3 +233,196 @@ for (const viewport of [
 		await expect(dialog.frameLocator("iframe").locator(".ob-kiosk__receipt-head")).toBeInViewport({ ratio: 1 });
 	});
 }
+
+async function openOnboarding(page: Page, query = "") {
+	await page.goto(`/templates/onboarding?locale=en&theme=light&frame=true${query}`);
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+}
+
+async function answerInterview(page: Page) {
+	await page.getByRole("button", { name: "Late-night smash burgers" }).click();
+	await page.getByRole("button", { name: "Olaya District · open till 3 am" }).click();
+	await page.getByRole("button", { name: "Mid-range (SAR 32–36)" }).click();
+}
+
+/** Pauses the page clock so the template's one timer per stage moves only when the test runs it. */
+async function pauseClock(page: Page) {
+	await page.clock.install({ time: new Date("2026-12-21T09:00:00Z") });
+	await page.clock.pauseAt(new Date("2026-12-21T09:00:01Z"));
+}
+
+test.describe("onboarding build status rail (D70)", () => {
+	const rail = (page: Page) => page.getByRole("region", { name: "Build status" });
+	const now = (page: Page) => rail(page).getByRole("group", { name: "Now" });
+
+	test("the rail is read-only, Petra has one text box and axe passes at every stage", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.setViewportSize({ width: 1440, height: 900 });
+		for (const stage of ["idea", "market", "website", "menu", "launch"]) {
+			await openOnboarding(page, `&stage=${stage}`);
+			await expect(rail(page)).toBeVisible();
+			await expect(rail(page).getByRole("textbox")).toHaveCount(0);
+			await expect(rail(page).getByRole("button")).toHaveCount(0);
+			const petra = page.getByRole("textbox", { name: /Petra/ });
+			await expect(petra).toHaveCount(1);
+			await expect(petra).toHaveAccessibleName(stage === "idea" ? "Message Petra" : "Ask Petra");
+			await expectAccessible(page);
+			if (stage === "website" || stage === "menu") {
+				await page.getByRole("button", { name: "Full page" }).click();
+				await expect(rail(page)).toBeHidden();
+				await expect(page.getByRole("textbox", { name: /Petra/ })).toHaveCount(0);
+				await expectAccessible(page);
+				await page.getByRole("button", { name: "Ask Petra" }).click();
+				await expect(page.getByRole("textbox", { name: "Ask Petra" })).toBeFocused();
+				await expect(rail(page)).toBeVisible();
+			}
+		}
+	});
+
+	test("the Idea brief fills in the rail as Petra's answers arrive", async ({ page }) => {
+		await openOnboarding(page);
+		const brief = now(page).locator(".ob-brief-sheet");
+		await expect(now(page).getByText("Petra is writing your brief")).toBeVisible();
+		await expect(brief.locator('[data-state="waiting"]')).toContainText("Business");
+		await page.getByRole("button", { name: "Late-night smash burgers" }).click();
+		await expect(brief.locator('[data-state="filled"]')).toHaveText(["BusinessLate-night smash burgers"]);
+		await expect(brief.locator('[data-state="waiting"]')).toContainText("Location and hours");
+		await expect(now(page).getByText("1 of 3 answers")).toBeVisible();
+	});
+
+	test("the Market scene, the feed and the stat tiles reach done together", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openOnboarding(page);
+		await answerInterview(page);
+		await pauseClock(page);
+		await page.getByRole("button", { name: "Start market research" }).click();
+		await expect(page.locator('[data-research-phase="live"]')).toBeVisible();
+		// Only the squadmate in the Now card moves while the stage runs (D33).
+		await expect(page.locator(".ts-squadmate[data-animated]")).toHaveCount(1);
+		await expect(now(page).locator(".ts-squadmate[data-animated]")).toHaveCount(1);
+		expect(
+			await page.evaluate(() =>
+				[...document.querySelectorAll<HTMLElement>(".ob-topbar .ts-squadmate, .ob-research .ts-squadmate")].flatMap(
+					(mate) => mate.getAnimations({ subtree: true }),
+				),
+			),
+		).toHaveLength(0);
+		const snapshot = () =>
+			page.evaluate(() => {
+				const feed = [...document.querySelectorAll(".ob-research li[data-state]")].map((item) =>
+					item.getAttribute("data-state"),
+				);
+				return {
+					title: document.querySelector('.ob-rail [data-slot="build-status-title"]')?.textContent,
+					findings: document.querySelectorAll('.ob-rail [data-slot="search-activity-finding"]').length,
+					landed: document.querySelectorAll('.ob-research [data-landed="true"]').length,
+					feed,
+					feedDone: feed.filter((state) => state === "done").length,
+				};
+			});
+		let state = await snapshot();
+		for (let step = 0; step < 200 && state.title !== "Machu finished the market check"; step += 1) {
+			expect(state.findings).toBe(state.feedDone);
+			expect(state.landed).toBe(state.feedDone);
+			await page.clock.runFor(100);
+			state = await snapshot();
+		}
+		expect(state).toMatchObject({ findings: 4, landed: 4, feed: ["done", "done", "done", "done"] });
+		await expect(rail(page)).toHaveAttribute("data-complete", "");
+		expect(
+			await rail(page).evaluate((root) =>
+				root
+					.getAnimations({ subtree: true })
+					.filter((animation) => animation.effect?.getTiming().iterations === Infinity),
+			),
+		).toHaveLength(0);
+		await page.clock.runFor(2000);
+		await expect(page.locator('[data-research-phase="result"]')).toBeVisible();
+		await expect(rail(page).locator('[data-slot="search-activity-finding"]')).toHaveCount(4);
+	});
+
+	test("the Website map and the frame show the same section in work", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await pauseClock(page);
+		await openOnboarding(page, "&stage=website");
+		const snapshot = () =>
+			page.evaluate(() => {
+				const ids = (selector: string) =>
+					[...document.querySelectorAll(`${selector}[data-state="building"]`)].map((node) =>
+						node.getAttribute("data-section-id"),
+					);
+				return {
+					map: ids('.ob-rail [data-slot="site-build-map-chip"]'),
+					frame: ids('.ob-website [data-slot="website-build-frame-section"]'),
+					ready: Boolean(document.querySelector('[data-website-status="ready"]')),
+				};
+			});
+		const seen = new Set<string>();
+		let state = await snapshot();
+		for (let step = 0; step < 200 && !state.ready; step += 1) {
+			expect(state.map).toEqual(state.frame);
+			for (const id of state.map) if (id) seen.add(id);
+			await page.clock.runFor(100);
+			state = await snapshot();
+		}
+		expect(state).toEqual({ map: [], frame: [], ready: true });
+		expect([...seen]).toEqual(["hero", "story", "menu", "location"]);
+		await expect(now(page).getByText("Angkor finished your website")).toBeVisible();
+	});
+
+	test("the conversation opens above the Petra bar and closes with focus restored", async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openOnboarding(page, "&stage=market");
+		const toggle = page.getByRole("button", { name: "Conversation", exact: true });
+		await expect(toggle).toHaveAttribute("aria-expanded", "false");
+		await toggle.click();
+		const log = page.getByRole("log", { name: "Conversation with Petra" });
+		await expect(log).toBeVisible();
+		const logBox = (await log.boundingBox())!;
+		const input = page.getByRole("textbox", { name: "Ask Petra" });
+		expect(logBox.y + logBox.height).toBeLessThanOrEqual((await input.boundingBox())!.y);
+		await log.focus();
+		await page.keyboard.press("Escape");
+		await expect(log).toBeHidden();
+		await expect(toggle).toBeFocused();
+		await input.fill("Keep the colours calm");
+		await input.press("Enter");
+		await expect(toggle).toHaveAttribute("aria-expanded", "true");
+		await expect(log.getByText("Keep the colours calm")).toBeVisible();
+		await expect(input).toBeFocused();
+	});
+
+	test("the phone status strip opens the panel in a drawer", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await openOnboarding(page, "&stage=market");
+		await expect(rail(page)).toBeHidden();
+		const strip = page.getByRole("button", { name: /^Build status · Step 2 of 5 · / });
+		await strip.click();
+		const sheet = page.getByRole("dialog", { name: "Build status" });
+		await expect(sheet.getByRole("region", { name: "Build status" })).toBeVisible();
+		await expect(sheet.getByRole("textbox")).toHaveCount(0);
+		await page.keyboard.press("Escape");
+		await expect(sheet).toBeHidden();
+		await expect(strip).toBeFocused();
+		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+	});
+
+	test("reduced motion opens the report at once and the rail shows the finished search with no loop", async ({
+		page,
+	}) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await openOnboarding(page);
+		await answerInterview(page);
+		await page.getByRole("button", { name: "Start market research" }).click();
+		await expect(page.locator('[data-research-phase="result"]')).toBeVisible();
+		await expect(now(page).getByText("Machu finished the market check")).toBeVisible();
+		await expect(rail(page).locator('[data-slot="search-activity-finding"]')).toHaveCount(4);
+		expect(
+			await rail(page).evaluate((root) =>
+				root
+					.getAnimations({ subtree: true })
+					.filter((animation) => animation.effect?.getTiming().iterations === Infinity),
+			),
+		).toHaveLength(0);
+	});
+});
