@@ -13,9 +13,9 @@ The orchestrator runs this after 002–006 merge into `v0.23-build-status`.
 - [x] The orchestrator compares the built template with the comp at the Market and Website stages, in English and Arabic, light and dark, at 1440 px and 390 px, and with reduced motion. Differences are fixed or recorded here.
 - [x] The rail has no text box at any stage, and the page has one place to talk to Petra.
 - [x] The milestone PR into `main` has green CI and a clean Codex review on its head. The orchestrator merges it.
-- [ ] The preview is deployed from `main` and Moe reviews `/templates/onboarding?stage=market` and `?stage=website` there.
+- [x] The preview is deployed from `main` and Moe reviews `/templates/onboarding?stage=market` and `?stage=website` there.
 - [x] A handoff note for the website thread lists what to adopt: `BuildStatus`, `SearchActivity`, `SiteBuildMap`, `WebsiteBuildFrame` `followBuild`, the Petra bar, and "Start over" in the top bar beside "Exit". The orchestrator sends it only when Moe asks.
-- [ ] `dev/milestones.json` marks v0.23-build-status done, and the PLAN.md row gets its date.
+- [x] `dev/milestones.json` marks v0.23-build-status done, and the PLAN.md row gets its date.
 
 ## Outcome (recorded by Fable on 2026-12-21)
 - Task PRs merged into `v0.23-build-status`: #326 (002 `BuildStatus`), #327 (004 `SiteBuildMap`), #328 (003 `SearchActivity`), #329 (005 `WebsiteBuildFrame`), #330 (006 template) and #331 (008 still feed portrait). Each passed the `no-mistakes` gate and 22 of 22 GitHub checks on its head. Codex completed on each head.
@@ -23,7 +23,11 @@ The orchestrator runs this after 002–006 merge into `v0.23-build-status`.
 - Milestone PR #332 merged to `main` as 7988044b with green CI and a clean Codex review on its head.
 - The decisions from the task gates are in `dev/open-questions.md` Q7. One flaky test outside this milestone is in Q8.
 - The five "stronger" ideas of D70 are not built. Moe has not chosen one.
-- Open: the preview deploy needs Moe's sign-in to the Cloudflare account of the gallery. Then Moe reviews the two stages. The milestone stays `active` in `dev/milestones.json` until then.
+- Deploy: the gallery moved to the 10claws Cloudflare account on 2026-12-21 (D72). It is at https://tensquads-ui-preview.moe-678.workers.dev. The first deploy there was `main` d6ba1961 (Cloudflare version f3e59f41).
+- Moe's review on 2026-12-21 gave two follow-up tasks. Both went to `main` as task PRs with 22 of 22 checks and a clean Codex review: #334 (010, the gallery address in the repository, D72) and #335 (009, chat boxes show focus with a dark edge, D71).
+- The gallery was deployed again from `main` bf2feed8 (Cloudflare version c28f7594). On the live site the chat boxes show no ring and an edge in `--ts-text`, in light and dark.
+- Moe reviewed the gallery and said "Go ahead" on 2026-12-21. The milestone is done.
+- Still Moe's to decide: `ActivityFeed.animated` ("I will decide later", 2026-12-21) and the five "stronger" ideas.
 
 ## Acceptance check (2026-12-21)
 The check ran on the production build of the preview at the last task head (c2284a1d, the same tree as the milestone head).
@@ -57,7 +61,7 @@ The comp was drawn on the website page `tensquads.com/interview`. The template h
 ## Handoff note for the website thread (not sent)
 Send this only when Moe asks.
 
-- Pin `@tensquads/ui` to the `main` commit of this milestone.
+- Pin `@tensquads/ui` to `main` bf2feed8 or later.
 - Right side of `/interview`: replace Petra's chat with `BuildStatus`. It has no text box and no button. Give it the five stages, the title, the status line and `progress` from the page state.
 - Market scene: put `SearchActivity` inside `BuildStatus`. Send the query, the sources and the findings from the same events that fill the research feed.
 - Website scene: put `SiteBuildMap` inside `BuildStatus`. Give the map and `WebsiteBuildFrame` the same build step.
@@ -67,3 +71,5 @@ Send this only when Moe asks.
 - Top bar: add "Start over" beside "Exit".
 - Phone width: the rail folds into a one-line status strip that opens the panel in a `Drawer`.
 - In Arabic, do not put "·" next to Arabic-Indic digits (D63). The template uses "، ".
+- Chat boxes (D71): the library `Chat` box now shows focus with a dark edge and no blue ring. A chat box with its own styles, such as "Ask Petra" on the website, follows `.ob-composer` in `templates/onboarding/onboarding.css`.
+- The gallery address is now https://tensquads-ui-preview.moe-678.workers.dev (D72). Change any link to the old address.

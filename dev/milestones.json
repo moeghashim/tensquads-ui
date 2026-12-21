@@ -394,7 +394,7 @@
     },
     {
       "id": "v0.23-build-status",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-build-status",
