@@ -1,0 +1,29 @@
+["mount",[["done",0,[]],["building",3,["ts-wbf-pulse","ts-wbf-rise","ts-wbf-out","ts-skeleton-pulse","ts-wbf-rise","ts-wbf-out","ts-skeleton-pulse","ts-skeleton-pulse","ts-wbf-wipe","ts-wbf-out","ts-skeleton-pulse"]],["queued",3,[]],["queued",3,[]],["queued",3,[]]]]
+["queued",[0,false,true],0]
+[800,[173,0,0,"inset(0px 0px 100%)"]]
+[1050,[167.0434112548828,0.992765,0,"inset(0px 0px 100%)"]]
+[1650,[167,1,1,"inset(0px 0px 97.2647%)"]]
+[3000,[167,1,1,"inset(0px 0px 0%)"]]
+["building",[0,false,true],0]
+["selection, mobile, Arabic, ref replacement",[true,true,[0]]]
+["done",[1,true,true],1]
+["cleanup",[0,1]]
+["default","mount",[0,0,"outside"]]
+["default",[0,0,"outside"],[0,0,"outside"],"offset",566]
+["focus","mount",[0,0,"outside"]]
+["focus",[0,0,""],[0,0,""],"offset",566]
+["nested","mount",[0,0,"outside"]]
+["nested",[0,0,"outside"],[466,0,"outside"],"offset",100]
+["page","mount",[0,0,"outside"]]
+["page",[0,0,"outside"],[0,471,"outside"],"offset",137]
+["stream","mount",[0,0,"outside"]]
+["stream retained content on late mobile/ar"]
+["stream",[0,0,"outside"],[314,0,"outside"],"offset",100]
+["en",["done","done","building","queued"]]
+["ar",["done","done","building","queued"]]
+
+Mount rows show state, placeholder count and active CSS animation names.
+Timed rows show milliseconds, title top in pixels, title opacity, body opacity and content clipping.
+Queued/building/done rows show [host clicks, button focused, original DOM node connected] and Chromium accessibility tree matches for Reserve 2.
+Selection row shows retained button, retained wipe animation and released ref IDs. Cleanup lists released IDs after unmount.
+Scroll rows show [container scrollTop, page scrollY, focused element ID] before and after advancement, then section offset in pixels. The focused Reserve 0 button has no ID. The scrollport reserves 15% plus a 10px section margin.
