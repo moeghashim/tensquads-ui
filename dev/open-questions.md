@@ -68,3 +68,46 @@
 5. Task 006: on phones, the Nodes demo opens on the step list. The first Graph view entry is fitted to the screen.
 6. Task 008: the root peer range for `react` and `react-dom` is `>=19.2.0 <20`, because DateRangePicker uses `useEffectEvent` (stable in React 19.2). The App Router needs Next.js 16 or newer. A fresh agent's Next.js 15 build failed without this note (D61).
 **Status**: answered — Opus approved all six during the gates; Moe approved the milestone preview on 2026-12-12. Each prop is documented in its template README.
+
+## Q7 — Public API and changed criteria during v0.23-build-status
+
+**Context**: D70 approved `BuildStatus`, `SearchActivity`, `SiteBuildMap` and `followBuild` on `WebsiteBuildFrame`. The task gates (#326 to #331) needed more decisions. Fable made them as the orchestrator on 2026-12-21.
+
+Public API:
+1. `ActivityFeed.animated?: boolean` (#331, default `true`). It is also the last optional OpenUI argument: `ActivityFeed(heading, steps, squadmate?, subtitle?, animated?)`. With `false` the portrait keeps its state and name and does not move. The comp shows a still portrait in the research feed, and only one squadmate may move at a time (D33).
+2. `SiteBuildMapLabels.next` (#327, default "Next" and "التالي"). Without a `status` prop the status line is: "All sections ready" when all are done; "Building · label" while one builds; "Next · label" when none builds and one is done; "Waiting to start" before the first.
+3. The OpenUI schemas reject duplicate ids: `BuildStatus` stages, `SiteBuildMap` sections, and `SearchActivity` sources and findings. The `BuildStatus` schema also rejects more than one running stage.
+
+Component behaviour:
+4. `BuildStatus`: `progress` of 1 means the running stage is complete. It stays the current stage, its squadmate shows `done`, and nothing loops.
+5. `SearchActivity`: the hub swells when a dot arrives. Each dot has a CSS twin at the hub with the same timing, so no clock is used. Only the first eight sources are drawn. The count uses `RollingDigits live="off"`, so the component has one live region. Below 280 px the decorative field scales down as one piece; the supported range stays 280 px to 360 px. The OpenUI adapter holds back the last finding while the stream is open, so a partial label is never shown or announced.
+6. `WebsiteBuildFrame`: the "Building" label sits on the top border at the inline end at every width. Queued content stays in the DOM, hidden and inert. Building content is visible and inert. A late streamed `device` or `locale` applies with no remount.
+
+Onboarding template (task 006 and task 008):
+7. The rail folds into the status strip at 60rem (960 px) and below. The task file said 640 px. Between 641 px and 960 px the rail left too little width for the work view.
+8. In the split, `WebsiteBuildFrame` gets `showSteps={false}`, so the page has one performer and one step list.
+9. Petra introduces herself one time. The read-only log ends with no unanswered question. At three of three answers the title is "Petra has your brief".
+10. The conversation is one list of turns (`InterviewState.turns`). Petra's stage lines are turns. The bar shows the last turn, and one unsent draft is shared by all stages.
+11. Each market search has one record of two sources. The rail, the pills and the feed read that record. The live step labels show no totals before the count arrives.
+12. The Menu stage shows no "Next" chip. After Publish, the work view says that the store is live.
+13. The Idea line in "Done" shows only the answers that the owner gave. It shows the sample only when no answer exists.
+14. Arabic uses "، " as the separator, never "·" next to Arabic-Indic digits (D63).
+15. `StageTrack` left the template README and the catalog highlights. `BuildStatus` is the first highlight.
+
+Declined gate findings:
+16. Tasks 003 and 004: the preview keeps its "Next step" and "Reset" controls. The specs use them, because a test of the timed Play sequence needs a fixed wait (D49).
+17. Task 006: the loading placeholders of the Market work view pulse for the 1.6 s before the report shows. A loading state may loop (D70).
+18. Task 006: no compatibility code for the old `extraNotes` field of `initialInterviewState`. Template props are copied source, not package API.
+19. Task 006: a half-finished interview that the owner resumes after a note at another stage keeps the note where it was typed.
+20. Three low-impact findings stay open as small follow-ups. They are listed in `dev/milestones/v0.23-build-status/007-accept.md`.
+
+**Status**: answered — Fable decided all of them during the gates. Moe was told about `ActivityFeed.animated` on 2026-12-21 and can still drop it.
+
+## Q8 — Flaky Nodes test: a far command destination is not at its centre
+
+**Context**: During the task 008 gate on 2026-12-21, `e2e/nodes-builder.spec.ts:118` ("Distant command destinations retain focus and visibility") failed one time. The destination node had focus and was selected, but for 5 s another element was at its centre point. 221 other tests passed. The second run of the unchanged tree passed (222 of 222). Task 008 does not touch the Nodes page. The machine was under load from the gate.
+**Options**:
+  1. Find the cause in how the Nodes canvas pans to a far node, and fix it there.
+  2. Do nothing until it fails again.
+**Recommendation**: Option 1 in a small task. D49 forbids a retry or a longer timeout, and the failure can be a real fault: the canvas may stop its pan before the node is clear of the panel.
+**Status**: open
