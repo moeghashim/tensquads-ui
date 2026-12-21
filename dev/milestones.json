@@ -391,6 +391,19 @@
         "001-studio-split-and-voice-menu",
         "002-accept"
       ]
+    },
+    {
+      "id": "v0.23-build-status",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-build-status",
+        "003-search-activity",
+        "004-site-build-map",
+        "005-website-frame-build",
+        "006-onboarding-template",
+        "007-accept"
+      ]
     }
   ]
 }
