@@ -85,12 +85,51 @@ test("BuildStatus runs no loop for a complete stage or when every stage is done"
 	expect(await infiniteAnimations(done)).toBe(0);
 });
 
-test("BuildStatus runs no loop for a running stage under reduced motion", async ({ page }) => {
-	await page.emulateMedia({ reducedMotion: "reduce" });
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
+for (const reduction of ["media", "attribute"] as const) {
+	test(`BuildStatus stops loops and fades changed text under reduced motion via ${reduction}`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: reduction === "media" ? "reduce" : "no-preference" });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
 
-	const middle = page.getByRole("region", { name: "Build status · Middle stage running with a scene", exact: true });
-	await expect(middle).toHaveAttribute("data-state", "running");
-	await expect(middle.getByText("Angkor is building your website")).toBeVisible();
-	expect(await infiniteAnimations(middle)).toBe(0);
-});
+		const live = page.getByTestId("build-status-live");
+		if (reduction === "attribute") {
+			await live.evaluate((el) => el.setAttribute("data-ts-motion-reduced", ""));
+		}
+		await expect(live.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "25");
+		expect(await infiniteAnimations(live)).toBe(0);
+
+		const send = page.getByRole("button", { name: "Send next event", exact: true });
+		await send.click();
+		await send.click();
+		await send.click();
+		await expect(live).toHaveAttribute("data-complete", "");
+
+		const motion = await send.evaluate(async (button) => {
+			const panel = document.querySelector('[data-testid="build-status-live"]');
+			if (!panel || !(button instanceof HTMLElement)) throw new Error("Missing live preview");
+			await new Promise<void>((resolve) => {
+				const observer = new MutationObserver(() => {
+					observer.disconnect();
+					resolve();
+				});
+				observer.observe(panel, { childList: true, subtree: true });
+				button.click();
+			});
+			return ["build-status-title", "build-status-status"].map((slot) => {
+				const text = panel.querySelector(`[data-slot="${slot}"]`);
+				const frames = text
+					?.getAnimations()
+					.flatMap(({ effect }) => (effect instanceof KeyframeEffect ? effect.getKeyframes() : []));
+				return {
+					text: text?.textContent,
+					fades: frames?.some((frame) => frame.opacity === "0"),
+					moves: frames?.some((frame) => "transform" in frame || "translate" in frame),
+				};
+			});
+		});
+		expect(motion).toEqual([
+			{ text: "Angkor is building your website", fades: true, moves: false },
+			{ text: "Task 1 of 4", fades: true, moves: false },
+		]);
+		expect(await infiniteAnimations(live)).toBe(0);
+	});
+}

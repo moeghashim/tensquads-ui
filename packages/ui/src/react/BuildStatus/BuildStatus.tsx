@@ -124,10 +124,15 @@ function buildAnnouncement(
 	progress: number | undefined,
 	labels: BuildStatusLabels,
 	locale: Locale,
-): string {
+): string | undefined {
 	const parts: string[] = [];
 	const finished = finishedIds(stages, progress);
-	for (const id of announced) if (!finished.has(id)) announced.delete(id);
+	let reset = false;
+	for (const id of announced) {
+		if (finished.has(id)) continue;
+		announced.delete(id);
+		reset = true;
+	}
 	for (const stage of stages) {
 		if (!finished.has(stage.id) || announced.has(stage.id)) continue;
 		announced.add(stage.id);
@@ -140,6 +145,7 @@ function buildAnnouncement(
 			parts.push(fill(labels.stageRunning, { label: stage.label }));
 		}
 	}
+	if (!reset && parts.length === 0) return undefined;
 	return parts.join(locale === "ar" ? "، " : ". ");
 }
 
@@ -182,7 +188,7 @@ const buildStatusPrimitive = definePrimitive({
 				options.locale,
 			);
 			previous = new Map(options.stages.map((stage) => [stage.id, stage.state]));
-			if (announcement) context.store.set({ announcement });
+			if (announcement !== undefined) context.store.set({ announcement });
 		});
 
 		return {};

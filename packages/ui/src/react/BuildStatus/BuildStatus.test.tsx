@@ -4,6 +4,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { BuildStatus, type BuildStatusStage, buildStatusStepText } from "./BuildStatus.js";
+import { buildStatusPropsSchema } from "./BuildStatus.openui.schema.js";
 
 declare global {
 	var __UI_SDK_STRICT__: boolean | undefined;
@@ -288,11 +289,6 @@ describe("BuildStatus", () => {
 		expect(segment.style.getPropertyValue("--ts-build-status-fill")).toBe("100%");
 		expect(segment).not.toHaveAttribute("data-indeterminate");
 
-		const css = readFileSync(resolve(import.meta.dirname, "../../styles/build-status.css"), "utf8");
-		const lightRules = css.match(/:where\(\[data-slot="build-status"\][^)]*\)/g) ?? [];
-		expect(lightRules.length).toBeGreaterThan(0);
-		for (const rule of lightRules) expect(rule).toContain(":not([data-complete])");
-
 		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Machu is searching the web" progress={0.9} />);
 		expect(root).not.toHaveAttribute("data-complete");
 		expect(container.querySelector('[data-slot="build-status-squadmate"] .ts-squadmate')).toHaveAttribute(
@@ -326,9 +322,14 @@ describe("BuildStatus", () => {
 	});
 
 	it("announces a complete stage again only after it went back to work", () => {
-		const { rerender } = render(<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={1} />);
+		const { rerender } = render(
+			<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={0.5} />,
+		);
 		const live = screen.getByRole("status");
 		expect(live).toBeEmptyDOMElement();
+
+		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Finished" progress={1} />);
+		expect(live).toHaveTextContent("Market is done");
 
 		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={0.5} />);
 		expect(live).toBeEmptyDOMElement();
@@ -380,13 +381,15 @@ describe("BuildStatus", () => {
 		expect(screen.getByText("Section 2 of 4")).toBeInTheDocument();
 		expect(screen.getByRole("progressbar", { name: "Building" })).toHaveAttribute("aria-valuenow", "50");
 		expect(slot(container, "build-status-row")).toHaveLength(4);
+	});
 
-		const css = readFileSync(resolve(import.meta.dirname, "../../styles/build-status.css"), "utf8");
-		expect(css).toContain("@media (prefers-reduced-motion: reduce)");
-		expect(css).toMatch(
-			/\[data-ts-motion-reduced\] \.ts-build-status__bar \[data-slot="progress-indicator"\]::after \{\s*content: none;/,
-		);
-		expect(css).toMatch(/\[data-ts-motion-reduced\] \.ts-build-status__title\[data-rise\]/);
+	it("allows at most one running OpenUI stage even at full progress", () => {
+		const props = { heading: "Build status", title: "Finished", progress: 1 };
+		expect(buildStatusPropsSchema.safeParse({ ...props, stages: at(BASE.length) }).success).toBe(true);
+		expect(buildStatusPropsSchema.safeParse({ ...props, stages: at(1) }).success).toBe(true);
+		const stages = at(1);
+		stages.push({ id: "extra", label: "Extra", state: "running" });
+		expect(buildStatusPropsSchema.safeParse({ ...props, stages }).success).toBe(false);
 	});
 
 	it("round-trips the English and Arabic OpenUI fixtures", () => {

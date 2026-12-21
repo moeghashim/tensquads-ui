@@ -11,7 +11,13 @@ const stageSchema = z.object({
 
 export const buildStatusPropsSchema = z.object({
 	heading: z.string().min(1).describe("Panel heading, for example Build status"),
-	stages: z.array(stageSchema).min(1).describe("Ordered stages"),
+	stages: z
+		.array(stageSchema)
+		.min(1)
+		.refine((stages) => stages.filter((stage) => stage.state === "running").length <= 1, {
+			message: "At most one stage can be running",
+		})
+		.describe("Ordered stages"),
 	title: z.string().min(1).describe("What the running squadmate does now"),
 	status: z.string().min(1).optional().describe("Optional status line under the title"),
 	progress: z

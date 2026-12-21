@@ -291,7 +291,7 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 				</div>
 			</section>
 
-			<section className="component-list" aria-label={locale === "ar" ? "عينة OpenUI" : copy.openui}>
+			<section className="component-list" aria-label={copy.openui}>
 				<TensquadsRenderer stream={stream} locale={locale} />
 			</section>
 		</div>
