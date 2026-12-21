@@ -101,7 +101,7 @@ Declined gate findings:
 19. Task 006: a half-finished interview that the owner resumes after a note at another stage keeps the note where it was typed.
 20. Three low-impact findings stay open as small follow-ups. They are listed in `dev/milestones/v0.23-build-status/007-accept.md`.
 
-**Status**: answered — Fable decided all of them during the gates. Moe was told about `ActivityFeed.animated` on 2026-12-21 and can still drop it.
+**Status**: answered — Fable decided all of them during the gates. Moe was told about `ActivityFeed.animated` on 2026-12-21 and said "I will decide later". It stays until he decides.
 
 ## Q8 — Flaky Nodes test: a far command destination is not at its centre
 
