@@ -73,6 +73,7 @@ export const catalogGroups = {
 		"Avatar",
 		"AvatarStack",
 		"BranchSwitcher",
+		"BuildStatus",
 		"BulkGeneration",
 		"Chat",
 		"ChatLauncher",

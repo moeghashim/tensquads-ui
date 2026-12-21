@@ -14,6 +14,7 @@ import {
 	BreadcrumbsList,
 	BreadcrumbsPage,
 	BreadcrumbsSeparator,
+	BuildStatus,
 	BulkGeneration,
 	Button,
 	Canvas,
@@ -801,6 +802,19 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							seconds: 14,
 						},
 					]}
+				/>
+			);
+		case "BuildStatus":
+			return (
+				<BuildStatus
+					heading={locale === "ar" ? "حالة البناء" : "Build status"}
+					locale={locale}
+					stages={[
+						{ id: "market", label: locale === "ar" ? "السوق" : "Market", state: "running", agent: "machu" },
+						{ id: "website", label: locale === "ar" ? "الموقع" : "Website", state: "queued", agent: "angkor" },
+					]}
+					title={locale === "ar" ? "ماتشو: البحث في الويب" : "Machu is searching the web"}
+					progress={0.4}
 				/>
 			);
 		case "ActivityFeed":

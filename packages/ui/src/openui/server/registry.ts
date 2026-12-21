@@ -13,6 +13,7 @@ import { BadgeOpenUISpec } from "../../react/Badge/Badge.openui.schema.js";
 import { BarChartOpenUISpec } from "../../react/BarChart/BarChart.openui.schema.js";
 import { BarsOpenUISpec } from "../../react/Bars/Bars.openui.schema.js";
 import { BreadcrumbsOpenUISpec } from "../../react/Breadcrumbs/Breadcrumbs.openui.schema.js";
+import { BuildStatusOpenUISpec } from "../../react/BuildStatus/BuildStatus.openui.schema.js";
 import { BulkGenerationOpenUISpec } from "../../react/BulkGeneration/BulkGeneration.openui.schema.js";
 import { ButtonOpenUISpec } from "../../react/Button/Button.openui.schema.js";
 import { CardOpenUISpec } from "../../react/Card/Card.openui.schema.js";
@@ -100,6 +101,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	BarChartOpenUISpec,
 	BarsOpenUISpec,
 	BreadcrumbsOpenUISpec,
+	BuildStatusOpenUISpec,
 	ButtonOpenUISpec,
 	CardOpenUISpec,
 	BulkGenerationOpenUISpec,

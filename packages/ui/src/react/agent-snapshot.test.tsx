@@ -64,6 +64,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	BarChart: { noControls: "Static chart" },
 	Bars: { noControls: "Static chart" },
 	Breadcrumbs: ["breadcrumbs"],
+	BuildStatus: ["build-status"],
 	BulkGeneration: ["button"],
 	Button: ["button"],
 	Card: { noControls: "Static summary card" },
