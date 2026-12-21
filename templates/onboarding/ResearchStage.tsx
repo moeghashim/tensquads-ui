@@ -2,7 +2,6 @@
 
 import {
 	ActivityFeed,
-	type ActivityFeedStep,
 	Badge,
 	Bars,
 	Button,
@@ -28,7 +27,8 @@ import {
 	squadmateCharacterName,
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
+import type { ResearchSnapshot } from "./build-progress";
 import type { MenuKind } from "./data/menus";
 import { AGENT_ROLES, COMMON_COPY, getPathDataset, type PriceFilter } from "./data/onboarding-data";
 import {
@@ -36,7 +36,6 @@ import {
 	formatOnboardingDecimal,
 	formatOnboardingNumber,
 	formatOnboardingSar,
-	prefersReducedMotion,
 	resolveSelectedCompetitorId,
 } from "./onboarding-logic";
 
@@ -46,20 +45,21 @@ export interface ResearchStageProps {
 	readonly path: MenuKind;
 	readonly locale: Locale;
 	readonly phase: ResearchPhase;
-	readonly onPhaseChange: (phase: ResearchPhase) => void;
+	/** The shared research progress. The rail's `SearchActivity` reads the same snapshot. */
+	readonly research: ResearchSnapshot;
+	readonly onViewCompleted: () => void;
 	readonly appliedGapIds: readonly string[];
 	readonly onToggleGap: (gapId: string) => void;
 	readonly onContinueToWebsite: () => void;
 	readonly initialSelectedCompetitorId?: string | null;
 }
 
-const LIVE_TICK_TOTAL = 10;
-
 export function ResearchStage({
 	path,
 	locale,
 	phase,
-	onPhaseChange,
+	research,
+	onViewCompleted,
 	appliedGapIds,
 	onToggleGap,
 	onContinueToWebsite,
@@ -70,33 +70,11 @@ export function ResearchStage({
 	const common = COMMON_COPY[locale];
 	const openNowId = useId();
 
-	const [tickStep, setTickStep] = useState<number>(1);
 	const [priceFilter, setPriceFilter] = useState<PriceFilter>("all");
 	const [openNowOnly, setOpenNowOnly] = useState(false);
 	const [selectedId, setSelectedId] = useState<string | null>(
 		() => initialSelectedCompetitorId ?? dataset.competitors[0]?.id ?? null,
 	);
-
-	// Deterministic ticking counts for the live research feed; reduced motion resolves immediately.
-	useEffect(() => {
-		if (phase !== "live") return;
-		if (prefersReducedMotion()) {
-			setTickStep(LIVE_TICK_TOTAL);
-			onPhaseChange("result");
-			return;
-		}
-		setTickStep(1);
-		let current = 1;
-		const timer = window.setInterval(() => {
-			current += 1;
-			setTickStep(Math.min(LIVE_TICK_TOTAL, current));
-			if (current >= LIVE_TICK_TOTAL + 2) {
-				window.clearInterval(timer);
-				onPhaseChange("result");
-			}
-		}, 180);
-		return () => window.clearInterval(timer);
-	}, [phase, onPhaseChange]);
 
 	const filteredCompetitors = useMemo(
 		() => filterCompetitors(dataset.competitors, { priceLevel: priceFilter, openNow: openNowOnly }),
@@ -109,34 +87,14 @@ export function ResearchStage({
 	);
 
 	if (phase === "live") {
-		const ratio = 0.55 + (tickStep / LIVE_TICK_TOTAL) * 0.45;
 		const machuLabel = `${squadmateCharacterName("machu", locale)} · ${AGENT_ROLES.machu?.[locale] ?? ""}`;
-		const feedSteps: ActivityFeedStep[] = dataset.liveSteps.map((step, index) => {
-			const state =
-				index === 0 || tickStep >= LIVE_TICK_TOTAL
-					? "done"
-					: index <= Math.ceil((tickStep / LIVE_TICK_TOTAL) * 3)
-						? "running"
-						: "queued";
-			const count =
-				state === "done"
-					? step.count
-					: state === "running"
-						? Math.max(1, Math.round(step.count * ratio))
-						: Math.max(1, Math.round(step.count * 0.35));
-			const localized = step[locale];
-			return {
-				id: step.id,
-				label: localized.text,
-				state,
-				count,
-				countLabel: localized.unit,
-				detail: localized.source,
-			};
-		});
 
 		return (
-			<div className="ob-research" data-research-phase="live">
+			<div
+				className="ob-research"
+				data-research-phase="live"
+				data-research-state={research.done ? "done" : "searching"}
+			>
 				<div className="ob-page-head">
 					<div>
 						<h1 className="ob-page-title">
@@ -145,21 +103,22 @@ export function ResearchStage({
 						<p className="ob-page-sub">{copy.liveSubtitle}</p>
 					</div>
 					<div className="ob-page-actions">
-						<Button type="button" variant="solid" size="md" onClick={() => onPhaseChange("result")}>
+						<Button type="button" variant="solid" size="md" onClick={onViewCompleted}>
 							{common.viewCompletedResearch}
 						</Button>
 					</div>
 				</div>
 
 				<div className="ts-stat-grid ob-research-stats">
-					{copy.liveStats.map((stat) => {
-						const liveVal = Math.max(1, Math.round(stat.target * ratio));
+					{copy.liveStats.map((stat, index) => {
+						const landed = research.statsLanded[index] ?? false;
 						return (
 							<StatTile
 								key={stat.label}
 								aria-live="off"
+								data-landed={landed}
 								label={stat.label}
-								value={formatOnboardingNumber(liveVal, locale)}
+								value={landed ? formatOnboardingNumber(stat.target, locale) : "—"}
 								delta={null}
 								foot={stat.foot}
 							/>
@@ -172,7 +131,8 @@ export function ResearchStage({
 						heading={copy.liveFeedTitle}
 						subtitle={machuLabel}
 						squadmate="machu"
-						steps={feedSteps}
+						animated={false}
+						steps={research.feedSteps}
 						locale={locale}
 					/>
 

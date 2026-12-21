@@ -358,8 +358,23 @@ for (const locale of ["en", "ar"] as const) {
 						name: locale === "en" ? "Market, current" : "السوق، حاليًا",
 					}),
 				).toHaveAttribute("aria-current", "step");
+			} else if (component.name === "BuildStatus") {
+				await expect(fixtureRegion.locator("[data-slot='build-status']")).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("img", {
+						name: locale === "en" ? "Step 2 of 5, Market" : "الخطوة ٢ من ٥، السوق",
+					}),
+				).toBeVisible();
 			} else if (component.name === "TaskQueue") {
 				await expect(fixtureRegion.locator("[data-slot='task-queue']")).toBeVisible();
+			} else if (component.name === "SiteBuildMap") {
+				await expect(fixtureRegion.locator("[data-slot='site-build-map']")).toBeVisible();
+				await expect(fixtureRegion.locator("[data-slot='site-build-map-slot']")).toHaveCount(4);
+				await expect(
+					fixtureRegion.getByRole("listitem").filter({
+						hasText: locale === "en" ? "Order & checkout: Building" : "الطلب والدفع: قيد البناء",
+					}),
+				).toHaveAttribute("data-state", "building");
 			} else if (component.name === "WebsiteBuildFrame") {
 				await expect(fixtureRegion.locator("[data-slot='website-build-frame']")).toBeVisible();
 				await expect(fixtureRegion.getByText("nightgriddle.sa")).toBeVisible();
@@ -517,6 +532,15 @@ for (const locale of ["en", "ar"] as const) {
 					"data-status",
 					"in-progress",
 				);
+			} else if (component.name === "SearchActivity") {
+				const scene = fixtureRegion.locator('[data-slot="search-activity"]');
+				await expect(scene).toHaveAttribute("data-state", "searching");
+				await expect(scene.locator('[data-slot="search-activity-pill"]')).toHaveCount(8);
+				await expect(
+					fixtureRegion.getByRole("listitem").filter({
+						hasText: locale === "en" ? "Reviews: Reading" : "التقييمات: قيد القراءة",
+					}),
+				).toHaveCount(1);
 			} else if (component.name === "VideoPlayer") {
 				await expect(fixtureRegion.locator('[data-slot="video-player"]')).toBeVisible();
 				await expect(

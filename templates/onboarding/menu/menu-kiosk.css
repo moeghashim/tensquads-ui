@@ -392,6 +392,11 @@
 	gap: var(--ts-space-2);
 }
 
+/* The buttons start at their label width, so they wrap to two rows before a label is cut. */
+.ob-kiosk__receipt-actions > * {
+	flex: 1 1 auto;
+}
+
 /* Customise sheet inside Drawer */
 .ob-kiosk-sheet.ts-drawer__content:is([data-side="left"], [data-side="right"]) {
 	inline-size: min(100%, 30rem);

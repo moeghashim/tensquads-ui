@@ -5,6 +5,12 @@ import {
 	Badge,
 	Button,
 	Card,
+	Drawer,
+	DrawerBackdrop,
+	DrawerClose,
+	DrawerContent,
+	DrawerTitle,
+	DrawerTrigger,
 	Popover,
 	PopoverContent,
 	PopoverTitle,
@@ -16,8 +22,19 @@ import {
 	type WebsiteBuildDevice,
 } from "@tensquads/ui/react";
 import type { AgentState, Locale } from "@tensquads/ui/schemas";
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { MenuKind } from "./data/menus";
+import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { BuildRail, type BuildRailInput, buildRailModel } from "./BuildRail";
+import {
+	BUILD_TICKS,
+	buildDelay,
+	buildSnapshot,
+	buildTickFromStep,
+	RESEARCH_REPORT_HOLD,
+	RESEARCH_TICKS,
+	researchDelay,
+	researchSnapshot,
+} from "./build-progress";
+import { getMenu, type MenuKind } from "./data/menus";
 import {
 	COMMON_COPY,
 	getDefaultAppliedGapIds,
@@ -29,9 +46,10 @@ import {
 	type SquadRunningTask,
 	type SquadScheduledTask,
 } from "./data/onboarding-data";
-import { INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage";
+import { appendTurn, INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage";
 import { MenuKiosk } from "./menu/MenuKiosk";
-import { formatOnboardingNumber, prefersReducedMotion } from "./onboarding-logic";
+import { formatOnboardingNumber, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
+import { PetraBar } from "./PetraBar";
 import { type ResearchPhase, ResearchStage } from "./ResearchStage";
 import { WebsiteStage } from "./WebsiteStage";
 
@@ -67,6 +85,10 @@ export interface OnboardingDemoProps {
 	readonly initialInterviewState?: InterviewState;
 }
 
+function stageIndex(stage: OnboardingStageId): number {
+	return ONBOARDING_STAGES.findIndex((item) => item.id === stage);
+}
+
 export function OnboardingDemo({
 	locale = "en",
 	initialStage = "idea",
@@ -82,10 +104,22 @@ export function OnboardingDemo({
 
 	const [stage, setStage] = useState<OnboardingStageId>(initialStage);
 	const [path, setPath] = useState<MenuKind>(initialPath);
+	const [draft, setDraft] = useState("");
 	const [interviewState, setInterviewState] = useState<InterviewState>(initialInterviewState);
-	const [researchPhase, setResearchPhase] = useState<ResearchPhase>(initialResearchPhase ?? "live");
+	// A stage opened by URL shows the earlier stages as finished, so they never replay.
+	const [researchPhase, setResearchPhase] = useState<ResearchPhase>(
+		() => initialResearchPhase ?? (stageIndex(initialStage) > stageIndex("market") ? "result" : "live"),
+	);
+	const [researchTick, setResearchTick] = useState(0);
+	const buildFrozen = typeof initialWebsiteBuildStep === "number";
+	const initialBuildTick = buildTickFromStep(initialWebsiteBuildStep);
+	const [buildTick, setBuildTick] = useState(() =>
+		stageIndex(initialStage) > stageIndex("website") ? BUILD_TICKS : initialBuildTick,
+	);
 	const [appliedGapIds, setAppliedGapIds] = useState<string[]>(() => getDefaultAppliedGapIds(initialPath));
 	const [published, setPublished] = useState(false);
+	const [conversationOpen, setConversationOpen] = useState(false);
+	const [statusOpen, setStatusOpen] = useState(false);
 
 	const [squadOpen, setSquadOpen] = useState(initialSquadOpen);
 	const [runningTasks, setRunningTasks] = useState<SquadRunningTask[]>(() => [...INITIAL_RUNNING_TASKS]);
@@ -96,6 +130,32 @@ export function OnboardingDemo({
 		if (contentRef.current) contentRef.current.scrollTop = 0;
 	}, []);
 
+	// Market: one timer moves the shared research tick. The feed, the stat tiles and the rail read it.
+	useEffect(() => {
+		if (stage !== "market" || researchPhase !== "live") return;
+		if (prefersReducedMotion()) {
+			setResearchPhase("result");
+			return;
+		}
+		const finished = researchTick >= RESEARCH_TICKS;
+		const timer = window.setTimeout(
+			() => (finished ? setResearchPhase("result") : setResearchTick(researchTick + 1)),
+			finished ? RESEARCH_REPORT_HOLD : researchDelay(researchTick),
+		);
+		return () => window.clearTimeout(timer);
+	}, [stage, researchPhase, researchTick]);
+
+	// Website: one timer moves the shared build tick. The frame and the rail's map read it.
+	useEffect(() => {
+		if (stage !== "website" || buildFrozen || buildTick >= BUILD_TICKS) return;
+		if (prefersReducedMotion()) {
+			setBuildTick(BUILD_TICKS);
+			return;
+		}
+		const timer = window.setTimeout(() => setBuildTick(buildTick + 1), buildDelay(buildTick));
+		return () => window.clearTimeout(timer);
+	}, [stage, buildFrozen, buildTick]);
+
 	const activeStageMeta = useMemo(
 		() =>
 			ONBOARDING_STAGES.find((item) => item.id === stage) ??
@@ -103,6 +163,7 @@ export function OnboardingDemo({
 		[stage],
 	);
 
+	const workTitle = published ? common.publishedTitle : activeStageMeta[locale].title;
 	const activeAgentState: AgentState = useMemo(() => {
 		if (stage === "idea") return interviewState.answer3 ? "running" : "planning";
 		if (stage === "market") return researchPhase === "live" ? "running" : "planning";
@@ -113,16 +174,12 @@ export function OnboardingDemo({
 
 	const petraName = squadmateCharacterName("petra", locale);
 
-	const handleStartResearch = useCallback(
-		(chosenPath: MenuKind) => {
-			setPath(chosenPath);
-			setAppliedGapIds(getDefaultAppliedGapIds(chosenPath));
-			setResearchPhase(prefersReducedMotion() ? "result" : "live");
-			setStage("market");
-			scrollTop();
-		},
-		[scrollTop],
-	);
+	function handleStartResearch() {
+		setResearchTick(0);
+		setResearchPhase(prefersReducedMotion() ? "result" : "live");
+		setBuildTick(initialBuildTick);
+		navigate("market", true);
+	}
 
 	const handleToggleGap = useCallback((gapId: string) => {
 		setAppliedGapIds((current) =>
@@ -157,9 +214,14 @@ export function OnboardingDemo({
 		scrollTop();
 		setPath("burgers");
 		setInterviewState(INITIAL_INTERVIEW_STATE);
+		setDraft("");
 		setAppliedGapIds(getDefaultAppliedGapIds("burgers"));
+		setResearchTick(0);
+		setResearchPhase("live");
+		setBuildTick(initialBuildTick);
+		setConversationOpen(false);
 		setPublished(false);
-	}, [scrollTop]);
+	}, [initialBuildTick, scrollTop]);
 
 	const ar = locale === "ar";
 	const helperTitle = `${petraName} · ${ar ? "القائدة" : "Master"}`;
@@ -167,13 +229,13 @@ export function OnboardingDemo({
 	const [phone, setPhone] = useState(false);
 	const preview = stage === "website" || stage === "menu";
 	const activeIndex = ONBOARDING_STAGES.indexOf(activeStageMeta);
-	const dock = useRef<HTMLElement>(null);
+	const barInput = useRef<HTMLInputElement>(null);
 	const expandButton = useRef<HTMLButtonElement>(null);
 	const backButton = useRef<HTMLButtonElement>(null);
 	const returnFocus = useRef<"chat" | "preview" | null>(null);
 	useLayoutEffect(() => {
 		if (expanded) backButton.current?.focus();
-		else if (returnFocus.current === "chat") dock.current?.querySelector("input")?.focus();
+		else if (returnFocus.current === "chat") barInput.current?.focus();
 		else if (returnFocus.current === "preview") expandButton.current?.focus();
 		returnFocus.current = null;
 	}, [expanded]);
@@ -181,14 +243,132 @@ export function OnboardingDemo({
 		returnFocus.current = target;
 		setExpanded(false);
 	}
-	function navigate(next: OnboardingStageId) {
+	function navigate(next: OnboardingStageId, newRun = false) {
 		if (next === stage) return;
+		if (stage === "idea" && interviewState.selectedPath && (newRun || interviewState.selectedPath !== path)) {
+			setPath(interviewState.selectedPath);
+			setAppliedGapIds(getDefaultAppliedGapIds(interviewState.selectedPath));
+		}
+		// Work that the owner leaves is finished, so it never replays on return.
+		if (stage === "market") setResearchPhase("result");
+		if (stage === "website" && !buildFrozen) setBuildTick(BUILD_TICKS);
 		setPublished(false);
 		setExpanded(false);
 		setPhone(false);
+		setStatusOpen(false);
 		setStage(next);
 		scrollTop();
 	}
+
+	const dataset = getPathDataset(path);
+	const research = useMemo(
+		() => researchSnapshot(researchPhase === "result" ? RESEARCH_TICKS : researchTick, dataset, locale),
+		[researchPhase, researchTick, dataset, locale],
+	);
+	const sections = useMemo(() => resolveWebsiteSections(path, locale, []), [path, locale]);
+	const build = useMemo(() => buildSnapshot(buildTick, sections, locale), [buildTick, sections, locale]);
+	const stageLine =
+		stage === "market" && research.done
+			? "marketDone"
+			: stage === "website" && build.done
+				? "websiteDone"
+				: stage === "launch" && published
+					? "published"
+					: stage;
+	useLayoutEffect(() => {
+		if (stageLine === "idea") return;
+		if ((stageLine === "market" || (stageLine === "website" && !buildFrozen)) && prefersReducedMotion()) return;
+		setInterviewState((current) => appendTurn(current, { stage: stageLine }));
+	}, [stageLine, buildFrozen]);
+
+	const menuItemCount = useMemo(() => getMenu(path, locale).items.length, [path, locale]);
+	const railInput: BuildRailInput = {
+		locale,
+		stage,
+		path,
+		interview: interviewState,
+		research,
+		build,
+		appliedGapCount: appliedGapIds.length,
+		menuItemCount,
+		published,
+	};
+	const rail = buildRailModel(railInput);
+	const nextStage = stage === "market" || stage === "website" ? ONBOARDING_STAGES[activeIndex + 1] : undefined;
+
+	const squad = (
+		<Popover open={squadOpen} onOpenChange={setSquadOpen}>
+			<PopoverTrigger
+				render={
+					<button type="button" className="ob-agent-pill" aria-label={`${helperTitle}, ${common.openSquad}`} />
+				}
+			>
+				<Squadmate agent="petra" state="idle" size={stage === "idea" ? 28 : 30} locale={locale} />
+				<span className="ob-agent-pill__name">{helperTitle}</span>
+				<span className="ob-agent-pill__chev">
+					<Icon name="chevron" size={14} />
+				</span>
+			</PopoverTrigger>
+			<PopoverContent className="ob-squad-popover">
+				<PopoverTitle className="ob-sr-only">{common.activeSquad}</PopoverTitle>
+
+				<section className="ob-squad-section" aria-label={common.running}>
+					<div className="ob-squad-section__head">
+						<h3 className="ob-squad-section__title">
+							{common.running} ({formatOnboardingNumber(runningTasks.length, locale)})
+						</h3>
+						<Button type="button" variant="outline" size="sm" onClick={handleAssignGoal}>
+							<Icon name="plus" size={14} />
+							{common.assignGoal}
+						</Button>
+					</div>
+					<div className="ob-squad-list">
+						{runningTasks.map((task) => (
+							<div key={task.id} className="ob-squad-row">
+								<Squadmate agent={task.agent} state={task.state} size={32} locale={locale} />
+								<div className="ob-squad-row__body">
+									<div className="ob-squad-row__title">{task[locale].title}</div>
+									<div className="ob-squad-row__meta">{task[locale].detail}</div>
+								</div>
+								<Badge tone={task.state === "running" ? "info" : "default"}>
+									{task.state === "running" ? common.statusRunning : common.statusPlanning}
+								</Badge>
+							</div>
+						))}
+					</div>
+				</section>
+
+				<section className="ob-squad-section" aria-label={common.scheduled}>
+					<div className="ob-squad-section__head">
+						<h3 className="ob-squad-section__title">
+							{common.scheduled} ({formatOnboardingNumber(scheduledTasks.length, locale)})
+						</h3>
+					</div>
+					<div className="ob-squad-list">
+						{scheduledTasks.map((task) => (
+							<div key={task.id} className="ob-squad-row">
+								<span className="ob-squad-icon-tile" aria-hidden="true">
+									<Icon name="clock" size={16} />
+								</span>
+								<div className="ob-squad-row__body">
+									<div className="ob-squad-row__title">{task[locale].title}</div>
+									<div className="ob-squad-row__meta">{task[locale].nextRun}</div>
+								</div>
+								<Switch
+									aria-label={task[locale].title}
+									checked={task.enabled}
+									onCheckedChange={(checked) => handleToggleScheduled(task.id, checked)}
+								>
+									<SwitchThumb />
+								</Switch>
+							</div>
+						))}
+					</div>
+				</section>
+			</PopoverContent>
+		</Popover>
+	);
+
 	const fullLabel = ar ? "صفحة كاملة" : "Full page";
 	return (
 		<div
@@ -198,7 +378,8 @@ export function OnboardingDemo({
 			data-onboarding-stage={stage}
 			data-onboarding-path={path}
 		>
-			<div hidden={expanded} className="ob-topbar" data-onboarding-topbar>
+			{/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: This header is the document banner (it is not inside a sectioning element). The docs page shows it next to its own banner, so it needs a name. */}
+			<header hidden={expanded} className="ob-topbar" aria-label={common.brand} data-onboarding-topbar>
 				<div className="ob-topbar__start">
 					<span className="ob-brand">
 						<SignalBrandMark size={20} />
@@ -230,9 +411,40 @@ export function OnboardingDemo({
 				<div className="ob-topbar__end">
 					<Badge>{common.demoData}</Badge>
 				</div>
-			</div>
+			</header>
 
-			<main className="ob-main" aria-label={activeStageMeta[locale].title}>
+			<main className="ob-main" aria-label={workTitle}>
+				<Drawer open={statusOpen} onOpenChange={setStatusOpen}>
+					<DrawerTrigger
+						render={<button type="button" className="ob-status-strip" hidden={expanded} />}
+						aria-label={rail.stripName}
+					>
+						<span className="ob-status-strip__meter" aria-hidden="true">
+							{rail.stages.map((item) => (
+								<span
+									key={item.id}
+									data-state={item.state}
+									style={
+										item.state === "running"
+											? ({ "--ob-strip-fill": `${rail.progress * 100}%` } as CSSProperties)
+											: undefined
+									}
+								/>
+							))}
+						</span>
+						<span className="ob-status-strip__title">{rail.title}</span>
+						<span className="ob-status-strip__step">{rail.stepText}</span>
+					</DrawerTrigger>
+					<DrawerBackdrop />
+					<DrawerContent className="ob-status-sheet">
+						<DrawerTitle className="ob-sr-only">{rail.heading}</DrawerTitle>
+						<div className="ob-status-sheet__actions">
+							<DrawerClose render={<Button variant="outline" size="sm" />}>{ar ? "إغلاق" : "Close"}</DrawerClose>
+						</div>
+						<BuildRail model={rail} input={railInput} />
+					</DrawerContent>
+				</Drawer>
+
 				<div className="ob-workspace" data-preview={preview}>
 					{expanded ? (
 						<div className="ob-tools">
@@ -246,7 +458,7 @@ export function OnboardingDemo({
 					) : preview ? (
 						<div className="ob-tools">
 							<bdi dir="ltr">
-								{getPathDataset(path).domain}
+								{dataset.domain}
 								{stage === "menu" ? "/menu" : ""}
 							</bdi>
 							{stage === "menu" ? (
@@ -280,28 +492,20 @@ export function OnboardingDemo({
 						data-phone={phone && !expanded && stage === "menu"}
 					>
 						{stage === "idea" ? (
-							<Card className="ob-brief">
-								<h1 className="ob-page-title">{activeStageMeta[locale].title}</h1>
-								<dl>
-									{[
-										ar ? "المشروع" : "Business",
-										ar ? "الموقع وساعات العمل" : "Location and hours",
-										ar ? "السعر" : "Price range",
-									].map((label, i) => (
-										<div key={label}>
-											<dt>{label}</dt>
-											<dd>
-												{[interviewState.answer1, interviewState.answer2, interviewState.answer3][i] ?? "—"}
-											</dd>
-										</div>
-									))}
-								</dl>
-								<p className="ob-page-sub">
-									{ar
-										? "أجب عن أسئلة بترا لإكمال ملخص مشروعك."
-										: "Answer Petra’s questions to complete your business brief."}
-								</p>
-							</Card>
+							<div className="ob-idea">
+								<div className="ob-idea__head">
+									<h1 className="ob-page-title">{workTitle}</h1>
+									{squad}
+								</div>
+								<InterviewStage
+									locale={locale}
+									state={interviewState}
+									onStateChange={setInterviewState}
+									draft={draft}
+									onDraftChange={setDraft}
+									onStartResearch={handleStartResearch}
+								/>
+							</div>
 						) : null}
 						{stage === "market" ? (
 							<ResearchStage
@@ -309,7 +513,8 @@ export function OnboardingDemo({
 								path={path}
 								locale={locale}
 								phase={researchPhase}
-								onPhaseChange={setResearchPhase}
+								research={research}
+								onViewCompleted={() => setResearchPhase("result")}
 								appliedGapIds={appliedGapIds}
 								onToggleGap={handleToggleGap}
 								onContinueToWebsite={() => navigate("website")}
@@ -322,12 +527,13 @@ export function OnboardingDemo({
 								path={path}
 								locale={locale}
 								appliedGapIds={appliedGapIds}
+								buildTick={buildTick}
+								showSteps={expanded}
 								onContinueToMenu={() => navigate("menu")}
 								onBackToResearch={() => {
 									setResearchPhase("result");
 									navigate("market");
 								}}
-								initialBuildStep={initialWebsiteBuildStep}
 								initialDevice={initialWebsiteDevice}
 								initialSelectedSectionId={initialWebsiteWhyId}
 							/>
@@ -342,7 +548,7 @@ export function OnboardingDemo({
 												<Icon name="check" size={14} />
 												{activeStageMeta[locale].label}
 											</Badge>
-											<h1 className="ob-page-title">{common.publishedTitle}</h1>
+											<h1 className="ob-page-title">{workTitle}</h1>
 										</div>
 									</div>
 									<p className="ob-launch-card__body">{common.publishedBody}</p>
@@ -352,7 +558,7 @@ export function OnboardingDemo({
 								</Card>
 							) : (
 								<>
-									<h1 className="ob-sr-only">{activeStageMeta[locale].title}</h1>
+									<h1 className="ob-sr-only">{workTitle}</h1>
 									<MenuKiosk
 										initialConfirmed={stage === "launch"}
 										menu={path}
@@ -373,93 +579,27 @@ export function OnboardingDemo({
 							{ar ? "توسيع المعاينة" : "Expand preview"} ↗
 						</button>
 					) : null}
+					{stage !== "idea" ? (
+						<PetraBar
+							locale={locale}
+							stage={stage}
+							state={interviewState}
+							onStateChange={setInterviewState}
+							draft={draft}
+							onDraftChange={setDraft}
+							open={conversationOpen}
+							onOpenChange={setConversationOpen}
+							nextLabel={nextStage?.[locale].label}
+							onNext={nextStage ? () => navigate(nextStage.id) : undefined}
+							squad={squad}
+							inputRef={barInput}
+							hidden={expanded}
+						/>
+					) : null}
 				</div>
-				<aside ref={dock} hidden={expanded} className="ob-petra-dock" aria-label={petraName}>
-					<div className="ob-dock-header">
-						<Popover open={squadOpen} onOpenChange={setSquadOpen}>
-							<PopoverTrigger
-								render={
-									<button
-										type="button"
-										className="ob-agent-pill"
-										aria-label={`${helperTitle}, ${common.openSquad}`}
-									/>
-								}
-							>
-								<Squadmate agent="petra" state="running" size={28} locale={locale} />
-								<span>{helperTitle}</span>
-								<span className="ob-agent-pill__chev">
-									<Icon name="chevron" size={14} />
-								</span>
-							</PopoverTrigger>
-							<PopoverContent className="ob-squad-popover">
-								<PopoverTitle className="ob-sr-only">{common.activeSquad}</PopoverTitle>
-
-								<section className="ob-squad-section" aria-label={common.running}>
-									<div className="ob-squad-section__head">
-										<h3 className="ob-squad-section__title">
-											{common.running} ({formatOnboardingNumber(runningTasks.length, locale)})
-										</h3>
-										<Button type="button" variant="outline" size="sm" onClick={handleAssignGoal}>
-											<Icon name="plus" size={14} />
-											{common.assignGoal}
-										</Button>
-									</div>
-									<div className="ob-squad-list">
-										{runningTasks.map((task) => (
-											<div key={task.id} className="ob-squad-row">
-												<Squadmate agent={task.agent} state={task.state} size={32} locale={locale} />
-												<div className="ob-squad-row__body">
-													<div className="ob-squad-row__title">{task[locale].title}</div>
-													<div className="ob-squad-row__meta">{task[locale].detail}</div>
-												</div>
-												<Badge tone={task.state === "running" ? "info" : "default"}>
-													{task.state === "running" ? common.statusRunning : common.statusPlanning}
-												</Badge>
-											</div>
-										))}
-									</div>
-								</section>
-
-								<section className="ob-squad-section" aria-label={common.scheduled}>
-									<div className="ob-squad-section__head">
-										<h3 className="ob-squad-section__title">
-											{common.scheduled} ({formatOnboardingNumber(scheduledTasks.length, locale)})
-										</h3>
-									</div>
-									<div className="ob-squad-list">
-										{scheduledTasks.map((task) => (
-											<div key={task.id} className="ob-squad-row">
-												<span className="ob-squad-icon-tile" aria-hidden="true">
-													<Icon name="clock" size={16} />
-												</span>
-												<div className="ob-squad-row__body">
-													<div className="ob-squad-row__title">{task[locale].title}</div>
-													<div className="ob-squad-row__meta">{task[locale].nextRun}</div>
-												</div>
-												<Switch
-													aria-label={task[locale].title}
-													checked={task.enabled}
-													onCheckedChange={(checked) => handleToggleScheduled(task.id, checked)}
-												>
-													<SwitchThumb />
-												</Switch>
-											</div>
-										))}
-									</div>
-								</section>
-							</PopoverContent>
-						</Popover>
-					</div>
-
-					<InterviewStage
-						locale={locale}
-						state={interviewState}
-						onStateChange={setInterviewState}
-						onStartResearch={handleStartResearch}
-						working={stage !== "idea"}
-					/>
-				</aside>
+				<div className="ob-rail" hidden={expanded}>
+					<BuildRail model={rail} input={railInput} />
+				</div>
 			</main>
 		</div>
 	);

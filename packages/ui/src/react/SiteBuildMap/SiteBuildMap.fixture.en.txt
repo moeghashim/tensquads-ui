@@ -1,0 +1,1 @@
+root = SiteBuildMap([{id: "hero", label: "Hero", state: "done", kind: "hero"}, {id: "menu", label: "Menu", state: "done", kind: "grid"}, {id: "orders", label: "Order & checkout", shortLabel: "Order", state: "building", kind: "row"}, {id: "hours", label: "Hours & location", shortLabel: "Hours", state: "queued", kind: "map"}], "sara-cafe.tensquads.site", "Building the pickup bag")

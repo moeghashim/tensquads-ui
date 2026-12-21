@@ -83,6 +83,7 @@
 @import "./timeline.css";
 @import "./toast.css";
 @import "./activity-feed.css";
+@import "./build-status.css";
 @import "./agent-run.css";
 @import "./run-waterfall.css";
 @import "./goal-card.css";
@@ -90,8 +91,10 @@
 @import "./task-queue.css";
 @import "./generation-queue.css";
 @import "./website-build-frame.css";
+@import "./site-build-map.css";
 @import "./squadmate-motion.css";
 @import "./video-player.css";
+@import "./search-activity.css";
 @import "./motion.css";
 @import "./touch-text-fields.css";
 

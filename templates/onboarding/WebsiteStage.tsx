@@ -1,19 +1,14 @@
 "use client";
 
 import { Icon } from "@tensquads/ui/icons";
-import {
-	Button,
-	type WebsiteBuildDevice,
-	WebsiteBuildFrame,
-	type WebsiteBuildSection,
-	type WebsiteBuildSectionState,
-} from "@tensquads/ui/react";
+import { Button, type WebsiteBuildDevice, WebsiteBuildFrame, type WebsiteBuildSection } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { useEffect, useMemo, useState } from "react";
+import { BUILD_TICKS, sectionState } from "./build-progress";
 import { getMenu, type MenuKind } from "./data/menus";
 import { COMMON_COPY, getPathDataset } from "./data/onboarding-data";
 import { calculateUnitPrice } from "./menu/menu-logic";
-import { formatOnboardingSar, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
+import { formatOnboardingSar, resolveWebsiteSections } from "./onboarding-logic";
 
 export interface WebsiteStageProps {
 	readonly path: MenuKind;
@@ -21,17 +16,15 @@ export interface WebsiteStageProps {
 	readonly appliedGapIds: readonly string[];
 	readonly onContinueToMenu: () => void;
 	readonly onBackToResearch: () => void;
-	readonly initialBuildStep?: number;
+	/** The shared build step. The rail's `SiteBuildMap` reads the same value. */
+	readonly buildTick: number;
+	/**
+	 * Shows the frame's own side list of build steps. Off in the split layout, where the rail's
+	 * `SiteBuildMap` is the list of steps; on in Full page mode, where the rail is hidden.
+	 */
+	readonly showSteps?: boolean;
 	readonly initialDevice?: WebsiteBuildDevice;
 	readonly initialSelectedSectionId?: string | null;
-}
-
-const TOTAL_SECTIONS = 4;
-
-function resolveSectionState(index: number, buildStep: number): WebsiteBuildSectionState {
-	if (index < buildStep) return "done";
-	if (index === buildStep) return "building";
-	return "queued";
 }
 
 export function WebsiteStage({
@@ -40,7 +33,8 @@ export function WebsiteStage({
 	appliedGapIds,
 	onContinueToMenu,
 	onBackToResearch,
-	initialBuildStep,
+	buildTick,
+	showSteps = false,
 	initialDevice = "desktop",
 	initialSelectedSectionId = null,
 }: WebsiteStageProps) {
@@ -48,7 +42,6 @@ export function WebsiteStage({
 	const copy = dataset.copy[locale];
 	const common = COMMON_COPY[locale];
 
-	const [buildStep, setBuildStep] = useState<number>(initialBuildStep ?? 2);
 	const [device, setDevice] = useState<WebsiteBuildDevice>(initialDevice);
 	const [frameLocale, setFrameLocale] = useState<Locale>(locale);
 	const [selectedSectionId, setSelectedSectionId] = useState<string | null>(initialSelectedSectionId);
@@ -57,27 +50,7 @@ export function WebsiteStage({
 		setFrameLocale(locale);
 	}, [locale]);
 
-	// Deterministic section-by-section assembly; skipped under reduced motion.
-	useEffect(() => {
-		if (typeof initialBuildStep === "number") return;
-		if (prefersReducedMotion()) {
-			setBuildStep(TOTAL_SECTIONS);
-			return;
-		}
-		if (buildStep >= TOTAL_SECTIONS) return;
-		const timer = window.setInterval(() => {
-			setBuildStep((current) => {
-				if (current >= TOTAL_SECTIONS) {
-					window.clearInterval(timer);
-					return TOTAL_SECTIONS;
-				}
-				return current + 1;
-			});
-		}, 450);
-		return () => window.clearInterval(timer);
-	}, [buildStep, initialBuildStep]);
-
-	const isReady = buildStep >= TOTAL_SECTIONS;
+	const isReady = buildTick >= BUILD_TICKS;
 	const resolvedSections = useMemo(
 		() => resolveWebsiteSections(path, frameLocale, appliedGapIds),
 		[path, frameLocale, appliedGapIds],
@@ -87,7 +60,7 @@ export function WebsiteStage({
 	const frameSections: WebsiteBuildSection[] = useMemo(
 		() =>
 			resolvedSections.map((section, index) => {
-				const state = resolveSectionState(index, buildStep);
+				const state = sectionState(index, buildTick);
 				const appliedCallouts =
 					section.appliedInsights.length > 0 ? (
 						<div key={`${section.id}-applied`} className="ob-site-applied-list">
@@ -192,7 +165,7 @@ export function WebsiteStage({
 					),
 				};
 			}),
-		[resolvedSections, buildStep, previewMenu, frameLocale, onContinueToMenu],
+		[resolvedSections, buildTick, previewMenu, frameLocale, onContinueToMenu],
 	);
 
 	return (
@@ -217,6 +190,8 @@ export function WebsiteStage({
 				labels={{ mobile: locale === "en" ? "Phone" : "هاتف" }}
 				status={isReady ? "ready" : "building"}
 				agent="angkor"
+				followBuild
+				showSteps={showSteps}
 				device={device}
 				onDeviceChange={setDevice}
 				frameLocale={frameLocale}

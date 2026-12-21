@@ -18,6 +18,11 @@ export const activityFeedPropsSchema = z.object({
 		.describe("Ordered activity steps whose states and counts update as work progresses"),
 	squadmate: AgentSlugSchema.nullable().optional().describe("Optional squadmate slug shown in the matching state"),
 	subtitle: z.string().nullable().optional().describe("Optional subtitle shown under the heading"),
+	animated: z
+		.boolean()
+		.nullable()
+		.optional()
+		.describe("Mascot motion on the squadmate; defaults to true. Use false when another squadmate is the performer"),
 });
 
 export const ActivityFeedOpenUISpec = {

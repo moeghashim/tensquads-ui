@@ -145,6 +145,13 @@ export {
 	BreadcrumbsSeparator,
 } from "./Breadcrumbs/Breadcrumbs.js";
 export type {
+	BuildStatusLabels,
+	BuildStatusProps,
+	BuildStatusStage,
+	BuildStatusStageState,
+} from "./BuildStatus/BuildStatus.js";
+export { BuildStatus } from "./BuildStatus/BuildStatus.js";
+export type {
 	BulkGenerationLabels,
 	BulkGenerationProps,
 	BulkGenerationRow,
@@ -641,6 +648,15 @@ export { RunWaterfall } from "./RunWaterfall/RunWaterfall.js";
 export type { ScatterPlotHighlight, ScatterPlotPoint, ScatterPlotProps } from "./ScatterPlot/ScatterPlot.js";
 export { ScatterPlot } from "./ScatterPlot/ScatterPlot.js";
 export type {
+	SearchActivityFinding,
+	SearchActivityLabels,
+	SearchActivityProps,
+	SearchActivitySource,
+	SearchActivitySourceState,
+	SearchActivityState,
+} from "./SearchActivity/SearchActivity.js";
+export { SearchActivity } from "./SearchActivity/SearchActivity.js";
+export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
 	SegmentedControlProps,
@@ -706,6 +722,14 @@ export type {
 	SidebarUserProps,
 } from "./Sidebar/Sidebar.js";
 export { Sidebar, SidebarAgent, SidebarBrand, SidebarItem, SidebarSection, SidebarUser } from "./Sidebar/Sidebar.js";
+export type {
+	SiteBuildMapLabels,
+	SiteBuildMapProps,
+	SiteBuildMapSection,
+	SiteBuildMapSectionKind,
+	SiteBuildMapSectionState,
+} from "./SiteBuildMap/SiteBuildMap.js";
+export { SiteBuildMap } from "./SiteBuildMap/SiteBuildMap.js";
 export type { SkeletonProps, SkeletonResolveProps, SkeletonVariant } from "./Skeleton/Skeleton.js";
 export { Skeleton, SkeletonResolve } from "./Skeleton/Skeleton.js";
 export type {

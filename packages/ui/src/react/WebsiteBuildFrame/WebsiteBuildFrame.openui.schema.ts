@@ -26,6 +26,10 @@ export const websiteBuildFramePropsSchema = z.object({
 	status: z.enum(["building", "ready"]).default("building").describe("Overall build status badge"),
 	agent: AgentSlugSchema.default("angkor").describe("Squadmate building the site"),
 	showSteps: z.boolean().default(true).describe("Whether to show the side list of build steps"),
+	followBuild: z
+		.boolean()
+		.default(false)
+		.describe("Whether to scroll the section that starts building near the top of its scroll container"),
 });
 
 export const WebsiteBuildFrameOpenUISpec = {

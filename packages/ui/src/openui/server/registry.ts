@@ -13,6 +13,7 @@ import { BadgeOpenUISpec } from "../../react/Badge/Badge.openui.schema.js";
 import { BarChartOpenUISpec } from "../../react/BarChart/BarChart.openui.schema.js";
 import { BarsOpenUISpec } from "../../react/Bars/Bars.openui.schema.js";
 import { BreadcrumbsOpenUISpec } from "../../react/Breadcrumbs/Breadcrumbs.openui.schema.js";
+import { BuildStatusOpenUISpec } from "../../react/BuildStatus/BuildStatus.openui.schema.js";
 import { BulkGenerationOpenUISpec } from "../../react/BulkGeneration/BulkGeneration.openui.schema.js";
 import { ButtonOpenUISpec } from "../../react/Button/Button.openui.schema.js";
 import { CardOpenUISpec } from "../../react/Card/Card.openui.schema.js";
@@ -57,8 +58,10 @@ import { RecordTableOpenUISpec } from "../../react/RecordTable/RecordTable.openu
 import { RollingNumberOpenUISpec } from "../../react/RollingNumber/RollingNumber.openui.schema.js";
 import { RunWaterfallOpenUISpec } from "../../react/RunWaterfall/RunWaterfall.openui.schema.js";
 import { ScatterPlotOpenUISpec } from "../../react/ScatterPlot/ScatterPlot.openui.schema.js";
+import { SearchActivityOpenUISpec } from "../../react/SearchActivity/SearchActivity.openui.schema.js";
 import { SegmentedControlOpenUISpec } from "../../react/SegmentedControl/SegmentedControl.openui.schema.js";
 import { SelectOpenUISpec } from "../../react/Select/Select.openui.schema.js";
+import { SiteBuildMapOpenUISpec } from "../../react/SiteBuildMap/SiteBuildMap.openui.schema.js";
 import { SkeletonOpenUISpec } from "../../react/Skeleton/Skeleton.openui.schema.js";
 import { SliderOpenUISpec } from "../../react/Slider/Slider.openui.schema.js";
 import { SplitButtonOpenUISpec } from "../../react/SplitButton/SplitButton.openui.schema.js";
@@ -100,6 +103,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	BarChartOpenUISpec,
 	BarsOpenUISpec,
 	BreadcrumbsOpenUISpec,
+	BuildStatusOpenUISpec,
 	ButtonOpenUISpec,
 	CardOpenUISpec,
 	BulkGenerationOpenUISpec,
@@ -139,8 +143,10 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	RecordTableOpenUISpec,
 	RollingNumberOpenUISpec,
 	ScatterPlotOpenUISpec,
+	SearchActivityOpenUISpec,
 	SegmentedControlOpenUISpec,
 	SelectOpenUISpec,
+	SiteBuildMapOpenUISpec,
 	SkeletonOpenUISpec,
 	SliderOpenUISpec,
 	SplitButtonOpenUISpec,

@@ -14,6 +14,7 @@ import {
 	BreadcrumbsList,
 	BreadcrumbsPage,
 	BreadcrumbsSeparator,
+	BuildStatus,
 	BulkGeneration,
 	Button,
 	Canvas,
@@ -55,6 +56,7 @@ import {
 	ScatterPlot,
 	Sidebar,
 	SidebarItem,
+	SiteBuildMap,
 	Skeleton,
 	Squadmate,
 	StatTile,
@@ -124,20 +126,24 @@ export function CatalogPreview({
 		};
 	}, [name, locale, direction]);
 
+	const specimenWidth =
+		name === "SearchActivity"
+			? "22.5rem"
+			: name === "LiveRuns" ||
+					name === "TaskQueue" ||
+					name === "GenerationQueue" ||
+					name === "BulkGeneration" ||
+					name === "SiteBuildMap" ||
+					name === "WebsiteBuildFrame"
+				? "26rem"
+				: undefined;
+
 	return (
 		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
 			<div
 				className="component-card__specimen"
 				ref={specimen}
-				style={
-					name === "LiveRuns" ||
-					name === "TaskQueue" ||
-					name === "GenerationQueue" ||
-					name === "BulkGeneration" ||
-					name === "WebsiteBuildFrame"
-						? { inlineSize: "26rem", maxInlineSize: "26rem" }
-						: undefined
-				}
+				style={{ inlineSize: specimenWidth, maxInlineSize: specimenWidth }}
 			>
 				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
 			</div>
@@ -803,6 +809,19 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					]}
 				/>
 			);
+		case "BuildStatus":
+			return (
+				<BuildStatus
+					heading={locale === "ar" ? "حالة البناء" : "Build status"}
+					locale={locale}
+					stages={[
+						{ id: "market", label: locale === "ar" ? "السوق" : "Market", state: "running", agent: "machu" },
+						{ id: "website", label: locale === "ar" ? "الموقع" : "Website", state: "queued", agent: "angkor" },
+					]}
+					title={locale === "ar" ? "ماتشو: البحث في الويب" : "Machu is searching the web"}
+					progress={0.4}
+				/>
+			);
 		case "ActivityFeed":
 			return (
 				<ActivityFeed
@@ -824,6 +843,30 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							state: "running",
 							count: 840,
 							countLabel: locale === "ar" ? "تقييمًا" : "reviews",
+						},
+					]}
+				/>
+			);
+		case "SiteBuildMap":
+			return (
+				<SiteBuildMap
+					address="sara-cafe.tensquads.site"
+					locale={locale}
+					sections={[
+						{ id: "hero", label: locale === "ar" ? "الواجهة" : "Hero", state: "done" },
+						{ id: "menu", label: locale === "ar" ? "القائمة" : "Menu", state: "done", kind: "grid" },
+						{
+							id: "orders",
+							label: locale === "ar" ? "الطلب والدفع" : "Order & checkout",
+							shortLabel: locale === "ar" ? "الطلب" : "Order",
+							state: "building",
+						},
+						{
+							id: "hours",
+							label: locale === "ar" ? "الساعات والموقع" : "Hours & location",
+							shortLabel: locale === "ar" ? "الساعات" : "Hours",
+							state: "queued",
+							kind: "map",
 						},
 					]}
 				/>

@@ -1,0 +1,77 @@
+# BuildStatus
+
+`BuildStatus` is a read-only panel that shows what the squad builds now and how far the build is. From the top it shows the heading with "Step n of m", a stage meter, a "Now" card with the working squadmate, a title, a status line, a progress bar and an optional work scene, then a "Done" list and a "Next" list. It has no text input and no button (PLAN.md D70).
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `heading` | `string` | Panel heading, for example `"Build status"`. It is also the accessible name of the section, unless you give `aria-label`. |
+| `stages` | `readonly BuildStatusStage[]` | Ordered stages. Give each stage a unique `id` that stays the same across updates. Each stage also has `label`, `state` (`"queued"`, `"running"` or `"done"`), an optional `agent` (`AgentSlug`) and an optional one-line `detail` for its Done or Next row. At most one stage is `"running"`. |
+| `title` | `string` | What the working squadmate does now, for example `"Machu is searching the web"`. |
+| `status` | `string` | Optional status line under the title, for example `"Search 2 of 4 · Reviews"`. |
+| `progress` | `number` | Progress of the running stage from 0 to 1. `1` means the running stage is **complete**: its work is finished, it is still the current stage, and nothing loops. Omit it for an indeterminate bar while a stage runs. Before any stage runs, the bar shows `progress` or 0 and never loops. When every stage is done, the bar is full. |
+| `children` | `ReactNode` | The work scene, for example `SearchActivity` or `SiteBuildMap`. It shows under the progress bar. |
+| `footer` | `ReactNode` | Optional row under the scene, for example finding chips. |
+| `locale` | `"en" \| "ar"` | Locale for the default labels, digits and squadmate names. Defaults to `"en"`. |
+| `labels` | `Partial<BuildStatusLabels>` | Overrides for `step` (`"Step {n} of {m}"`), `now`, `done`, `next`, `stageDone` (`"{label} is done"`) and `stageRunning` (`"Now: {label}"`). |
+
+Other `<section>` props go to the root.
+
+```tsx
+import { BuildStatus } from "@tensquads/ui/react";
+
+<BuildStatus
+	heading="Build status"
+	stages={[
+		{ id: "idea", label: "Business brief", state: "done", agent: "petra", detail: "Specialty café · Midtown" },
+		{ id: "market", label: "Market", state: "running", agent: "machu" },
+		{ id: "website", label: "Website", state: "queued", agent: "angkor", detail: "Angkor builds your site" },
+	]}
+	title="Machu is searching the web"
+	status="Search 2 of 4 · Reviews"
+	progress={0.4}
+>
+	{/* one work scene */}
+</BuildStatus>;
+```
+
+## States
+
+| State | What shows |
+| --- | --- |
+| A stage is running | "Step n of m" names the place of the running stage. Its meter segment fills to `progress` from the inline start. Its squadmate shows at 44 px in the `running` state and moves. A light travels along the bar. |
+| The running stage is complete (`progress` is 1) | The step and the "Now" card still show that stage. Its squadmate shows `done` and is still. The bar and its meter segment are full. No light travels and nothing loops. The root keeps `data-state="running"` and has `data-complete`. When `progress` goes below 1 again, the stage is working again. |
+| No stage is running yet | The step and the "Now" card use the first queued stage. Its squadmate is still, in the `idle` state. The bar is determinate: it shows `progress`, or 0 when `progress` is omitted. Nothing loops. |
+| Every stage is done | The step is "Step m of m". The squadmate of the last stage shows `done` and is still. The bar is full. Nothing loops. |
+| No stage has an agent | The "Now" card and the rows show no portrait. |
+| `progress` is omitted while a stage runs | The bar and the running segment are indeterminate. |
+
+Done stages show in the "Done" list with their squadmate at 30 px in the `done` state. Queued stages show in the "Next" list with a dimmed, still portrait. A list with no rows does not render, and neither does its label.
+
+## Accessibility
+
+- The root is a `<section>` named by `heading` (or `aria-label`). The heading is an `<h2>`.
+- The stage meter is one image with one name that states the step and the stage label, for example `"Step 2 of 5, Market"` and `"الخطوة ٢ من ٥، السوق"`. Its segments are hidden from assistive technology.
+- The "Now" card is a group named "Now". The bar is the library `Progress` (a `progressbar`) named by `title`.
+- "Done" and "Next" are ordered lists named by their visible labels.
+- One polite live region (`role="status"`) stays silent on mount. It announces when existing stages start or finish, for example `"Market is done. Now: Website"`. A stage that returns to the queue is announced again when it starts.
+- The live region announces completion once per run, when `progress` reaches 1 or the stage changes to `"done"`, whichever comes first. If the stage resumes work, the live region announces its next completion.
+- Every squadmate has its name and state as its accessible name.
+
+## RTL and numbers
+
+Layout uses logical properties, so the meter fills from the inline start and the panel mirrors in RTL. The step text and the meter name format numbers with `Intl.NumberFormat`: `ar-EG-u-nu-arab` gives Arabic-Indic digits in Arabic and `en-US` gives Latin digits in English (DESIGN.md §7). The panel stays correct from 310 px to 410 px wide and at a 390 px phone viewport.
+
+## Motion
+
+- Only the squadmate in the "Now" card moves (D33). Every other portrait is still.
+- The title and the status line rise 6 px and fade in when their text changes (`--ts-duration-enter`, `--ts-ease-enter`). They do not animate on the first render.
+- The progress bar and the running meter segment move with `--ts-ease-move` (`--ts-duration-spring-smooth`) when the host sends a new `progress`. No timer in the component moves progress.
+- A light travels along the bar every 1.6 s, only while a stage is running and not complete.
+
+## Reduced motion
+
+With `prefers-reduced-motion: reduce` or an ancestor with `[data-ts-motion-reduced]` there is no light and no rise. Changed text fades in (`--ts-duration-basic`). The bar and the segment jump to their new value. The squadmate is still and shows its state with its badge.
+
+## OpenUI
+
+Use `BuildStatus(heading, stages, title, status?, progress?, children?)`. OpenUI requires at least one stage and rejects duplicate IDs or more than one running stage. `children` is an optional list of components for the work scene, the same way `Card` takes its body, for example `[SearchActivity(...)]`. The adapter reads `OpenUILocaleContext`. `footer` and `labels` are React only.
