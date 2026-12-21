@@ -58,7 +58,7 @@ An animation plays only for a change that the component sees after mount:
 - A finding that is new after mount pops in once (0.32 s, `--ts-ease-pop`). Findings present on mount do not animate.
 - A new status sentence rises 6 px and fades in (0.26 s, `--ts-ease-enter`).
 
-Sources that are already `done` when they first appear, on mount or late in an OpenUI stream, show their final look at once.
+Only the first eight sources track transitions. A source that is already `done` when it enters or returns to the first eight shows its final state immediately, without a pop or tick animation.
 
 ## Accessibility
 
@@ -84,11 +84,11 @@ Sources that are already `done` when they first appear, on mount or late in an O
 
 ## Layout and the eight-source limit
 
-The supported range is an inline size of 280 px to 360 px. In this range the field keeps the proportions of the comp (320 by 148, hub at the centre). Its height follows the container (`46.25cqi`, from 129.5 px to 166.5 px), not the viewport. Below 340 px the pills use less padding and a smaller mark, so the comp's labels in English and Arabic do not touch at 280 px.
+The supported range is an inline size of 280 px to 360 px. In this range the field keeps the proportions of the comp (320 by 148, hub at the centre). Its height follows the container (`46.25cqi`, from 129.5 px to 166.5 px), not the viewport. At 340 px and below, the pills use less padding and a smaller mark, so the comp's labels in English and Arabic do not touch at 280 px.
 
 Below 280 px, for example an OpenUI stream in a chat message on a phone, the field keeps its 280 px composition and scales down as one piece (the scale is `sin(θ) / cos(θ)` with `θ = atan2(100cqi, 280px)`, which is the container width divided by 280 px, capped at 1). Its block size scales with it. The search line, the status line and the findings row keep their normal text sizes. Only the decorative field scales, so its pill text goes below the 12 px minimum of DESIGN.md. This exception applies only below 280 px: the field is `aria-hidden`, and the source list carries the content. Very long source labels can still touch, because the places are fixed and a pill is as wide as its label (at most 42% of the field, then an ellipsis).
 
-The eight places are fixed. With more than eight sources the component draws the first eight. The others are still in the source list and in the count.
+The eight places are fixed. With more than eight sources the component draws the first eight. The accessible list includes every source. The default count includes every completed source, even those outside the field.
 
 ## Right to left
 
@@ -116,6 +116,6 @@ Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no
 
 ## OpenUI
 
-Use `SearchActivity(state, sources, query?, sourceCount?, status?, findings?)`. `sources` needs at least one source with a nonempty `id` and `label`. Optional arguments accept `null` as absent. `sourceCount` is a whole number of zero or more. The adapter reads `OpenUILocaleContext`.
+Use `SearchActivity(state, sources, query?, sourceCount?, status?, findings?)`. Supply at least one source. Every source and finding needs a nonempty `id` and `label`. Optional arguments accept `null` as absent. `sourceCount` is a whole number of zero or more. The adapter reads `OpenUILocaleContext`.
 
 During streaming, invalid partial props keep the last valid snapshot. The adapter holds back the last finding until another finding follows or the stream ends. This keeps partial labels out of the chips and live region. Arguments that arrive late do not replay the animations of sources that are already done.
