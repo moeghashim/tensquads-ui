@@ -232,7 +232,9 @@ describe("VideoPlayer", () => {
 			expect(attribute()).toBe("anonymous");
 		});
 		it("retries an exhausted source list before handling the plain attempt's failure", () => {
-			vi.spyOn(HTMLMediaElement.prototype, "networkState", "get").mockReturnValue(HTMLMediaElement.NETWORK_NO_SOURCE);
+			vi.spyOn(HTMLMediaElement.prototype, "networkState", "get").mockReturnValue(
+				HTMLMediaElement.NETWORK_NO_SOURCE,
+			);
 			let original: HTMLSourceElement | undefined;
 			hydratePlayer(list, (element) => {
 				original = lastSource();
