@@ -18,5 +18,10 @@ Wire the lazy-loaded 3D engine into `<Squadmate />` and export `<SquadmateModels
 - Preserve all ARIA labels, state badges (`done`, `blocked`, `escalated`, `planning` dots, `dropped` Zs), RTL direction mirroring, and existing tests.
 
 ## Acceptance criteria
-- [ ] `pnpm run check` (including `check:next`, `check:pack`, `check:use-client`) and `Squadmate.test.tsx` pass.
-- [ ] Playwright `e2e/mascot-portrait-layout.spec.ts` and `/components/Squadmate` smoke checks pass with zero console errors.
+- [x] `pnpm run check` (including `check:next`, `check:pack`, `check:use-client`) and `Squadmate.test.tsx` pass.
+- [x] Playwright `e2e/mascot-portrait-layout.spec.ts` and `/components/Squadmate` smoke checks pass with zero console errors.
+
+## Verified (Fable, 2026-12-21)
+- CI run 49621376356 on the merged head e27e54f1 passed `check` (with `check:pack`, `check:use-client` and `check:next`), the unit jobs and the full e2e plan. The plan includes `e2e/mascot-portrait-layout.spec.ts`, `e2e/squadmate.spec.ts` and the `/components/Squadmate` smoke route.
+- Console errors: the specs do not assert the console. A one-off Chromium check of the live site on 2026-12-21 (`/components/Squadmate` in English and Arabic, `/foundations/mascots/motion`, WebGL2 on) found no console error and no page error.
+- The v0.20 merge changed no Squadmate OpenUI file.

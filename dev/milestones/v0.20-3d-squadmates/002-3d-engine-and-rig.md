@@ -16,5 +16,10 @@ Add `three` (and `@types/three` in devDependencies) and build the lazy-loaded, c
 - `stateMachine.ts`: shared `THREE.AnimationMixer` + `crossFadeTo()` (default 0.24s) covering all 10 `SquadmateState` values (`idle`, `waiting`, `planning`, `running`, `checking`, `done`, `sentback`, `blocked`, `escalated`, `dropped`) plus locomotion/actions (`walk`, `run`, `jump`, `wave`), cursor look-at, click-to-walk target navigation, dynamic ground shadow, skeleton helper toggle, and Light/Dark studio lighting.
 
 ## Acceptance criteria
-- [ ] All modules carry `"use client"` and are dynamically imported so SSR and Next.js App Router builds pass (`pnpm run check` exit 0, including `check:pack`, `check:use-client`, and `check:next`).
-- [ ] Unit tests cover state transitions, `.glb` fallback behavior, renderer pool lifecycle/cleanup, and all 13 mascot profiles.
+- [x] All modules carry `"use client"` and are dynamically imported so SSR and Next.js App Router builds pass (`pnpm run check` exit 0, including `check:pack`, `check:use-client`, and `check:next`).
+- [x] Unit tests cover state transitions, `.glb` fallback behavior, renderer pool lifecycle/cleanup, and all 13 mascot profiles.
+
+## Verified (Fable, 2026-12-21)
+- Every module in `Squadmate/scene/` starts with `"use client"`. Only `scene/` imports `three`. `Squadmate.tsx` loads `./scene/SquadmateCanvas3D.js` with a dynamic `import()`.
+- `scene/scene.test.ts` covers every state and action with interrupted fades, the `.glb` fallback, the renderer pool (13 scenes from one context, pause when hidden, release on context loss) and the rig and palette of each of the 13 mascots.
+- CI run 49621376356 on the merged head e27e54f1 passed `check` (with `check:pack`, `check:use-client` and `check:next`), the unit jobs and the full e2e plan.
