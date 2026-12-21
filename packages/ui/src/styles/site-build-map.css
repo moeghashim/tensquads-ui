@@ -173,7 +173,8 @@
 
 	.ts-sbm__slot[data-state="building"] .ts-sbm__light {
 		opacity: 0.85;
-		animation: ts-sbm-light 1.15s linear 0.3s infinite;
+		/* The light runs from 0.3 s until the parts take their final colour at 2.05 s. */
+		animation: ts-sbm-light 1.15s linear 0.3s 1.522;
 	}
 
 	/* Done */
@@ -339,7 +340,7 @@
 	.ts-sbm__chip[data-state="building"] {
 		border-color: var(--ts-info-solid);
 		background: var(--ts-info-surface);
-		color: var(--ts-info-surface-text);
+		color: var(--ts-info-text);
 	}
 
 	.ts-sbm__chip[data-state="building"] .ts-sbm__chip-icon {
@@ -368,8 +369,27 @@
 	.ts-sbm__chip[data-state="done"] {
 		border-color: var(--ts-green-a75);
 		background: var(--ts-success-surface);
-		color: var(--ts-success-surface-text);
+		color: var(--ts-success-text);
 		transition-duration: 0.28s;
+	}
+
+	/* Same text colours as Badge: the darker step in light, the surface text in dark. */
+	[data-theme="dark"] .ts-sbm__chip[data-state="building"] {
+		color: var(--ts-info-surface-text);
+	}
+
+	[data-theme="dark"] .ts-sbm__chip[data-state="done"] {
+		color: var(--ts-success-surface-text);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) .ts-sbm__chip[data-state="building"] {
+			color: var(--ts-info-surface-text);
+		}
+
+		:root:not([data-theme="light"]) .ts-sbm__chip[data-state="done"] {
+			color: var(--ts-success-surface-text);
+		}
 	}
 
 	.ts-sbm__chip[data-state="done"] .ts-sbm__chip-icon {

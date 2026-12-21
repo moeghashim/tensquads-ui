@@ -67,12 +67,12 @@ Every transition starts from a prop change. The component starts no timer that c
 | When | What happens | Duration and easing |
 | --- | --- | --- |
 | Section to `building` | The outline takes the info colour. The label fades out. | 0.2 s |
-| From 0.3 s | Parts drop in as placeholders, one after the other (move 7 px, scale from 0.88). A light moves across the slot while the section builds. | 0.34 s each, `--ts-ease-enter`; step at most 0.2 s; light period 1.15 s |
+| From 0.3 s | Parts drop in as placeholders, one after the other (move 7 px, scale from 0.88). A light moves across the slot until the parts take their final colour. | 0.34 s each, `--ts-ease-enter`; step at most 0.2 s; light period 1.15 s, from 0.3 s to 2.05 s |
 | From 2.05 s | Each part takes its final colour. | 0.3 s, `--ts-ease-move`, 45 ms apart |
 | Section to `done` | The outline becomes a quiet solid line. The chip turns to success colours and draws its tick. | 0.28 s; tick 0.34 s `--ts-ease-enter` |
 | Status text changes | The new text rises 6 px and fades in. | 0.26 s, `--ts-ease-enter` |
 
-Only loading states loop: the light in a building slot, the pulsing chip dot and the live dot, and only while a section is `building`. Sections that are done on mount show their final state with no animation.
+Only loading states loop: the pulsing chip dot and the live dot, and only while a section is `building`. If the host keeps a section in `building` after its parts take their final colour, the slot keeps its info outline and the chip dot keeps its pulse until the host sets `done`. Sections that are done on mount show their final state with no animation.
 
 ## Reduced motion
 

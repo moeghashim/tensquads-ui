@@ -214,6 +214,13 @@ describe("SiteBuildMap", () => {
 		}
 	});
 
+	it("loops only while a section is building", () => {
+		const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+		const looping = rules.filter(([, , body]) => /\binfinite\b/.test(body ?? ""));
+		expect(looping.length).toBeGreaterThan(0);
+		for (const [, selector] of looping) expect(selector).toContain('[data-state="building"]');
+	});
+
 	it("round-trips the English and Arabic OpenUI fixtures", () => {
 		const enStream = readFileSync(resolve(import.meta.dirname, "./SiteBuildMap.fixture.en.txt"), "utf8");
 		const arStream = readFileSync(resolve(import.meta.dirname, "./SiteBuildMap.fixture.ar.txt"), "utf8");
