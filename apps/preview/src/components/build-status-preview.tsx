@@ -201,8 +201,7 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 	const total = copy.stages.length;
 	const [event, setEvent] = useState(FIRST_EVENT);
 	const [handoff, setHandoff] = useState(1);
-	const handoffStage = copy.stages[Math.min(handoff, total - 1)];
-	const handoffDone = handoff >= total;
+	const handoffStage = copy.stages[handoff];
 	const liveRunning = Math.min(total, Math.floor(event / EVENTS_PER_STAGE));
 	const liveTask = event % EVENTS_PER_STAGE;
 	const liveStages = stagesAt(copy, liveRunning);
@@ -310,7 +309,7 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 					<Button variant="outline" disabled={handoff <= 0} onClick={() => setHandoff((value) => value - 1)}>
 						{copy.previousStage}
 					</Button>
-					<Button disabled={handoffDone} onClick={() => setHandoff((value) => value + 1)}>
+					<Button disabled={handoff >= total - 1} onClick={() => setHandoff((value) => value + 1)}>
 						{copy.nextStage}
 					</Button>
 				</div>
@@ -318,15 +317,15 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 					<BuildStatus
 						heading={copy.heading}
 						stages={stagesAt(copy, handoff)}
-						title={handoffStage ? (copy.titles[handoffStage.id]?.[handoffDone ? "done" : "running"] ?? "") : ""}
-						status={handoffDone ? undefined : copy.status(1, TASKS_PER_STAGE)}
-						progress={handoffDone ? undefined : 0.25}
-						footer={handoffDone ? undefined : handoffStage?.nextDetail}
+						title={handoffStage ? (copy.titles[handoffStage.id]?.running ?? "") : ""}
+						status={copy.status(1, TASKS_PER_STAGE)}
+						progress={0.25}
+						footer={handoffStage?.nextDetail}
 						locale={locale}
 						aria-label={`${copy.heading} · ${copy.examples.handoff}`}
 						data-testid="build-status-handoff"
 					>
-						{handoffDone ? null : <Placeholder text={copy.scene} />}
+						<Placeholder text={copy.scene} />
 					</BuildStatus>
 				</div>
 			</section>

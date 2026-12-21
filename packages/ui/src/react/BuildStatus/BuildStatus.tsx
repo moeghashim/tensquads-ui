@@ -516,16 +516,12 @@ export function BuildStatus({
 					</div>
 					<Progress className="ts-build-status__bar" value={barValue} locale={locale} aria-label={title} />
 					{children !== undefined && children !== null ? (
-						<div key={`scene:${current?.id}`} className="ts-build-status__scene" data-slot="build-status-scene">
+						<div className="ts-build-status__scene" data-slot="build-status-scene">
 							{children}
 						</div>
 					) : null}
 					{footer !== undefined && footer !== null ? (
-						<div
-							key={`footer:${current?.id}`}
-							className="ts-build-status__footer"
-							data-slot="build-status-footer"
-						>
+						<div className="ts-build-status__footer" data-slot="build-status-footer">
 							{footer}
 						</div>
 					) : null}

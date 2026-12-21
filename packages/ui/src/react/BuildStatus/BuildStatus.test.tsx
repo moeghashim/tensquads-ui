@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { BuildStatus, type BuildStatusStage, buildStatusStepText } from "./BuildStatus.js";
@@ -700,23 +701,40 @@ describe("BuildStatus stage handoff", () => {
 		expect(screen.getByRole("img", { name: "Step 4 of 5, Menu" })).toBeInTheDocument();
 	});
 
-	it("keeps one scene and one footer through changes back and forth", () => {
+	it("preserves the scene and footer wrappers and their child state across stage changes", () => {
 		layout();
+		function StageHistory({ stage }: { stage: number }) {
+			const initial = useRef(stage);
+			return (
+				<span>
+					Started at {initial.current}, now {stage}
+				</span>
+			);
+		}
 		const full = (running: number) => (
 			<BuildStatus
 				heading="Build status"
 				stages={at(running)}
 				title="Working"
-				footer={<span>Footer {running}</span>}
+				footer={<StageHistory stage={running} />}
 			>
-				<div>Scene {running}</div>
+				<StageHistory stage={running} />
 			</BuildStatus>
 		);
 		const { container, rerender } = render(full(1));
-		for (const running of [2, 1, 2, 3]) rerender(full(running));
-		expect(slot(container, "build-status-scene")).toHaveLength(1);
-		expect(slot(container, "build-status-footer")).toHaveLength(1);
-		expect(slot(container, "build-status-scene")[0]).toHaveTextContent("Scene 3");
+		const wrappers = ["build-status-scene", "build-status-footer"].map((name) => ({
+			name,
+			element: slot(container, name)[0],
+		}));
+		for (const running of [2, 1, 3, 5, -1, 2]) {
+			rerender(full(running));
+			for (const { name, element } of wrappers) {
+				const current = slot(container, name);
+				expect(current).toHaveLength(1);
+				expect(current[0]).toBe(element);
+				expect(element).toHaveTextContent(`Started at 1, now ${running}`);
+			}
+		}
 	});
 
 	it("keeps the announcement and the accessible structure of a change", () => {
