@@ -1,0 +1,71 @@
+[
+  [
+    "sara-cafe.tensquads.site\nHero\nMenu\nOrder & checkout\nHours & location\nPlacing the headline\nHero\nHero: Building\nMenu\nMenu: Queued\nOrder\nOrder & checkout: Queued\nHours\nHours & location: Queued",
+    [
+      null,
+      "ts-sbm-drop",
+      "ts-sbm-resolve",
+      "ts-sbm-light",
+      "ts-sbm-pulse",
+      "ts-sbm-rise",
+      "ts-sbm-dot"
+    ]
+  ],
+  "Hero: Done",
+  [
+    "sara-cafe.tensquads.site\nHero\nMenu\nOrder & checkout\nHours & location\nAdding 14 menu items\nHero\nHero: Done\nMenu\nMenu: Building\nOrder\nOrder & checkout: Queued\nHours\nHours & location: Queued\nHero: Done",
+    [
+      null,
+      "ts-sbm-drop",
+      "ts-sbm-resolve",
+      "ts-sbm-light",
+      "ts-sbm-pulse",
+      "ts-sbm-rise",
+      "ts-sbm-pop",
+      "ts-motion-draw",
+      "ts-sbm-dot"
+    ]
+  ],
+  "Menu: Done",
+  [
+    "sara-cafe.tensquads.site\nHero\nMenu\nOrder & checkout\nHours & location\nBuilding the pickup bag\nHero\nHero: Done\nMenu\nMenu: Done\nOrder\nOrder & checkout: Building\nHours\nHours & location: Queued\nMenu: Done",
+    [
+      null,
+      "ts-sbm-drop",
+      "ts-sbm-resolve",
+      "ts-sbm-light",
+      "ts-sbm-pulse",
+      "ts-sbm-rise",
+      "ts-motion-draw",
+      "ts-sbm-dot"
+    ]
+  ],
+  "Order & checkout: Done",
+  [
+    "sara-cafe.tensquads.site\nHero\nMenu\nOrder & checkout\nHours & location\nAdding opening hours\nHero\nHero: Done\nMenu\nMenu: Done\nOrder\nOrder & checkout: Done\nHours\nHours & location: Building\nOrder & checkout: Done",
+    [
+      null,
+      "ts-sbm-drop",
+      "ts-sbm-resolve",
+      "ts-sbm-light",
+      "ts-sbm-pulse",
+      "ts-sbm-rise",
+      "ts-sbm-dot"
+    ]
+  ],
+  "Hours & location: Done",
+  [
+    "no-preference",
+    "Waiting to start",
+    [
+      "ts-sbm-rise"
+    ]
+  ],
+  [
+    "reduce",
+    "Waiting to start",
+    [
+      "ts-motion-fade"
+    ]
+  ]
+]

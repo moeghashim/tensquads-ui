@@ -1,0 +1,42 @@
+[
+  [
+    [
+      "s0",
+      "hero"
+    ],
+    [
+      "s1",
+      "row"
+    ],
+    [
+      "s2",
+      "row"
+    ],
+    [
+      "s3",
+      "row"
+    ],
+    [
+      "s4",
+      "row"
+    ],
+    [
+      "s5",
+      "row"
+    ]
+  ],
+  [
+    "Next · Menu",
+    "Menu: Done"
+  ],
+  [
+    "التالي · Menu"
+  ],
+  [
+    "All sections ready",
+    "Menu: Done",
+    {
+      "replaced": true
+    }
+  ]
+]

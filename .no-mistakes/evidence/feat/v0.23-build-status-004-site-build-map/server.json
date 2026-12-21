@@ -1,0 +1,38 @@
+[
+  [
+    "en",
+    "SiteBuildMap(sections: {id: string, label: string, shortLabel?: string, state: \"queued\" | \"building\" | \"done\", kind?: \"hero\" | \"grid\" | \"row\" | \"map\"}[], address?: string, status?: string) — A small page map that fills section by section as the host reports build progress, with a status line and one state chip for each section."
+  ],
+  [
+    "en",
+    "BuildStatus(heading: string, stages: {id: string, label: string, state: \"queued\" | \"running\" | \"done\", agent?: \"petra\" | \"pisa\" | \"kyoto\" | \"rio\" | \"zurich\" | \"giza\" | \"machu\" | \"angkor\" | \"delphi\" | \"sydney\" | \"greenwich\" | \"alexandria\" | \"venice\", detail?: string}[], title: string, status?: string, progress?: number, children?: any[]) — A read-only build status panel: step count, stage meter, a Now card with the working squadmate, title, status, progress and an optional work scene, then Done and Next lists."
+  ],
+  [
+    "ar",
+    "SiteBuildMap(sections: {id: string, label: string, shortLabel?: string, state: \"queued\" | \"building\" | \"done\", kind?: \"hero\" | \"grid\" | \"row\" | \"map\"}[], address?: string, status?: string) — A small page map that fills section by section as the host reports build progress, with a status line and one state chip for each section."
+  ],
+  [
+    "ar",
+    "BuildStatus(heading: string, stages: {id: string, label: string, state: \"queued\" | \"running\" | \"done\", agent?: \"petra\" | \"pisa\" | \"kyoto\" | \"rio\" | \"zurich\" | \"giza\" | \"machu\" | \"angkor\" | \"delphi\" | \"sydney\" | \"greenwich\" | \"alexandria\" | \"venice\", detail?: string}[], title: string, status?: string, progress?: number, children?: any[]) — A read-only build status panel: step count, stage meter, a Now card with the working squadmate, title, status, progress and an optional work scene, then Done and Next lists."
+  ],
+  [
+    [],
+    "Too small: expected array to have >=1 items"
+  ],
+  [
+    "a",
+    "accepted"
+  ],
+  [
+    "aa",
+    "Section IDs must be unique"
+  ],
+  [
+    "abcdef",
+    "accepted"
+  ],
+  [
+    "abcdefg",
+    "Too big: expected array to have <=6 items"
+  ]
+]
