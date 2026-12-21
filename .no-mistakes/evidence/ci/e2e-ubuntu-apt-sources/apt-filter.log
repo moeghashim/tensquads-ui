@@ -1,0 +1,23 @@
+runner $ sh scripts/apt-ubuntu-sources.sh ./tmphsd9o839
+Kept: ./tmphsd9o839/sources.list (https://security.ubuntu.com/ubuntu)
+Turning off: ./tmphsd9o839/sources.list.d/a.list (https://packages.microsoft.com/ubuntu/24.04/prod)
+Turning off: ./tmphsd9o839/sources.list.d/b.sources (https://archive.ubuntu.com.vendor.invalid/ubuntu)
+Kept: ./tmphsd9o839/sources.list.d/ubuntu.sources (mirror+file:/etc/apt/mirrors)
+Turned off: ./tmphsd9o839/sources.list.d/a.list -> ./tmphsd9o839/sources.list.d/a.list.disabled
+Turned off: ./tmphsd9o839/sources.list.d/b.sources -> ./tmphsd9o839/sources.list.d/b.sources.disabled
+Kept 2 Ubuntu source file(s); turned off 2 other source file(s).
+exit 0
+Files after (all contents unchanged): mirrors, sources.list, sources.list.d/a.list.disabled, sources.list.d/b.sources.disabled, sources.list.d/ubuntu.sources
+
+mixed $ sh scripts/apt-ubuntu-sources.sh ./tmpmueg6mup
+Turning off: ./tmpmueg6mup/sources.list.d/a.list (https://packages.microsoft.com/ubuntu/24.04/prod)
+::error::./tmpmueg6mup/sources.list.d/z.list mixes Ubuntu and other apt sources (https://security.ubuntu.com/ubuntu https://packages.microsoft.com/ubuntu/24.04/prod); this step does not edit part of a file.
+exit 1
+Files after (all contents unchanged): sources.list.d/a.list, sources.list.d/b.sources, sources.list.d/z.list
+
+no-ubuntu $ sh scripts/apt-ubuntu-sources.sh ./tmpxu9hou3b
+Turning off: ./tmpxu9hou3b/sources.list.d/a.list (https://packages.microsoft.com/ubuntu/24.04/prod)
+Turning off: ./tmpxu9hou3b/sources.list.d/b.sources (https://archive.ubuntu.com.vendor.invalid/ubuntu)
+::error::No Ubuntu apt source would be left in ./tmpxu9hou3b; playwright install --with-deps cannot get its packages.
+exit 1
+Files after (all contents unchanged): sources.list.d/a.list, sources.list.d/b.sources
