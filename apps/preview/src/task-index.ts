@@ -132,6 +132,7 @@ const components = {
 	),
 	SiteBuildMap: phrases("show site build progress", "map page sections", "عرض تقدم بناء الموقع", "خريطة أقسام الصفحة"),
 	Squadmate: phrases("show agent status", "display an agent portrait", "عرض حالة الوكيل", "عرض صورة الوكيل"),
+	SearchActivity: phrases("show a web search", "follow market research", "عرض بحث في الويب", "متابعة دراسة السوق"),
 	StageTrack: phrases("show setup stages", "mark the current step", "عرض مراحل الإعداد", "تحديد الخطوة الحالية"),
 	StarterCards: phrases("suggest a first question", "start a new chat", "اقتراح سؤال أول", "بدء محادثة جديدة"),
 	Suggestions: phrases("offer follow up questions", "show quick replies", "اقتراح أسئلة متابعة", "عرض ردود سريعة"),

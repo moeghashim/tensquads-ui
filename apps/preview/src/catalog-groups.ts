@@ -84,6 +84,7 @@ export const catalogGroups = {
 		"GenerationQueue",
 		"OwnerMessageView",
 		"RunWaterfall",
+		"SearchActivity",
 		"SiteBuildMap",
 		"Squadmate",
 		"StageTrack",

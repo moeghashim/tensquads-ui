@@ -94,6 +94,7 @@ for (const name of registryOrder) {
 				"RollingNumber",
 				"RunWaterfall",
 				"ScatterPlot",
+				"SearchActivity",
 				"Select",
 				"SiteBuildMap",
 				"Skeleton",
