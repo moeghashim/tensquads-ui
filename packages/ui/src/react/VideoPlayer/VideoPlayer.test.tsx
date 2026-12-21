@@ -166,31 +166,83 @@ describe("VideoPlayer", () => {
 		expect(video().getAttribute("src")).toBe("/media/demo-reel.webm");
 		expect(screen.getAllByRole("button", { name: locale === "en" ? "Play" : "تشغيل" })).toHaveLength(2);
 	});
-	describe("cross-origin default", () => {
+	describe("cross-origin captions", () => {
 		const remote = "https://cdn.example/clip.mp4";
-		const remoteTrack = { ...track, src: "https://cdn.example/captions.vtt" };
+		const remoteTrack = { ...track, src: "https://cdn.example/captions.vtt", default: true };
+		const list = [{ src, type: "video/webm" }, { src: remote }];
 		const attribute = () => video().getAttribute("crossorigin");
+		const status = () => screen.queryByRole("status");
+		const lastSource = () => Array.from(video().querySelectorAll("source")).at(-1) as HTMLSourceElement;
 		it.each([
-			{ name: "relative video and relative tracks", src, tracks: [track] },
-			{ name: "absolute video and absolute tracks", src: remote, tracks: [remoteTrack] },
-			{ name: "absolute video in a source list", src: [{ src }, { src: remote }], tracks: [remoteTrack] },
-		])("adds no crossorigin for $name", (props) => {
-			render(<VideoPlayer src={props.src} tracks={props.tracks} />);
-			expect(video().hasAttribute("crossorigin")).toBe(false);
-		});
-		it.each([
-			{ name: "a string", src },
-			{ name: "a source list", src: [{ src, type: "video/webm" }, { src: "/clip.mp4" }] },
-		])("uses anonymous for a relative video as $name with an absolute track", (props) => {
+			{ name: "a relative video", src },
+			{ name: "an absolute video", src: remote },
+			{ name: "a relative source list", src: [{ src }, { src: "/clip.mp4" }] },
+			{ name: "an absolute source list", src: list },
+		])("starts in CORS mode for $name with an absolute track", (props) => {
 			render(<VideoPlayer src={props.src} tracks={[track, remoteTrack]} />);
 			expect(attribute()).toBe("anonymous");
 		});
-		it("lets an explicit prop win", () => {
-			const { unmount } = render(<VideoPlayer src={src} tracks={[remoteTrack]} crossOrigin="use-credentials" />);
-			expect(attribute()).toBe("use-credentials");
-			unmount();
-			render(<VideoPlayer src={remote} crossOrigin="anonymous" />);
-			expect(attribute()).toBe("anonymous");
+		it("adds no crossorigin without an absolute track and shows unavailable at once", () => {
+			render(<VideoPlayer src={remote} tracks={[track]} />);
+			expect(video().hasAttribute("crossorigin")).toBe(false);
+			fireEvent.error(video());
+			expect(status()?.textContent).toBe("Video unavailable");
+		});
+		it.each([
+			{ name: "a string source", src: remote, fail: () => fireEvent.error(video()) },
+			{ name: "a source list", src: list, fail: () => fireEvent.error(lastSource()) },
+		])("reloads $name without CORS after an early failure, then gives up", (props) => {
+			render(<VideoPlayer src={props.src} tracks={[remoteTrack]} poster="/poster.png" autoPlay loop muted />);
+			const first = video();
+			props.fail();
+			expect(status()).toBeNull();
+			const second = video();
+			expect(second).not.toBe(first);
+			expect(first.isConnected).toBe(false);
+			expect(second.hasAttribute("crossorigin")).toBe(false);
+			expect(second.autoplay && second.loop && second.muted).toBe(true);
+			expect(second.getAttribute("poster")).toBe("/poster.png");
+			expect(second.querySelector("track")?.getAttribute("src")).toBe(remoteTrack.src);
+			props.fail();
+			expect(status()?.textContent).toBe("Video unavailable");
+		});
+		it("clears playback state from the first attempt", () => {
+			render(<VideoPlayer src={remote} tracks={[remoteTrack]} />);
+			Object.defineProperty(video(), "duration", { configurable: true, value: 10 });
+			const slider = screen.getByRole("slider");
+			fireEvent.click(screen.getAllByRole("button", { name: "Play" })[0] as HTMLElement);
+			fireEvent.click(screen.getByRole("button", { name: /Playback speed/ }));
+			expect(screen.getAllByRole("button", { name: "Pause" })).toHaveLength(2);
+			fireEvent.error(video());
+			expect(screen.getAllByRole("button", { name: "Play" })).toHaveLength(2);
+			expect(screen.getByRole("button", { name: "Playback speed 1×" })).toBeTruthy();
+			expect(slider.getAttribute("aria-valuemax")).toBe("0");
+			expect(slider.getAttribute("aria-valuenow")).toBe("0");
+		});
+		it("does not fall back after metadata", () => {
+			render(<VideoPlayer src={remote} tracks={[remoteTrack]} />);
+			fireEvent.loadedMetadata(video());
+			fireEvent.error(video());
+			expect(status()?.textContent).toBe("Video unavailable");
+		});
+		it.each(["anonymous", "use-credentials"] as const)("does not fall back with crossOrigin=%s", (mode) => {
+			render(<VideoPlayer src={remote} tracks={[remoteTrack]} crossOrigin={mode} />);
+			expect(attribute()).toBe(mode);
+			fireEvent.error(video());
+			expect(status()?.textContent).toBe("Video unavailable");
+		});
+		it("waits for the last source outside automatic mode", () => {
+			render(<VideoPlayer src={list} />);
+			const [firstSource] = video().querySelectorAll("source");
+			fireEvent.error(firstSource as HTMLSourceElement);
+			expect(status()).toBeNull();
+			fireEvent.error(lastSource());
+			expect(status()?.textContent).toBe("Video unavailable");
+		});
+		it("ignores a failed caption track", () => {
+			render(<VideoPlayer src={src} tracks={[track]} />);
+			fireEvent.error(video().querySelector("track") as HTMLTrackElement);
+			expect(status()).toBeNull();
 		});
 	});
 	describe("deferred seek", () => {

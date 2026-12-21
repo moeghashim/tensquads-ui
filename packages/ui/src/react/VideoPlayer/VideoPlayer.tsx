@@ -103,7 +103,6 @@ function time(seconds: number, arabicDigits: boolean) {
 	return arabicDigits ? value.replace(/\d/g, (d) => String.fromCharCode(1632 + Number(d))) : value;
 }
 const defaultRates = [0.5, 1, 1.5, 2];
-const rootRelative = /^\/(?!\/)/;
 
 export function VideoPlayer(props: VideoPlayerProps) {
 	return <Player key={JSON.stringify(props.src)} {...props} />;
@@ -138,6 +137,7 @@ function Player({
 	const media = useRef<HTMLVideoElement>(null);
 	const preview = useRef(false);
 	const pendingSeek = useRef<number | null>(null);
+	const metadata = useRef(false);
 	const [playing, setPlaying] = useState(false);
 	const [silent, setSilent] = useState(muted);
 	const [duration, setDuration] = useState(0);
@@ -148,6 +148,7 @@ function Player({
 	const [full, setFull] = useState(false);
 	const [pip, setPip] = useState(false);
 	const [error, setError] = useState(false);
+	const [plain, setPlain] = useState(false);
 	const ar = locale === "ar";
 	const text = { ...(ar ? arabic : english), ...labels };
 	const name = title || text.video;
@@ -158,13 +159,10 @@ function Player({
 		!valid ||
 		(poster !== undefined && !isSafeMediaUrl(poster)) ||
 		tracks.some((track) => !isSafeMediaUrl(track.src));
-	// CORS mode applies to the video file too, so turn it on by default only when the video is same-origin.
-	const sameOriginVideo =
-		typeof src === "string"
-			? rootRelative.test(src)
-			: src.length > 0 && src.every((item) => rootRelative.test(item.src));
 	const hasExternalTrack = tracks.some((track) => /^https?:\/\//i.test(track.src));
-	const mediaCrossOrigin = crossOrigin ?? (sameOriginVideo && hasExternalTrack ? "anonymous" : undefined);
+	// Cross-origin captions need CORS mode. It also applies to the video, so a host without CORS headers gets one plain retry.
+	const automatic = crossOrigin === undefined && hasExternalTrack;
+	const mediaCrossOrigin = crossOrigin ?? (automatic && !plain ? "anonymous" : undefined);
 	const clock = `${time(position, ar)} / ${time(duration, ar)}`;
 	useEffect(() => {
 		const update = () => setFull(document.fullscreenElement === root.current);
@@ -223,6 +221,21 @@ function Player({
 			video.currentTime = next;
 		}
 		setPosition(next);
+	}
+	function loadFailed() {
+		if (!automatic || plain || metadata.current) {
+			setError(true);
+			return;
+		}
+		preview.current = false;
+		pendingSeek.current = null;
+		setPlaying(false);
+		setDuration(0);
+		setPosition(0);
+		setBuffer(0);
+		setRate(1);
+		setCc(tracks.some((track) => track.default));
+		setPlain(true);
 	}
 	function flushPendingSeek(video: HTMLVideoElement) {
 		const target = pendingSeek.current;
@@ -336,6 +349,7 @@ function Player({
 				<>
 					<div data-slot="video-stage" data-theme="dark" style={{ aspectRatio }}>
 						<video
+							key={plain ? "plain" : "cors"}
 							ref={media}
 							aria-label={name}
 							src={typeof src === "string" ? src : undefined}
@@ -347,6 +361,7 @@ function Player({
 							muted={silent || preview.current}
 							playsInline={playsInline}
 							onLoadedMetadata={(event) => {
+								metadata.current = true;
 								const length = event.currentTarget.duration;
 								setDuration(Number.isFinite(length) ? length : 0);
 								flushPendingSeek(event.currentTarget);
@@ -385,10 +400,21 @@ function Player({
 								setPlaying(false);
 								onEnded?.();
 							}}
-							onError={() => setError(true)}
+							onError={(event) => {
+								// React passes child source and track errors up; only the video's own error counts here.
+								if (event.target === event.currentTarget) loadFailed();
+							}}
 						>
 							{typeof src !== "string" &&
-								src.map((item) => <source key={item.src} src={item.src} type={item.type} />)}
+								src.map((item, index) => (
+									<source
+										key={item.src}
+										src={item.src}
+										type={item.type}
+										// The video fires no error when every source fails. The last source does.
+										onError={index === src.length - 1 ? loadFailed : undefined}
+									/>
+								))}
 							{tracks.map((track) => (
 								<track key={track.src} {...track} kind={track.kind ?? "captions"} />
 							))}
