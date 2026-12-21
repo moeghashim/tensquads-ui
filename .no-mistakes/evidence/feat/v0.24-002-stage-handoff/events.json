@@ -1,0 +1,153 @@
+[
+  {
+    "name": "mount",
+    "handoff": false,
+    "travel": [],
+    "state": "running"
+  },
+  {
+    "name": "content",
+    "handoff": false,
+    "travel": [],
+    "state": "running"
+  },
+  {
+    "name": "complete",
+    "handoff": false,
+    "travel": [],
+    "state": "done"
+  },
+  {
+    "name": "resume",
+    "handoff": false,
+    "travel": [],
+    "state": "running"
+  },
+  {
+    "name": "idle",
+    "handoff": false,
+    "travel": [],
+    "state": "idle"
+  },
+  {
+    "sameScene": true,
+    "footer": "Edited",
+    "live": [
+      "Found: Nearby cafes",
+      "market is done. Now: website"
+    ]
+  },
+  {
+    "absent": true,
+    "scene": 1,
+    "travel": [
+      "label:done",
+      "row:done:idea",
+      "mate:market",
+      "label:next",
+      "row:queued:menu",
+      "row:queued:launch"
+    ]
+  },
+  {
+    "new": "mate:website",
+    "travel": [
+      "mate:menu",
+      "label:done",
+      "row:done:idea",
+      "row:done:market",
+      "label:next",
+      "row:queued:launch"
+    ]
+  },
+  {
+    "width": 310,
+    "samples": [
+      [
+        310,
+        310,
+        726
+      ],
+      [
+        310,
+        310,
+        726
+      ],
+      [
+        310,
+        310,
+        726
+      ],
+      [
+        310,
+        310,
+        726
+      ],
+      [
+        310,
+        310,
+        726
+      ]
+    ]
+  },
+  {
+    "width": 350,
+    "samples": [
+      [
+        350,
+        350,
+        745
+      ],
+      [
+        350,
+        350,
+        745
+      ],
+      [
+        350,
+        350,
+        745
+      ],
+      [
+        350,
+        350,
+        745
+      ],
+      [
+        350,
+        350,
+        745
+      ]
+    ]
+  },
+  {
+    "width": 410,
+    "samples": [
+      [
+        410,
+        410,
+        763
+      ],
+      [
+        410,
+        410,
+        763
+      ],
+      [
+        410,
+        410,
+        763
+      ],
+      [
+        410,
+        410,
+        763
+      ],
+      [
+        410,
+        410,
+        763
+      ]
+    ]
+  }
+]

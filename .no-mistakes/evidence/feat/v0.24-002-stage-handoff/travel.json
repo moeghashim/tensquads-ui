@@ -1,0 +1,135 @@
+[
+  {
+    "path": [
+      0,
+      1,
+      2
+    ],
+    "travel": [
+      "mate:market",
+      "mate:idea",
+      "label:next",
+      "row:queued:website",
+      "row:queued:menu",
+      "row:queued:launch"
+    ],
+    "delta": {
+      "mate:market": 0.0782470703125,
+      "mate:idea": 0.0001220703125,
+      "mate:website": 1,
+      "mate:menu": 1,
+      "mate:launch": 1
+    }
+  },
+  {
+    "path": [
+      4,
+      3,
+      2
+    ],
+    "travel": [
+      "mate:menu",
+      "mate:launch"
+    ],
+    "delta": {
+      "mate:menu": 0.078155517578125,
+      "mate:idea": 0,
+      "mate:market": 0,
+      "mate:website": 0.078125,
+      "mate:launch": 0.000335693359375
+    }
+  },
+  {
+    "path": [
+      1,
+      2,
+      1
+    ],
+    "travel": [
+      "mate:website",
+      "mate:market",
+      "label:next"
+    ],
+    "delta": {
+      "mate:website": 0.07818603515625,
+      "mate:idea": 0,
+      "mate:market": 0.078521728515625,
+      "mate:menu": 0,
+      "mate:launch": 0
+    }
+  },
+  {
+    "path": [
+      0,
+      3,
+      1
+    ],
+    "travel": [
+      "mate:menu",
+      "mate:idea",
+      "mate:market",
+      "mate:website",
+      "label:next",
+      "row:queued:launch"
+    ],
+    "delta": {
+      "mate:menu": 0.077850341796875,
+      "mate:idea": 0.0001220703125,
+      "mate:market": 0.078125,
+      "mate:website": 0.00006103515625,
+      "mate:launch": 1
+    }
+  },
+  {
+    "jump": [
+      "mate:launch",
+      "mate:idea",
+      "mate:market",
+      "mate:website",
+      "mate:menu"
+    ]
+  },
+  {
+    "afterReduction": []
+  },
+  {
+    "reducedMoves": [],
+    "fades": [
+      "mate:market",
+      "mate:website",
+      "mate:menu",
+      "mate:launch"
+    ]
+  },
+  {
+    "frac": 0.25,
+    "queued": [
+      0.2042555,
+      0.2042555,
+      0.2042555
+    ]
+  },
+  {
+    "frac": 0.75,
+    "queued": [
+      0.4802295,
+      0.4802295,
+      0.4802295
+    ]
+  },
+  {
+    "frac": 0.99,
+    "queued": [
+      0.499973,
+      0.499973,
+      0.499973
+    ]
+  },
+  {
+    "settled": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  }
+]
