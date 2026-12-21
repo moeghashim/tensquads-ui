@@ -550,6 +550,10 @@ describe("WebsiteBuildFrame", () => {
 
 		rerender(<TensquadsRenderer stream={prefix} locale="en" isStreaming={true} onError={onError} />);
 		const initialRoot = container.querySelector('[data-slot="website-build-frame"]');
+		const menuContent = () =>
+			container.querySelector('[data-section-id="menu"] [data-slot="website-build-frame-section-content"]');
+		const initialContent = menuContent();
+		expect(initialContent).toHaveAttribute("inert");
 		expect(initialRoot).toHaveAttribute("data-device", "desktop");
 		expect(initialRoot).toHaveAttribute("data-frame-locale", "en");
 
@@ -557,6 +561,8 @@ describe("WebsiteBuildFrame", () => {
 			<TensquadsRenderer stream={`${prefix}, "mobile", "ar")`} locale="en" isStreaming={false} onError={onError} />,
 		);
 		const root = container.querySelector('[data-slot="website-build-frame"]');
+		expect(root).toBe(initialRoot);
+		expect(menuContent()).toBe(initialContent);
 		const content = container.querySelector('[data-slot="website-build-frame-content"]');
 		expect(root).toHaveAttribute("data-device", "mobile");
 		expect(root).toHaveAttribute("data-frame-locale", "ar");
@@ -707,6 +713,8 @@ describe("WebsiteBuildFrame", () => {
 				<WebsiteBuildFrame address="a.test" sections={[sectionIn("building")]} device="desktop" frameLocale="en" />,
 			);
 			const title = container.querySelector(".ts-wbf__section-title");
+			const content = container.querySelector('[data-slot="website-build-frame-section-content"]');
+			expect(content).toHaveAttribute("inert");
 			rerender(
 				<WebsiteBuildFrame
 					address="a.test"
@@ -717,38 +725,57 @@ describe("WebsiteBuildFrame", () => {
 				/>,
 			);
 			expect(container.querySelector(".ts-wbf__section-title")).toBe(title);
+			expect(container.querySelector('[data-slot="website-build-frame-section-content"]')).toBe(content);
 			expect(container.querySelector('[data-section-id="menu"]')).toHaveAttribute("data-selected", "true");
 		});
 	});
 
+	it("runs each callback ref cleanup once on replacement or unmount", () => {
+		const disconnect = vi.fn();
+		const first = vi.fn(() => disconnect);
+		const second = vi.fn(() => disconnect);
+		const { rerender, unmount } = render(
+			<WebsiteBuildFrame address="a.test" sections={SAMPLE_SECTIONS} ref={first} />,
+		);
+		expect(disconnect).not.toHaveBeenCalled();
+		rerender(<WebsiteBuildFrame address="a.test" sections={SAMPLE_SECTIONS} ref={second} />);
+		expect(first).toHaveBeenCalledTimes(1);
+		expect(disconnect).toHaveBeenCalledTimes(1);
+		unmount();
+		expect(second).toHaveBeenCalledTimes(1);
+		expect(disconnect).toHaveBeenCalledTimes(2);
+	});
+
 	describe("followBuild", () => {
+		afterEach(() => {
+			vi.restoreAllMocks();
+		});
+
 		const stateList = (active: number): WebsiteBuildSection[] =>
 			SAMPLE_SECTIONS.map((section, index) => ({
 				...section,
 				state: index < active ? "done" : index === active ? "building" : "queued",
 			}));
 
-		function renderInScroller(props: { active: number; followBuild?: boolean; reduced?: boolean }) {
+		function createScroller(reduced = false) {
+			const container = document.body.appendChild(document.createElement("div"));
+			container.style.overflowY = "auto";
+			if (reduced) container.setAttribute("data-ts-motion-reduced", "");
+			Object.defineProperty(container, "scrollHeight", { value: 2000 });
+			Object.defineProperty(container, "clientHeight", { value: 500 });
 			const scrollTo = vi.fn();
+			Object.defineProperty(container, "scrollTo", { value: scrollTo });
+			const pageScroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+			return { container, scrollTo, pageScroll };
+		}
+
+		function renderInScroller(props: { active: number; followBuild?: boolean; reduced?: boolean }) {
+			const scroller = createScroller(props.reduced);
 			const view = (active: number) => (
-				<div
-					data-testid="scroller"
-					style={{ overflowY: "auto" }}
-					data-ts-motion-reduced={props.reduced ? "" : undefined}
-				>
-					<WebsiteBuildFrame
-						address="a.test"
-						sections={stateList(active)}
-						followBuild={props.followBuild ?? true}
-					/>
-				</div>
+				<WebsiteBuildFrame address="a.test" sections={stateList(active)} followBuild={props.followBuild ?? true} />
 			);
-			const utils = render(view(props.active));
-			const scroller = screen.getByTestId("scroller");
-			Object.defineProperty(scroller, "scrollHeight", { configurable: true, value: 2000 });
-			Object.defineProperty(scroller, "clientHeight", { configurable: true, value: 500 });
-			scroller.scrollTo = scrollTo as unknown as HTMLElement["scrollTo"];
-			return { ...utils, scrollTo, scroller, advance: (active: number) => utils.rerender(view(active)) };
+			const utils = render(view(props.active), { container: scroller.container });
+			return { ...utils, ...scroller, advance: (active: number) => utils.rerender(view(active)) };
 		}
 
 		it("scrolls the nearest scroll container when a section starts building, without moving focus", () => {
@@ -763,7 +790,8 @@ describe("WebsiteBuildFrame", () => {
 		});
 
 		it("does not scroll on mount for a section that is already building", () => {
-			const { scrollTo } = renderInScroller({ active: 1 });
+			const { scrollTo, pageScroll } = renderInScroller({ active: 1 });
+			expect(pageScroll).not.toHaveBeenCalled();
 			expect(scrollTo).not.toHaveBeenCalled();
 		});
 
@@ -793,13 +821,20 @@ describe("WebsiteBuildFrame", () => {
 
 		it("passes followBuild through the OpenUI definition", () => {
 			const errors: unknown[] = [];
-			render(
+			const { container, scrollTo, pageScroll } = createScroller();
+			const view = (active: number, device: string, locale: string) => (
 				<TensquadsRenderer
-					stream={`root = WebsiteBuildFrame("a.test", ${JSON.stringify(stateList(0))}, "desktop", "en", "building", "angkor", false, true)`}
+					stream={`root = WebsiteBuildFrame("a.test", ${JSON.stringify(stateList(active))}, "${device}", "${locale}", "building", "angkor", false, true)`}
 					locale="en"
 					onError={(list) => errors.push(...list)}
-				/>,
+				/>
 			);
+			const { rerender } = render(view(0, "desktop", "en"), { container });
+			expect(scrollTo).not.toHaveBeenCalled();
+			expect(pageScroll).not.toHaveBeenCalled();
+			rerender(view(1, "mobile", "ar"));
+			expect(scrollTo).toHaveBeenCalledTimes(1);
+			expect(pageScroll).not.toHaveBeenCalled();
 			expect(errors).toEqual([]);
 			expect(document.querySelector('[data-slot="website-build-frame"]')).not.toBeNull();
 			expect(document.querySelector('[data-slot="website-build-frame-steps"]')).toBeNull();

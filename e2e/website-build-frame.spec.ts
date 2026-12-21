@@ -64,6 +64,13 @@ test("WebsiteBuildFrame switches device and Arabic site inside an English page",
 	await expect(content).toHaveAttribute("lang", "ar");
 	await expect(content).toHaveAttribute("dir", "rtl");
 	await expect(content).toContainText("برجر سماش");
+	const label = content.locator('[data-slot="website-build-frame-building"]');
+	expect(
+		await label.evaluate((element) => {
+			const section = element.closest("[data-section-id]")!.getBoundingClientRect();
+			return element.getBoundingClientRect().right < section.left + section.width / 2;
+		}),
+	).toBe(true);
 	await expect(page.locator("html")).toHaveAttribute("lang", "en");
 	await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
 	await frame.getByRole("radio", { name: "English", exact: true }).click();
@@ -170,6 +177,14 @@ test("WebsiteBuildFrame sections keep their block size as they go from queued to
 				);
 		// Mid-build: hero and story done, menu building, location queued.
 		await expect(frame.locator('[data-section-id="location"]')).toHaveAttribute("data-state", "queued");
+		const menu = frame.locator('[data-section-id="menu"]');
+		await menu.locator(".ts-wbf__section-head").evaluate((head) => {
+			head.style.maxInlineSize = "24rem";
+		});
+		await menu.locator(".ts-wbf__tag").evaluate((tag) => {
+			tag.textContent = "The Classic Smash costs less than the average burger at six nearby restaurants in Olaya";
+		});
+		await page.evaluate(() => document.fonts.ready);
 		const midBuild = await sizes();
 		await page.getByRole("radio", { name: "Ready", exact: true }).click();
 		await expect(frame).toHaveAttribute("data-status", "ready");
@@ -177,9 +192,20 @@ test("WebsiteBuildFrame sections keep their block size as they go from queued to
 		// Play step one: hero building, the others queued.
 		await page.getByRole("button", { name: "Play", exact: true }).click();
 		await expect(frame.locator('[data-section-id="hero"]')).toHaveAttribute("data-state", "building");
+		const heroLabel = frame.locator('[data-section-id="hero"] [data-slot="website-build-frame-building"]');
+		expect(
+			await heroLabel.evaluate((element) => {
+				const content = element.closest('[data-slot="website-build-frame-content"]')!;
+				const section = element.closest("[data-section-id]")!;
+				const label = element.getBoundingClientRect();
+				return label.top >= content.getBoundingClientRect().top && label.top < section.getBoundingClientRect().top;
+			}),
+		).toBe(true);
 		const firstStep = await sizes();
 		await page.getByRole("button", { name: "Stop", exact: true }).click();
 
+		expect(midBuild["menu:building"]).toBe(ready["menu:done"]);
+		expect(firstStep["menu:queued"]).toBe(ready["menu:done"]);
 		const doneSize = (id: string) => ready[`${id}:done`];
 		for (const [key, size] of Object.entries({ ...midBuild, ...firstStep })) {
 			const id = key.split(":")[0] ?? "";

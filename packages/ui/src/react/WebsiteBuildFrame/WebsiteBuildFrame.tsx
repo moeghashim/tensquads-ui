@@ -13,9 +13,8 @@ import {
 	type KeyboardEvent,
 	type MouseEvent,
 	type ReactNode,
-	type Ref,
-	useCallback,
 	useEffect,
+	useImperativeHandle,
 	useMemo,
 	useRef,
 	useState,
@@ -250,11 +249,6 @@ function isNestedInteractive(target: EventTarget | null, currentTarget: EventTar
 	return false;
 }
 
-function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
-	if (typeof ref === "function") ref(value);
-	else if (ref) (ref as { current: T | null }).current = value;
-}
-
 export function WebsiteBuildFrame({
 	address,
 	sections,
@@ -282,13 +276,7 @@ export function WebsiteBuildFrame({
 	const openerRef = useRef<HTMLElement | null>(null);
 	const rootRef = useRef<HTMLDivElement | null>(null);
 	const previousStatesRef = useRef<Map<string, WebsiteBuildSectionState> | null>(null);
-	const setRootRef = useCallback(
-		(node: HTMLDivElement | null) => {
-			rootRef.current = node;
-			assignRef(hostRef, node);
-		},
-		[hostRef],
-	);
+	useImperativeHandle(hostRef, () => rootRef.current!, []);
 
 	// Follow the build: when a section changes to `building` after mount, bring it near the top of
 	// the nearest scroll container. Never on mount, never while focus is inside a section, never moving focus.
@@ -375,7 +363,7 @@ export function WebsiteBuildFrame({
 	return (
 		<div
 			{...props}
-			ref={setRootRef}
+			ref={rootRef}
 			data-slot="website-build-frame"
 			data-device={activeDevice}
 			data-status={status}

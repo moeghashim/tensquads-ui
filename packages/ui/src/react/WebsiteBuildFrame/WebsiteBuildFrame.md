@@ -70,13 +70,13 @@ The host supplies each section's build state. Changing `status` updates the over
 | `building` | Dashed, info colour, info surface | The tag and the "Building" label. The placeholders pulse. The title resolves first, then the body, then the content block appears from the top down (see "Motion"). |
 | `done` | Normal | The full content, with no placeholders. |
 
-The "Building" label sits beside the tag when the section head is at least `22rem` wide, as in the comp. In a narrower section the label would need a row of its own, so it moves out of the flow onto the top border of the section at the inline end, on an opaque surface. The tag row then wraps as it does in the other states, and the word stays whole. The label keeps its place in the DOM and in the trigger's accessible name.
+The "Building" label sits on the top border at the inline end of the section at every width. It stays in the trigger's accessible name and takes no space in the tag row, even when a long tag wraps.
 
 The content (`body` and `children`) of a section that is not `done` is inert: it cannot take focus, assistive technology does not read it, and pointer events do not reach it. The section trigger stays outside that content, so the "why" note opens in every state.
 
 ### Keep the frame size stable
 
-Pass `body` and `children` from the first state on, even while the section is `queued`. The frame lays out the final content in every state, keeps it invisible, and draws the placeholders over it, so the frame does not change its block size when a section goes from `queued` to `building` to `done`.
+Pass the same `body` and `children` from the first state on. The frame reserves their space while they are hidden in `queued` and reveals them under the fading placeholders in `building`. With unchanged content and width, the section keeps its block size through `done`.
 
 A section with `body`, `children` or both shows placeholders only over that content. A host that cannot pass either one early gets default placeholders under the title: two text lines (`Skeleton` text, 65% wide) and a block of `4.5rem`. These default placeholders go away when the host passes content or the section is `done`, so the section then takes the size of that content.
 
@@ -92,7 +92,7 @@ With `followBuild`, the frame scrolls its nearest scroll container (or the page)
 
 ## Changed in v0.23
 
-- Before v0.23, a `queued` section did not render its `body` and `children`. Now the frame renders them in every state, keeps them invisible and inert until the section is `done`, and draws placeholders over them. This keeps the frame size stable during the build.
+- Before v0.23, a `queued` section did not render its `body` and `children`. Now both stay in the DOM. They are hidden in `queued` and become visible during the `building` reveal. In both states they are inert and hidden from assistive technology. In `done` they are visible and interactive.
 - Host content now mounts while its section is `queued`, so data loading and effects in it start earlier than before.
 - A test that checked that queued content is absent must now check that it is hidden or inert (for example `toBeHidden()` or the `inert` attribute on `[data-slot="website-build-frame-section-content"]`), not that the text is missing from the DOM.
 - New prop `followBuild` and the build reveal (see "Section states", "Follow the build" and "Motion").
@@ -165,7 +165,7 @@ Device and site-language switches use `SegmentedControl` with localized accessib
 
 Use `WebsiteBuildFrame(address, sections, device?, locale?, status?, agent?, showSteps?, followBuild?)`. `followBuild` defaults to `false`. Each section object takes `id`, `tag`, `title`, `why`, and `state`, plus optional `tagTone`, `stepLabel`, `body`, and `variant`.
 
-OpenUI requires at least one section and accepts `body` as text only; React `body` and `children` accept React nodes. OpenUI `device` and `locale` set the initial device mode and framed site language (`defaultFrameLocale`), even when they arrive later in a stream; outer control labels read `OpenUILocaleContext` (defaulting to `"en"`). Updates to other arguments keep the reader's switches while the streamed `device` and `locale` stay unchanged. Supply section text in that locale; switching the language changes labels and direction without translating the stream's text.
+OpenUI requires at least one section and accepts `body` as text only; React `body` and `children` accept React nodes. OpenUI `device` and `locale` set the initial device mode and framed site language, even when they arrive later in a stream; outer control labels read `OpenUILocaleContext` (defaulting to `"en"`). Updates to other arguments keep the reader's switches while the streamed `device` and `locale` stay unchanged. Supply section text in that locale; switching the language changes labels and direction without translating the stream's text.
 
 ## Motion
 
