@@ -113,9 +113,8 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		viewCompletedResearch: "View completed research",
 		restartDemo: "Start over",
 		backToResearch: "Back to research",
-		publishedTitle: "Your store is ready to launch",
-		publishedBody:
-			"Petra, Machu, Angkor, Alexandria, and Rio finished your demo launch kit. Start over to try another path.",
+		publishedTitle: "Your store is live",
+		publishedBody: "Rio published your demo store. Start over to try another path.",
 		statusRunning: "Running",
 		statusPlanning: "Planning",
 		statusLoading: "Loading",
@@ -145,9 +144,8 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		viewCompletedResearch: "عرض نتائج البحث المكتملة",
 		restartDemo: "ابدأ من جديد",
 		backToResearch: "العودة إلى البحث",
-		publishedTitle: "متجرك جاهز للإطلاق",
-		publishedBody:
-			"أكملت بترا وماتشو وأنغكور والإسكندرية وريو حزمة الإطلاق التجريبية. ابدأ من جديد لتجربة مسار آخر.",
+		publishedTitle: "متجرك متاح الآن",
+		publishedBody: "نشر ريو متجرك التجريبي. ابدأ من جديد لتجربة مسار آخر.",
 		statusRunning: "قيد العمل",
 		statusPlanning: "تخطيط",
 		statusLoading: "جاري التحميل",
@@ -358,11 +356,19 @@ export interface CompetitorRecord {
 	};
 }
 
+const SEARCH_SOURCES = {
+	places: { en: ["Maps", "Listings"], ar: ["الخرائط", "الأدلة"] },
+	reviews: { en: ["Reviews", "Blogs"], ar: ["المراجعات", "المدونات"] },
+	prices: { en: ["Menus", "Delivery"], ar: ["القوائم", "التوصيل"] },
+	hours: { en: ["Websites", "Social"], ar: ["المواقع", "المنشورات"] },
+} as const;
+
 export interface LiveFeedStep {
+	readonly sources: Readonly<Record<Locale, readonly [string, string]>>;
 	readonly id: string;
 	readonly count: number;
-	readonly en: { readonly text: string; readonly source: string; readonly unit: string };
-	readonly ar: { readonly text: string; readonly source: string; readonly unit: string };
+	readonly en: { readonly query: string; readonly text: string; readonly unit: string };
+	readonly ar: { readonly query: string; readonly text: string; readonly unit: string };
 }
 
 export interface ReviewTheme {
@@ -719,45 +725,49 @@ const BURGERS_DATASET: PathDataset = {
 	liveSteps: [
 		{
 			id: "s1",
+			sources: SEARCH_SOURCES.places,
 			count: 6,
-			en: { text: "Mapped 6 burger spots within 2 km of Olaya District", source: "Maps", unit: "places" },
-			ar: { text: "رصد ٦ مطاعم برجر ضمن نطاق ٢ كم في حي العليا", source: "الخرائط", unit: "مطاعم" },
+			en: { query: "burger spots near Olaya District", text: "Mapping burger spots within 2 km of Olaya District", unit: "places" },
+			ar: { query: "مطاعم برجر قرب حي العليا", text: "رصد مطاعم برجر ضمن نطاق ٢ كم في حي العليا", unit: "مطاعم" },
 		},
 		{
 			id: "s2",
+			sources: SEARCH_SOURCES.reviews,
 			count: 1240,
 			en: {
-				text: "Reading 1,240 customer reviews and grouping themes",
-				source: "Reviews & delivery apps",
+				query: "burger reviews, delivery waits",
+				text: "Reading customer reviews and grouping themes",
 				unit: "reviews",
 			},
 			ar: {
-				text: "قراءة ١٬٢٤٠ مراجعة عملاء وتصنيف المواضيع المتكررة",
-				source: "المراجعات وتطبيقات التوصيل",
+				query: "مراجعات البرجر وأوقات التوصيل",
+				text: "قراءة مراجعات العملاء وتصنيف المواضيع المتكررة",
 				unit: "مراجعة",
 			},
 		},
 		{
 			id: "s3",
+			sources: SEARCH_SOURCES.prices,
 			count: 54,
 			en: {
-				text: "Comparing 54 comparable menu items and add-on prices",
-				source: "Delivery apps",
+				query: "classic burger and add-on prices",
+				text: "Comparing prices for menu items and add-ons",
 				unit: "items",
 			},
-			ar: { text: "مقارنة ٥٤ صنفاً مشابهاً وأسعار الإضافات", source: "تطبيقات التوصيل", unit: "صنفاً" },
+			ar: { query: "أسعار البرجر الكلاسيكي والإضافات", text: "مقارنة أسعار أصناف القائمة والإضافات", unit: "صنفاً" },
 		},
 		{
 			id: "s4",
+			sources: SEARCH_SOURCES.hours,
 			count: 16,
 			en: {
+				query: "late-night opening hours",
 				text: "Checking daily opening hours and late-night coverage",
-				source: "Maps & social posts",
 				unit: "hours/day",
 			},
 			ar: {
+				query: "ساعات العمل في آخر الليل",
 				text: "التحقق من ساعات العمل اليومية وتغطية آخر الليل",
-				source: "الخرائط والمنشورات",
 				unit: "ساعة يومياً",
 			},
 		},
@@ -858,7 +868,7 @@ const BURGERS_DATASET: PathDataset = {
 				headline: "Crisp smash burgers in Olaya District, hot until 3 am",
 				body: "Double-seared beef on toasted brioche, made to order from evening through late night. Classic Smash at SAR 34.",
 				cta: "Order from interactive menu",
-				why: "Positions Night Griddle clearly for Olaya District diners with a direct path to the tap-only menu.",
+				why: "Positions Night Griddle clearly for Olaya District diners with a direct path to the interactive menu.",
 			},
 			ar: {
 				label: "الواجهة ووعد آخر الليل",
@@ -1251,27 +1261,31 @@ const CAFE_DATASET: PathDataset = {
 	liveSteps: [
 		{
 			id: "s1",
+			sources: SEARCH_SOURCES.places,
 			count: 6,
-			en: { text: "Mapped 6 specialty cafés within 2 km of Cedar Quarter", source: "Maps", unit: "places" },
-			ar: { text: "رصد ٦ مقاهٍ مختصة ضمن نطاق ٢ كم في حي الأرز", source: "الخرائط", unit: "مقاهٍ" },
+			en: { query: "specialty cafés near Cedar Quarter", text: "Mapping specialty cafés within 2 km of Cedar Quarter", unit: "places" },
+			ar: { query: "مقاهٍ مختصة قرب حي الأرز", text: "رصد مقاهٍ مختصة ضمن نطاق ٢ كم في حي الأرز", unit: "مقاهٍ" },
 		},
 		{
 			id: "s2",
+			sources: SEARCH_SOURCES.reviews,
 			count: 980,
-			en: { text: "Reading 980 guest reviews and grouping taste notes", source: "Reviews & delivery apps", unit: "reviews" },
-			ar: { text: "قراءة ٩٨٠ مراجعة وتصنيف ملاحظات الذوق والخدمة", source: "المراجعات وتطبيقات التوصيل", unit: "مراجعة" },
+			en: { query: "café reviews, taste notes", text: "Reading guest reviews and grouping taste notes", unit: "reviews" },
+			ar: { query: "مراجعات المقاهي وملاحظات الذوق", text: "قراءة مراجعات الزوّار وتصنيف ملاحظات الذوق والخدمة", unit: "مراجعة" },
 		},
 		{
 			id: "s3",
+			sources: SEARCH_SOURCES.prices,
 			count: 42,
-			en: { text: "Comparing 42 coffee, matcha and karak drink prices", source: "Delivery apps", unit: "items" },
-			ar: { text: "مقارنة ٤٢ مشروباً من القهوة والماتشا والكرك", source: "تطبيقات التوصيل", unit: "مشروباً" },
+			en: { query: "coffee, matcha and karak prices", text: "Comparing coffee, matcha and karak prices", unit: "items" },
+			ar: { query: "أسعار القهوة والماتشا والكرك", text: "مقارنة أسعار القهوة والماتشا والكرك", unit: "مشروباً" },
 		},
 		{
 			id: "s4",
+			sources: SEARCH_SOURCES.hours,
 			count: 16,
-			en: { text: "Checking morning opening hours from 06:00 onward", source: "Maps & social posts", unit: "hours/day" },
-			ar: { text: "التحقق من ساعات الفتح الصباحية بدءاً من ٠٦:٠٠", source: "الخرائط والمنشورات", unit: "ساعة يومياً" },
+			en: { query: "morning opening hours", text: "Checking morning opening hours from 06:00 onward", unit: "hours/day" },
+			ar: { query: "ساعات الفتح الصباحية", text: "التحقق من ساعات الفتح الصباحية بدءاً من ٠٦:٠٠", unit: "ساعة يومياً" },
 		},
 	],
 	praiseThemes: [
@@ -1365,7 +1379,7 @@ const CAFE_DATASET: PathDataset = {
 				headline: "Small-batch coffee, matcha and karak from 6 am",
 				body: "Whisked matcha, cardamom karak, and balanced espresso poured fast for Cedar Quarter mornings.",
 				cta: "Order from interactive menu",
-				why: "Introduces Dunes Roastery with its signature drinks and a direct button into the tap-only kiosk.",
+				why: "Introduces Dunes Roastery with its signature drinks and a direct button into the interactive kiosk.",
 			},
 			ar: {
 				label: "الواجهة ووعد الصباح",
@@ -1758,27 +1772,31 @@ const CANTINA_DATASET: PathDataset = {
 	liveSteps: [
 		{
 			id: "s1",
+			sources: SEARCH_SOURCES.places,
 			count: 6,
-			en: { text: "Mapped 6 cantina spots within 2 km of Palm Promenade", source: "Maps", unit: "places" },
-			ar: { text: "رصد ٦ مطاعم مكسيكية ضمن نطاق ٢ كم في ممشى النخيل", source: "الخرائط", unit: "مطاعم" },
+			en: { query: "Mexican spots near Palm Promenade", text: "Mapping cantina spots within 2 km of Palm Promenade", unit: "places" },
+			ar: { query: "مطاعم مكسيكية قرب ممشى النخيل", text: "رصد مطاعم مكسيكية ضمن نطاق ٢ كم في ممشى النخيل", unit: "مطاعم" },
 		},
 		{
 			id: "s2",
+			sources: SEARCH_SOURCES.reviews,
 			count: 860,
-			en: { text: "Reading 860 reviews for flavour and allergen feedback", source: "Reviews & delivery apps", unit: "reviews" },
-			ar: { text: "قراءة ٨٦٠ مراجعة لملاحظات النكهة والحساسية", source: "المراجعات وتطبيقات التوصيل", unit: "مراجعة" },
+			en: { query: "cantina reviews, allergens", text: "Reading reviews for flavour and allergen feedback", unit: "reviews" },
+			ar: { query: "مراجعات المطاعم المكسيكية والحساسية", text: "قراءة المراجعات لرصد الملاحظات عن النكهة والحساسية", unit: "مراجعة" },
 		},
 		{
 			id: "s3",
+			sources: SEARCH_SOURCES.prices,
 			count: 48,
-			en: { text: "Comparing 48 taco, mole and dessert prices", source: "Delivery apps", unit: "items" },
-			ar: { text: "مقارنة ٤٨ صنفاً من التاكو والمولي والحلويات", source: "تطبيقات التوصيل", unit: "صنفاً" },
+			en: { query: "taco, mole and dessert prices", text: "Comparing taco, mole and dessert prices", unit: "items" },
+			ar: { query: "أسعار التاكو والمولي والحلويات", text: "مقارنة أسعار التاكو والمولي والحلويات", unit: "صنفاً" },
 		},
 		{
 			id: "s4",
+			sources: SEARCH_SOURCES.hours,
 			count: 12,
-			en: { text: "Checking midday and evening opening coverage", source: "Maps & social posts", unit: "hours/day" },
-			ar: { text: "التحقق من تغطية ساعات الظهر والمساء", source: "الخرائط والمنشورات", unit: "ساعة يومياً" },
+			en: { query: "midday and evening hours", text: "Checking midday and evening opening coverage", unit: "hours/day" },
+			ar: { query: "ساعات الظهر والمساء", text: "التحقق من تغطية ساعات الظهر والمساء", unit: "ساعة يومياً" },
 		},
 	],
 	praiseThemes: [
@@ -2075,3 +2093,226 @@ export function getPathDataset(path: MenuKind): PathDataset {
 export function getDefaultAppliedGapIds(path: MenuKind): string[] {
 	return PATH_DATASETS[path].gaps.filter((gap) => gap.defaultApplied).map((gap) => gap.id);
 }
+
+/** Copy for the Build status rail (D70). `{name}` is the squadmate's localized name. */
+export interface BuildStatusCopy {
+	readonly heading: string;
+	readonly briefFields: readonly [string, string, string];
+	readonly briefWaiting: string;
+	readonly briefTitle: string;
+	readonly briefDoneTitle: string;
+	readonly answers: (count: string, total: string) => string;
+	readonly answersDone: (count: string) => string;
+	readonly searchingTitle: string;
+	readonly searchedTitle: string;
+	readonly searchStatus: (index: string, total: string, source: string) => string;
+	readonly searchDoneStatus: (searches: string, sources: string) => string;
+	readonly searchStatusLines: {
+		readonly starting: string;
+		readonly searching: (query: string) => string;
+		readonly summarizing: string;
+		readonly reading: (source: string) => string;
+		readonly found: (finding: string) => string;
+		readonly ready: string;
+	};
+	readonly buildingTitle: string;
+	readonly builtTitle: string;
+	readonly sectionStatus: (label: string, index: string, total: string) => string;
+	readonly nextSectionStatus: (label: string) => string;
+	readonly builtStatus: (count: string) => string;
+	readonly sectionShortLabels: Record<"hero" | "story" | "menu" | "location", string>;
+	readonly menuTitle: string;
+	readonly menuStatus: (items: string) => string;
+	readonly launchTitle: string;
+	readonly launchStatus: string;
+	readonly publishedTitle: string;
+	readonly publishedStatus: (domain: string) => string;
+	readonly details: {
+		readonly market: string;
+		readonly website: string;
+		readonly menu: string;
+		readonly launch: string;
+		readonly marketDone: (findings: string, picked: string) => string;
+		readonly websiteDone: (sections: string, domain: string) => string;
+		readonly menuDone: (items: string) => string;
+		readonly launchDone: string;
+	};
+}
+
+export const BUILD_STATUS_COPY: Record<Locale, BuildStatusCopy> = {
+	en: {
+		heading: "Build status",
+		briefFields: ["Business", "Location and hours", "Price range"],
+		briefWaiting: "Waiting for your answer",
+		briefTitle: "{name} is writing your brief",
+		briefDoneTitle: "{name} has your brief",
+		answers: (count, total) => `${count} of ${total} answers`,
+		answersDone: (count) => `${count} of ${count} answers · ready for market research`,
+		searchingTitle: "{name} is searching the web",
+		searchedTitle: "{name} finished the market check",
+		searchStatus: (index, total, source) => `Search ${index} of ${total} · ${source}`,
+		searchDoneStatus: (searches, sources) => `${searches} searches · ${sources} sources read`,
+		searchStatusLines: {
+			starting: "Starting the search",
+			searching: (query) => `Searching “${query}”`,
+			summarizing: "Summarizing results",
+			reading: (source) => `Reading · ${source}`,
+			found: (finding) => `Found · ${finding}`,
+			ready: "Market report ready",
+		},
+		buildingTitle: "{name} is building your website",
+		builtTitle: "{name} finished your website",
+		sectionStatus: (label, index, total) => `${label} · section ${index} of ${total}`,
+		nextSectionStatus: (label) => `Next · ${label}`,
+		builtStatus: (count) => `${count} of ${count} sections ready`,
+		sectionShortLabels: { hero: "Hero", story: "Story", menu: "Menu", location: "Location" },
+		menuTitle: "Your menu is ready",
+		menuStatus: (items) => `${items} items · Voice ordering is on · Try an order`,
+		launchTitle: "Your store is ready to publish",
+		launchStatus: "Check the receipt, then select Publish",
+		publishedTitle: "{name} published your store",
+		publishedStatus: (domain) => `Live at ${domain} · Start over to try another path`,
+		details: {
+			market: "{name} searches the web for your market",
+			website: "{name} builds your site from the findings",
+			menu: "{name} sets up ordering",
+			launch: "{name} publishes and announces",
+			marketDone: (findings, picked) => `${findings} · ${picked} insights picked`,
+			websiteDone: (sections, domain) => `${sections} sections · ${domain}`,
+			menuDone: (items) => `${items} items · Voice ordering on`,
+			launchDone: "Store published",
+		},
+	},
+	ar: {
+		heading: "حالة البناء",
+		briefFields: ["المشروع", "الموقع وساعات العمل", "السعر"],
+		briefWaiting: "بانتظار إجابتك",
+		briefTitle: "{name} تكتب ملخص مشروعك",
+		briefDoneTitle: "ملخص مشروعك جاهز لدى {name}",
+		answers: (count, total) => `${count} من ${total} إجابات`,
+		answersDone: (count) => `${count} من ${count} إجابات، جاهز لدراسة السوق`,
+		searchingTitle: "{name} يبحث في الويب",
+		searchedTitle: "أنهى {name} دراسة السوق",
+		searchStatus: (index, total, source) => `البحث ${index} من ${total}، ${source}`,
+		searchDoneStatus: (searches, sources) => `عمليات البحث: ${searches}، المصادر المقروءة: ${sources}`,
+		searchStatusLines: {
+			starting: "بدء البحث",
+			searching: (query) => `جارٍ البحث عن «${query}»`,
+			summarizing: "تلخيص النتائج",
+			reading: (source) => `قراءة: ${source}`,
+			found: (finding) => `تم العثور على ${finding}`,
+			ready: "تقرير السوق جاهز",
+		},
+		buildingTitle: "{name} يبني موقعك",
+		builtTitle: "أنهى {name} موقعك",
+		sectionStatus: (label, index, total) => `${label}، القسم ${index} من ${total}`,
+		nextSectionStatus: (label) => `التالي: ${label}`,
+		builtStatus: (count) => `${count} من ${count} أقسام جاهزة`,
+		sectionShortLabels: { hero: "الواجهة", story: "القصة", menu: "القائمة", location: "الموقع" },
+		menuTitle: "قائمتك جاهزة",
+		menuStatus: (items) => `عدد الأصناف: ${items}، الطلب الصوتي مفعّل، جرّب طلبًا`,
+		launchTitle: "متجرك جاهز للنشر",
+		launchStatus: "راجع الإيصال، ثم اختر النشر",
+		publishedTitle: "نشر {name} متجرك",
+		publishedStatus: (domain) => `متاح على ${domain}، ابدأ من جديد لتجربة مسار آخر`,
+		details: {
+			market: "{name} يبحث في الويب عن سوقك",
+			website: "{name} يبني موقعك من النتائج",
+			menu: "{name} يجهّز الطلبات",
+			launch: "{name} ينشر المتجر ويعلن عنه",
+			marketDone: (findings, picked) => `${findings}، النتائج المختارة: ${picked}`,
+			websiteDone: (sections, domain) => `الأقسام: ${sections}، ${domain}`,
+			menuDone: (items) => `عدد الأصناف: ${items}، الطلب الصوتي مفعّل`,
+			launchDone: "تم نشر المتجر",
+		},
+	},
+};
+
+export interface PetraChip {
+	readonly label: string;
+	readonly reply: string;
+}
+
+export type PetraBarIntro = "market" | "marketDone" | "website" | "websiteDone" | "menu" | "launch" | "published";
+
+/** Copy for the Petra bar that docks under the work view from Market on (D70). */
+export interface PetraBarCopy {
+	readonly inputLabel: string;
+	readonly conversation: string;
+	readonly logLabel: string;
+	readonly introduction: string;
+	readonly intro: Record<PetraBarIntro, string>;
+	readonly ask: Record<"market" | "website" | "menu" | "launch", PetraChip>;
+	readonly next: (label: string) => string;
+}
+
+export const PETRA_BAR_COPY: Record<Locale, PetraBarCopy> = {
+	en: {
+		inputLabel: "Ask Petra",
+		conversation: "Conversation",
+		logLabel: "Conversation with Petra",
+		introduction: "I’m Petra.",
+		intro: {
+			market: "Machu and the squad are checking your market. Ask me anything while they work.",
+			marketDone: "Machu finished the market check. Pick the insights for your website, or ask me anything.",
+			website: "Angkor is building your site. Ask me anything while it comes together.",
+			websiteDone: "Your site is ready. Open any section to see why Angkor built it that way.",
+			menu: "Your menu is ready. Try an order, or ask me about it.",
+			launch: "Check the receipt, then publish your store.",
+			published: "Your store is live. Start over to try another path.",
+		},
+		ask: {
+			market: {
+				label: "What are they checking?",
+				reply: "Machu reads maps, reviews, menus and social posts near your spot. Each finding lands in the report as it arrives.",
+			},
+			website: {
+				label: "What should I check?",
+				reply: "Open a section’s explanation to see the research behind it. Switch to Phone to check the small screen.",
+			},
+			menu: {
+				label: "How does voice ordering work?",
+				reply: "Tap the mic to add a sample order, or choose Keyboard to type your own.",
+			},
+			launch: {
+				label: "What happens after launch?",
+				reply: "Rio announces your store and watches the first orders. You can change the menu at any time.",
+			},
+		},
+		next: (label) => `Next · ${label}`,
+	},
+	ar: {
+		inputLabel: "اسأل بترا",
+		conversation: "المحادثة",
+		logLabel: "المحادثة مع بترا",
+		introduction: "أنا بترا.",
+		intro: {
+			market: "يدرس ماتشو والفريق سوقك الآن. اسألني عن أي شيء أثناء عملهم.",
+			marketDone: "أنهى ماتشو دراسة السوق. اختر النتائج التي تريدها لموقعك، أو اسألني عن أي شيء.",
+			website: "يبني أنغكور موقعك الآن. اسألني عن أي شيء أثناء البناء.",
+			websiteDone: "موقعك جاهز. افتح أي قسم لترى لماذا بناه أنغكور بهذه الطريقة.",
+			menu: "قائمتك جاهزة. جرّب طلبًا أو اسألني عنها.",
+			launch: "راجع الإيصال، ثم انشر متجرك.",
+			published: "متجرك متاح الآن. ابدأ من جديد لتجربة مسار آخر.",
+		},
+		ask: {
+			market: {
+				label: "ماذا يفحصون؟",
+				reply: "يقرأ ماتشو الخرائط والمراجعات والقوائم ومنشورات التواصل قرب موقعك. تظهر كل نتيجة في التقرير فور وصولها.",
+			},
+			website: {
+				label: "ماذا أراجع؟",
+				reply: "افتح شرح أي قسم لترى البحث الذي بُني عليه. اختر الهاتف لمراجعة الشاشة الصغيرة.",
+			},
+			menu: {
+				label: "كيف يعمل الطلب الصوتي؟",
+				reply: "اضغط على الميكروفون لإضافة طلب تجريبي، أو اختر «لوحة المفاتيح» لكتابة طلبك.",
+			},
+			launch: {
+				label: "ماذا يحدث بعد الإطلاق؟",
+				reply: "يعلن ريو عن متجرك ويتابع الطلبات الأولى. يمكنك تعديل القائمة في أي وقت.",
+			},
+		},
+		next: (label) => `التالي · ${label}`,
+	},
+};

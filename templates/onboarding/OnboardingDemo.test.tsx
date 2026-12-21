@@ -4,10 +4,27 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { buildRailModel } from "./BuildRail.js";
+import {
+	BUILD_TICKS,
+	buildDelay,
+	buildSnapshot,
+	RESEARCH_REPORT_HOLD,
+	RESEARCH_TICKS,
+	researchDelay,
+	researchSnapshot,
+} from "./build-progress.js";
 import { getMenu } from "./data/menus.js";
-import { COMMON_COPY, getPathDataset, INTERVIEW_COPY } from "./data/onboarding-data.js";
+import {
+	COMMON_COPY,
+	getPathDataset,
+	INTERVIEW_COPY,
+	ONBOARDING_STAGES,
+	PETRA_BAR_COPY,
+} from "./data/onboarding-data.js";
+import { INITIAL_INTERVIEW_STATE } from "./InterviewStage.js";
 import { OnboardingDemo } from "./OnboardingDemo.js";
-import { formatOnboardingSar } from "./onboarding-logic.js";
+import { formatOnboardingSar, resolveWebsiteSections } from "./onboarding-logic.js";
 
 function stubBrowser(reducedMotion = true) {
 	vi.stubGlobal("matchMedia", (query: string) => ({
@@ -46,22 +63,48 @@ afterEach(() => {
 });
 
 describe("OnboardingDemo", () => {
-	test("keeps a single Petra conversation through stage navigation and expansion", () => {
+	test("keeps one Petra text box through stage navigation and expansion", () => {
 		const { container } = render(<OnboardingDemo />);
 		const nav = screen.getByRole("navigation");
 		expect(nav.querySelectorAll('[data-crop="bust"][data-size="24"]')).toHaveLength(5);
-		const chat = screen.getByRole("textbox", { name: "Message Petra" });
+		// Idea: the interview is the work view and owns the only Petra text box.
+		expect(screen.getAllByRole("textbox")).toEqual([screen.getByRole("textbox", { name: "Message Petra" })]);
 		fireEvent.click(within(nav).getByRole("button", { name: "Menu" }));
+		// From Market on, the Petra bar owns the only text box.
+		expect(screen.queryByRole("textbox", { name: "Message Petra" })).toBeNull();
+		const chat = screen.getByRole("textbox", { name: "Ask Petra" });
+		expect(screen.getAllByRole("textbox", { name: /Petra/ })).toEqual([chat]);
 		fireEvent.click(screen.getByRole("button", { name: "Phone" }));
 		expect(container.querySelector('[data-phone="true"]')).toBeTruthy();
+		fireEvent.change(chat, { target: { value: "Keep the menu short" } });
 		fireEvent.click(screen.getByRole("button", { name: "Full page" }));
 		expect(chat).not.toBeVisible();
 		fireEvent.click(screen.getByRole("button", { name: "Ask Petra" }));
 		expect(chat).toHaveFocus();
+		expect(chat).toHaveValue("Keep the menu short");
 		fireEvent.click(within(nav).getByRole("button", { name: "Launch" }));
 		expect(screen.getByText("Order confirmed")).toBeVisible();
-		expect(screen.getByRole("textbox", { name: "Message Petra" })).toBe(chat);
+		expect(screen.getByRole("textbox", { name: "Ask Petra" })).toBe(chat);
 	});
+
+	test("Petra shares one unsent draft across Market and Idea until Start over", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		const nav = within(screen.getByRole("navigation"));
+		const bar = () => screen.getByRole("textbox", { name: "Ask Petra" });
+		const idea = () => screen.getByRole("textbox", { name: "Message Petra" });
+		fireEvent.change(bar(), { target: { value: "A café" } });
+		fireEvent.click(nav.getByRole("button", { name: "Idea" }));
+		expect(idea()).toHaveValue("A café");
+		fireEvent.change(idea(), { target: { value: "A café near the park" } });
+		fireEvent.click(nav.getByRole("button", { name: "Market" }));
+		expect(bar()).toHaveValue("A café near the park");
+		fireEvent.click(nav.getByRole("button", { name: "Launch" }));
+		fireEvent.click(screen.getByRole("button", { name: "Publish store with Petra" }));
+		expect(bar()).toHaveValue("A café near the park");
+		fireEvent.click(screen.getByRole("button", { name: "Start over" }));
+		expect(idea()).toHaveValue("");
+	});
+
 	test.each(["market", "website"] as const)("hydrates %s before applying reduced motion", async (stage) => {
 		stubBrowser(false);
 		const ui = <OnboardingDemo initialStage={stage} />;
@@ -132,6 +175,7 @@ describe("OnboardingDemo", () => {
 		fireEvent.change(composer, { target: { value: "Syrian restaurant" } });
 		fireEvent.submit(composer.closest("form") as HTMLFormElement);
 
+		expect(composer).toHaveValue("");
 		expect(screen.getByText(/three complete sample menus/i)).toBeTruthy();
 
 		fireEvent.click(screen.getByRole("button", { name: /^Burgers/ }));
@@ -144,6 +188,7 @@ describe("OnboardingDemo", () => {
 	test.each(["en", "ar"] as const)("keeps Petra messaging independent of working stages in %s", (locale) => {
 		stubBrowser(false);
 		const common = COMMON_COPY[locale];
+		const bar = PETRA_BAR_COPY[locale];
 		const reply =
 			locale === "en"
 				? "Noted — I've shared that with the squad without interrupting their work."
@@ -158,11 +203,12 @@ describe("OnboardingDemo", () => {
 				/>,
 			);
 			const title = screen.getByRole("heading", { level: 1 }).textContent;
-			const composer = screen.getByRole("textbox", { name: common.composerLabel });
-			expect(composer.getAttribute("placeholder")).toBe(common.composerWorking);
+			const composer = screen.getByRole("textbox", { name: bar.inputLabel });
+			expect(composer.getAttribute("placeholder")).toBe(bar.inputLabel);
 			fireEvent.change(composer, { target: { value: "Please keep the menu simple" } });
 			fireEvent.submit(composer.closest("form")!);
-			const thread = screen.getByRole("log", { name: common.composerLabel });
+			expect(composer).toHaveValue("");
+			const thread = screen.getByRole("log", { name: bar.logLabel });
 			expect(within(thread).getByText("Please keep the menu simple")).toBeTruthy();
 			expect(within(thread).getByText(reply)).toBeTruthy();
 			expect(view.container.querySelector("[data-onboarding-stage]")?.getAttribute("data-onboarding-stage")).toBe(
@@ -176,7 +222,7 @@ describe("OnboardingDemo", () => {
 			for (const text of ["Use large menu photos", "Keep the colours calm"]) {
 				const website = view.container.querySelector("[data-website-status]");
 				const status = website?.getAttribute("data-website-status");
-				const message = screen.getByRole("textbox", { name: common.composerLabel });
+				const message = screen.getByRole("textbox", { name: bar.inputLabel });
 				fireEvent.change(message, { target: { value: text } });
 				fireEvent.submit(message.closest("form")!);
 				expect(view.container.querySelector("[data-onboarding-stage]")?.getAttribute("data-onboarding-stage")).toBe(
@@ -190,6 +236,31 @@ describe("OnboardingDemo", () => {
 			expect(within(screen.getByRole("log")).getByText("Keep the colours calm")).toBeTruthy();
 			view.unmount();
 		}
+	});
+
+	test("Menu offers only the voice question and cannot bypass checkout through Petra", () => {
+		const { container } = render(<OnboardingDemo initialStage="menu" />);
+		const suggestions = within(container.querySelector<HTMLElement>(".ob-petra-bar__chips")!);
+		const expectMenuSuggestions = () => {
+			expect(suggestions.getAllByRole("button")).toHaveLength(1);
+			expect(suggestions.getByRole("button", { name: "How does voice ordering work?" })).toBeInTheDocument();
+			expect(suggestions.queryByRole("button", { name: /Launch/ })).toBeNull();
+		};
+		expectMenuSuggestions();
+		const order = within(screen.getByRole("complementary", { name: "Your order" }));
+		for (const decrease of order.getAllByRole("button", { name: /^Decrease .* quantity$/ })) {
+			fireEvent.click(decrease);
+		}
+		expect(order.getByRole("button", { name: "Place order" })).toBeDisabled();
+		expectMenuSuggestions();
+		expect(within(screen.getByRole("navigation")).getByRole("button", { name: "Launch" })).toBeEnabled();
+	});
+
+	test("Petra offers Next from Market to Website and from Website to Menu", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		fireEvent.click(screen.getByRole("button", { name: "Next · Website" }));
+		fireEvent.click(screen.getByRole("button", { name: "Next · Menu" }));
+		expect(screen.getByRole("button", { current: "step" })).toHaveTextContent("Menu");
 	});
 
 	test.each(["burgers", "cafe", "cantina"] as const)("returns the %s stage track to Menu on a new order", (path) => {
@@ -469,5 +540,414 @@ describe("OnboardingDemo", () => {
 		expect(screen.getByText("بيانات تجريبية")).toBeTruthy();
 		const orderAsideAr = screen.getByRole("complementary", { name: "طلبك" });
 		expect(within(orderAsideAr).getByText("كلاسيك سماش")).toBeTruthy();
+	});
+});
+
+describe("OnboardingDemo build status rail", () => {
+	const stages = ["idea", "market", "website", "menu", "launch"] as const;
+	const rail = () => screen.getByRole("region", { name: "Build status" });
+	const now = () => within(rail()).getByRole("group", { name: "Now" });
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	test.each(stages)("the %s rail is read-only and one Petra text box exists", (stage) => {
+		render(<OnboardingDemo initialStage={stage} initialResearchPhase={stage === "market" ? "result" : undefined} />);
+		expect(screen.getAllByRole("region", { name: "Build status" })).toHaveLength(1);
+		expect(within(rail()).queryAllByRole("textbox")).toHaveLength(0);
+		expect(within(rail()).queryAllByRole("button")).toHaveLength(0);
+		expect(within(rail()).getAllByRole("listitem").length).toBeGreaterThan(0);
+		const petraBoxes = screen.getAllByRole("textbox", { name: /Petra/ });
+		expect(petraBoxes).toHaveLength(1);
+		expect(petraBoxes[0]).toHaveAccessibleName(stage === "idea" ? "Message Petra" : "Ask Petra");
+	});
+
+	test("fills the brief in the rail as Petra's answers arrive", () => {
+		render(<OnboardingDemo />);
+		expect(within(now()).getByText("Petra is writing your brief")).toBeInTheDocument();
+		expect(within(now()).getByText("0 of 3 answers")).toBeInTheDocument();
+		const field = (label: string) => within(now()).getByText(label).closest("[data-state]") as HTMLElement;
+		expect(field("Business")).toHaveAttribute("data-state", "waiting");
+		expect(field("Location and hours")).toHaveAttribute("data-state", "empty");
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		expect(field("Business")).toHaveAttribute("data-state", "filled");
+		expect(within(field("Business")).getByText("Late-night smash burgers")).toBeInTheDocument();
+		expect(field("Location and hours")).toHaveAttribute("data-state", "waiting");
+		expect(within(now()).getByText("1 of 3 answers")).toBeInTheDocument();
+		expect(screen.queryByText("Answer Petra’s questions to complete your business brief.")).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 32–36)" }));
+		expect(within(now()).getByText("Petra has your brief")).toBeInTheDocument();
+		expect(within(now()).getByText("3 of 3 answers · ready for market research")).toBeInTheDocument();
+		expect(within(now()).queryByText("Petra is writing your brief")).toBeNull();
+	});
+
+	test("the Market scene, the feed and the stat tiles read one research tick", () => {
+		stubBrowser(false);
+		vi.useFakeTimers();
+		const { container } = render(
+			<OnboardingDemo initialStage="market" initialPath="burgers" initialResearchPhase="live" />,
+		);
+		const feedStates = () =>
+			within(screen.getByRole("region", { name: "Live research activity" }))
+				.getAllByRole("listitem")
+				.map((item) => item.getAttribute("data-state"));
+		const findings = () => container.querySelectorAll('[data-slot="search-activity-finding"]').length;
+		const landed = () => container.querySelectorAll('[data-landed="true"]').length;
+		expect(findings()).toBe(0);
+		for (let tick = 0; tick < RESEARCH_TICKS; tick += 1) {
+			act(() => {
+				vi.advanceTimersByTime(researchDelay(tick));
+			});
+			const done = feedStates().filter((state) => state === "done").length;
+			expect(findings()).toBe(done);
+			expect(landed()).toBe(done);
+		}
+		expect(feedStates()).toEqual(["done", "done", "done", "done"]);
+		expect(within(now()).getByText("Machu finished the market check")).toBeInTheDocument();
+		expect(within(now()).getByText("4 searches · 41 sources read")).toBeInTheDocument();
+		expect(rail()).toHaveAttribute("data-complete");
+		act(() => {
+			vi.advanceTimersByTime(RESEARCH_REPORT_HOLD);
+		});
+		expect(container.querySelector('[data-research-phase="result"]')).toBeInTheDocument();
+		expect(findings()).toBe(4);
+	});
+
+	test("the Website map and the frame show the same section in work", () => {
+		stubBrowser(false);
+		vi.useFakeTimers();
+		const { container } = render(<OnboardingDemo initialStage="website" />);
+		const inWork = (slot: string) =>
+			Array.from(container.querySelectorAll(`[data-slot="${slot}"][data-state="building"]`)).map((node) =>
+				node.getAttribute("data-section-id"),
+			);
+		for (let tick = 1; tick < BUILD_TICKS; tick += 1) {
+			expect(inWork("site-build-map-chip")).toEqual(inWork("website-build-frame-section"));
+			expect(inWork("site-build-map-chip")).toHaveLength(tick % 2);
+			act(() => {
+				vi.advanceTimersByTime(buildDelay(tick));
+			});
+		}
+		expect(inWork("site-build-map-chip")).toEqual([]);
+		expect(container.querySelector('[data-website-status="ready"]')).toBeInTheDocument();
+		expect(within(now()).getByText("Angkor finished your website")).toBeInTheDocument();
+	});
+
+	test("a location chip replaces a typed location and clears the typed price", () => {
+		render(<OnboardingDemo />);
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		const input = screen.getByRole("textbox", { name: "Message Petra" });
+		for (const value of ["Downtown until midnight", "SAR 40"]) {
+			fireEvent.change(input, { target: { value } });
+			fireEvent.submit(input.closest("form")!);
+		}
+		expect(now()).toHaveTextContent("Downtown until midnight");
+		expect(now()).toHaveTextContent("SAR 40");
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		expect(now()).toHaveTextContent("2 of 3 answers");
+		expect(now()).not.toHaveTextContent("SAR 40");
+		expect(screen.queryByRole("button", { name: "Start market research" })).toBeNull();
+	});
+
+	test("returning through Idea keeps the café insight on the site and in the rail until a new run", () => {
+		render(<OnboardingDemo />);
+		const nav = within(screen.getByRole("navigation"));
+		fireEvent.click(screen.getByRole("button", { name: "Specialty coffee & matcha café" }));
+		fireEvent.click(screen.getByRole("button", { name: "Cedar Quarter · open from 6 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 20–24)" }));
+		fireEvent.click(nav.getByRole("button", { name: "Market" }));
+		fireEvent.click(screen.getByRole("button", { name: "Use this", pressed: false }));
+		fireEvent.click(nav.getByRole("button", { name: "Idea" }));
+		fireEvent.click(nav.getByRole("button", { name: "Website" }));
+		expect(within(rail()).getByRole("list", { name: "Done" })).toHaveTextContent("3 insights picked");
+		expect(screen.getByText(/Every drink lets guests pick temperature/)).toBeInTheDocument();
+		fireEvent.click(nav.getByRole("button", { name: "Market" }));
+		expect(screen.getAllByRole("button", { name: "Use this", pressed: true })).toHaveLength(3);
+		fireEvent.click(nav.getByRole("button", { name: "Idea" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start market research" }));
+		expect(screen.getAllByRole("button", { name: "Use this", pressed: true })).toHaveLength(2);
+	});
+
+	test("starting research preserves a frozen completed website in the frame and map", () => {
+		const { container } = render(<OnboardingDemo initialWebsiteBuildStep={4} />);
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 32–36)" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start market research" }));
+		fireEvent.click(screen.getByRole("button", { name: "Build website with these insights" }));
+		expect(within(now()).getByText("Angkor finished your website")).toBeInTheDocument();
+		for (const slot of ["site-build-map-chip", "website-build-frame-section"]) {
+			expect(container.querySelectorAll(`[data-slot="${slot}"][data-state="done"]`)).toHaveLength(4);
+		}
+	});
+
+	test("Start over restores the frozen menu section before navigating directly to Website", () => {
+		const { container } = render(<OnboardingDemo initialStage="launch" initialWebsiteBuildStep={2} />);
+		fireEvent.click(screen.getByRole("button", { name: "Publish store with Petra" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start over" }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Website" }));
+		for (const slot of ["site-build-map-chip", "website-build-frame-section"]) {
+			expect(container.querySelector(`[data-slot="${slot}"][data-state="building"]`)).toHaveAttribute(
+				"data-section-id",
+				"menu",
+			);
+		}
+	});
+
+	test("Market navigation uses the café chosen in Idea for the report, Done list and log", () => {
+		render(<OnboardingDemo />);
+		fireEvent.click(screen.getByRole("button", { name: "Specialty coffee & matcha café" }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
+		expect(
+			screen.getByRole("heading", { level: 1, name: /^Cedar Quarter café market research/ }),
+		).toBeInTheDocument();
+		expect(within(rail()).getByRole("list", { name: "Done" })).toHaveTextContent(
+			"Specialty coffee & matcha café · Cedar Quarter",
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		expect(screen.getByRole("log")).toHaveTextContent("Specialty coffee & matcha café");
+	});
+
+	test("a direct Website link shows the same single update in the bar and open conversation", () => {
+		render(<OnboardingDemo initialStage="website" />);
+		const message = screen.getByText(/^I’m Petra. Your site is ready/).textContent;
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		const lines = within(screen.getByRole("log")).getAllByRole("paragraph");
+		expect(lines.map((line) => line.textContent)).toEqual([message]);
+	});
+
+	test("Website follows the Market note and its reply, and the latest update replaces the reply in the bar", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		const input = screen.getByRole("textbox", { name: "Ask Petra" });
+		fireEvent.change(input, { target: { value: "Keep the photos" } });
+		fireEvent.submit(input.closest("form")!);
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Website" }));
+		const log = screen.getByRole("log");
+		expect(log.textContent).toMatch(/Keep the photos.*Noted.*Your site is ready/);
+		expect(log.textContent?.endsWith(PETRA_BAR_COPY.en.intro.websiteDone)).toBe(true);
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		expect(screen.getByText(PETRA_BAR_COPY.en.intro.websiteDone)).toBeInTheDocument();
+	});
+
+	test("switching language translates interview choices, stage updates and suggestion replies in order", () => {
+		const view = render(<OnboardingDemo />);
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
+		fireEvent.click(screen.getByRole("button", { name: "What are they checking?" }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Website" }));
+		view.rerender(<OnboardingDemo locale="ar" />);
+		const log = screen.getByRole("log", { name: "المحادثة مع بترا" });
+		const bar = PETRA_BAR_COPY.ar;
+		expect(log).toHaveTextContent(INTERVIEW_COPY.ar.q1);
+		expect(log).toHaveTextContent(INTERVIEW_COPY.ar.q1Chips[0]!.label);
+		expect(log).toHaveTextContent(bar.intro.marketDone);
+		expect(log).toHaveTextContent(bar.ask.market.label);
+		expect(log).toHaveTextContent(bar.ask.market.reply);
+		expect(log.textContent?.endsWith(bar.intro.websiteDone)).toBe(true);
+		expect(log).not.toHaveTextContent(/Machu|burgers|Your site/);
+	});
+
+	test.each([1, 2])("Market keeps %i answered turns and hides the pending question", (count) => {
+		render(<OnboardingDemo />);
+		const first = "Late-night smash burgers";
+		const second = "Olaya District · open till 3 am";
+		fireEvent.click(screen.getByRole("button", { name: first }));
+		if (count === 2) fireEvent.click(screen.getByRole("button", { name: second }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		const log = within(screen.getByRole("log", { name: "Conversation with Petra" }));
+		const questions = INTERVIEW_COPY.en.byPath.burgers;
+		expect(log.getByText(first)).toBeInTheDocument();
+		expect(log.getByText(INTERVIEW_COPY.en.q1)).toBeInTheDocument();
+		if (count === 2) {
+			expect(log.getByText(questions.q2)).toBeInTheDocument();
+			expect(log.getByText(second)).toBeInTheDocument();
+		}
+		expect(log.queryByText(count === 1 ? questions.q2 : questions.q3)).toBeNull();
+		expect(log.getByText(PETRA_BAR_COPY.en.intro.marketDone)).toBeInTheDocument();
+		expect(log.getAllByText(/I[’']m Petra/)).toHaveLength(1);
+	});
+
+	test.each(["en", "ar"] as const)(
+		"Market feed labels allow distances and times but no result counts (%s)",
+		(locale) => {
+			for (const path of ["burgers", "cafe", "cantina"] as const) {
+				const dataset = getPathDataset(path);
+				for (let tick = 0; tick <= RESEARCH_TICKS; tick++) {
+					const { feedSteps } = researchSnapshot(tick, dataset, locale);
+					for (const { label } of feedSteps) {
+						const work = label.replace(/[0-9٠-٩]+ (?:km|كم)|[0-9٠-٩]{2}:[0-9٠-٩]{2}/g, "");
+						expect(work).not.toMatch(/[0-9٠-٩]/);
+					}
+				}
+			}
+		},
+	);
+
+	test.each(["en", "ar"] as const)(
+		"Market names only reading pills and shares each source pair with the feed and rail (%s)",
+		(locale) => {
+			for (const path of ["burgers", "cafe", "cantina"] as const) {
+				for (let tick = 0; tick <= RESEARCH_TICKS; tick++) {
+					const run = researchSnapshot(tick, getPathDataset(path), locale);
+					expect(run.sources).toHaveLength(8);
+					expect(run.feedSteps).toHaveLength(4);
+					const reading = run.sources.filter((source) => source.state === "reading");
+					const prefix = locale === "ar" ? "قراءة: " : "Reading · ";
+					if (reading.length) {
+						expect(reading.map((source) => prefix + source.label)).toContain(run.sceneStatus);
+					} else {
+						expect(run.sceneStatus.startsWith(prefix)).toBe(false);
+					}
+					for (const [index, step] of run.feedSteps.entries()) {
+						const pair = run.sources.slice(index * 2, index * 2 + 2);
+						for (const pill of pair) {
+							expect(step.detail).toContain(pill.label);
+							if (!run.done && index === Math.max(0, run.current)) expect(run.railStatus).toContain(pill.label);
+						}
+						if (step.state === "running" && pair.every((pill) => pill.state === "done")) {
+							expect(run.sceneStatus).toBe(locale === "ar" ? "تلخيص النتائج" : "Summarizing results");
+						}
+					}
+				}
+			}
+		},
+	);
+
+	test("Arabic rail and strip keep middle dots away from Arabic-Indic digits", () => {
+		const sections = resolveWebsiteSections("burgers", "ar", []);
+		for (const { id: stage } of ONBOARDING_STAGES) {
+			for (const tick of [0, 1, 2, 6, BUILD_TICKS, RESEARCH_TICKS]) {
+				const research = researchSnapshot(tick, getPathDataset("burgers"), "ar");
+				const rail = buildRailModel({
+					stage,
+					locale: "ar",
+					path: "burgers",
+					interview: INITIAL_INTERVIEW_STATE,
+					research,
+					build: buildSnapshot(tick, sections, "ar"),
+					appliedGapCount: 2,
+					menuItemCount: 12,
+					published: tick === RESEARCH_TICKS,
+				});
+				for (const line of [
+					rail.heading,
+					rail.stepText,
+					rail.title,
+					rail.status,
+					rail.stripName,
+					research.sceneStatus,
+					...rail.stages.map((item) => item.detail),
+				]) {
+					expect(line).not.toMatch(/[٠-٩]\s*·|·\s*[٠-٩]/);
+				}
+			}
+		}
+	});
+
+	test("after a finished interview Petra's Market update does not introduce her again", () => {
+		render(<OnboardingDemo />);
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 32–36)" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start market research" }));
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		const log = within(screen.getByRole("log", { name: "Conversation with Petra" }));
+		expect(log.getAllByText(/I[’']m Petra/)).toHaveLength(1);
+		expect(log.getByText(PETRA_BAR_COPY.en.intro.marketDone)).toBeInTheDocument();
+		expect(log.getByText(INTERVIEW_COPY.en.q1)).toBeInTheDocument();
+	});
+
+	test.each(["en", "ar"] as const)(
+		"a stage opened by URL shows only the current stage with an introduction, never an unanswered question (%s)",
+		(locale) => {
+			render(<OnboardingDemo initialStage="market" initialResearchPhase="result" locale={locale} />);
+			fireEvent.click(screen.getByRole("button", { name: PETRA_BAR_COPY[locale].conversation }));
+			const log = within(screen.getByRole("log", { name: PETRA_BAR_COPY[locale].logLabel }));
+			expect(
+				log.getByText(`${PETRA_BAR_COPY[locale].introduction} ${PETRA_BAR_COPY[locale].intro.marketDone}`),
+			).toBeInTheDocument();
+			expect(log.queryByText(INTERVIEW_COPY[locale].q1)).toBeNull();
+			expect(log.queryByText(INTERVIEW_COPY[locale].greeting)).toBeNull();
+		},
+	);
+
+	test("opens and closes the conversation above the Petra bar with focus restored", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		const toggle = screen.getByRole("button", { name: "Conversation" });
+		expect(toggle).toHaveAttribute("aria-expanded", "false");
+		expect(screen.queryByRole("log")).toBeNull();
+		fireEvent.click(toggle);
+		expect(toggle).toHaveAttribute("aria-expanded", "true");
+		const log = screen.getByRole("log", { name: "Conversation with Petra" });
+		fireEvent.keyDown(log, { key: "Escape" });
+		expect(toggle).toHaveAttribute("aria-expanded", "false");
+		expect(toggle).toHaveFocus();
+		const input = screen.getByRole("textbox", { name: "Ask Petra" });
+		fireEvent.change(input, { target: { value: "Keep it calm" } });
+		fireEvent.submit(input.closest("form")!);
+		expect(toggle).toHaveAttribute("aria-expanded", "true");
+		expect(within(screen.getByRole("log")).getByText("Keep it calm")).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "What are they checking?" }));
+		expect(
+			within(screen.getByRole("log")).getAllByText(/Machu reads maps, reviews, menus and social posts/),
+		).toHaveLength(1);
+	});
+
+	test("the phone status strip opens the panel in a drawer", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		const strip = screen.getByRole("button", { name: /^Build status · Step 2 of 5 · Machu finished/ });
+		fireEvent.click(strip);
+		const sheet = screen.getByRole("dialog", { name: "Build status" });
+		expect(within(sheet).getByRole("region", { name: "Build status" })).toBeInTheDocument();
+		expect(within(sheet).queryAllByRole("textbox")).toHaveLength(0);
+	});
+
+	test("a stage opened by URL shows earlier stages as done and never replays them", () => {
+		stubBrowser(false);
+		render(<OnboardingDemo initialStage="website" initialWebsiteBuildStep={4} />);
+		const done = within(rail()).getByRole("list", { name: "Done" });
+		expect(
+			within(done)
+				.getAllByRole("listitem")
+				.map((item) => item.textContent),
+		).toEqual([expect.stringContaining("Idea"), expect.stringContaining("Market")]);
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
+		expect(document.querySelector('[data-research-phase="result"]')).toBeInTheDocument();
+		expect(within(now()).getByText("Machu finished the market check")).toBeInTheDocument();
+	});
+
+	test.each([
+		["en", "Ready to launch", "Publish store with Petra", "Your store is live", "Rio published your demo store."],
+		["ar", "جاهز للإطلاق", "انشر المتجر مع بترا", "متجرك متاح الآن", "نشر ريو متجرك التجريبي."],
+	] as const)("Publish updates the Launch heading and main landmark in %s", (locale, ready, publish, live, body) => {
+		render(<OnboardingDemo initialStage="launch" locale={locale} />);
+		const main = screen.getByRole("main", { name: ready });
+		expect(within(main).getByRole("heading", { level: 1, name: ready })).toBeInTheDocument();
+		fireEvent.click(within(main).getByRole("button", { name: publish }));
+		expect(main).toHaveAccessibleName(live);
+		expect(within(main).getByRole("heading", { level: 1, name: live })).toBeVisible();
+		expect(main).toHaveTextContent(body);
+	});
+
+	test("Start over clears the brief, the findings and the conversation", () => {
+		render(<OnboardingDemo initialStage="launch" />);
+		fireEvent.click(screen.getByRole("button", { name: "What happens after launch?" }));
+		fireEvent.click(screen.getByRole("button", { name: "Publish store with Petra" }));
+		expect(screen.getByRole("heading", { level: 1, name: "Your store is live" })).toBeVisible();
+		expect(within(now()).getByText("Rio published your store")).toBeInTheDocument();
+		expect(screen.getByRole("log").textContent?.endsWith(PETRA_BAR_COPY.en.intro.published)).toBe(true);
+		fireEvent.click(screen.getByRole("button", { name: "Start over" }));
+		expect(within(now()).getByText("0 of 3 answers")).toBeInTheDocument();
+		expect(within(screen.getByRole("log")).queryByText("What happens after launch?")).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 32–36)" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start market research" }));
+		// Reduced motion opens the report at once; the rail shows the finished search.
+		expect(document.querySelector('[data-research-phase="result"]')).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Conversation" })).toHaveAttribute("aria-expanded", "false");
 	});
 });
