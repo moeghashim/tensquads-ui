@@ -26,4 +26,5 @@ PLAN.md D70. Goal: the inline-end rail of the onboarding template becomes a read
 
 1. 002 (`BuildStatus`), 003 (`SearchActivity`), 004 (`SiteBuildMap`) and 005 (`WebsiteBuildFrame`) are independent. At most three builders run at a time, and at most two while a gate test step runs.
 2. 006 (template) starts after 002–005 merge into `v0.23-build-status`.
-3. 007 (orchestrator) accepts the milestone, merges it to `main` and deploys the preview.
+3. 008 (`ActivityFeed` still squadmate, feed portrait, brief summary) starts after 006 merges. It was added on 2026-12-21 from the review of task 006.
+4. 007 (orchestrator) accepts the milestone, merges it to `main` and deploys the preview.
