@@ -31,7 +31,13 @@ Other HTML attributes pass to the section. Media, poster and track URLs must sta
 
 ### Cross-origin captions
 
-A caption file on another origin loads only in CORS mode. CORS mode also applies to the video file. The player turns CORS mode on by itself when a caption track has an absolute URL. If the video host sends no CORS headers, the video fails to load in CORS mode. The player then loads the video again without CORS mode. The video plays, but the captions from the other origin do not show. Pass `crossOrigin` to choose the mode yourself. Then there is no second load, and a video failure shows the unavailable message.
+Captions from another origin require CORS mode. The player enables CORS mode automatically when a caption track has an absolute URL. This mode also applies to the video.
+
+A same-origin video loads normally without CORS headers. A video from another origin fails to load in CORS mode if its host does not allow the request.
+
+In automatic mode, the player retries once without CORS if the video fails before its metadata loads. If the retry succeeds, the video plays without captions from other origins. If the retry fails, the player shows the unavailable message.
+
+Pass `crossOrigin` to choose the CORS mode yourself. The player then shows the unavailable message on video failure without retrying.
 
 If the active caption file fails to load, captions turn off and the video keeps playing. The Captions button lets you turn on another track and disappears if all tracks fail.
 
