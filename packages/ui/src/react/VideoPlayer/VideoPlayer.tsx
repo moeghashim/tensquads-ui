@@ -137,16 +137,23 @@ function Player({
 	const media = useRef<HTMLVideoElement>(null);
 	const preview = useRef(false);
 	const pendingSeek = useRef<number | null>(null);
+	const metadata = useRef(false);
+	const inspected = useRef<HTMLVideoElement>(null);
 	const [playing, setPlaying] = useState(false);
 	const [silent, setSilent] = useState(muted);
 	const [duration, setDuration] = useState(0);
 	const [position, setPosition] = useState(0);
 	const [buffer, setBuffer] = useState(0);
 	const [rate, setRate] = useState(1);
-	const [cc, setCc] = useState(tracks.some((track) => track.default));
+	const defaultTrack = tracks.find((track) => track.default)?.src;
+	const [activeTrack, setActiveTrack] = useState(defaultTrack);
+	const [failedTracks, setFailedTracks] = useState<Set<string>>(() => new Set());
+	const availableTracks = tracks.filter((track) => !failedTracks.has(track.src));
+	const cc = availableTracks.some((track) => track.src === activeTrack);
 	const [full, setFull] = useState(false);
 	const [pip, setPip] = useState(false);
 	const [error, setError] = useState(false);
+	const [plain, setPlain] = useState(false);
 	const ar = locale === "ar";
 	const text = { ...(ar ? arabic : english), ...labels };
 	const name = title || text.video;
@@ -158,7 +165,9 @@ function Player({
 		(poster !== undefined && !isSafeMediaUrl(poster)) ||
 		tracks.some((track) => !isSafeMediaUrl(track.src));
 	const hasExternalTrack = tracks.some((track) => /^https?:\/\//i.test(track.src));
-	const mediaCrossOrigin = crossOrigin ?? (hasExternalTrack ? "anonymous" : undefined);
+	// An absolute track URL can be same-origin. Checking the URL form keeps server and client markup consistent.
+	const automatic = crossOrigin === undefined && hasExternalTrack;
+	const mediaCrossOrigin = crossOrigin ?? (automatic && !plain ? "anonymous" : undefined);
 	const clock = `${time(position, ar)} / ${time(duration, ar)}`;
 	useEffect(() => {
 		const update = () => setFull(document.fullscreenElement === root.current);
@@ -169,6 +178,24 @@ function Player({
 	useEffect(() => {
 		setSilent(muted);
 	}, [muted]);
+
+	useEffect(() => {
+		const video = media.current;
+		if (!video || inspected.current === video) return;
+		inspected.current = video;
+		if (video.readyState >= video.HAVE_METADATA) metadataLoaded(video);
+		const exhausted =
+			typeof src !== "string" &&
+			video.networkState === video.NETWORK_NO_SOURCE &&
+			(video.currentSrc !== "" || src.every(({ type }) => type && video.canPlayType(type) === ""));
+		if (video.error || exhausted) {
+			loadFailed();
+			return;
+		}
+		video.querySelectorAll("track").forEach((track, index) => {
+			if (track.readyState === track.ERROR) trackFailed(video, index);
+		});
+	});
 
 	function stopPreview() {
 		const video = media.current;
@@ -218,6 +245,35 @@ function Player({
 		}
 		setPosition(next);
 	}
+	function metadataLoaded(video: HTMLVideoElement) {
+		metadata.current = true;
+		const length = video.duration;
+		setDuration(Number.isFinite(length) ? length : 0);
+		flushPendingSeek(video);
+	}
+	function trackFailed(video: HTMLVideoElement, index: number) {
+		const track = tracks[index];
+		if (!track) return;
+		const failed = video.textTracks?.[index];
+		if (failed) failed.mode = "disabled";
+		setFailedTracks((previous) => new Set(previous).add(track.src));
+	}
+	function loadFailed() {
+		if (!automatic || plain || metadata.current) {
+			setError(true);
+			return;
+		}
+		preview.current = false;
+		pendingSeek.current = null;
+		setPlaying(false);
+		setDuration(0);
+		setPosition(0);
+		setBuffer(0);
+		setRate(1);
+		setActiveTrack(defaultTrack);
+		setFailedTracks(new Set());
+		setPlain(true);
+	}
 	function flushPendingSeek(video: HTMLVideoElement) {
 		const target = pendingSeek.current;
 		if (target === null) return;
@@ -266,12 +322,13 @@ function Player({
 	}
 	function captions() {
 		const list = media.current?.textTracks;
-		const index = tracks.findIndex((track) => track.default);
+		const preferred = availableTracks.find((track) => track.default) ?? availableTracks[0];
+		const next = cc ? undefined : preferred?.src;
 		if (list)
 			Array.from(list).forEach((track, i) => {
-				track.mode = !cc && i === Math.max(0, index) ? "showing" : "disabled";
+				track.mode = next !== undefined && tracks[i]?.src === next ? "showing" : "disabled";
 			});
-		setCc(!cc);
+		setActiveTrack(next);
 	}
 	function picture() {
 		const video = media.current;
@@ -330,6 +387,7 @@ function Player({
 				<>
 					<div data-slot="video-stage" data-theme="dark" style={{ aspectRatio }}>
 						<video
+							key={plain ? "plain" : "cors"}
 							ref={media}
 							aria-label={name}
 							src={typeof src === "string" ? src : undefined}
@@ -340,11 +398,7 @@ function Player({
 							loop={loop}
 							muted={silent || preview.current}
 							playsInline={playsInline}
-							onLoadedMetadata={(event) => {
-								const length = event.currentTarget.duration;
-								setDuration(Number.isFinite(length) ? length : 0);
-								flushPendingSeek(event.currentTarget);
-							}}
+							onLoadedMetadata={(event) => metadataLoaded(event.currentTarget)}
 							onCanPlay={(event) => flushPendingSeek(event.currentTarget)}
 							onTimeUpdate={(event) => {
 								if (!event.currentTarget.seeking && pendingSeek.current === null) {
@@ -379,10 +433,24 @@ function Player({
 								setPlaying(false);
 								onEnded?.();
 							}}
-							onError={() => setError(true)}
+							onErrorCapture={(event) => {
+								const video = event.currentTarget;
+								if (event.target === video) loadFailed();
+								if (!(event.target instanceof HTMLTrackElement)) return;
+								const index = Array.from(video.querySelectorAll("track")).indexOf(event.target);
+								trackFailed(video, index);
+							}}
 						>
 							{typeof src !== "string" &&
-								src.map((item) => <source key={item.src} src={item.src} type={item.type} />)}
+								src.map((item, index) => (
+									<source
+										key={item.src}
+										src={item.src}
+										type={item.type}
+										// The video fires no error when every source fails. The last source does.
+										onError={index === src.length - 1 ? loadFailed : undefined}
+									/>
+								))}
 							{tracks.map((track) => (
 								<track key={track.src} {...track} kind={track.kind ?? "captions"} />
 							))}
@@ -436,7 +504,7 @@ function Player({
 						>
 							{rate}×
 						</Button>
-						{tracks.length > 0 && control("captions", captions, cc)}
+						{availableTracks.length > 0 && control("captions", captions, cc)}
 						{pip && control("pip", picture)}
 						{control(full ? "exit" : "fullscreen", fullscreen)}
 					</div>

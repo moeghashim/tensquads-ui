@@ -1,14 +1,7 @@
 import { z } from "zod/v4";
+import { isSafeMediaUrl } from "../VideoPlayer/VideoPlayer.openui.schema.js";
 
-const mediaUrl = z.string().refine((value) => {
-	if (value.startsWith("/") && !value.startsWith("//")) return true;
-	try {
-		const { protocol } = new URL(value);
-		return protocol === "http:" || protocol === "https:";
-	} catch {
-		return false;
-	}
-}, "Use an http, https or relative / media URL.");
+const mediaUrl = z.string().refine(isSafeMediaUrl, "Use an http, https or root-relative / media URL.");
 
 const videoSourceSchema = z.object({
 	src: mediaUrl,

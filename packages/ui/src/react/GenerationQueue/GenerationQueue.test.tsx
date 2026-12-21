@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary, TensquadsRenderer } from "../../openui/index.js";
 import { type GenerationJob, GenerationQueue } from "./GenerationQueue.js";
+import { propsSchema } from "./GenerationQueue.openui.schema.js";
 
 afterEach(() => {
 	cleanup();
@@ -420,5 +421,23 @@ describe("completed video jobs", () => {
 		rerender(<GenerationQueue jobs={[{ ...job, videoSrc: "javascript:alert(1)" }]} />);
 		expect(screen.queryByRole("button", { name: "Open" })).toBeNull();
 		expect(document.querySelector("video")).toBeNull();
+	});
+});
+
+describe("GenerationQueue video URL schema", () => {
+	const parse = (videoSrc: unknown) =>
+		propsSchema.safeParse({
+			jobs: [{ id: "v", type: "video", prompt: "Reel", status: "done", videoSrc }],
+		}).success;
+	it.each(["javascript:alert(1)", "//host/clip.mp4", "/\\host/clip.mp4", " /clip.mp4"])("rejects %j", (value) => {
+		expect(parse(value)).toBe(false);
+		expect(parse([{ src: value }])).toBe(false);
+	});
+	it.each([
+		"/clip.mp4",
+		"https://cdn.example/clip.mp4",
+		[{ src: "/clip.webm", type: "video/webm" }, { src: "https://cdn.example/clip.mp4" }],
+	])("accepts %j", (value) => {
+		expect(parse(value)).toBe(true);
 	});
 });
