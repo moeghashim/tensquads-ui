@@ -239,6 +239,38 @@ describe("VideoPlayer", () => {
 			fireEvent.error(lastSource());
 			expect(status()?.textContent).toBe("Video unavailable");
 		});
+		it("turns off failed default captions and lets the viewer enable local captions", () => {
+			render(<VideoPlayer src={remote} tracks={[remoteTrack, track]} />);
+			const modes = [{ mode: "showing" }, { mode: "disabled" }];
+			Object.defineProperty(video(), "textTracks", { value: modes });
+			fireEvent.play(video());
+			fireEvent.error(video().querySelector("track") as HTMLTrackElement);
+			expect(status()).toBeNull();
+			expect(screen.getAllByRole("button", { name: "Pause" })).toHaveLength(2);
+			expect(modes[0]?.mode).toBe("disabled");
+			fireEvent.click(screen.getByRole("button", { name: "Captions", pressed: false }));
+			expect(modes).toEqual([{ mode: "disabled" }, { mode: "showing" }]);
+			expect(screen.getByRole("button", { name: "Captions", pressed: true })).toBeTruthy();
+		});
+		it("keeps the default active until the last usable track fails", () => {
+			render(<VideoPlayer src={remote} tracks={[track, remoteTrack]} />);
+			const elements = video().querySelectorAll("track");
+			fireEvent.error(elements.item(0));
+			expect(screen.getByRole("button", { name: "Captions", pressed: true })).toBeTruthy();
+			fireEvent.error(elements.item(1));
+			expect(screen.queryByRole("button", { name: "Captions" })).toBeNull();
+			expect(status()).toBeNull();
+		});
+		it("starts the plain retry with fresh tracks and handles a second caption failure", () => {
+			render(<VideoPlayer src={remote} tracks={[remoteTrack, track]} />);
+			fireEvent.error(video().querySelector("track") as HTMLTrackElement);
+			fireEvent.error(video());
+			expect(attribute()).toBeNull();
+			expect(screen.getByRole("button", { name: "Captions", pressed: true })).toBeTruthy();
+			fireEvent.error(video().querySelector("track") as HTMLTrackElement);
+			expect(screen.getByRole("button", { name: "Captions", pressed: false })).toBeTruthy();
+			expect(status()).toBeNull();
+		});
 		it("ignores a failed caption track", () => {
 			render(<VideoPlayer src={src} tracks={[track]} />);
 			fireEvent.error(video().querySelector("track") as HTMLTrackElement);

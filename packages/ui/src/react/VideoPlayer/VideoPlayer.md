@@ -31,7 +31,9 @@ Other HTML attributes pass to the section. Media, poster and track URLs must sta
 
 ### Cross-origin captions
 
-A caption file on another origin loads only in CORS mode. CORS mode also applies to the video file. The player turns CORS mode on by itself when a caption track has an absolute URL. If the video host sends no CORS headers, the video fails to load in CORS mode. The player then loads the video again without CORS mode. The video plays, but the captions from the other origin do not show. Pass `crossOrigin` to choose the mode yourself. Then there is no second load, and a failure shows the unavailable message.
+A caption file on another origin loads only in CORS mode. CORS mode also applies to the video file. The player turns CORS mode on by itself when a caption track has an absolute URL. If the video host sends no CORS headers, the video fails to load in CORS mode. The player then loads the video again without CORS mode. The video plays, but the captions from the other origin do not show. Pass `crossOrigin` to choose the mode yourself. Then there is no second load, and a video failure shows the unavailable message.
+
+If the active caption file fails to load, captions turn off and the video keeps playing. The Captions button lets you turn on another track and disappears if all tracks fail.
 
 ```tsx
 import { VideoPlayer } from "@tensquads/ui/react";

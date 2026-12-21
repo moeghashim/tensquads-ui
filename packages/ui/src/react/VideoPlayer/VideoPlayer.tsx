@@ -144,7 +144,11 @@ function Player({
 	const [position, setPosition] = useState(0);
 	const [buffer, setBuffer] = useState(0);
 	const [rate, setRate] = useState(1);
-	const [cc, setCc] = useState(tracks.some((track) => track.default));
+	const defaultTrack = tracks.find((track) => track.default)?.src;
+	const [activeTrack, setActiveTrack] = useState(defaultTrack);
+	const [failedTracks, setFailedTracks] = useState<Set<string>>(() => new Set());
+	const availableTracks = tracks.filter((track) => !failedTracks.has(track.src));
+	const cc = availableTracks.some((track) => track.src === activeTrack);
 	const [full, setFull] = useState(false);
 	const [pip, setPip] = useState(false);
 	const [error, setError] = useState(false);
@@ -234,7 +238,8 @@ function Player({
 		setPosition(0);
 		setBuffer(0);
 		setRate(1);
-		setCc(tracks.some((track) => track.default));
+		setActiveTrack(defaultTrack);
+		setFailedTracks(new Set());
 		setPlain(true);
 	}
 	function flushPendingSeek(video: HTMLVideoElement) {
@@ -285,12 +290,13 @@ function Player({
 	}
 	function captions() {
 		const list = media.current?.textTracks;
-		const index = tracks.findIndex((track) => track.default);
+		const preferred = availableTracks.find((track) => track.default) ?? availableTracks[0];
+		const next = cc ? undefined : preferred?.src;
 		if (list)
 			Array.from(list).forEach((track, i) => {
-				track.mode = !cc && i === Math.max(0, index) ? "showing" : "disabled";
+				track.mode = next !== undefined && tracks[i]?.src === next ? "showing" : "disabled";
 			});
-		setCc(!cc);
+		setActiveTrack(next);
 	}
 	function picture() {
 		const video = media.current;
@@ -400,9 +406,16 @@ function Player({
 								setPlaying(false);
 								onEnded?.();
 							}}
-							onError={(event) => {
-								// React passes child source and track errors up; only the video's own error counts here.
-								if (event.target === event.currentTarget) loadFailed();
+							onErrorCapture={(event) => {
+								const video = event.currentTarget;
+								if (event.target === video) loadFailed();
+								if (!(event.target instanceof HTMLTrackElement)) return;
+								const index = Array.from(video.querySelectorAll("track")).indexOf(event.target);
+								const track = tracks[index];
+								if (!track) return;
+								const failed = video.textTracks?.[index];
+								if (failed) failed.mode = "disabled";
+								setFailedTracks((previous) => new Set(previous).add(track.src));
 							}}
 						>
 							{typeof src !== "string" &&
@@ -468,7 +481,7 @@ function Player({
 						>
 							{rate}×
 						</Button>
-						{tracks.length > 0 && control("captions", captions, cc)}
+						{availableTracks.length > 0 && control("captions", captions, cc)}
 						{pip && control("pip", picture)}
 						{control(full ? "exit" : "fullscreen", fullscreen)}
 					</div>
