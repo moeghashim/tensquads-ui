@@ -91,6 +91,7 @@
 @import "./task-queue.css";
 @import "./generation-queue.css";
 @import "./website-build-frame.css";
+@import "./site-build-map.css";
 @import "./squadmate-motion.css";
 @import "./video-player.css";
 @import "./motion.css";

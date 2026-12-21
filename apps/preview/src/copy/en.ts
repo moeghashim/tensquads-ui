@@ -264,6 +264,7 @@ const en = {
 			OwnerMessageView: "Show updates from the platform.",
 			PhoneInput: "Enter a Saudi mobile number with a fixed +966 prefix.",
 			RollingNumber: "Roll changed digits vertically when a number updates.",
+			SiteBuildMap: "Show a small page map that fills section by section as a site builds.",
 			Squadmate: "Show a squadmate and its state.",
 			StageTrack: "Track ordered stages with squadmate owners and an active step.",
 			Avatar: "Show a person or squadmate with optional presence.",

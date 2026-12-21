@@ -158,6 +158,7 @@ import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import { ScatterPlotPreview } from "../components/scatter-plot-preview";
 import { SearchRecovery } from "../components/search-recovery";
+import { SiteBuildMapPreview } from "../components/site-build-map-preview";
 import { tryExampleEvent } from "../components/site-page-commands";
 import { StageTrackPreview } from "../components/stage-track-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
@@ -1357,6 +1358,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 		return <WebsiteBuildFrameExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "ActivityFeed") return <ActivityFeedPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "BuildStatus") return <BuildStatusPreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "SiteBuildMap") return <SiteBuildMapPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "StageTrack") return <StageTrackPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;

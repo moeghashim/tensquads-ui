@@ -56,6 +56,7 @@ import {
 	ScatterPlot,
 	Sidebar,
 	SidebarItem,
+	SiteBuildMap,
 	Skeleton,
 	Squadmate,
 	StatTile,
@@ -135,6 +136,7 @@ export function CatalogPreview({
 					name === "TaskQueue" ||
 					name === "GenerationQueue" ||
 					name === "BulkGeneration" ||
+					name === "SiteBuildMap" ||
 					name === "WebsiteBuildFrame"
 						? { inlineSize: "26rem", maxInlineSize: "26rem" }
 						: undefined
@@ -838,6 +840,30 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							state: "running",
 							count: 840,
 							countLabel: locale === "ar" ? "تقييمًا" : "reviews",
+						},
+					]}
+				/>
+			);
+		case "SiteBuildMap":
+			return (
+				<SiteBuildMap
+					address="sara-cafe.tensquads.site"
+					locale={locale}
+					sections={[
+						{ id: "hero", label: locale === "ar" ? "الواجهة" : "Hero", state: "done" },
+						{ id: "menu", label: locale === "ar" ? "القائمة" : "Menu", state: "done", kind: "grid" },
+						{
+							id: "orders",
+							label: locale === "ar" ? "الطلب والدفع" : "Order & checkout",
+							shortLabel: locale === "ar" ? "الطلب" : "Order",
+							state: "building",
+						},
+						{
+							id: "hours",
+							label: locale === "ar" ? "الساعات والموقع" : "Hours & location",
+							shortLabel: locale === "ar" ? "الساعات" : "Hours",
+							state: "queued",
+							kind: "map",
 						},
 					]}
 				/>

@@ -367,6 +367,14 @@ for (const locale of ["en", "ar"] as const) {
 				).toBeVisible();
 			} else if (component.name === "TaskQueue") {
 				await expect(fixtureRegion.locator("[data-slot='task-queue']")).toBeVisible();
+			} else if (component.name === "SiteBuildMap") {
+				await expect(fixtureRegion.locator("[data-slot='site-build-map']")).toBeVisible();
+				await expect(fixtureRegion.locator("[data-slot='site-build-map-slot']")).toHaveCount(4);
+				await expect(
+					fixtureRegion.getByRole("listitem").filter({
+						hasText: locale === "en" ? "Order & checkout: Building" : "الطلب والدفع: قيد البناء",
+					}),
+				).toHaveAttribute("data-state", "building");
 			} else if (component.name === "WebsiteBuildFrame") {
 				await expect(fixtureRegion.locator("[data-slot='website-build-frame']")).toBeVisible();
 				await expect(fixtureRegion.getByText("nightgriddle.sa")).toBeVisible();

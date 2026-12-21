@@ -112,6 +112,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	ScatterPlot: ["scatter-plot"],
 	SegmentedControl: ["segmented-control"],
 	Select: ["select"],
+	SiteBuildMap: { noControls: "Read-only build progress map" },
 	Skeleton: { noControls: "Loading placeholder" },
 	Slider: ["slider"],
 	SplitButton: ["button", "menu"],

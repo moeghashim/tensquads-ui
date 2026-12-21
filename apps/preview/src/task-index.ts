@@ -130,6 +130,7 @@ const components = {
 		"مقارنة مدد المهام",
 		"فحص عمليات متزامنة",
 	),
+	SiteBuildMap: phrases("show site build progress", "map page sections", "عرض تقدم بناء الموقع", "خريطة أقسام الصفحة"),
 	Squadmate: phrases("show agent status", "display an agent portrait", "عرض حالة الوكيل", "عرض صورة الوكيل"),
 	StageTrack: phrases("show setup stages", "mark the current step", "عرض مراحل الإعداد", "تحديد الخطوة الحالية"),
 	StarterCards: phrases("suggest a first question", "start a new chat", "اقتراح سؤال أول", "بدء محادثة جديدة"),
