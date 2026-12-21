@@ -329,6 +329,10 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: chromium-${{ steps.chromium.outputs.image }}-${{ runner.arch }}-${{ steps.chromium.outputs.tools }}-${{ steps.chromium.outputs.pin }}-${{ hashFiles('pnpm-lock.yaml') }}
+      # Playwright's packages come from the Ubuntu archive; a vendor source such as packages.microsoft.com must not fail apt.
+      - name: Use only Ubuntu apt sources
+        if: steps.shard-files.outputs.has_files == 'true'
+        run: sudo sh scripts/apt-ubuntu-sources.sh
       # A browser cache hit still needs the Ubuntu libraries and fonts.
       - name: Install Chromium libraries, fonts and any missing browsers
         if: steps.shard-files.outputs.has_files == 'true'

@@ -331,6 +331,39 @@ describe("CI workflow coverage", () => {
 		}
 	});
 
+	it("keeps only Ubuntu apt sources before each Playwright dependency install", () => {
+		const sourcesStep = "sudo sh scripts/apt-ubuntu-sources.sh";
+		// The step must be able to fail the job: no continue-on-error, retry or timeout in its YAML block.
+		const stepBlock = (yaml: string) => yaml.split("- name: Use only Ubuntu apt sources\n")[1]!.split(/\n\s+- /)[0]!;
+		const ciYaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
+		const updateYaml = readFileSync(resolve(".github/workflows/ui-sdk-update.yml"), "utf8");
+		for (const yaml of [ciYaml, updateYaml]) {
+			const lines = stepBlock(yaml)
+				.trim()
+				.split("\n")
+				.map((line) => line.trim())
+				.filter((line) => !line.startsWith("#"));
+			expect(lines).toEqual([
+				expect.stringMatching(/^if: /),
+				`run: ${sourcesStep}`,
+			]);
+		}
+		const e2e = parseWorkflowJobs(ciYaml).e2e!.steps;
+		const sources = e2e.find((step) => step.name === "Use only Ubuntu apt sources")!;
+		const install = e2e.find((step) => step.run === "pnpm exec playwright install --with-deps chromium")!;
+		expect(sources.run).toBe(sourcesStep);
+		expect(e2e.indexOf(sources)).toBe(e2e.indexOf(install) - 1);
+		expect(sources.if).toBe(install.if);
+
+		const update = parseWorkflowJobs(updateYaml).update!.steps;
+		const updateSources = update.find((step) => step.name === "Use only Ubuntu apt sources")!;
+		const verify = update.find((step) => step.run?.includes("playwright install --with-deps chromium"))!;
+		expect(updateSources.run).toBe(sourcesStep);
+		expect(update.indexOf(updateSources)).toBeLessThan(update.indexOf(verify));
+		expect(updateSources.if).toBe(verify.if);
+		expect(existsSync(resolve("scripts/apt-ubuntu-sources.sh"))).toBe(true);
+	});
+
 	it("uses the Bash interpreter for Playwright shard execution", () => {
 		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
 		const shardStep = jobs.e2e?.steps.find((step) => step.name?.startsWith("Run Playwright shard "));
