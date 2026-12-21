@@ -13,6 +13,9 @@ import {
 	type KeyboardEvent,
 	type MouseEvent,
 	type ReactNode,
+	type Ref,
+	useCallback,
+	useEffect,
 	useMemo,
 	useRef,
 	useState,
@@ -82,6 +85,7 @@ export type WebsiteBuildFrameProps = Omit<ComponentProps<"div">, "children"> & {
 	onSelectedSectionChange?: (sectionId: string | null) => void;
 	showSteps?: boolean;
 	showControls?: boolean;
+	followBuild?: boolean;
 	locale?: Locale;
 	labels?: Partial<WebsiteBuildFrameLabels>;
 };
@@ -191,6 +195,45 @@ function hasNonNegativeTabIndex(element: Element): boolean {
 	return Number.parseInt(trimmed, 10) >= 0;
 }
 
+function prefersReducedMotion(element: Element): boolean {
+	if (element.closest("[data-ts-motion-reduced]")) return true;
+	return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function isScrollContainer(element: Element): boolean {
+	const { overflowY } = window.getComputedStyle(element);
+	return /(auto|scroll|overlay)/.test(overflowY) && element.scrollHeight > element.clientHeight;
+}
+
+function scrollPadding(element: Element): number {
+	return Number.parseFloat(window.getComputedStyle(element).scrollPaddingBlockStart) || 0;
+}
+
+/**
+ * Scrolls the nearest scroll container of `section` so that the section starts near its top. Like
+ * `scrollIntoView`, it honours the section's `scroll-margin-block-start` and the container's
+ * `scroll-padding-block-start`, but it moves only that one container.
+ */
+function scrollSectionToTop(section: HTMLElement) {
+	const behavior: ScrollBehavior = prefersReducedMotion(section) ? "instant" : "smooth";
+	const margin = Number.parseFloat(window.getComputedStyle(section).scrollMarginBlockStart) || 0;
+	const sectionTop = section.getBoundingClientRect().top;
+	let node = section.parentElement;
+	while (node && node !== document.body && node !== document.documentElement) {
+		if (isScrollContainer(node)) {
+			if (typeof node.scrollTo !== "function") return;
+			const offset = margin + scrollPadding(node);
+			const top = node.scrollTop + sectionTop - node.getBoundingClientRect().top - offset;
+			node.scrollTo({ top: Math.max(0, top), behavior });
+			return;
+		}
+		node = node.parentElement;
+	}
+	if (typeof window.scrollTo !== "function") return;
+	const offset = margin + scrollPadding(document.documentElement);
+	window.scrollTo({ top: Math.max(0, window.scrollY + sectionTop - offset), behavior });
+}
+
 function isNestedInteractive(target: EventTarget | null, currentTarget: EventTarget | null): boolean {
 	if (!(target instanceof Element)) return false;
 	let node: Element | null = target;
@@ -205,6 +248,11 @@ function isNestedInteractive(target: EventTarget | null, currentTarget: EventTar
 		node = node.parentElement;
 	}
 	return false;
+}
+
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+	if (typeof ref === "function") ref(value);
+	else if (ref) (ref as { current: T | null }).current = value;
 }
 
 export function WebsiteBuildFrame({
@@ -224,12 +272,42 @@ export function WebsiteBuildFrame({
 	onSelectedSectionChange,
 	showSteps = true,
 	showControls = true,
+	followBuild = false,
 	locale = "en",
 	labels: labelOverrides,
 	className,
+	ref: hostRef,
 	...props
 }: WebsiteBuildFrameProps) {
 	const openerRef = useRef<HTMLElement | null>(null);
+	const rootRef = useRef<HTMLDivElement | null>(null);
+	const previousStatesRef = useRef<Map<string, WebsiteBuildSectionState> | null>(null);
+	const setRootRef = useCallback(
+		(node: HTMLDivElement | null) => {
+			rootRef.current = node;
+			assignRef(hostRef, node);
+		},
+		[hostRef],
+	);
+
+	// Follow the build: when a section changes to `building` after mount, bring it near the top of
+	// the nearest scroll container. Never on mount, never while focus is inside a section, never moving focus.
+	useEffect(() => {
+		const previous = previousStatesRef.current;
+		previousStatesRef.current = new Map(sections.map((section) => [section.id, section.state]));
+		if (!previous || !followBuild) return;
+		const started = sections.find(
+			(section) => section.state === "building" && previous.get(section.id) !== "building",
+		);
+		const root = rootRef.current;
+		if (!started || !root) return;
+		const active = root.ownerDocument.activeElement;
+		if (active && root.contains(active) && active.closest('[data-slot="website-build-frame-section"]')) return;
+		const target = Array.from(root.querySelectorAll<HTMLElement>('[data-slot="website-build-frame-section"]')).find(
+			(element) => element.dataset.sectionId === started.id,
+		);
+		if (target) scrollSectionToTop(target);
+	}, [sections, followBuild]);
 	const [accordion] = useState(() => createAccordionController<string>());
 	const [localDevice, setLocalDevice] = useState<WebsiteBuildDevice>(defaultDevice);
 	const [localFrameLocale, setLocalFrameLocale] = useState<Locale>(defaultFrameLocale ?? locale);
@@ -297,6 +375,7 @@ export function WebsiteBuildFrame({
 	return (
 		<div
 			{...props}
+			ref={setRootRef}
 			data-slot="website-build-frame"
 			data-device={activeDevice}
 			data-status={status}
@@ -422,6 +501,9 @@ export function WebsiteBuildFrame({
 							>
 								{sections.map((section) => {
 									const isHero = section.variant === "hero";
+									const isBuilt = section.state === "done";
+									// Without host content there is nothing to lay out, so show placeholders of a default size.
+									const showDefaultPlaceholders = !isBuilt && !section.body && !section.children;
 
 									return (
 										<AccordionItem key={section.id} value={section.id} className="ts-wbf__accordion-item">
@@ -468,62 +550,96 @@ export function WebsiteBuildFrame({
 																		<span className="ts-wbf__building-dot" aria-hidden="true" />
 																		{frameLabels.sectionStateBuilding}
 																	</span>
-																) : null}
+																) : (
+																	// Keeps the label's space so the tag row wraps the same way in every state.
+																	<span
+																		className="ts-wbf__building-pill ts-wbf__building-pill--reserved"
+																		aria-hidden="true"
+																	>
+																		<span className="ts-wbf__building-dot" />
+																		{frameLabels.sectionStateBuilding}
+																	</span>
+																)}
 															</span>
-															{section.state !== "queued" ? (
+															{section.state === "queued" ? (
+																<span className="ts-motion-sr-text">
+																	{section.title} — {frameLabels.sectionStateQueued}
+																</span>
+															) : null}
+															<span className="ts-wbf__slot ts-wbf__slot--title">
 																<span
 																	className={
 																		isHero
 																			? "ts-wbf__section-title ts-wbf__section-title--hero"
 																			: "ts-wbf__section-title"
 																	}
+																	aria-hidden={section.state === "queued" ? true : undefined}
 																>
 																	{section.title}
 																</span>
-															) : (
-																<span className="ts-motion-sr-text">
-																	{section.title} — {frameLabels.sectionStateQueued}
-																</span>
-															)}
+																{isBuilt ? null : (
+																	<span
+																		className="ts-wbf__slot-skeleton"
+																		data-slot="website-build-frame-skeleton"
+																		data-part="title"
+																	>
+																		<Skeleton variant="title" width="92%" height="60%" />
+																	</span>
+																)}
+															</span>
 														</AccordionTrigger>
 													</AccordionHeader>
 
-													{section.state === "queued" ? (
-														<div
-															className="ts-wbf__skeleton-block"
-															data-slot="website-build-frame-skeleton"
-														>
-															<Skeleton variant="text" lines={2} width="65%" />
-														</div>
-													) : null}
-
-													{section.state === "building" ? (
-														<div className="ts-wbf__section-content ts-wbf__section-content--building">
-															{section.body ? (
+													<div
+														className="ts-wbf__section-content"
+														data-slot="website-build-frame-section-content"
+														inert={isBuilt ? undefined : true}
+													>
+														{section.body ? (
+															<div className="ts-wbf__slot ts-wbf__slot--body">
 																<div className="ts-wbf__section-body">{section.body}</div>
-															) : null}
-															{section.children ? (
-																<div className="ts-wbf__section-children">{section.children}</div>
-															) : null}
+																{isBuilt ? null : (
+																	<div
+																		className="ts-wbf__slot-skeleton"
+																		data-slot="website-build-frame-skeleton"
+																		data-part="body"
+																	>
+																		<Skeleton variant="text" lines={2} />
+																	</div>
+																)}
+															</div>
+														) : showDefaultPlaceholders ? (
 															<div
 																className="ts-wbf__skeleton-block"
 																data-slot="website-build-frame-skeleton"
+																data-part="body"
+															>
+																<Skeleton variant="text" lines={2} width="65%" />
+															</div>
+														) : null}
+														{section.children ? (
+															<div className="ts-wbf__slot ts-wbf__slot--children">
+																<div className="ts-wbf__section-children">{section.children}</div>
+																{isBuilt ? null : (
+																	<div
+																		className="ts-wbf__slot-skeleton"
+																		data-slot="website-build-frame-skeleton"
+																		data-part="children"
+																	>
+																		<Skeleton variant="rect" height="100%" />
+																	</div>
+																)}
+															</div>
+														) : showDefaultPlaceholders ? (
+															<div
+																className="ts-wbf__skeleton-block"
+																data-slot="website-build-frame-skeleton"
+																data-part="children"
 															>
 																<Skeleton variant="rect" height="4.5rem" />
 															</div>
-														</div>
-													) : null}
-
-													{section.state === "done" ? (
-														<div className="ts-wbf__section-content">
-															{section.body ? (
-																<div className="ts-wbf__section-body">{section.body}</div>
-															) : null}
-															{section.children ? (
-																<div className="ts-wbf__section-children">{section.children}</div>
-															) : null}
-														</div>
-													) : null}
+														) : null}
+													</div>
 
 													<AccordionPanel className="ts-wbf__why-panel">
 														<div data-slot="website-build-frame-why" className="ts-wbf__why">

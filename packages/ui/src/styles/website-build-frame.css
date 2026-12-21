@@ -7,6 +7,11 @@
 		min-inline-size: 0;
 		font-family: var(--ts-font-sans);
 		color: var(--ts-text);
+		/* Build reveal times from the approved comp (D70, "Work view"). */
+		--wbf-title-delay: 0.9s;
+		--wbf-body-delay: 1.25s;
+		--wbf-content-delay: 1.45s;
+		--wbf-content-duration: 1.2s;
 	}
 
 	.ts-wbf__controls {
@@ -241,14 +246,34 @@
 		flex-direction: column;
 		gap: var(--ts-space-3);
 		min-inline-size: 0;
+		scroll-margin-block-start: var(--ts-space-4);
 		transition:
 			border-color var(--ts-duration-basic) var(--ts-ease-basic),
+			background-color var(--ts-duration-basic) var(--ts-ease-basic),
 			outline-color var(--ts-duration-basic) var(--ts-ease-basic);
-		animation: ts-wbf-section-in var(--ts-duration-enter) var(--ts-ease-enter) both;
 	}
 
 	.ts-wbf__section:hover {
 		border-color: var(--ts-border-strong);
+	}
+
+	.ts-wbf__section[data-state="queued"] {
+		border-style: dashed;
+		border-color: var(--ts-border-strong);
+	}
+
+	.ts-wbf__section[data-state="building"] {
+		border-style: dashed;
+		border-color: var(--ts-info-solid);
+		/* The light info surface in both themes: the dark info surface leaves tone badges below AA contrast. */
+		background: var(--ts-blue-a25);
+	}
+
+	/* Dim the tag of a waiting section with quiet colours, not opacity, so its text keeps AA contrast. */
+	.ts-wbf__section[data-state="queued"] .ts-wbf__tag {
+		background: transparent;
+		color: var(--ts-text-secondary);
+		box-shadow: inset 0 0 0 1px var(--ts-border-subtle);
 	}
 
 	.ts-wbf__section[data-selected="true"] {
@@ -324,6 +349,14 @@
 		color: var(--ts-info-surface-text);
 	}
 
+	.ts-wbf__building-pill--reserved {
+		visibility: hidden;
+	}
+
+	.ts-wbf__building-pill--reserved .ts-wbf__building-dot {
+		animation: none;
+	}
+
 	.ts-wbf__building-dot {
 		inline-size: var(--ts-space-2);
 		block-size: var(--ts-space-2);
@@ -351,6 +384,77 @@
 		flex-direction: column;
 		gap: var(--ts-space-3);
 		min-inline-size: 0;
+	}
+
+	.ts-wbf__section-content:empty {
+		display: none;
+	}
+
+	.ts-wbf__section-content[inert] {
+		pointer-events: none;
+	}
+
+	/* A slot keeps the final content in the layout and lays its placeholder over it. */
+	.ts-wbf__slot {
+		position: relative;
+		display: block;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
+
+	.ts-wbf__slot > :first-child {
+		position: relative;
+		z-index: 1;
+	}
+
+	.ts-wbf__slot-skeleton {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: var(--ts-space-2);
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.ts-wbf__slot-skeleton[data-part="body"] {
+		justify-content: flex-start;
+		padding-block-start: var(--ts-space-1);
+	}
+
+	.ts-wbf__section[data-state="queued"] :is(.ts-wbf__section-title, .ts-wbf__section-body, .ts-wbf__section-children) {
+		visibility: hidden;
+	}
+
+	.ts-wbf__section[data-state="queued"] [data-slot="skeleton"].ts-skeleton {
+		animation: none;
+	}
+
+	/* Building: the title resolves, then the body, then the content block appears from the top down. */
+	.ts-wbf__section[data-state="building"] .ts-wbf__section-title {
+		animation: ts-wbf-rise var(--ts-duration-enter) var(--ts-ease-enter) var(--wbf-title-delay) both;
+	}
+
+	.ts-wbf__section[data-state="building"] .ts-wbf__section-body {
+		animation: ts-wbf-rise var(--ts-duration-enter) var(--ts-ease-enter) var(--wbf-body-delay) both;
+	}
+
+	.ts-wbf__section[data-state="building"] .ts-wbf__section-children {
+		animation: ts-wbf-wipe var(--wbf-content-duration) var(--ts-ease-move) var(--wbf-content-delay) both;
+	}
+
+	.ts-wbf__section[data-state="building"] .ts-wbf__slot-skeleton[data-part="title"] {
+		animation: ts-wbf-out var(--ts-duration-basic) var(--ts-ease-basic) var(--wbf-title-delay) both;
+	}
+
+	.ts-wbf__section[data-state="building"] .ts-wbf__slot-skeleton[data-part="body"] {
+		animation: ts-wbf-out var(--ts-duration-basic) var(--ts-ease-basic) var(--wbf-body-delay) both;
+	}
+
+	.ts-wbf__section[data-state="building"] .ts-wbf__slot-skeleton[data-part="children"] {
+		animation: ts-wbf-out var(--ts-duration-basic) var(--ts-ease-basic)
+			calc(var(--wbf-content-delay) + var(--wbf-content-duration)) both;
 	}
 
 	.ts-wbf__section-body {
@@ -452,14 +556,36 @@
 		}
 	}
 
-	@keyframes ts-wbf-section-in {
+	@keyframes ts-wbf-rise {
 		from {
 			opacity: 0;
-			transform: translateY(var(--ts-space-1));
+			translate: 0 calc(1.5 * var(--ts-space-1));
+		}
+	}
+
+	@keyframes ts-wbf-wipe {
+		from {
+			opacity: 0;
+			clip-path: inset(0 0 100% 0);
+		}
+		12% {
+			opacity: 1;
 		}
 		to {
 			opacity: 1;
-			transform: translateY(0);
+			clip-path: inset(0 0 0 0);
+		}
+	}
+
+	@keyframes ts-wbf-out {
+		to {
+			opacity: 0;
+		}
+	}
+
+	@keyframes ts-wbf-fade {
+		from {
+			opacity: 0;
 		}
 	}
 
@@ -497,6 +623,15 @@
 			animation: none;
 			transform: none;
 		}
+
+		.ts-wbf__section[data-state="building"] :is(.ts-wbf__section-title, .ts-wbf__section-body, .ts-wbf__section-children) {
+			animation: ts-wbf-fade var(--ts-duration-enter) var(--ts-ease-basic) both;
+		}
+
+		.ts-wbf__section[data-state="building"] .ts-wbf__slot-skeleton[data-part] {
+			animation: none;
+			opacity: 0;
+		}
 	}
 
 	[data-ts-motion-reduced] .ts-wbf__browser,
@@ -510,5 +645,14 @@
 	[data-ts-motion-reduced] .ts-wbf__building-dot {
 		animation: none;
 		transform: none;
+	}
+
+	[data-ts-motion-reduced] .ts-wbf__section[data-state="building"] :is(.ts-wbf__section-title, .ts-wbf__section-body, .ts-wbf__section-children) {
+		animation: ts-wbf-fade var(--ts-duration-enter) var(--ts-ease-basic) both;
+	}
+
+	[data-ts-motion-reduced] .ts-wbf__section[data-state="building"] .ts-wbf__slot-skeleton[data-part] {
+		animation: none;
+		opacity: 0;
 	}
 }

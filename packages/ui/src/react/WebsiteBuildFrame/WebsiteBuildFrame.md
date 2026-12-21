@@ -17,6 +17,7 @@
 | `onSelectedSectionChange` | `(sectionId: string \| null) => void` | Fires when a section's "why" note opens or closes. |
 | `showSteps` | `boolean` | Shows or hides the side card of build steps mirroring `sections`. Defaults to `true`. |
 | `showControls` | `boolean` | Shows or hides the built-in device and site-language `SegmentedControl` switches. Defaults to `true`. |
+| `followBuild` | `boolean` | When a section changes to `building`, scrolls the frame's nearest scroll container so that the section starts near the top. Defaults to `false`. See "Follow the build". |
 | `locale` | `"en" \| "ar"` | Locale for the outer chrome, step rail, and default labels. Defaults to `"en"`. |
 | `labels` | `Partial<WebsiteBuildFrameLabels>` | Overrides for default control and status labels. |
 
@@ -59,7 +60,33 @@ import { Button, WebsiteBuildFrame } from "@tensquads/ui/react";
 />;
 ```
 
-The host supplies each section's build state. `queued` shows a skeleton and hides the visible title, body, and children. `building` shows the title, supplied body and children, a building indicator, and a skeleton. `done` shows the supplied content without a skeleton. Changing `status` updates the overall badge and builder portrait state; update `sections` separately to advance the build.
+The host supplies each section's build state. Changing `status` updates the overall badge and builder portrait state; update `sections` separately to advance the build.
+
+## Section states
+
+| State | Outline | What shows |
+| --- | --- | --- |
+| `queued` | Dashed, quiet | The tag, dimmed. Still placeholders (`Skeleton`) for the title, the body and the content block. The visible title is hidden; the section trigger reads "title — Queued". |
+| `building` | Dashed, info colour, info surface | The tag and the "Building" label. The placeholders pulse. The title resolves first, then the body, then the content block appears from the top down (see "Motion"). |
+| `done` | Normal | The full content, with no placeholders. |
+
+The content (`body` and `children`) of a section that is not `done` is inert: it cannot take focus, assistive technology does not read it, and pointer events do not reach it. The section trigger stays outside that content, so the "why" note opens in every state.
+
+### Keep the frame size stable
+
+Pass `body` and `children` from the first state on, even while the section is `queued`. The frame lays out the final content in every state, keeps it invisible, and draws the placeholders over it, so the frame does not change its block size when a section goes from `queued` to `building` to `done`.
+
+A section with `body`, `children` or both shows placeholders only over that content. A host that cannot pass either one early gets default placeholders under the title: two text lines (`Skeleton` text, 65% wide) and a block of `4.5rem`. These default placeholders go away when the host passes content or the section is `done`, so the section then takes the size of that content.
+
+## Follow the build
+
+With `followBuild`, the frame scrolls its nearest scroll container (or the page) when a section changes to `building`, so that the section starts near the top. Like `scrollIntoView`, it keeps the section's `scroll-margin-block-start` (`var(--ts-space-4)`) and the container's `scroll-padding-block-start` clear, so a host with a sticky header sets `scroll-padding-block-start` on its scroll container. Only that one container scrolls. The rules:
+
+- It never moves focus.
+- It does not scroll while focus is inside a section of the frame, so a reader who works in a section is not pulled away.
+- It does not scroll on mount, even for a section that is already `building`.
+- It scrolls smoothly, and instantly under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`.
+- If more than one section changes to `building` at once, it follows the first in order.
 
 ## Section labels (`stepLabel`, `title`, and `tag`)
 
@@ -127,10 +154,21 @@ Device and site-language switches use `SegmentedControl` with localized accessib
 
 ## OpenUI
 
-Use `WebsiteBuildFrame(address, sections, device?, locale?, status?, agent?, showSteps?)`. Each section object takes `id`, `tag`, `title`, `why`, and `state`, plus optional `tagTone`, `stepLabel`, `body`, and `variant`.
+Use `WebsiteBuildFrame(address, sections, device?, locale?, status?, agent?, showSteps?, followBuild?)`. `followBuild` defaults to `false`. Each section object takes `id`, `tag`, `title`, `why`, and `state`, plus optional `tagTone`, `stepLabel`, `body`, and `variant`.
 
 OpenUI requires at least one section and accepts `body` as text only; React `body` and `children` accept React nodes. OpenUI `device` and `locale` set the initial device mode and framed site language (`defaultFrameLocale`), even when they arrive later in a stream; outer control labels read `OpenUILocaleContext` (defaulting to `"en"`). Updates to other arguments keep the reader's switches while the streamed `device` and `locale` stay unchanged. Supply section text in that locale; switching the language changes labels and direction without translating the stream's text.
 
 ## Motion
 
-Frame width eases with `--ts-duration-enter` and `--ts-ease-move`. Sections and "why" notes enter with `--ts-duration-enter` and `--ts-ease-enter`, and building sections show a soft pulsing indicator dot. Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`, transitions, movement, and pulse animations are disabled so sections appear without movement.
+The build reveal follows the approved comp (PLAN.md D70, "Work view") and the "Content resolve" recipe in DESIGN.md §5. Times count from the moment a section changes to `building`:
+
+| Time | What happens | Duration and easing |
+| --- | --- | --- |
+| 0 s | The outline takes the info colour and the "Building" label shows. The placeholders pulse. | `--ts-duration-basic`, `--ts-ease-basic` |
+| 0.9 s | The title placeholder fades out and the title rises in. | `--ts-duration-enter`, `--ts-ease-enter` |
+| 1.25 s | The body placeholder fades out and the body rises in. | `--ts-duration-enter`, `--ts-ease-enter` |
+| 1.45 s | The content block appears from the top down. Its placeholder fades out at the end. | 1.2 s, `--ts-ease-move` |
+
+Only the loading state loops: building placeholders and the building dot pulse; queued placeholders stay still. Sections that are `done` on mount show their final state with no animation, and a section that goes straight to `done` shows its content at once. Changing `selectedSectionId`, the device or the frame language does not replay the reveal. Frame width eases with `--ts-duration-enter` and `--ts-ease-move`, and "why" notes enter with `--ts-duration-enter` and `--ts-ease-enter`.
+
+Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no top-down reveal, no rise and no pulse. When a section starts building, its placeholders hide and its title, body and content fade in as one block (`--ts-duration-enter`). `followBuild` scrolls instantly. Every state stays readable from its outline, its label and its accessible name.

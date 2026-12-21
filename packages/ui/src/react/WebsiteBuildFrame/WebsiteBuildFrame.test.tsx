@@ -608,4 +608,218 @@ describe("WebsiteBuildFrame", () => {
 		}
 		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
 	});
+
+	describe("build states", () => {
+		const states = ["queued", "building", "done"] as const;
+		const sectionIn = (state: (typeof states)[number]): WebsiteBuildSection => ({
+			id: "menu",
+			tag: "Priced under the area average",
+			title: "Four focused burgers",
+			body: "Classic Smash SAR 34.",
+			children: <Button>Open menu</Button>,
+			why: "Area average is SAR 38.",
+			state,
+		});
+		const parts = (section: Element) =>
+			Array.from(section.querySelectorAll<HTMLElement>('[data-slot="website-build-frame-skeleton"]')).map(
+				(element) => element.dataset.part,
+			);
+
+		it("shows placeholders for the title, body and content block until the section is done", () => {
+			const { container, rerender } = render(
+				<WebsiteBuildFrame address="a.test" sections={[sectionIn("queued")]} />,
+			);
+			const section = container.querySelector('[data-section-id="menu"]') as HTMLElement;
+			expect(section).toHaveAttribute("data-state", "queued");
+			expect(parts(section)).toEqual(["title", "body", "children"]);
+			expect(section.querySelector('[data-slot="website-build-frame-building"]')).toBeNull();
+			const trigger = section.querySelector('[data-slot="accordion-trigger"]') as HTMLElement;
+			// The visual title is hidden from assistive technology while queued; the name says the state once.
+			expect(trigger).toHaveAccessibleName("Priced under the area averageFour focused burgers — Queued");
+
+			rerender(<WebsiteBuildFrame address="a.test" sections={[sectionIn("building")]} />);
+			expect(section).toHaveAttribute("data-state", "building");
+			expect(parts(section)).toEqual(["title", "body", "children"]);
+			expect(section.querySelector('[data-slot="website-build-frame-building"]')).toHaveTextContent("Building");
+			expect(trigger).toHaveAccessibleName("Priced under the area averageBuildingFour focused burgers");
+
+			rerender(<WebsiteBuildFrame address="a.test" sections={[sectionIn("done")]} />);
+			expect(section).toHaveAttribute("data-state", "done");
+			expect(parts(section)).toEqual([]);
+			expect(section.querySelector('[data-slot="website-build-frame-building"]')).toBeNull();
+		});
+
+		it("keeps the same content nodes in every state so the frame keeps its block size", () => {
+			const { container, rerender } = render(
+				<WebsiteBuildFrame address="a.test" sections={[sectionIn("queued")]} />,
+			);
+			const section = container.querySelector('[data-section-id="menu"]') as HTMLElement;
+			const title = section.querySelector(".ts-wbf__section-title");
+			const body = section.querySelector(".ts-wbf__section-body");
+			const children = section.querySelector(".ts-wbf__section-children");
+			expect(body).toHaveTextContent("Classic Smash SAR 34.");
+			expect(children).not.toBeNull();
+			for (const state of ["building", "done"] as const) {
+				rerender(<WebsiteBuildFrame address="a.test" sections={[sectionIn(state)]} />);
+				expect(container.querySelector('[data-section-id="menu"]')).toBe(section);
+				expect(section.querySelector(".ts-wbf__section-title")).toBe(title);
+				expect(section.querySelector(".ts-wbf__section-body")).toBe(body);
+				expect(section.querySelector(".ts-wbf__section-children")).toBe(children);
+			}
+		});
+
+		it("uses default placeholders when the host passes no body or children", () => {
+			const bare: WebsiteBuildSection = {
+				id: "hours",
+				tag: "Hours",
+				title: "Location & hours",
+				why: "x",
+				state: "queued",
+			};
+			const { container, rerender } = render(<WebsiteBuildFrame address="a.test" sections={[bare]} />);
+			const section = container.querySelector('[data-section-id="hours"]') as HTMLElement;
+			expect(section.querySelectorAll(".ts-wbf__skeleton-block")).toHaveLength(2);
+			rerender(<WebsiteBuildFrame address="a.test" sections={[{ ...bare, state: "done" }]} />);
+			expect(section.querySelectorAll('[data-slot="website-build-frame-skeleton"]')).toHaveLength(0);
+		});
+
+		it("adds no default placeholder to a section that has a body but no children", () => {
+			const { container } = render(
+				<WebsiteBuildFrame address="a.test" sections={[{ ...sectionIn("building"), children: undefined }]} />,
+			);
+			const section = container.querySelector('[data-section-id="menu"]') as HTMLElement;
+			expect(parts(section)).toEqual(["title", "body"]);
+			expect(section.querySelectorAll(".ts-wbf__skeleton-block")).toHaveLength(0);
+		});
+
+		it.each(states)("makes the content of a %s section inert only until it is done", (state) => {
+			const { container } = render(<WebsiteBuildFrame address="a.test" sections={[sectionIn(state)]} />);
+			const content = container.querySelector('[data-slot="website-build-frame-section-content"]') as HTMLElement;
+			const trigger = container.querySelector('[data-slot="accordion-trigger"]') as HTMLElement;
+			if (state === "done") {
+				expect(content).not.toHaveAttribute("inert");
+			} else {
+				expect(content).toHaveAttribute("inert");
+				expect(content).toContainElement(container.querySelector(".ts-wbf__section-children button"));
+			}
+			// The section trigger stays outside the inert content, so the why note stays reachable.
+			expect(content).not.toContainElement(trigger);
+		});
+
+		it("does not remount a section when the selection, device or frame language changes", () => {
+			const { container, rerender } = render(
+				<WebsiteBuildFrame address="a.test" sections={[sectionIn("building")]} device="desktop" frameLocale="en" />,
+			);
+			const title = container.querySelector(".ts-wbf__section-title");
+			rerender(
+				<WebsiteBuildFrame
+					address="a.test"
+					sections={[sectionIn("building")]}
+					device="mobile"
+					frameLocale="ar"
+					selectedSectionId="menu"
+				/>,
+			);
+			expect(container.querySelector(".ts-wbf__section-title")).toBe(title);
+			expect(container.querySelector('[data-section-id="menu"]')).toHaveAttribute("data-selected", "true");
+		});
+
+		it("gives the build reveal a reduced-motion path that fades the content as one block", () => {
+			const css = readFileSync(resolve(import.meta.dirname, "../../styles/website-build-frame.css"), "utf8");
+			const reducedMedia = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+			for (const block of [reducedMedia, css.slice(css.indexOf("[data-ts-motion-reduced] .ts-wbf__browser"))]) {
+				expect(block).toMatch(
+					/\[data-state="building"\] :is\(\.ts-wbf__section-title, \.ts-wbf__section-body, \.ts-wbf__section-children\) \{\s*animation: ts-wbf-fade/,
+				);
+				expect(block).toMatch(
+					/\[data-state="building"\] \.ts-wbf__slot-skeleton\[data-part\] \{\s*animation: none;/,
+				);
+			}
+		});
+	});
+
+	describe("followBuild", () => {
+		const stateList = (active: number): WebsiteBuildSection[] =>
+			SAMPLE_SECTIONS.map((section, index) => ({
+				...section,
+				state: index < active ? "done" : index === active ? "building" : "queued",
+			}));
+
+		function renderInScroller(props: { active: number; followBuild?: boolean; reduced?: boolean }) {
+			const scrollTo = vi.fn();
+			const view = (active: number) => (
+				<div
+					data-testid="scroller"
+					style={{ overflowY: "auto" }}
+					data-ts-motion-reduced={props.reduced ? "" : undefined}
+				>
+					<WebsiteBuildFrame
+						address="a.test"
+						sections={stateList(active)}
+						followBuild={props.followBuild ?? true}
+					/>
+				</div>
+			);
+			const utils = render(view(props.active));
+			const scroller = screen.getByTestId("scroller");
+			Object.defineProperty(scroller, "scrollHeight", { configurable: true, value: 2000 });
+			Object.defineProperty(scroller, "clientHeight", { configurable: true, value: 500 });
+			scroller.scrollTo = scrollTo as unknown as HTMLElement["scrollTo"];
+			return { ...utils, scrollTo, scroller, advance: (active: number) => utils.rerender(view(active)) };
+		}
+
+		it("scrolls the nearest scroll container when a section starts building, without moving focus", () => {
+			const { scrollTo, advance } = renderInScroller({ active: 0 });
+			const before = document.activeElement;
+			advance(1);
+			expect(scrollTo).toHaveBeenCalledTimes(1);
+			expect(scrollTo.mock.calls[0]?.[0]).toMatchObject({ behavior: "smooth" });
+			expect(document.activeElement).toBe(before);
+			advance(1);
+			expect(scrollTo).toHaveBeenCalledTimes(1);
+		});
+
+		it("does not scroll on mount for a section that is already building", () => {
+			const { scrollTo } = renderInScroller({ active: 1 });
+			expect(scrollTo).not.toHaveBeenCalled();
+		});
+
+		it("does not scroll while focus is inside a section of the frame", () => {
+			const { scrollTo, advance, container } = renderInScroller({ active: 0 });
+			const trigger = container.querySelector(
+				'[data-section-id="hero"] [data-slot="accordion-trigger"]',
+			) as HTMLElement;
+			trigger.focus();
+			advance(1);
+			expect(scrollTo).not.toHaveBeenCalled();
+			expect(trigger).toHaveFocus();
+		});
+
+		it("does not scroll when followBuild is off", () => {
+			const { scrollTo, advance } = renderInScroller({ active: 0, followBuild: false });
+			advance(1);
+			expect(scrollTo).not.toHaveBeenCalled();
+		});
+
+		it("scrolls instantly with reduced motion", () => {
+			const { scrollTo, advance } = renderInScroller({ active: 0, reduced: true });
+			advance(1);
+			expect(scrollTo).toHaveBeenCalledTimes(1);
+			expect(scrollTo.mock.calls[0]?.[0]).toMatchObject({ behavior: "instant" });
+		});
+
+		it("passes followBuild through the OpenUI definition", () => {
+			const errors: unknown[] = [];
+			render(
+				<TensquadsRenderer
+					stream={`root = WebsiteBuildFrame("a.test", ${JSON.stringify(stateList(0))}, "desktop", "en", "building", "angkor", false, true)`}
+					locale="en"
+					onError={(list) => errors.push(...list)}
+				/>,
+			);
+			expect(errors).toEqual([]);
+			expect(document.querySelector('[data-slot="website-build-frame"]')).not.toBeNull();
+			expect(document.querySelector('[data-slot="website-build-frame-steps"]')).toBeNull();
+		});
+	});
 });

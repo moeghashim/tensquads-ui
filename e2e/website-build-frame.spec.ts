@@ -10,8 +10,12 @@ test("WebsiteBuildFrame progresses from mixed build states to a ready site", asy
 	await expect(section("hero")).toHaveAttribute("data-state", "done");
 	await expect(section("menu")).toHaveAttribute("data-state", "building");
 	await expect(section("location")).toHaveAttribute("data-state", "queued");
-	await expect(section("location").locator('[data-slot="website-build-frame-skeleton"]')).toBeVisible();
-	await expect(section("location")).not.toContainText("Counter pickup");
+	await expect(section("location").locator('[data-slot="website-build-frame-skeleton"]').first()).toBeVisible();
+	await expect(section("location").getByText("Counter pickup in 12 min")).toBeHidden();
+	await expect(section("location").locator('[data-slot="website-build-frame-section-content"]')).toHaveAttribute(
+		"inert",
+		"",
+	);
 	await expect(frame.locator('[data-slot="website-build-frame-step"]')).toHaveCount(4);
 	await page.getByRole("radio", { name: "Ready", exact: true }).click();
 	await expect(frame).toHaveAttribute("data-status", "ready");
@@ -82,4 +86,53 @@ test("WebsiteBuildFrame reduced motion keeps sections and notes still", async ({
 	await expect(
 		sectionMotion.evaluateAll((elements) => elements.flatMap((element) => element.getAnimations()).length),
 	).resolves.toBe(0);
+});
+
+// Task v0.23-005: Play steps through the sections; the frame follows the build and keeps unfinished content inert.
+test("WebsiteBuildFrame plays the build section by section and follows it", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/WebsiteBuildFrame");
+	const frame = page.locator('[data-slot="website-build-frame"]').first();
+	const section = (id: string) => frame.locator(`[data-section-id="${id}"]`);
+	const play = page.getByRole("button", { name: "Play", exact: true });
+	await play.click();
+	await expect(page.getByRole("button", { name: "Stop", exact: true })).toBeVisible();
+	await expect(section("hero")).toHaveAttribute("data-state", "building");
+	await expect(section("story")).toHaveAttribute("data-state", "queued");
+	const cta = section("hero").locator(".ts-wbf__section-children button");
+	await cta.focus();
+	await expect(cta).not.toBeFocused();
+	await expect(section("hero").locator('[data-slot="website-build-frame-section-content"]')).toHaveAttribute(
+		"inert",
+		"",
+	);
+
+	for (const id of ["story", "menu", "location"]) {
+		await expect(section(id)).toHaveAttribute("data-state", "building");
+		await expect(section(id)).toBeInViewport();
+	}
+	await expect(frame).toHaveAttribute("data-status", "ready");
+	await expect(frame.locator('[data-slot="website-build-frame-section"][data-state="done"]')).toHaveCount(4);
+	await expect(page.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+	await expect(section("hero").getByRole("button", { name: "Order from interactive menu" })).toBeVisible();
+	await expect(section("hero").locator('[data-slot="website-build-frame-section-content"]')).not.toHaveAttribute(
+		"inert",
+		/.*/,
+	);
+});
+
+test("WebsiteBuildFrame reduced motion fades a building section in as one block", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/WebsiteBuildFrame");
+	const frame = page.locator('[data-slot="website-build-frame"]').first();
+	const hero = frame.locator('[data-section-id="hero"]');
+	await page.getByRole("button", { name: "Play", exact: true }).click();
+	await expect(hero).toHaveAttribute("data-state", "building");
+	const animationNames = await hero.evaluate((element) =>
+		element
+			.getAnimations({ subtree: true })
+			.map((animation) => (animation as CSSAnimation).animationName)
+			.filter(Boolean),
+	);
+	expect(animationNames.length).toBeGreaterThan(0);
+	expect(new Set(animationNames)).toEqual(new Set(["ts-wbf-fade"]));
 });

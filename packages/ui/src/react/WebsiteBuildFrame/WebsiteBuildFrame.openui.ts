@@ -38,6 +38,7 @@ function WebsiteBuildFrameOpenUIView({ props }: { props: z.infer<typeof websiteB
 		status: data.status,
 		agent: data.agent,
 		showSteps: data.showSteps,
+		followBuild: data.followBuild,
 	});
 }
 
