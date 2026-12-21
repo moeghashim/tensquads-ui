@@ -1,0 +1,73 @@
+{
+  "OpenUI": [
+    {
+      "val": "/movie",
+      "string": true,
+      "list": true
+    },
+    {
+      "val": "https://example.org/a",
+      "string": true,
+      "list": true
+    },
+    {
+      "val": "http://example.org/a",
+      "string": true,
+      "list": true
+    },
+    {
+      "val": "//example.org/a",
+      "string": false,
+      "list": false
+    },
+    {
+      "val": "/\\host/a",
+      "string": false,
+      "list": false
+    },
+    {
+      "val": "javascript:alert(1)",
+      "string": false,
+      "list": false
+    },
+    {
+      "val": " /clip",
+      "string": false,
+      "list": false
+    },
+    {
+      "val": "data:text/plain,test",
+      "string": false,
+      "list": false
+    }
+  ],
+  "deferred": {
+    "requests": [
+      [
+        "/slow",
+        "no-cors"
+      ]
+    ],
+    "pending": {
+      "mode": null,
+      "network": 2,
+      "url": "http://127.0.0.1:59714/slow",
+      "ready": 4,
+      "time": 0,
+      "seekable": 0,
+      "slider": "5",
+      "tracks": []
+    },
+    "error": "page.waitForFunction: Timeout 4500ms exceeded.",
+    "final": {
+      "mode": null,
+      "network": 1,
+      "url": "http://127.0.0.1:59714/slow",
+      "ready": 4,
+      "time": 0,
+      "seekable": 0,
+      "slider": "5",
+      "tracks": []
+    }
+  }
+}

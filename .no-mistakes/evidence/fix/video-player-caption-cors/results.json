@@ -1,0 +1,473 @@
+{
+  "OpenUI": [
+    {
+      "val": "/movie",
+      "string": true,
+      "list": true
+    },
+    {
+      "val": "https://example.org/a",
+      "string": true,
+      "list": true
+    },
+    {
+      "val": "http://example.org/a",
+      "string": true,
+      "list": true
+    },
+    {
+      "val": "//example.org/a",
+      "string": false,
+      "list": false
+    },
+    {
+      "val": "/\\host/a",
+      "string": false,
+      "list": false
+    },
+    {
+      "val": "javascript:alert(1)",
+      "string": false,
+      "list": false
+    },
+    {
+      "val": " /clip",
+      "string": false,
+      "list": false
+    },
+    {
+      "val": "data:text/plain,test",
+      "string": false,
+      "list": false
+    }
+  ],
+  "remote": {
+    "requests": [
+      [
+        "/allow",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ]
+    ],
+    "final": {
+      "mode": "anonymous",
+      "network": 1,
+      "url": "http://127.0.0.1:59656/allow",
+      "ready": 4,
+      "time": 0.2332,
+      "seekable": 6,
+      "slider": "0",
+      "cc": "true",
+      "tracks": [
+        [
+          2,
+          "showing",
+          "Remote captions"
+        ]
+      ]
+    }
+  },
+  "same-origin": {
+    "requests": [
+      [
+        "/movie",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ]
+    ],
+    "final": {
+      "mode": "anonymous",
+      "network": 1,
+      "url": "http://127.0.0.1:59655/movie",
+      "ready": 4,
+      "time": 0.2657,
+      "seekable": 6,
+      "slider": "0.2588",
+      "cc": "true",
+      "tracks": [
+        [
+          2,
+          "showing",
+          "Remote captions"
+        ]
+      ]
+    }
+  },
+  "fresh-list": {
+    "requests": [
+      [
+        "/allow",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ]
+    ],
+    "final": {
+      "mode": "anonymous",
+      "network": 1,
+      "url": "http://127.0.0.1:59656/allow",
+      "ready": 4,
+      "time": 0.23,
+      "seekable": 6,
+      "slider": "0",
+      "cc": "true",
+      "tracks": [
+        [
+          2,
+          "showing",
+          "Remote captions"
+        ]
+      ]
+    }
+  },
+  "fallback": {
+    "requests": [
+      [
+        "/deny",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ],
+      [
+        "/deny",
+        "no-cors"
+      ],
+      [
+        "/local.vtt",
+        "same-origin"
+      ]
+    ],
+    "off": {
+      "mode": null,
+      "network": 1,
+      "url": "http://127.0.0.1:59656/deny",
+      "ready": 4,
+      "time": 0,
+      "seekable": 6,
+      "slider": "0",
+      "cc": "false",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ],
+        [
+          0,
+          "disabled",
+          null
+        ]
+      ]
+    },
+    "final": {
+      "mode": null,
+      "network": 1,
+      "url": "http://127.0.0.1:59656/deny",
+      "ready": 4,
+      "time": 0.2667,
+      "seekable": 6,
+      "slider": "0.2612",
+      "cc": "true",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ],
+        [
+          2,
+          "showing",
+          "Local captions"
+        ]
+      ]
+    }
+  },
+  "list-retry": {
+    "requests": [
+      [
+        "/deny",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ],
+      [
+        "/deny",
+        "no-cors"
+      ]
+    ],
+    "final": {
+      "mode": null,
+      "network": 1,
+      "url": "http://127.0.0.1:59656/deny",
+      "ready": 4,
+      "time": 0.2886,
+      "seekable": 6,
+      "slider": "0.2845",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ]
+      ]
+    }
+  },
+  "hydrate-video": {
+    "requests": [
+      [
+        "/deny",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ],
+      [
+        "/deny",
+        "no-cors"
+      ]
+    ],
+    "before": {
+      "mode": "anonymous",
+      "network": 3,
+      "url": "http://127.0.0.1:59656/deny",
+      "error": 4,
+      "ready": 0,
+      "time": 0,
+      "seekable": 0,
+      "slider": "0",
+      "cc": "true",
+      "tracks": [
+        [
+          2,
+          "showing",
+          null
+        ]
+      ]
+    },
+    "final": {
+      "mode": null,
+      "network": 1,
+      "url": "http://127.0.0.1:59656/deny",
+      "ready": 4,
+      "time": 0.2122,
+      "seekable": 6,
+      "slider": "0",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ]
+      ]
+    }
+  },
+  "hydrate-track": {
+    "requests": [
+      [
+        "/movie",
+        "cors"
+      ],
+      [
+        "/deny.vtt",
+        "cors"
+      ]
+    ],
+    "before": {
+      "mode": "anonymous",
+      "network": 1,
+      "url": "http://127.0.0.1:59655/movie",
+      "ready": 4,
+      "time": 0,
+      "seekable": 6,
+      "slider": "0",
+      "cc": "true",
+      "tracks": [
+        [
+          3,
+          "showing",
+          null
+        ]
+      ]
+    },
+    "final": {
+      "mode": "anonymous",
+      "network": 1,
+      "url": "http://127.0.0.1:59655/movie",
+      "ready": 4,
+      "time": 0.2139,
+      "seekable": 6,
+      "slider": "0",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ]
+      ]
+    }
+  },
+  "hydrate-list": {
+    "requests": [
+      [
+        "/deny",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ],
+      [
+        "/deny",
+        "no-cors"
+      ]
+    ],
+    "before": {
+      "mode": "anonymous",
+      "network": 3,
+      "url": "http://127.0.0.1:59656/deny",
+      "ready": 0,
+      "time": 0,
+      "seekable": 0,
+      "slider": "0",
+      "cc": "true",
+      "tracks": [
+        [
+          2,
+          "showing",
+          null
+        ]
+      ]
+    },
+    "final": {
+      "mode": null,
+      "network": 1,
+      "url": "http://127.0.0.1:59656/deny",
+      "ready": 4,
+      "time": 0.2296,
+      "seekable": 6,
+      "slider": "0",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ]
+      ]
+    }
+  },
+  "hydrate-types": {
+    "requests": [],
+    "before": {
+      "mode": null,
+      "network": 3,
+      "url": "",
+      "ready": 0,
+      "time": 0,
+      "seekable": 0,
+      "slider": "0",
+      "tracks": []
+    },
+    "final": {
+      "status": "Video unavailable",
+      "seekable": 0,
+      "tracks": []
+    }
+  },
+  "double-failure": {
+    "requests": [
+      [
+        "/missing",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ],
+      [
+        "/missing",
+        "no-cors"
+      ]
+    ],
+    "final": {
+      "status": "Video unavailable",
+      "seekable": 0,
+      "tracks": []
+    }
+  },
+  "anonymous": {
+    "requests": [
+      [
+        "/deny",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ]
+    ],
+    "final": {
+      "status": "Video unavailable",
+      "seekable": 0,
+      "tracks": []
+    }
+  },
+  "credentials": {
+    "requests": [
+      [
+        "/deny",
+        "cors"
+      ],
+      [
+        "/allow.vtt",
+        "cors"
+      ]
+    ],
+    "final": {
+      "status": "Video unavailable",
+      "seekable": 0,
+      "tracks": []
+    }
+  },
+  "deferred": {
+    "requests": [
+      [
+        "/slow",
+        "no-cors"
+      ]
+    ],
+    "pending": {
+      "mode": null,
+      "network": 2,
+      "url": "http://127.0.0.1:59655/slow",
+      "ready": 4,
+      "time": 0,
+      "seekable": 0,
+      "slider": "5",
+      "tracks": []
+    },
+    "error": "page.waitForFunction: Timeout 4500ms exceeded.",
+    "final": {
+      "mode": null,
+      "network": 1,
+      "url": "http://127.0.0.1:59655/slow",
+      "ready": 4,
+      "time": 0,
+      "seekable": 0,
+      "slider": "5",
+      "tracks": []
+    }
+  }
+}

@@ -1,0 +1,432 @@
+[
+  {
+    "GenerationQueue_scalar_and_list": {
+      "/clip.webm": [
+        true,
+        true
+      ],
+      "https://example.org/v": [
+        true,
+        true
+      ],
+      "http://example.org/v": [
+        true,
+        true
+      ],
+      "//example.org/v": [
+        false,
+        false
+      ],
+      "javascript:alert(1)": [
+        false,
+        false
+      ],
+      "data:text/html,x": [
+        false,
+        false
+      ],
+      "/\\evil": [
+        false,
+        false
+      ],
+      " https://example.org": [
+        false,
+        false
+      ],
+      "https:///evil": [
+        false,
+        false
+      ],
+      "/\t/evil": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "name": "allowed",
+    "after": {
+      "text": "allowed\n0:00 / 0:06\n1×",
+      "mode": "anonymous",
+      "network": 1,
+      "src": "http://127.0.0.1:62881/yes",
+      "tracks": [
+        [
+          2,
+          "showing",
+          "Remote captions"
+        ]
+      ],
+      "time": 0.3041,
+      "seekable": 0,
+      "cc": "true"
+    },
+    "requests": [
+      [
+        "/yes",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "same-origin",
+    "after": {
+      "text": "same-origin\n0:00 / 0:06\n1×",
+      "mode": "anonymous",
+      "network": 1,
+      "src": "http://127.0.0.1:62880/video",
+      "tracks": [
+        [
+          2,
+          "showing",
+          "Remote captions"
+        ]
+      ],
+      "time": 0.261,
+      "seekable": 0,
+      "cc": "true"
+    },
+    "requests": [
+      [
+        "/video",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "fallback",
+    "after": {
+      "text": "fallback\n0:00 / 0:06\n1×",
+      "mode": null,
+      "network": 1,
+      "src": "http://127.0.0.1:62881/deny",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ],
+        [
+          2,
+          "showing",
+          "Local captions"
+        ]
+      ],
+      "time": 0.2496,
+      "seekable": 0,
+      "cc": "true"
+    },
+    "requests": [
+      [
+        "/deny",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ],
+      [
+        "/deny",
+        "no-cors",
+        "bytes=0-"
+      ],
+      [
+        "/local.vtt",
+        "same-origin",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "ssr-denied",
+    "before": {
+      "text": "ssr-denied\n0:00 / 0:00\n1×",
+      "mode": "anonymous",
+      "network": 3,
+      "src": "http://127.0.0.1:62881/deny",
+      "error": 4,
+      "tracks": [
+        [
+          2,
+          "showing",
+          null
+        ]
+      ],
+      "time": 0,
+      "seekable": 0,
+      "cc": "true"
+    },
+    "after": {
+      "text": "ssr-denied\n0:00 / 0:06\n1×",
+      "mode": null,
+      "network": 1,
+      "src": "http://127.0.0.1:62881/deny",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ]
+      ],
+      "time": 0.21,
+      "seekable": 0
+    },
+    "requests": [
+      [
+        "/deny",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ],
+      [
+        "/deny",
+        "no-cors",
+        "bytes=0-"
+      ]
+    ]
+  },
+  {
+    "name": "ssr-list",
+    "before": {
+      "text": "ssr-list\n0:00 / 0:00\n1×",
+      "mode": "anonymous",
+      "network": 3,
+      "src": "http://127.0.0.1:62881/deny",
+      "tracks": [
+        [
+          2,
+          "showing",
+          null
+        ]
+      ],
+      "time": 0,
+      "seekable": 0,
+      "cc": "true"
+    },
+    "after": {
+      "text": "ssr-list\n0:00 / 0:06\n1×",
+      "mode": null,
+      "network": 1,
+      "src": "http://127.0.0.1:62881/deny",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ]
+      ],
+      "time": 0.2112,
+      "seekable": 0
+    },
+    "requests": [
+      [
+        "/deny",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ],
+      [
+        "/deny",
+        "no-cors",
+        "bytes=0-"
+      ]
+    ]
+  },
+  {
+    "name": "ssr-track",
+    "before": {
+      "text": "ssr-track\n0:00 / 0:00\n1×",
+      "mode": "anonymous",
+      "network": 1,
+      "src": "http://127.0.0.1:62880/video",
+      "tracks": [
+        [
+          3,
+          "showing",
+          null
+        ]
+      ],
+      "time": 0,
+      "seekable": 0,
+      "cc": "true"
+    },
+    "after": {
+      "text": "ssr-track\n0:00 / 0:06\n1×",
+      "mode": "anonymous",
+      "network": 1,
+      "src": "http://127.0.0.1:62880/video",
+      "tracks": [
+        [
+          3,
+          "disabled",
+          null
+        ]
+      ],
+      "time": 0.2083,
+      "seekable": 0
+    },
+    "requests": [
+      [
+        "/video",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/blocked.vtt",
+        "cors",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "ssr-types",
+    "before": {
+      "text": "ssr-types\n0:00 / 0:00\n1×",
+      "mode": "anonymous",
+      "network": 3,
+      "src": "",
+      "tracks": [
+        [
+          2,
+          "showing",
+          null
+        ]
+      ],
+      "time": 0,
+      "seekable": 0,
+      "cc": "true"
+    },
+    "after": {
+      "text": "ssr-types\n\nVideo unavailable",
+      "tracks": null,
+      "seekable": 0
+    },
+    "requests": [
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "broken",
+    "after": {
+      "text": "broken\n\nVideo unavailable",
+      "tracks": null,
+      "seekable": 0
+    },
+    "requests": [
+      [
+        "/broken",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ],
+      [
+        "/broken",
+        "no-cors",
+        "bytes=0-"
+      ]
+    ]
+  },
+  {
+    "name": "anonymous",
+    "after": {
+      "text": "anonymous\n\nVideo unavailable",
+      "tracks": null,
+      "seekable": 0
+    },
+    "requests": [
+      [
+        "/deny",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "use-credentials",
+    "after": {
+      "text": "use-credentials\n\nVideo unavailable",
+      "tracks": null,
+      "seekable": 0
+    },
+    "requests": [
+      [
+        "/deny",
+        "cors",
+        "bytes=0-"
+      ],
+      [
+        "/yes.vtt",
+        "cors",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "seek",
+    "held": {
+      "text": "seek\n0:05 / 0:08\n1×",
+      "mode": null,
+      "network": 2,
+      "src": "http://127.0.0.1:62880/stream",
+      "tracks": [],
+      "time": 0,
+      "seekable": 0
+    },
+    "after": {
+      "text": "seek\n0:05 / 0:08\n1×",
+      "mode": null,
+      "network": 1,
+      "src": "http://127.0.0.1:62880/stream",
+      "tracks": [],
+      "time": 5,
+      "seekable": 8
+    },
+    "requests": [
+      [
+        "/stream",
+        "no-cors",
+        "bytes=0-"
+      ],
+      [
+        "/stream",
+        "no-cors",
+        "bytes=0-"
+      ]
+    ]
+  }
+]
