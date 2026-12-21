@@ -471,7 +471,11 @@ describe("BuildStatus stage handoff", () => {
 			return 300;
 		};
 		vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (this: HTMLElement) {
-			return Math.max(0, keyed(this)) * 40;
+			const index = keyed(this);
+			const menu = this.closest('[data-slot="build-status"]')?.querySelector(
+				'[data-slot="build-status-squadmate"][data-ts-layout-key="mate:menu"]',
+			);
+			return index > 0 ? index * 40 + (menu ? 20 : 0) : 0;
 		});
 		vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
 			return size(this);
@@ -483,7 +487,14 @@ describe("BuildStatus stage handoff", () => {
 			configurable: true,
 			value(this: HTMLElement, frames: Keyframe[]) {
 				flights.push({ key: this.dataset.tsLayoutKey, frames });
-				return { cancel, finished: Promise.resolve(), playState: "running" };
+				return {
+					cancel: () => {
+						this.style.removeProperty("transform");
+						cancel();
+					},
+					finished: Promise.resolve(),
+					playState: "running",
+				};
 			},
 		});
 		const travelled = () =>
@@ -493,6 +504,7 @@ describe("BuildStatus stage handoff", () => {
 
 	afterEach(() => {
 		vi.restoreAllMocks();
+		vi.unstubAllGlobals();
 		delete (HTMLElement.prototype as Partial<HTMLElement>).animate;
 	});
 
@@ -567,17 +579,54 @@ describe("BuildStatus stage handoff", () => {
 		for (const key of ["mate:market", "mate:website", "mate:menu"]) expect(moved).toContain(key);
 	});
 
-	it("plays nothing when every stage becomes done, and keeps layout keys unique", () => {
-		const { flights } = layout();
-		const { container, rerender } = render(panel(at(4)));
-		rerender(<BuildStatus heading="Build status" stages={at(5)} title="Rio launched your site" />);
-
-		expect(flights).toEqual([]);
-		const keys = Array.from(container.querySelectorAll<HTMLElement>("[data-ts-layout-key]"), (element) => {
+	function expectUniqueKeys() {
+		const keys = Array.from(root().querySelectorAll<HTMLElement>("[data-ts-layout-key]"), (element) => {
 			return element.dataset.tsLayoutKey;
 		});
 		expect(new Set(keys).size).toBe(keys.length);
 		expect(keys).toContain("mate:launch");
+	}
+
+	it.each([1, 4])("skips the handoff when stage %i gives way to completion", (running) => {
+		const { flights } = layout();
+		const { rerender } = render(panel(at(running)));
+		rerender(panel(at(5)));
+		expect(flights).toEqual([]);
+		expectUniqueKeys();
+	});
+
+	it("stops on idle and skips changes of and from the queued fallback", () => {
+		const { flights, cancel } = layout();
+		const { rerender } = render(panel(at(1)));
+		rerender(panel(at(2)));
+		expect(flights.length).toBeGreaterThan(0);
+		flights.length = 0;
+		for (const stages of [at(-1), at(-1).slice(1), at(3)]) {
+			rerender(panel(stages));
+			expectUniqueKeys();
+			expect(root()).not.toHaveAttribute("data-handoff");
+			expect(flights).toEqual([]);
+		}
+		expect(cancel).toHaveBeenCalled();
+	});
+
+	it.each(["root", "ancestor"])("stops active travel when the %s requests reduced motion", async (target) => {
+		const { cancel, flights } = layout();
+		const { container, rerender } = render(panel(at(1)));
+		const scope = root();
+		class Effect {
+			target = scope.querySelector("[data-ts-layout-key]");
+		}
+		vi.stubGlobal("KeyframeEffect", Effect);
+		Object.defineProperty(scope, "getAnimations", {
+			value: () => [{ effect: new Effect(), finished: Promise.resolve() }],
+		});
+		rerender(panel(at(2)));
+		expect(flights.length).toBeGreaterThan(0);
+		const node = target === "root" ? scope : container;
+		node.setAttribute("data-ts-motion-reduced", "");
+		await Promise.resolve();
+		expect(cancel).toHaveBeenCalledTimes(flights.length);
 	});
 
 	it("fades instead of travelling under reduced motion", () => {
@@ -604,6 +653,40 @@ describe("BuildStatus stage handoff", () => {
 			"",
 		);
 		await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
+	});
+
+	it.each([
+		{ start: 0, middle: 1, row: "queued", top: 240, staying: "launch" },
+		{ start: 4, middle: 3, row: "done", top: 300, staying: "idea" },
+	])("preserves the visible positions of interrupted $row portraits", ({ start, middle, row, top, staying }) => {
+		vi.stubGlobal(
+			"DOMMatrixReadOnly",
+			class {
+				a = 1;
+				d = 1;
+				e: number;
+				f: number;
+				constructor(transform?: string) {
+					this.e = transform ? 6 : 0;
+					this.f = transform ? -10 : 0;
+				}
+			},
+		);
+		const { flights, travelled } = layout();
+		const { rerender } = render(panel(at(start)));
+		rerender(panel(at(middle)));
+		for (const id of ["website", staying]) {
+			const key = `row:${row}:${id}`;
+			expect(travelled()).toContain(key);
+			const element = root().querySelector<HTMLElement>(`[data-ts-layout-key="${key}"]`);
+			if (element) element.style.transform = "matrix(1, 0, 0, 1, 6, -10)";
+		}
+		flights.length = 0;
+		rerender(panel(at(2)));
+		const website = flights.find(({ key }) => key === "mate:website");
+		expect(website?.frames[0]?.transform).toContain(`translate(6px, ${top - 10}px)`);
+		expect(travelled()).toContain(`row:${row}:${staying}`);
+		expect(travelled()).not.toContain(`mate:${staying}`);
 	});
 
 	it("starts a second change from the first one and leaves no handoff state behind", async () => {

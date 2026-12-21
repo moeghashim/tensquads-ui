@@ -235,8 +235,7 @@ function RiseText({ text, className, slot }: { text: string; className: string; 
 type LayoutBoxes = ReturnType<typeof measureLayout>;
 
 type StageHandoffProps = {
-	/** The id of the stage in the "Now" card. A change after the first render plays the handoff. */
-	current: string | undefined;
+	running: string | undefined;
 	scope: () => HTMLElement | null;
 };
 
@@ -256,23 +255,38 @@ const HANDOFF_TARGETS = [
  * elements are at that moment, and the FLIP plays after the commit. Renders nothing.
  */
 class StageHandoff extends Component<StageHandoffProps, object, LayoutBoxes | null> {
-	private run = 0;
 	private settled: (() => void) | undefined;
 
 	getSnapshotBeforeUpdate(previous: StageHandoffProps): LayoutBoxes | null {
-		if (previous.current === undefined || this.props.current === undefined) return null;
-		if (previous.current === this.props.current) return null;
+		if (previous.running === undefined || this.props.running === undefined) return null;
+		if (previous.running === this.props.running) return null;
 		const scope = this.props.scope();
-		return scope ? measureLayout(scope) : null;
+		if (!scope) return null;
+		const first = measureLayout(scope);
+		if (!this.settled || typeof DOMMatrixReadOnly !== "function") return first;
+		for (const row of scope.querySelectorAll<HTMLElement>('[data-slot="build-status-row"]')) {
+			const transform = getComputedStyle(row).transform;
+			if (!transform || transform === "none") continue;
+			const box = first.get(row.dataset.tsLayoutKey);
+			const mate = first.get(row.querySelector<HTMLElement>("[data-ts-layout-key]")?.dataset.tsLayoutKey);
+			if (!box || !mate) continue;
+			const { a, d, e, f } = new DOMMatrixReadOnly(transform);
+			mate.x = box.x + (mate.x - box.x + e) * a;
+			mate.y = box.y + (mate.y - box.y + f) * d;
+			mate.width *= a;
+			mate.height *= d;
+		}
+		return first;
 	}
 
-	componentDidUpdate(_previous: StageHandoffProps, _state: object, first: LayoutBoxes | null) {
+	componentDidUpdate(previous: StageHandoffProps, _state: object, first: LayoutBoxes | null) {
 		const scope = this.props.scope();
-		if (!first || !scope) return;
-		const run = ++this.run;
+		if (!scope || previous.running === this.props.running) return;
+		this.settled?.();
 
 		// Read the boxes at rest: an earlier travel stops here, and its elements start from where they were.
 		stopLayoutMotion(scope);
+		if (!first) return;
 		const now = measureLayout(scope);
 		const entering: HTMLElement[] = [];
 		for (const element of scope.querySelectorAll<HTMLElement>("[data-ts-layout-key]")) {
@@ -290,7 +304,15 @@ class StageHandoff extends Component<StageHandoffProps, object, LayoutBoxes | nu
 			const mateFrom = mateKey ? first.get(mateKey) : undefined;
 			const mateTo = mateKey ? now.get(mateKey) : undefined;
 			if (!rowFrom || !rowTo || !mateKey || !mateFrom || !mateTo) continue;
-			const from = { ...mateFrom, x: mateFrom.x - rowFrom.x + rowTo.x, y: mateFrom.y - rowFrom.y + rowTo.y };
+			const scaleX = rowFrom.width / rowTo.width;
+			const scaleY = rowFrom.height / rowTo.height;
+			if (!scaleX || !scaleY || !rowTo.width || !rowTo.height) continue;
+			const from = {
+				x: rowTo.x + (mateFrom.x - rowFrom.x) / scaleX,
+				y: rowTo.y + (mateFrom.y - rowFrom.y) / scaleY,
+				width: mateFrom.width / scaleX,
+				height: mateFrom.height / scaleY,
+			};
 			const still =
 				Math.abs(from.x - mateTo.x) < 0.5 &&
 				Math.abs(from.y - mateTo.y) < 0.5 &&
@@ -311,9 +333,18 @@ class StageHandoff extends Component<StageHandoffProps, object, LayoutBoxes | nu
 		};
 		const finite =
 			typeof scope.getAnimations === "function" ? scope.getAnimations({ subtree: true }).filter(own) : [];
+		const observer = new MutationObserver(() => {
+			if (scope.closest("[data-ts-motion-reduced]")) stopLayoutMotion(scope);
+		});
+		if (!scope.closest("[data-ts-motion-reduced]")) {
+			for (let node: HTMLElement | null = scope; node; node = node.parentElement) {
+				observer.observe(node, { attributeFilter: ["data-ts-motion-reduced"] });
+			}
+		}
 		const settle = () => {
+			if (this.settled !== settle) return;
+			observer.disconnect();
 			for (const element of entering) element.removeAttribute(ENTER);
-			if (this.run !== run) return;
 			scope.removeAttribute(HANDOFF);
 			this.settled = undefined;
 		};
@@ -332,30 +363,19 @@ class StageHandoff extends Component<StageHandoffProps, object, LayoutBoxes | nu
 	}
 }
 
-function StageRow({
-	stage,
-	state,
-	locale,
-	keyed,
-}: {
-	stage: BuildStatusStage;
-	state: "done" | "queued";
-	locale: Locale;
-	/** False when the same portrait already shows in the "Now" card (every stage done). Layout keys stay unique. */
-	keyed: boolean;
-}) {
+function StageRow({ stage, state, locale }: { stage: BuildStatusStage; state: "done" | "queued"; locale: Locale }) {
 	return (
 		<li
 			className="ts-build-status__row"
 			data-slot="build-status-row"
 			data-state={state}
-			data-ts-layout-key={keyed ? `row:${state}:${stage.id}` : undefined}
+			data-ts-layout-key={`row:${state}:${stage.id}`}
 		>
 			{stage.agent ? (
 				<span
 					className="ts-build-status__row-mate"
 					data-slot="build-status-row-squadmate"
-					data-ts-layout-key={keyed ? `mate:${stage.id}` : undefined}
+					data-ts-layout-key={`mate:${stage.id}`}
 				>
 					<Squadmate agent={stage.agent} state={state === "done" ? "done" : "idle"} size={30} locale={locale} />
 				</span>
@@ -398,6 +418,7 @@ export function BuildStatus({
 	const panelState = resolvePanelState(stages);
 	const index = currentIndex(stages);
 	const current = index >= 0 ? stages[index] : undefined;
+	const running = current?.state === "running" ? current.id : undefined;
 	const stepText = stages.length > 0 ? buildStatusStepText(stages, locale, labels.step) : "";
 	const separator = locale === "ar" ? "، " : ", ";
 	const meterLabel = current ? `${stepText}${separator}${current.label}` : stepText;
@@ -474,7 +495,7 @@ export function BuildStatus({
 							<span
 								className="ts-build-status__now-mate"
 								data-slot="build-status-squadmate"
-								data-ts-layout-key={`mate:${current.id}`}
+								data-ts-layout-key={running === undefined ? undefined : `mate:${running}`}
 							>
 								<Squadmate
 									key={current.id}
@@ -518,13 +539,7 @@ export function BuildStatus({
 					</span>
 					<ol className="ts-build-status__list" data-slot="build-status-done" aria-labelledby={doneListId}>
 						{doneStages.map((stage) => (
-							<StageRow
-								key={stage.id}
-								stage={stage}
-								state="done"
-								locale={locale}
-								keyed={stage.id !== current?.id}
-							/>
+							<StageRow key={stage.id} stage={stage} state="done" locale={locale} />
 						))}
 					</ol>
 				</div>
@@ -537,13 +552,13 @@ export function BuildStatus({
 					</span>
 					<ol className="ts-build-status__list" data-slot="build-status-next" aria-labelledby={nextListId}>
 						{nextStages.map((stage) => (
-							<StageRow key={stage.id} stage={stage} state="queued" locale={locale} keyed />
+							<StageRow key={stage.id} stage={stage} state="queued" locale={locale} />
 						))}
 					</ol>
 				</div>
 			) : null}
 
-			<StageHandoff current={current?.id} scope={() => headRef.current?.parentElement ?? null} />
+			<StageHandoff running={running} scope={() => headRef.current?.parentElement ?? null} />
 			<BuildStatusLive className="ts-build-status__live">{({ announcement }) => announcement}</BuildStatusLive>
 		</BuildStatusRoot>
 	);

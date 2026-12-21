@@ -75,12 +75,12 @@ Layout uses logical properties, so the meter fills from the inline start and the
   5. The new scene and footer rise in when the portrait arrives.
 
   The travel uses the internal layout helper (D36) with `--ts-duration-spring-smooth` and the smooth spring. It follows the real positions of the elements, so it mirrors in RTL. The travelling portrait is the element at its new place, so the panel adds no copy, no announcement and no element to the accessibility tree. A portrait with no old place fades in. A second change during a travel starts from where the elements are. While the handoff plays, the root has `data-handoff` and a row or portrait with no old place has `data-handoff-enter`; both go away when the motion ends or is cancelled. The panel keeps its final size during the motion.
-- Nothing travels on the first render, for a change of `title`, `status`, `progress`, `children` or `footer` only, or when every stage becomes done (the last stage stays in the "Now" card). A stage with no `agent` has no portrait, and only its row and the scene move.
+- Nothing travels on the first render, for a change of `title`, `status`, `progress`, `children` or `footer` only, or when either render has no running stage (including when every stage becomes done). A stage with no `agent` has no portrait, and only its row and the scene move.
 - A portrait that travels does not start a second performer: only the squadmate in the "Now" card acts out its state.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce` or an ancestor with `[data-ts-motion-reduced]` there is no light and no rise. Changed text fades in (`--ts-duration-basic`). The bar and the segment jump to their new value. The squadmate is still and shows its state with its badge.
+With `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` on the panel or an ancestor there is no light and no rise. Changed text fades in (`--ts-duration-basic`). The bar and the segment jump to their new value. The squadmate is still and shows its state with its badge.
 
 In a stage handoff nothing travels and nothing scales. The portraits, the rows, the row text and the scene show at their final places with one fade (`--ts-duration-basic`, `--ts-ease-basic`), and a new "Done" row shows no tint. The preference is read when the handoff starts, after hydration. If the owner turns on reduced motion during a travel, the travel ends at the final state.
 
