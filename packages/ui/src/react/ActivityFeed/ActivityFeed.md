@@ -8,7 +8,7 @@
 | `steps` | `readonly ActivityFeedStep[]` | Ordered list of steps with `id`, `label`, `state` (`"queued" \| "running" \| "done"`), optional `count` (`number`), optional `countLabel` (`string`), and optional `detail` (`string`). |
 | `squadmate` | `AgentSlug` | Optional agent slug shown beside the heading with `Squadmate` in the matching state: `"running"` while any step is running, `"done"` when the list is nonempty and every step is done, and `"waiting"` otherwise. |
 | `subtitle` | `string` | Optional secondary line rendered under `heading` (for example `"Machu · Market researcher"`). |
-| `animated` | `boolean` | Mascot motion on the feed's squadmate. Defaults to `true`: the squadmate moves while a step runs and plays once on entry to done. With `false` the squadmate keeps its state badge and accessible name but does not move in any state. Without `squadmate` it has no effect. |
+| `animated` | `boolean` | Defaults to `true`. The squadmate moves while a step runs and plays an animation once on entry to done. With `false`, the portrait stays still while the squadmate's state and accessible name continue to reflect the feed. Without `squadmate` this prop has no effect. |
 | `locale` | `"en" \| "ar"` | Locale for state labels, `Squadmate` accessible name, live-region announcements, and `Intl` count formatting (`en-US` or `ar-EG-u-nu-arab`). Defaults to `"en"`. |
 
 Keep each step's `id` unique and stable across updates. IDs track completion transitions as well as React list items. React accepts an empty `steps` list, which shows the queued overall state. Counts appear only for finite numbers. Standard section props, including `className` and an overriding `aria-label`, are forwarded.
