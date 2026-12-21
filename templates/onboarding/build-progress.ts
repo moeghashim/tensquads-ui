@@ -67,7 +67,7 @@ export interface ResearchSnapshot {
 	readonly sceneStatus: string;
 	readonly railStatus: string;
 	readonly feedSteps: ActivityFeedStep[];
-	/** One flag for each live stat tile: true when its value has landed. */
+	/** True for each completed search, even while its finding travels to the tile. */
 	readonly statsLanded: boolean[];
 }
 
