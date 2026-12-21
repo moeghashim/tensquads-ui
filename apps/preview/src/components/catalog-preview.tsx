@@ -126,21 +126,24 @@ export function CatalogPreview({
 		};
 	}, [name, locale, direction]);
 
-	return (
-		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
-			<div
-				className="component-card__specimen"
-				ref={specimen}
-				style={
-					name === "LiveRuns" ||
+	const specimenWidth =
+		name === "SearchActivity"
+			? "22.5rem"
+			: name === "LiveRuns" ||
 					name === "TaskQueue" ||
 					name === "GenerationQueue" ||
 					name === "BulkGeneration" ||
 					name === "SiteBuildMap" ||
 					name === "WebsiteBuildFrame"
-						? { inlineSize: "26rem", maxInlineSize: "26rem" }
-						: undefined
-				}
+				? "26rem"
+				: undefined;
+
+	return (
+		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
+			<div
+				className="component-card__specimen"
+				ref={specimen}
+				style={{ inlineSize: specimenWidth, maxInlineSize: specimenWidth }}
 			>
 				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
 			</div>
