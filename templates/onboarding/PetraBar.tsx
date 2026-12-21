@@ -84,14 +84,16 @@ export function PetraBar({
 			onKeyDown={handleKeyDown}
 		>
 			<div id={panelId} className="ob-petra-bar__panel" hidden={!open}>
-				<InterviewLog
-					locale={locale}
-					state={state}
-					onStateChange={onStateChange}
-					onStartResearch={() => {}}
-					readOnly
-					label={copy.logLabel}
-				/>
+				{open && !hidden ? (
+					<InterviewLog
+						locale={locale}
+						state={state}
+						onStateChange={onStateChange}
+						onStartResearch={() => {}}
+						readOnly
+						label={copy.logLabel}
+					/>
+				) : null}
 			</div>
 			<div className="ob-petra-bar__row">
 				{squad}

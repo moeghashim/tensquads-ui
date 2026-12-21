@@ -558,15 +558,6 @@
 		padding: var(--ts-space-1);
 		gap: var(--ts-space-2);
 	}
-	.ob-petra-bar {
-		padding: var(--ts-space-2);
-	}
-	.ob-petra-bar__panel {
-		max-block-size: 45cqb;
-	}
-	.ob-petra-bar__message {
-		flex-basis: 10rem;
-	}
 	.ob-tools bdi {
 		flex-basis: 100%;
 	}
@@ -886,6 +877,17 @@
 /* The open conversation already shows Petra's latest line. */
 .ob-petra-bar[data-open="true"] .ob-petra-bar__message {
 	display: none;
+}
+@media (max-width: 40rem) {
+	.ob-petra-bar {
+		padding: var(--ts-space-2);
+	}
+	.ob-petra-bar__panel {
+		max-block-size: 45cqb;
+	}
+	.ob-petra-bar__message {
+		flex-basis: 10rem;
+	}
 }
 
 /* Stage 2: Market Research */

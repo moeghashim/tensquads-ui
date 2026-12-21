@@ -43,6 +43,7 @@ export interface BuildRailModel {
 	readonly progress: number;
 	/** "Step n of m", the same words as the panel. */
 	readonly stepText: string;
+	readonly stripName: string;
 }
 
 function named(template: string, agent: AgentSlug, locale: Locale): string {
@@ -62,7 +63,7 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	const activeIndex = ONBOARDING_STAGES.findIndex((item) => item.id === stage);
 	const allDone = stage === "launch" && published;
 	const pathChip = INTERVIEW_COPY[locale].q1Chips.find((chip) => chip.path === path)?.label ?? "";
-	const separator = " · ";
+	const separator = locale === "ar" ? "، " : " · ";
 
 	const doneDetail: Record<OnboardingStageId, string> = {
 		idea: [pathChip, dataset.districtLabel[locale], COMMON_COPY[locale].researchPriceLevel].join(separator),
@@ -127,7 +128,8 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 			? `الخطوة ${number(stepIndex + 1)} من ${number(ONBOARDING_STAGES.length)}`
 			: `Step ${number(stepIndex + 1)} of ${number(ONBOARDING_STAGES.length)}`;
 
-	return { heading: copy.heading, stages, title, status, progress, stepText };
+	const stripName = [copy.heading, stepText, title].join(separator);
+	return { heading: copy.heading, stages, title, status, progress, stepText, stripName };
 }
 
 /** One brief field. A value that arrives after mount rises in once (DESIGN.md §5). */

@@ -50,6 +50,13 @@ test.describe("onboarding demo", () => {
 
 		await page.setViewportSize({ width: 390, height: 844 });
 		await expect(composer).toBeVisible();
+		const conversation = page.getByRole("button", { name: "Conversation", exact: true });
+		await conversation.click();
+		const history = page.getByRole("log", { name: "Conversation with Petra" });
+		await expect(
+			history.getByText("Tell me what you’d like to change and I’ll share it with the squad."),
+		).toBeInViewport({ ratio: 1 });
+		await conversation.click();
 		const researchContent = page.locator(".ob-work-content");
 		const composerBox = await composer.boundingBox();
 		const contentBox = await researchContent.boundingBox();

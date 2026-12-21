@@ -4,11 +4,27 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { BUILD_TICKS, buildDelay, RESEARCH_REPORT_HOLD, RESEARCH_TICKS, researchDelay } from "./build-progress.js";
+import {
+	BUILD_TICKS,
+	buildDelay,
+	buildSnapshot,
+	RESEARCH_REPORT_HOLD,
+	RESEARCH_TICKS,
+	researchDelay,
+	researchSnapshot,
+} from "./build-progress.js";
+import { buildRailModel } from "./BuildRail.js";
 import { getMenu } from "./data/menus.js";
-import { COMMON_COPY, getPathDataset, INTERVIEW_COPY, PETRA_BAR_COPY } from "./data/onboarding-data.js";
+import {
+	COMMON_COPY,
+	getPathDataset,
+	INTERVIEW_COPY,
+	ONBOARDING_STAGES,
+	PETRA_BAR_COPY,
+} from "./data/onboarding-data.js";
+import { INITIAL_INTERVIEW_STATE } from "./InterviewStage.js";
 import { OnboardingDemo } from "./OnboardingDemo.js";
-import { formatOnboardingSar } from "./onboarding-logic.js";
+import { formatOnboardingSar, resolveWebsiteSections } from "./onboarding-logic.js";
 
 function stubBrowser(reducedMotion = true) {
 	vi.stubGlobal("matchMedia", (query: string) => ({
@@ -569,6 +585,88 @@ describe("OnboardingDemo build status rail", () => {
 		expect(inWork("site-build-map-chip")).toEqual([]);
 		expect(container.querySelector('[data-website-status="ready"]')).toBeInTheDocument();
 		expect(within(now()).getByText("Angkor finished your website")).toBeInTheDocument();
+	});
+
+	test.each([1, 2])("Market keeps %i answered turns and hides the pending question", (count) => {
+		render(<OnboardingDemo />);
+		const first = "Late-night smash burgers";
+		const second = "Olaya District · open till 3 am";
+		fireEvent.click(screen.getByRole("button", { name: first }));
+		if (count === 2) fireEvent.click(screen.getByRole("button", { name: second }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		const log = within(screen.getByRole("log", { name: "Conversation with Petra" }));
+		const questions = INTERVIEW_COPY.en.byPath.burgers;
+		expect(log.getByText(first)).toBeInTheDocument();
+		expect(log.getByText(INTERVIEW_COPY.en.q1)).toBeInTheDocument();
+		if (count === 2) {
+			expect(log.getByText(questions.q2)).toBeInTheDocument();
+			expect(log.getByText(second)).toBeInTheDocument();
+		}
+		expect(log.queryByText(count === 1 ? questions.q2 : questions.q3)).toBeNull();
+		expect(log.getByText(PETRA_BAR_COPY.en.followUp)).toBeInTheDocument();
+		expect(log.queryByText(PETRA_BAR_COPY.en.followUpIntro)).toBeNull();
+	});
+
+	test.each(["en", "ar"] as const)(
+		"Market names only reading pills and shares each source pair with the feed and rail (%s)",
+		(locale) => {
+			for (const path of ["burgers", "cafe", "cantina"] as const) {
+				for (let tick = 0; tick <= RESEARCH_TICKS; tick++) {
+					const run = researchSnapshot(tick, getPathDataset(path), locale);
+					expect(run.sources).toHaveLength(8);
+					expect(run.feedSteps).toHaveLength(4);
+					const reading = run.sources.filter((source) => source.state === "reading");
+					const prefix = locale === "ar" ? "قراءة، " : "Reading · ";
+					if (reading.length) {
+						expect(reading.map((source) => prefix + source.label)).toContain(run.sceneStatus);
+					} else {
+						expect(run.sceneStatus.startsWith(prefix)).toBe(false);
+					}
+					for (const [index, step] of run.feedSteps.entries()) {
+						const pair = run.sources.slice(index * 2, index * 2 + 2);
+						for (const pill of pair) {
+							expect(step.detail).toContain(pill.label);
+							if (!run.done && index === Math.max(0, run.current)) expect(run.railStatus).toContain(pill.label);
+						}
+						if (step.state === "running" && pair.every((pill) => pill.state === "done")) {
+							expect(run.sceneStatus).toBe(locale === "ar" ? "تلخيص النتائج" : "Summarizing results");
+						}
+					}
+				}
+			}
+		},
+	);
+
+	test("Arabic rail and strip keep middle dots away from Arabic-Indic digits", () => {
+		const sections = resolveWebsiteSections("burgers", "ar", []);
+		for (const { id: stage } of ONBOARDING_STAGES) {
+			for (const tick of [0, 1, 2, 6, BUILD_TICKS, RESEARCH_TICKS]) {
+				const research = researchSnapshot(tick, getPathDataset("burgers"), "ar");
+				const rail = buildRailModel({
+					stage,
+					locale: "ar",
+					path: "burgers",
+					interview: INITIAL_INTERVIEW_STATE,
+					research,
+					build: buildSnapshot(tick, sections, "ar"),
+					appliedGapCount: 2,
+					menuItemCount: 12,
+					published: tick === RESEARCH_TICKS,
+				});
+				for (const line of [
+					rail.heading,
+					rail.stepText,
+					rail.title,
+					rail.status,
+					rail.stripName,
+					research.sceneStatus,
+					...rail.stages.map((item) => item.detail),
+				]) {
+					expect(line).not.toMatch(/[٠-٩]\s*·|·\s*[٠-٩]/);
+				}
+			}
+		}
 	});
 
 	test("after a finished interview Petra's follow-up does not introduce her again", () => {

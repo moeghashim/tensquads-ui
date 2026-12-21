@@ -401,7 +401,7 @@ export function OnboardingDemo({
 				<Drawer open={statusOpen} onOpenChange={setStatusOpen}>
 					<DrawerTrigger
 						render={<button type="button" className="ob-status-strip" hidden={expanded} />}
-						aria-label={`${rail.heading} · ${rail.stepText} · ${rail.title}`}
+						aria-label={rail.stripName}
 					>
 						<span className="ob-status-strip__meter" aria-hidden="true">
 							{rail.stages.map((item) => (

@@ -1383,11 +1383,11 @@ export const templates = {
 		en: {
 			title: "Onboarding demo",
 			description:
-				"Guided five-stage squad onboarding: Petra's interview, Machu's market research, Angkor's website build and a tap-only menu kiosk.",
+				"Guided five-stage squad onboarding: Petra's interview, Machu's market research, Angkor's website build and a menu kiosk with tap and simulated voice ordering.",
 			docs: {
 				whenToUse: [
 					"Showing a complete multi-agent onboarding journey from initial business idea to market research, website assembly and checkout.",
-					"Combining conversational intake with interactive maps, charts, gap cards and a tap-only ordering kiosk.",
+					"Combining conversational intake with interactive maps, charts, gap cards and a kiosk that accepts taps and simulated voice orders.",
 				],
 				whenNotToUse: [
 					{
@@ -1437,11 +1437,11 @@ export const templates = {
 		ar: {
 			title: "عرض التأسيس التفاعلي",
 			description:
-				"رحلة تأسيس من خمس مراحل: مقابلة بترا، ودراسة السوق من ماتشو، وبناء الموقع من أنغكور، وقائمة تفاعلية باللمس.",
+				"رحلة تأسيس من خمس مراحل: مقابلة بترا، ودراسة السوق من ماتشو، وبناء الموقع من أنغكور، وقائمة تتيح الطلب باللمس ومحاكاة الطلب الصوتي.",
 			docs: {
 				whenToUse: [
 					"لعرض رحلة كاملة لعمل الفريق من فكرة المشروع إلى دراسة السوق وبناء الموقع وإتمام الطلب.",
-					"للجمع بين المحادثة الإرشادية والخرائط التفاعلية والمخططات وبطاقات الفجوات والقائمة التفاعلية.",
+					"للجمع بين المحادثة الإرشادية والخرائط التفاعلية والمخططات وبطاقات الفجوات وقائمة تتيح الطلب باللمس ومحاكاة الطلب الصوتي.",
 				],
 				whenNotToUse: [
 					{

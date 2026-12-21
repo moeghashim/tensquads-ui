@@ -87,13 +87,13 @@ export function researchSnapshot(tick: number, dataset: PathDataset, locale: Loc
 		if (eventsDone(clamped, index) > 0) current = index;
 	});
 
-	const sources: SearchActivitySource[] = copy.sourceLabels.map((label, pill) => {
-		const search = Math.floor(pill / 2);
-		const second = pill % 2 === 1;
+	const sources: SearchActivitySource[] = searches.flatMap((step, search) => {
 		const events = eventsDone(clamped, search);
-		const reading = events >= (second ? 3 : 2);
-		const finished = events >= (second ? 5 : 4);
-		return { id: `source-${pill + 1}`, label, state: finished ? "done" : reading ? "reading" : "queued" };
+		return step.sources[locale].map((label, offset): SearchActivitySource => ({
+			id: `source-${search * 2 + offset + 1}`,
+			label,
+			state: events >= 4 + offset ? "done" : events >= 2 + offset ? "reading" : "queued",
+		}));
 	});
 	const sourceCount = sources.reduce(
 		(total, source, pill) => total + (source.state === "done" ? (SOURCE_READS[pill] ?? 0) : 0),
@@ -113,11 +113,13 @@ export function researchSnapshot(tick: number, dataset: PathDataset, locale: Loc
 		const events = eventsDone(clamped, current);
 		const [first, second] = [sources[current * 2], sources[current * 2 + 1]];
 		if (events >= SEARCH_EVENTS) sceneStatus = copy.searchStatusLines.found(researchFinding(dataset, current, locale));
-		else if (events >= 3 && second) sceneStatus = copy.searchStatusLines.reading(second.label);
-		else if (events >= 2 && first) sceneStatus = copy.searchStatusLines.reading(first.label);
+		else if (second?.state === "reading") sceneStatus = copy.searchStatusLines.reading(second.label);
+		else if (first?.state === "reading") sceneStatus = copy.searchStatusLines.reading(first.label);
+		else if (second?.state === "done") sceneStatus = copy.searchStatusLines.summarizing;
 		else sceneStatus = copy.searchStatusLines.searching(active[locale].query);
 	}
 
+	const sourceLines = searches.map((step) => step.sources[locale].join(locale === "ar" ? " و" : " & "));
 	const shown = Math.max(0, current);
 	const railStatus = done
 		? copy.searchDoneStatus(
@@ -127,7 +129,7 @@ export function researchSnapshot(tick: number, dataset: PathDataset, locale: Loc
 		: copy.searchStatus(
 				formatOnboardingNumber(shown + 1, locale),
 				formatOnboardingNumber(searches.length, locale),
-				searches[shown]?.[locale].source ?? "",
+				sourceLines[shown] ?? "",
 			);
 
 	const feedSteps: ActivityFeedStep[] = searches.map((step, index) => {
@@ -141,7 +143,7 @@ export function researchSnapshot(tick: number, dataset: PathDataset, locale: Loc
 			state,
 			count: share > 0 ? Math.max(1, Math.round(step.count * share)) : undefined,
 			countLabel: localized.unit,
-			detail: localized.source,
+			detail: sourceLines[index],
 		};
 	});
 
