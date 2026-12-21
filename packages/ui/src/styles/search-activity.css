@@ -534,7 +534,7 @@
 	}
 
 	[data-ts-motion-reduced] .ts-search-activity__line[data-from="queued"],
-	[data-ts-motion-reduced] .ts-search-activity__pill[data-from] .ts-search-activity__mark path,
+	[data-ts-motion-reduced] .ts-search-activity__pill[data-state="done"][data-from] .ts-search-activity__mark path,
 	[data-ts-motion-reduced] .ts-search-activity__status-text[data-play],
 	[data-ts-motion-reduced] .ts-search-activity__chip[data-play] {
 		animation: ts-search-activity-fade var(--ts-duration-basic) var(--ts-ease-basic);
@@ -558,7 +558,7 @@
 		}
 
 		.ts-search-activity__line[data-from="queued"],
-		.ts-search-activity__pill[data-from] .ts-search-activity__mark path,
+		.ts-search-activity__pill[data-state="done"][data-from] .ts-search-activity__mark path,
 		.ts-search-activity__status-text[data-play],
 		.ts-search-activity__chip[data-play] {
 			animation: ts-search-activity-fade var(--ts-duration-basic) var(--ts-ease-basic);

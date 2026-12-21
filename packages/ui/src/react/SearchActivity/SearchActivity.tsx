@@ -144,13 +144,14 @@ const searchActivityPrimitive = definePrimitive({
 			for (const finding of options.findings) {
 				if (!known.has(finding.id)) parts.push(options.labels.found(finding.label));
 			}
+			const removed = options.findings.length < known.size;
 			known = new Set(options.findings.map((finding) => finding.id));
 			const finished = previousState !== "done" && options.state === "done";
 			const restarted = previousState === "done" && options.state !== "done";
 			previousState = options.state;
 			if (finished) parts.push(options.labels.done);
 			if (parts.length > 0) context.store.set({ announcement: joinAnnouncement(parts, options.locale) });
-			else if (restarted) context.store.set({ announcement: "" });
+			else if (restarted || removed) context.store.set({ announcement: "" });
 		});
 
 		return {};
@@ -224,7 +225,7 @@ function advance(
 		if (previous === undefined) {
 			changed = true;
 		} else if (previous !== source.state) {
-			from.set(source.id, previous);
+			if (source.state !== "queued") from.set(source.id, previous);
 			changed = true;
 		} else {
 			const played = memory.from.get(source.id);
@@ -245,7 +246,7 @@ function advance(
 	let { queryRun, statusRun } = memory;
 	if (query !== memory.query) {
 		changed = true;
-		if (query) queryRun += 1;
+		queryRun = query ? queryRun + 1 : 0;
 	}
 	if (status !== memory.status) {
 		changed = true;

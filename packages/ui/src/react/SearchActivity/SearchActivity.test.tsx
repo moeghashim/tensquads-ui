@@ -188,6 +188,20 @@ describe("SearchActivity", () => {
 		expect(pill(container, "Menus")).toHaveAttribute("data-from", "queued");
 	});
 
+	it("forgets transitions when a source returns to queued or leaves the list", () => {
+		const { container, rerender } = render(<SearchActivity state="searching" sources={READ} />);
+		rerender(<SearchActivity state="searching" sources={WAITING} />);
+		for (const mark of [pill(container, "Maps"), pill(container, "Menus"), line(container, 0), line(container, 1)]) {
+			expect(mark).not.toHaveAttribute("data-from");
+		}
+		rerender(<SearchActivity state="searching" sources={READING} />);
+		expect(line(container, 0)).toHaveAttribute("data-from", "queued");
+		rerender(<SearchActivity state="searching" sources={[]} />);
+		rerender(<SearchActivity state="searching" sources={READ} />);
+		expect(pill(container, "Maps")).not.toHaveAttribute("data-from");
+		expect(line(container, 0)).not.toHaveAttribute("data-from");
+	});
+
 	it("does not replay sources that arrive already done", () => {
 		const { container, rerender } = render(<SearchActivity state="searching" sources={sources(["done"])} />);
 		expect(pill(container, "Maps")).not.toHaveAttribute("data-from");
@@ -218,6 +232,26 @@ describe("SearchActivity", () => {
 		expect(queries).toHaveLength(1);
 		expect(queries[0]?.textContent).toBe("café reviews, weekday peaks");
 		expect(container.querySelectorAll(".ts-search-activity__caret")).toHaveLength(1);
+	});
+
+	it("cancels the ring and flashes on reset and starts them once on replay", () => {
+		const waiting = <SearchActivity state="searching" sources={WAITING} />;
+		const search = <SearchActivity state="searching" sources={WAITING} query="cafés" />;
+		const { container, rerender } = render(waiting);
+		const rings = () => container.querySelectorAll(".ts-search-activity__ring");
+		const flashes = () => container.querySelectorAll(".ts-search-activity__dot[data-play]");
+		rerender(search);
+		expect(rings()).toHaveLength(1);
+		expect(flashes()).toHaveLength(10);
+		rerender(waiting);
+		expect(rings()).toHaveLength(0);
+		expect(flashes()).toHaveLength(0);
+		rerender(search);
+		expect(rings()).toHaveLength(1);
+		expect(flashes()).toHaveLength(10);
+		const ring = rings()[0];
+		rerender(<SearchActivity state="searching" sources={READING} query="cafés" />);
+		expect(rings()[0]).toBe(ring);
 	});
 
 	it("pops in only findings that arrive after mount", () => {
@@ -271,6 +305,23 @@ describe("SearchActivity", () => {
 			expect(status).toHaveTextContent("Found: 657 reviews. Search done");
 		});
 
+		it("clears the live region on reset so the same finding can be announced again", () => {
+			const waiting = <SearchActivity state="searching" sources={WAITING} />;
+			const found = <SearchActivity state="searching" sources={READ} findings={[CAFES]} />;
+			const { rerender } = render(waiting);
+			const status = screen.getByRole("status");
+			rerender(found);
+			expect(status).toHaveTextContent("Found: 9 cafés");
+			rerender(waiting);
+			expect(status).toBeEmptyDOMElement();
+			rerender(found);
+			expect(status).toHaveTextContent("Found: 9 cafés");
+			rerender(<SearchActivity state="done" sources={ALL_DONE} findings={[CAFES]} />);
+			expect(status).toHaveTextContent("Search done");
+			rerender(found);
+			expect(status).toBeEmptyDOMElement();
+		});
+
 		it("announces in Arabic", () => {
 			const { rerender } = render(<SearchActivity state="searching" sources={READ} locale="ar" />);
 			rerender(
@@ -314,6 +365,10 @@ describe("SearchActivity", () => {
 			expect(visual?.querySelector(".ts-motion-wheels")).not.toBeNull();
 			expect(count?.querySelectorAll("[aria-live]")).toHaveLength(0);
 			expect(count?.querySelector(":scope > .ts-motion-sr-text")).toHaveTextContent("16 sources");
+			rerender(<SearchActivity state="searching" sources={WAITING} sourceCount={0} />);
+			expect(count?.querySelector(":scope > .ts-motion-sr-text")).toHaveTextContent("0 sources");
+			expect(visual?.querySelector(".ts-motion-rolling-text")).toHaveTextContent(/^0$/);
+			expect(visual?.querySelectorAll(".ts-motion-wheel")).toHaveLength(1);
 		});
 
 		it("counts done sources when sourceCount is absent", () => {

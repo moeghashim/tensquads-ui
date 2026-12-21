@@ -122,13 +122,24 @@ test("SearchActivity stops loops and travel under reduced motion", async ({ page
 
 	const demo = page.getByRole("region", { name: "Demo web search", exact: true });
 	const scene = demo.locator('[data-slot="search-activity"]');
-	await demo.getByRole("button", { name: "Next step", exact: true }).click();
+	const next = demo.getByRole("button", { name: "Next step", exact: true });
+	await next.click();
 	const query = scene.locator('[data-slot="search-activity-query"]');
 	await expect(query).toHaveAttribute("data-typing", "");
 	await expect(query).toHaveText("specialty cafés within 3 km");
 	expect(await query.evaluate((el) => el.getAnimations().length)).toBe(0);
 	await expect(scene.locator(".ts-search-activity__ring")).toBeHidden();
 	await expect(scene.locator(".ts-search-activity__caret")).toBeHidden();
+
+	for (let step = 0; step < 4; step++) await next.click();
+	const maps = scene.locator('[data-slot="search-activity-pill"][data-place="0"]');
+	await expect(maps).toHaveAttribute("data-state", "done");
+	const animations = await maps
+		.locator("path")
+		.evaluate((tick) =>
+			tick.getAnimations().map((animation) => animation instanceof CSSAnimation && animation.animationName),
+		);
+	expect(animations).not.toContain("ts-search-activity-draw");
 });
 
 async function checkNarrowFindings(page: Page, label: string) {
