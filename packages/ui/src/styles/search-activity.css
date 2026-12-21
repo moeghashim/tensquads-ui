@@ -12,6 +12,7 @@
 	}
 
 	.ts-search-activity__sheet {
+		container-type: inline-size;
 		background: var(--ts-surface);
 		border: 1px solid var(--ts-border-subtle);
 		border-radius: var(--ts-radius-xl);
@@ -90,11 +91,28 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* Below 280 px the 280 px composition scales down as one piece. */
 	.ts-search-activity__field {
+		--search-activity-angle: atan2(100cqi, 280px);
+		--search-activity-scale: min(1, calc(sin(var(--search-activity-angle)) / cos(var(--search-activity-angle))));
 		position: relative;
-		block-size: clamp(129.5px, 46.25cqi, 166.5px);
+		block-size: calc(clamp(129.5px, 46.25cqi, 166.5px) * var(--search-activity-scale));
 		overflow: hidden;
 		background: var(--ts-surface);
+	}
+
+	.ts-search-activity__stage {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+		inline-size: max(100%, 280px);
+		block-size: max(100%, 129.5px);
+		scale: var(--search-activity-scale);
+		transform-origin: 0 0;
+	}
+
+	.ts-search-activity__stage:dir(rtl) {
+		transform-origin: 100% 0;
 	}
 
 	.ts-search-activity__lines {
@@ -418,7 +436,16 @@
 	@container (max-width: 340px) {
 		.ts-search-activity__pill {
 			gap: var(--ts-space-0-5);
-			padding-inline: var(--ts-space-1) var(--ts-space-1-5);
+			padding-inline: 3px var(--ts-space-1);
+		}
+
+		.ts-search-activity__mark {
+			inline-size: var(--ts-space-2);
+			block-size: var(--ts-space-2);
+		}
+
+		.ts-search-activity__pulse {
+			inset: 1.5px;
 		}
 	}
 

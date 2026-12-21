@@ -201,6 +201,20 @@ export function SearchActivityPreview({ locale, stream }: { locale: Locale; stre
 				))}
 			</section>
 
+			<section
+				aria-label={ar ? "حاويات ضيقة" : "Narrow containers"}
+				style={{ display: "grid", gap: "var(--ts-space-4)" }}
+			>
+				<p style={{ margin: 0, fontWeight: 600 }}>{ar ? "حاويات ضيقة" : "Narrow containers"}</p>
+				<div style={{ display: "flex", flexWrap: "wrap", gap: "var(--ts-space-4)", alignItems: "start" }}>
+					{(["14.5rem", "16.25rem"] as const).map((inlineSize) => (
+						<div key={inlineSize} data-narrow-specimen={inlineSize} style={{ inlineSize }}>
+							<SearchActivity {...midway(copy)} locale={locale} />
+						</div>
+					))}
+				</div>
+			</section>
+
 			<section className="component-list" aria-label={ar ? "عينة OpenUI" : "OpenUI fixture"}>
 				<TensquadsRenderer stream={stream} locale={locale} />
 			</section>

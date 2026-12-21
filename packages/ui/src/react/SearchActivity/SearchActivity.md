@@ -7,7 +7,7 @@
 | `state` | `"searching" \| "done"` | Required. `searching` while the search runs. `done` stops every loop and turns the live dot to the success colour. |
 | `sources` | `readonly SearchActivitySource[]` | Required. Each source has `id`, `label` and `state` (`"queued" \| "reading" \| "done"`). The first eight are drawn in the field. All of them are in the source list for assistive technology. |
 | `query` | `string` | The search that runs now. A new value types in and sends one ring out from the hub. |
-| `sourceCount` | `number` | Sources read so far, shown with `RollingNumber`. Defaults to the number of sources in `done`. |
+| `sourceCount` | `number` | Sources read so far, shown with the rolling digits of `RollingNumber`. Defaults to the number of sources in `done`. |
 | `status` | `string` | One status sentence, for example `"Reading · Reviews"`. Defaults to the state word (`Searching` or `Search done`). |
 | `findings` | `readonly SearchActivityFinding[]` | Findings so far, one chip each (`{ id, label }`). |
 | `locale` | `"en" \| "ar"` | Locale for the built-in words, the plural forms and the digits (`en-US` or `ar-EG-u-nu-arab`). Defaults to `"en"`. |
@@ -64,8 +64,8 @@ Sources that are already `done` when they first appear, on mount or late in an O
 
 - The field is decorative and has `aria-hidden="true"`.
 - The sources are also a visually hidden list named "Sources". Each item names the label and the state in words, for example `Reviews: Reading`.
-- The query has a visually hidden "Search" prefix. The count is read once as text (`9 sources`). The rolling digits sit in an `aria-hidden` wrapper, so the `RollingNumber` region inside it is not exposed.
-- One polite live region (`role="status"`, `aria-live="polite"`, `aria-atomic="true"`) announces a new finding (`Found: 657 reviews`) and the change to `done` (`Search done`). Changes in one update share one announcement. It is silent on mount and for count-only or source-only changes.
+- The query has a visually hidden "Search" prefix. The count is read once, as one visually hidden phrase (`9 sources`). The visible count and its rolling digits are `aria-hidden`, and the digits roll without a live region of their own.
+- The component has exactly one live region in its DOM: one polite live region (`role="status"`, `aria-live="polite"`, `aria-atomic="true"`) announces a new finding (`Found: 657 reviews`) and the change to `done` (`Search done`). Changes in one update share one announcement. It is silent on mount and for count-only or source-only changes.
 - Every colour has a word or an icon beside it: the dot, the pulse and the tick, the status sentence, and the source list.
 
 ## Labels
@@ -84,7 +84,11 @@ Sources that are already `done` when they first appear, on mount or late in an O
 
 ## Layout and the eight-source limit
 
-The field keeps the proportions of the comp (320 by 148, hub at the centre) from an inline size of 280 px to 360 px. Its height follows the container (`46.25cqi`, from 129.5 px to 166.5 px), not the viewport. The eight places are fixed. With more than eight sources the component draws the first eight. The others are still in the source list and in the count.
+The supported range is an inline size of 280 px to 360 px. In this range the field keeps the proportions of the comp (320 by 148, hub at the centre). Its height follows the container (`46.25cqi`, from 129.5 px to 166.5 px), not the viewport. Below 340 px the pills use less padding and a smaller mark, so the comp's labels in English and Arabic do not touch at 280 px.
+
+Below 280 px, for example an OpenUI stream in a chat message on a phone, the field keeps its 280 px composition and scales down as one piece (the scale is `sin(θ) / cos(θ)` with `θ = atan2(100cqi, 280px)`, which is the container width divided by 280 px, capped at 1). Its block size scales with it. The search line, the status line and the findings row keep their normal text sizes. Only the decorative field scales, so its pill text goes below the 12 px minimum of DESIGN.md. This exception applies only below 280 px: the field is `aria-hidden`, and the source list carries the content. Very long source labels can still touch, because the places are fixed and a pill is as wide as its label (at most 42% of the field, then an ellipsis).
+
+The eight places are fixed. With more than eight sources the component draws the first eight. The others are still in the source list and in the count.
 
 ## Right to left
 

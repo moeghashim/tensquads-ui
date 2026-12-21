@@ -19,6 +19,10 @@ test("SearchActivity steps through a host-driven search and announces findings o
 	await next.click();
 	await expect(scene.locator('[data-slot="search-activity-query"]')).toHaveText("specialty cafés within 3 km");
 	await expect(scene.locator('[data-slot="search-activity-query"]')).toHaveAttribute("data-typing", "");
+	const ring = scene.locator(".ts-search-activity__ring");
+	await expect(ring).toHaveCount(1);
+	// The ring waits 0.75 s and then grows for 1.1 s, so it is still pending or running here.
+	expect(await ring.evaluate((el) => el.getAnimations().length)).toBe(1);
 
 	await next.click();
 	await expect(sources.getByRole("listitem").first()).toHaveText("Maps: Reading");
@@ -43,6 +47,27 @@ test("SearchActivity steps through a host-driven search and announces findings o
 	await expect(scene.locator('[data-slot="search-activity-finding"]')).toHaveText(["9 cafés"]);
 	await expect(live).toHaveText("Found: 9 cafés");
 	await expect(scene.locator('[data-slot="search-activity-status"]')).toHaveText("Found · 9 cafés");
+});
+
+const infiniteAnimations = (el: Element) =>
+	el.getAnimations().filter((animation) => animation.effect?.getTiming().iterations === Number.POSITIVE_INFINITY)
+		.length;
+
+test("SearchActivity loops the reading state while it searches", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/SearchActivity");
+	const searching = page
+		.getByRole("region", { name: "Searching", exact: true })
+		.locator('[data-slot="search-activity"]');
+	await expect(searching).toHaveAttribute("data-reading", "");
+	for (const part of [
+		".ts-search-activity__hub",
+		".ts-search-activity__live-dot",
+		".ts-search-activity__packet",
+		'[data-slot="search-activity-pill"][data-state="reading"] .ts-search-activity__pulse',
+	]) {
+		const loops = await searching.locator(part).first().evaluate(infiniteAnimations);
+		expect(loops, part).toBe(1);
+	}
 });
 
 test("SearchActivity done state loops nothing", async ({ page }) => {
@@ -72,6 +97,16 @@ test("SearchActivity stops loops and travel under reduced motion", async ({ page
 	);
 	expect(running).toBe(0);
 	await expect(searching.locator(".ts-search-activity__packet").first()).toBeHidden();
+
+	const demo = page.getByRole("region", { name: "Demo web search", exact: true });
+	const scene = demo.locator('[data-slot="search-activity"]');
+	await demo.getByRole("button", { name: "Next step", exact: true }).click();
+	const query = scene.locator('[data-slot="search-activity-query"]');
+	await expect(query).toHaveAttribute("data-typing", "");
+	await expect(query).toHaveText("specialty cafés within 3 km");
+	expect(await query.evaluate((el) => el.getAnimations().length)).toBe(0);
+	await expect(scene.locator(".ts-search-activity__ring")).toBeHidden();
+	await expect(scene.locator(".ts-search-activity__caret")).toBeHidden();
 });
 
 test("SearchActivity mirrors source places in RTL", async ({ page }) => {
@@ -81,4 +116,40 @@ test("SearchActivity mirrors source places in RTL", async ({ page }) => {
 	const first = await scene.locator('[data-slot="search-activity-pill"][data-place="0"]').boundingBox();
 	if (!field || !first) throw new Error("Field or pill has no box");
 	expect(first.x + first.width / 2).toBeGreaterThan(field.x + field.width / 2);
+});
+
+test("SearchActivity keeps every pill inside the field and apart at narrow and normal widths", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/SearchActivity");
+	const scenes = page.locator('[data-slot="search-activity"]');
+	await expect(page.locator("[data-narrow-specimen]")).toHaveCount(2);
+	const problems = await scenes.evaluateAll((elements) =>
+		elements.flatMap((scene, index) => {
+			const field = scene.querySelector('[data-slot="search-activity-field"]')?.getBoundingClientRect();
+			if (!field) return [`scene ${index} has no field`];
+			const pills = [...scene.querySelectorAll('[data-slot="search-activity-pill"]')].map((pill) =>
+				pill.getBoundingClientRect(),
+			);
+			const out: string[] = [];
+			pills.forEach((box, at) => {
+				if (
+					box.left < field.left - 0.5 ||
+					box.right > field.right + 0.5 ||
+					box.top < field.top - 0.5 ||
+					box.bottom > field.bottom + 0.5
+				)
+					out.push(`scene ${index} (${Math.round(field.width)} px) pill ${at} leaves the field`);
+				pills.slice(at + 1).forEach((other, offset) => {
+					const apart =
+						box.right <= other.left ||
+						other.right <= box.left ||
+						box.bottom <= other.top ||
+						other.bottom <= box.top;
+					if (!apart)
+						out.push(`scene ${index} (${Math.round(field.width)} px) pills ${at} and ${at + offset + 1} touch`);
+				});
+			});
+			return out;
+		}),
+	);
+	expect(problems).toEqual([]);
 });

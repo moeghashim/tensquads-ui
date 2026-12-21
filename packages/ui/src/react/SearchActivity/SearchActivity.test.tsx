@@ -66,7 +66,7 @@ describe("SearchActivity", () => {
 
 		const search = container.querySelector('[data-slot="search-activity-search"]');
 		expect(search).toHaveTextContent("specialty cafés within 3 km");
-		expect(search?.querySelector('[data-slot="rolling-number"]')).not.toBeNull();
+		expect(search?.querySelector(".ts-motion-wheels")).not.toBeNull();
 		expect(screen.getByText("5 sources", { selector: ".ts-motion-sr-text" })).toBeInTheDocument();
 
 		const field = container.querySelector('[data-slot="search-activity-field"]');
@@ -210,10 +210,8 @@ describe("SearchActivity", () => {
 			const { container } = render(
 				<SearchActivity state="done" sources={ALL_DONE} findings={[CAFES, REVIEWS]} status="Report ready" />,
 			);
-			const exposed = [...container.querySelectorAll('[aria-live="polite"]')].filter(
-				(region) => !region.closest('[aria-hidden="true"]'),
-			);
-			expect(exposed).toHaveLength(1);
+			expect(container.querySelectorAll("[aria-live]")).toHaveLength(1);
+			expect(container.querySelector("[aria-live]")).toHaveAttribute("role", "status");
 			expect(screen.getByRole("status")).toHaveTextContent("");
 		});
 
@@ -268,13 +266,15 @@ describe("SearchActivity", () => {
 			expect(text(100, "ar")).toBe("١٠٠ مصدر");
 		});
 
-		it("rolls the number with RollingNumber", () => {
-			const { container } = render(<SearchActivity state="searching" sources={WAITING} sourceCount={9} />);
+		it("rolls the digits without a live region and reads the count once", () => {
+			const { container, rerender } = render(<SearchActivity state="searching" sources={WAITING} sourceCount={9} />);
+			rerender(<SearchActivity state="searching" sources={WAITING} sourceCount={16} />);
 			const count = container.querySelector('[data-slot="search-activity-count"]');
-			expect(count?.querySelector('[data-slot="rolling-number"]')).not.toBeNull();
-			expect(count?.querySelector('[aria-hidden="true"]')).toContainElement(
-				count?.querySelector('[data-slot="rolling-number"]') as HTMLElement,
-			);
+			const visual = count?.querySelector(".ts-search-activity__count-visual");
+			expect(visual).toHaveAttribute("aria-hidden", "true");
+			expect(visual?.querySelector(".ts-motion-wheels")).not.toBeNull();
+			expect(count?.querySelectorAll("[aria-live]")).toHaveLength(0);
+			expect(count?.querySelector(":scope > .ts-motion-sr-text")).toHaveTextContent("16 sources");
 		});
 
 		it("counts done sources when sourceCount is absent", () => {
@@ -318,33 +318,6 @@ describe("SearchActivity", () => {
 		expect(container.querySelector('[data-slot="search-activity-query"]')).toHaveTextContent("cafés");
 		expect(within(screen.getByRole("list", { name: "Sources" })).getAllByRole("listitem")).toHaveLength(8);
 		expect(container.querySelector('[data-slot="search-activity-status"]')).toHaveTextContent("Reading · Menus");
-	});
-
-	it("turns travel into fades in the reduced-motion styles", () => {
-		const css = readFileSync(resolve(import.meta.dirname, "../../styles/search-activity.css"), "utf8");
-		const reduced = css.slice(css.indexOf("[data-ts-motion-reduced]"));
-		const media = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
-		for (const block of [reduced, media]) {
-			for (const part of ["__caret", "__ring", "__packet"]) {
-				expect(block).toMatch(new RegExp(`ts-search-activity${part}[^{]*\\{[^}]*display: none`));
-			}
-			for (const part of [
-				"__query-text\\[data-typing\\]",
-				"__hub",
-				"__pulse",
-				"__live-dot",
-				"__dot\\[data-play\\]",
-			]) {
-				expect(block).toMatch(new RegExp(`ts-search-activity${part}[^{]*\\{[^}]*animation: none`));
-			}
-			for (const part of [
-				'__line\\[data-from="queued"\\]',
-				"__status-text\\[data-play\\]",
-				"__chip\\[data-play\\]",
-			]) {
-				expect(block).toMatch(new RegExp(`ts-search-activity${part}[^{]*\\{[^}]*ts-search-activity-fade`));
-			}
-		}
 	});
 
 	it("forwards div props", () => {

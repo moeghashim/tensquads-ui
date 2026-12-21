@@ -6,7 +6,7 @@ import { type ComponentProps, type CSSProperties, useLayoutEffect, useRef, useSt
 import { ICON_PATHS } from "../../icons/icons.js";
 import type { Locale } from "../../schemas/index.js";
 import { formatRollingValue } from "../internal/motion/format.js";
-import { RollingNumber } from "../RollingNumber/RollingNumber.js";
+import { RollingDigits } from "../internal/motion/RollingDigits.js";
 
 export type SearchActivitySourceState = "queued" | "reading" | "done";
 export type SearchActivityState = "searching" | "done";
@@ -326,13 +326,13 @@ function SourceCount({ count, locale, labels }: { count: number; locale: Locale;
 	return (
 		<span className="ts-search-activity__count" data-slot="search-activity-count">
 			<span className="ts-motion-sr-text">{text}</span>
-			<span aria-hidden="true">
+			<span className="ts-search-activity__count-visual" aria-hidden="true">
 				{at < 0 ? (
 					text
 				) : (
 					<>
 						{text.slice(0, at)}
-						<RollingNumber value={count} locale={locale} />
+						<RollingDigits value={formatted} live="off" />
 						{text.slice(at + formatted.length)}
 					</>
 				)}
@@ -390,102 +390,104 @@ export function SearchActivity({
 				</p>
 
 				<div className="ts-search-activity__field" data-slot="search-activity-field" aria-hidden="true">
-					<svg className="ts-search-activity__lines" aria-hidden="true" focusable="false">
-						{memory.queryRun > 0 ? (
-							<circle
-								key={memory.queryRun}
-								className="ts-search-activity__ring"
-								data-play=""
-								cx={hubX}
-								cy={hubY}
-								r="17"
-							/>
-						) : null}
-						{drawn.map((source, index) => {
-							const place = PLACES[index] ?? PLACES[0];
-							const x2 = percent(place?.[0] ?? FIELD.hubX, FIELD.width);
-							const y2 = percent(place?.[1] ?? FIELD.hubY, FIELD.height);
-							const from = memory.from.get(source.id);
+					<div className="ts-search-activity__stage">
+						<svg className="ts-search-activity__lines" aria-hidden="true" focusable="false">
+							{memory.queryRun > 0 ? (
+								<circle
+									key={memory.queryRun}
+									className="ts-search-activity__ring"
+									data-play=""
+									cx={hubX}
+									cy={hubY}
+									r="17"
+								/>
+							) : null}
+							{drawn.map((source, index) => {
+								const place = PLACES[index] ?? PLACES[0];
+								const x2 = percent(place?.[0] ?? FIELD.hubX, FIELD.width);
+								const y2 = percent(place?.[1] ?? FIELD.hubY, FIELD.height);
+								const from = memory.from.get(source.id);
+								return (
+									<g key={source.id} data-state={source.state}>
+										<line
+											className="ts-search-activity__line"
+											data-state={source.state}
+											data-from={from}
+											x1={hubX}
+											y1={hubY}
+											x2={x2}
+											y2={y2}
+											pathLength={1}
+										/>
+										{source.state === "reading"
+											? (["first", "second"] as const).map((order) => (
+													<line
+														key={order}
+														className="ts-search-activity__packet"
+														data-order={order}
+														x1={hubX}
+														y1={hubY}
+														x2={x2}
+														y2={y2}
+														pathLength={1}
+													/>
+												))
+											: null}
+									</g>
+								);
+							})}
+						</svg>
+						{DOTS.map(([x, y]) => {
+							const distance = Math.hypot(x - FIELD.hubX, y - FIELD.hubY) / FIELD.ringReach;
 							return (
-								<g key={source.id} data-state={source.state}>
-									<line
-										className="ts-search-activity__line"
-										data-state={source.state}
-										data-from={from}
-										x1={hubX}
-										y1={hubY}
-										x2={x2}
-										y2={y2}
-										pathLength={1}
-									/>
-									{source.state === "reading"
-										? (["first", "second"] as const).map((order) => (
-												<line
-													key={order}
-													className="ts-search-activity__packet"
-													data-order={order}
-													x1={hubX}
-													y1={hubY}
-													x2={x2}
-													y2={y2}
-													pathLength={1}
-												/>
-											))
-										: null}
-								</g>
+								<span
+									key={`${memory.queryRun}-${x}-${y}`}
+									className="ts-search-activity__dot"
+									data-play={memory.queryRun > 0 ? "" : undefined}
+									style={
+										{
+											"--search-activity-x": percent(x, FIELD.width),
+											"--search-activity-y": percent(y, FIELD.height),
+											"--search-activity-reach": distance.toFixed(3),
+										} as CSSProperties
+									}
+								/>
 							);
 						})}
-					</svg>
-					{DOTS.map(([x, y]) => {
-						const distance = Math.hypot(x - FIELD.hubX, y - FIELD.hubY) / FIELD.ringReach;
-						return (
-							<span
-								key={`${memory.queryRun}-${x}-${y}`}
-								className="ts-search-activity__dot"
-								data-play={memory.queryRun > 0 ? "" : undefined}
-								style={
-									{
-										"--search-activity-x": percent(x, FIELD.width),
-										"--search-activity-y": percent(y, FIELD.height),
-										"--search-activity-reach": distance.toFixed(3),
-									} as CSSProperties
-								}
-							/>
-						);
-					})}
-					<span className="ts-search-activity__hub" data-slot="search-activity-hub">
-						<SearchIcon />
-					</span>
-					{drawn.map((source, index) => {
-						const from = memory.from.get(source.id);
-						return (
-							<span
-								key={source.id}
-								className="ts-search-activity__pill"
-								data-slot="search-activity-pill"
-								data-place={index}
-								data-state={source.state}
-								data-from={from}
-							>
-								<span className="ts-search-activity__mark">
-									<span className="ts-search-activity__pulse" />
-									<svg
-										viewBox="0 0 16 16"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="2.2"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										aria-hidden="true"
-										focusable="false"
-									>
-										<path d={ICON_PATHS.check} pathLength={1} />
-									</svg>
+						<span className="ts-search-activity__hub" data-slot="search-activity-hub">
+							<SearchIcon />
+						</span>
+						{drawn.map((source, index) => {
+							const from = memory.from.get(source.id);
+							return (
+								<span
+									key={source.id}
+									className="ts-search-activity__pill"
+									data-slot="search-activity-pill"
+									data-place={index}
+									data-state={source.state}
+									data-from={from}
+								>
+									<span className="ts-search-activity__mark">
+										<span className="ts-search-activity__pulse" />
+										<svg
+											viewBox="0 0 16 16"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="2.2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											aria-hidden="true"
+											focusable="false"
+										>
+											<path d={ICON_PATHS.check} pathLength={1} />
+										</svg>
+									</span>
+									<span className="ts-search-activity__pill-label">{source.label}</span>
 								</span>
-								<span className="ts-search-activity__pill-label">{source.label}</span>
-							</span>
-						);
-					})}
+							);
+						})}
+					</div>
 				</div>
 
 				<p className="ts-search-activity__status" data-slot="search-activity-status">
