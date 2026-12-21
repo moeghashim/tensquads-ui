@@ -1,0 +1,32 @@
+[
+  {
+    "action": "mount",
+    "announcement": "",
+    "percent": "25",
+    "loops": [
+      "ts-sm-running",
+      "ts-build-status-slide"
+    ]
+  },
+  {
+    "action": "finish",
+    "announcement": "Market is done",
+    "percent": "100",
+    "loops": []
+  },
+  {
+    "action": "reset",
+    "announcement": "",
+    "percent": "25",
+    "loops": [
+      "ts-sm-running",
+      "ts-build-status-slide"
+    ]
+  },
+  {
+    "action": "finish",
+    "announcement": "Market is done",
+    "percent": "100",
+    "loops": []
+  }
+]

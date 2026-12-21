@@ -1,0 +1,114 @@
+[
+  {
+    "stages": [
+      {
+        "id": "a",
+        "label": "Market",
+        "state": "done"
+      },
+      {
+        "id": "b",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": 1,
+    "accepted": true
+  },
+  {
+    "stages": [
+      {
+        "id": "a",
+        "label": "Market",
+        "state": "done"
+      },
+      {
+        "id": "a",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": 1,
+    "accepted": false,
+    "issues": [
+      {
+        "code": "custom",
+        "path": [
+          "stages"
+        ],
+        "message": "Stage IDs must be unique"
+      }
+    ]
+  },
+  {
+    "stages": [
+      {
+        "id": "a",
+        "label": "Market",
+        "state": "running"
+      },
+      {
+        "id": "b",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": 1,
+    "accepted": false,
+    "issues": [
+      {
+        "code": "custom",
+        "path": [
+          "stages"
+        ],
+        "message": "At most one stage can be running"
+      }
+    ]
+  },
+  {
+    "stages": [
+      {
+        "id": "b",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": 1.1,
+    "accepted": false,
+    "issues": [
+      {
+        "origin": "number",
+        "code": "too_big",
+        "maximum": 1,
+        "inclusive": true,
+        "path": [
+          "progress"
+        ],
+        "message": "Too big: expected number to be <=1"
+      }
+    ]
+  },
+  {
+    "stages": [
+      {
+        "id": "b",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": -0.1,
+    "accepted": false,
+    "issues": [
+      {
+        "origin": "number",
+        "code": "too_small",
+        "minimum": 0,
+        "inclusive": true,
+        "path": [
+          "progress"
+        ],
+        "message": "Too small: expected number to be >=0"
+      }
+    ]
+  }
+]

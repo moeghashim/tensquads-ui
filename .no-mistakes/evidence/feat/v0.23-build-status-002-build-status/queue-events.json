@@ -1,0 +1,22 @@
+[
+  {
+    "state": "queued",
+    "announcement": "",
+    "value": "0"
+  },
+  {
+    "state": "running",
+    "announcement": "Now: Market",
+    "value": null
+  },
+  {
+    "state": "queued",
+    "announcement": "",
+    "value": "0"
+  },
+  {
+    "state": "running",
+    "announcement": "Now: Market",
+    "value": null
+  }
+]

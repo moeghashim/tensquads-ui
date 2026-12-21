@@ -1,0 +1,114 @@
+{
+  "validation": [
+    {
+      "stages": [
+        {
+          "id": "w",
+          "label": "Website",
+          "state": "done"
+        },
+        {
+          "id": "m",
+          "label": "Market",
+          "state": "running"
+        }
+      ],
+      "progress": 1,
+      "result": "accepted"
+    },
+    {
+      "stages": [
+        {
+          "id": "m",
+          "label": "Website",
+          "state": "done"
+        },
+        {
+          "id": "m",
+          "label": "Market",
+          "state": "running"
+        }
+      ],
+      "progress": 1,
+      "result": [
+        "Stage IDs must be unique"
+      ]
+    },
+    {
+      "stages": [
+        {
+          "id": "w",
+          "label": "Website",
+          "state": "running"
+        },
+        {
+          "id": "m",
+          "label": "Market",
+          "state": "running"
+        }
+      ],
+      "progress": 1,
+      "result": [
+        "At most one stage can be running"
+      ]
+    },
+    {
+      "stages": [
+        {
+          "id": "w",
+          "label": "Website",
+          "state": "done"
+        },
+        {
+          "id": "m",
+          "label": "Market",
+          "state": "running"
+        }
+      ],
+      "progress": 1.01,
+      "result": [
+        "Too big: expected number to be <=1"
+      ]
+    },
+    {
+      "stages": [
+        {
+          "id": "w",
+          "label": "Website",
+          "state": "done"
+        },
+        {
+          "id": "m",
+          "label": "Market",
+          "state": "running"
+        }
+      ],
+      "progress": -0.1,
+      "result": [
+        "Too small: expected number to be >=0"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "state": "queued",
+      "announcement": "",
+      "value": "0"
+    },
+    {
+      "state": "running",
+      "announcement": "Now: Market",
+      "value": null
+    },
+    {
+      "state": "queued",
+      "announcement": "",
+      "value": "0"
+    },
+    {
+      "state": "running",
+      "announcement": "Now: Market",
+      "value": null
+    }
+  ]
+}

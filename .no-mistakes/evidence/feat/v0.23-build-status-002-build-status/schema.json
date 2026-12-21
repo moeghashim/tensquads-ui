@@ -1,0 +1,124 @@
+[
+  {
+    "stages": [
+      {
+        "id": "market",
+        "label": "Market",
+        "state": "done"
+      },
+      {
+        "id": "web",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": 1,
+    "accepted": true
+  },
+  {
+    "stages": [
+      {
+        "id": "market",
+        "label": "Market",
+        "state": "done"
+      },
+      {
+        "id": "market",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": 1,
+    "accepted": false,
+    "errors": [
+      {
+        "code": "custom",
+        "path": [
+          "stages"
+        ],
+        "message": "Stage IDs must be unique"
+      }
+    ]
+  },
+  {
+    "stages": [
+      {
+        "id": "market",
+        "label": "Market",
+        "state": "running"
+      },
+      {
+        "id": "web",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": 1,
+    "accepted": false,
+    "errors": [
+      {
+        "code": "custom",
+        "path": [
+          "stages"
+        ],
+        "message": "At most one stage can be running"
+      }
+    ]
+  },
+  {
+    "stages": [
+      {
+        "id": "market",
+        "label": "Market",
+        "state": "done"
+      },
+      {
+        "id": "web",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": 1.1,
+    "accepted": false,
+    "errors": [
+      {
+        "origin": "number",
+        "code": "too_big",
+        "maximum": 1,
+        "inclusive": true,
+        "path": [
+          "progress"
+        ],
+        "message": "Too big: expected number to be <=1"
+      }
+    ]
+  },
+  {
+    "stages": [
+      {
+        "id": "market",
+        "label": "Market",
+        "state": "done"
+      },
+      {
+        "id": "web",
+        "label": "Website",
+        "state": "running"
+      }
+    ],
+    "progress": -0.1,
+    "accepted": false,
+    "errors": [
+      {
+        "origin": "number",
+        "code": "too_small",
+        "minimum": 0,
+        "inclusive": true,
+        "path": [
+          "progress"
+        ],
+        "message": "Too small: expected number to be >=0"
+      }
+    ]
+  }
+]
