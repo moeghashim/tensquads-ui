@@ -1,0 +1,71 @@
+/llms.txt HTTP 200 text/plain; charset=utf-8
+- [Design guide](https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide.md): Read this before you build a screen
+- [Setup and API](https://tensquads-ui-preview.moe-678.workers.dev/get-started.md): Install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens
+/llms-full.txt HTTP 200 text/plain; charset=utf-8
+- The built site: `apps/preview/src/routes/*.tsx`, `apps/preview/src/styles.css` and `apps/preview/src/styles/*.css`. Live at https://tensquads-ui-preview.moe-678.workers.dev.
+2. **Pick the closest page layout and its reference screen.** Use the table in section 4. Open the reference screen file and the live page side by side. Copy the page layout and its styles from `templates/` or the [Templates preview](https://tensquad
+/foundations/guide.md HTTP 200 text/markdown; charset=utf-8
+- The built site: `apps/preview/src/routes/*.tsx`, `apps/preview/src/styles.css` and `apps/preview/src/styles/*.css`. Live at https://tensquads-ui-preview.moe-678.workers.dev.
+2. **Pick the closest page layout and its reference screen.** Use the table in section 4. Open the reference screen file and the live page side by side. Copy the page layout and its styles from `templates/` or the [Templates preview](https://tensquad
+/components/Squadmate.md HTTP 200 text/markdown; charset=utf-8
+Animate only the active or focused squadmate in a list. Try the [interactive 3D stage](https://tensquads-ui-preview.moe-678.workers.dev/foundations/mascots/motion) to compare actions and states.
+/reference/pages
+https://tensquads-website.mohanadgh.workers.dev/
+https://tensquads-website-ar.mohanadgh.workers.dev/
+/foundations/guide
+/design/screens/Main.dc.html
+/templates
+/design/screens/Main.dc.html
+/dashboards/home
+/dashboards/admin
+/templates/app-shell
+/design/screens/SignIn.dc.html
+/templates/onboarding
+/design/screens/Main.dc.html
+/design/screens/Main.dc.html
+/dashboards/home
+/design/screens/Main.dc.html
+/design/screens/Accounts.dc.html
+/dashboards/home
+/dashboards/admin
+/templates/dashboard
+/design/screens/Accounts.dc.html
+/design/screens/Agents.dc.html
+/dashboards/admin
+/workflows
+/templates/list
+/templates/products
+/components/RecordTable#props
+/design/screens/AgentDetail.dc.html
+/design/screens/AgentImages.dc.html
+/dashboards/admin?view=images
+/templates/list-detail
+/templates/app-shell#detail-pages
+/design/screens/Rules.dc.html
+/design/screens/SignIn.dc.html
+/components/Form
+/components/Field
+/components/Switch
+/templates/settings
+/design/screens/SignIn.dc.html
+/templates/onboarding
+/design/screens/Chat.dc.html
+/templates/chat
+/chat
+/nodes
+/nodes
+/workflows
+/templates/team-board
+/components/StatTile
+/components/BarChart
+/components/Bars
+/components/Distribution
+/components/ScatterPlot
+/components/StatTile
+/foundations/motion
+/design/screens/AgentDetail.dc.html
+/foundations/mascots/motion
+/components/StatTile
+/dashboards/home?locale=ar
+/foundations/colour
+First link opened http://127.0.0.1:52914/design/screens/Main.dc
