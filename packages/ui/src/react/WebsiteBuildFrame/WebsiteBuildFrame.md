@@ -70,6 +70,8 @@ The host supplies each section's build state. Changing `status` updates the over
 | `building` | Dashed, info colour, info surface | The tag and the "Building" label. The placeholders pulse. The title resolves first, then the body, then the content block appears from the top down (see "Motion"). |
 | `done` | Normal | The full content, with no placeholders. |
 
+The "Building" label sits beside the tag when the section head is at least `22rem` wide, as in the comp. In a narrower section the label would need a row of its own, so it moves out of the flow onto the top border of the section at the inline end, on an opaque surface. The tag row then wraps as it does in the other states, and the word stays whole. The label keeps its place in the DOM and in the trigger's accessible name.
+
 The content (`body` and `children`) of a section that is not `done` is inert: it cannot take focus, assistive technology does not read it, and pointer events do not reach it. The section trigger stays outside that content, so the "why" note opens in every state.
 
 ### Keep the frame size stable
@@ -87,6 +89,13 @@ With `followBuild`, the frame scrolls its nearest scroll container (or the page)
 - It does not scroll on mount, even for a section that is already `building`.
 - It scrolls smoothly, and instantly under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]`.
 - If more than one section changes to `building` at once, it follows the first in order.
+
+## Changed in v0.23
+
+- Before v0.23, a `queued` section did not render its `body` and `children`. Now the frame renders them in every state, keeps them invisible and inert until the section is `done`, and draws placeholders over them. This keeps the frame size stable during the build.
+- Host content now mounts while its section is `queued`, so data loading and effects in it start earlier than before.
+- A test that checked that queued content is absent must now check that it is hidden or inert (for example `toBeHidden()` or the `inert` attribute on `[data-slot="website-build-frame-section-content"]`), not that the text is missing from the DOM.
+- New prop `followBuild` and the build reveal (see "Section states", "Follow the build" and "Motion").
 
 ## Section labels (`stepLabel`, `title`, and `tag`)
 
@@ -169,6 +178,6 @@ The build reveal follows the approved comp (PLAN.md D70, "Work view") and the "C
 | 1.25 s | The body placeholder fades out and the body rises in. | `--ts-duration-enter`, `--ts-ease-enter` |
 | 1.45 s | The content block appears from the top down. Its placeholder fades out at the end. | 1.2 s, `--ts-ease-move` |
 
-Only the loading state loops: building placeholders and the building dot pulse; queued placeholders stay still. Sections that are `done` on mount show their final state with no animation, and a section that goes straight to `done` shows its content at once. Changing `selectedSectionId`, the device or the frame language does not replay the reveal. Frame width eases with `--ts-duration-enter` and `--ts-ease-move`, and "why" notes enter with `--ts-duration-enter` and `--ts-ease-enter`.
+A section that is `building` on mount plays the reveal once. Only the loading state loops: building placeholders and the building dot pulse; queued placeholders stay still. Sections that are `done` on mount never animate and show their final state, and a section that goes straight to `done` shows its content at once. Changing `selectedSectionId`, the device or the frame language does not replay the reveal. Frame width eases with `--ts-duration-enter` and `--ts-ease-move`, and "why" notes enter with `--ts-duration-enter` and `--ts-ease-enter`.
 
 Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no top-down reveal, no rise and no pulse. When a section starts building, its placeholders hide and its title, body and content fade in as one block (`--ts-duration-enter`). `followBuild` scrolls instantly. Every state stays readable from its outline, its label and its accessible name.

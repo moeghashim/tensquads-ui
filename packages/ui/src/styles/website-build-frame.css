@@ -236,8 +236,9 @@
 	}
 
 	.ts-wbf__section {
+		--wbf-section-padding: var(--ts-space-5);
 		position: relative;
-		padding: var(--ts-space-5);
+		padding: var(--wbf-section-padding);
 		border-radius: var(--ts-radius-xl);
 		background: var(--ts-canvas);
 		border: 1px solid var(--ts-border-subtle);
@@ -281,10 +282,13 @@
 		outline: 2px solid var(--ts-purple-50);
 	}
 
+	/* The head holds only the tag and the title; its width places the "Building" label (see below). */
 	.ts-wbf__section-head {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		min-inline-size: 0;
+		container: wbf-section-head / inline-size;
 	}
 
 	.ts-wbf__section-trigger {
@@ -349,12 +353,21 @@
 		color: var(--ts-info-surface-text);
 	}
 
-	.ts-wbf__building-pill--reserved {
-		visibility: hidden;
-	}
-
-	.ts-wbf__building-pill--reserved .ts-wbf__building-dot {
-		animation: none;
+	/*
+	 * In a narrow section the label cannot sit beside the tag without a new row, so it sits on the
+	 * top border at the inline end. The tag row then wraps as it does in the other states.
+	 */
+	@container wbf-section-head (inline-size < 22rem) {
+		.ts-wbf__building-pill {
+			position: absolute;
+			inset-block-start: calc(-1 * var(--wbf-section-padding) - 1px);
+			inset-inline-end: 0;
+			translate: 0 -50%;
+			padding-inline: var(--ts-space-2);
+			border-radius: var(--ts-radius-full);
+			background: var(--ts-surface);
+			white-space: nowrap;
+		}
 	}
 
 	.ts-wbf__building-dot {
@@ -552,7 +565,7 @@
 		}
 
 		.ts-wbf__section {
-			padding: var(--ts-space-4);
+			--wbf-section-padding: var(--ts-space-4);
 		}
 	}
 

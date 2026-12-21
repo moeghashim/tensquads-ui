@@ -550,16 +550,7 @@ export function WebsiteBuildFrame({
 																		<span className="ts-wbf__building-dot" aria-hidden="true" />
 																		{frameLabels.sectionStateBuilding}
 																	</span>
-																) : (
-																	// Keeps the label's space so the tag row wraps the same way in every state.
-																	<span
-																		className="ts-wbf__building-pill ts-wbf__building-pill--reserved"
-																		aria-hidden="true"
-																	>
-																		<span className="ts-wbf__building-dot" />
-																		{frameLabels.sectionStateBuilding}
-																	</span>
-																)}
+																) : null}
 															</span>
 															{section.state === "queued" ? (
 																<span className="ts-motion-sr-text">

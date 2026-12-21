@@ -136,3 +136,54 @@ test("WebsiteBuildFrame reduced motion fades a building section in as one block"
 	expect(animationNames.length).toBeGreaterThan(0);
 	expect(new Set(animationNames)).toEqual(new Set(["ts-wbf-fade"]));
 });
+
+test("WebsiteBuildFrame runs the build reveal on a section that starts building", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/WebsiteBuildFrame");
+	const hero = page.locator('[data-slot="website-build-frame"]').first().locator('[data-section-id="hero"]');
+	await expect(hero).toHaveAttribute("data-state", "done");
+	await page.getByRole("button", { name: "Play", exact: true }).click();
+	await expect(hero).toHaveAttribute("data-state", "building");
+	const animationNames = await hero.evaluate((element) =>
+		element.getAnimations({ subtree: true }).map((animation) => (animation as CSSAnimation).animationName),
+	);
+	expect(animationNames).toEqual(expect.arrayContaining(["ts-wbf-rise", "ts-wbf-wipe", "ts-wbf-out"]));
+	expect(animationNames).not.toContain("ts-wbf-fade");
+});
+
+test("WebsiteBuildFrame sections keep their block size as they go from queued to building to done", async ({
+	page,
+}) => {
+	for (const width of [1440, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/WebsiteBuildFrame");
+		const frame = page.locator('[data-slot="website-build-frame"]').first();
+		const sizes = () =>
+			frame
+				.locator('[data-slot="website-build-frame-section"]')
+				.evaluateAll((sections) =>
+					Object.fromEntries(
+						sections.map((section) => [
+							`${(section as HTMLElement).dataset.sectionId}:${(section as HTMLElement).dataset.state}`,
+							Math.round(section.getBoundingClientRect().height),
+						]),
+					),
+				);
+		// Mid-build: hero and story done, menu building, location queued.
+		await expect(frame.locator('[data-section-id="location"]')).toHaveAttribute("data-state", "queued");
+		const midBuild = await sizes();
+		await page.getByRole("radio", { name: "Ready", exact: true }).click();
+		await expect(frame).toHaveAttribute("data-status", "ready");
+		const ready = await sizes();
+		// Play step one: hero building, the others queued.
+		await page.getByRole("button", { name: "Play", exact: true }).click();
+		await expect(frame.locator('[data-section-id="hero"]')).toHaveAttribute("data-state", "building");
+		const firstStep = await sizes();
+		await page.getByRole("button", { name: "Stop", exact: true }).click();
+
+		const doneSize = (id: string) => ready[`${id}:done`];
+		for (const [key, size] of Object.entries({ ...midBuild, ...firstStep })) {
+			const id = key.split(":")[0] ?? "";
+			expect(size, `${key} at ${width}px`).toBe(doneSize(id));
+		}
+	}
+});

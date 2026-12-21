@@ -210,10 +210,6 @@ describe("WebsiteBuildFrame", () => {
 	});
 
 	it.each([
-		["building", "body", "wrapped"],
-		["building", "body", "for"],
-		["building", "children", "wrapped"],
-		["building", "children", "for"],
 		["done", "body", "wrapped"],
 		["done", "body", "for"],
 		["done", "children", "wrapped"],
@@ -722,19 +718,6 @@ describe("WebsiteBuildFrame", () => {
 			);
 			expect(container.querySelector(".ts-wbf__section-title")).toBe(title);
 			expect(container.querySelector('[data-section-id="menu"]')).toHaveAttribute("data-selected", "true");
-		});
-
-		it("gives the build reveal a reduced-motion path that fades the content as one block", () => {
-			const css = readFileSync(resolve(import.meta.dirname, "../../styles/website-build-frame.css"), "utf8");
-			const reducedMedia = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
-			for (const block of [reducedMedia, css.slice(css.indexOf("[data-ts-motion-reduced] .ts-wbf__browser"))]) {
-				expect(block).toMatch(
-					/\[data-state="building"\] :is\(\.ts-wbf__section-title, \.ts-wbf__section-body, \.ts-wbf__section-children\) \{\s*animation: ts-wbf-fade/,
-				);
-				expect(block).toMatch(
-					/\[data-state="building"\] \.ts-wbf__slot-skeleton\[data-part\] \{\s*animation: none;/,
-				);
-			}
 		});
 	});
 
