@@ -321,6 +321,24 @@ describe("BuildStatus", () => {
 		expect(live).not.toHaveTextContent("Market is done");
 	});
 
+	it("announces a running stage again after it returns to the queue", () => {
+		const waiting = at(1).map((stage) =>
+			stage.state === "running" ? { ...stage, state: "queued" as const } : stage,
+		);
+		const queued = <BuildStatus heading="Build status" stages={waiting} title="Waiting" />;
+		const running = <BuildStatus heading="Build status" stages={at(1)} title="Searching" />;
+		const { rerender } = render(queued);
+		const live = screen.getByRole("status");
+		expect(live).toBeEmptyDOMElement();
+
+		rerender(running);
+		expect(live).toHaveTextContent("Now: Market");
+		rerender(queued);
+		expect(live).toBeEmptyDOMElement();
+		rerender(running);
+		expect(live).toHaveTextContent("Now: Market");
+	});
+
 	it("announces a complete stage again only after it went back to work", () => {
 		const { rerender } = render(
 			<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={0.5} />,
@@ -381,6 +399,18 @@ describe("BuildStatus", () => {
 		expect(screen.getByText("Section 2 of 4")).toBeInTheDocument();
 		expect(screen.getByRole("progressbar", { name: "Building" })).toHaveAttribute("aria-valuenow", "50");
 		expect(slot(container, "build-status-row")).toHaveLength(4);
+	});
+
+	it("rejects a running OpenUI stage sharing a completed stage's ID", () => {
+		const result = buildStatusPropsSchema.safeParse({
+			heading: "Build status",
+			title: "Building",
+			stages: [
+				{ id: "market", label: "Market", state: "done" },
+				{ id: "market", label: "Website", state: "running" },
+			],
+		});
+		expect(result.success).toBe(false);
 	});
 
 	it("allows at most one running OpenUI stage even at full progress", () => {

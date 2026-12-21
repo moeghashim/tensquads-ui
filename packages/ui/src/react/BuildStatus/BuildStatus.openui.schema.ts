@@ -14,6 +14,9 @@ export const buildStatusPropsSchema = z.object({
 	stages: z
 		.array(stageSchema)
 		.min(1)
+		.refine((stages) => new Set(stages.map((stage) => stage.id)).size === stages.length, {
+			message: "Stage IDs must be unique",
+		})
 		.refine((stages) => stages.filter((stage) => stage.state === "running").length <= 1, {
 			message: "At most one stage can be running",
 		})

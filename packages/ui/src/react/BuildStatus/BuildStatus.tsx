@@ -139,10 +139,11 @@ function buildAnnouncement(
 		if (!previous.has(stage.id)) continue;
 		parts.push(fill(labels.stageDone, { label: stage.label }));
 	}
-	for (const stage of stages) {
-		const before = previous.get(stage.id);
-		if (before !== undefined && before !== "running" && stage.state === "running") {
-			parts.push(fill(labels.stageRunning, { label: stage.label }));
+	const running = stages.find((stage) => stage.state === "running");
+	for (const [id, state] of previous) {
+		if (state === "running" && id !== running?.id) reset = true;
+		if (running && id === running.id && state !== "running") {
+			parts.push(fill(labels.stageRunning, { label: running.label }));
 		}
 	}
 	if (!reset && parts.length === 0) return undefined;
