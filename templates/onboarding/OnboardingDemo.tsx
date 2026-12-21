@@ -104,6 +104,7 @@ export function OnboardingDemo({
 
 	const [stage, setStage] = useState<OnboardingStageId>(initialStage);
 	const [path, setPath] = useState<MenuKind>(initialPath);
+	const [draft, setDraft] = useState("");
 	const [interviewState, setInterviewState] = useState<InterviewState>(initialInterviewState);
 	// A stage opened by URL shows the earlier stages as finished, so they never replay.
 	const [researchPhase, setResearchPhase] = useState<ResearchPhase>(
@@ -213,6 +214,7 @@ export function OnboardingDemo({
 		scrollTop();
 		setPath("burgers");
 		setInterviewState(INITIAL_INTERVIEW_STATE);
+		setDraft("");
 		setAppliedGapIds(getDefaultAppliedGapIds("burgers"));
 		setResearchTick(0);
 		setResearchPhase("live");
@@ -499,6 +501,8 @@ export function OnboardingDemo({
 									locale={locale}
 									state={interviewState}
 									onStateChange={setInterviewState}
+									draft={draft}
+									onDraftChange={setDraft}
 									onStartResearch={handleStartResearch}
 								/>
 							</div>
@@ -581,6 +585,8 @@ export function OnboardingDemo({
 							stage={stage}
 							state={interviewState}
 							onStateChange={setInterviewState}
+							draft={draft}
+							onDraftChange={setDraft}
 							open={conversationOpen}
 							onOpenChange={setConversationOpen}
 							nextLabel={nextStage?.[locale].label}

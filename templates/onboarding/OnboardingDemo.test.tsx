@@ -76,14 +76,35 @@ describe("OnboardingDemo", () => {
 		expect(screen.getAllByRole("textbox", { name: /Petra/ })).toEqual([chat]);
 		fireEvent.click(screen.getByRole("button", { name: "Phone" }));
 		expect(container.querySelector('[data-phone="true"]')).toBeTruthy();
+		fireEvent.change(chat, { target: { value: "Keep the menu short" } });
 		fireEvent.click(screen.getByRole("button", { name: "Full page" }));
 		expect(chat).not.toBeVisible();
 		fireEvent.click(screen.getByRole("button", { name: "Ask Petra" }));
 		expect(chat).toHaveFocus();
+		expect(chat).toHaveValue("Keep the menu short");
 		fireEvent.click(within(nav).getByRole("button", { name: "Launch" }));
 		expect(screen.getByText("Order confirmed")).toBeVisible();
 		expect(screen.getByRole("textbox", { name: "Ask Petra" })).toBe(chat);
 	});
+
+	test("Petra shares one unsent draft across Market and Idea until Start over", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		const nav = within(screen.getByRole("navigation"));
+		const bar = () => screen.getByRole("textbox", { name: "Ask Petra" });
+		const idea = () => screen.getByRole("textbox", { name: "Message Petra" });
+		fireEvent.change(bar(), { target: { value: "A café" } });
+		fireEvent.click(nav.getByRole("button", { name: "Idea" }));
+		expect(idea()).toHaveValue("A café");
+		fireEvent.change(idea(), { target: { value: "A café near the park" } });
+		fireEvent.click(nav.getByRole("button", { name: "Market" }));
+		expect(bar()).toHaveValue("A café near the park");
+		fireEvent.click(nav.getByRole("button", { name: "Launch" }));
+		fireEvent.click(screen.getByRole("button", { name: "Publish store with Petra" }));
+		expect(bar()).toHaveValue("A café near the park");
+		fireEvent.click(screen.getByRole("button", { name: "Start over" }));
+		expect(idea()).toHaveValue("");
+	});
+
 	test.each(["market", "website"] as const)("hydrates %s before applying reduced motion", async (stage) => {
 		stubBrowser(false);
 		const ui = <OnboardingDemo initialStage={stage} />;
@@ -154,6 +175,7 @@ describe("OnboardingDemo", () => {
 		fireEvent.change(composer, { target: { value: "Syrian restaurant" } });
 		fireEvent.submit(composer.closest("form") as HTMLFormElement);
 
+		expect(composer).toHaveValue("");
 		expect(screen.getByText(/three complete sample menus/i)).toBeTruthy();
 
 		fireEvent.click(screen.getByRole("button", { name: /^Burgers/ }));
@@ -185,6 +207,7 @@ describe("OnboardingDemo", () => {
 			expect(composer.getAttribute("placeholder")).toBe(bar.inputLabel);
 			fireEvent.change(composer, { target: { value: "Please keep the menu simple" } });
 			fireEvent.submit(composer.closest("form")!);
+			expect(composer).toHaveValue("");
 			const thread = screen.getByRole("log", { name: bar.logLabel });
 			expect(within(thread).getByText("Please keep the menu simple")).toBeTruthy();
 			expect(within(thread).getByText(reply)).toBeTruthy();

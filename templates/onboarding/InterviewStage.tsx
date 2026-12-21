@@ -3,7 +3,7 @@
 import { Icon } from "@tensquads/ui/icons";
 import { Button, Input, Squadmate } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef } from "react";
 import type { MenuKind } from "./data/menus";
 import {
 	COMMON_COPY,
@@ -311,6 +311,8 @@ export function InterviewLog({
 }
 
 export interface InterviewStageProps {
+	readonly draft: string;
+	readonly onDraftChange: (value: string) => void;
 	readonly locale: Locale;
 	readonly state: InterviewState;
 	readonly onStateChange: (next: InterviewState) => void;
@@ -318,8 +320,14 @@ export interface InterviewStageProps {
 }
 
 /** The Idea work view: Petra's interview at a readable line length, with its own composer. */
-export function InterviewStage({ locale, state, onStateChange, onStartResearch }: InterviewStageProps) {
-	const [draft, setDraft] = useState("");
+export function InterviewStage({
+	draft,
+	onDraftChange,
+	locale,
+	state,
+	onStateChange,
+	onStartResearch,
+}: InterviewStageProps) {
 	const common = COMMON_COPY[locale];
 	const isWorking = Boolean(state.selectedPath && state.answer3);
 
@@ -327,7 +335,7 @@ export function InterviewStage({ locale, state, onStateChange, onStartResearch }
 		event.preventDefault();
 		const text = draft.trim();
 		if (!text) return;
-		setDraft("");
+		onDraftChange("");
 
 		if (isWorking) {
 			onStateChange(appendTurn(state, { text }));
@@ -378,7 +386,7 @@ export function InterviewStage({ locale, state, onStateChange, onStartResearch }
 			<form className="ob-composer" onSubmit={handleSubmit}>
 				<Input
 					value={draft}
-					onChange={(event) => setDraft(event.target.value)}
+					onChange={(event) => onDraftChange(event.target.value)}
 					placeholder={isWorking ? common.composerWorking : common.composerIdle}
 					aria-label={common.composerLabel}
 					className="ob-composer__input"

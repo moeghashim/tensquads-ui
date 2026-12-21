@@ -3,13 +3,15 @@
 import { Icon } from "@tensquads/ui/icons";
 import { Button, Input, squadmateCharacterName } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type FormEvent, type KeyboardEvent, type ReactNode, type RefObject, useId, useRef, useState } from "react";
+import { type FormEvent, type KeyboardEvent, type ReactNode, type RefObject, useId, useRef } from "react";
 import { COMMON_COPY, PETRA_BAR_COPY } from "./data/onboarding-data";
 import { appendTurn, conversationTurn, InterviewLog, type InterviewState, type Turn } from "./InterviewStage";
 
 export type PetraBarStage = "market" | "website" | "menu" | "launch";
 
 export interface PetraBarProps {
+	readonly draft: string;
+	readonly onDraftChange: (value: string) => void;
 	readonly locale: Locale;
 	readonly stage: PetraBarStage;
 	readonly state: InterviewState;
@@ -30,6 +32,8 @@ export interface PetraBarProps {
  * work view and continues the conversation of the Idea stage.
  */
 export function PetraBar({
+	draft,
+	onDraftChange,
 	locale,
 	stage,
 	state,
@@ -44,7 +48,6 @@ export function PetraBar({
 }: PetraBarProps) {
 	const copy = PETRA_BAR_COPY[locale];
 	const common = COMMON_COPY[locale];
-	const [draft, setDraft] = useState("");
 	const toggleRef = useRef<HTMLButtonElement>(null);
 	const panelId = useId();
 	const ask = copy.ask[stage];
@@ -60,7 +63,7 @@ export function PetraBar({
 		event.preventDefault();
 		const text = draft.trim();
 		if (!text) return;
-		setDraft("");
+		onDraftChange("");
 		send({ text });
 	};
 
@@ -122,7 +125,7 @@ export function PetraBar({
 				<Input
 					ref={inputRef}
 					value={draft}
-					onChange={(event) => setDraft(event.target.value)}
+					onChange={(event) => onDraftChange(event.target.value)}
 					placeholder={copy.inputLabel}
 					aria-label={copy.inputLabel}
 					className="ob-composer__input"
