@@ -6,6 +6,7 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 interface WorkflowStep {
+	"continue-on-error"?: string;
 	with?: Record<string, string>;
 	id?: string;
 	name?: string;
@@ -141,46 +142,29 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 			continue;
 		}
 
-		if (indent === 6 && trimmed.startsWith("- ")) {
+		const firstField = indent === 6 && trimmed.startsWith("- ");
+		if (firstField) {
 			currentStep = {};
 			currentJob.steps.push(currentStep);
-			const rest = trimmed.slice(2).trim();
-			if (rest.startsWith("run:")) {
-				const value = rest.slice("run:".length).trim();
-				if (value === "|" || value === ">") {
-					blockScalarIndent = indent;
-					blockScalarLines = [];
-				} else {
-					currentStep.run = value;
-				}
-			} else if (rest.startsWith("uses:")) {
-				currentStep.uses = rest.slice("uses:".length).trim();
-			} else if (rest.startsWith("name:")) {
-				currentStep.name = rest.slice("name:".length).trim();
-			} else if (rest.startsWith("if:")) {
-				currentStep.if = rest.slice("if:".length).trim();
-			}
-			continue;
 		}
+		if (!currentStep || (!firstField && indent !== 8)) continue;
 
-		if (indent === 8 && currentStep) {
-			if (trimmed.startsWith("id:")) {
-				currentStep.id = trimmed.slice("id:".length).trim();
-			} else if (trimmed.startsWith("shell:")) {
-				currentStep.shell = trimmed.slice("shell:".length).trim();
-			} else if (trimmed.startsWith("uses:")) {
-				currentStep.uses = trimmed.slice("uses:".length).trim();
-			} else if (trimmed.startsWith("run:")) {
-				const value = trimmed.slice("run:".length).trim();
-				if (value === "|" || value === ">") {
-					blockScalarIndent = indent;
-					blockScalarLines = [];
-				} else {
-					currentStep.run = value;
-				}
-			} else if (trimmed.startsWith("if:")) {
-				currentStep.if = trimmed.slice("if:".length).trim();
-			}
+		const field = firstField ? trimmed.slice(2).trim() : trimmed;
+		const split = field.indexOf(":");
+		const key = field.slice(0, split);
+		const value = field.slice(split + 1).trim();
+		if (key === "run" && (value === "|" || value === ">")) {
+			blockScalarIndent = 8;
+		} else if (
+			key === "id" ||
+			key === "name" ||
+			key === "shell" ||
+			key === "uses" ||
+			key === "run" ||
+			key === "if" ||
+			key === "continue-on-error"
+		) {
+			currentStep[key] = value;
 		}
 	}
 
@@ -310,7 +294,10 @@ describe("CI workflow coverage", () => {
 		const steps = parseWorkflowJobs(yaml).e2e!.steps;
 		const identify = steps.find((step) => step.id === "chromium")!;
 		const cache = steps.find((step) => step.with?.path === "~/.cache/ms-playwright")!;
+		const sources = steps.find((step) => step.run === "sudo sh scripts/apt-ubuntu-sources.sh")!;
 		const install = steps.find((step) => step.run === "pnpm exec playwright install --with-deps chromium")!;
+		expect(sources["continue-on-error"] ?? "false").toBe("false");
+		expect(steps.indexOf(sources)).toBeLessThan(steps.indexOf(install));
 		expect(steps.indexOf(identify)).toBeLessThan(steps.indexOf(cache));
 		expect(steps.indexOf(cache)).toBeLessThan(steps.indexOf(install));
 		expect(cache.with?.["restore-keys"]).toBeUndefined();
@@ -325,9 +312,55 @@ describe("CI workflow coverage", () => {
 		}
 		for (const active of [true, false]) {
 			const context = { steps: { "shard-files": { outputs: { has_files: String(active) } } } };
-			for (const step of [identify, cache, install]) {
+			for (const step of [identify, cache, sources, install]) {
 				expect(evaluateCondition(step.if!, context)).toBe(active);
 			}
+		}
+	});
+
+	it.each([true, false])("reports UI SDK verification after apt filtering (Ubuntu available: %s)", (available) => {
+		const steps = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ui-sdk-update.yml"), "utf8")).update!.steps;
+		const verify = steps.find((step) => step.id === "verify")!;
+		expect(verify["continue-on-error"]).toBe("true");
+		const dir = mkdtempSync(resolve(".ci-update-test-"));
+		try {
+			symlinkSync(resolve("scripts"), join(dir, "scripts"), "dir");
+			const vendor = "deb https://packages.microsoft.com/ubuntu noble main\n";
+			mkdirSync(join(dir, "sources.list.d"));
+			writeFileSync(join(dir, "sources.list.d/vendor.list"), vendor);
+			if (available) writeFileSync(join(dir, "sources.list"), "deb http://archive.ubuntu.com/ubuntu noble main\n");
+			const result = spawnSync("bash", ["-ec", `
+				sudo() { "$@" "$PWD"; }
+				pnpm() {
+					if [ "$*" = "exec playwright install --with-deps chromium" ]; then
+						: > playwright-called
+						test ! -f sources.list.d/vendor.list
+					fi
+				}
+				${verify.run}
+			`], { cwd: dir, encoding: "utf8" });
+			expect(result.status, result.stderr).toBe(available ? 0 : 1);
+			expect(existsSync(join(dir, "playwright-called"))).toBe(available);
+			if (!available) {
+				expect(readFileSync(join(dir, "verify.log"), "utf8")).toContain("No Ubuntu apt source");
+			}
+			const compose = steps.find((step) => step.name === "Compose PR body")!;
+			const push = steps.find((step) => step.name === "Push the update branch")!;
+			const fail = steps.find((step) => step.run === "exit 1")!;
+			expect(steps.indexOf(verify)).toBeLessThan(steps.indexOf(compose));
+			expect(steps.indexOf(compose)).toBeLessThan(steps.indexOf(push));
+			expect(steps.indexOf(push)).toBeLessThan(steps.indexOf(fail));
+			for (const changed of [true, false]) {
+				const context = {
+					steps: { diff: { outputs: { changed: String(changed) } }, verify: { outcome: result.status === 0 ? "success" : "failure" } },
+				};
+				for (const step of [verify, compose, push]) {
+					expect(evaluateCondition(step.if!, context)).toBe(changed);
+				}
+				expect(evaluateCondition(fail.if!, context)).toBe(changed && !available);
+			}
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
 		}
 	});
 

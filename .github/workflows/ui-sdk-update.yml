@@ -37,13 +37,14 @@ jobs:
         id: diff
         run: |
           if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      # Playwright's packages come from the Ubuntu archive; a vendor source such as packages.microsoft.com must not fail apt.
       - name: Verify update
         id: verify
         if: steps.diff.outputs.changed == 'true'
         continue-on-error: true
         run: |
           set -o pipefail
-          { pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm run verify; } 2>&1 | tee verify.log
+          { sudo sh scripts/apt-ubuntu-sources.sh && pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm run verify; } 2>&1 | tee verify.log
       - name: Compose PR body
         if: steps.diff.outputs.changed == 'true'
         env:
