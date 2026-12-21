@@ -154,6 +154,29 @@ describe("SearchActivity", () => {
 		expect(container.querySelectorAll(".ts-search-activity__beat, .ts-search-activity__packet")).toHaveLength(0);
 	});
 
+	it("skips completion motion when a done source enters or returns to the first eight", () => {
+		const extra = { id: "extra", label: "Extra", state: "queued" } as const;
+		const done = { ...extra, state: "done" } as const;
+		const { container, rerender } = render(<SearchActivity state="searching" sources={[...WAITING, extra]} />);
+		rerender(<SearchActivity state="searching" sources={[...WAITING, done]} />);
+		expect(screen.getByText("Extra: Done")).toBeInTheDocument();
+		expect(screen.getByText("1 source", { selector: ".ts-motion-sr-text" })).toBeInTheDocument();
+
+		rerender(<SearchActivity state="searching" sources={[done, ...WAITING]} />);
+		expect(pill(container, "Extra")).toHaveAttribute("data-state", "done");
+		expect(pill(container, "Extra")).not.toHaveAttribute("data-from");
+		expect(line(container, 0)).not.toHaveAttribute("data-from");
+
+		rerender(<SearchActivity state="searching" sources={[extra, ...WAITING]} />);
+		rerender(<SearchActivity state="searching" sources={[done, ...WAITING]} />);
+		expect(pill(container, "Extra")).toHaveAttribute("data-from", "queued");
+		expect(line(container, 0)).toHaveAttribute("data-from", "queued");
+		rerender(<SearchActivity state="searching" sources={[...WAITING, done]} />);
+		rerender(<SearchActivity state="searching" sources={[done, ...WAITING]} />);
+		expect(pill(container, "Extra")).not.toHaveAttribute("data-from");
+		expect(line(container, 0)).not.toHaveAttribute("data-from");
+	});
+
 	it("rejects conflicting source IDs in OpenUI and renders one source in React", () => {
 		const duplicates = [...WAITING, ...READING];
 		expect(searchActivityPropsSchema.safeParse({ state: "searching", sources: duplicates }).success).toBe(false);

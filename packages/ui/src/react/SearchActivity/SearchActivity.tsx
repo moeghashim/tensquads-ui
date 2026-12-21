@@ -377,11 +377,11 @@ export function SearchActivity({
 	const findings = byId(findingItems);
 	const labels: SearchActivityLabels = { ...DEFAULT_LABELS[locale], ...labelOverrides };
 	const statusText = status ?? (state === "done" ? labels.done : labels.searching);
-	const memory = useMotionMemory(sources, findings, query, statusText);
 	const drawn = PLACES.flatMap(([x, y], index) => {
 		const source = sources[index];
 		return source ? [{ ...source, x: percent(x, FIELD.width), y: percent(y, FIELD.height) }] : [];
 	});
+	const memory = useMotionMemory(drawn, findings, query, statusText);
 	const packetOrders = (source: SearchActivitySource) =>
 		state === "searching" && source.state === "reading" ? ["first", "second"] : [];
 	const count = sourceCount ?? sources.filter((source) => source.state === "done").length;
