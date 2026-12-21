@@ -5,7 +5,7 @@
 | Prop | Type | Behaviour |
 | --- | --- | --- |
 | `heading` | `string` | Panel heading, for example `"Build status"`. It is also the accessible name of the section, unless you give `aria-label`. |
-| `stages` | `readonly BuildStatusStage[]` | Ordered stages. Each stage has `id`, `label`, `state` (`"queued"`, `"running"` or `"done"`), an optional `agent` (`AgentSlug`) and an optional one-line `detail` for its Done or Next row. At most one stage is `"running"`. |
+| `stages` | `readonly BuildStatusStage[]` | Ordered stages. Give each stage a unique `id` that stays the same across updates. Each stage also has `label`, `state` (`"queued"`, `"running"` or `"done"`), an optional `agent` (`AgentSlug`) and an optional one-line `detail` for its Done or Next row. At most one stage is `"running"`. |
 | `title` | `string` | What the working squadmate does now, for example `"Machu is searching the web"`. |
 | `status` | `string` | Optional status line under the title, for example `"Search 2 of 4 · Reviews"`. |
 | `progress` | `number` | Progress of the running stage from 0 to 1. `1` means the running stage is **complete**: its work is finished, it is still the current stage, and nothing loops. Omit it for an indeterminate bar while a stage runs. Before any stage runs, the bar shows `progress` or 0 and never loops. When every stage is done, the bar is full. |
@@ -53,7 +53,8 @@ Done stages show in the "Done" list with their squadmate at 30 px in the `done` 
 - The stage meter is one image with one name that states the step and the stage label, for example `"Step 2 of 5, Market"` and `"الخطوة ٢ من ٥، السوق"`. Its segments are hidden from assistive technology.
 - The "Now" card is a group named "Now". The bar is the library `Progress` (a `progressbar`) named by `title`.
 - "Done" and "Next" are ordered lists named by their visible labels.
-- One polite live region (`role="status"`) announces a stage that changes to done and the new running stage, for example `"Market is done. Now: Website"`. A stage is announced as done once: when it becomes complete (`progress` 1) or done, whichever comes first. A later change from complete to `done` is not announced again. It is silent on mount, also when the first render already has done or complete stages (the `ActivityFeed` rule).
+- One polite live region (`role="status"`) stays silent on mount. It announces when existing stages start or finish, for example `"Market is done. Now: Website"`. A stage that returns to the queue is announced again when it starts.
+- The live region announces completion once per run, when `progress` reaches 1 or the stage changes to `"done"`, whichever comes first. If the stage resumes work, the live region announces its next completion.
 - Every squadmate has its name and state as its accessible name.
 
 ## RTL and numbers
@@ -73,4 +74,4 @@ With `prefers-reduced-motion: reduce` or an ancestor with `[data-ts-motion-reduc
 
 ## OpenUI
 
-Use `BuildStatus(heading, stages, title, status?, progress?, children?)`. Each stage has `id`, `label`, `state`, and optional `agent` and `detail`. `children` is an optional list of components for the work scene, the same way `Card` takes its body, for example `[SearchActivity(...)]`. The adapter reads `OpenUILocaleContext`. `footer` and `labels` are React only.
+Use `BuildStatus(heading, stages, title, status?, progress?, children?)`. OpenUI requires at least one stage and rejects duplicate IDs or more than one running stage. `children` is an optional list of components for the work scene, the same way `Card` takes its body, for example `[SearchActivity(...)]`. The adapter reads `OpenUILocaleContext`. `footer` and `labels` are React only.
