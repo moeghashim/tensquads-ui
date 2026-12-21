@@ -130,6 +130,8 @@ export function ResearchStage({
 					<ActivityFeed
 						heading={copy.liveFeedTitle}
 						subtitle={machuLabel}
+						squadmate="machu"
+						animated={false}
 						steps={research.feedSteps}
 						locale={locale}
 					/>

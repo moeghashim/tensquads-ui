@@ -50,6 +50,14 @@ function named(template: string, agent: AgentSlug, locale: Locale): string {
 	return template.replace("{name}", squadmateCharacterName(agent, locale));
 }
 
+/** The Idea stage's "Done" line: the owner's answers, typed or chosen. A missing answer uses the path's sample value. */
+function briefSummary(interview: InterviewState, locale: Locale, samples: readonly [string, string, string]): string {
+	const separator = locale === "ar" ? "، " : " · ";
+	return interviewAnswers(interview, locale)
+		.map((answer, index) => answer?.trim() || samples[index])
+		.join(separator);
+}
+
 /** What the rail says for the current stage. The phone status strip reads the same model. */
 export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	const { locale, stage, path, interview, research, build, published } = input;
@@ -62,7 +70,11 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	const separator = locale === "ar" ? "، " : " · ";
 
 	const doneDetail: Record<OnboardingStageId, string> = {
-		idea: [pathChip, dataset.districtLabel[locale], COMMON_COPY[locale].researchPriceLevel].join(separator),
+		idea: briefSummary(interview, locale, [
+			pathChip,
+			dataset.districtLabel[locale],
+			COMMON_COPY[locale].researchPriceLevel,
+		]),
 		market: copy.details.marketDone(
 			[researchFinding(dataset, 0, locale), researchFinding(dataset, 1, locale)].join(separator),
 			number(input.appliedGapCount),

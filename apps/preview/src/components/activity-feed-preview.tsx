@@ -198,6 +198,20 @@ export function ActivityFeedPreview({ locale, stream }: { locale: Locale; stream
 				/>
 			</div>
 
+			<section className="component-list" aria-label={ar ? "صورة ثابتة" : "Still portrait"}>
+				<ActivityFeed
+					heading={ar ? "سجل البحث المباشر" : "Live research feed"}
+					subtitle={
+						ar ? "صورة ماتشو ثابتة، ويتحرك عضو آخر من الفريق" : "Machu stays still; another squadmate performs"
+					}
+					squadmate="machu"
+					animated={false}
+					locale={locale}
+					steps={presets[0] ?? []}
+					aria-label={ar ? "سجل نشاط بصورة ثابتة" : "Activity feed with a still portrait"}
+				/>
+			</section>
+
 			<section className="component-list" aria-label={ar ? "عينة OpenUI" : "OpenUI fixture"}>
 				<TensquadsRenderer stream={stream} locale={locale} />
 			</section>

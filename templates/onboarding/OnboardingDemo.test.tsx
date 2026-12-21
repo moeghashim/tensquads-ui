@@ -22,7 +22,7 @@ import {
 	ONBOARDING_STAGES,
 	PETRA_BAR_COPY,
 } from "./data/onboarding-data.js";
-import { INITIAL_INTERVIEW_STATE } from "./InterviewStage.js";
+import { INITIAL_INTERVIEW_STATE, type InterviewState } from "./InterviewStage.js";
 import { OnboardingDemo } from "./OnboardingDemo.js";
 import { formatOnboardingSar, resolveWebsiteSections } from "./onboarding-logic.js";
 
@@ -815,6 +815,63 @@ describe("OnboardingDemo build status rail", () => {
 			}
 		},
 	);
+
+	describe.each(["en", "ar"] as const)("the Idea Done line in the rail (%s)", (locale) => {
+		const separator = locale === "ar" ? "، " : " · ";
+		const sections = resolveWebsiteSections("burgers", locale, []);
+		const railAt = (interview: InterviewState) =>
+			buildRailModel({
+				stage: "market",
+				locale,
+				path: "burgers",
+				interview,
+				research: researchSnapshot(0, getPathDataset("burgers"), locale),
+				build: buildSnapshot(0, sections, locale),
+				appliedGapCount: 0,
+				menuItemCount: 12,
+				published: false,
+			}).stages.find((item) => item.id === "idea");
+
+		test("shows the typed answers", () => {
+			const typed =
+				locale === "ar"
+					? (["برغر مشوي", "وسط البلد حتى منتصف الليل", "٤٠ ريال"] as const)
+					: (["Grilled burgers", "Downtown until midnight", "SAR 40"] as const);
+			const idea = railAt({
+				...INITIAL_INTERVIEW_STATE,
+				selectedPath: "burgers",
+				answer1: typed[0],
+				answer2: typed[1],
+				answer3: typed[2],
+			});
+			expect(idea?.state).toBe("done");
+			expect(idea?.detail).toBe(typed.join(separator));
+			expect(idea?.detail).not.toMatch(/[٠-٩]\s*·|·\s*[٠-٩]/);
+		});
+
+		test("shows the chosen chips", () => {
+			const copy = INTERVIEW_COPY[locale];
+			const byPath = copy.byPath.burgers;
+			const idea = railAt({
+				...INITIAL_INTERVIEW_STATE,
+				selectedPath: "burgers",
+				answer1: { list: "q1Chips" },
+				answer2: { chip: 0 },
+				answer3: { chip: 0 },
+			});
+			const chip = copy.q1Chips.find((item) => item.path === "burgers")?.label;
+			expect(idea?.detail).toBe([chip, byPath.q2Chips[0], byPath.q3Chips[0]].join(separator));
+			expect(idea?.detail).not.toMatch(/[٠-٩]\s*·|·\s*[٠-٩]/);
+		});
+
+		test("uses the sample values for a stage opened by URL", () => {
+			const chip = INTERVIEW_COPY[locale].q1Chips.find((item) => item.path === "burgers")?.label;
+			const dataset = getPathDataset("burgers");
+			expect(railAt(INITIAL_INTERVIEW_STATE)?.detail).toBe(
+				[chip, dataset.districtLabel[locale], COMMON_COPY[locale].researchPriceLevel].join(separator),
+			);
+		});
+	});
 
 	test("Arabic rail and strip keep middle dots away from Arabic-Indic digits", () => {
 		const sections = resolveWebsiteSections("burgers", "ar", []);
