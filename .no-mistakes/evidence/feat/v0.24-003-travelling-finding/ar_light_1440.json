@@ -1,0 +1,118 @@
+{
+  "id": "ar_light_1440",
+  "layout": {
+    "source": [
+      316.95,
+      498.89,
+      60.56,
+      17.6
+    ],
+    "rail": 0,
+    "work": 162
+  },
+  "final": {
+    "state": {
+      "values": [
+        "٦",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "live"
+    },
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "chip": "٦ مطاعم",
+        "copy": "٦ مطاعم",
+        "hidden": "true",
+        "inert": true,
+        "pointer": "none",
+        "chipCenter": [
+          316.95,
+          498.89,
+          60.56,
+          17.6
+        ],
+        "target": [
+          1386.59,
+          224.4,
+          24.81,
+          36.8
+        ],
+        "start": [
+          316.95,
+          498.89,
+          75.69,
+          22
+        ],
+        "mid": [
+          851.77,
+          361.65,
+          80.23,
+          23.32
+        ],
+        "end": [
+          1386.6,
+          224.4,
+          75.69,
+          22
+        ],
+        "held": {
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "chips": [
+            "٦ مطاعم"
+          ],
+          "copies": 1,
+          "fit": true,
+          "phase": "live"
+        }
+      }
+    ],
+    "visibleChips": [
+      [
+        316.95,
+        498.89,
+        75.7,
+        22
+      ]
+    ],
+    "rail": [
+      194.4,
+      482.5,
+      388.8,
+      835
+    ]
+  }
+}

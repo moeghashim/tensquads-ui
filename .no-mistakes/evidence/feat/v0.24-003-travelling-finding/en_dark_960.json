@@ -1,0 +1,41 @@
+{
+  "id": "en_dark_960",
+  "final": {
+    "state": {
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "chips": [
+        "6 places"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "live"
+    },
+    "events": [],
+    "copies": [],
+    "visibleChips": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "rail": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

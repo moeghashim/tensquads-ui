@@ -1,0 +1,55 @@
+{
+  "id": "ar-390-dark",
+  "width": 390,
+  "theme": "dark",
+  "ar": true,
+  "frames": [
+    {
+      "label": "immediate",
+      "phase": "live",
+      "values": [
+        "٦",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  ],
+  "events": [],
+  "copies": [],
+  "final": {
+    "phase": "live",
+    "values": [
+      "٦",
+      "—",
+      "—",
+      "—"
+    ],
+    "landed": [
+      "true",
+      "false",
+      "false",
+      "false"
+    ],
+    "quiet": true,
+    "chips": [
+      "٦ مطاعم"
+    ],
+    "active": 0,
+    "fit": true,
+    "feed": 1
+  }
+}

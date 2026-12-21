@@ -1,0 +1,61 @@
+{
+  "id": "reduce",
+  "width": 1440,
+  "theme": "light",
+  "ar": false,
+  "frames": [
+    {
+      "label": "report",
+      "phase": "result",
+      "values": [
+        "6",
+        "1,240",
+        "SAR 38",
+        "After 01:00"
+      ],
+      "landed": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places",
+        "1,240 reviews",
+        "54 items",
+        "16 hours/day"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 0
+    }
+  ],
+  "events": [],
+  "copies": [],
+  "final": {
+    "phase": "result",
+    "values": [
+      "6",
+      "1,240",
+      "SAR 38",
+      "After 01:00"
+    ],
+    "landed": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "quiet": true,
+    "chips": [
+      "6 places",
+      "1,240 reviews",
+      "54 items",
+      "16 hours/day"
+    ],
+    "active": 0,
+    "fit": true,
+    "feed": 0
+  }
+}

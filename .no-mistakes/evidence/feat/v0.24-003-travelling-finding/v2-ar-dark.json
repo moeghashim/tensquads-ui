@@ -1,0 +1,232 @@
+{
+  "id": "ar-dark",
+  "width": 1024,
+  "theme": "dark",
+  "ar": true,
+  "frames": [
+    {
+      "label": "departure",
+      "phase": "live",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "active": 1,
+      "fit": true,
+      "feed": 1
+    },
+    {
+      "label": "travelling",
+      "phase": "live",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "active": 1,
+      "fit": true,
+      "feed": 1,
+      "geometry": {
+        "start": {
+          "copy": [
+            238.15,
+            462.45,
+            75.69,
+            22
+          ],
+          "target": [
+            975.04,
+            237.84,
+            15.92,
+            23.69
+          ],
+          "chipStyle": [
+            "75.7031px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ],
+          "copyStyle": [
+            "75.6875px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ]
+        },
+        "mid": {
+          "copy": [
+            606.59,
+            350.15,
+            80.23,
+            23.32
+          ],
+          "target": [
+            975.04,
+            237.84,
+            15.92,
+            23.69
+          ],
+          "chipStyle": [
+            "75.7031px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ],
+          "copyStyle": [
+            "75.6875px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ]
+        },
+        "end": {
+          "copy": [
+            975.04,
+            237.84,
+            75.69,
+            22
+          ],
+          "target": [
+            975.04,
+            237.84,
+            15.92,
+            23.69
+          ],
+          "chipStyle": [
+            "75.7031px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ],
+          "copyStyle": [
+            "75.6875px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "label": "landed",
+      "phase": "live",
+      "values": [
+        "٦",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  ],
+  "events": [
+    [
+      0,
+      "ob-stat-edge"
+    ],
+    [
+      0,
+      "ob-stat-pop"
+    ]
+  ],
+  "copies": [
+    {
+      "source": [
+        238.15,
+        462.45,
+        60.56,
+        17.6
+      ],
+      "text": "٦ مطاعم",
+      "inert": true,
+      "hidden": "true",
+      "pointer": "none",
+      "tab": -1,
+      "initial": {
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1
+      }
+    }
+  ],
+  "final": {
+    "phase": "live",
+    "values": [
+      "٦",
+      "—",
+      "—",
+      "—"
+    ],
+    "landed": [
+      "true",
+      "false",
+      "false",
+      "false"
+    ],
+    "quiet": true,
+    "chips": [
+      "٦ مطاعم"
+    ],
+    "active": 0,
+    "fit": true,
+    "feed": 1
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "en_dark_1024",
+  "layout": {
+    "source": [
+      787.48,
+      462.45,
+      78.59,
+      21.9
+    ],
+    "rail": 0,
+    "work": 1003
+  },
+  "final": {
+    "state": {
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "chips": [
+        "6 places"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "live"
+    },
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "chip": "6 places",
+        "copy": "6 places",
+        "hidden": "true",
+        "inert": true,
+        "pointer": "none",
+        "chipCenter": [
+          787.48,
+          462.45,
+          63.18,
+          17.6
+        ],
+        "target": [
+          48.96,
+          285.84,
+          15.92,
+          23.69
+        ],
+        "start": [
+          787.48,
+          462.45,
+          78.97,
+          22
+        ],
+        "mid": [
+          418.22,
+          374.15,
+          83.71,
+          23.32
+        ],
+        "end": [
+          48.96,
+          285.84,
+          78.97,
+          22
+        ],
+        "held": {
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "chips": [
+            "6 places"
+          ],
+          "copies": 1,
+          "fit": true,
+          "phase": "live"
+        }
+      }
+    ],
+    "visibleChips": [
+      [
+        787.48,
+        462.45,
+        78.97,
+        22
+      ]
+    ],
+    "rail": [
+      869,
+      482.5,
+      310,
+      835
+    ]
+  }
+}

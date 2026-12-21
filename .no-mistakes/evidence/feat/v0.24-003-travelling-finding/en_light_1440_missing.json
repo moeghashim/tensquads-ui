@@ -1,0 +1,41 @@
+{
+  "id": "en_light_1440_missing",
+  "final": {
+    "state": {
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "chips": [
+        "6 places"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "live"
+    },
+    "events": [],
+    "copies": [],
+    "visibleChips": [
+      [
+        1124.69,
+        498.89,
+        66.37,
+        18.49
+      ]
+    ],
+    "rail": [
+      1245.6,
+      482.5,
+      388.8,
+      835
+    ]
+  }
+}

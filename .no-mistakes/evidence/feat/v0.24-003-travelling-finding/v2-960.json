@@ -1,0 +1,55 @@
+{
+  "id": "960",
+  "width": 960,
+  "theme": "light",
+  "ar": false,
+  "frames": [
+    {
+      "label": "immediate",
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  ],
+  "events": [],
+  "copies": [],
+  "final": {
+    "phase": "live",
+    "values": [
+      "6",
+      "—",
+      "—",
+      "—"
+    ],
+    "landed": [
+      "true",
+      "false",
+      "false",
+      "false"
+    ],
+    "quiet": true,
+    "chips": [
+      "6 places"
+    ],
+    "active": 0,
+    "fit": true,
+    "feed": 1
+  }
+}

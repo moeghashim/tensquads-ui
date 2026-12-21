@@ -1,0 +1,181 @@
+{
+  "id": "fold",
+  "width": 1440,
+  "theme": "light",
+  "ar": false,
+  "frames": [
+    {
+      "label": "travelling",
+      "phase": "live",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 1,
+      "fit": true,
+      "feed": 1,
+      "geometry": {
+        "start": {
+          "copy": [
+            1124.69,
+            498.89,
+            78.97,
+            22
+          ],
+          "target": [
+            53.41,
+            224.4,
+            24.81,
+            36.8
+          ],
+          "chipStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(0, 105, 42)",
+            "rgba(4, 184, 76, 0.08)",
+            1
+          ],
+          "copyStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(0, 105, 42)",
+            "rgba(4, 184, 76, 0.08)",
+            1
+          ]
+        },
+        "mid": {
+          "copy": [
+            589.05,
+            361.64,
+            83.71,
+            23.32
+          ],
+          "target": [
+            53.41,
+            224.4,
+            24.81,
+            36.8
+          ],
+          "chipStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(0, 105, 42)",
+            "rgba(4, 184, 76, 0.08)",
+            1
+          ],
+          "copyStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(0, 105, 42)",
+            "rgba(4, 184, 76, 0.08)",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "label": "landed",
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  ],
+  "events": [
+    [
+      0,
+      "ob-stat-pop"
+    ],
+    [
+      0,
+      "ob-stat-edge"
+    ]
+  ],
+  "copies": [
+    {
+      "source": [
+        1124.69,
+        498.89,
+        63.18,
+        17.6
+      ],
+      "text": "6 places",
+      "inert": true,
+      "hidden": "true",
+      "pointer": "none",
+      "tab": -1,
+      "initial": {
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1
+      }
+    }
+  ],
+  "final": {
+    "phase": "live",
+    "values": [
+      "6",
+      "—",
+      "—",
+      "—"
+    ],
+    "landed": [
+      "true",
+      "false",
+      "false",
+      "false"
+    ],
+    "quiet": true,
+    "chips": [
+      "6 places"
+    ],
+    "active": 0,
+    "fit": true,
+    "feed": 1
+  }
+}

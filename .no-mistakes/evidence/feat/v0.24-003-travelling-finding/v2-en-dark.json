@@ -1,0 +1,232 @@
+{
+  "id": "en-dark",
+  "width": 1024,
+  "theme": "dark",
+  "ar": false,
+  "frames": [
+    {
+      "label": "departure",
+      "phase": "live",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 1,
+      "fit": true,
+      "feed": 1
+    },
+    {
+      "label": "travelling",
+      "phase": "live",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 1,
+      "fit": true,
+      "feed": 1,
+      "geometry": {
+        "start": {
+          "copy": [
+            787.48,
+            462.45,
+            78.97,
+            22
+          ],
+          "target": [
+            48.96,
+            285.84,
+            15.92,
+            23.69
+          ],
+          "chipStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ],
+          "copyStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ]
+        },
+        "mid": {
+          "copy": [
+            418.22,
+            374.15,
+            83.71,
+            23.32
+          ],
+          "target": [
+            48.96,
+            285.84,
+            15.92,
+            23.69
+          ],
+          "chipStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ],
+          "copyStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ]
+        },
+        "end": {
+          "copy": [
+            48.96,
+            285.84,
+            78.97,
+            22
+          ],
+          "target": [
+            48.96,
+            285.84,
+            15.92,
+            23.69
+          ],
+          "chipStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ],
+          "copyStyle": [
+            "78.9688px",
+            "22px",
+            "rgb(4, 184, 76)",
+            "rgba(4, 184, 76, 0.15)",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "label": "landed",
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  ],
+  "events": [
+    [
+      0,
+      "ob-stat-edge"
+    ],
+    [
+      0,
+      "ob-stat-pop"
+    ]
+  ],
+  "copies": [
+    {
+      "source": [
+        787.48,
+        462.45,
+        63.18,
+        17.6
+      ],
+      "text": "6 places",
+      "inert": true,
+      "hidden": "true",
+      "pointer": "none",
+      "tab": -1,
+      "initial": {
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1
+      }
+    }
+  ],
+  "final": {
+    "phase": "live",
+    "values": [
+      "6",
+      "—",
+      "—",
+      "—"
+    ],
+    "landed": [
+      "true",
+      "false",
+      "false",
+      "false"
+    ],
+    "quiet": true,
+    "chips": [
+      "6 places"
+    ],
+    "active": 0,
+    "fit": true,
+    "feed": 1
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ar-reduce-dark",
+  "width": 1440,
+  "theme": "dark",
+  "ar": true,
+  "frames": [
+    {
+      "label": "report",
+      "phase": "result",
+      "values": [
+        "٦",
+        "١٬٢٤٠",
+        "‏٣٨ ر.س.‏",
+        "بعد ٠١:٠٠"
+      ],
+      "landed": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم",
+        "١٬٢٤٠ مراجعة",
+        "٥٤ صنفاً",
+        "١٦ ساعة يومياً"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 0
+    }
+  ],
+  "events": [],
+  "copies": [],
+  "final": {
+    "phase": "result",
+    "values": [
+      "٦",
+      "١٬٢٤٠",
+      "‏٣٨ ر.س.‏",
+      "بعد ٠١:٠٠"
+    ],
+    "landed": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "quiet": true,
+    "chips": [
+      "٦ مطاعم",
+      "١٬٢٤٠ مراجعة",
+      "٥٤ صنفاً",
+      "١٦ ساعة يومياً"
+    ],
+    "active": 0,
+    "fit": true,
+    "feed": 0
+  }
+}

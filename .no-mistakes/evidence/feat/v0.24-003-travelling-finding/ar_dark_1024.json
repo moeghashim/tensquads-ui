@@ -1,0 +1,119 @@
+{
+  "id": "ar_dark_1024",
+  "layout": {
+    "source": [
+      238.15,
+      462.45,
+      74.56,
+      21.67
+    ],
+    "rail": 0,
+    "work": 917
+  },
+  "final": {
+    "state": {
+      "values": [
+        "٦\n٠\n١\n٢\n٣\n٤\n٥\n٦\n٧\n٨\n٩",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "live"
+    },
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "chip": "٦ مطاعم",
+        "copy": "٦ مطاعم",
+        "hidden": "true",
+        "inert": true,
+        "pointer": "none",
+        "live": null,
+        "chipCenter": [
+          238.15,
+          462.45,
+          60.56,
+          17.6
+        ],
+        "target": [
+          975.04,
+          237.84,
+          15.92,
+          23.69
+        ],
+        "start": [
+          238.15,
+          462.45,
+          75.69,
+          22
+        ],
+        "mid": [
+          606.59,
+          350.15,
+          80.23,
+          23.32
+        ],
+        "end": [
+          975.04,
+          237.84,
+          75.69,
+          22
+        ],
+        "held": {
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "chips": [
+            "٦ مطاعم"
+          ],
+          "copies": 1,
+          "fit": true,
+          "phase": "live"
+        }
+      }
+    ],
+    "visibleChips": [
+      [
+        238.15,
+        462.45,
+        75.7,
+        22
+      ]
+    ],
+    "rail": [
+      155,
+      482.5,
+      310,
+      835
+    ]
+  }
+}

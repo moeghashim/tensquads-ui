@@ -1,0 +1,62 @@
+{
+  "id": "en_light_1440_reduce",
+  "final": {
+    "state": {
+      "values": [
+        "6",
+        "1,240",
+        "SAR 38",
+        "After 01:00"
+      ],
+      "landed": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "chips": [
+        "6 places",
+        "1,240 reviews",
+        "54 items",
+        "16 hours/day"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "result"
+    },
+    "events": [],
+    "copies": [],
+    "visibleChips": [
+      [
+        1124.69,
+        498.89,
+        78.97,
+        22
+      ],
+      [
+        1223.37,
+        498.89,
+        110.39,
+        22
+      ],
+      [
+        1323.09,
+        498.89,
+        81.05,
+        22
+      ],
+      [
+        1138.15,
+        524.89,
+        105.89,
+        22
+      ]
+    ],
+    "rail": [
+      1245.6,
+      482.5,
+      388.8,
+      835
+    ]
+  }
+}

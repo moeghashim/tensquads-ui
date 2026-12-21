@@ -1,0 +1,3264 @@
+[
+  {
+    "id": "390",
+    "width": 390,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "immediate",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [],
+    "copies": [],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "960",
+    "width": 960,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "immediate",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [],
+    "copies": [],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "all",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "departure",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              1124.69,
+              498.89,
+              78.97,
+              22
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              589.05,
+              361.64,
+              83.71,
+              23.32
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              53.41,
+              224.4,
+              78.97,
+              22
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 2,
+        "geometry": {
+          "start": {
+            "copy": [
+              1223.37,
+              498.89,
+              110.39,
+              22
+            ],
+            "target": [
+              310.2,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              766.79,
+              361.64,
+              117.01,
+              23.32
+            ],
+            "target": [
+              310.2,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              310.2,
+              224.4,
+              110.39,
+              22
+            ],
+            "target": [
+              310.2,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "1,240",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "true",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 2
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "6",
+          "1,240",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "true",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews",
+          "54 items"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 3,
+        "geometry": {
+          "start": {
+            "copy": [
+              1323.09,
+              498.89,
+              81.05,
+              22
+            ],
+            "target": [
+              567,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "81.0469px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "81.0469px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              945.04,
+              361.64,
+              85.91,
+              23.32
+            ],
+            "target": [
+              567,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "81.0469px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "81.0469px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              567,
+              224.4,
+              81.05,
+              22
+            ],
+            "target": [
+              567,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "81.0469px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "81.0469px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "1,240",
+          "54",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "true",
+          "true",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews",
+          "54 items"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 3
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "6",
+          "1,240",
+          "54",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "true",
+          "true",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews",
+          "54 items",
+          "16 hours/day"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 4,
+        "geometry": {
+          "start": {
+            "copy": [
+              1138.15,
+              524.89,
+              105.89,
+              22
+            ],
+            "target": [
+              823.8,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "105.891px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "105.891px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              980.97,
+              374.64,
+              112.24,
+              23.32
+            ],
+            "target": [
+              823.8,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "105.891px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "105.891px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              823.8,
+              224.4,
+              105.89,
+              22
+            ],
+            "target": [
+              823.8,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "105.891px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "105.891px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "1,240",
+          "54",
+          "96"
+        ],
+        "landed": [
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews",
+          "54 items",
+          "16 hours/day"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 4
+      }
+    ],
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ],
+      [
+        1,
+        "ob-stat-edge"
+      ],
+      [
+        1,
+        "ob-stat-pop"
+      ],
+      [
+        2,
+        "ob-stat-edge"
+      ],
+      [
+        2,
+        "ob-stat-pop"
+      ],
+      [
+        3,
+        "ob-stat-edge"
+      ],
+      [
+        3,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          1124.69,
+          498.89,
+          63.18,
+          17.6
+        ],
+        "text": "6 places",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      },
+      {
+        "source": [
+          1223.37,
+          498.89,
+          88.31,
+          17.6
+        ],
+        "text": "1,240 reviews",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "6",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "true",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places",
+            "1,240 reviews"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 2
+        }
+      },
+      {
+        "source": [
+          1323.09,
+          498.89,
+          64.84,
+          17.6
+        ],
+        "text": "54 items",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "6",
+            "1,240",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "true",
+            "true",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places",
+            "1,240 reviews",
+            "54 items"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 3
+        }
+      },
+      {
+        "source": [
+          1138.15,
+          524.89,
+          84.71,
+          17.6
+        ],
+        "text": "16 hours/day",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "6",
+            "1,240",
+            "54",
+            "—"
+          ],
+          "landed": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places",
+            "1,240 reviews",
+            "54 items",
+            "16 hours/day"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 4
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "1,240",
+        "54",
+        "96"
+      ],
+      "landed": [
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places",
+        "1,240 reviews",
+        "54 items",
+        "16 hours/day"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 4
+    }
+  },
+  {
+    "id": "ancestor",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              1124.69,
+              498.89,
+              78.97,
+              22
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              589.05,
+              361.64,
+              83.71,
+              23.32
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [
+      [
+        0,
+        "ts-motion-fade"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          1124.69,
+          498.89,
+          63.18,
+          17.6
+        ],
+        "text": "6 places",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "ar-390-dark",
+    "width": 390,
+    "theme": "dark",
+    "ar": true,
+    "frames": [
+      {
+        "label": "immediate",
+        "phase": "live",
+        "values": [
+          "٦",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [],
+    "copies": [],
+    "final": {
+      "phase": "live",
+      "values": [
+        "٦",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "ar-dark",
+    "width": 1024,
+    "theme": "dark",
+    "ar": true,
+    "frames": [
+      {
+        "label": "departure",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              238.15,
+              462.45,
+              75.69,
+              22
+            ],
+            "target": [
+              975.04,
+              237.84,
+              15.92,
+              23.69
+            ],
+            "chipStyle": [
+              "75.7031px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ],
+            "copyStyle": [
+              "75.6875px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              606.59,
+              350.15,
+              80.23,
+              23.32
+            ],
+            "target": [
+              975.04,
+              237.84,
+              15.92,
+              23.69
+            ],
+            "chipStyle": [
+              "75.7031px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ],
+            "copyStyle": [
+              "75.6875px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              975.04,
+              237.84,
+              75.69,
+              22
+            ],
+            "target": [
+              975.04,
+              237.84,
+              15.92,
+              23.69
+            ],
+            "chipStyle": [
+              "75.7031px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ],
+            "copyStyle": [
+              "75.6875px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "٦",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          238.15,
+          462.45,
+          60.56,
+          17.6
+        ],
+        "text": "٦ مطاعم",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "٦ مطاعم"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "٦",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "ar-light",
+    "width": 1440,
+    "theme": "light",
+    "ar": true,
+    "frames": [
+      {
+        "label": "departure",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              316.95,
+              498.89,
+              75.69,
+              22
+            ],
+            "target": [
+              1386.59,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "75.7031px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "75.6875px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              851.77,
+              361.64,
+              80.23,
+              23.32
+            ],
+            "target": [
+              1386.59,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "75.7031px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "75.6875px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              1386.59,
+              224.4,
+              75.69,
+              22
+            ],
+            "target": [
+              1386.59,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "75.7031px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "75.6875px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "٦",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          316.95,
+          498.89,
+          60.56,
+          17.6
+        ],
+        "text": "٦ مطاعم",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "٦ مطاعم"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "٦",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "ar-reduce-dark",
+    "width": 1440,
+    "theme": "dark",
+    "ar": true,
+    "frames": [
+      {
+        "label": "report",
+        "phase": "result",
+        "values": [
+          "٦",
+          "١٬٢٤٠",
+          "‏٣٨ ر.س.‏",
+          "بعد ٠١:٠٠"
+        ],
+        "landed": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "quiet": true,
+        "chips": [
+          "٦ مطاعم",
+          "١٬٢٤٠ مراجعة",
+          "٥٤ صنفاً",
+          "١٦ ساعة يومياً"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 0
+      }
+    ],
+    "events": [],
+    "copies": [],
+    "final": {
+      "phase": "result",
+      "values": [
+        "٦",
+        "١٬٢٤٠",
+        "‏٣٨ ر.س.‏",
+        "بعد ٠١:٠٠"
+      ],
+      "landed": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "quiet": true,
+      "chips": [
+        "٦ مطاعم",
+        "١٬٢٤٠ مراجعة",
+        "٥٤ صنفاً",
+        "١٦ ساعة يومياً"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 0
+    }
+  },
+  {
+    "id": "done",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "report",
+        "phase": "result",
+        "values": [
+          "6",
+          "1,240",
+          "SAR 38",
+          "After 01:00"
+        ],
+        "landed": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews",
+          "54 items",
+          "16 hours/day"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 0
+      }
+    ],
+    "events": [],
+    "copies": [],
+    "final": {
+      "phase": "result",
+      "values": [
+        "6",
+        "1,240",
+        "SAR 38",
+        "After 01:00"
+      ],
+      "landed": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places",
+        "1,240 reviews",
+        "54 items",
+        "16 hours/day"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 0
+    }
+  },
+  {
+    "id": "en-dark",
+    "width": 1024,
+    "theme": "dark",
+    "ar": false,
+    "frames": [
+      {
+        "label": "departure",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              787.48,
+              462.45,
+              78.97,
+              22
+            ],
+            "target": [
+              48.96,
+              285.84,
+              15.92,
+              23.69
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              418.22,
+              374.15,
+              83.71,
+              23.32
+            ],
+            "target": [
+              48.96,
+              285.84,
+              15.92,
+              23.69
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              48.96,
+              285.84,
+              78.97,
+              22
+            ],
+            "target": [
+              48.96,
+              285.84,
+              15.92,
+              23.69
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(4, 184, 76)",
+              "rgba(4, 184, 76, 0.15)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          787.48,
+          462.45,
+          63.18,
+          17.6
+        ],
+        "text": "6 places",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "fold",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              1124.69,
+              498.89,
+              78.97,
+              22
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              589.05,
+              361.64,
+              83.71,
+              23.32
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [
+      [
+        0,
+        "ob-stat-pop"
+      ],
+      [
+        0,
+        "ob-stat-edge"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          1124.69,
+          498.89,
+          63.18,
+          17.6
+        ],
+        "text": "6 places",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "leave",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              1124.69,
+              498.89,
+              78.97,
+              22
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              589.05,
+              361.64,
+              83.71,
+              23.32
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "result",
+        "values": [
+          "6",
+          "1,240",
+          "SAR 38",
+          "After 01:00"
+        ],
+        "landed": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews",
+          "54 items",
+          "16 hours/day"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 0
+      }
+    ],
+    "events": [],
+    "copies": [
+      {
+        "source": [
+          1124.69,
+          498.89,
+          63.18,
+          17.6
+        ],
+        "text": "6 places",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      }
+    ],
+    "final": {
+      "phase": "result",
+      "values": [
+        "6",
+        "1,240",
+        "SAR 38",
+        "After 01:00"
+      ],
+      "landed": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places",
+        "1,240 reviews",
+        "54 items",
+        "16 hours/day"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 0
+    }
+  },
+  {
+    "id": "missing",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "immediate",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [],
+    "copies": [],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "off",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "immediate",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [],
+    "copies": [],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "reduce",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "report",
+        "phase": "result",
+        "values": [
+          "6",
+          "1,240",
+          "SAR 38",
+          "After 01:00"
+        ],
+        "landed": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews",
+          "54 items",
+          "16 hours/day"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 0
+      }
+    ],
+    "events": [],
+    "copies": [],
+    "final": {
+      "phase": "result",
+      "values": [
+        "6",
+        "1,240",
+        "SAR 38",
+        "After 01:00"
+      ],
+      "landed": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places",
+        "1,240 reviews",
+        "54 items",
+        "16 hours/day"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 0
+    }
+  },
+  {
+    "id": "scroll",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              1124.69,
+              498.89,
+              78.97,
+              22
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              589.05,
+              361.64,
+              83.71,
+              23.32
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "scroll": 162,
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          1124.69,
+          498.89,
+          63.18,
+          17.6
+        ],
+        "text": "6 places",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  },
+  {
+    "id": "toggle",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              1124.69,
+              498.89,
+              78.97,
+              22
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              589.05,
+              361.64,
+              83.71,
+              23.32
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              53.41,
+              224.4,
+              78.97,
+              22
+            ],
+            "target": [
+              53.41,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9688px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 2,
+        "geometry": {
+          "start": {
+            "copy": [
+              1223.37,
+              498.89,
+              110.39,
+              22
+            ],
+            "target": [
+              310.2,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              766.79,
+              361.64,
+              117.01,
+              23.32
+            ],
+            "target": [
+              310.2,
+              224.4,
+              24.81,
+              36.8
+            ],
+            "chipStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "110.391px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "1,240",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "true",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 2
+      },
+      {
+        "label": "restored",
+        "phase": "live",
+        "values": [
+          "6",
+          "1,240",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "true",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places",
+          "1,240 reviews"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 2
+      }
+    ],
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ],
+      [
+        1,
+        "ts-motion-fade"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          1124.69,
+          498.89,
+          63.18,
+          17.6
+        ],
+        "text": "6 places",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      },
+      {
+        "source": [
+          1223.37,
+          498.89,
+          88.31,
+          17.6
+        ],
+        "text": "1,240 reviews",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "6",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "true",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places",
+            "1,240 reviews"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 2
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "1,240",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "true",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places",
+        "1,240 reviews"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 2
+    }
+  },
+  {
+    "id": "zoom",
+    "width": 1440,
+    "theme": "light",
+    "ar": false,
+    "frames": [
+      {
+        "label": "departure",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1
+      },
+      {
+        "label": "travelling",
+        "phase": "live",
+        "values": [
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "false",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 1,
+        "fit": true,
+        "feed": 1,
+        "geometry": {
+          "start": {
+            "copy": [
+              1133.63,
+              538.56,
+              88.83,
+              24.75
+            ],
+            "target": [
+              59.32,
+              251.27,
+              26.64,
+              39.55
+            ],
+            "chipStyle": [
+              "78.9722px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9583px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "mid": {
+            "copy": [
+              596.47,
+              394.92,
+              94.16,
+              26.23
+            ],
+            "target": [
+              59.32,
+              251.27,
+              26.64,
+              39.55
+            ],
+            "chipStyle": [
+              "78.9722px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9583px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          },
+          "end": {
+            "copy": [
+              59.32,
+              251.27,
+              88.83,
+              24.75
+            ],
+            "target": [
+              59.32,
+              251.27,
+              26.64,
+              39.55
+            ],
+            "chipStyle": [
+              "78.9722px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ],
+            "copyStyle": [
+              "78.9583px",
+              "22px",
+              "rgb(0, 105, 42)",
+              "rgba(4, 184, 76, 0.08)",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "label": "landed",
+        "phase": "live",
+        "values": [
+          "6",
+          "—",
+          "—",
+          "—"
+        ],
+        "landed": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ],
+        "quiet": true,
+        "chips": [
+          "6 places"
+        ],
+        "active": 0,
+        "fit": true,
+        "feed": 1
+      }
+    ],
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "source": [
+          1133.63,
+          538.56,
+          71.07,
+          19.8
+        ],
+        "text": "6 places",
+        "inert": true,
+        "hidden": "true",
+        "pointer": "none",
+        "tab": -1,
+        "initial": {
+          "phase": "live",
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "quiet": true,
+          "chips": [
+            "6 places"
+          ],
+          "active": 1,
+          "fit": true,
+          "feed": 1
+        }
+      }
+    ],
+    "final": {
+      "phase": "live",
+      "values": [
+        "6",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "quiet": true,
+      "chips": [
+        "6 places"
+      ],
+      "active": 0,
+      "fit": true,
+      "feed": 1
+    }
+  }
+]

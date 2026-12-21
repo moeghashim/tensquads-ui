@@ -1,0 +1,344 @@
+{
+  "id": "en_light_1440_all",
+  "layout": {
+    "source": [
+      1138.15,
+      524.89,
+      105.39,
+      21.9
+    ],
+    "rail": 0,
+    "work": 202
+  },
+  "final": {
+    "state": {
+      "values": [
+        "6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+        "1,240\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n,\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+        "54\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+        "96\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9"
+      ],
+      "landed": [
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "chips": [
+        "6 places",
+        "1,240 reviews",
+        "54 items",
+        "16 hours/day"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "live"
+    },
+    "events": [
+      [
+        0,
+        "ob-stat-edge"
+      ],
+      [
+        0,
+        "ob-stat-pop"
+      ],
+      [
+        1,
+        "ob-stat-edge"
+      ],
+      [
+        1,
+        "ob-stat-pop"
+      ],
+      [
+        2,
+        "ob-stat-edge"
+      ],
+      [
+        2,
+        "ob-stat-pop"
+      ],
+      [
+        3,
+        "ob-stat-edge"
+      ],
+      [
+        3,
+        "ob-stat-pop"
+      ]
+    ],
+    "copies": [
+      {
+        "chip": "6 places",
+        "copy": "6 places",
+        "hidden": "true",
+        "inert": true,
+        "pointer": "none",
+        "live": null,
+        "chipCenter": [
+          1124.69,
+          498.89,
+          63.18,
+          17.6
+        ],
+        "target": [
+          53.41,
+          224.4,
+          24.81,
+          36.8
+        ],
+        "start": [
+          1124.68,
+          498.89,
+          78.97,
+          22
+        ],
+        "mid": [
+          589.04,
+          361.65,
+          83.71,
+          23.32
+        ],
+        "end": [
+          53.4,
+          224.4,
+          78.97,
+          22
+        ],
+        "held": {
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "chips": [
+            "6 places"
+          ],
+          "copies": 1,
+          "fit": true,
+          "phase": "live"
+        }
+      },
+      {
+        "chip": "1,240 reviews",
+        "copy": "1,240 reviews",
+        "hidden": "true",
+        "inert": true,
+        "pointer": "none",
+        "live": null,
+        "chipCenter": [
+          1223.37,
+          498.89,
+          88.31,
+          17.6
+        ],
+        "target": [
+          310.2,
+          224.4,
+          24.81,
+          36.8
+        ],
+        "start": [
+          1223.37,
+          498.89,
+          110.39,
+          22
+        ],
+        "mid": [
+          766.79,
+          361.65,
+          117.01,
+          23.32
+        ],
+        "end": [
+          310.21,
+          224.4,
+          110.39,
+          22
+        ],
+        "held": {
+          "values": [
+            "6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "true",
+            "false",
+            "false",
+            "false"
+          ],
+          "chips": [
+            "6 places",
+            "1,240 reviews"
+          ],
+          "copies": 1,
+          "fit": true,
+          "phase": "live"
+        }
+      },
+      {
+        "chip": "54 items",
+        "copy": "54 items",
+        "hidden": "true",
+        "inert": true,
+        "pointer": "none",
+        "live": null,
+        "chipCenter": [
+          1323.09,
+          498.89,
+          64.84,
+          17.6
+        ],
+        "target": [
+          567,
+          224.4,
+          24.81,
+          36.8
+        ],
+        "start": [
+          1323.08,
+          498.89,
+          81.05,
+          22
+        ],
+        "mid": [
+          945.04,
+          361.65,
+          85.91,
+          23.32
+        ],
+        "end": [
+          566.99,
+          224.4,
+          81.05,
+          22
+        ],
+        "held": {
+          "values": [
+            "6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+            "1,240\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n,\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "true",
+            "true",
+            "false",
+            "false"
+          ],
+          "chips": [
+            "6 places",
+            "1,240 reviews",
+            "54 items"
+          ],
+          "copies": 1,
+          "fit": true,
+          "phase": "live"
+        }
+      },
+      {
+        "chip": "16 hours/day",
+        "copy": "16 hours/day",
+        "hidden": "true",
+        "inert": true,
+        "pointer": "none",
+        "live": null,
+        "chipCenter": [
+          1138.15,
+          524.89,
+          84.71,
+          17.6
+        ],
+        "target": [
+          823.8,
+          224.4,
+          24.81,
+          36.8
+        ],
+        "start": [
+          1138.15,
+          524.89,
+          105.89,
+          22
+        ],
+        "mid": [
+          980.97,
+          374.65,
+          112.24,
+          23.32
+        ],
+        "end": [
+          823.8,
+          224.4,
+          105.89,
+          22
+        ],
+        "held": {
+          "values": [
+            "6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+            "1,240\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n,\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+            "54\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+            "—"
+          ],
+          "landed": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "chips": [
+            "6 places",
+            "1,240 reviews",
+            "54 items",
+            "16 hours/day"
+          ],
+          "copies": 1,
+          "fit": true,
+          "phase": "live"
+        }
+      }
+    ],
+    "visibleChips": [
+      [
+        1124.69,
+        498.89,
+        78.97,
+        22
+      ],
+      [
+        1223.37,
+        498.89,
+        110.39,
+        22
+      ],
+      [
+        1323.09,
+        498.89,
+        81.05,
+        22
+      ],
+      [
+        1138.15,
+        524.89,
+        105.89,
+        22
+      ]
+    ],
+    "rail": [
+      1245.6,
+      482.5,
+      388.8,
+      835
+    ]
+  }
+}

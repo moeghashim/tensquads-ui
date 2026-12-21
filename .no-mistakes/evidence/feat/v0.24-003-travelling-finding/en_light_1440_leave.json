@@ -1,0 +1,130 @@
+{
+  "id": "en_light_1440_leave",
+  "layout": {
+    "source": [
+      1124.69,
+      498.89,
+      71.57,
+      19.94
+    ],
+    "rail": 0,
+    "work": 162
+  },
+  "final": {
+    "state": {
+      "values": [
+        "6",
+        "1,240",
+        "SAR 38",
+        "After 01:00"
+      ],
+      "landed": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "chips": [
+        "6 places",
+        "1,240 reviews",
+        "54 items",
+        "16 hours/day"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "result"
+    },
+    "events": [],
+    "copies": [
+      {
+        "chip": "6 places",
+        "copy": "6 places",
+        "hidden": "true",
+        "inert": true,
+        "pointer": "none",
+        "chipCenter": [
+          1124.69,
+          498.89,
+          63.18,
+          17.6
+        ],
+        "target": [
+          53.41,
+          224.4,
+          24.81,
+          36.8
+        ],
+        "start": [
+          1124.68,
+          498.89,
+          78.97,
+          22
+        ],
+        "mid": [
+          589.04,
+          361.65,
+          83.71,
+          23.32
+        ],
+        "end": [
+          53.4,
+          224.4,
+          78.97,
+          22
+        ],
+        "held": {
+          "values": [
+            "—",
+            "—",
+            "—",
+            "—"
+          ],
+          "landed": [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          "chips": [
+            "6 places"
+          ],
+          "copies": 1,
+          "fit": true,
+          "phase": "live"
+        }
+      }
+    ],
+    "visibleChips": [
+      [
+        1124.69,
+        498.89,
+        78.97,
+        22
+      ],
+      [
+        1223.37,
+        498.89,
+        100.05,
+        19.94
+      ],
+      [
+        1323.09,
+        498.89,
+        73.46,
+        19.94
+      ],
+      [
+        1138.15,
+        524.89,
+        95.97,
+        19.94
+      ]
+    ],
+    "rail": [
+      1245.6,
+      482.5,
+      388.8,
+      835
+    ]
+  }
+}

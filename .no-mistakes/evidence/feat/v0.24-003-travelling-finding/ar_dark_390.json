@@ -1,0 +1,41 @@
+{
+  "id": "ar_dark_390",
+  "final": {
+    "state": {
+      "values": [
+        "٦",
+        "—",
+        "—",
+        "—"
+      ],
+      "landed": [
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "chips": [
+        "٦ مطاعم"
+      ],
+      "copies": 0,
+      "fit": true,
+      "phase": "live"
+    },
+    "events": [],
+    "copies": [],
+    "visibleChips": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "rail": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
