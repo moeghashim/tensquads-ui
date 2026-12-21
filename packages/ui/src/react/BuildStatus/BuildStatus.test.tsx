@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { useRef } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { BuildStatus, type BuildStatusStage, buildStatusStepText } from "./BuildStatus.js";
 import { buildStatusPropsSchema } from "./BuildStatus.openui.schema.js";
@@ -451,5 +452,318 @@ describe("BuildStatus", () => {
 		const scene = container.querySelector('[data-slot="build-status-scene"]');
 		expect(scene).not.toBeNull();
 		expect(within(scene as HTMLElement).getByText("Scene badge")).toBeInTheDocument();
+	});
+});
+
+describe("BuildStatus stage handoff", () => {
+	type Flight = { key: string | undefined; frames: Keyframe[] };
+
+	/** Fakes layout and WAAPI the way the layout helper tests do: each keyed element sits 40 px under the one before it. */
+	function layout() {
+		const flights: Flight[] = [];
+		const cancel = vi.fn();
+		const keyed = (element: HTMLElement) => {
+			const scope = element.closest('[data-slot="build-status"]');
+			return scope ? Array.from(scope.querySelectorAll("[data-ts-layout-key]")).indexOf(element) : -1;
+		};
+		const size = (element: HTMLElement) => {
+			if (element.classList.contains("ts-build-status__now-mate")) return 44;
+			if (element.classList.contains("ts-build-status__row-mate")) return 30;
+			return 300;
+		};
+		vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (this: HTMLElement) {
+			const index = keyed(this);
+			const menu = this.closest('[data-slot="build-status"]')?.querySelector(
+				'[data-slot="build-status-squadmate"][data-ts-layout-key="mate:menu"]',
+			);
+			return index > 0 ? index * 40 + (menu ? 20 : 0) : 0;
+		});
+		vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
+			return size(this);
+		});
+		vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
+			return size(this);
+		});
+		Object.defineProperty(HTMLElement.prototype, "animate", {
+			configurable: true,
+			value(this: HTMLElement, frames: Keyframe[]) {
+				flights.push({ key: this.dataset.tsLayoutKey, frames });
+				return {
+					cancel: () => {
+						this.style.removeProperty("transform");
+						cancel();
+					},
+					finished: Promise.resolve(),
+					playState: "running",
+				};
+			},
+		});
+		const travelled = () =>
+			flights.filter(({ frames }) => frames.some((frame) => "transform" in frame)).map(({ key }) => key);
+		return { flights, travelled, cancel };
+	}
+
+	afterEach(() => {
+		vi.restoreAllMocks();
+		vi.unstubAllGlobals();
+		delete (HTMLElement.prototype as Partial<HTMLElement>).animate;
+	});
+
+	function panel(stages: BuildStatusStage[], title = "Working") {
+		return <BuildStatus heading="Build status" stages={stages} title={title} status="Task 1 of 4" progress={0.25} />;
+	}
+
+	function root() {
+		return screen.getByRole("region", { name: "Build status" });
+	}
+
+	it("plays nothing on the first render or for a change that keeps the running stage", () => {
+		const { flights } = layout();
+		const { rerender } = render(panel(at(1)));
+		expect(flights).toEqual([]);
+
+		rerender(
+			<BuildStatus heading="Build status" stages={at(1)} title="Still searching" status="Task 2 of 4" progress={0.5}>
+				<div>Scene</div>
+			</BuildStatus>,
+		);
+		expect(flights).toEqual([]);
+		expect(root()).not.toHaveAttribute("data-handoff");
+	});
+
+	it("moves the finished portrait to its Done row and the next portrait into the Now card", async () => {
+		const { travelled } = layout();
+		const { container, rerender } = render(panel(at(1)));
+		rerender(panel(at(2)));
+
+		const moved = travelled();
+		expect(moved).toContain("mate:market");
+		expect(moved).toContain("mate:website");
+		expect(moved).toContain("label:next");
+		// Portraits of rows that stay move with their row, not on their own.
+		for (const still of ["mate:idea", "mate:menu", "mate:launch"]) expect(moved).not.toContain(still);
+
+		const marketRow = container.querySelector('[data-ts-layout-key="row:done:market"]');
+		expect(marketRow).toHaveAttribute("data-handoff-enter", "");
+		expect(container.querySelector('[data-slot="build-status-squadmate"]')).toHaveAttribute(
+			"data-ts-layout-key",
+			"mate:website",
+		);
+		expect(root()).toHaveAttribute("data-handoff", "");
+
+		await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
+		expect(container.querySelectorAll("[data-handoff-enter]")).toHaveLength(0);
+		expect(screen.getByRole("list", { name: "Done" }).querySelectorAll("li")).toHaveLength(2);
+	});
+
+	it("plays the handoff backwards when the owner goes to an earlier stage", async () => {
+		const { travelled } = layout();
+		const { container, rerender } = render(panel(at(2)));
+		rerender(panel(at(1)));
+
+		const moved = travelled();
+		expect(moved).toContain("mate:market");
+		expect(moved).toContain("mate:website");
+		expect(container.querySelector('[data-ts-layout-key="row:queued:website"]')).toHaveAttribute(
+			"data-handoff-enter",
+			"",
+		);
+		await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
+	});
+
+	it("moves every portrait with an old place in a jump over more than one stage", () => {
+		const { travelled } = layout();
+		const { rerender } = render(panel(at(1)));
+		rerender(panel(at(3)));
+
+		const moved = travelled();
+		for (const key of ["mate:market", "mate:website", "mate:menu"]) expect(moved).toContain(key);
+	});
+
+	function expectUniqueKeys() {
+		const keys = Array.from(root().querySelectorAll<HTMLElement>("[data-ts-layout-key]"), (element) => {
+			return element.dataset.tsLayoutKey;
+		});
+		expect(new Set(keys).size).toBe(keys.length);
+		expect(keys).toContain("mate:launch");
+	}
+
+	it.each([1, 4])("skips the handoff when stage %i gives way to completion", (running) => {
+		const { flights } = layout();
+		const { rerender } = render(panel(at(running)));
+		rerender(panel(at(5)));
+		expect(flights).toEqual([]);
+		expectUniqueKeys();
+	});
+
+	it("stops on idle and skips changes of and from the queued fallback", () => {
+		const { flights, cancel } = layout();
+		const { rerender } = render(panel(at(1)));
+		rerender(panel(at(2)));
+		expect(flights.length).toBeGreaterThan(0);
+		flights.length = 0;
+		for (const stages of [at(-1), at(-1).slice(1), at(3)]) {
+			rerender(panel(stages));
+			expectUniqueKeys();
+			expect(root()).not.toHaveAttribute("data-handoff");
+			expect(flights).toEqual([]);
+		}
+		expect(cancel).toHaveBeenCalled();
+	});
+
+	it.each(["root", "ancestor"])("stops active travel when the %s requests reduced motion", async (target) => {
+		const { cancel, flights } = layout();
+		const { container, rerender } = render(panel(at(1)));
+		const scope = root();
+		class Effect {
+			target = scope.querySelector("[data-ts-layout-key]");
+		}
+		vi.stubGlobal("KeyframeEffect", Effect);
+		Object.defineProperty(scope, "getAnimations", {
+			value: () => [{ effect: new Effect(), finished: Promise.resolve() }],
+		});
+		rerender(panel(at(2)));
+		expect(flights.length).toBeGreaterThan(0);
+		const node = target === "root" ? scope : container;
+		node.setAttribute("data-ts-motion-reduced", "");
+		await Promise.resolve();
+		expect(cancel).toHaveBeenCalledTimes(flights.length);
+	});
+
+	it("fades instead of travelling under reduced motion", () => {
+		const { flights, travelled } = layout();
+		const { rerender } = render(<div data-ts-motion-reduced="">{panel(at(1))}</div>);
+		rerender(<div data-ts-motion-reduced="">{panel(at(2))}</div>);
+
+		expect(flights.length).toBeGreaterThan(0);
+		expect(travelled()).toEqual([]);
+		for (const { frames } of flights) expect(frames).toEqual([{ opacity: 0 }, { opacity: 1 }]);
+	});
+
+	it("keeps outgoing and skipped portraits dim throughout a reduced-motion jump back to Next", () => {
+		const { flights, travelled } = layout();
+		const css = readFileSync(resolve(import.meta.dirname, "../../styles/build-status.css"), "utf8");
+		const reduced = (stage: number) => (
+			<div data-ts-motion-reduced="">
+				<style>{css}</style>
+				{panel(at(stage))}
+			</div>
+		);
+		const { rerender } = render(reduced(3));
+		rerender(reduced(1));
+
+		expect(travelled()).toEqual([]);
+		const next = screen.getByRole("list", { name: "Next" });
+		for (const key of ["mate:menu", "mate:website"]) {
+			const wrapper = next.querySelector(`[data-ts-layout-key="${key}"]`);
+			expect(flights.find((flight) => flight.key === key)?.frames).toEqual([{ opacity: 0 }, { opacity: 1 }]);
+			expect(wrapper?.firstElementChild).toHaveStyle({ opacity: "0.5" });
+		}
+	});
+
+	it("moves the rows and the scene for stages with no agent, and has no portrait to move", async () => {
+		const { travelled } = layout();
+		const plain = BASE.map(({ agent: _agent, ...stage }) => stage);
+		const { container, rerender } = render(panel(at(1, plain)));
+		rerender(panel(at(2, plain)));
+
+		expect(container.querySelectorAll('[data-ts-layout-key^="mate:"]')).toHaveLength(0);
+		expect(travelled()).toContain("label:next");
+		expect(travelled().some((key) => key?.startsWith("mate:"))).toBe(false);
+		expect(container.querySelector('[data-ts-layout-key="row:done:market"]')).toHaveAttribute(
+			"data-handoff-enter",
+			"",
+		);
+		await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
+	});
+
+	it.each([
+		{ start: 0, middle: 1, row: "queued", top: 240, staying: "launch" },
+		{ start: 4, middle: 3, row: "done", top: 300, staying: "idea" },
+	])("preserves the visible positions of interrupted $row portraits", ({ start, middle, row, top, staying }) => {
+		vi.stubGlobal(
+			"DOMMatrixReadOnly",
+			class {
+				a = 1;
+				d = 1;
+				e: number;
+				f: number;
+				constructor(transform?: string) {
+					this.e = transform ? 6 : 0;
+					this.f = transform ? -10 : 0;
+				}
+			},
+		);
+		const { flights, travelled } = layout();
+		const { rerender } = render(panel(at(start)));
+		rerender(panel(at(middle)));
+		for (const id of ["website", staying]) {
+			const key = `row:${row}:${id}`;
+			expect(travelled()).toContain(key);
+			const element = root().querySelector<HTMLElement>(`[data-ts-layout-key="${key}"]`);
+			if (element) element.style.transform = "matrix(1, 0, 0, 1, 6, -10)";
+		}
+		flights.length = 0;
+		rerender(panel(at(2)));
+		const website = flights.find(({ key }) => key === "mate:website");
+		expect(website?.frames[0]?.transform).toContain(`translate(6px, ${top - 10}px)`);
+		expect(travelled()).toContain(`row:${row}:${staying}`);
+		expect(travelled()).not.toContain(`mate:${staying}`);
+	});
+
+	it("starts a second change from the first one and leaves no handoff state behind", async () => {
+		layout();
+		const { container, rerender } = render(panel(at(1)));
+		rerender(panel(at(2)));
+		rerender(panel(at(3)));
+
+		await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
+		expect(container.querySelectorAll("[data-handoff-enter]")).toHaveLength(0);
+		expect(screen.getByRole("img", { name: "Step 4 of 5, Menu" })).toBeInTheDocument();
+	});
+
+	it("preserves the scene and footer wrappers and their child state across stage changes", () => {
+		layout();
+		function StageHistory({ stage }: { stage: number }) {
+			const initial = useRef(stage);
+			return (
+				<span>
+					Started at {initial.current}, now {stage}
+				</span>
+			);
+		}
+		const full = (running: number) => (
+			<BuildStatus
+				heading="Build status"
+				stages={at(running)}
+				title="Working"
+				footer={<StageHistory stage={running} />}
+			>
+				<StageHistory stage={running} />
+			</BuildStatus>
+		);
+		const { container, rerender } = render(full(1));
+		const wrappers = ["build-status-scene", "build-status-footer"].map((name) => ({
+			name,
+			element: slot(container, name)[0],
+		}));
+		for (const running of [2, 1, 3, 5, -1, 2]) {
+			rerender(full(running));
+			for (const { name, element } of wrappers) {
+				const current = slot(container, name);
+				expect(current).toHaveLength(1);
+				expect(current[0]).toBe(element);
+				expect(element).toHaveTextContent(`Started at 1, now ${running}`);
+			}
+		}
+	});
+
+	it("keeps the announcement and the accessible structure of a change", () => {
+		layout();
+		const { rerender } = render(panel(at(1)));
+		rerender(panel(at(2)));
+		expect(screen.getByRole("status")).toHaveTextContent("Market is done. Now: Website");
+		expect(screen.getAllByRole("img", { name: /^Angkor/ })).toHaveLength(1);
+		expect(screen.getAllByRole("img", { name: /^Machu/ })).toHaveLength(1);
 	});
 });
