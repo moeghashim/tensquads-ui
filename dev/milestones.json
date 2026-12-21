@@ -407,6 +407,16 @@
         "009-chat-box-focus",
         "010-gallery-address"
       ]
+    },
+    {
+      "id": "v0.24-status-motion",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-stage-handoff",
+        "003-travelling-finding",
+        "004-accept"
+      ]
     }
   ]
 }
