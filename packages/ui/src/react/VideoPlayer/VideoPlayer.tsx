@@ -138,6 +138,7 @@ function Player({
 	const preview = useRef(false);
 	const pendingSeek = useRef<number | null>(null);
 	const metadata = useRef(false);
+	const inspected = useRef<HTMLVideoElement>(null);
 	const [playing, setPlaying] = useState(false);
 	const [silent, setSilent] = useState(muted);
 	const [duration, setDuration] = useState(0);
@@ -177,6 +178,20 @@ function Player({
 	useEffect(() => {
 		setSilent(muted);
 	}, [muted]);
+
+	useEffect(() => {
+		const video = media.current;
+		if (!video || inspected.current === video) return;
+		inspected.current = video;
+		if (video.readyState >= video.HAVE_METADATA) metadataLoaded(video);
+		if (video.error || (typeof src !== "string" && video.networkState === video.NETWORK_NO_SOURCE)) {
+			loadFailed();
+			return;
+		}
+		video.querySelectorAll("track").forEach((track, index) => {
+			if (track.readyState === track.ERROR) trackFailed(video, index);
+		});
+	});
 
 	function stopPreview() {
 		const video = media.current;
@@ -225,6 +240,19 @@ function Player({
 			video.currentTime = next;
 		}
 		setPosition(next);
+	}
+	function metadataLoaded(video: HTMLVideoElement) {
+		metadata.current = true;
+		const length = video.duration;
+		setDuration(Number.isFinite(length) ? length : 0);
+		flushPendingSeek(video);
+	}
+	function trackFailed(video: HTMLVideoElement, index: number) {
+		const track = tracks[index];
+		if (!track) return;
+		const failed = video.textTracks?.[index];
+		if (failed) failed.mode = "disabled";
+		setFailedTracks((previous) => new Set(previous).add(track.src));
 	}
 	function loadFailed() {
 		if (!automatic || plain || metadata.current) {
@@ -366,12 +394,7 @@ function Player({
 							loop={loop}
 							muted={silent || preview.current}
 							playsInline={playsInline}
-							onLoadedMetadata={(event) => {
-								metadata.current = true;
-								const length = event.currentTarget.duration;
-								setDuration(Number.isFinite(length) ? length : 0);
-								flushPendingSeek(event.currentTarget);
-							}}
+							onLoadedMetadata={(event) => metadataLoaded(event.currentTarget)}
 							onCanPlay={(event) => flushPendingSeek(event.currentTarget)}
 							onTimeUpdate={(event) => {
 								if (!event.currentTarget.seeking && pendingSeek.current === null) {
@@ -411,11 +434,7 @@ function Player({
 								if (event.target === video) loadFailed();
 								if (!(event.target instanceof HTMLTrackElement)) return;
 								const index = Array.from(video.querySelectorAll("track")).indexOf(event.target);
-								const track = tracks[index];
-								if (!track) return;
-								const failed = video.textTracks?.[index];
-								if (failed) failed.mode = "disabled";
-								setFailedTracks((previous) => new Set(previous).add(track.src));
+								trackFailed(video, index);
 							}}
 						>
 							{typeof src !== "string" &&

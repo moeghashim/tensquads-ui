@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createParser } from "@openuidev/lang-core";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTensquadsLibrary, TensquadsRenderer } from "../../openui/index.js";
 import { VideoPlayer } from "./VideoPlayer.js";
@@ -173,6 +174,52 @@ describe("VideoPlayer", () => {
 		const attribute = () => video().getAttribute("crossorigin");
 		const status = () => screen.queryByRole("status");
 		const lastSource = () => Array.from(video().querySelectorAll("source")).at(-1) as HTMLSourceElement;
+		function hydratePlayer(source: string | typeof list, prepare: (element: HTMLVideoElement) => void) {
+			const ui = <VideoPlayer src={source} tracks={[remoteTrack]} />;
+			const container = document.body.appendChild(document.createElement("div"));
+			container.innerHTML = renderToString(ui);
+			prepare(video());
+			render(ui, { container, hydrate: true });
+		}
+		it("retries a video that failed before hydration without CORS", () => {
+			hydratePlayer(remote, (element) => {
+				Object.defineProperty(element, "error", { value: { code: 4 } });
+			});
+			expect(attribute()).toBeNull();
+			expect(video().getAttribute("src")).toBe(remote);
+		});
+		it("retries an exhausted source list before handling the plain attempt's failure", () => {
+			hydratePlayer(list, (element) => {
+				Object.defineProperty(element, "networkState", { value: element.NETWORK_NO_SOURCE });
+			});
+			expect(attribute()).toBeNull();
+			fireEvent.error(lastSource());
+			expect(status()?.textContent).toBe("Video unavailable");
+		});
+		it("uses metadata loaded before hydration and skips retry on a later failure", () => {
+			hydratePlayer(remote, (element) => {
+				Object.defineProperty(element, "readyState", { value: element.HAVE_METADATA });
+				Object.defineProperty(element, "duration", { value: 75 });
+			});
+			expect(screen.getByRole("slider").getAttribute("aria-valuemax")).toBe("75");
+			fireEvent.error(video());
+			expect(status()?.textContent).toBe("Video unavailable");
+		});
+		it("hides captions that failed before hydration without retrying the video", () => {
+			hydratePlayer(remote, (element) => {
+				Object.defineProperty(element.querySelector("track"), "readyState", { value: HTMLTrackElement.ERROR });
+			});
+			expect(attribute()).toBe("anonymous");
+			expect(screen.queryByRole("button", { name: "Captions" })).toBeNull();
+			expect(status()).toBeNull();
+		});
+		it("checks caption failures on the newly mounted plain attempt", () => {
+			render(<VideoPlayer src={remote} tracks={[remoteTrack]} />);
+			vi.spyOn(HTMLTrackElement.prototype, "readyState", "get").mockReturnValue(HTMLTrackElement.ERROR);
+			fireEvent.error(video());
+			expect(attribute()).toBeNull();
+			expect(screen.queryByRole("button", { name: "Captions" })).toBeNull();
+		});
 		it.each([
 			{ name: "a relative video", src },
 			{ name: "an absolute video", src: remote },
