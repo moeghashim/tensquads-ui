@@ -403,7 +403,9 @@
         "005-website-frame-build",
         "006-onboarding-template",
         "007-accept",
-        "008-feed-still-portrait"
+        "008-feed-still-portrait",
+        "009-chat-box-focus",
+        "010-gallery-address"
       ]
     }
   ]
