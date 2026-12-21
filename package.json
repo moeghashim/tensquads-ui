@@ -94,8 +94,8 @@
 	"dependencies": {
 		"@openuidev/lang-core": "1.1.1",
 		"@openuidev/react-lang": "1.1.1",
-		"@ui-sdk/core": "0.1.0-beta.25",
-		"@ui-sdk/react": "0.1.0-beta.25",
+		"@ui-sdk/core": "0.1.0-beta.26",
+		"@ui-sdk/react": "0.1.0-beta.26",
 		"three": "^0.187.0",
 		"zod": "4.6.7"
 	},
