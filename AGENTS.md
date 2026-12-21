@@ -29,18 +29,18 @@ Before changing code, send a receipt listing the files read and the output of `p
 ## Workflow
 
 - Work on one task, one branch, and one pull request. Name the branch `feat/<milestone>-NNN-slug`, using hyphens. Git cannot create a task branch nested under a milestone branch with the same prefix.
-- If Opus gives you a worktree under `.worktrees/`, work only in that folder (PLAN.md D39). Run `pnpm install --frozen-lockfile` there, and set a `PREVIEW_PORT` of your own (for example `PREVIEW_PORT=5180 pnpm run verify`) so your e2e run does not collide with another agent's.
+- If the orchestrator gives you a worktree under `.worktrees/`, work only in that folder (PLAN.md D39). Run `pnpm install --frozen-lockfile` there, and set a `PREVIEW_PORT` of your own (for example `PREVIEW_PORT=5180 pnpm run verify`) so your e2e run does not collide with another agent's.
 - Start every run with `no-mistakes axi run --base-branch <milestone branch> --intent "<one line>"` and drive it to an `outcome:` before pushing.
 - Set the PR base to the milestone branch when opening it. Do not open it against `main`; that makes the DCO check include the full milestone history.
 - Use Conventional Commit messages and sign off every commit with the required DCO identity. Do not amend or rewrite commits during a run. A rewrite can strand the branch in the gate.
 - Push only through `no-mistakes`. If a commit is unsigned, stop and report its SHA. If a branch is stranded, stop and report it. Never force-push.
 - Handle `ask-user` findings by accepting fixes that bring the change into line with `PLAN.md`; reject out-of-scope findings with a reason. Stop if a finding conflicts with the Decisions log.
-- Opus reviews and merges after its sign-off and green checks (PLAN.md D15). Do not merge your own PR.
+- The orchestrator reviews and merges after its sign-off and green checks (PLAN.md D15). PLAN.md §11 names the current orchestrator and builder models. Do not merge your own PR.
 - Report evidence for completion, including commands and exit codes, CI status, and gate status.
 
 ### DCO merge rule
 
-GitHub may author a squash merge as `Moes`. The DCO app requires the sign-off name and email to match the author exactly. For that merge, use `gh pr merge --squash --author-email mohanadgh@gmail.com` and include `Signed-off-by: Moes <mohanadgh@gmail.com>` in the squash body. Alternatively, merge locally with author `Moe Ghashim`. Opus owns the merge.
+GitHub may author a squash merge as `Moes`. The DCO app requires the sign-off name and email to match the author exactly. For that merge, use `gh pr merge --squash --author-email mohanadgh@gmail.com` and include `Signed-off-by: Moes <mohanadgh@gmail.com>` in the squash body. Alternatively, merge locally with author `Moe Ghashim`. The orchestrator owns the merge.
 
 ### Decide or escalate
 
@@ -67,7 +67,7 @@ Do not edit `PLAN.md`, `AGENTS.md`, `dev/**`, or `design/**` as part of routine 
 
 ## UI SDK updates
 
-Follow PLAN.md §14. Keep `@ui-sdk/core` and `@ui-sdk/react` on the same exact newest version: use the `beta` tag before 1.0 and `latest` after 1.0. The daily update job refreshes both packages and the installed UI SDK skill, runs `pnpm run verify`, and pushes the branch `bot/ui-sdk-update` with the PR body in the run summary. GitHub Actions may not open PRs here; Opus opens the PR from that branch. Only the bot rewrites `bot/ui-sdk-update`: it regenerates the branch when the base or the release changes and leaves it alone otherwise. Review upstream release notes, fix breaks in the smallest change, and never pin back without an open question. If UI SDK adds a component we built from core primitives, open a task to replace the local implementation. The bot's CI gate is the exception to pushing through `no-mistakes`.
+Follow PLAN.md §14. Keep `@ui-sdk/core` and `@ui-sdk/react` on the same exact newest version: use the `beta` tag before 1.0 and `latest` after 1.0. The daily update job refreshes both packages and the installed UI SDK skill, runs `pnpm run verify`, and pushes the branch `bot/ui-sdk-update` with the PR body in the run summary. GitHub Actions may not open PRs here; the orchestrator opens the PR from that branch. Only the bot rewrites `bot/ui-sdk-update`: it regenerates the branch when the base or the release changes and leaves it alone otherwise. Review upstream release notes, fix breaks in the smallest change, and never pin back without an open question. If UI SDK adds a component we built from core primitives, open a task to replace the local implementation. The bot's CI gate is the exception to pushing through `no-mistakes`.
 
 ## Component completion
 
@@ -113,5 +113,5 @@ Write in Simplified Technical English: short, direct sentences and one idea per 
 ## Decisions
 - <decision or none>
 
-Implemented by <builder model>; reviewed by Claude Opus 5.5.
+Implemented by <builder model>; reviewed by <orchestrator model>.
 ```

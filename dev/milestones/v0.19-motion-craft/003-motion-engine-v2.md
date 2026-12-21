@@ -17,6 +17,11 @@ Build the zero-dependency internal Motion Engine v2 per PLAN.md D65 (approved pr
 - `motion.css`: upgrade existing recipes (`ts-motion-press`, `ts-motion-swap`, `ts-motion-popup`, `ts-motion-mark`, `ts-motion-reveal`, `ts-motion-resolve`) to use `--ts-spring-*` and `--ts-duration-spring-*` tokens, plus new recipes (`ts-motion-stream-enter`, `ts-motion-auto-height`, `ts-motion-toast-deck`) with full `[data-ts-motion-reduced]` and `@media (prefers-reduced-motion: reduce)` fallbacks.
 
 ## Acceptance criteria
-- [ ] All modules are `"use client"` safe for Next.js App Router and zero external dependencies are added.
-- [ ] Unit tests cover RK4 spring math, velocity handoff, cancellation, `useAutoHeight`, `useDragDismiss` (LTR & RTL), FLIP fallback, and reduced-motion instant/fade behavior.
-- [ ] `pnpm run check` and `e2e/motion-recipes.spec.ts` pass.
+- [x] All modules are `"use client"` safe for Next.js App Router and zero external dependencies are added.
+- [x] Unit tests cover RK4 spring math, velocity handoff, cancellation, `useAutoHeight`, `useDragDismiss` (LTR & RTL), FLIP fallback, and reduced-motion instant/fade behavior.
+- [x] `pnpm run check` and `e2e/motion-recipes.spec.ts` pass.
+
+## Verified (Fable, 2026-12-21)
+- `spring.ts`, `layout.ts`, `useAutoHeight.ts` and `useDragDismiss.ts` start with `"use client"`. The v0.19 merge (8232f51f) did not change `package.json`. Nothing under `internal/motion/` is exported from `packages/ui/src/react/index.ts`.
+- `internal/motion/engine.test.tsx` covers the spring (velocity through a reversal, cancellation, a change of the system motion setting), auto height with reduced motion and unmount, drag in LTR and RTL with snap back, and layout moves that start during a move.
+- CI run 49153218033 on the merged head c36e7f17 passed `check`, the unit jobs and the full e2e plan. The plan includes `e2e/motion-recipes.spec.ts`.

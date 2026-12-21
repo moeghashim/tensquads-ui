@@ -376,12 +376,20 @@
     },
     {
       "id": "v0.21-video-player",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-video-player-component",
         "003-generation-queue-and-gallery",
         "004-accept"
+      ]
+    },
+    {
+      "id": "v0.22-onboarding-studio-split",
+      "status": "done",
+      "tasks": [
+        "001-studio-split-and-voice-menu",
+        "002-accept"
       ]
     }
   ]
