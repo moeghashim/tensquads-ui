@@ -11,7 +11,9 @@ type Copy = {
 	titles: Record<string, { running: string; done: string }>;
 	status: (n: number, m: number) => string;
 	scene: string;
-	examples: { first: string; middle: string; complete: string; done: string; live: string };
+	examples: { first: string; middle: string; complete: string; done: string; live: string; handoff: string };
+	nextStage: string;
+	previousStage: string;
 	send: string;
 	reset: string;
 	openui: string;
@@ -74,7 +76,10 @@ const COPY: Record<Locale, Copy> = {
 			complete: "Running stage complete",
 			done: "Every stage done",
 			live: "Live events",
+			handoff: "Stage handoff",
 		},
+		nextStage: "Next stage",
+		previousStage: "Previous stage",
 		send: "Send next event",
 		reset: "Start again",
 		openui: "OpenUI fixture",
@@ -127,7 +132,10 @@ const COPY: Record<Locale, Copy> = {
 			complete: "المرحلة الحالية مكتملة",
 			done: "كل المراحل مكتملة",
 			live: "أحداث مباشرة",
+			handoff: "تسليم المرحلة",
 		},
+		nextStage: "المرحلة التالية",
+		previousStage: "المرحلة السابقة",
 		send: "إرسال الحدث التالي",
 		reset: "البدء من جديد",
 		openui: "عينة OpenUI",
@@ -192,6 +200,9 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 	const copy = COPY[locale];
 	const total = copy.stages.length;
 	const [event, setEvent] = useState(FIRST_EVENT);
+	const [handoff, setHandoff] = useState(1);
+	const handoffStage = copy.stages[Math.min(handoff, total - 1)];
+	const handoffDone = handoff >= total;
 	const liveRunning = Math.min(total, Math.floor(event / EVENTS_PER_STAGE));
 	const liveTask = event % EVENTS_PER_STAGE;
 	const liveStages = stagesAt(copy, liveRunning);
@@ -287,6 +298,35 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 						data-testid="build-status-live"
 					>
 						{liveDone ? null : <Placeholder text={copy.scene} />}
+					</BuildStatus>
+				</div>
+			</section>
+
+			<section
+				aria-label={copy.examples.handoff}
+				style={{ display: "grid", gap: "var(--ts-space-3)", justifyItems: "start" }}
+			>
+				<div style={{ display: "flex", flexWrap: "wrap", gap: "var(--ts-space-2)" }}>
+					<Button variant="outline" disabled={handoff <= 0} onClick={() => setHandoff((value) => value - 1)}>
+						{copy.previousStage}
+					</Button>
+					<Button disabled={handoffDone} onClick={() => setHandoff((value) => value + 1)}>
+						{copy.nextStage}
+					</Button>
+				</div>
+				<div style={panelStyle}>
+					<BuildStatus
+						heading={copy.heading}
+						stages={stagesAt(copy, handoff)}
+						title={handoffStage ? (copy.titles[handoffStage.id]?.[handoffDone ? "done" : "running"] ?? "") : ""}
+						status={handoffDone ? undefined : copy.status(1, TASKS_PER_STAGE)}
+						progress={handoffDone ? undefined : 0.25}
+						footer={handoffDone ? undefined : handoffStage?.nextDetail}
+						locale={locale}
+						aria-label={`${copy.heading} · ${copy.examples.handoff}`}
+						data-testid="build-status-handoff"
+					>
+						{handoffDone ? null : <Placeholder text={copy.scene} />}
 					</BuildStatus>
 				</div>
 			</section>

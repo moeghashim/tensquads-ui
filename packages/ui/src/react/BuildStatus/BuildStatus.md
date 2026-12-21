@@ -67,10 +67,22 @@ Layout uses logical properties, so the meter fills from the inline start and the
 - The title and the status line rise 6 px and fade in when their text changes (`--ts-duration-enter`, `--ts-ease-enter`). They do not animate on the first render.
 - The progress bar and the running meter segment move with `--ts-ease-move` (`--ts-duration-spring-smooth`) when the host sends a new `progress`. No timer in the component moves progress.
 - A light travels along the bar every 1.6 s, only while a stage is running and not complete.
+- **Stage handoff** (D73). When the stage in the "Now" card changes after the first render, the panel shows who hands the work to whom. It plays for a change in either direction and for a jump over more than one stage:
+  1. The portrait of the stage that was running travels from the "Now" card to the portrait place of its new row ("Done" when the build moved forward, "Next" when the owner went back). It shrinks from 44 px to 30 px on the way.
+  2. The portrait of the new running stage travels from its old row into the "Now" card and grows from 30 px to 44 px.
+  3. Rows and list labels that stay glide to their new places. A portrait inside a row that stays moves with its row.
+  4. The text of a row that is new in its list rises in when its portrait is half way. A row that is new in "Done" shows a light success tint (`--ts-success-surface`) that fades once (`--ts-duration-spring-gentle`, `--ts-ease-basic`).
+  5. The new scene and footer rise in when the portrait arrives.
+
+  The travel uses the internal layout helper (D36) with `--ts-duration-spring-smooth` and the smooth spring. It follows the real positions of the elements, so it mirrors in RTL. The travelling portrait is the element at its new place, so the panel adds no copy, no announcement and no element to the accessibility tree. A portrait with no old place fades in. A second change during a travel starts from where the elements are. While the handoff plays, the root has `data-handoff` and a row or portrait with no old place has `data-handoff-enter`; both go away when the motion ends or is cancelled. The panel keeps its final size during the motion.
+- Nothing travels on the first render, for a change of `title`, `status`, `progress`, `children` or `footer` only, or when every stage becomes done (the last stage stays in the "Now" card). A stage with no `agent` has no portrait, and only its row and the scene move.
+- A portrait that travels does not start a second performer: only the squadmate in the "Now" card acts out its state.
 
 ## Reduced motion
 
 With `prefers-reduced-motion: reduce` or an ancestor with `[data-ts-motion-reduced]` there is no light and no rise. Changed text fades in (`--ts-duration-basic`). The bar and the segment jump to their new value. The squadmate is still and shows its state with its badge.
+
+In a stage handoff nothing travels and nothing scales. The portraits, the rows, the row text and the scene show at their final places with one fade (`--ts-duration-basic`, `--ts-ease-basic`), and a new "Done" row shows no tint. The preference is read when the handoff starts, after hydration. If the owner turns on reduced motion during a travel, the travel ends at the final state.
 
 ## OpenUI
 
