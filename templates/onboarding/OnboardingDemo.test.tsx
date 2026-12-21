@@ -512,6 +512,11 @@ describe("OnboardingDemo build status rail", () => {
 		expect(field("Location and hours")).toHaveAttribute("data-state", "waiting");
 		expect(within(now()).getByText("1 of 3 answers")).toBeInTheDocument();
 		expect(screen.queryByText("Answer Petra’s questions to complete your business brief.")).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 32–36)" }));
+		expect(within(now()).getByText("Petra has your brief")).toBeInTheDocument();
+		expect(within(now()).getByText("3 of 3 answers · ready for market research")).toBeInTheDocument();
+		expect(within(now()).queryByText("Petra is writing your brief")).toBeNull();
 	});
 
 	test("the Market scene, the feed and the stat tiles read one research tick", () => {
@@ -565,6 +570,31 @@ describe("OnboardingDemo build status rail", () => {
 		expect(container.querySelector('[data-website-status="ready"]')).toBeInTheDocument();
 		expect(within(now()).getByText("Angkor finished your website")).toBeInTheDocument();
 	});
+
+	test("after a finished interview Petra's follow-up does not introduce her again", () => {
+		render(<OnboardingDemo />);
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 32–36)" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start market research" }));
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		const log = within(screen.getByRole("log", { name: "Conversation with Petra" }));
+		expect(log.getAllByText(/I[’']m Petra/)).toHaveLength(1);
+		expect(log.getByText(PETRA_BAR_COPY.en.followUp)).toBeInTheDocument();
+		expect(log.getByText(INTERVIEW_COPY.en.q1)).toBeInTheDocument();
+	});
+
+	test.each(["en", "ar"] as const)(
+		"a stage opened by URL shows only Petra's introduction, never an unanswered question (%s)",
+		(locale) => {
+			render(<OnboardingDemo initialStage="market" initialResearchPhase="result" locale={locale} />);
+			fireEvent.click(screen.getByRole("button", { name: PETRA_BAR_COPY[locale].conversation }));
+			const log = within(screen.getByRole("log", { name: PETRA_BAR_COPY[locale].logLabel }));
+			expect(log.getByText(PETRA_BAR_COPY[locale].followUpIntro)).toBeInTheDocument();
+			expect(log.queryByText(INTERVIEW_COPY[locale].q1)).toBeNull();
+			expect(log.queryByText(INTERVIEW_COPY[locale].greeting)).toBeNull();
+		},
+	);
 
 	test("opens and closes the conversation above the Petra bar with focus restored", () => {
 		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);

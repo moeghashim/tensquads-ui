@@ -18,6 +18,11 @@ export interface WebsiteStageProps {
 	readonly onBackToResearch: () => void;
 	/** The shared build step. The rail's `SiteBuildMap` reads the same value. */
 	readonly buildTick: number;
+	/**
+	 * Shows the frame's own side list of build steps. Off in the split layout, where the rail's
+	 * `SiteBuildMap` is the list of steps; on in Full page mode, where the rail is hidden.
+	 */
+	readonly showSteps?: boolean;
 	readonly initialDevice?: WebsiteBuildDevice;
 	readonly initialSelectedSectionId?: string | null;
 }
@@ -29,6 +34,7 @@ export function WebsiteStage({
 	onContinueToMenu,
 	onBackToResearch,
 	buildTick,
+	showSteps = false,
 	initialDevice = "desktop",
 	initialSelectedSectionId = null,
 }: WebsiteStageProps) {
@@ -185,6 +191,7 @@ export function WebsiteStage({
 				status={isReady ? "ready" : "building"}
 				agent="angkor"
 				followBuild
+				showSteps={showSteps}
 				device={device}
 				onDeviceChange={setDevice}
 				frameLocale={frameLocale}

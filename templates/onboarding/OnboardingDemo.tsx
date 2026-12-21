@@ -510,6 +510,7 @@ export function OnboardingDemo({
 								locale={locale}
 								appliedGapIds={appliedGapIds}
 								buildTick={buildTick}
+								showSteps={expanded}
 								onContinueToMenu={() => navigate("menu")}
 								onBackToResearch={() => {
 									setResearchPhase("result");

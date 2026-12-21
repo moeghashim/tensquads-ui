@@ -225,6 +225,11 @@ for (const viewport of [
 		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 		const pickup = "Estimated pickup in 12 minutes · Olaya counter";
 		await expect(page.frameLocator(".stage-frame").getByText(pickup)).toBeInViewport({ ratio: 1 });
+		if (viewport.width === 390) {
+			// The receipt buttons wrap to two rows instead of cutting the label.
+			const publish = page.frameLocator(".stage-frame").getByRole("button", { name: "Publish store with Petra" });
+			expect(await publish.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+		}
 		await page.getByRole("button", { name: "View", exact: true }).click();
 		await page.getByRole("button", { name: "Expand", exact: true }).click();
 		const dialog = page.locator(".sl-expand-dialog");
@@ -243,6 +248,30 @@ async function answerInterview(page: Page) {
 	await page.getByRole("button", { name: "Late-night smash burgers" }).click();
 	await page.getByRole("button", { name: "Olaya District · open till 3 am" }).click();
 	await page.getByRole("button", { name: "Mid-range (SAR 32–36)" }).click();
+}
+
+/**
+ * D33: one performer. Every running, looping squadmate animation (`ts-sm-*`) is inside the rail's Now card,
+ * and the Now card has one.
+ */
+async function expectOnePerformer(page: Page) {
+	const loops = await page.evaluate(() =>
+		document
+			.getAnimations()
+			.filter(
+				(animation): animation is CSSAnimation =>
+					animation instanceof CSSAnimation &&
+					animation.animationName.startsWith("ts-sm-") &&
+					animation.playState === "running" &&
+					animation.effect?.getTiming().iterations === Infinity,
+			)
+			.map((animation) => {
+				const target = (animation.effect as KeyframeEffect | null)?.target;
+				return target instanceof Element && target.closest('[data-slot="build-status-now"]') !== null;
+			}),
+	);
+	expect(loops.length).toBeGreaterThan(0);
+	expect(loops.filter((inNow) => !inNow)).toHaveLength(0);
 }
 
 /** Pauses the page clock so the template's one timer per stage moves only when the test runs it. */
@@ -288,6 +317,10 @@ test.describe("onboarding build status rail (D70)", () => {
 		await expect(brief.locator('[data-state="filled"]')).toHaveText(["BusinessLate-night smash burgers"]);
 		await expect(brief.locator('[data-state="waiting"]')).toContainText("Location and hours");
 		await expect(now(page).getByText("1 of 3 answers")).toBeVisible();
+		await page.getByRole("button", { name: "Olaya District · open till 3 am" }).click();
+		await page.getByRole("button", { name: "Mid-range (SAR 32–36)" }).click();
+		await expect(now(page).getByText("Petra has your brief")).toBeVisible();
+		await expect(now(page).getByText("3 of 3 answers · ready for market research")).toBeVisible();
 	});
 
 	test("the Market scene, the feed and the stat tiles reach done together", async ({ page }) => {
@@ -298,6 +331,7 @@ test.describe("onboarding build status rail (D70)", () => {
 		await page.getByRole("button", { name: "Start market research" }).click();
 		await expect(page.locator('[data-research-phase="live"]')).toBeVisible();
 		// Only the squadmate in the Now card moves while the stage runs (D33).
+		await expectOnePerformer(page);
 		await expect(page.locator(".ts-squadmate[data-animated]")).toHaveCount(1);
 		await expect(now(page).locator(".ts-squadmate[data-animated]")).toHaveCount(1);
 		expect(
@@ -370,6 +404,22 @@ test.describe("onboarding build status rail (D70)", () => {
 		await expect(now(page).getByText("Angkor finished your website")).toBeVisible();
 	});
 
+	test("only the Now card squadmate moves while the website builds; Full page shows the frame's own steps", async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openOnboarding(page, "&stage=website");
+		await expect(
+			page.locator('.ob-website [data-slot="website-build-frame-section"][data-state="building"]'),
+		).toHaveCount(1);
+		// The rail's map is the list of steps in the split layout, so the frame has no side list.
+		await expect(page.locator('.ob-website [data-slot="website-build-frame-steps"]')).toHaveCount(0);
+		await expectOnePerformer(page);
+		await page.getByRole("button", { name: "Full page" }).click();
+		await expect(rail(page)).toBeHidden();
+		await expect(page.locator('.ob-website [data-slot="website-build-frame-steps"]')).toBeVisible();
+	});
+
 	test("the conversation opens above the Petra bar and closes with focus restored", async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await openOnboarding(page, "&stage=market");
@@ -405,6 +455,31 @@ test.describe("onboarding build status rail (D70)", () => {
 		await expect(sheet).toBeHidden();
 		await expect(strip).toBeFocused();
 		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+	});
+
+	test("the rail folds into the status strip at 960 px and below, with no horizontal scroll", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		for (const stage of ["market", "website"]) {
+			await openOnboarding(page, `&stage=${stage}`);
+			for (const width of [390, 641, 768, 960, 961, 1024]) {
+				await page.setViewportSize({ width, height: 900 });
+				const strip = page.getByRole("button", { name: /^Build status · Step / });
+				if (width <= 960) {
+					await expect(rail(page)).toBeHidden();
+					await expect(strip).toBeVisible();
+				} else {
+					await expect(rail(page)).toBeVisible();
+					await expect(strip).toBeHidden();
+				}
+				expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+			}
+		}
+		await page.setViewportSize({ width: 768, height: 900 });
+		await page.getByRole("button", { name: /^Build status · Step / }).click();
+		const sheet = page.getByRole("dialog", { name: "Build status" });
+		await expect(sheet.getByRole("region", { name: "Build status" })).toBeVisible();
+		await page.keyboard.press("Escape");
+		await expect(sheet).toBeHidden();
 	});
 
 	test("reduced motion opens the report at once and the rail shows the finished search with no loop", async ({

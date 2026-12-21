@@ -1216,15 +1216,8 @@ export const templates = {
 	onboarding: {
 		file: "OnboardingDemo.tsx",
 		group: "conversation",
-		highlightComponents: ["StageTrack", "CompetitorMap", "WebsiteBuildFrame"],
+		highlightComponents: ["BuildStatus", "CompetitorMap", "WebsiteBuildFrame"],
 		components: [
-			{
-				name: "StageTrack",
-				role: {
-					en: "Stays visible under the top bar and moves through Idea, Market, Website, Menu and Launch.",
-					ar: "يبقى ظاهراً أسفل الشريط العلوي وينتقل بين الفكرة والسوق والموقع والقائمة والإطلاق.",
-				},
-			},
 			{
 				name: "CompetitorMap",
 				role: {
@@ -1408,23 +1401,23 @@ export const templates = {
 				],
 				layoutRows: [
 					[
-						"Desktop (>= 960 px)",
-						"Sticky top bar with Petra's squad panel and Demo data badge, StageTrack, then two-column research, website frame and menu layouts.",
+						"Desktop (> 960 px)",
+						"Top bar with the brand, a hand-built nav of five stage buttons and the Demo data badge. Below it, the work view with the Petra bar at its end, and the read-only BuildStatus rail at the inline end.",
 					],
 					[
-						"Phone (390 px)",
-						"Cards stack in one column while wide tables and HoursGrid scroll inside their frames with zero page overflow.",
+						"Tablet and phone (<= 960 px)",
+						"The rail folds into a one-line status strip above the work view; the strip opens the same panel in a Drawer. Wide tables and HoursGrid scroll inside their frames with zero page overflow.",
 					],
 					[
 						"Right to left (ar)",
-						"Top bar, StageTrack, ActivityFeed, CompetitorMap, DataTable, Bars, ScatterPlot, HoursGrid, InsightCard, WebsiteBuildFrame and MenuKiosk mirror automatically via logical CSS and Intl.",
+						"Top bar, BuildStatus, ActivityFeed, CompetitorMap, DataTable, Bars, ScatterPlot, HoursGrid, InsightCard, WebsiteBuildFrame and MenuKiosk mirror automatically via logical CSS and Intl.",
 					],
 				],
 				motionRows: [
 					[
-						"StageTrack",
+						"BuildStatus",
 						"--ts-duration-enter (240ms)",
-						"Completed rails fill and only the active stage's Squadmate animates.",
+						"The stage meter and the scene follow the work view, and only the Now card's Squadmate animates.",
 					],
 					[
 						"Content resolve",
@@ -1462,23 +1455,23 @@ export const templates = {
 				],
 				layoutRows: [
 					[
-						"سطح المكتب (>= ٩٦٠ بكسل)",
-						"شريط علوي ثابت مع لوحة بترا وشارة البيانات التجريبية، ومسار المراحل، ثم شبكات البحث والموقع والقائمة.",
+						"سطح المكتب (> ٩٦٠ بكسل)",
+						"شريط علوي فيه الشعار وتنقّل مبني يدويًا من خمسة أزرار للمراحل وشارة البيانات التجريبية. أسفله مساحة العمل وفي نهايتها شريط بترا، ولوحة BuildStatus للقراءة فقط في الطرف المقابل.",
 					],
 					[
-						"الهاتف (٣٩٠ بكسل)",
-						"تتراص البطاقات في عمود واحد مع تمرير داخلي للجداول العريضة وجدول الساعات دون أي تجاوز أفقي.",
+						"الجهاز اللوحي والهاتف (<= ٩٦٠ بكسل)",
+						"تنطوي اللوحة في شريط حالة من سطر واحد أعلى مساحة العمل، ويفتح الشريط اللوحة نفسها في Drawer. تُمرَّر الجداول العريضة وجدول الساعات داخل إطاراتها دون أي تجاوز أفقي.",
 					],
 					[
 						"من اليمين إلى اليسار (ar)",
-						"ينعكس الشريط العلوي وStageTrack وActivityFeed وCompetitorMap وDataTable وBars وScatterPlot وHoursGrid وInsightCard وWebsiteBuildFrame وMenuKiosk تلقائيًا باستخدام CSS المنطقي وIntl.",
+						"ينعكس الشريط العلوي وBuildStatus وActivityFeed وCompetitorMap وDataTable وBars وScatterPlot وHoursGrid وInsightCard وWebsiteBuildFrame وMenuKiosk تلقائيًا باستخدام CSS المنطقي وIntl.",
 					],
 				],
 				motionRows: [
 					[
-						"مسار المراحل",
+						"حالة البناء",
 						"--ts-duration-enter (٢٤٠ مللي ثانية)",
-						"تمتلئ المراحل المكتملة وتتحرك شخصية المرحلة النشطة فقط.",
+						"يتبع مقياس المراحل والمشهد مساحة العمل، ولا يتحرك إلا عضو الفريق في بطاقة «الآن».",
 					],
 					[
 						"اكتمال المحتوى",

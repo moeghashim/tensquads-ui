@@ -2084,7 +2084,9 @@ export interface BuildStatusCopy {
 	readonly briefFields: readonly [string, string, string];
 	readonly briefWaiting: string;
 	readonly briefTitle: string;
+	readonly briefDoneTitle: string;
 	readonly answers: (count: string, total: string) => string;
+	readonly answersDone: (count: string) => string;
 	readonly searchingTitle: string;
 	readonly searchedTitle: string;
 	readonly searchStatus: (index: string, total: string, source: string) => string;
@@ -2129,7 +2131,9 @@ export const BUILD_STATUS_COPY: Record<Locale, BuildStatusCopy> = {
 		briefFields: ["Business", "Location and hours", "Price range"],
 		briefWaiting: "Waiting for your answer",
 		briefTitle: "{name} is writing your brief",
+		briefDoneTitle: "{name} has your brief",
 		answers: (count, total) => `${count} of ${total} answers`,
+		answersDone: (count) => `${count} of ${count} answers · ready for market research`,
 		searchingTitle: "{name} is searching the web",
 		searchedTitle: "{name} finished the market check",
 		searchStatus: (index, total, source) => `Search ${index} of ${total} · ${source}`,
@@ -2172,7 +2176,9 @@ export const BUILD_STATUS_COPY: Record<Locale, BuildStatusCopy> = {
 		briefFields: ["المشروع", "الموقع وساعات العمل", "السعر"],
 		briefWaiting: "بانتظار إجابتك",
 		briefTitle: "{name} تكتب ملخص مشروعك",
+		briefDoneTitle: "ملخص مشروعك جاهز لدى {name}",
 		answers: (count, total) => `${count} من ${total} إجابات`,
+		answersDone: (count) => `${count} من ${count} إجابات · جاهز لدراسة السوق`,
 		searchingTitle: "{name} يبحث في الويب",
 		searchedTitle: "أنهى {name} دراسة السوق",
 		searchStatus: (index, total, source) => `البحث ${index} من ${total} · ${source}`,
@@ -2222,6 +2228,10 @@ export interface PetraBarCopy {
 	readonly inputLabel: string;
 	readonly conversation: string;
 	readonly logLabel: string;
+	/** Petra's line after the finished interview. She has already introduced herself. */
+	readonly followUp: string;
+	/** Petra's line when there is no finished interview, for example a stage opened by URL. */
+	readonly followUpIntro: string;
 	readonly intro: Record<PetraBarIntro, string>;
 	readonly ask: Record<"market" | "website" | "menu" | "launch", PetraChip>;
 	readonly next: (label: string) => string;
@@ -2232,6 +2242,8 @@ export const PETRA_BAR_COPY: Record<Locale, PetraBarCopy> = {
 		inputLabel: "Ask Petra",
 		conversation: "Conversation",
 		logLabel: "Conversation with Petra",
+		followUp: "Tell me what you’d like to change and I’ll share it with the squad.",
+		followUpIntro: "I’m Petra. Tell me what you’d like to change and I’ll share it with the squad.",
 		intro: {
 			market: "Machu and the squad are checking your market. Ask me anything while they work.",
 			marketDone: "Machu finished the market check. Pick the insights for your website, or ask me anything.",
@@ -2265,6 +2277,8 @@ export const PETRA_BAR_COPY: Record<Locale, PetraBarCopy> = {
 		inputLabel: "اسأل بترا",
 		conversation: "المحادثة",
 		logLabel: "المحادثة مع بترا",
+		followUp: "أخبرني بأي تغييرات تريدها وسأشاركها مع الفريق.",
+		followUpIntro: "أنا بترا. أخبرني بأي تغييرات تريدها وسأشاركها مع الفريق.",
 		intro: {
 			market: "يدرس ماتشو والفريق سوقك الآن. اسألني عن أي شيء أثناء عملهم.",
 			marketDone: "أنهى ماتشو دراسة السوق. اختر النتائج التي تريدها لموقعك، أو اسألني عن أي شيء.",

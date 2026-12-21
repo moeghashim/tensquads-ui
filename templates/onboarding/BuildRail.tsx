@@ -98,8 +98,9 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	let progress = 1;
 	if (stage === "idea") {
 		const count = answers(interview).filter(Boolean).length;
-		title = named(copy.briefTitle, "petra", locale);
-		status = copy.answers(number(count), number(3));
+		const done = count === 3;
+		title = named(done ? copy.briefDoneTitle : copy.briefTitle, "petra", locale);
+		status = done ? copy.answersDone(number(3)) : copy.answers(number(count), number(3));
 		progress = count / 3;
 	} else if (stage === "market") {
 		title = named(research.done ? copy.searchedTitle : copy.searchingTitle, "machu", locale);

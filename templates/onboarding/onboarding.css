@@ -508,13 +508,7 @@
 		padding: var(--ts-space-1);
 		font-size: var(--ts-text-xs-font-size);
 	}
-}
-@media (max-width: 40rem) {
-	.ob-stages button {
-		flex-direction: column;
-		flex: 1;
-		border-radius: var(--ts-radius-lg);
-	}
+	/* At 60rem and below the rail folds into the status strip, so the work view keeps the width. */
 	.ob-main {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto minmax(0, 1fr);
@@ -552,6 +546,13 @@
 	}
 	.ob-shell[data-expanded="true"] .ob-workspace {
 		grid-row: 1;
+	}
+}
+@media (max-width: 40rem) {
+	.ob-stages button {
+		flex-direction: column;
+		flex: 1;
+		border-radius: var(--ts-radius-lg);
 	}
 	.ob-idea {
 		padding: var(--ts-space-1);
