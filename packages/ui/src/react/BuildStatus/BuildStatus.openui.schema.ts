@@ -19,7 +19,9 @@ export const buildStatusPropsSchema = z.object({
 		.min(0)
 		.max(1)
 		.optional()
-		.describe("Progress of the running stage from 0 to 1; omit for an indeterminate bar"),
+		.describe(
+			"Progress of the running stage from 0 to 1. Use 1 when the running stage has finished its work and is still current: its squadmate shows done and nothing loops. Omit for an indeterminate bar while a stage runs",
+		),
 	children: z
 		.array(z.unknown())
 		.optional()

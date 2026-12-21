@@ -102,18 +102,37 @@ function clampProgress(progress: number | undefined): number | undefined {
 	return Math.min(1, Math.max(0, progress));
 }
 
+/** A running stage with `progress` of 1 has finished its work but is still the current stage. */
+function isComplete(stages: readonly BuildStatusStage[], progress: number | undefined): boolean {
+	return clampProgress(progress) === 1 && stages.some((stage) => stage.state === "running");
+}
+
+/** Stages whose work is finished: done stages, and the running stage when it is complete. */
+function finishedIds(stages: readonly BuildStatusStage[], progress: number | undefined): Set<string> {
+	const complete = isComplete(stages, progress);
+	return new Set(
+		stages
+			.filter((stage) => stage.state === "done" || (complete && stage.state === "running"))
+			.map((stage) => stage.id),
+	);
+}
+
 function buildAnnouncement(
 	previous: ReadonlyMap<string, BuildStatusStageState>,
+	announced: Set<string>,
 	stages: readonly BuildStatusStage[],
+	progress: number | undefined,
 	labels: BuildStatusLabels,
 	locale: Locale,
 ): string {
 	const parts: string[] = [];
+	const finished = finishedIds(stages, progress);
+	for (const id of announced) if (!finished.has(id)) announced.delete(id);
 	for (const stage of stages) {
-		const before = previous.get(stage.id);
-		if (before !== undefined && before !== "done" && stage.state === "done") {
-			parts.push(fill(labels.stageDone, { label: stage.label }));
-		}
+		if (!finished.has(stage.id) || announced.has(stage.id)) continue;
+		announced.add(stage.id);
+		if (!previous.has(stage.id)) continue;
+		parts.push(fill(labels.stageDone, { label: stage.label }));
 	}
 	for (const stage of stages) {
 		const before = previous.get(stage.id);
@@ -126,6 +145,7 @@ function buildAnnouncement(
 
 type BuildStatusPrimitiveOptions = {
 	stages: readonly BuildStatusStage[];
+	progress: number | undefined;
 	locale: Locale;
 	labels: BuildStatusLabels;
 };
@@ -134,21 +154,33 @@ const buildStatusPrimitive = definePrimitive({
 	name: "build-status",
 	options: {
 		stages: "value",
+		progress: "value",
 		locale: "string",
 		labels: "value",
 	},
 	state: (options: BuildStatusPrimitiveOptions) => ({
 		panelState: resolvePanelState(options.stages),
+		complete: isComplete(options.stages, options.progress),
 		announcement: "",
 	}),
 	sync: (options) => ({
 		panelState: resolvePanelState(options.stages),
+		complete: isComplete(options.stages, options.progress),
 	}),
 	api: (context) => {
-		let previous = new Map(context.options().stages.map((stage) => [stage.id, stage.state]));
+		const initial = context.options();
+		let previous = new Map(initial.stages.map((stage) => [stage.id, stage.state]));
+		const announced = finishedIds(initial.stages, initial.progress);
 
 		context.onOptions((options) => {
-			const announcement = buildAnnouncement(previous, options.stages, options.labels, options.locale);
+			const announcement = buildAnnouncement(
+				previous,
+				announced,
+				options.stages,
+				options.progress,
+				options.labels,
+				options.locale,
+			);
 			previous = new Map(options.stages.map((stage) => [stage.id, stage.state]));
 			if (announcement) context.store.set({ announcement });
 		});
@@ -161,6 +193,7 @@ const buildStatusPrimitive = definePrimitive({
 			attrs: (state, { props }) => ({
 				"aria-label": props.label,
 				"data-state": state.panelState,
+				"data-complete": state.complete ? "" : undefined,
 			}),
 		}),
 		live: slot<object, { announcement: string }>({
@@ -241,19 +274,24 @@ export function BuildStatus({
 	const meterLabel = current ? `${stepText}${separator}${current.label}` : stepText;
 
 	const value = clampProgress(progress);
-	const barValue = panelState === "done" ? 100 : value === undefined ? null : value * 100;
+	const complete = isComplete(stages, progress);
+	let barValue: number | null;
+	if (panelState === "done") barValue = 100;
+	else if (value !== undefined) barValue = value * 100;
+	else barValue = panelState === "running" ? null : 0;
 
 	const doneStages = stages.filter((stage) => stage.state === "done");
 	const nextStages = stages.filter((stage) => stage.state === "queued");
 
 	let mateState: AgentState = "idle";
-	if (current?.state === "running") mateState = "running";
+	if (current?.state === "running") mateState = complete ? "done" : "running";
 	else if (current?.state === "done") mateState = "done";
 
 	return (
 		<BuildStatusRoot
 			{...props}
 			stages={stages}
+			progress={progress}
 			locale={locale}
 			labels={labels}
 			label={ariaLabel ?? heading}

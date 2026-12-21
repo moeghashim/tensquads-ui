@@ -163,13 +163,13 @@
 			inline-size var(--ts-duration-spring-smooth) var(--ts-ease-move);
 	}
 
-	:where([data-slot="build-status"][data-state="running"] .ts-build-status__bar)
+	:where([data-slot="build-status"][data-state="running"]:not([data-complete]) .ts-build-status__bar)
 		[data-slot="progress-indicator"]:not([data-indeterminate]) {
 		position: relative;
 		overflow: hidden;
 	}
 
-	:where([data-slot="build-status"][data-state="running"] .ts-build-status__bar)
+	:where([data-slot="build-status"][data-state="running"]:not([data-complete]) .ts-build-status__bar)
 		[data-slot="progress-indicator"]:not([data-indeterminate])::after {
 		content: "";
 		position: absolute;

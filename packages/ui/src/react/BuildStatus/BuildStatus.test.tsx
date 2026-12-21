@@ -266,6 +266,90 @@ describe("BuildStatus", () => {
 		expect(live).toHaveTextContent("Menu: تم، الآن: Launch");
 	});
 
+	it("shows a complete running stage as done and still, with a full bar and no light", () => {
+		const { container, rerender } = render(
+			<BuildStatus heading="Build status" stages={at(1)} title="Machu is searching the web" progress={0.8} />,
+		);
+		const root = screen.getByRole("region", { name: "Build status" });
+		expect(root).not.toHaveAttribute("data-complete");
+
+		rerender(
+			<BuildStatus heading="Build status" stages={at(1)} title="Machu finished the market check" progress={1} />,
+		);
+		expect(root).toHaveAttribute("data-state", "running");
+		expect(root).toHaveAttribute("data-complete", "");
+		expect(slot(container, "build-status-step")[0]).toHaveTextContent("Step 2 of 5");
+		const nowMate = container.querySelector('[data-slot="build-status-squadmate"] .ts-squadmate');
+		expect(nowMate).toHaveAttribute("data-state", "done");
+		expect(nowMate?.querySelector("img")).toHaveAttribute("alt", expect.stringContaining("Machu"));
+		expect(container.querySelectorAll("[data-animated]")).toHaveLength(0);
+		expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+		const segment = slot(container, "build-status-segment")[1] as HTMLElement;
+		expect(segment.style.getPropertyValue("--ts-build-status-fill")).toBe("100%");
+		expect(segment).not.toHaveAttribute("data-indeterminate");
+
+		const css = readFileSync(resolve(import.meta.dirname, "../../styles/build-status.css"), "utf8");
+		const lightRules = css.match(/:where\(\[data-slot="build-status"\][^)]*\)/g) ?? [];
+		expect(lightRules.length).toBeGreaterThan(0);
+		for (const rule of lightRules) expect(rule).toContain(":not([data-complete])");
+
+		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Machu is searching the web" progress={0.9} />);
+		expect(root).not.toHaveAttribute("data-complete");
+		expect(container.querySelector('[data-slot="build-status-squadmate"] .ts-squadmate')).toHaveAttribute(
+			"data-state",
+			"running",
+		);
+		expect(container.querySelectorAll("[data-animated]")).toHaveLength(1);
+	});
+
+	it("treats progress above 1 as complete after the clamp", () => {
+		render(<BuildStatus heading="Build status" stages={at(1)} title="Done searching" progress={1.4} />);
+		expect(screen.getByRole("region", { name: "Build status" })).toHaveAttribute("data-complete", "");
+	});
+
+	it("announces a complete stage once and not again when it changes to done", () => {
+		const { rerender } = render(
+			<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={0.5} />,
+		);
+		const live = screen.getByRole("status");
+
+		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Finished" progress={1} />);
+		expect(live).toHaveTextContent("Market is done");
+		expect(live).not.toHaveTextContent("Now:");
+
+		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Finished" progress={1} />);
+		expect(live).toHaveTextContent("Market is done");
+
+		rerender(<BuildStatus heading="Build status" stages={at(2)} title="Building" progress={0} />);
+		expect(live).toHaveTextContent("Now: Website");
+		expect(live).not.toHaveTextContent("Market is done");
+	});
+
+	it("announces a complete stage again only after it went back to work", () => {
+		const { rerender } = render(<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={1} />);
+		const live = screen.getByRole("status");
+		expect(live).toBeEmptyDOMElement();
+
+		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={0.5} />);
+		expect(live).toBeEmptyDOMElement();
+		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Finished" progress={1} />);
+		expect(live).toHaveTextContent("Market is done");
+	});
+
+	it("shows a determinate bar before any stage runs", () => {
+		const queued = BASE.map((stage) => ({ ...stage, state: "queued" as const }));
+		const { container, rerender } = render(
+			<BuildStatus heading="Build status" stages={queued} title="Starting soon" />,
+		);
+		const bar = screen.getByRole("progressbar");
+		expect(bar).toHaveAttribute("aria-valuenow", "0");
+		expect(container.querySelector('[data-slot="progress-indicator"]')).not.toHaveAttribute("data-indeterminate");
+		expect(container.querySelector("[data-indeterminate]")).toBeNull();
+
+		rerender(<BuildStatus heading="Build status" stages={queued} title="Starting soon" progress={0.2} />);
+		expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "20");
+	});
+
 	it("rises the title and status only after their text changes", () => {
 		const { container, rerender } = render(
 			<BuildStatus heading="Build status" stages={at(1)} title="Searching" status="Search 1 of 4" />,

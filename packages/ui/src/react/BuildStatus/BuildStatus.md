@@ -8,7 +8,7 @@
 | `stages` | `readonly BuildStatusStage[]` | Ordered stages. Each stage has `id`, `label`, `state` (`"queued"`, `"running"` or `"done"`), an optional `agent` (`AgentSlug`) and an optional one-line `detail` for its Done or Next row. At most one stage is `"running"`. |
 | `title` | `string` | What the working squadmate does now, for example `"Machu is searching the web"`. |
 | `status` | `string` | Optional status line under the title, for example `"Search 2 of 4 · Reviews"`. |
-| `progress` | `number` | Progress of the running stage from 0 to 1. Omit it for an indeterminate bar. When every stage is done, the bar is full. |
+| `progress` | `number` | Progress of the running stage from 0 to 1. `1` means the running stage is **complete**: its work is finished, it is still the current stage, and nothing loops. Omit it for an indeterminate bar while a stage runs. Before any stage runs, the bar shows `progress` or 0 and never loops. When every stage is done, the bar is full. |
 | `children` | `ReactNode` | The work scene, for example `SearchActivity` or `SiteBuildMap`. It shows under the progress bar. |
 | `footer` | `ReactNode` | Optional row under the scene, for example finding chips. |
 | `locale` | `"en" \| "ar"` | Locale for the default labels, digits and squadmate names. Defaults to `"en"`. |
@@ -39,10 +39,11 @@ import { BuildStatus } from "@tensquads/ui/react";
 | State | What shows |
 | --- | --- |
 | A stage is running | "Step n of m" names the place of the running stage. Its meter segment fills to `progress` from the inline start. Its squadmate shows at 44 px in the `running` state and moves. A light travels along the bar. |
-| No stage is running yet | The step and the "Now" card use the first queued stage. Its squadmate is still, in the `idle` state. |
+| The running stage is complete (`progress` is 1) | The step and the "Now" card still show that stage. Its squadmate shows `done` and is still. The bar and its meter segment are full. No light travels and nothing loops. The root keeps `data-state="running"` and has `data-complete`. When `progress` goes below 1 again, the stage is working again. |
+| No stage is running yet | The step and the "Now" card use the first queued stage. Its squadmate is still, in the `idle` state. The bar is determinate: it shows `progress`, or 0 when `progress` is omitted. Nothing loops. |
 | Every stage is done | The step is "Step m of m". The squadmate of the last stage shows `done` and is still. The bar is full. Nothing loops. |
 | No stage has an agent | The "Now" card and the rows show no portrait. |
-| `progress` is omitted | The bar and the running segment are indeterminate. |
+| `progress` is omitted while a stage runs | The bar and the running segment are indeterminate. |
 
 Done stages show in the "Done" list with their squadmate at 30 px in the `done` state. Queued stages show in the "Next" list with a dimmed, still portrait. A list with no rows does not render, and neither does its label.
 
@@ -52,7 +53,7 @@ Done stages show in the "Done" list with their squadmate at 30 px in the `done` 
 - The stage meter is one image with one name that states the step and the stage label, for example `"Step 2 of 5, Market"` and `"الخطوة ٢ من ٥، السوق"`. Its segments are hidden from assistive technology.
 - The "Now" card is a group named "Now". The bar is the library `Progress` (a `progressbar`) named by `title`.
 - "Done" and "Next" are ordered lists named by their visible labels.
-- One polite live region (`role="status"`) announces a stage that changes to done and the new running stage, for example `"Market is done. Now: Website"`. It is silent on mount, also when the first render already has done stages (the `ActivityFeed` rule).
+- One polite live region (`role="status"`) announces a stage that changes to done and the new running stage, for example `"Market is done. Now: Website"`. A stage is announced as done once: when it becomes complete (`progress` 1) or done, whichever comes first. A later change from complete to `done` is not announced again. It is silent on mount, also when the first render already has done or complete stages (the `ActivityFeed` rule).
 - Every squadmate has its name and state as its accessible name.
 
 ## RTL and numbers
@@ -64,7 +65,7 @@ Layout uses logical properties, so the meter fills from the inline start and the
 - Only the squadmate in the "Now" card moves (D33). Every other portrait is still.
 - The title and the status line rise 6 px and fade in when their text changes (`--ts-duration-enter`, `--ts-ease-enter`). They do not animate on the first render.
 - The progress bar and the running meter segment move with `--ts-ease-move` (`--ts-duration-spring-smooth`) when the host sends a new `progress`. No timer in the component moves progress.
-- A light travels along the bar every 1.6 s, only while a stage is running.
+- A light travels along the bar every 1.6 s, only while a stage is running and not complete.
 
 ## Reduced motion
 

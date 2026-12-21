@@ -11,7 +11,7 @@ type Copy = {
 	titles: Record<string, { running: string; done: string }>;
 	status: (n: number, m: number) => string;
 	scene: string;
-	examples: { first: string; middle: string; done: string; live: string };
+	examples: { first: string; middle: string; complete: string; done: string; live: string };
 	send: string;
 	reset: string;
 	openui: string;
@@ -71,6 +71,7 @@ const COPY: Record<Locale, Copy> = {
 		examples: {
 			first: "First stage running",
 			middle: "Middle stage running with a scene",
+			complete: "Running stage complete",
 			done: "Every stage done",
 			live: "Live events",
 		},
@@ -123,6 +124,7 @@ const COPY: Record<Locale, Copy> = {
 		examples: {
 			first: "المرحلة الأولى قيد العمل",
 			middle: "مرحلة وسطى قيد العمل مع مشهد",
+			complete: "المرحلة الحالية مكتملة",
 			done: "كل المراحل مكتملة",
 			live: "أحداث مباشرة",
 		},
@@ -133,6 +135,9 @@ const COPY: Record<Locale, Copy> = {
 };
 
 const TASKS_PER_STAGE = 4;
+/** Events per stage: one for each task, then one that marks the stage complete (progress 1). */
+const EVENTS_PER_STAGE = TASKS_PER_STAGE + 1;
+const FIRST_EVENT = EVENTS_PER_STAGE + 1;
 
 /** Stages for a build at `running` (index of the running stage; equal to the stage count when every stage is done). */
 function stagesAt(copy: Copy, running: number): BuildStatusStage[] {
@@ -186,13 +191,15 @@ function Example({ label, children }: { label: string; children: ReactNode }) {
 export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream: string | null }) {
 	const copy = COPY[locale];
 	const total = copy.stages.length;
-	const [event, setEvent] = useState(TASKS_PER_STAGE + 1);
-	const liveRunning = Math.min(total, Math.floor(event / TASKS_PER_STAGE));
-	const liveTask = event % TASKS_PER_STAGE;
+	const [event, setEvent] = useState(FIRST_EVENT);
+	const liveRunning = Math.min(total, Math.floor(event / EVENTS_PER_STAGE));
+	const liveTask = event % EVENTS_PER_STAGE;
 	const liveStages = stagesAt(copy, liveRunning);
 	const liveDone = liveRunning >= total;
+	const liveComplete = !liveDone && liveTask === TASKS_PER_STAGE;
 	const liveStage = copy.stages[Math.min(liveRunning, total - 1)];
-	const liveTitle = liveStage ? copy.titles[liveStage.id]?.[liveDone ? "done" : "running"] : undefined;
+	const liveTitle = liveStage ? copy.titles[liveStage.id]?.[liveDone || liveComplete ? "done" : "running"] : undefined;
+	const market = copy.stages[1];
 
 	const first = copy.stages[0];
 	const middle = copy.stages[2];
@@ -232,6 +239,19 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 						<Placeholder text={copy.scene} />
 					</BuildStatus>
 				</Example>
+				<Example label={copy.examples.complete}>
+					<BuildStatus
+						heading={copy.heading}
+						stages={stagesAt(copy, 1)}
+						title={market ? (copy.titles[market.id]?.done ?? "") : ""}
+						status={copy.status(TASKS_PER_STAGE, TASKS_PER_STAGE)}
+						progress={1}
+						locale={locale}
+						aria-label={`${copy.heading} · ${copy.examples.complete}`}
+					>
+						<Placeholder text={copy.scene} />
+					</BuildStatus>
+				</Example>
 				<Example label={copy.examples.done}>
 					<BuildStatus
 						heading={copy.heading}
@@ -251,7 +271,7 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 					<Button disabled={liveDone} onClick={() => setEvent((value) => value + 1)}>
 						{copy.send}
 					</Button>
-					<Button variant="outline" onClick={() => setEvent(TASKS_PER_STAGE + 1)}>
+					<Button variant="outline" onClick={() => setEvent(FIRST_EVENT)}>
 						{copy.reset}
 					</Button>
 				</div>
@@ -260,7 +280,7 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 						heading={copy.heading}
 						stages={liveStages}
 						title={liveTitle ?? ""}
-						status={liveDone ? undefined : copy.status(liveTask + 1, TASKS_PER_STAGE)}
+						status={liveDone ? undefined : copy.status(Math.min(liveTask + 1, TASKS_PER_STAGE), TASKS_PER_STAGE)}
 						progress={liveDone ? undefined : liveTask / TASKS_PER_STAGE}
 						locale={locale}
 						aria-label={`${copy.heading} · ${copy.examples.live}`}

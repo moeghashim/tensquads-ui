@@ -10,7 +10,7 @@ function infiniteAnimations(panel: Locator) {
 	);
 }
 
-test("BuildStatus shows the three preview states and has no input or button", async ({ page }) => {
+test("BuildStatus shows the static preview states with no input or button", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
 
 	const first = page.getByRole("region", { name: "Build status · First stage running", exact: true });
@@ -36,7 +36,7 @@ test("BuildStatus shows the three preview states and has no input or button", as
 	}
 });
 
-test("BuildStatus announces a finished stage and the new running stage", async ({ page }) => {
+test("BuildStatus announces a complete stage once and then the new running stage", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
 
 	const live = page.getByRole("region", { name: "Build status · Live events", exact: true });
@@ -52,18 +52,42 @@ test("BuildStatus announces a finished stage and the new running stage", async (
 
 	await send.click();
 	await send.click();
+	await expect(live).toHaveAttribute("data-complete", "");
+	await expect(live).toHaveAttribute("data-state", "running");
+	await expect(live.getByRole("img", { name: "Step 2 of 5, Market" })).toBeVisible();
+	await expect(live.getByText("Machu finished the market check")).toBeVisible();
+	await expect(status).toHaveText("Market is done");
+
+	await send.click();
+	await expect(live).not.toHaveAttribute("data-complete");
 	await expect(live.getByRole("img", { name: "Step 3 of 5, Website" })).toBeVisible();
-	await expect(status).toHaveText("Market is done. Now: Website");
+	await expect(status).toHaveText("Now: Website");
 	await expect(live.getByRole("list", { name: "Done" }).getByRole("listitem")).toHaveCount(2);
 });
 
-test("BuildStatus runs no loop when every stage is done or under reduced motion", async ({ page }) => {
-	await page.emulateMedia({ reducedMotion: "reduce" });
+test("BuildStatus runs no loop for a complete stage or when every stage is done", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
+
+	const middle = page.getByRole("region", { name: "Build status · Middle stage running with a scene", exact: true });
+	await expect(middle).toHaveAttribute("data-state", "running");
+	await expect.poll(() => infiniteAnimations(middle)).toBeGreaterThan(0);
+
+	const complete = page.getByRole("region", { name: "Build status · Running stage complete", exact: true });
+	await expect(complete).toHaveAttribute("data-state", "running");
+	await expect(complete).toHaveAttribute("data-complete", "");
+	await expect(complete.getByText("Machu finished the market check")).toBeVisible();
+	await expect(complete.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+	expect(await infiniteAnimations(complete)).toBe(0);
 
 	const done = page.getByRole("region", { name: "Build status · Every stage done", exact: true });
 	await expect(done).toHaveAttribute("data-state", "done");
 	expect(await infiniteAnimations(done)).toBe(0);
+});
+
+test("BuildStatus runs no loop for a running stage under reduced motion", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
 
 	const middle = page.getByRole("region", { name: "Build status · Middle stage running with a scene", exact: true });
 	await expect(middle).toHaveAttribute("data-state", "running");
