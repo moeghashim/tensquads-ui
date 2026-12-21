@@ -1,0 +1,248 @@
+{
+  "order": [
+    "React default",
+    "React true",
+    "React false",
+    "React no portrait false",
+    "OpenUI omitted",
+    "OpenUI null",
+    "OpenUI true",
+    "OpenUI false"
+  ],
+  "log": {
+    "queued": [
+      {
+        "state": "waiting",
+        "name": "Machu, Waiting",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "queued",
+        "count": "0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "waiting",
+        "name": "Machu, Waiting",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "queued",
+        "count": "0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "waiting",
+        "name": "Machu, Waiting",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "queued",
+        "count": "0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "live": "polite",
+        "announcement": "",
+        "marker": "queued",
+        "count": "0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "waiting",
+        "name": "Machu, Waiting",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "queued",
+        "count": "0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "waiting",
+        "name": "Machu, Waiting",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "queued",
+        "count": "0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "waiting",
+        "name": "Machu, Waiting",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "queued",
+        "count": "0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "waiting",
+        "name": "Machu, Waiting",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "queued",
+        "count": "0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      }
+    ],
+    "running": [
+      {
+        "state": "running",
+        "name": "Machu, Running skill",
+        "animated": true,
+        "animations": 2,
+        "live": "polite",
+        "announcement": "",
+        "marker": "running",
+        "count": "8\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "running",
+        "name": "Machu, Running skill",
+        "animated": true,
+        "animations": 2,
+        "live": "polite",
+        "announcement": "",
+        "marker": "running",
+        "count": "8\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "running",
+        "name": "Machu, Running skill",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "running",
+        "count": "8\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "live": "polite",
+        "announcement": "",
+        "marker": "running",
+        "count": "8\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "running",
+        "name": "Machu, Running skill",
+        "animated": true,
+        "animations": 2,
+        "live": "polite",
+        "announcement": "",
+        "marker": "running",
+        "count": "8\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "running",
+        "name": "Machu, Running skill",
+        "animated": true,
+        "animations": 2,
+        "live": "polite",
+        "announcement": "",
+        "marker": "running",
+        "count": "8\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "running",
+        "name": "Machu, Running skill",
+        "animated": true,
+        "animations": 2,
+        "live": "polite",
+        "announcement": "",
+        "marker": "running",
+        "count": "8\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "running",
+        "name": "Machu, Running skill",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "",
+        "marker": "running",
+        "count": "8\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      }
+    ],
+    "done": [
+      {
+        "state": "done",
+        "name": "Machu, Done",
+        "animated": true,
+        "animations": 3,
+        "live": "polite",
+        "announcement": "Survey: Done",
+        "marker": "done",
+        "count": "16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "done",
+        "name": "Machu, Done",
+        "animated": true,
+        "animations": 3,
+        "live": "polite",
+        "announcement": "Survey: Done",
+        "marker": "done",
+        "count": "16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "done",
+        "name": "Machu, Done",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "Survey: Done",
+        "marker": "done",
+        "count": "16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "live": "polite",
+        "announcement": "Survey: Done",
+        "marker": "done",
+        "count": "16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "done",
+        "name": "Machu, Done",
+        "animated": true,
+        "animations": 3,
+        "live": "polite",
+        "announcement": "Survey: Done",
+        "marker": "done",
+        "count": "16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "done",
+        "name": "Machu, Done",
+        "animated": true,
+        "animations": 3,
+        "live": "polite",
+        "announcement": "Survey: Done",
+        "marker": "done",
+        "count": "16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "done",
+        "name": "Machu, Done",
+        "animated": true,
+        "animations": 3,
+        "live": "polite",
+        "announcement": "Survey: Done",
+        "marker": "done",
+        "count": "16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      },
+      {
+        "state": "done",
+        "name": "Machu, Done",
+        "animated": false,
+        "animations": 0,
+        "live": "polite",
+        "announcement": "Survey: Done",
+        "marker": "done",
+        "count": "16\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nstores"
+      }
+    ]
+  }
+}
