@@ -25,6 +25,11 @@
 		scroll-margin-block-start: 80px;
 	}
 
+	/* The WebsiteBuildFrame "Play" demo follows the build under the sticky site header. */
+	.wbf-follow-demo .ts-wbf__section {
+		scroll-margin-block-start: calc(var(--ts-space-16) + var(--ts-space-4));
+	}
+
 	.stage-canvas--component {
 		box-sizing: border-box;
 		padding: var(--ts-space-6);
