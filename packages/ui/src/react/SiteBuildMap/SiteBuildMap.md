@@ -1,0 +1,85 @@
+# SiteBuildMap
+
+`SiteBuildMap` shows a whole website in small and fills it section by section as the host reports progress. It has a browser bar with the site address, a page map (a navigation row and one slot for each section), a status line with a live dot, and one state chip for each section. It is the Website work scene of the onboarding Build status panel (PLAN.md D70). The host owns every state change; the component starts no timer.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `sections` | `readonly SiteBuildMapSection[]` | Required. Ordered page sections with `id`, `label` (for example `"Order & checkout"`), optional `shortLabel` (chip text, for example `"Order"`; defaults to `label`), `state` (`"queued" \| "building" \| "done"`) and optional `kind` (`"hero" \| "grid" \| "row" \| "map"`). The first section defaults to `"hero"`, the others to `"row"`. |
+| `address` | `string` | Optional site address in the browser bar, for example `"sara-cafe.tensquads.site"`. It always reads left to right, also in Arabic. |
+| `status` | `string` | Optional status line, for example `"Placing the headline"`. Without it the line says `Building · <section>` while a section builds, `All sections ready` when every section is done, and `Waiting to start` otherwise. |
+| `locale` | `"en" \| "ar"` | Locale of the state words, the list name, the default status lines and the live announcement. Defaults to `"en"`. |
+| `labels` | `Partial<SiteBuildMapLabels>` | Optional overrides for `queued`, `building`, `done` (state words), `sections` (name of the chip list), `waiting` and `allDone` (default status lines). |
+
+Keep each section `id` unique and stable. The map uses it to find a section that changes to done. Other `div` props, such as `className`, go to the root.
+
+```tsx
+import { SiteBuildMap } from "@tensquads/ui/react";
+
+<SiteBuildMap
+	address="sara-cafe.tensquads.site"
+	status="Adding 14 menu items"
+	sections={[
+		{ id: "hero", label: "Hero", state: "done" },
+		{ id: "menu", label: "Menu", state: "building", kind: "grid" },
+		{ id: "orders", label: "Order & checkout", shortLabel: "Order", state: "queued" },
+		{ id: "hours", label: "Hours & location", shortLabel: "Hours", state: "queued", kind: "map" },
+	]}
+/>;
+```
+
+## When to use
+
+- Use `SiteBuildMap` in a narrow panel to show how far a website build is and which section is in work.
+- Use `WebsiteBuildFrame` for the real, readable preview of the site.
+- Use `ActivityFeed` for a list of work steps with counts.
+
+## States
+
+| Section state | Slot | Chip |
+| --- | --- | --- |
+| `queued` | Dashed outline with the section label in it. | Empty ring and the word "Queued" for assistive technology. |
+| `building` | Info outline. The label fades out. The parts drop in as placeholders one after the other while a light moves across the slot, then each part takes its final colour. | Info colours with a pulsing dot. |
+| `done` | Quiet solid outline. The parts show their final colours. | Success colours with a drawn tick. |
+
+The navigation row builds with the first section. The part layouts are fixed drawings: `hero` has two headline bars, a button and an image block; `grid` has a title bar and four tiles; `row` has an icon block, two lines and a button; `map` has a map block, two lines and a pill. The page map is 300 px wide at most and 260 px wide at least. Slot heights stay the same (hero 54 px, grid 42 px, row and map 28 px); the part boxes scale with the width.
+
+## Section limit
+
+The map takes one to six sections. Above six it draws the first six only: their slots, their chips and their announcements. The OpenUI schema refuses more than six.
+
+## Event-driven rule
+
+Every transition starts from a prop change. The component starts no timer that changes a section. The times in the motion table run from the moment the host sets a section to `building` or `done`. When no section is `building`, nothing loops.
+
+## Accessibility and live-region rules
+
+- The browser bar dots and the page map are decorative (`aria-hidden`).
+- The chips are a list named "Site sections" (`أقسام الموقع` in Arabic). Each item names the section and its state in words, for example "Order & checkout: Building". State never relies on colour alone.
+- One polite live region (`role="status"`) announces a section that changes to done, for example "Menu: Done". It is silent on mount, and sections that are done the first time the map sees them are silent. Several completions in one update share one announcement.
+- The status line is plain text, not a live region.
+
+## Right to left
+
+`SiteBuildMap` uses logical properties only. In RTL the part layouts mirror (the headline bars move to the right and the image block to the left), the light moves from right to left, and the chips run from the right. The address stays left to right in its own isolated run.
+
+## Motion
+
+| When | What happens | Duration and easing |
+| --- | --- | --- |
+| Section to `building` | The outline takes the info colour. The label fades out. | 0.2 s |
+| From 0.3 s | Parts drop in as placeholders, one after the other (move 7 px, scale from 0.88). A light moves across the slot while the section builds. | 0.34 s each, `--ts-ease-enter`; step at most 0.2 s; light period 1.15 s |
+| From 2.05 s | Each part takes its final colour. | 0.3 s, `--ts-ease-move`, 45 ms apart |
+| Section to `done` | The outline becomes a quiet solid line. The chip turns to success colours and draws its tick. | 0.28 s; tick 0.34 s `--ts-ease-enter` |
+| Status text changes | The new text rises 6 px and fades in. | 0.26 s, `--ts-ease-enter` |
+
+Only loading states loop: the light in a building slot, the pulsing chip dot and the live dot, and only while a section is `building`. Sections that are done on mount show their final state with no animation.
+
+## Reduced motion
+
+Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no drop, no moving light and no pulse. Parts fade in with their final colour, and the tick and the status text fade in. Every state stays readable from the words and icons.
+
+## OpenUI
+
+Use `SiteBuildMap(sections, address?, status?)` where each section is `{ id, label, shortLabel?, state, kind? }`. OpenUI needs one to six sections with nonempty `id` and `label`. Optional fields take `null` as absent. The adapter reads `OpenUILocaleContext` (defaults to `"en"`).
+
+During streaming, invalid partial props keep the last valid snapshot. Before the first valid snapshot, the component renders nothing. Invalid props after streaming ends raise a validation error.

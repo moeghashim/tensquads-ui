@@ -60,6 +60,7 @@ import { RunWaterfallOpenUISpec } from "../../react/RunWaterfall/RunWaterfall.op
 import { ScatterPlotOpenUISpec } from "../../react/ScatterPlot/ScatterPlot.openui.schema.js";
 import { SegmentedControlOpenUISpec } from "../../react/SegmentedControl/SegmentedControl.openui.schema.js";
 import { SelectOpenUISpec } from "../../react/Select/Select.openui.schema.js";
+import { SiteBuildMapOpenUISpec } from "../../react/SiteBuildMap/SiteBuildMap.openui.schema.js";
 import { SkeletonOpenUISpec } from "../../react/Skeleton/Skeleton.openui.schema.js";
 import { SliderOpenUISpec } from "../../react/Slider/Slider.openui.schema.js";
 import { SplitButtonOpenUISpec } from "../../react/SplitButton/SplitButton.openui.schema.js";
@@ -143,6 +144,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	ScatterPlotOpenUISpec,
 	SegmentedControlOpenUISpec,
 	SelectOpenUISpec,
+	SiteBuildMapOpenUISpec,
 	SkeletonOpenUISpec,
 	SliderOpenUISpec,
 	SplitButtonOpenUISpec,

@@ -95,6 +95,7 @@ for (const name of registryOrder) {
 				"RunWaterfall",
 				"ScatterPlot",
 				"Select",
+				"SiteBuildMap",
 				"Skeleton",
 				"Slider",
 				"SplitButton",

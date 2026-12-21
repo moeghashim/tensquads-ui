@@ -713,6 +713,14 @@ export type {
 	SidebarUserProps,
 } from "./Sidebar/Sidebar.js";
 export { Sidebar, SidebarAgent, SidebarBrand, SidebarItem, SidebarSection, SidebarUser } from "./Sidebar/Sidebar.js";
+export type {
+	SiteBuildMapLabels,
+	SiteBuildMapProps,
+	SiteBuildMapSection,
+	SiteBuildMapSectionKind,
+	SiteBuildMapSectionState,
+} from "./SiteBuildMap/SiteBuildMap.js";
+export { SiteBuildMap } from "./SiteBuildMap/SiteBuildMap.js";
 export type { SkeletonProps, SkeletonResolveProps, SkeletonVariant } from "./Skeleton/Skeleton.js";
 export { Skeleton, SkeletonResolve } from "./Skeleton/Skeleton.js";
 export type {
