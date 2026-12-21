@@ -640,6 +640,27 @@ describe("BuildStatus stage handoff", () => {
 		for (const { frames } of flights) expect(frames).toEqual([{ opacity: 0 }, { opacity: 1 }]);
 	});
 
+	it("keeps outgoing and skipped portraits dim throughout a reduced-motion jump back to Next", () => {
+		const { flights, travelled } = layout();
+		const css = readFileSync(resolve(import.meta.dirname, "../../styles/build-status.css"), "utf8");
+		const reduced = (stage: number) => (
+			<div data-ts-motion-reduced="">
+				<style>{css}</style>
+				{panel(at(stage))}
+			</div>
+		);
+		const { rerender } = render(reduced(3));
+		rerender(reduced(1));
+
+		expect(travelled()).toEqual([]);
+		const next = screen.getByRole("list", { name: "Next" });
+		for (const key of ["mate:menu", "mate:website"]) {
+			const wrapper = next.querySelector(`[data-ts-layout-key="${key}"]`);
+			expect(flights.find((flight) => flight.key === key)?.frames).toEqual([{ opacity: 0 }, { opacity: 1 }]);
+			expect(wrapper?.firstElementChild).toHaveStyle({ opacity: "0.5" });
+		}
+	});
+
 	it("moves the rows and the scene for stages with no agent, and has no portrait to move", async () => {
 		const { travelled } = layout();
 		const plain = BASE.map(({ agent: _agent, ...stage }) => stage);

@@ -208,7 +208,7 @@
 		background: var(--ts-surface);
 	}
 
-	.ts-build-status__row[data-state="queued"] .ts-build-status__row-mate {
+	.ts-build-status__row[data-state="queued"] .ts-build-status__row-mate > .ts-squadmate {
 		opacity: 0.5;
 	}
 
