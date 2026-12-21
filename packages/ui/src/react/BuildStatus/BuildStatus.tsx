@@ -1,0 +1,368 @@
+"use client";
+
+import { definePrimitive } from "@ui-sdk/core";
+import { createParts } from "@ui-sdk/react/primitive";
+import { type ComponentProps, type CSSProperties, type ReactNode, useId, useRef } from "react";
+import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
+import { Progress } from "../Progress/Progress.js";
+import { Squadmate } from "../Squadmate/Squadmate.js";
+
+export type BuildStatusStageState = "queued" | "running" | "done";
+
+export type BuildStatusStage = {
+	id: string;
+	label: string;
+	state: BuildStatusStageState;
+	agent?: AgentSlug;
+	detail?: string;
+};
+
+export type BuildStatusLabels = {
+	/** Step text. `{n}` is the place of the running stage and `{m}` the number of stages. */
+	step: string;
+	now: string;
+	done: string;
+	next: string;
+	/** Live announcement for a stage that is done. `{label}` is the stage label. */
+	stageDone: string;
+	/** Live announcement for the new running stage. `{label}` is the stage label. */
+	stageRunning: string;
+};
+
+export type BuildStatusProps = Omit<ComponentProps<"section">, "title" | "children"> & {
+	heading: string;
+	stages: readonly BuildStatusStage[];
+	title: string;
+	status?: string;
+	progress?: number;
+	children?: ReactNode;
+	footer?: ReactNode;
+	locale?: Locale;
+	labels?: Partial<BuildStatusLabels>;
+};
+
+const DEFAULT_LABELS: Record<Locale, BuildStatusLabels> = {
+	en: {
+		step: "Step {n} of {m}",
+		now: "Now",
+		done: "Done",
+		next: "Next",
+		stageDone: "{label} is done",
+		stageRunning: "Now: {label}",
+	},
+	ar: {
+		step: "الخطوة {n} من {m}",
+		now: "الآن",
+		done: "تم",
+		next: "التالي",
+		stageDone: "{label}: تم",
+		stageRunning: "الآن: {label}",
+	},
+};
+
+type PanelState = "idle" | "running" | "done";
+
+function formatNumber(value: number, locale: Locale): string {
+	return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(value);
+}
+
+function fill(template: string, values: Record<string, string>): string {
+	return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+}
+
+function resolvePanelState(stages: readonly BuildStatusStage[]): PanelState {
+	if (stages.some((stage) => stage.state === "running")) return "running";
+	if (stages.length > 0 && stages.every((stage) => stage.state === "done")) return "done";
+	return "idle";
+}
+
+/** The stage the "Now" card is about: the running stage, else the first queued stage, else the last stage. */
+function currentIndex(stages: readonly BuildStatusStage[]): number {
+	const running = stages.findIndex((stage) => stage.state === "running");
+	if (running !== -1) return running;
+	const queued = stages.findIndex((stage) => stage.state === "queued");
+	if (queued !== -1) return queued;
+	return stages.length - 1;
+}
+
+export function buildStatusStepText(
+	stages: readonly BuildStatusStage[],
+	locale: Locale = "en",
+	template: string = DEFAULT_LABELS[locale].step,
+): string {
+	const index = currentIndex(stages);
+	return fill(template, {
+		n: formatNumber(index + 1, locale),
+		m: formatNumber(stages.length, locale),
+	});
+}
+
+function clampProgress(progress: number | undefined): number | undefined {
+	if (typeof progress !== "number" || !Number.isFinite(progress)) return undefined;
+	return Math.min(1, Math.max(0, progress));
+}
+
+function buildAnnouncement(
+	previous: ReadonlyMap<string, BuildStatusStageState>,
+	stages: readonly BuildStatusStage[],
+	labels: BuildStatusLabels,
+	locale: Locale,
+): string {
+	const parts: string[] = [];
+	for (const stage of stages) {
+		const before = previous.get(stage.id);
+		if (before !== undefined && before !== "done" && stage.state === "done") {
+			parts.push(fill(labels.stageDone, { label: stage.label }));
+		}
+	}
+	for (const stage of stages) {
+		const before = previous.get(stage.id);
+		if (before !== undefined && before !== "running" && stage.state === "running") {
+			parts.push(fill(labels.stageRunning, { label: stage.label }));
+		}
+	}
+	return parts.join(locale === "ar" ? "، " : ". ");
+}
+
+type BuildStatusPrimitiveOptions = {
+	stages: readonly BuildStatusStage[];
+	locale: Locale;
+	labels: BuildStatusLabels;
+};
+
+const buildStatusPrimitive = definePrimitive({
+	name: "build-status",
+	options: {
+		stages: "value",
+		locale: "string",
+		labels: "value",
+	},
+	state: (options: BuildStatusPrimitiveOptions) => ({
+		panelState: resolvePanelState(options.stages),
+		announcement: "",
+	}),
+	sync: (options) => ({
+		panelState: resolvePanelState(options.stages),
+	}),
+	api: (context) => {
+		let previous = new Map(context.options().stages.map((stage) => [stage.id, stage.state]));
+
+		context.onOptions((options) => {
+			const announcement = buildAnnouncement(previous, options.stages, options.labels, options.locale);
+			previous = new Map(options.stages.map((stage) => [stage.id, stage.state]));
+			if (announcement) context.store.set({ announcement });
+		});
+
+		return {};
+	},
+	slots: (slot) => ({
+		root: slot<{ label: string }>({
+			props: { label: "string" },
+			attrs: (state, { props }) => ({
+				"aria-label": props.label,
+				"data-state": state.panelState,
+			}),
+		}),
+		live: slot<object, { announcement: string }>({
+			role: "status",
+			attrs: () => ({
+				"aria-live": "polite",
+				"aria-atomic": "true",
+			}),
+			state: (state) => ({ announcement: state.announcement }),
+		}),
+	}),
+});
+
+const { Root: BuildStatusRoot, Live: BuildStatusLive } = createParts(buildStatusPrimitive, {
+	root: "section",
+	live: "div",
+});
+
+/** Text that rises in when it changes after the first render. */
+function RiseText({ text, className, slot }: { text: string; className: string; slot: string }) {
+	const initial = useRef(text);
+	const changed = useRef(false);
+	if (text !== initial.current) changed.current = true;
+	return (
+		<span key={text} className={className} data-slot={slot} data-rise={changed.current ? "" : undefined}>
+			{text}
+		</span>
+	);
+}
+
+function StageRow({ stage, state, locale }: { stage: BuildStatusStage; state: "done" | "queued"; locale: Locale }) {
+	return (
+		<li className="ts-build-status__row" data-slot="build-status-row" data-state={state}>
+			{stage.agent ? (
+				<span className="ts-build-status__row-mate" data-slot="build-status-row-squadmate">
+					<Squadmate agent={stage.agent} state={state === "done" ? "done" : "idle"} size={30} locale={locale} />
+				</span>
+			) : null}
+			<span className="ts-build-status__row-text">
+				<span className="ts-build-status__row-label" data-slot="build-status-row-label">
+					{stage.label}
+				</span>
+				{stage.detail ? (
+					<span className="ts-build-status__row-detail" data-slot="build-status-row-detail">
+						{stage.detail}
+					</span>
+				) : null}
+			</span>
+		</li>
+	);
+}
+
+export function BuildStatus({
+	heading,
+	stages,
+	title,
+	status,
+	progress,
+	children,
+	footer,
+	locale = "en",
+	labels: labelOverrides,
+	className,
+	"aria-label": ariaLabel,
+	...props
+}: BuildStatusProps) {
+	const labels: BuildStatusLabels = { ...DEFAULT_LABELS[locale], ...labelOverrides };
+	const id = useId();
+	const doneListId = `${id}-done`;
+	const nextListId = `${id}-next`;
+	const nowId = `${id}-now`;
+
+	const panelState = resolvePanelState(stages);
+	const index = currentIndex(stages);
+	const current = index >= 0 ? stages[index] : undefined;
+	const stepText = stages.length > 0 ? buildStatusStepText(stages, locale, labels.step) : "";
+	const separator = locale === "ar" ? "، " : ", ";
+	const meterLabel = current ? `${stepText}${separator}${current.label}` : stepText;
+
+	const value = clampProgress(progress);
+	const barValue = panelState === "done" ? 100 : value === undefined ? null : value * 100;
+
+	const doneStages = stages.filter((stage) => stage.state === "done");
+	const nextStages = stages.filter((stage) => stage.state === "queued");
+
+	let mateState: AgentState = "idle";
+	if (current?.state === "running") mateState = "running";
+	else if (current?.state === "done") mateState = "done";
+
+	return (
+		<BuildStatusRoot
+			{...props}
+			stages={stages}
+			locale={locale}
+			labels={labels}
+			label={ariaLabel ?? heading}
+			className={["ts-build-status", className].filter(Boolean).join(" ")}
+		>
+			<div className="ts-build-status__head" data-slot="build-status-head">
+				<h2 className="ts-build-status__heading" data-slot="build-status-heading">
+					{heading}
+				</h2>
+				{stepText ? (
+					<span className="ts-build-status__step" data-slot="build-status-step">
+						{stepText}
+					</span>
+				) : null}
+			</div>
+
+			{stages.length > 0 ? (
+				<div className="ts-build-status__meter" data-slot="build-status-meter" role="img" aria-label={meterLabel}>
+					{stages.map((stage) => (
+						<span
+							key={stage.id}
+							className="ts-build-status__segment"
+							data-slot="build-status-segment"
+							data-state={stage.state}
+							data-indeterminate={stage.state === "running" && value === undefined ? "" : undefined}
+							aria-hidden="true"
+							style={
+								stage.state === "running" && value !== undefined
+									? ({ "--ts-build-status-fill": `${value * 100}%` } as CSSProperties)
+									: undefined
+							}
+						/>
+					))}
+				</div>
+			) : null}
+
+			<div className="ts-build-status__group" data-slot="build-status-now-group">
+				<span className="ts-build-status__label" id={nowId}>
+					{labels.now}
+				</span>
+				{/* biome-ignore lint/a11y/useSemanticElements: Read-only status card, not a form; a fieldset would be wrong. */}
+				<div
+					className="ts-build-status__now"
+					data-slot="build-status-now"
+					data-state={panelState}
+					role="group"
+					aria-labelledby={nowId}
+				>
+					<div className="ts-build-status__now-head">
+						{current?.agent ? (
+							<span className="ts-build-status__now-mate" data-slot="build-status-squadmate">
+								<Squadmate
+									key={current.id}
+									agent={current.agent}
+									state={mateState}
+									size={44}
+									locale={locale}
+									animated={mateState === "running"}
+								/>
+							</span>
+						) : null}
+						<div className="ts-build-status__now-text">
+							<RiseText text={title} className="ts-build-status__title" slot="build-status-title" />
+							{status ? (
+								<RiseText text={status} className="ts-build-status__status" slot="build-status-status" />
+							) : null}
+						</div>
+					</div>
+					<Progress className="ts-build-status__bar" value={barValue} locale={locale} aria-label={title} />
+					{children !== undefined && children !== null ? (
+						<div className="ts-build-status__scene" data-slot="build-status-scene">
+							{children}
+						</div>
+					) : null}
+					{footer !== undefined && footer !== null ? (
+						<div className="ts-build-status__footer" data-slot="build-status-footer">
+							{footer}
+						</div>
+					) : null}
+				</div>
+			</div>
+
+			{doneStages.length > 0 ? (
+				<div className="ts-build-status__group" data-slot="build-status-done-group">
+					<span className="ts-build-status__label" id={doneListId}>
+						{labels.done}
+					</span>
+					<ol className="ts-build-status__list" data-slot="build-status-done" aria-labelledby={doneListId}>
+						{doneStages.map((stage) => (
+							<StageRow key={stage.id} stage={stage} state="done" locale={locale} />
+						))}
+					</ol>
+				</div>
+			) : null}
+
+			{nextStages.length > 0 ? (
+				<div className="ts-build-status__group" data-slot="build-status-next-group">
+					<span className="ts-build-status__label" id={nextListId}>
+						{labels.next}
+					</span>
+					<ol className="ts-build-status__list" data-slot="build-status-next" aria-labelledby={nextListId}>
+						{nextStages.map((stage) => (
+							<StageRow key={stage.id} stage={stage} state="queued" locale={locale} />
+						))}
+					</ol>
+				</div>
+			) : null}
+
+			<BuildStatusLive className="ts-build-status__live">{({ announcement }) => announcement}</BuildStatusLive>
+		</BuildStatusRoot>
+	);
+}

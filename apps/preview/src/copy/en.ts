@@ -259,6 +259,7 @@ const en = {
 			GoalCard: "Track a squadmate goal with sub-goals, next step, and blockers.",
 			VideoPlayer: "Play video with captions and keyboard controls.",
 			GenerationQueue: "Track image, video and audio generation jobs.",
+			BuildStatus: "Show what the squad builds now, with a stage meter and Done and Next lists.",
 			BulkGeneration: "Apply one instruction across many rows.",
 			OwnerMessageView: "Show updates from the platform.",
 			PhoneInput: "Enter a Saudi mobile number with a fixed +966 prefix.",

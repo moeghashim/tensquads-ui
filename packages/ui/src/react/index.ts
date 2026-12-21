@@ -145,6 +145,13 @@ export {
 	BreadcrumbsSeparator,
 } from "./Breadcrumbs/Breadcrumbs.js";
 export type {
+	BuildStatusLabels,
+	BuildStatusProps,
+	BuildStatusStage,
+	BuildStatusStageState,
+} from "./BuildStatus/BuildStatus.js";
+export { BuildStatus } from "./BuildStatus/BuildStatus.js";
+export type {
 	BulkGenerationLabels,
 	BulkGenerationProps,
 	BulkGenerationRow,

@@ -103,6 +103,7 @@ import { ActivityFeedPreview } from "../components/activity-feed-preview";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
 import { BarsPreview } from "../components/bars-preview";
+import { BuildStatusPreview } from "../components/build-status-preview";
 import { BulkGenerationPreview } from "../components/bulk-generation-preview";
 import {
 	BranchSwitcherPreview,
@@ -1355,6 +1356,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "WebsiteBuildFrame")
 		return <WebsiteBuildFrameExample key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "ActivityFeed") return <ActivityFeedPreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "BuildStatus") return <BuildStatusPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "StageTrack") return <StageTrackPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;

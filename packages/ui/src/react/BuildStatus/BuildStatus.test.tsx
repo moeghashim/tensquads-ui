@@ -1,0 +1,338 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { TensquadsRenderer } from "../../openui/index.js";
+import { BuildStatus, type BuildStatusStage, buildStatusStepText } from "./BuildStatus.js";
+
+declare global {
+	var __UI_SDK_STRICT__: boolean | undefined;
+}
+globalThis.__UI_SDK_STRICT__ = true;
+
+afterEach(() => {
+	cleanup();
+});
+
+const BASE: readonly Omit<BuildStatusStage, "state">[] = [
+	{ id: "idea", label: "Business brief", agent: "petra", detail: "Specialty café · Midtown" },
+	{ id: "market", label: "Market", agent: "machu", detail: "Machu checks your market" },
+	{ id: "website", label: "Website", agent: "angkor", detail: "Angkor builds your site" },
+	{ id: "menu", label: "Menu", agent: "pisa", detail: "Pisa sets up ordering" },
+	{ id: "launch", label: "Launch", agent: "rio", detail: "Rio publishes and announces" },
+];
+
+function at(running: number, base = BASE): BuildStatusStage[] {
+	return base.map((stage, index) => ({
+		...stage,
+		state: index < running ? "done" : index === running ? "running" : "queued",
+	}));
+}
+
+function slot(container: HTMLElement, name: string) {
+	return container.querySelectorAll(`[data-slot="${name}"]`);
+}
+
+describe("BuildStatus", () => {
+	it("renders the heading, step, meter, Now card, Done list and Next list in order", () => {
+		const { container } = render(
+			<BuildStatus
+				heading="Build status"
+				stages={at(1)}
+				title="Machu is searching the web"
+				status="Search 2 of 4 · Reviews"
+				progress={0.4}
+				footer={<span>9 cafés</span>}
+			>
+				<div data-testid="scene">Scene</div>
+			</BuildStatus>,
+		);
+
+		const root = screen.getByRole("region", { name: "Build status" });
+		expect(root).toHaveAttribute("data-state", "running");
+		expect(screen.getByRole("heading", { level: 2, name: "Build status" })).toBeInTheDocument();
+		expect(slot(container, "build-status-step")[0]).toHaveTextContent("Step 2 of 5");
+
+		const order = [
+			"build-status-head",
+			"build-status-meter",
+			"build-status-now-group",
+			"build-status-done-group",
+			"build-status-next-group",
+		].map((name) => slot(container, name)[0]);
+		for (let index = 1; index < order.length; index += 1) {
+			const before = order[index - 1] as Node;
+			const after = order[index] as Node;
+			expect(before.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		}
+
+		const now = screen.getByRole("group", { name: "Now" });
+		const parts = [
+			"build-status-title",
+			"build-status-status",
+			"progress",
+			"build-status-scene",
+			"build-status-footer",
+		].map((name) => now.querySelector(`[data-slot="${name}"]`));
+		for (const part of parts) expect(part).not.toBeNull();
+		for (let index = 1; index < parts.length; index += 1) {
+			const before = parts[index - 1] as Node;
+			const after = parts[index] as Node;
+			expect(before.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		}
+		expect(within(now).getByTestId("scene")).toBeInTheDocument();
+		expect(within(now).getByText("9 cafés")).toBeInTheDocument();
+	});
+
+	it("has no text input and no button", () => {
+		render(<BuildStatus heading="Build status" stages={at(2)} title="Angkor is building your website" />);
+		expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+		expect(screen.queryAllByRole("button")).toHaveLength(0);
+	});
+
+	it("names the meter once with the step and the stage, hides segments, and fills the running segment", () => {
+		const { container } = render(
+			<BuildStatus heading="Build status" stages={at(1)} title="Machu is searching the web" progress={0.4} />,
+		);
+		const meter = screen.getByRole("img", { name: "Step 2 of 5, Market" });
+		const segments = meter.querySelectorAll('[data-slot="build-status-segment"]');
+		expect(segments).toHaveLength(5);
+		expect(Array.from(segments).map((segment) => segment.getAttribute("data-state"))).toEqual([
+			"done",
+			"running",
+			"queued",
+			"queued",
+			"queued",
+		]);
+		for (const segment of segments) expect(segment).toHaveAttribute("aria-hidden", "true");
+		expect((segments[1] as HTMLElement).style.getPropertyValue("--ts-build-status-fill")).toBe("40%");
+		expect(segments[1]).not.toHaveAttribute("data-indeterminate");
+		expect(slot(container, "progress")[0]).toHaveAttribute("aria-valuenow", "40");
+	});
+
+	it("uses an indeterminate bar and segment when progress is omitted", () => {
+		const { container } = render(<BuildStatus heading="Build status" stages={at(1)} title="Working" />);
+		const segment = slot(container, "build-status-segment")[1];
+		expect(segment).toHaveAttribute("data-indeterminate", "");
+		expect(screen.getByRole("progressbar", { name: "Working" })).not.toHaveAttribute("aria-valuenow");
+	});
+
+	it("shows the running squadmate at 44 px, animated, and still portraits in the lists", () => {
+		const { container } = render(
+			<BuildStatus heading="Build status" stages={at(2)} title="Angkor is building your website" progress={0.5} />,
+		);
+		const nowMate = container.querySelector('[data-slot="build-status-squadmate"] .ts-squadmate');
+		expect(nowMate).toHaveAttribute("data-state", "running");
+		expect(nowMate).toHaveAttribute("data-size", "44");
+		expect(nowMate).toHaveAttribute("data-animated");
+
+		const done = screen.getByRole("list", { name: "Done" });
+		const doneMates = done.querySelectorAll(".ts-squadmate");
+		expect(doneMates).toHaveLength(2);
+		for (const mate of doneMates) {
+			expect(mate).toHaveAttribute("data-state", "done");
+			expect(mate).toHaveAttribute("data-size", "30");
+			expect(mate).not.toHaveAttribute("data-animated");
+		}
+		expect(
+			within(done)
+				.getAllByRole("listitem")
+				.map((item) => item.textContent),
+		).toEqual(["Business briefSpecialty café · Midtown", "MarketMachu checks your market"]);
+
+		const next = screen.getByRole("list", { name: "Next" });
+		const nextRows = within(next).getAllByRole("listitem");
+		expect(nextRows).toHaveLength(2);
+		for (const row of nextRows) expect(row).toHaveAttribute("data-state", "queued");
+		for (const mate of next.querySelectorAll(".ts-squadmate")) {
+			expect(mate).toHaveAttribute("data-state", "idle");
+			expect(mate).not.toHaveAttribute("data-animated");
+		}
+
+		expect(container.querySelectorAll(".ts-squadmate[data-animated]")).toHaveLength(1);
+	});
+
+	it("shows the last squadmate done, a full bar and no loop when every stage is done", () => {
+		const { container } = render(
+			<BuildStatus heading="Build status" stages={at(BASE.length)} title="Rio launched your site" />,
+		);
+		expect(screen.getByRole("region", { name: "Build status" })).toHaveAttribute("data-state", "done");
+		expect(slot(container, "build-status-step")[0]).toHaveTextContent("Step 5 of 5");
+		expect(screen.getByRole("img", { name: "Step 5 of 5, Launch" })).toBeInTheDocument();
+		const nowMate = container.querySelector('[data-slot="build-status-squadmate"] .ts-squadmate');
+		expect(nowMate).toHaveAttribute("data-state", "done");
+		expect(nowMate?.querySelector("img")).toHaveAttribute("alt", expect.stringContaining("Rio"));
+		expect(container.querySelectorAll("[data-animated]")).toHaveLength(0);
+		expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+		expect(screen.queryByRole("list", { name: "Next" })).toBeNull();
+		expect(screen.queryByText("Next")).toBeNull();
+	});
+
+	it("does not render an empty Done list or its label", () => {
+		render(<BuildStatus heading="Build status" stages={at(0)} title="Petra is writing your brief" />);
+		expect(screen.queryByRole("list", { name: "Done" })).toBeNull();
+		expect(screen.queryByText("Done")).toBeNull();
+		expect(screen.getByRole("list", { name: "Next" })).toBeInTheDocument();
+	});
+
+	it("uses the first queued stage before any stage runs", () => {
+		const queued = BASE.map((stage) => ({ ...stage, state: "queued" as const }));
+		const { container } = render(<BuildStatus heading="Build status" stages={queued} title="Starting soon" />);
+		expect(screen.getByRole("region", { name: "Build status" })).toHaveAttribute("data-state", "idle");
+		expect(slot(container, "build-status-step")[0]).toHaveTextContent("Step 1 of 5");
+		const nowMate = container.querySelector('[data-slot="build-status-squadmate"] .ts-squadmate');
+		expect(nowMate).toHaveAttribute("data-state", "idle");
+		expect(container.querySelectorAll("[data-animated]")).toHaveLength(0);
+	});
+
+	it("shows no portrait when no stage has an agent", () => {
+		const bare = BASE.map(({ agent: _agent, ...stage }) => stage);
+		const { container } = render(<BuildStatus heading="Build status" stages={at(1, bare)} title="Working" />);
+		expect(container.querySelectorAll(".ts-squadmate")).toHaveLength(0);
+		expect(slot(container, "build-status-squadmate")).toHaveLength(0);
+	});
+
+	it("formats the step in both locales with Intl digits", () => {
+		expect(buildStatusStepText(at(1), "en")).toBe("Step 2 of 5");
+		expect(buildStatusStepText(at(1), "ar")).toBe("الخطوة ٢ من ٥");
+		expect(buildStatusStepText(at(BASE.length), "ar")).toBe("الخطوة ٥ من ٥");
+	});
+
+	it("renders Arabic labels, Arabic-Indic digits and the Arabic meter name", () => {
+		const arabic = at(1, [
+			{ id: "idea", label: "ملخص المشروع", agent: "petra", detail: "مقهى مختص" },
+			{ id: "market", label: "السوق", agent: "machu" },
+			{ id: "website", label: "الموقع", agent: "angkor", detail: "بناء موقعك" },
+		]);
+		const { container } = render(
+			<div dir="rtl">
+				<BuildStatus
+					heading="حالة البناء"
+					stages={arabic}
+					title="ماتشو: البحث في الويب"
+					progress={0.5}
+					locale="ar"
+				/>
+			</div>,
+		);
+		expect(slot(container, "build-status-step")[0]).toHaveTextContent("الخطوة ٢ من ٣");
+		expect(screen.getByRole("img", { name: "الخطوة ٢ من ٣، السوق" })).toBeInTheDocument();
+		expect(screen.getByRole("group", { name: "الآن" })).toBeInTheDocument();
+		expect(screen.getByRole("list", { name: "تم" })).toBeInTheDocument();
+		expect(screen.getByRole("list", { name: "التالي" })).toBeInTheDocument();
+	});
+
+	it("takes label overrides", () => {
+		const { container } = render(
+			<BuildStatus
+				heading="Build status"
+				stages={at(1)}
+				title="Working"
+				labels={{ step: "{n}/{m}", now: "Current", next: "Later" }}
+			/>,
+		);
+		expect(slot(container, "build-status-step")[0]).toHaveTextContent("2/5");
+		expect(screen.getByRole("group", { name: "Current" })).toBeInTheDocument();
+		expect(screen.getByRole("list", { name: "Later" })).toBeInTheDocument();
+	});
+
+	it("announces a finished stage and the new running stage, and stays silent on mount", () => {
+		const { rerender } = render(
+			<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={0.2} />,
+		);
+		const live = screen.getByRole("status");
+		expect(live).toHaveAttribute("aria-live", "polite");
+		expect(live).toBeEmptyDOMElement();
+		expect(screen.getAllByRole("status")).toHaveLength(1);
+
+		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Searching" progress={0.6} />);
+		expect(live).toBeEmptyDOMElement();
+
+		rerender(<BuildStatus heading="Build status" stages={at(2)} title="Building" progress={0} />);
+		expect(live).toHaveTextContent("Market is done. Now: Website");
+
+		rerender(<BuildStatus heading="Build status" stages={at(BASE.length)} title="Launched" />);
+		expect(live).toHaveTextContent("Website is done. Menu is done. Launch is done");
+	});
+
+	it("stays silent when the first render already has done stages, and announces in Arabic", () => {
+		const { rerender } = render(
+			<BuildStatus heading="حالة البناء" stages={at(3)} title="بيزا: تجهيز القائمة" locale="ar" />,
+		);
+		const live = screen.getByRole("status");
+		expect(live).toBeEmptyDOMElement();
+
+		rerender(<BuildStatus heading="حالة البناء" stages={at(4)} title="ريو: التجهيز للإطلاق" locale="ar" />);
+		expect(live).toHaveTextContent("Menu: تم، الآن: Launch");
+	});
+
+	it("rises the title and status only after their text changes", () => {
+		const { container, rerender } = render(
+			<BuildStatus heading="Build status" stages={at(1)} title="Searching" status="Search 1 of 4" />,
+		);
+		expect(slot(container, "build-status-title")[0]).not.toHaveAttribute("data-rise");
+		expect(slot(container, "build-status-status")[0]).not.toHaveAttribute("data-rise");
+
+		rerender(<BuildStatus heading="Build status" stages={at(1)} title="Searching" status="Search 2 of 4" />);
+		expect(slot(container, "build-status-title")[0]).not.toHaveAttribute("data-rise");
+		expect(slot(container, "build-status-status")[0]).toHaveAttribute("data-rise", "");
+		expect(slot(container, "build-status-status")[0]).toHaveTextContent("Search 2 of 4");
+	});
+
+	it("keeps every state readable under reduced motion", () => {
+		const { container } = render(
+			<div data-ts-motion-reduced="">
+				<BuildStatus
+					heading="Build status"
+					stages={at(2)}
+					title="Building"
+					status="Section 2 of 4"
+					progress={0.5}
+				/>
+			</div>,
+		);
+		expect(screen.getByRole("img", { name: "Step 3 of 5, Website" })).toBeInTheDocument();
+		expect(screen.getByText("Building")).toBeInTheDocument();
+		expect(screen.getByText("Section 2 of 4")).toBeInTheDocument();
+		expect(screen.getByRole("progressbar", { name: "Building" })).toHaveAttribute("aria-valuenow", "50");
+		expect(slot(container, "build-status-row")).toHaveLength(4);
+
+		const css = readFileSync(resolve(import.meta.dirname, "../../styles/build-status.css"), "utf8");
+		expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+		expect(css).toMatch(
+			/\[data-ts-motion-reduced\] \.ts-build-status__bar \[data-slot="progress-indicator"\]::after \{\s*content: none;/,
+		);
+		expect(css).toMatch(/\[data-ts-motion-reduced\] \.ts-build-status__title\[data-rise\]/);
+	});
+
+	it("round-trips the English and Arabic OpenUI fixtures", () => {
+		for (const locale of ["en", "ar"] as const) {
+			const stream = readFileSync(resolve(import.meta.dirname, `./BuildStatus.fixture.${locale}.txt`), "utf8");
+			const errors: unknown[] = [];
+			const { unmount } = render(
+				<TensquadsRenderer stream={stream} locale={locale} onError={(e) => errors.push(...e)} />,
+			);
+			expect(errors).toEqual([]);
+			expect(
+				screen.getByRole("heading", { name: locale === "en" ? "Build status" : "حالة البناء" }),
+			).toBeInTheDocument();
+			expect(
+				screen.getByRole("img", { name: locale === "en" ? "Step 2 of 5, Market" : "الخطوة ٢ من ٥، السوق" }),
+			).toBeInTheDocument();
+			unmount();
+		}
+	});
+
+	it("nests a child component in the OpenUI scene slot", () => {
+		const stream =
+			'root = BuildStatus("Build status", [{"id": "market", "label": "Market", "state": "running", "agent": "machu"}], "Searching", null, 0.5, [Badge("Scene badge")])';
+		const errors: unknown[] = [];
+		const { container } = render(
+			<TensquadsRenderer stream={stream} locale="en" onError={(e) => errors.push(...e)} />,
+		);
+		expect(errors).toEqual([]);
+		const scene = container.querySelector('[data-slot="build-status-scene"]');
+		expect(scene).not.toBeNull();
+		expect(within(scene as HTMLElement).getByText("Scene badge")).toBeInTheDocument();
+	});
+});

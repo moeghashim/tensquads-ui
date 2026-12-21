@@ -52,6 +52,7 @@ for (const name of registryOrder) {
 				"Bars",
 				"BranchSwitcher",
 				"Breadcrumbs",
+				"BuildStatus",
 				"BulkGeneration",
 				"Chat",
 				"ChatReply",

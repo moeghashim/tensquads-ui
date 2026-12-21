@@ -104,6 +104,7 @@ const components = {
 	Avatar: phrases("show a profile photo", "display initials", "عرض صورة شخصية", "عرض الأحرف الأولى"),
 	AvatarStack: phrases("show team members", "list participants", "عرض أعضاء الفريق", "سرد المشاركين"),
 	BranchSwitcher: phrases("compare replies", "switch chat branches", "مقارنة الردود", "تبديل فروع المحادثة"),
+	BuildStatus: phrases("show build progress", "follow what is built now", "عرض تقدم البناء", "متابعة ما يُبنى الآن"),
 	BulkGeneration: phrases(
 		"generate descriptions in bulk",
 		"review generated content",

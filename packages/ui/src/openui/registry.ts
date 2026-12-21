@@ -8,6 +8,7 @@ import "../react/Badge/Badge.openui.js";
 import "../react/BarChart/BarChart.openui.js";
 import "../react/Bars/Bars.openui.js";
 import "../react/Breadcrumbs/Breadcrumbs.openui.js";
+import "../react/BuildStatus/BuildStatus.openui.js";
 import "../react/Button/Button.openui.js";
 import "../react/Card/Card.openui.js";
 import "../react/BulkGeneration/BulkGeneration.openui.js";

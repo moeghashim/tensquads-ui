@@ -358,6 +358,13 @@ for (const locale of ["en", "ar"] as const) {
 						name: locale === "en" ? "Market, current" : "السوق، حاليًا",
 					}),
 				).toHaveAttribute("aria-current", "step");
+			} else if (component.name === "BuildStatus") {
+				await expect(fixtureRegion.locator("[data-slot='build-status']")).toBeVisible();
+				await expect(
+					fixtureRegion.getByRole("img", {
+						name: locale === "en" ? "Step 2 of 5, Market" : "الخطوة ٢ من ٥، السوق",
+					}),
+				).toBeVisible();
 			} else if (component.name === "TaskQueue") {
 				await expect(fixtureRegion.locator("[data-slot='task-queue']")).toBeVisible();
 			} else if (component.name === "WebsiteBuildFrame") {
