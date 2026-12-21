@@ -366,6 +366,7 @@
 	}
 
 	.ts-wbf__section-title {
+		display: block;
 		font-size: var(--ts-text-sm-font-size);
 		line-height: var(--ts-text-sm-line-height);
 		font-weight: 600;
@@ -560,6 +561,9 @@
 		from {
 			opacity: 0;
 			translate: 0 calc(1.5 * var(--ts-space-1));
+		}
+		to {
+			translate: none;
 		}
 	}
 

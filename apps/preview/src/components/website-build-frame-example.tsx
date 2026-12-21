@@ -11,6 +11,8 @@ import {
 import { useEffect, useState } from "react";
 import type { Locale } from "../state";
 
+type PreviewSection = Omit<WebsiteBuildSection, "state">;
+
 const SECTION_COUNT = 4;
 const MID_BUILD_STEP = 2;
 /** Time between two steps of the "Play" demo; matches one section of the approved comp (D70). */
@@ -27,7 +29,7 @@ function buildSections(frameLocale: Locale, step: number): WebsiteBuildSection[]
 }
 
 // Every section passes its content in every state, so the frame keeps its size while it builds.
-function arabicSections(): WebsiteBuildSection[] {
+function arabicSections(): PreviewSection[] {
 	return [
 		{
 			id: "hero",
@@ -37,7 +39,6 @@ function arabicSections(): WebsiteBuildSection[] {
 			stepLabel: "الواجهة ووعد آخر الليل",
 			body: "شريحتا لحم محمّرتان على خبز بريوش محمّص، في علب مهوّاة تصل مقرمشة دائماً. كلاسيك سماش بسعر ٣٤ ر.س.",
 			why: "أظهر جدول الساعات لدى ماتشو أن ٠ من ٦ منافسين في العليا يفتحون بعد ٠١:٠٠. البدء بساعات آخر الليل يغطي أكبر فجوة في الحي.",
-			state: "queued",
 			variant: "hero",
 			children: <Button size="sm">اطلب من القائمة التفاعلية</Button>,
 		},
@@ -49,7 +50,6 @@ function arabicSections(): WebsiteBuildSection[] {
 			stepLabel: "التحضير والتغليف",
 			body: "نحمّر شريحتين بوزن ٩٠ جم حتى تتماسك الأطراف، ونغلّف كل طلب في علب بفتحات بخار تحافظ على قوام البريوش في كل أنحاء العليا.",
 			why: "ذكرت ١١٩ مراجعة أن الخبز يلين أثناء التوصيل. يوضح هذا القسم التغليف المهوّى وسرعة التحضير خلال ١٨ دقيقة.",
-			state: "queued",
 		},
 		{
 			id: "menu",
@@ -59,7 +59,6 @@ function arabicSections(): WebsiteBuildSection[] {
 			stepLabel: "معاينة القائمة",
 			body: "كلاسيك سماش ٣٤ ر.س · ترافل سويس ٤٢ ر.س · ناشفيل كريسبي ٣٨ ر.س · سموكي باربكيو ٤٤ ر.س.",
 			why: "متوسط البرجر الكلاسيكي في الحي ٣٨ ر.س. إبراز كلاسيك سماش بسعر ٣٤ ر.س يوضح القيمة مباشرة قبل فتح القائمة الكاملة.",
-			state: "queued",
 		},
 		{
 			id: "location",
@@ -68,12 +67,11 @@ function arabicSections(): WebsiteBuildSection[] {
 			stepLabel: "الموقع وساعات العمل",
 			body: "يومياً · ١٨:٠٠ – ٠٣:٠٠ · استلام من الفرع خلال ١٢ دقيقة · توصيل العليا خلال ٢٢ دقيقة.",
 			why: "يبرز ساعات المساء وآخر الليل بوضوح مع وعد الاستلام خلال ١٢ دقيقة لسكان العليا.",
-			state: "queued",
 		},
 	];
 }
 
-function englishSections(): WebsiteBuildSection[] {
+function englishSections(): PreviewSection[] {
 	return [
 		{
 			id: "hero",
@@ -83,7 +81,6 @@ function englishSections(): WebsiteBuildSection[] {
 			stepLabel: "Hero & late-night promise",
 			body: "Double-seared beef on toasted brioche, packed in vented boxes so every bite arrives crisp. Classic Smash at SAR 34.",
 			why: "Machu's hours grid found 0 of 6 Olaya competitors open after 01:00. Leading with late-night hours answers the #1 unmet craving immediately.",
-			state: "queued",
 			variant: "hero",
 			children: <Button size="sm">Order from interactive menu</Button>,
 		},
@@ -95,7 +92,6 @@ function englishSections(): WebsiteBuildSection[] {
 			stepLabel: "Our craft & packaging",
 			body: "We sear two 90 g patties to a lacy edge, rest them for 20 seconds, and pack every order in steam-vented cartons so the brioche stays crisp across Olaya.",
 			why: "119 customer reviews complained about soggy buns in delivery bags. This block highlights vented packaging and 18-minute prep.",
-			state: "queued",
 		},
 		{
 			id: "menu",
@@ -105,7 +101,6 @@ function englishSections(): WebsiteBuildSection[] {
 			stepLabel: "Menu preview",
 			body: "Classic Smash SAR 34 · Truffle Swiss SAR 42 · Nashville Crispy SAR 38 · Smoky BBQ Bacon SAR 44.",
 			why: "Area average for a classic burger is SAR 38 (range SAR 32–48). Highlighting Classic Smash at SAR 34 shows clear value before guests tap into the full menu.",
-			state: "queued",
 		},
 		{
 			id: "location",
@@ -114,7 +109,6 @@ function englishSections(): WebsiteBuildSection[] {
 			stepLabel: "Location & hours",
 			body: "Daily · 18:00 – 03:00 · Counter pickup in 12 min · Olaya delivery in 22 min.",
 			why: "Shows clear evening-to-late-night hours and a 12-minute counter pickup promise for Olaya residents.",
-			state: "queued",
 		},
 	];
 }

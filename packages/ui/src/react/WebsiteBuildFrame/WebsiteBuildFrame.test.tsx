@@ -789,6 +789,42 @@ describe("WebsiteBuildFrame", () => {
 			expect(scrollTo).toHaveBeenCalledTimes(1);
 		});
 
+		it.each([
+			["15%", 315],
+			["40px", 350],
+		] as const)("reserves %s padding and the section margin in a 500px container", (padding, top) => {
+			const { container, advance, scrollTo, pageScroll } = renderInScroller({ active: 0 });
+			container.style.scrollPaddingBlockStart = padding;
+			const menu = container.querySelector<HTMLElement>('[data-section-id="menu"]')!;
+			menu.style.scrollMarginBlockStart = "10px";
+			vi.spyOn(menu, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 400));
+			advance(1);
+			expect(scrollTo).toHaveBeenCalledWith({ top, behavior: "smooth" });
+			expect(pageScroll).not.toHaveBeenCalled();
+		});
+
+		it.each([
+			["15%", 300],
+			["40px", 350],
+		] as const)("reserves %s padding and the section margin in a 600px viewport", (padding, top) => {
+			const { container, advance, scrollTo, pageScroll } = renderInScroller({ active: 0 });
+			container.style.overflowY = "visible";
+			const root = document.documentElement;
+			vi.spyOn(root, "clientHeight", "get").mockReturnValue(600);
+			const previous = root.style.scrollPaddingBlockStart;
+			root.style.scrollPaddingBlockStart = padding;
+			try {
+				const menu = container.querySelector<HTMLElement>('[data-section-id="menu"]')!;
+				menu.style.scrollMarginBlockStart = "10px";
+				vi.spyOn(menu, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 400));
+				advance(1);
+				expect(pageScroll).toHaveBeenCalledWith({ top, behavior: "smooth" });
+				expect(scrollTo).not.toHaveBeenCalled();
+			} finally {
+				root.style.scrollPaddingBlockStart = previous;
+			}
+		});
+
 		it("does not scroll on mount for a section that is already building", () => {
 			const { scrollTo, pageScroll } = renderInScroller({ active: 1 });
 			expect(pageScroll).not.toHaveBeenCalled();

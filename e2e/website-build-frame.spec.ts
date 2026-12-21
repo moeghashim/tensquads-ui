@@ -155,6 +155,18 @@ test("WebsiteBuildFrame runs the build reveal on a section that starts building"
 	);
 	expect(animationNames).toEqual(expect.arrayContaining(["ts-wbf-rise", "ts-wbf-wipe", "ts-wbf-out"]));
 	expect(animationNames).not.toContain("ts-wbf-fade");
+	const title = await hero.locator(".ts-wbf__section-title").evaluate((element) => {
+		const rise = element
+			.getAnimations()
+			.find((animation) => animation instanceof CSSAnimation && animation.animationName === "ts-wbf-rise");
+		const frames = rise?.effect instanceof KeyframeEffect ? rise.effect.getKeyframes() : [];
+		return {
+			display: getComputedStyle(element).display,
+			translations: frames.map((frame) => frame.translate ?? frame.transform).filter(Boolean),
+		};
+	});
+	expect(title.display).not.toBe("inline");
+	expect(new Set(title.translations).size).toBeGreaterThan(1);
 });
 
 test("WebsiteBuildFrame sections keep their block size as they go from queued to building to done", async ({

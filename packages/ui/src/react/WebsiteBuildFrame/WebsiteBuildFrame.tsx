@@ -205,7 +205,9 @@ function isScrollContainer(element: Element): boolean {
 }
 
 function scrollPadding(element: Element): number {
-	return Number.parseFloat(window.getComputedStyle(element).scrollPaddingBlockStart) || 0;
+	const padding = window.getComputedStyle(element).getPropertyValue("scroll-padding-block-start");
+	const value = Number.parseFloat(padding) || 0;
+	return padding.endsWith("%") ? (value * element.clientHeight) / 100 : value;
 }
 
 /**
