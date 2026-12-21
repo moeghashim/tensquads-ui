@@ -195,6 +195,7 @@ describe("VideoPlayer", () => {
 			const media = HTMLMediaElement.prototype;
 			const network = vi.spyOn(media, "networkState", "get").mockReturnValue(media.NETWORK_NO_SOURCE);
 			const candidate = vi.spyOn(media, "currentSrc", "get").mockReturnValue("");
+			vi.spyOn(media, "canPlayType").mockReturnValue("");
 			render(<VideoPlayer src={list} tracks={tracks} />);
 			expect(status()).toBeNull();
 			expect(attribute()).toBe(expected);
@@ -207,12 +208,40 @@ describe("VideoPlayer", () => {
 			expect(video()).toBe(first);
 			expect(screen.getByRole("slider").getAttribute("aria-valuemax")).toBe("30");
 		});
+		const typedList = [
+			{ src, type: "video/webm" },
+			{ src: remote, type: "video/mp4" },
+		];
+		it("shows unavailable when all declared types were rejected before hydration without selecting a URL", () => {
+			const media = HTMLMediaElement.prototype;
+			vi.spyOn(media, "networkState", "get").mockReturnValue(media.NETWORK_NO_SOURCE);
+			vi.spyOn(media, "canPlayType").mockReturnValue("");
+			hydratePlayer(typedList, (element) => {
+				Object.defineProperty(element, "currentSrc", { value: "" });
+			});
+			expect(status()?.textContent).toBe("Video unavailable");
+			expect(screen.queryByRole("slider")).toBeNull();
+		});
+		it("keeps the CORS attempt when a later declared type is playable", () => {
+			const media = HTMLMediaElement.prototype;
+			vi.spyOn(media, "networkState", "get").mockReturnValue(media.NETWORK_NO_SOURCE);
+			vi.spyOn(media, "currentSrc", "get").mockReturnValue("");
+			vi.spyOn(media, "canPlayType").mockImplementation((type) => (type === "video/mp4" ? "maybe" : ""));
+			render(<VideoPlayer src={typedList} tracks={[remoteTrack]} />);
+			expect(status()).toBeNull();
+			expect(attribute()).toBe("anonymous");
+		});
 		it("retries an exhausted source list before handling the plain attempt's failure", () => {
 			vi.spyOn(HTMLMediaElement.prototype, "networkState", "get").mockReturnValue(HTMLMediaElement.NETWORK_NO_SOURCE);
+			let original: HTMLSourceElement | undefined;
 			hydratePlayer(list, (element) => {
+				original = lastSource();
 				Object.defineProperty(element, "currentSrc", { value: remote });
 			});
 			expect(attribute()).toBeNull();
+			const retry = video();
+			fireEvent.error(original as HTMLSourceElement);
+			expect(video()).toBe(retry);
 			fireEvent.error(lastSource());
 			expect(status()?.textContent).toBe("Video unavailable");
 		});

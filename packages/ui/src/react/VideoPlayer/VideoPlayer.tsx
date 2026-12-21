@@ -185,7 +185,9 @@ function Player({
 		inspected.current = video;
 		if (video.readyState >= video.HAVE_METADATA) metadataLoaded(video);
 		const exhausted =
-			typeof src !== "string" && video.networkState === video.NETWORK_NO_SOURCE && video.currentSrc !== "";
+			typeof src !== "string" &&
+			video.networkState === video.NETWORK_NO_SOURCE &&
+			(video.currentSrc !== "" || src.every(({ type }) => type && video.canPlayType(type) === ""));
 		if (video.error || exhausted) {
 			loadFailed();
 			return;
