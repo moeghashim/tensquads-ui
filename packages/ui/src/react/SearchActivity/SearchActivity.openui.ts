@@ -26,7 +26,7 @@ function SearchActivityOpenUIView({ props }: { props: SearchActivityOpenUIProps 
 		query: data.query ?? undefined,
 		sourceCount: data.sourceCount ?? undefined,
 		status: data.status ?? undefined,
-		findings: data.findings ?? undefined,
+		findings: streaming ? data.findings?.slice(0, -1) : (data.findings ?? undefined),
 		locale,
 	});
 }

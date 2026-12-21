@@ -439,6 +439,33 @@ describe("SearchActivity", () => {
 		}
 	});
 
+	it("shows and announces each streamed finding only when its label is complete", () => {
+		const head = 'root = SearchActivity("searching", [{"id":"maps","label":"Maps","state":"reading"}]';
+		const { container, rerender } = render(<TensquadsRenderer stream={`${head})`} locale="en" isStreaming />);
+		const status = screen.getByRole("status");
+		const chips = () =>
+			Array.from(container.querySelectorAll('[data-slot="search-activity-finding"]'), (chip) => chip.textContent);
+
+		const first = `${head}, "cafés", 1, "Reading", [{"id":"reviews","label":"6`;
+		rerender(<TensquadsRenderer stream={first} locale="en" isStreaming />);
+		expect(chips()).toEqual([]);
+		expect(status).toBeEmptyDOMElement();
+
+		const second = `${first}57 reviews"},{"id":"cafes","label":"9`;
+		rerender(<TensquadsRenderer stream={second} locale="en" isStreaming />);
+		expect(chips()).toEqual(["657 reviews"]);
+		expect(status).toHaveTextContent(/^Found: 657 reviews$/);
+
+		const complete = `${second} cafés"}])`;
+		rerender(<TensquadsRenderer stream={complete} locale="en" isStreaming />);
+		expect(chips()).toEqual(["657 reviews"]);
+		expect(status).toHaveTextContent(/^Found: 657 reviews$/);
+
+		rerender(<TensquadsRenderer stream={complete} locale="en" />);
+		expect(chips()).toEqual(["657 reviews", "9 cafés"]);
+		expect(status).toHaveTextContent(/^Found: 9 cafés$/);
+	});
+
 	it("does not replay done sources when stream arguments arrive late", () => {
 		const head =
 			'root = SearchActivity("searching", [{"id": "maps", "label": "Maps", "state": "done"}, {"id": "menus", "label": "Menus", "state": "reading"}]';
