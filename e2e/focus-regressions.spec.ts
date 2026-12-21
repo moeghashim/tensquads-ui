@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import { openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
@@ -30,23 +30,86 @@ for (const route of ["/nodes", "/nodes/support"]) {
 	});
 }
 
+const ringColor = { light: "rgb(1, 105, 204)", dark: "rgb(2, 133, 255)" } as const;
+
+/** The computed colour of `--ts-text` where the chat box sits. */
+function textTokenColor(box: Locator) {
+	return box.evaluate((element) => {
+		const probe = document.createElement("span");
+		probe.style.color = "var(--ts-text)";
+		element.append(probe);
+		const color = getComputedStyle(probe).color;
+		probe.remove();
+		return color;
+	});
+}
+
+async function expectButtonRing(button: Locator, theme: "light" | "dark") {
+	await expect(button).toBeFocused();
+	await expect(button).toHaveCSS("outline-style", "solid");
+	await expect(button).toHaveCSS("outline-width", "2px");
+	await expect(button).toHaveCSS("outline-offset", "2px");
+	await expect(button).toHaveCSS("outline-color", ringColor[theme]);
+}
+
 for (const theme of ["light", "dark"] as const) {
-	test(`Chat ancestor ring follows focus visibility in ${theme}`, async ({ page }) => {
+	test(`Chat box shows field focus with a dark edge in ${theme}`, async ({ page }) => {
 		await openPreview(page, { locale: "en", direction: "ltr", theme }, "/components/Chat");
-		const composer = page.locator(".ts-chat__composer");
+		const composer = page.locator(".ts-chat__composer").first();
 		const attach = composer.getByRole("button", { name: "Attach file" });
 		const input = composer.getByRole("textbox");
+		const restBorder = await composer.evaluate((element) => getComputedStyle(element).borderColor);
+		const restWidth = await composer.evaluate((element) => getComputedStyle(element).borderTopWidth);
+		const text = await textTokenColor(composer);
+		expect(restBorder).not.toBe(text);
+
 		await attach.click();
 		await expect(attach).toBeFocused();
+		await expect(attach).toHaveCSS("outline-style", "none");
 		await expect(composer).toHaveCSS("outline-style", "none");
+
 		await input.click();
 		await page.keyboard.type("Hello");
 		await expect(input).toHaveValue("Hello");
-		await expect(composer).toHaveCSS("outline-width", "2px");
-		await expect(composer).toHaveCSS("outline-color", theme === "light" ? "rgb(1, 105, 204)" : "rgb(2, 133, 255)");
+		await expect(input).toHaveCSS("outline-style", "none");
+		await expect(composer).toHaveCSS("outline-style", "none");
+		await expect(composer).toHaveCSS("border-color", text);
+		await expect(composer).toHaveCSS("border-top-width", restWidth);
+
 		await page.keyboard.press("Tab");
-		await expect(attach).toBeFocused();
-		await expect(composer).toHaveCSS("outline-style", "solid");
-		await expect(composer).toHaveCSS("outline-width", "2px");
+		await expectButtonRing(attach, theme);
+		await expect(composer).toHaveCSS("outline-style", "none");
+		await expect(composer).toHaveCSS("border-color", restBorder);
+	});
+
+	test(`Ask Petra box shows field focus with a dark edge in ${theme}`, async ({ page }) => {
+		await page.goto(`/templates/onboarding?locale=en&theme=${theme}&frame=true&stage=market`);
+		await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+		const input = page.getByRole("textbox", { name: "Ask Petra" });
+		const composer = page.locator(".ob-composer").filter({ has: input });
+		const conversation = composer.getByRole("button", { name: "Conversation", exact: true });
+		const send = composer.getByRole("button", { name: "Send" });
+		const restBorder = await composer.evaluate((element) => getComputedStyle(element).borderColor);
+		const restWidth = await composer.evaluate((element) => getComputedStyle(element).borderTopWidth);
+		const text = await textTokenColor(composer);
+		expect(restBorder).not.toBe(text);
+
+		await input.click();
+		await expect(input).toBeFocused();
+		await expect(input).toHaveCSS("outline-style", "none");
+		await expect(composer).toHaveCSS("outline-style", "none");
+		await expect(composer).toHaveCSS("border-color", text);
+		await expect(composer).toHaveCSS("border-top-width", restWidth);
+
+		await page.keyboard.press("Tab");
+		await expectButtonRing(send, theme);
+		await expect(composer).toHaveCSS("outline-style", "none");
+		await expect(composer).toHaveCSS("border-color", restBorder);
+
+		await input.focus();
+		await page.keyboard.press("Shift+Tab");
+		await expectButtonRing(conversation, theme);
+		await expect(composer).toHaveCSS("outline-style", "none");
 	});
 }

@@ -746,10 +746,15 @@
 	box-shadow: var(--ts-shadow-100);
 }
 
-.ob-composer:focus-within {
-	border-color: var(--ts-input-border-focus);
-	outline: 2px solid var(--ts-ring);
-	outline-offset: 2px;
+/* A chat box shows focus on its field with a dark edge and no ring (D71). Buttons inside keep their own ring. */
+.ob-composer:has(.ob-composer__input:focus) {
+	border-color: var(--ts-text);
+}
+
+@supports not selector(:has(*)) {
+	.ob-composer:focus-within {
+		border-color: var(--ts-text);
+	}
 }
 
 .ob-composer__input {
@@ -760,6 +765,7 @@
 	box-shadow: none;
 }
 
+.ob-composer__input:focus,
 .ob-composer__input:focus-visible {
 	outline: none;
 }

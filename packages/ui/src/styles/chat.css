@@ -155,13 +155,14 @@
 		padding-inline: 0;
 		resize: none;
 	}
-	/* The composer draws the one focus ring; the field inside must not add a second. */
+	/* A chat box shows focus on its field with a dark edge and no ring (D71). Buttons inside keep their own ring. */
+	.ts-chat__textarea:focus,
 	.ts-chat__textarea:focus-visible { outline: none; }
 	.ts-chat__textarea::placeholder { color: var(--ts-text-tertiary); }
-	.ts-chat__composer:has(:focus-visible) { border-color: var(--ts-border); outline: 2px solid var(--ts-ring); outline-offset: 2px; }
+	.ts-chat__composer:has(.ts-chat__textarea:focus) { border-color: var(--ts-text); }
 
 	@supports not selector(:has(*)) {
-		.ts-chat__composer:focus-within { border-color: var(--ts-border); outline: 2px solid var(--ts-ring); outline-offset: 2px; }
+		.ts-chat__composer:focus-within { border-color: var(--ts-text); }
 	}
 	.ts-chat__composer-actions { align-items: center; display: flex; flex: 0 0 auto; gap: var(--ts-space-1); }
 	.ts-chat__composer .ts-chat__send { block-size: var(--ts-control-xl); inline-size: var(--ts-control-xl); padding: 0; }
