@@ -50,14 +50,6 @@ function named(template: string, agent: AgentSlug, locale: Locale): string {
 	return template.replace("{name}", squadmateCharacterName(agent, locale));
 }
 
-/** The Idea stage's "Done" line: the owner's answers, typed or chosen. A missing answer uses the path's sample value. */
-function briefSummary(interview: InterviewState, locale: Locale, samples: readonly [string, string, string]): string {
-	const separator = locale === "ar" ? "، " : " · ";
-	return interviewAnswers(interview, locale)
-		.map((answer, index) => answer?.trim() || samples[index])
-		.join(separator);
-}
-
 /** What the rail says for the current stage. The phone status strip reads the same model. */
 export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	const { locale, stage, path, interview, research, build, published } = input;
@@ -68,13 +60,13 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	const allDone = stage === "launch" && published;
 	const pathChip = INTERVIEW_COPY[locale].q1Chips.find((chip) => chip.path === path)?.label ?? "";
 	const separator = locale === "ar" ? "، " : " · ";
+	const answers = interviewAnswers(interview, locale)
+		.map((answer) => answer?.trim())
+		.filter(Boolean);
+	const samples = [pathChip, dataset.districtLabel[locale], COMMON_COPY[locale].researchPriceLevel];
 
 	const doneDetail: Record<OnboardingStageId, string> = {
-		idea: briefSummary(interview, locale, [
-			pathChip,
-			dataset.districtLabel[locale],
-			COMMON_COPY[locale].researchPriceLevel,
-		]),
+		idea: (answers.length ? answers : samples).join(separator),
 		market: copy.details.marketDone(
 			[researchFinding(dataset, 0, locale), researchFinding(dataset, 1, locale)].join(separator),
 			number(input.appliedGapCount),
@@ -106,7 +98,7 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	let status = "";
 	let progress = 1;
 	if (stage === "idea") {
-		const count = interviewAnswers(interview, locale).filter(Boolean).length;
+		const count = answers.length;
 		const done = count === 3;
 		title = named(done ? copy.briefDoneTitle : copy.briefTitle, "petra", locale);
 		status = done ? copy.answersDone(number(3)) : copy.answers(number(count), number(3));

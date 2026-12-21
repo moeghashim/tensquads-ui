@@ -703,9 +703,8 @@ describe("OnboardingDemo build status rail", () => {
 		expect(
 			screen.getByRole("heading", { level: 1, name: /^Cedar Quarter café market research/ }),
 		).toBeInTheDocument();
-		expect(within(rail()).getByRole("list", { name: "Done" })).toHaveTextContent(
-			"Specialty coffee & matcha café · Cedar Quarter",
-		);
+		const done = within(rail()).getByRole("list", { name: "Done" });
+		expect(within(done).getByText("Specialty coffee & matcha café")).toBeInTheDocument();
 		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
 		expect(screen.getByRole("log")).toHaveTextContent("Specialty coffee & matcha café");
 	});
@@ -831,6 +830,22 @@ describe("OnboardingDemo build status rail", () => {
 				menuItemCount: 12,
 				published: false,
 			}).stages.find((item) => item.id === "idea");
+
+		test("shows only the business when the owner skips to Market after one answer", () => {
+			const answer1 = locale === "ar" ? "برغر مشوي" : "Grilled burgers";
+			const idea = railAt({ ...INITIAL_INTERVIEW_STATE, selectedPath: "burgers", answer1 });
+			expect(idea?.detail).toBe(answer1);
+		});
+
+		test("shows only the business and district after two answers", () => {
+			const idea = railAt({
+				...INITIAL_INTERVIEW_STATE,
+				selectedPath: "burgers",
+				answer1: locale === "ar" ? "برغر مشوي" : "Grilled burgers",
+				answer2: locale === "ar" ? "وسط البلد" : "Downtown",
+			});
+			expect(idea?.detail).toBe(locale === "ar" ? "برغر مشوي، وسط البلد" : "Grilled burgers · Downtown");
+		});
 
 		test("shows the typed answers", () => {
 			const typed =
