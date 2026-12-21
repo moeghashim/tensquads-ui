@@ -130,6 +130,7 @@ const searchActivityPrimitive = definePrimitive({
 		activityState: options.state,
 		reading: options.sources.some((source) => source.state === "reading"),
 		announcement: "",
+		announcementKey: "",
 	}),
 	sync: (options) => ({
 		activityState: options.state,
@@ -140,18 +141,22 @@ const searchActivityPrimitive = definePrimitive({
 		let previousState = context.options().state;
 
 		context.onOptions((options) => {
-			const parts: string[] = [];
-			for (const finding of options.findings) {
-				if (!known.has(finding.id)) parts.push(options.labels.found(finding.label));
-			}
+			const added = options.findings.filter((finding) => !known.has(finding.id));
+			const parts = added.map((finding) => options.labels.found(finding.label));
 			const removed = options.findings.length < known.size;
 			known = new Set(options.findings.map((finding) => finding.id));
 			const finished = previousState !== "done" && options.state === "done";
 			const restarted = previousState === "done" && options.state !== "done";
 			previousState = options.state;
 			if (finished) parts.push(options.labels.done);
-			if (parts.length > 0) context.store.set({ announcement: joinAnnouncement(parts, options.locale) });
-			else if (restarted || removed) context.store.set({ announcement: "" });
+			if (parts.length > 0) {
+				context.store.set({
+					announcement: joinAnnouncement(parts, options.locale),
+					announcementKey: JSON.stringify(added.map((finding) => finding.id)),
+				});
+			} else if (restarted || removed) {
+				context.store.set({ announcement: "", announcementKey: "" });
+			}
 		});
 
 		return {};
@@ -163,13 +168,13 @@ const searchActivityPrimitive = definePrimitive({
 				"data-reading": state.reading && state.activityState === "searching" ? "" : undefined,
 			}),
 		}),
-		live: slot<object, { announcement: string }>({
+		live: slot<object, { announcement: string; announcementKey: string }>({
 			role: "status",
 			attrs: () => ({
 				"aria-live": "polite",
 				"aria-atomic": "true",
 			}),
-			state: (state) => ({ announcement: state.announcement }),
+			state: (state) => ({ announcement: state.announcement, announcementKey: state.announcementKey }),
 		}),
 	}),
 });
@@ -547,7 +552,9 @@ export function SearchActivity({
 			</div>
 
 			<SearchActivityLive className="ts-search-activity__live">
-				{({ announcement }) => announcement}
+				{({ announcement, announcementKey }) =>
+					announcement ? <span key={announcementKey}>{announcement}</span> : null
+				}
 			</SearchActivityLive>
 		</SearchActivityRoot>
 	);

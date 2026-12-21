@@ -328,6 +328,25 @@ describe("SearchActivity", () => {
 			expect(status).toHaveTextContent("Found: 657 reviews. Search done");
 		});
 
+		it("announces consecutive findings with equal labels in the same live region", () => {
+			const { container, rerender } = render(<SearchActivity state="searching" sources={READ} />);
+			const live = screen.getByRole("status");
+			rerender(<SearchActivity state="searching" sources={READ} findings={[CAFES]} />);
+			expect(live).toHaveTextContent(/^Found: 9 cafés$/);
+			const first = live.firstChild;
+
+			const findings = [CAFES, { ...CAFES, id: "nearby" }];
+			rerender(<SearchActivity state="searching" sources={READ} findings={findings} />);
+			expect(container.querySelectorAll("[aria-live]")).toHaveLength(1);
+			expect(screen.getByRole("status")).toBe(live);
+			expect(live).toHaveTextContent(/^Found: 9 cafés$/);
+			expect(live.firstChild).not.toBe(first);
+
+			const second = live.firstChild;
+			rerender(<SearchActivity state="searching" sources={READ} findings={findings} sourceCount={5} />);
+			expect(live.firstChild).toBe(second);
+		});
+
 		it("clears the live region on reset so the same finding can be announced again", () => {
 			const waiting = <SearchActivity state="searching" sources={WAITING} />;
 			const found = <SearchActivity state="searching" sources={READ} findings={[CAFES]} />;
