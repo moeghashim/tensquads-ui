@@ -13,13 +13,13 @@ test("the agent index covers every page and the full document follows index orde
 	const index = await indexResponse.text();
 	expect(index).toMatch(/^# tensquads design system\n\n> .+/);
 	expect(index).toContain(
-		"## Start here\n\n- [Design guide](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/guide.md): Read this before you build a screen\n",
+		"## Start here\n\n- [Design guide](https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide.md): Read this before you build a screen\n",
 	);
 	const targets = Array.from(
 		index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm),
 		([, url]) => new URL(url),
 	);
-	const siteOrigin = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+	const siteOrigin = "https://tensquads-ui-preview.moe-678.workers.dev";
 	const repositoryTargets = targets.filter((target) => target.origin !== siteOrigin);
 	expect(repositoryTargets.map((target) => target.href).sort()).toEqual(
 		[

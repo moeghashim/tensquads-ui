@@ -70,7 +70,7 @@ function jumpSection(area: "components" | "templates", locale: Locale) {
 }
 
 const repo = new URL("../../../", import.meta.url);
-const origin = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+const origin = "https://tensquads-ui-preview.moe-678.workers.dev";
 const sourceUrl = "https://github.com/moeghashim/tensquads-ui/blob/main";
 const dashboardData = { en: enDashboard, ar: arDashboard };
 

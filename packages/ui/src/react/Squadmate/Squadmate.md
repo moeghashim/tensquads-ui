@@ -18,7 +18,7 @@ Import `@tensquads/ui/styles.css` for layout, badges and motion. With `animated`
 
 Server rendering always produces the WebP portrait. The portrait remains visible if WebGL 2 is unavailable or the scene fails to load. With `prefers-reduced-motion: reduce` or a `[data-ts-motion-reduced]` ancestor, the scene stays off and the portrait and badge stay still.
 
-Animate only the active or focused squadmate in a list. Try the [interactive 3D stage](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion) to compare actions and states.
+Animate only the active or focused squadmate in a list. Try the [interactive 3D stage](https://tensquads-ui-preview.moe-678.workers.dev/foundations/mascots/motion) to compare actions and states.
 
 ## 3D stage controls
 

@@ -6,7 +6,7 @@ This guide is written from what is built. The sources are:
 
 - Tokens: `design/tokens.json`, compiled to `packages/ui/src/tokens/tokens.css`. Every token name starts with `--ts-`.
 - Reference screens: `design/screens/*.dc.html`. Screens other than Main, Home and SignIn load [Main.dc.html](/design/screens/Main.dc.html) with a start view.
-- The built site: `apps/preview/src/routes/*.tsx`, `apps/preview/src/styles.css` and `apps/preview/src/styles/*.css`. Live at https://tensquads-ui-preview.mohanadgh.workers.dev.
+- The built site: `apps/preview/src/routes/*.tsx`, `apps/preview/src/styles.css` and `apps/preview/src/styles/*.css`. Live at https://tensquads-ui-preview.moe-678.workers.dev.
 - Library styles: `packages/ui/src/styles/*.css`.
 
 Every value here is a `--ts-*` token, or a measured value with the file it came from. Measured values are marked "measured". If a token covers a value, use the token. Never copy the measured pixel number into your code when a token exists.
@@ -31,7 +31,7 @@ Do these five steps in order.
 
    See [consumer setup](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#styles-locale-and-theme) for the stylesheet contract. Arabic pages use `lang="ar" dir="rtl"`. Without `data-theme`, the page follows the system theme.
 
-2. **Pick the closest page layout and its reference screen.** Use the table in section 4. Open the reference screen file and the live page side by side. Copy the page layout and its styles from `templates/` or the [Templates preview](https://tensquads-ui-preview.mohanadgh.workers.dev/templates).
+2. **Pick the closest page layout and its reference screen.** Use the table in section 4. Open the reference screen file and the live page side by side. Copy the page layout and its styles from `templates/` or the [Templates preview](https://tensquads-ui-preview.moe-678.workers.dev/templates).
 
 3. **Build only from library components and `--ts-*` tokens.** Import components from `@tensquads/ui/react`. Write your own CSS only for page layout (grid, gaps, padding). Use tokens for every value in that CSS. Use logical properties (`margin-inline-start`, `padding-block`, `inset-inline-end`).
 
@@ -64,9 +64,9 @@ tensquads is a quiet, neutral workspace. Grey surfaces carry the interface. Colo
 
 A signed-in tensquads screen has two columns on the `--ts-canvas` ground: the side navigation (Sidebar) and the content area, separated by a 1 px `--ts-border-subtle` line. There is no top bar inside the app and no separate content panel fill (PLAN.md D51). The page title lives at the top of the content area.
 
-Reference: [Main.dc.html](/design/screens/Main.dc.html) (every workspace view). Live: [/dashboards/home](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home), [/dashboards/admin](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin). Built CSS: `packages/ui/src/styles/sidebar.css`, `apps/preview/src/styles.css` (`.dashboard-*`).
+Reference: [Main.dc.html](/design/screens/Main.dc.html) (every workspace view). Live: [/dashboards/home](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/home), [/dashboards/admin](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/admin). Built CSS: `packages/ui/src/styles/sidebar.css`, `apps/preview/src/styles.css` (`.dashboard-*`).
 
-Template: [App shell](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/app-shell)
+Template: [App shell](https://tensquads-ui-preview.moe-678.workers.dev/templates/app-shell)
 
 ### Layout
 
@@ -98,7 +98,7 @@ From top to bottom:
 
 - **Inside the app** there is no header bar. The PageHeader is the first thing in the content area.
 - **Workflow builder**: see section 4.6 for the shared site header and builder toolbar row.
-- **Public pages** (sign in): a top row with the logo, 68 px tall (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), padding 20 px / 32 px (measured; `--ts-space-5` / `--ts-space-8`). For multi-stage business onboarding flows, use the [Onboarding template](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding).
+- **Public pages** (sign in): a top row with the logo, 68 px tall (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), padding 20 px / 32 px (measured; `--ts-space-5` / `--ts-space-8`). For multi-stage business onboarding flows, use the [Onboarding template](https://tensquads-ui-preview.moe-678.workers.dev/templates/onboarding).
 
 ### Gutters
 
@@ -115,7 +115,7 @@ For the Nodes header and canvas, see section 4.6.
 
 ### Chat launcher
 
-When present, the workspace ChatLauncher sits at the bottom inline-end corner: a `--ts-primary-solid` pill with a squadmate and a count badge. It opens the chat with the lead agent. Pass `showLauncher={false}` to `AppShell` to hide the launcher. Reference: [Main.dc.html](/design/screens/Main.dc.html) ("CHAT DOCK"). Live: [/dashboards/home](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home). Leave room for it: the home panel adds `--ts-control-md` + `--ts-space-6` of padding at the bottom (`styles.css` `.dashboard-panel--home`).
+When present, the workspace ChatLauncher sits at the bottom inline-end corner: a `--ts-primary-solid` pill with a squadmate and a count badge. It opens the chat with the lead agent. Pass `showLauncher={false}` to `AppShell` to hide the launcher. Reference: [Main.dc.html](/design/screens/Main.dc.html) ("CHAT DOCK"). Live: [/dashboards/home](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/home). Leave room for it: the home panel adds `--ts-control-md` + `--ts-space-6` of padding at the bottom (`styles.css` `.dashboard-panel--home`).
 
 ---
 
@@ -125,8 +125,8 @@ Each layout gives the grid, the component per region, the spacing and its links.
 
 ### 4.1 Dashboard
 
-Reference: [Main.dc.html](/design/screens/Main.dc.html) (Overview), [Accounts.dc.html](/design/screens/Accounts.dc.html). Live: [/dashboards/home](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home), [/dashboards/admin](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin).
-Template: [Dashboard](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/dashboard)
+Reference: [Main.dc.html](/design/screens/Main.dc.html) (Overview), [Accounts.dc.html](/design/screens/Accounts.dc.html). Live: [/dashboards/home](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/home), [/dashboards/admin](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/admin).
+Template: [Dashboard](https://tensquads-ui-preview.moe-678.workers.dev/templates/dashboard)
 
 ```
 | Sidebar | PageHeader (title, subtitle, meta badges)        |
@@ -151,8 +151,8 @@ Rules:
 
 ### 4.2 List and table
 
-Reference: [Accounts.dc.html](/design/screens/Accounts.dc.html) (table), [Agents.dc.html](/design/screens/Agents.dc.html) (card grid). Live: [/dashboards/admin](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin) (table), [/workflows](https://tensquads-ui-preview.mohanadgh.workers.dev/workflows) (card grid).
-Template: [List and table](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list)
+Reference: [Accounts.dc.html](/design/screens/Accounts.dc.html) (table), [Agents.dc.html](/design/screens/Agents.dc.html) (card grid). Live: [/dashboards/admin](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/admin) (table), [/workflows](https://tensquads-ui-preview.moe-678.workers.dev/workflows) (card grid).
+Template: [List and table](https://tensquads-ui-preview.moe-678.workers.dev/templates/list)
 
 ```
 | Sidebar | PageHeader                                         |
@@ -173,9 +173,9 @@ DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first
 **Choosing between `DataTable` and `RecordTable`:**
 
 - Use `DataTable` for read-only lists and reports (up to six columns, single-row selection, no inline editing).
-- Use `RecordTable` for editable records, typed columns (`text`, `number`, `currency`, `url`, `person`, `tag`, `date`, `boolean`), multi-row selection, column filters, optional totals, and squadmate-driven `agent` columns. Template: [Products](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/products).
+- Use `RecordTable` for editable records, typed columns (`text`, `number`, `currency`, `url`, `person`, `tag`, `date`, `boolean`), multi-row selection, column filters, optional totals, and squadmate-driven `agent` columns. Template: [Products](https://tensquads-ui-preview.moe-678.workers.dev/templates/products).
 
-`RecordTable` uses the Calm look (PLAN.md D54), with comfortable and compact densities. See the [component reference](https://tensquads-ui-preview.mohanadgh.workers.dev/components/RecordTable#props) for its visual rules, thumbnail, status and currency props, and unified Card head composition.
+`RecordTable` uses the Calm look (PLAN.md D54), with comfortable and compact densities. See the [component reference](https://tensquads-ui-preview.moe-678.workers.dev/components/RecordTable#props) for its visual rules, thumbnail, status and currency props, and unified Card head composition.
 
 `RecordTable` rules (`PLAN.md` D54, Calm look):
 
@@ -191,8 +191,8 @@ DataTable rules (`design/agent-ui/components/DataTable/README.md`): newest first
 
 ### 4.3 Detail
 
-Reference: [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html), [AgentImages.dc.html](/design/screens/AgentImages.dc.html). Live: [/dashboards/admin?view=images](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/admin?view=images) (list with a selected item).
-Templates: [List and detail](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/list-detail) and [App shell for detail pages](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/app-shell#detail-pages)
+Reference: [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html), [AgentImages.dc.html](/design/screens/AgentImages.dc.html). Live: [/dashboards/admin?view=images](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/admin?view=images) (list with a selected item).
+Templates: [List and detail](https://tensquads-ui-preview.moe-678.workers.dev/templates/list-detail) and [App shell for detail pages](https://tensquads-ui-preview.moe-678.workers.dev/templates/app-shell#detail-pages)
 
 Use List and detail when selecting a table row should keep the list in view. At 1024 px and above, put the detail beside the table and make it sticky. Below 1024 px, open it as a bottom sheet.
 
@@ -216,8 +216,8 @@ Use List and detail when selecting a table row should keep the list in view. At 
 
 ### 4.4 Settings and forms
 
-Reference: [Rules.dc.html](/design/screens/Rules.dc.html) (in-app settings) and [SignIn.dc.html](/design/screens/SignIn.dc.html) (public sign-in form). See the live settings template below and the components at [/components/Form](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Form), [/components/Field](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Field), [/components/Switch](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Switch).
-Template: [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/settings)
+Reference: [Rules.dc.html](/design/screens/Rules.dc.html) (in-app settings) and [SignIn.dc.html](/design/screens/SignIn.dc.html) (public sign-in form). See the live settings template below and the components at [/components/Form](https://tensquads-ui-preview.moe-678.workers.dev/components/Form), [/components/Field](https://tensquads-ui-preview.moe-678.workers.dev/components/Field), [/components/Switch](https://tensquads-ui-preview.moe-678.workers.dev/components/Switch).
+Template: [Settings](https://tensquads-ui-preview.moe-678.workers.dev/templates/settings)
 
 ```
 | Sidebar | PageHeader                                 |
@@ -232,14 +232,14 @@ Template: [Settings](https://tensquads-ui-preview.mohanadgh.workers.dev/template
 | Edit form | A Card holding `Form` with `Field` rows: `Input`, `Switch`, `SegmentedControl` | `--ts-space-4` between cards |
 | Save | One solid `Button` at the end of the form. Destructive actions use the `danger` variant and sit last. | — |
 
-Public sign-in forms are not in the app shell. They use a single Card, 420 px wide (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), centred under the logo row, padding 28 px / 32 px (measured). For multi-stage business onboarding flows, follow the [Onboarding template](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/onboarding) (`templates/onboarding/`).
+Public sign-in forms are not in the app shell. They use a single Card, 420 px wide (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), centred under the logo row, padding 28 px / 32 px (measured). For multi-stage business onboarding flows, follow the [Onboarding template](https://tensquads-ui-preview.moe-678.workers.dev/templates/onboarding) (`templates/onboarding/`).
 
 Form rules (`design/agent-ui/components/Input/README.md`, `Inspector/README.md`): inputs are soft (`--ts-input-bg` fill, no border at rest); focus adds `--ts-input-border-focus`; invalid adds `--ts-input-border-invalid`. Do not put a visible border and a fill together.
 
 ### 4.5 Chat
 
 Reference: [Chat.dc.html](/design/screens/Chat.dc.html).
-Template: [Chat](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/chat). The layout below describes the reusable workspace template in `templates/chat/`. See the [annotated chat demo](https://tensquads-ui-preview.mohanadgh.workers.dev/chat) for the site layout.
+Template: [Chat](https://tensquads-ui-preview.moe-678.workers.dev/templates/chat). The layout below describes the reusable workspace template in `templates/chat/`. See the [annotated chat demo](https://tensquads-ui-preview.moe-678.workers.dev/chat) for the site layout.
 
 ```
 | Sidebar | Chat surface (8fr)                   | Side panel (4fr)  |
@@ -263,8 +263,8 @@ The library log and composer cap at 48rem (measured, `chat.css`). At 56.25rem an
 
 ### 4.6 Builder
 
-Reference: the builder spec in `design/agent-ui/README.md` ("Layout of the builder") and `design/agent-ui/components/{Canvas,Palette,Inspector,Toolbar,MiniMap}/README.md`. There is no `.dc.html` builder screen. Live: [/nodes](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes).
-Templates: `templates/workflow-builder/` ([Workflow builder demo](https://tensquads-ui-preview.mohanadgh.workers.dev/nodes)) and `templates/workflows/` ([Workflows](https://tensquads-ui-preview.mohanadgh.workers.dev/workflows))
+Reference: the builder spec in `design/agent-ui/README.md` ("Layout of the builder") and `design/agent-ui/components/{Canvas,Palette,Inspector,Toolbar,MiniMap}/README.md`. There is no `.dc.html` builder screen. Live: [/nodes](https://tensquads-ui-preview.moe-678.workers.dev/nodes).
+Templates: `templates/workflow-builder/` ([Workflow builder demo](https://tensquads-ui-preview.moe-678.workers.dev/nodes)) and `templates/workflows/` ([Workflows](https://tensquads-ui-preview.moe-678.workers.dev/workflows))
 
 ```
 | site header: logo · nav (Nodes active) · Search · locale · theme                |
@@ -292,7 +292,7 @@ When the canvas is shown, panels float over it without pushing it. Their inline 
 ### 4.7 Team board
 
 Reference: `apps/preview/.impeccable/mocks/team-board/` and `apps/preview/.impeccable/mocks/run-waterfall/`.
-Template: [Team board](https://tensquads-ui-preview.mohanadgh.workers.dev/templates/team-board)
+Template: [Team board](https://tensquads-ui-preview.moe-678.workers.dev/templates/team-board)
 
 ```
 | Sidebar | PageHeader (title, AvatarStack with presence, action) |
@@ -454,7 +454,7 @@ One family: `--ts-font-sans` (IBM Plex Sans, then IBM Plex Sans Arabic for Arabi
 | PageHeader subtitle, app screen and template text (Sidebar items, card bodies, lists, forms, chat) | `--ts-text-sm-*` (subtitle in `--ts-text-secondary`) | 14/20 |
 | PageHeader meta row, card subtitle, legends, footers, meta text | `--ts-text-xs-*` in `--ts-text-secondary` | 12/18 |
 | Long-form docs text | `--ts-text-md-*` | 16/24 |
-| Stat value | See the [StatTile sizing contract](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile) | Responsive |
+| Stat value | See the [StatTile sizing contract](https://tensquads-ui-preview.moe-678.workers.dev/components/StatTile) | Responsive |
 | Buttons | `--ts-button-sm-*`, `--ts-button-md-*`, `--ts-button-lg-*` | 500 |
 | Badges | `--ts-badge-*` | 12, 600 |
 | Form labels and values | `--ts-field-label-*`, `--ts-field-value-*`, `--ts-input-text-*` | — |
@@ -510,7 +510,7 @@ The grid is 4 px (`--ts-space-1`).
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
 | Destructive button | `--ts-danger-solid` |
 | Workflow node families only | `--ts-tint-agent`, `--ts-tint-logic`, `--ts-tint-end`, `--ts-tint-note`, `--ts-tint-tool`, `--ts-tint-data` |
-| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (hover `--ts-chart-accent-hover`) for the primary data series, `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge` for comparison series, and `--ts-chart-dist-*` for stepped distribution parts (`PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.mohanadgh.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.mohanadgh.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.mohanadgh.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). |
+| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (hover `--ts-chart-accent-hover`) for the primary data series, `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge` for comparison series, and `--ts-chart-dist-*` for stepped distribution parts (`PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.moe-678.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.moe-678.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.moe-678.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.moe-678.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.moe-678.workers.dev/components/StatTile). |
 | Modal backdrop | `--ts-backdrop` |
 
 Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on) for UI. The library uses them inside components. `--ts-pink-*` is unused; keep it unused.
@@ -545,7 +545,7 @@ Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on
 
 Use motion to confirm an action or explain a change. Use the recipes in
 `packages/ui/src/styles/motion.css`. Play each example on the
-[Motion page](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/motion).
+[Motion page](https://tensquads-ui-preview.moe-678.workers.dev/foundations/motion).
 
 | Recipe | Use it for | Avoid it for |
 |---|---|---|
@@ -617,7 +617,7 @@ The ten-state showcase grids keep at least two cards on the last row. They use c
 - Energy follows the state. Calm states loop over 3–7 s. Busy states loop every 0.5–1.6 s. Only Escalated is loud. Done plays once on entry.
 - At 24 px and below, only the badge moves; the portrait stays still.
 - Under `prefers-reduced-motion` or `[data-ts-motion-reduced]`, nothing moves; the portrait and badge still show the state.
-- The approved comp `apps/preview/.impeccable/mocks/portrait-avatars/` is the spec (`PLAN.md` D56). Live: [/foundations/mascots/motion](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/mascots/motion).
+- The approved comp `apps/preview/.impeccable/mocks/portrait-avatars/` is the spec (`PLAN.md` D56). Live: [/foundations/mascots/motion](https://tensquads-ui-preview.moe-678.workers.dev/foundations/mascots/motion).
 
 ---
 
@@ -645,7 +645,7 @@ The ten-state showcase grids keep at least two cards on the last row. They use c
 - Format numbers, money, percentages and dates with `Intl` for the locale. Do not build number strings by hand.
 - Use `ar-EG-u-nu-arab` for Arabic-Indic digits and `en-US` for English. The dashboard demos and template use these locales for metrics and counts. BarChart formats Arabic chart values by default. StatTile and Card display the text supplied by the caller.
 - Put units in the display string: `1.08 s`, `42.5 h`, `$19.22`.
-- For metric comparisons, follow the [StatTile delta and footnote guidance](https://tensquads-ui-preview.mohanadgh.workers.dev/components/StatTile). Colour the delta (`--ts-success-text` or `--ts-danger-text`), not the value.
+- For metric comparisons, follow the [StatTile delta and footnote guidance](https://tensquads-ui-preview.moe-678.workers.dev/components/StatTile). Colour the delta (`--ts-success-text` or `--ts-danger-text`), not the value.
 
 #### Arabic currency
 
@@ -684,7 +684,7 @@ What mirrors:
 
 | Mirrors | Example |
 |---|---|
-| The whole shell | Sidebar on the right, content on the left ([/dashboards/home?locale=ar](https://tensquads-ui-preview.mohanadgh.workers.dev/dashboards/home?locale=ar)) |
+| The whole shell | Sidebar on the right, content on the left ([/dashboards/home?locale=ar](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/home?locale=ar)) |
 | Sidebar divider | Sits on the inline-end edge of the Sidebar |
 | Grids and reading order | The 3:2 row puts the 3fr card on the right |
 | Time axes and sparklines | Time runs right to left (`stat-tile.css` flips the sparkline) |
@@ -716,7 +716,7 @@ These mistakes make a screen look generic, not like tensquads.
 | Raw hex, rgb or pixel values that a token covers | Use the `--ts-*` token. The check fails on unknown `--ts-*` names. |
 | Ad-hoc shadows on cards (`0 4px 12px ...`) | Cards use `--ts-shadow-100` with a 1 px `--ts-border-subtle` line. Use the tokens in section 5. |
 | A blue primary button | `--ts-primary-solid` (near-black) |
-| Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.mohanadgh.workers.dev/foundations/colour). |
+| Extra accent colours, gradients, coloured card headers | Grey surfaces. Follow the [colour roles](https://tensquads-ui-preview.moe-678.workers.dev/foundations/colour). |
 | A centred hero layout on an app screen | Start-aligned PageHeader, then the stat row and card grid |
 | A top bar with a logo inside the app | Sidebar plus content area on `--ts-canvas` |
 | Emoji or decorative illustrations | Import icons from `@tensquads/ui/icons`. Do not draw new icons. New glyphs come from a design-system change (PLAN.md D54). Where an approved comp uses a glyph the set does not have, the template keeps that glyph as a local `aria-hidden` SVG with `currentColor` and lists it in its README. |

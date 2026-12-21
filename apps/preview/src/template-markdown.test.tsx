@@ -213,7 +213,7 @@ describe("documentation indexes", () => {
 			.map(({ title }) => title);
 		expect(components).toContain("Icon");
 		expect(components).toEqual([...components].sort((a, b) => a.localeCompare(b)));
-		const origin = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+		const origin = "https://tensquads-ui-preview.moe-678.workers.dev";
 		const twins = new Set(Object.keys(files).filter((path) => path.endsWith(".md") && !path.includes("?")));
 		const indexedTwins = new Set(
 			live.filter(({ url }) => url.startsWith(origin)).map(({ url }) => new URL(url).pathname),
@@ -313,7 +313,7 @@ describe("component Markdown twins", () => {
 		const indexes = [parseIndex(files["/llms.txt"] ?? ""), parseIndex(readFileSync(`${repoRoot}llms.txt`, "utf8"))];
 		for (const task of taskIndex) {
 			if (task.kind !== "component") continue;
-			const url = `https://tensquads-ui-preview.mohanadgh.workers.dev/components/${task.name}.md`;
+			const url = `https://tensquads-ui-preview.moe-678.workers.dev/components/${task.name}.md`;
 			const descriptions = indexes.map((entries) => entries.find((entry) => entry.url === url)?.description);
 			for (const phrase of [...task.phrases.en, ...task.phrases.ar]) {
 				for (const locale of ["en", "ar"] as const)
