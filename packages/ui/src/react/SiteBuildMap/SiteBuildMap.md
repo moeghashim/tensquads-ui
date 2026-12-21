@@ -80,6 +80,6 @@ Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no
 
 ## OpenUI
 
-Use `SiteBuildMap(sections, address?, status?)` where each section is `{ id, label, shortLabel?, state, kind? }`. OpenUI needs one to six sections with nonempty `id` and `label`. Optional fields take `null` as absent. The adapter reads `OpenUILocaleContext` (defaults to `"en"`).
+Use `SiteBuildMap(sections, address?, status?)` where each section is `{ id, label, shortLabel?, state, kind? }`. OpenUI needs one to six sections with nonempty `id` and `label`. Section IDs must be unique. Labels may repeat. Optional fields take `null` as absent. The adapter reads `OpenUILocaleContext` (defaults to `"en"`).
 
 During streaming, invalid partial props keep the last valid snapshot. Before the first valid snapshot, the component renders nothing. Invalid props after streaming ends raise a validation error.

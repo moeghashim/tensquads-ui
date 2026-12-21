@@ -4,6 +4,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { SiteBuildMap, type SiteBuildMapSection } from "./SiteBuildMap.js";
+import { siteBuildMapPropsSchema } from "./SiteBuildMap.openui.schema.js";
 
 declare global {
 	var __UI_SDK_STRICT__: boolean | undefined;
@@ -131,6 +132,29 @@ describe("SiteBuildMap", () => {
 		expect(live).toHaveTextContent("Order & checkout: Done");
 	});
 
+	it("requires unique OpenUI section IDs but allows repeated labels", () => {
+		const menu = { id: "menu", label: "Menu", state: "building" };
+		const done = { ...menu, state: "done" };
+		expect(siteBuildMapPropsSchema.safeParse({ sections: [menu, done] }).success).toBe(false);
+		expect(siteBuildMapPropsSchema.safeParse({ sections: [menu, { ...done, id: "other" }] }).success).toBe(true);
+	});
+
+	it("announces consecutive completions with the same label in one live region", () => {
+		const first = { id: "first", label: "Menu", state: "building" } as const;
+		const second = { ...first, id: "second" };
+		const { rerender } = render(<SiteBuildMap sections={[first, second]} />);
+		const live = screen.getByRole("status");
+		const done = { ...first, state: "done" } as const;
+		rerender(<SiteBuildMap sections={[done, second]} />);
+		expect(live).toHaveTextContent("Menu: Done");
+		const message = live.firstChild;
+
+		rerender(<SiteBuildMap sections={[done, { ...second, state: "done" }]} />);
+		expect(screen.getByRole("status")).toBe(live);
+		expect(live).toHaveTextContent("Menu: Done");
+		expect(live.firstChild).not.toBe(message);
+	});
+
 	it("announces in Arabic", () => {
 		const ar: SiteBuildMapSection[] = [{ id: "hero", label: "الواجهة", state: "building" }];
 		const { rerender } = render(<SiteBuildMap sections={ar} locale="ar" />);
@@ -163,6 +187,16 @@ describe("SiteBuildMap", () => {
 		rerender(<SiteBuildMap sections={withStates(["done", "done", "done", "done"])} />);
 		expect(status).toHaveTextContent("All sections ready");
 		expect(status).toHaveAttribute("data-state", "done");
+	});
+
+	it("animates status replacements even when returning to the initial text", () => {
+		const waiting = withStates(["queued", "queued"]);
+		const { rerender } = render(<SiteBuildMap sections={waiting} />);
+		expect(screen.getByText("Waiting to start")).not.toHaveAttribute("data-changed");
+		rerender(<SiteBuildMap sections={withStates(["building", "queued"])} />);
+		expect(screen.getByText("Building · Hero")).toHaveAttribute("data-changed");
+		rerender(<SiteBuildMap sections={waiting} />);
+		expect(screen.getByText("Waiting to start")).toHaveAttribute("data-changed");
 	});
 
 	it("starts no timer", () => {

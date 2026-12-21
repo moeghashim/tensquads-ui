@@ -2,7 +2,7 @@
 
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/react/primitive";
-import { type ComponentProps, type CSSProperties, useRef } from "react";
+import { type ComponentProps, type CSSProperties, useRef, useState } from "react";
 import { ICON_PATHS } from "../../icons/icons.js";
 import type { Locale } from "../../schemas/index.js";
 
@@ -159,6 +159,7 @@ const siteBuildMapPrimitive = definePrimitive({
 	state: (options: SiteBuildMapPrimitiveOptions) => ({
 		mapState: overallState(options.sections),
 		announcement: "",
+		announcementKey: "",
 	}),
 	sync: (options) => ({
 		mapState: overallState(options.sections),
@@ -177,10 +178,13 @@ const siteBuildMapPrimitive = definePrimitive({
 
 			if (newlyDone.length > 0) {
 				announcedIds = newlyDone.map((section) => section.id);
-				context.store.set({ announcement: formatAnnouncement(newlyDone, options.doneLabel, options.locale) });
+				context.store.set({
+					announcement: formatAnnouncement(newlyDone, options.doneLabel, options.locale),
+					announcementKey: JSON.stringify(announcedIds),
+				});
 			} else if (announcedIds.some((id) => next.get(id) !== "done")) {
 				announcedIds = [];
-				context.store.set({ announcement: "" });
+				context.store.set({ announcement: "", announcementKey: "" });
 			}
 		});
 
@@ -190,13 +194,13 @@ const siteBuildMapPrimitive = definePrimitive({
 		root: slot({
 			attrs: (state) => ({ "data-state": state.mapState }),
 		}),
-		live: slot<object, { announcement: string }>({
+		live: slot<object, { announcement: string; announcementKey: string }>({
 			role: "status",
 			attrs: () => ({
 				"aria-live": "polite",
 				"aria-atomic": "true",
 			}),
-			state: (state) => ({ announcement: state.announcement }),
+			state: (state) => ({ announcement: state.announcement, announcementKey: state.announcementKey }),
 		}),
 	}),
 });
@@ -269,8 +273,8 @@ export function SiteBuildMap({
 		status ??
 		(mapState === "done" ? labels.allDone : building ? `${labels.building} · ${building.label}` : labels.waiting);
 	// The status line rises in only when its text changes, never on mount.
-	const firstStatus = useRef(statusText);
-	const statusChanged = statusText !== firstStatus.current;
+	const [initialStatus, setInitialStatus] = useState<string | null>(statusText);
+	if (initialStatus !== null && statusText !== initialStatus) setInitialStatus(null);
 
 	return (
 		<SiteBuildMapRoot
@@ -340,7 +344,11 @@ export function SiteBuildMap({
 
 				<div className="ts-sbm__status" data-slot="site-build-map-status" data-state={mapState}>
 					<span className="ts-sbm__live-dot" aria-hidden="true" />
-					<span key={statusText} className="ts-sbm__status-text" data-changed={statusChanged ? "" : undefined}>
+					<span
+						key={statusText}
+						className="ts-sbm__status-text"
+						data-changed={initialStatus === null ? "" : undefined}
+					>
 						{statusText}
 					</span>
 				</div>
@@ -368,7 +376,11 @@ export function SiteBuildMap({
 				})}
 			</ul>
 
-			<SiteBuildMapLive className="ts-motion-sr-text">{({ announcement }) => announcement}</SiteBuildMapLive>
+			<SiteBuildMapLive className="ts-motion-sr-text">
+				{({ announcement, announcementKey }) =>
+					announcement ? <span key={announcementKey}>{announcement}</span> : null
+				}
+			</SiteBuildMapLive>
 		</SiteBuildMapRoot>
 	);
 }

@@ -17,6 +17,9 @@ export const siteBuildMapPropsSchema = z.object({
 		.array(siteBuildMapSectionSchema)
 		.min(1)
 		.max(6)
+		.refine((sections) => new Set(sections.map((section) => section.id)).size === sections.length, {
+			message: "Section IDs must be unique",
+		})
 		.describe("Ordered page sections, one to six, whose states the host updates as the site builds"),
 	address: z.string().nullable().optional().describe("Optional site address shown in the browser bar"),
 	status: z.string().nullable().optional().describe("Optional status line, such as Placing the headline"),

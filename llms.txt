@@ -1,6 +1,6 @@
 # tensquads UI component index
 
-@tensquads/ui is a React component library with 99 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Live index: https://tensquads-ui-preview.mohanadgh.workers.dev/llms.txt.
+@tensquads/ui is a React component library with 100 documented components. Live gallery: https://tensquads-ui-preview.mohanadgh.workers.dev/components. Live index: https://tensquads-ui-preview.mohanadgh.workers.dev/llms.txt.
 
 ## Start here
 
