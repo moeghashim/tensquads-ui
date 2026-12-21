@@ -157,6 +157,7 @@ import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } f
 import { RecordTablePreview } from "../components/record-table-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import { ScatterPlotPreview } from "../components/scatter-plot-preview";
+import { SearchActivityPreview } from "../components/search-activity-preview";
 import { SearchRecovery } from "../components/search-recovery";
 import { SiteBuildMapPreview } from "../components/site-build-map-preview";
 import { tryExampleEvent } from "../components/site-page-commands";
@@ -1360,6 +1361,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "BuildStatus") return <BuildStatusPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "SiteBuildMap") return <SiteBuildMapPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "StageTrack") return <StageTrackPreview key={locale} locale={locale} stream={stream ?? null} />;
+	if (name === "SearchActivity") return <SearchActivityPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle")

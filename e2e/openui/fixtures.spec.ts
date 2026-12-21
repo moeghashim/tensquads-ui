@@ -532,6 +532,15 @@ for (const locale of ["en", "ar"] as const) {
 					"data-status",
 					"in-progress",
 				);
+			} else if (component.name === "SearchActivity") {
+				const scene = fixtureRegion.locator('[data-slot="search-activity"]');
+				await expect(scene).toHaveAttribute("data-state", "searching");
+				await expect(scene.locator('[data-slot="search-activity-pill"]')).toHaveCount(8);
+				await expect(
+					fixtureRegion.getByRole("listitem").filter({
+						hasText: locale === "en" ? "Reviews: Reading" : "التقييمات: قيد القراءة",
+					}),
+				).toHaveCount(1);
 			} else if (component.name === "VideoPlayer") {
 				await expect(fixtureRegion.locator('[data-slot="video-player"]')).toBeVisible();
 				await expect(

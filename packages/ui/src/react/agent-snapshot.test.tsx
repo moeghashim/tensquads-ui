@@ -110,6 +110,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	RollingNumber: { noControls: "Static animated value" },
 	RunWaterfall: ["run-waterfall"],
 	ScatterPlot: ["scatter-plot"],
+	SearchActivity: { noControls: "Read-only search scene" },
 	SegmentedControl: ["segmented-control"],
 	Select: ["select"],
 	SiteBuildMap: { noControls: "Read-only build progress map" },

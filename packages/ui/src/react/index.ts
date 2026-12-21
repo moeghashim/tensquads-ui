@@ -648,6 +648,15 @@ export { RunWaterfall } from "./RunWaterfall/RunWaterfall.js";
 export type { ScatterPlotHighlight, ScatterPlotPoint, ScatterPlotProps } from "./ScatterPlot/ScatterPlot.js";
 export { ScatterPlot } from "./ScatterPlot/ScatterPlot.js";
 export type {
+	SearchActivityFinding,
+	SearchActivityLabels,
+	SearchActivityProps,
+	SearchActivitySource,
+	SearchActivitySourceState,
+	SearchActivityState,
+} from "./SearchActivity/SearchActivity.js";
+export { SearchActivity } from "./SearchActivity/SearchActivity.js";
+export type {
 	SegmentedControlIndicatorProps,
 	SegmentedControlItemProps,
 	SegmentedControlProps,

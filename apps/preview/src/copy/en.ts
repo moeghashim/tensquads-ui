@@ -266,6 +266,7 @@ const en = {
 			RollingNumber: "Roll changed digits vertically when a number updates.",
 			SiteBuildMap: "Show a small page map that fills section by section as a site builds.",
 			Squadmate: "Show a squadmate and its state.",
+			SearchActivity: "Show a web search: the query, sources read round a hub, and findings.",
 			StageTrack: "Track ordered stages with squadmate owners and an active step.",
 			Avatar: "Show a person or squadmate with optional presence.",
 			AvatarStack: "Show overlapping avatars with an overflow count.",

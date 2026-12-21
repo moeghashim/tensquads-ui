@@ -58,6 +58,7 @@ import { RecordTableOpenUISpec } from "../../react/RecordTable/RecordTable.openu
 import { RollingNumberOpenUISpec } from "../../react/RollingNumber/RollingNumber.openui.schema.js";
 import { RunWaterfallOpenUISpec } from "../../react/RunWaterfall/RunWaterfall.openui.schema.js";
 import { ScatterPlotOpenUISpec } from "../../react/ScatterPlot/ScatterPlot.openui.schema.js";
+import { SearchActivityOpenUISpec } from "../../react/SearchActivity/SearchActivity.openui.schema.js";
 import { SegmentedControlOpenUISpec } from "../../react/SegmentedControl/SegmentedControl.openui.schema.js";
 import { SelectOpenUISpec } from "../../react/Select/Select.openui.schema.js";
 import { SiteBuildMapOpenUISpec } from "../../react/SiteBuildMap/SiteBuildMap.openui.schema.js";
@@ -142,6 +143,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	RecordTableOpenUISpec,
 	RollingNumberOpenUISpec,
 	ScatterPlotOpenUISpec,
+	SearchActivityOpenUISpec,
 	SegmentedControlOpenUISpec,
 	SelectOpenUISpec,
 	SiteBuildMapOpenUISpec,
