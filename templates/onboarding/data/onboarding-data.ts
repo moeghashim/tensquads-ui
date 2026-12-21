@@ -2201,14 +2201,14 @@ export const BUILD_STATUS_COPY: Record<Locale, BuildStatusCopy> = {
 			starting: "بدء البحث",
 			searching: (query) => `جارٍ البحث عن «${query}»`,
 			summarizing: "تلخيص النتائج",
-			reading: (source) => `قراءة، ${source}`,
-			found: (finding) => `تم العثور على، ${finding}`,
+			reading: (source) => `قراءة: ${source}`,
+			found: (finding) => `تم العثور على ${finding}`,
 			ready: "تقرير السوق جاهز",
 		},
 		buildingTitle: "{name} يبني موقعك",
 		builtTitle: "أنهى {name} موقعك",
 		sectionStatus: (label, index, total) => `${label}، القسم ${index} من ${total}`,
-		nextSectionStatus: (label) => `التالي، ${label}`,
+		nextSectionStatus: (label) => `التالي: ${label}`,
 		builtStatus: (count) => `${count} من ${count} أقسام جاهزة`,
 		sectionShortLabels: { hero: "الواجهة", story: "القصة", menu: "القائمة", location: "الموقع" },
 		menuTitle: "قائمتك جاهزة",
@@ -2242,10 +2242,7 @@ export interface PetraBarCopy {
 	readonly inputLabel: string;
 	readonly conversation: string;
 	readonly logLabel: string;
-	/** Petra's line after the finished interview. She has already introduced herself. */
-	readonly followUp: string;
-	/** Petra's line when there is no finished interview, for example a stage opened by URL. */
-	readonly followUpIntro: string;
+	readonly introduction: string;
 	readonly intro: Record<PetraBarIntro, string>;
 	readonly ask: Record<"market" | "website" | "menu" | "launch", PetraChip>;
 	readonly next: (label: string) => string;
@@ -2256,8 +2253,7 @@ export const PETRA_BAR_COPY: Record<Locale, PetraBarCopy> = {
 		inputLabel: "Ask Petra",
 		conversation: "Conversation",
 		logLabel: "Conversation with Petra",
-		followUp: "Tell me what you’d like to change and I’ll share it with the squad.",
-		followUpIntro: "I’m Petra. Tell me what you’d like to change and I’ll share it with the squad.",
+		introduction: "I’m Petra.",
 		intro: {
 			market: "Machu and the squad are checking your market. Ask me anything while they work.",
 			marketDone: "Machu finished the market check. Pick the insights for your website, or ask me anything.",
@@ -2278,7 +2274,7 @@ export const PETRA_BAR_COPY: Record<Locale, PetraBarCopy> = {
 			},
 			menu: {
 				label: "How does voice ordering work?",
-				reply: "Guests tap the mic and say their order. The menu adds each item and shows it before checkout.",
+				reply: "Tap the mic to add a sample order, or choose Keyboard to type your own.",
 			},
 			launch: {
 				label: "What happens after launch?",
@@ -2291,8 +2287,7 @@ export const PETRA_BAR_COPY: Record<Locale, PetraBarCopy> = {
 		inputLabel: "اسأل بترا",
 		conversation: "المحادثة",
 		logLabel: "المحادثة مع بترا",
-		followUp: "أخبرني بأي تغييرات تريدها وسأشاركها مع الفريق.",
-		followUpIntro: "أنا بترا. أخبرني بأي تغييرات تريدها وسأشاركها مع الفريق.",
+		introduction: "أنا بترا.",
 		intro: {
 			market: "يدرس ماتشو والفريق سوقك الآن. اسألني عن أي شيء أثناء عملهم.",
 			marketDone: "أنهى ماتشو دراسة السوق. اختر النتائج التي تريدها لموقعك، أو اسألني عن أي شيء.",
@@ -2313,7 +2308,7 @@ export const PETRA_BAR_COPY: Record<Locale, PetraBarCopy> = {
 			},
 			menu: {
 				label: "كيف يعمل الطلب الصوتي؟",
-				reply: "يضغط الضيف على الميكروفون ويقول طلبه. تضيف القائمة كل صنف وتعرضه قبل الدفع.",
+				reply: "اضغط على الميكروفون لإضافة طلب تجريبي، أو اختر «لوحة المفاتيح» لكتابة طلبك.",
 			},
 			launch: {
 				label: "ماذا يحدث بعد الإطلاق؟",

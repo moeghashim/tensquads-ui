@@ -20,7 +20,7 @@ import {
 	ONBOARDING_STAGES,
 	type OnboardingStageId,
 } from "./data/onboarding-data";
-import type { InterviewState } from "./InterviewStage";
+import { interviewAnswers, type InterviewState } from "./InterviewStage";
 import { formatOnboardingNumber } from "./onboarding-logic";
 
 export interface BuildRailInput {
@@ -48,10 +48,6 @@ export interface BuildRailModel {
 
 function named(template: string, agent: AgentSlug, locale: Locale): string {
 	return template.replace("{name}", squadmateCharacterName(agent, locale));
-}
-
-function answers(interview: InterviewState): readonly [string | null, string | null, string | null] {
-	return [interview.answer1, interview.answer2, interview.answer3];
 }
 
 /** What the rail says for the current stage. The phone status strip reads the same model. */
@@ -98,7 +94,7 @@ export function buildRailModel(input: BuildRailInput): BuildRailModel {
 	let status = "";
 	let progress = 1;
 	if (stage === "idea") {
-		const count = answers(interview).filter(Boolean).length;
+		const count = interviewAnswers(interview, locale).filter(Boolean).length;
 		const done = count === 3;
 		title = named(done ? copy.briefDoneTitle : copy.briefTitle, "petra", locale);
 		status = done ? copy.answersDone(number(3)) : copy.answers(number(count), number(3));
@@ -147,7 +143,7 @@ function BriefValue({ value, placeholder }: { readonly value: string | null; rea
 /** The Idea scene: the brief sheet that Petra fills from the owner's answers. */
 export function BriefSheet({ locale, interview }: { readonly locale: Locale; readonly interview: InterviewState }) {
 	const copy = BUILD_STATUS_COPY[locale];
-	const values = answers(interview);
+	const values = interviewAnswers(interview, locale);
 	const waiting = values.findIndex((value) => !value);
 	return (
 		<dl className="ob-brief-sheet">

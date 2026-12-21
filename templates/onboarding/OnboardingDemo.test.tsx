@@ -587,6 +587,73 @@ describe("OnboardingDemo build status rail", () => {
 		expect(within(now()).getByText("Angkor finished your website")).toBeInTheDocument();
 	});
 
+	test("a location chip replaces a typed location and clears the typed price", () => {
+		render(<OnboardingDemo />);
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		const input = screen.getByRole("textbox", { name: "Message Petra" });
+		for (const value of ["Downtown until midnight", "SAR 40"]) {
+			fireEvent.change(input, { target: { value } });
+			fireEvent.submit(input.closest("form")!);
+		}
+		expect(now()).toHaveTextContent("Downtown until midnight");
+		expect(now()).toHaveTextContent("SAR 40");
+		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
+		expect(now()).toHaveTextContent("2 of 3 answers");
+		expect(now()).not.toHaveTextContent("SAR 40");
+		expect(screen.queryByRole("button", { name: "Start market research" })).toBeNull();
+	});
+
+	test("Market navigation uses the café chosen in Idea for the report, Done list and log", () => {
+		render(<OnboardingDemo />);
+		fireEvent.click(screen.getByRole("button", { name: "Specialty coffee & matcha café" }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
+		expect(screen.getByRole("heading", { level: 1, name: /^Cedar Quarter café market research/ })).toBeInTheDocument();
+		expect(within(rail()).getByRole("list", { name: "Done" })).toHaveTextContent(
+			"Specialty coffee & matcha café · Cedar Quarter",
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		expect(screen.getByRole("log")).toHaveTextContent("Specialty coffee & matcha café");
+	});
+
+	test("a direct Website link shows the same single update in the bar and open conversation", () => {
+		render(<OnboardingDemo initialStage="website" />);
+		const message = screen.getByText(/^I’m Petra. Your site is ready/).textContent;
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		const lines = within(screen.getByRole("log")).getAllByRole("paragraph");
+		expect(lines.map((line) => line.textContent)).toEqual([message]);
+	});
+
+	test("Website follows the Market note and its reply, and the latest update replaces the reply in the bar", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		const input = screen.getByRole("textbox", { name: "Ask Petra" });
+		fireEvent.change(input, { target: { value: "Keep the photos" } });
+		fireEvent.submit(input.closest("form")!);
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Website" }));
+		const log = screen.getByRole("log");
+		expect(log.textContent).toMatch(/Keep the photos.*Noted.*Your site is ready/);
+		expect(log.textContent?.endsWith(PETRA_BAR_COPY.en.intro.websiteDone)).toBe(true);
+		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+		expect(screen.getByText(PETRA_BAR_COPY.en.intro.websiteDone)).toBeInTheDocument();
+	});
+
+	test("switching language translates interview choices, stage updates and suggestion replies in order", () => {
+		const view = render(<OnboardingDemo />);
+		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
+		fireEvent.click(screen.getByRole("button", { name: "What are they checking?" }));
+		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Website" }));
+		view.rerender(<OnboardingDemo locale="ar" />);
+		const log = screen.getByRole("log", { name: "المحادثة مع بترا" });
+		const bar = PETRA_BAR_COPY.ar;
+		expect(log).toHaveTextContent(INTERVIEW_COPY.ar.q1);
+		expect(log).toHaveTextContent(INTERVIEW_COPY.ar.q1Chips[0]!.label);
+		expect(log).toHaveTextContent(bar.intro.marketDone);
+		expect(log).toHaveTextContent(bar.ask.market.label);
+		expect(log).toHaveTextContent(bar.ask.market.reply);
+		expect(log.textContent?.endsWith(bar.intro.websiteDone)).toBe(true);
+		expect(log).not.toHaveTextContent(/Machu|burgers|Your site/);
+	});
+
 	test.each([1, 2])("Market keeps %i answered turns and hides the pending question", (count) => {
 		render(<OnboardingDemo />);
 		const first = "Late-night smash burgers";
@@ -604,8 +671,8 @@ describe("OnboardingDemo build status rail", () => {
 			expect(log.getByText(second)).toBeInTheDocument();
 		}
 		expect(log.queryByText(count === 1 ? questions.q2 : questions.q3)).toBeNull();
-		expect(log.getByText(PETRA_BAR_COPY.en.followUp)).toBeInTheDocument();
-		expect(log.queryByText(PETRA_BAR_COPY.en.followUpIntro)).toBeNull();
+		expect(log.getByText(PETRA_BAR_COPY.en.intro.marketDone)).toBeInTheDocument();
+		expect(log.getAllByText(/I[’']m Petra/)).toHaveLength(1);
 	});
 
 	test.each(["en", "ar"] as const)(
@@ -617,7 +684,7 @@ describe("OnboardingDemo build status rail", () => {
 					expect(run.sources).toHaveLength(8);
 					expect(run.feedSteps).toHaveLength(4);
 					const reading = run.sources.filter((source) => source.state === "reading");
-					const prefix = locale === "ar" ? "قراءة، " : "Reading · ";
+					const prefix = locale === "ar" ? "قراءة: " : "Reading · ";
 					if (reading.length) {
 						expect(reading.map((source) => prefix + source.label)).toContain(run.sceneStatus);
 					} else {
@@ -669,7 +736,7 @@ describe("OnboardingDemo build status rail", () => {
 		}
 	});
 
-	test("after a finished interview Petra's follow-up does not introduce her again", () => {
+	test("after a finished interview Petra's Market update does not introduce her again", () => {
 		render(<OnboardingDemo />);
 		fireEvent.click(screen.getByRole("button", { name: "Late-night smash burgers" }));
 		fireEvent.click(screen.getByRole("button", { name: "Olaya District · open till 3 am" }));
@@ -678,17 +745,19 @@ describe("OnboardingDemo build status rail", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
 		const log = within(screen.getByRole("log", { name: "Conversation with Petra" }));
 		expect(log.getAllByText(/I[’']m Petra/)).toHaveLength(1);
-		expect(log.getByText(PETRA_BAR_COPY.en.followUp)).toBeInTheDocument();
+		expect(log.getByText(PETRA_BAR_COPY.en.intro.marketDone)).toBeInTheDocument();
 		expect(log.getByText(INTERVIEW_COPY.en.q1)).toBeInTheDocument();
 	});
 
 	test.each(["en", "ar"] as const)(
-		"a stage opened by URL shows only Petra's introduction, never an unanswered question (%s)",
+		"a stage opened by URL shows only the current stage with an introduction, never an unanswered question (%s)",
 		(locale) => {
 			render(<OnboardingDemo initialStage="market" initialResearchPhase="result" locale={locale} />);
 			fireEvent.click(screen.getByRole("button", { name: PETRA_BAR_COPY[locale].conversation }));
 			const log = within(screen.getByRole("log", { name: PETRA_BAR_COPY[locale].logLabel }));
-			expect(log.getByText(PETRA_BAR_COPY[locale].followUpIntro)).toBeInTheDocument();
+			expect(
+				log.getByText(`${PETRA_BAR_COPY[locale].introduction} ${PETRA_BAR_COPY[locale].intro.marketDone}`),
+			).toBeInTheDocument();
 			expect(log.queryByText(INTERVIEW_COPY[locale].q1)).toBeNull();
 			expect(log.queryByText(INTERVIEW_COPY[locale].greeting)).toBeNull();
 		},
@@ -744,6 +813,7 @@ describe("OnboardingDemo build status rail", () => {
 		fireEvent.click(screen.getByRole("button", { name: "What happens after launch?" }));
 		fireEvent.click(screen.getByRole("button", { name: "Publish store with Petra" }));
 		expect(within(now()).getByText("Rio published your store")).toBeInTheDocument();
+		expect(screen.getByRole("log").textContent?.endsWith(PETRA_BAR_COPY.en.intro.published)).toBe(true);
 		fireEvent.click(screen.getByRole("button", { name: "Start over" }));
 		expect(within(now()).getByText("0 of 3 answers")).toBeInTheDocument();
 		expect(within(screen.getByRole("log")).queryByText("What happens after launch?")).toBeNull();

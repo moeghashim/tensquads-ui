@@ -46,7 +46,7 @@ import {
 	type SquadRunningTask,
 	type SquadScheduledTask,
 } from "./data/onboarding-data";
-import { INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage";
+import { appendTurn, INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage";
 import { MenuKiosk } from "./menu/MenuKiosk";
 import { formatOnboardingNumber, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
 import { PetraBar } from "./PetraBar";
@@ -171,18 +171,12 @@ export function OnboardingDemo({
 
 	const petraName = squadmateCharacterName("petra", locale);
 
-	const handleStartResearch = useCallback(
-		(chosenPath: MenuKind) => {
-			setPath(chosenPath);
-			setAppliedGapIds(getDefaultAppliedGapIds(chosenPath));
-			setResearchTick(0);
-			setResearchPhase(prefersReducedMotion() ? "result" : "live");
-			setBuildTick(buildTickFromStep(undefined));
-			setStage("market");
-			scrollTop();
-		},
-		[scrollTop],
-	);
+	function handleStartResearch() {
+		setResearchTick(0);
+		setResearchPhase(prefersReducedMotion() ? "result" : "live");
+		setBuildTick(buildTickFromStep(undefined));
+		navigate("market");
+	}
 
 	const handleToggleGap = useCallback((gapId: string) => {
 		setAppliedGapIds((current) =>
@@ -247,6 +241,10 @@ export function OnboardingDemo({
 	}
 	function navigate(next: OnboardingStageId) {
 		if (next === stage) return;
+		if (stage === "idea" && interviewState.selectedPath) {
+			setPath(interviewState.selectedPath);
+			setAppliedGapIds(getDefaultAppliedGapIds(interviewState.selectedPath));
+		}
 		// Work that the owner leaves is finished, so it never replays on return.
 		if (stage === "market") setResearchPhase("result");
 		if (stage === "website" && !buildFrozen) setBuildTick(BUILD_TICKS);
@@ -265,6 +263,20 @@ export function OnboardingDemo({
 	);
 	const sections = useMemo(() => resolveWebsiteSections(path, locale, []), [path, locale]);
 	const build = useMemo(() => buildSnapshot(buildTick, sections, locale), [buildTick, sections, locale]);
+	const stageLine =
+		stage === "market" && research.done
+			? "marketDone"
+			: stage === "website" && build.done
+				? "websiteDone"
+				: stage === "launch" && published
+					? "published"
+					: stage;
+	useLayoutEffect(() => {
+		if (stageLine === "idea") return;
+		if ((stageLine === "market" || (stageLine === "website" && !buildFrozen)) && prefersReducedMotion()) return;
+		setInterviewState((current) => appendTurn(current, { stage: stageLine }));
+	}, [stageLine, buildFrozen]);
+
 	const menuItemCount = useMemo(() => getMenu(path, locale).items.length, [path, locale]);
 	const railInput: BuildRailInput = {
 		locale,
@@ -565,15 +577,6 @@ export function OnboardingDemo({
 						<PetraBar
 							locale={locale}
 							stage={stage}
-							intro={
-								stage === "market" && research.done
-									? "marketDone"
-									: stage === "website" && build.done
-										? "websiteDone"
-										: stage === "launch" && published
-											? "published"
-											: stage
-							}
 							state={interviewState}
 							onStateChange={setInterviewState}
 							open={conversationOpen}

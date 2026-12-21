@@ -5,23 +5,26 @@ import { Button, Input, Squadmate } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { MenuKind } from "./data/menus";
-import { COMMON_COPY, getPathDataset, INTERVIEW_COPY, PETRA_BAR_COPY } from "./data/onboarding-data";
+import {
+	COMMON_COPY,
+	getPathDataset,
+	INTERVIEW_COPY,
+	PETRA_BAR_COPY,
+	type PetraBarCopy,
+	type PetraBarIntro,
+} from "./data/onboarding-data";
 import { classifyBusinessIdea } from "./onboarding-logic";
 
-export interface ExtraInterviewNote {
-	readonly id: string;
-	readonly text: string;
-	/** Petra's reply. Defaults to the generic note acknowledgement. */
-	readonly reply?: string;
-}
+export type Turn = { stage: PetraBarIntro } | { text: string } | { question: keyof PetraBarCopy["ask"] };
+type Answer = string | { chip: number };
 
 export interface InterviewState {
 	readonly selectedPath: MenuKind | null;
 	readonly fallbackQuery: string | null;
-	readonly answer1: string | null;
-	readonly answer2: string | null;
-	readonly answer3: string | null;
-	readonly extraNotes: readonly ExtraInterviewNote[];
+	readonly answer1: string | { list: "q1Chips" | "fallbackOptions" } | null;
+	readonly answer2: Answer | null;
+	readonly answer3: Answer | null;
+	readonly turns: readonly (Turn & { id: number })[];
 }
 
 export const INITIAL_INTERVIEW_STATE: InterviewState = {
@@ -30,13 +33,34 @@ export const INITIAL_INTERVIEW_STATE: InterviewState = {
 	answer1: null,
 	answer2: null,
 	answer3: null,
-	extraNotes: [],
+	turns: [],
 };
 
-/** Adds one note from the owner to the conversation. Petra answers with `reply` or the generic acknowledgement. */
-export function addInterviewNote(state: InterviewState, text: string, reply?: string): InterviewState {
-	const note: ExtraInterviewNote = { id: `note-${state.extraNotes.length + 1}`, text, ...(reply ? { reply } : {}) };
-	return { ...state, extraNotes: [...state.extraNotes, note] };
+export function appendTurn(state: InterviewState, turn: Turn): InterviewState {
+	const last = state.turns.at(-1);
+	if ("stage" in turn && last && "stage" in last && last.stage === turn.stage) return state;
+	return { ...state, turns: [...state.turns, { ...turn, id: state.turns.length }] };
+}
+
+export function interviewAnswers(state: InterviewState, locale: Locale) {
+	const { answer1, answer2, answer3, selectedPath } = state;
+	const copy = INTERVIEW_COPY[locale];
+	const path = selectedPath && copy.byPath[selectedPath];
+	return [
+		typeof answer1 === "string"
+			? answer1
+			: answer1 && (copy[answer1.list].find((item) => item.path === selectedPath)?.label ?? null),
+		typeof answer2 === "string" ? answer2 : answer2 && (path?.q2Chips[answer2.chip] ?? null),
+		typeof answer3 === "string" ? answer3 : answer3 && (path?.q3Chips[answer3.chip] ?? null),
+	] as const;
+}
+
+function answerSecond(state: InterviewState, answer2: Answer): InterviewState {
+	return { ...state, answer2, answer3: null };
+}
+
+function answerThird(state: InterviewState, answer3: Answer): InterviewState {
+	return { ...state, answer3 };
 }
 
 /** True when the owner has answered all three interview questions. */
@@ -44,18 +68,20 @@ export function isInterviewDone(state: InterviewState): boolean {
 	return Boolean(state.selectedPath && state.answer1 && state.answer2 && state.answer3);
 }
 
-/** Petra's latest reply to a note, or `undefined` when the owner has sent no note yet. */
-export function latestPetraReply(state: InterviewState, locale: Locale): string | undefined {
-	const last = state.extraNotes.at(-1);
-	if (!last) return undefined;
-	return last.reply ?? INTERVIEW_COPY[locale].noteAck;
+export function conversationTurn(turn: Turn, locale: Locale, state: InterviewState, readOnly: boolean) {
+	const copy = PETRA_BAR_COPY[locale];
+	if ("question" in turn) return copy.ask[turn.question];
+	if ("text" in turn) return { label: turn.text, reply: INTERVIEW_COPY[locale].noteAck };
+	const introduce = readOnly && !state.answer1 && !state.fallbackQuery && turn === state.turns[0];
+	const line = copy.intro[turn.stage];
+	return { label: null, reply: introduce ? `${copy.introduction} ${line}` : line };
 }
 
 export interface InterviewLogProps {
 	readonly locale: Locale;
 	readonly state: InterviewState;
 	readonly onStateChange: (next: InterviewState) => void;
-	readonly onStartResearch: (path: MenuKind) => void;
+	readonly onStartResearch: () => void;
 	/** From Market on the interview is history: its quick replies and actions do not render. */
 	readonly readOnly?: boolean;
 	readonly label: string;
@@ -72,40 +98,26 @@ export function InterviewLog({
 }: InterviewLogProps) {
 	const logRef = useRef<HTMLDivElement>(null);
 	useEffect(() => {
-		if (logRef.current && (readOnly || state.answer1 || state.fallbackQuery || state.extraNotes.length))
+		if (logRef.current && (readOnly || state.answer1 || state.fallbackQuery || state.turns.length))
 			logRef.current.scrollTop = logRef.current.scrollHeight;
 	}, [readOnly, state]);
 	const common = COMMON_COPY[locale];
 	const copy = INTERVIEW_COPY[locale];
+	const [answer1, answer2, answer3] = interviewAnswers(state, locale);
 	const showInterview = !readOnly || Boolean(state.answer1 || state.fallbackQuery);
 	const pathCopy = state.selectedPath ? copy.byPath[state.selectedPath] : null;
 	const sampleNote = state.selectedPath
 		? copy.sampleNote(getPathDataset(state.selectedPath).districtLabel[locale])
 		: null;
 
-	const handleSelectPath = (path: MenuKind, answerText: string) => {
+	const handleSelectPath = (path: MenuKind, list: "q1Chips" | "fallbackOptions") => {
 		onStateChange({
 			selectedPath: path,
 			fallbackQuery: state.fallbackQuery,
-			answer1: answerText,
+			answer1: { list },
 			answer2: null,
 			answer3: null,
-			extraNotes: state.extraNotes,
-		});
-	};
-
-	const handleSelectAnswer2 = (value: string) => {
-		onStateChange({
-			...state,
-			answer2: value,
-			answer3: null,
-		});
-	};
-
-	const handleSelectAnswer3 = (value: string) => {
-		onStateChange({
-			...state,
-			answer3: value,
+			turns: state.turns,
 		});
 	};
 
@@ -121,7 +133,7 @@ export function InterviewLog({
 							{readOnly ? null : (
 								<div className="ob-chips-row">
 									{copy.q1Chips.map((chip) => {
-										const selected = state.selectedPath === chip.path && state.answer1 === chip.label;
+										const selected = state.selectedPath === chip.path && answer1 === chip.label;
 										return (
 											<Button
 												key={chip.path}
@@ -130,7 +142,7 @@ export function InterviewLog({
 												pill
 												variant={selected ? "solid" : "outline"}
 												aria-pressed={selected}
-												onClick={() => handleSelectPath(chip.path, chip.label)}
+												onClick={() => handleSelectPath(chip.path, "q1Chips")}
 											>
 												{chip.label}
 											</Button>
@@ -157,7 +169,7 @@ export function InterviewLog({
 													key={option.path}
 													type="button"
 													className="ob-fallback-card"
-													onClick={() => handleSelectPath(option.path, option.label)}
+													onClick={() => handleSelectPath(option.path, "fallbackOptions")}
 												>
 													<strong>{option.label}</strong>
 													<span>{option.sub}</span>
@@ -173,7 +185,7 @@ export function InterviewLog({
 					{state.answer1 && pathCopy ? (
 						<>
 							<div className="ob-turn ob-turn--user">
-								<div className="ob-bubble-user">{state.answer1}</div>
+								<div className="ob-bubble-user">{answer1}</div>
 							</div>
 							{!readOnly || state.answer2 ? (
 								<div className="ob-turn">
@@ -182,8 +194,8 @@ export function InterviewLog({
 										<p>{pathCopy.q2}</p>
 										{readOnly ? null : (
 											<div className="ob-chips-row">
-												{pathCopy.q2Chips.map((chip) => {
-													const selected = state.answer2 === chip;
+												{pathCopy.q2Chips.map((chip, index) => {
+													const selected = answer2 === chip;
 													return (
 														<Button
 															key={chip}
@@ -192,7 +204,7 @@ export function InterviewLog({
 															pill
 															variant={selected ? "solid" : "outline"}
 															aria-pressed={selected}
-															onClick={() => handleSelectAnswer2(chip)}
+															onClick={() => onStateChange(answerSecond(state, { chip: index }))}
 														>
 															{chip}
 														</Button>
@@ -209,7 +221,7 @@ export function InterviewLog({
 					{state.answer2 && pathCopy ? (
 						<>
 							<div className="ob-turn ob-turn--user">
-								<div className="ob-bubble-user">{state.answer2}</div>
+								<div className="ob-bubble-user">{answer2}</div>
 							</div>
 							{!readOnly || state.answer3 ? (
 								<div className="ob-turn">
@@ -219,8 +231,8 @@ export function InterviewLog({
 										<p>{pathCopy.q3}</p>
 										{readOnly ? null : (
 											<div className="ob-chips-row">
-												{pathCopy.q3Chips.map((chip) => {
-													const selected = state.answer3 === chip;
+												{pathCopy.q3Chips.map((chip, index) => {
+													const selected = answer3 === chip;
 													return (
 														<Button
 															key={chip}
@@ -229,7 +241,7 @@ export function InterviewLog({
 															pill
 															variant={selected ? "solid" : "outline"}
 															aria-pressed={selected}
-															onClick={() => handleSelectAnswer3(chip)}
+															onClick={() => onStateChange(answerThird(state, { chip: index }))}
 														>
 															{chip}
 														</Button>
@@ -246,7 +258,7 @@ export function InterviewLog({
 					{isInterviewDone(state) && pathCopy ? (
 						<>
 							<div className="ob-turn ob-turn--user">
-								<div className="ob-bubble-user">{state.answer3}</div>
+								<div className="ob-bubble-user">{answer3}</div>
 							</div>
 							<div className="ob-turn">
 								<Squadmate agent="petra" state="running" size={32} locale={locale} />
@@ -255,12 +267,7 @@ export function InterviewLog({
 									<p>{pathCopy.handoff}</p>
 									{readOnly ? null : (
 										<div className="ob-chips-row">
-											<Button
-												type="button"
-												variant="solid"
-												size="md"
-												onClick={() => onStartResearch(state.selectedPath as MenuKind)}
-											>
+											<Button type="button" variant="solid" size="md" onClick={onStartResearch}>
 												{common.startResearch}
 												<span className="ob-icon ob-icon--fwd" aria-hidden="true">
 													<Icon name="back" size={14} />
@@ -281,28 +288,24 @@ export function InterviewLog({
 				</>
 			) : null}
 
-			{readOnly ? (
-				<div className="ob-turn">
-					<Squadmate agent="petra" state="idle" size={32} locale={locale} />
-					<div className="ob-bubble-agent">
-						<p>{showInterview ? PETRA_BAR_COPY[locale].followUp : PETRA_BAR_COPY[locale].followUpIntro}</p>
-					</div>
-				</div>
-			) : null}
-
-			{state.extraNotes.map((note) => (
-				<div key={note.id} className="ob-extra-pair">
-					<div className="ob-turn ob-turn--user">
-						<div className="ob-bubble-user">{note.text}</div>
-					</div>
-					<div className="ob-turn">
-						<Squadmate agent="petra" state="done" size={32} locale={locale} />
-						<div className="ob-bubble-agent">
-							<p>{note.reply ?? copy.noteAck}</p>
+			{state.turns.map((turn) => {
+				const { label, reply } = conversationTurn(turn, locale, state, readOnly);
+				return (
+					<div key={turn.id} className="ob-extra-pair">
+						{label ? (
+							<div className="ob-turn ob-turn--user">
+								<div className="ob-bubble-user">{label}</div>
+							</div>
+						) : null}
+						<div className="ob-turn">
+							<Squadmate agent="petra" state="done" size={32} locale={locale} />
+							<div className="ob-bubble-agent">
+								<p>{reply}</p>
+							</div>
 						</div>
 					</div>
-				</div>
-			))}
+				);
+			})}
 		</div>
 	);
 }
@@ -311,7 +314,7 @@ export interface InterviewStageProps {
 	readonly locale: Locale;
 	readonly state: InterviewState;
 	readonly onStateChange: (next: InterviewState) => void;
-	readonly onStartResearch: (path: MenuKind) => void;
+	readonly onStartResearch: () => void;
 }
 
 /** The Idea work view: Petra's interview at a readable line length, with its own composer. */
@@ -320,14 +323,6 @@ export function InterviewStage({ locale, state, onStateChange, onStartResearch }
 	const common = COMMON_COPY[locale];
 	const isWorking = Boolean(state.selectedPath && state.answer3);
 
-	const handleSelectAnswer2 = (value: string) => {
-		onStateChange({ ...state, answer2: value, answer3: null });
-	};
-
-	const handleSelectAnswer3 = (value: string) => {
-		onStateChange({ ...state, answer3: value });
-	};
-
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const text = draft.trim();
@@ -335,7 +330,7 @@ export function InterviewStage({ locale, state, onStateChange, onStartResearch }
 		setDraft("");
 
 		if (isWorking) {
-			onStateChange(addInterviewNote(state, text));
+			onStateChange(appendTurn(state, { text }));
 			return;
 		}
 
@@ -348,7 +343,7 @@ export function InterviewStage({ locale, state, onStateChange, onStartResearch }
 					answer1: text,
 					answer2: null,
 					answer3: null,
-					extraNotes: state.extraNotes,
+					turns: state.turns,
 				});
 			} else {
 				onStateChange({
@@ -357,18 +352,18 @@ export function InterviewStage({ locale, state, onStateChange, onStartResearch }
 					answer1: null,
 					answer2: null,
 					answer3: null,
-					extraNotes: state.extraNotes,
+					turns: state.turns,
 				});
 			}
 			return;
 		}
 
 		if (!state.answer2) {
-			handleSelectAnswer2(text);
+			onStateChange(answerSecond(state, text));
 			return;
 		}
 
-		handleSelectAnswer3(text);
+		onStateChange(answerThird(state, text));
 	};
 
 	return (

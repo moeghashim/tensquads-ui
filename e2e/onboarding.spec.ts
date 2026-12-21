@@ -54,7 +54,7 @@ test.describe("onboarding demo", () => {
 		await conversation.click();
 		const history = page.getByRole("log", { name: "Conversation with Petra" });
 		await expect(
-			history.getByText("Tell me what you’d like to change and I’ll share it with the squad."),
+			history.getByText("Machu finished the market check. Pick the insights for your website, or ask me anything."),
 		).toBeInViewport({ ratio: 1 });
 		await conversation.click();
 		const researchContent = page.locator(".ob-work-content");

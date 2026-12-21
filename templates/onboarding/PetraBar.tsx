@@ -4,16 +4,14 @@ import { Icon } from "@tensquads/ui/icons";
 import { Button, Input, squadmateCharacterName } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { type FormEvent, type KeyboardEvent, type ReactNode, type RefObject, useId, useRef, useState } from "react";
-import { COMMON_COPY, PETRA_BAR_COPY, type PetraBarIntro } from "./data/onboarding-data";
-import { addInterviewNote, InterviewLog, type InterviewState, latestPetraReply } from "./InterviewStage";
+import { COMMON_COPY, PETRA_BAR_COPY } from "./data/onboarding-data";
+import { appendTurn, conversationTurn, InterviewLog, type InterviewState, type Turn } from "./InterviewStage";
 
 export type PetraBarStage = "market" | "website" | "menu" | "launch";
 
 export interface PetraBarProps {
 	readonly locale: Locale;
 	readonly stage: PetraBarStage;
-	/** Which line Petra shows before the owner sends a note. */
-	readonly intro: PetraBarIntro;
 	readonly state: InterviewState;
 	readonly onStateChange: (next: InterviewState) => void;
 	/** Whether the conversation is open above the bar. */
@@ -35,7 +33,6 @@ export interface PetraBarProps {
 export function PetraBar({
 	locale,
 	stage,
-	intro: introKey,
 	state,
 	onStateChange,
 	open,
@@ -52,10 +49,11 @@ export function PetraBar({
 	const toggleRef = useRef<HTMLButtonElement>(null);
 	const panelId = useId();
 	const ask = copy.ask[stage];
-	const latest = latestPetraReply(state, locale) ?? copy.intro[introKey];
+	const last = state.turns.at(-1);
+	const latest = last && conversationTurn(last, locale, state, true).reply;
 
-	const send = (text: string, reply?: string) => {
-		onStateChange(addInterviewNote(state, text, reply));
+	const send = (turn: Turn) => {
+		onStateChange(appendTurn(state, turn));
 		onOpenChange(true);
 	};
 
@@ -64,7 +62,7 @@ export function PetraBar({
 		const text = draft.trim();
 		if (!text) return;
 		setDraft("");
-		send(text);
+		send({ text });
 	};
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -86,6 +84,7 @@ export function PetraBar({
 			<div id={panelId} className="ob-petra-bar__panel" hidden={!open}>
 				{open && !hidden ? (
 					<InterviewLog
+						key={locale}
 						locale={locale}
 						state={state}
 						onStateChange={onStateChange}
@@ -99,7 +98,7 @@ export function PetraBar({
 				{squad}
 				<p className="ob-petra-bar__message">{latest}</p>
 				<div className="ob-petra-bar__chips">
-					<Button type="button" size="sm" pill variant="outline" onClick={() => send(ask.label, ask.reply)}>
+					<Button type="button" size="sm" pill variant="outline" onClick={() => send({ question: stage })}>
 						{ask.label}
 					</Button>
 					{nextLabel && onNext ? (
