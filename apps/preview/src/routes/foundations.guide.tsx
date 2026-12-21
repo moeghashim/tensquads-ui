@@ -16,7 +16,7 @@ import { getPreviewState } from "../state";
 
 export const Route = createFileRoute("/foundations/guide")({ component: DesignGuidePage });
 
-const markdown = guide.replaceAll("](https://tensquads-ui-preview.mohanadgh.workers.dev/", "](/");
+const markdown = guide.replaceAll("](https://tensquads-ui-preview.moe-678.workers.dev/", "](/");
 const guideToc = extractMarkdownToc(markdown, 2).map((item, index) => ({
 	...item,
 	active: index === 0,

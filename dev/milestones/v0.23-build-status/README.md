@@ -28,3 +28,4 @@ PLAN.md D70. Goal: the inline-end rail of the onboarding template becomes a read
 2. 006 (template) starts after 002–005 merge into `v0.23-build-status`.
 3. 008 (`ActivityFeed` still squadmate, feed portrait, brief summary) starts after 006 merges. It was added on 2026-12-21 from the review of task 006.
 4. 007 (orchestrator) accepts the milestone, merges it to `main` and deploys the preview.
+5. 009 (chat box focus, D71) and 010 (gallery address, D72) were added on 2026-12-21 from Moe's review of the preview. They are independent and go to `main` as task PRs, because the milestone branch has merged.

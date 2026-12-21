@@ -5,7 +5,7 @@ import sections from "./documentation-sections.json" with { type: "json" };
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const componentsRoot = join(root, "packages/ui/src/react");
-export const site = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+export const site = "https://tensquads-ui-preview.moe-678.workers.dev";
 
 export function documentationIndex() {
 	const entries = [];

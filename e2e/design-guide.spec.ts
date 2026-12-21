@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { openPreview } from "./helpers/preview";
 
 const route = "/foundations/guide";
-const site = "https://tensquads-ui-preview.mohanadgh.workers.dev";
+const site = "https://tensquads-ui-preview.moe-678.workers.dev";
 
 function withoutLinkTargets(markdown: string): string {
 	return markdown.replace(/\]\([^)]*\)/g, "](LINK)");
