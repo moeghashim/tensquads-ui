@@ -723,6 +723,22 @@ describe("OnboardingDemo build status rail", () => {
 	});
 
 	test.each(["en", "ar"] as const)(
+		"Market feed labels allow distances and times but no result counts (%s)",
+		(locale) => {
+			for (const path of ["burgers", "cafe", "cantina"] as const) {
+				const dataset = getPathDataset(path);
+				for (let tick = 0; tick <= RESEARCH_TICKS; tick++) {
+					const { feedSteps } = researchSnapshot(tick, dataset, locale);
+					for (const { label } of feedSteps) {
+						const work = label.replace(/[0-9٠-٩]+ (?:km|كم)|[0-9٠-٩]{2}:[0-9٠-٩]{2}/g, "");
+						expect(work).not.toMatch(/[0-9٠-٩]/);
+					}
+				}
+			}
+		},
+	);
+
+	test.each(["en", "ar"] as const)(
 		"Market names only reading pills and shares each source pair with the feed and rail (%s)",
 		(locale) => {
 			for (const path of ["burgers", "cafe", "cantina"] as const) {
