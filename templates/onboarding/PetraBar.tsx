@@ -17,7 +17,6 @@ export interface PetraBarProps {
 	/** Whether the conversation is open above the bar. */
 	readonly open: boolean;
 	readonly onOpenChange: (open: boolean) => void;
-	/** Label of the next stage, for the "Next · <stage>" chip. Omit it on the last stage. */
 	readonly nextLabel?: string;
 	readonly onNext?: () => void;
 	/** Petra's name button that opens the squad popover. */

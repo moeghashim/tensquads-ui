@@ -215,6 +215,31 @@ describe("OnboardingDemo", () => {
 		}
 	});
 
+	test("Menu offers only the voice question and cannot bypass checkout through Petra", () => {
+		const { container } = render(<OnboardingDemo initialStage="menu" />);
+		const suggestions = within(container.querySelector<HTMLElement>(".ob-petra-bar__chips")!);
+		const expectMenuSuggestions = () => {
+			expect(suggestions.getAllByRole("button")).toHaveLength(1);
+			expect(suggestions.getByRole("button", { name: "How does voice ordering work?" })).toBeInTheDocument();
+			expect(suggestions.queryByRole("button", { name: /Launch/ })).toBeNull();
+		};
+		expectMenuSuggestions();
+		const order = within(screen.getByRole("complementary", { name: "Your order" }));
+		for (const decrease of order.getAllByRole("button", { name: /^Decrease .* quantity$/ })) {
+			fireEvent.click(decrease);
+		}
+		expect(order.getByRole("button", { name: "Place order" })).toBeDisabled();
+		expectMenuSuggestions();
+		expect(within(screen.getByRole("navigation")).getByRole("button", { name: "Launch" })).toBeEnabled();
+	});
+
+	test("Petra offers Next from Market to Website and from Website to Menu", () => {
+		render(<OnboardingDemo initialStage="market" initialResearchPhase="result" />);
+		fireEvent.click(screen.getByRole("button", { name: "Next · Website" }));
+		fireEvent.click(screen.getByRole("button", { name: "Next · Menu" }));
+		expect(screen.getByRole("button", { current: "step" })).toHaveTextContent("Menu");
+	});
+
 	test.each(["burgers", "cafe", "cantina"] as const)("returns the %s stage track to Menu on a new order", (path) => {
 		for (const locale of ["en", "ar"] as const) {
 			const menu = getMenu(path, locale);

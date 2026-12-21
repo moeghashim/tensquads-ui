@@ -291,7 +291,7 @@ export function OnboardingDemo({
 		published,
 	};
 	const rail = buildRailModel(railInput);
-	const nextStage = ONBOARDING_STAGES[activeIndex + 1];
+	const nextStage = stage === "market" || stage === "website" ? ONBOARDING_STAGES[activeIndex + 1] : undefined;
 
 	const squad = (
 		<Popover open={squadOpen} onOpenChange={setSquadOpen}>
