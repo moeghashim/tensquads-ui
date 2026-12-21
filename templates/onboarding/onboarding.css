@@ -1197,7 +1197,7 @@
 }
 
 /* The tile whose copy landed: the number pops once and a success edge fades. */
-.ob-research-stats [data-slot="stat-tile"][data-arrived] {
+.ob-research-stats [data-slot="stat-tile"][data-stat-edge] {
 	animation: ob-stat-edge var(--ts-duration-spring-gentle) var(--ts-ease-basic);
 }
 

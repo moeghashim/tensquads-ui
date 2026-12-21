@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "./onboarding-logic";
 
 /*
@@ -138,22 +138,31 @@ export function useFindingTravel(
 		setHeld((current) => add(remove(current, gone), live && motion ? fresh : []));
 	}
 
-	const cancelAll = useRef(() => {});
-	cancelAll.current = () => {
+	const arrive = useCallback(
+		(indices: number[]) => {
+			const tiles = shellRef.current?.querySelectorAll(TILE);
+			for (const index of indices) tiles?.[index]?.setAttribute("data-stat-edge", "");
+			setArrived((current) => add(current, indices));
+		},
+		[shellRef],
+	);
+
+	const cancelAll = useCallback((leaving = false) => {
 		const cancelled = [...travels.current.keys()];
 		for (const travel of travels.current.values()) travel.animation.cancel();
 		for (const copy of copies.current) copy.remove();
 		travels.current.clear();
 		copies.current.clear();
 		setHeld(EMPTY);
-		if (cancelled.length) setArrived((current) => add(current, cancelled));
-	};
+		if (leaving) setArrived(EMPTY);
+		else if (cancelled.length) arrive(cancelled);
+	}, [arrive]);
 
 	// Read the motion preference after hydration, and stop every travel when it changes.
 	useEffect(() => {
 		const read = () => {
 			const allowed = canAnimate();
-			if (!allowed) cancelAll.current();
+			if (!allowed) cancelAll();
 			setMotion(allowed);
 		};
 		read();
@@ -165,14 +174,36 @@ export function useFindingTravel(
 			query?.removeEventListener?.("change", read);
 			observer?.disconnect();
 		};
-	}, []);
+	}, [cancelAll]);
 
 	// Leaving the live run (the stage changes, the finished research opens, unmount) lands every
 	// number at once and removes the copies.
 	useEffect(() => {
 		if (!live) return;
-		return () => cancelAll.current();
-	}, [live]);
+		return () => cancelAll(true);
+	}, [live, cancelAll]);
+
+	useLayoutEffect(() => {
+		const shell = shellRef.current;
+		if (!live || !shell) return;
+		const settle = (event: AnimationEvent) => {
+			if (!(event.target instanceof Element)) return;
+			const tile = event.target.closest(TILE);
+			if (!tile) return;
+			if (event.animationName === "ob-stat-edge") {
+				tile.removeAttribute("data-stat-edge");
+			} else if (event.animationName === "ob-stat-pop" || event.animationName === "ob-fade") {
+				const index = Array.from(shell.querySelectorAll(TILE)).indexOf(tile);
+				setArrived((current) => remove(current, [index]));
+			}
+		};
+		shell.addEventListener("animationend", settle);
+		shell.addEventListener("animationcancel", settle);
+		return () => {
+			shell.removeEventListener("animationend", settle);
+			shell.removeEventListener("animationcancel", settle);
+		};
+	}, [live, shellRef]);
 
 	useLayoutEffect(() => {
 		const shell = shellRef.current;
@@ -192,7 +223,7 @@ export function useFindingTravel(
 				if (travels.current.get(index) !== travel) return;
 				travels.current.delete(index);
 				setHeld((current) => remove(current, [index]));
-				setArrived((current) => add(current, [index]));
+				arrive([index]);
 				const done = () => {
 					copy.remove();
 					copies.current.delete(copy);
@@ -208,14 +239,14 @@ export function useFindingTravel(
 		}
 		if (failed.length) setHeld((current) => remove(current, failed));
 		if (!shell || !travels.current.size) return;
-		const cancel = () => cancelAll.current();
+		const cancel = () => cancelAll();
 		window.addEventListener("resize", cancel);
 		shell.addEventListener("scroll", cancel, true);
 		return () => {
 			window.removeEventListener("resize", cancel);
 			shell.removeEventListener("scroll", cancel, true);
 		};
-	}, [held, shellRef, statsLanded]);
+	}, [arrive, cancelAll, held, shellRef, statsLanded]);
 
 	return { held: live ? held : EMPTY, arrived: live ? arrived : EMPTY };
 }

@@ -179,6 +179,39 @@ describe("travelling finding (D73)", () => {
 		expect(copies()).toHaveLength(0);
 	});
 
+	test.each(["animationend", "animationcancel"])(
+		"a settled number stays still after %s and motion changes",
+		async (type) => {
+			stubMotion();
+			const view = render(<Harness live landed={[false, false]} />);
+			view.rerender(<Harness live landed={[true, false]} />);
+			await finish(copies()[0] as HTMLElement, "ob-finding-travel");
+			expect(tile(0)).toHaveAttribute("data-arrived");
+			const settle = (target: Element, animationName: string) => {
+				act(() => {
+					target.dispatchEvent(Object.assign(new Event(type, { bubbles: true }), { animationName }));
+				});
+			};
+			settle(within(tile(0)).getByText("1"), "ob-stat-pop");
+			expect(tile(0)).toHaveAttribute("data-stat-edge");
+			settle(tile(0), "ob-stat-edge");
+			expect(tile(0)).not.toHaveAttribute("data-stat-edge");
+			expect(tile(0)).not.toHaveAttribute("data-arrived");
+			view.rerender(<Harness live landed={[true, true]} />);
+			await act(async () => {
+				document.documentElement.setAttribute("data-ts-motion-reduced", "");
+			});
+			expect(tile(0)).not.toHaveAttribute("data-arrived");
+			expect(tile(1)).toHaveAttribute("data-arrived");
+			settle(within(tile(1)).getByText("2"), "ob-fade");
+			await act(async () => {
+				document.documentElement.removeAttribute("data-ts-motion-reduced");
+			});
+			expect(tile(0)).not.toHaveAttribute("data-arrived");
+			expect(tile(1)).not.toHaveAttribute("data-arrived");
+		},
+	);
+
 	test("one copy travels for one finding, to its own tile", async () => {
 		stubMotion();
 		const view = render(<Harness live landed={[true, false, false, false]} />);
