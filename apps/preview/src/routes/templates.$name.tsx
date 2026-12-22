@@ -33,10 +33,11 @@ import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../componen
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { computeStageScale } from "../components/stage-scale";
 import { StageHeading, TemplateStages, TemplateTools, templateStages } from "../components/template-stages";
+import { useReaderSearch } from "../components/use-reader-search";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath, slugifyHeading } from "../markdown-path";
-import { type Direction, getPreviewState, type Locale, readerSearch } from "../state";
+import { type Direction, getPreviewState, type Locale } from "../state";
 import {
 	formatComponentCount,
 	formatTemplateNumber,
@@ -425,9 +426,9 @@ function TemplateCodeCard({
 function TemplatePage() {
 	const { name, markdown } = Route.useLoaderData();
 	const currentSearch = Route.useSearch() as Record<string, unknown>;
-	const search = readerSearch(currentSearch);
+	const search = useReaderSearch(currentSearch);
 	const router = useRouter();
-	const { locale, theme } = getPreviewState(search);
+	const { locale, theme } = getPreviewState(currentSearch);
 	const copy = templateCopy[locale];
 	const stages = templateStages(name, locale);
 	const linked = stages.find((stage) => stage.id === currentSearch.stage);
@@ -516,7 +517,7 @@ function TemplatePage() {
 	}, [stageLocation]);
 
 	const previewLocale = stageLocale ?? locale;
-	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
+	const explicitDir = currentSearch.dir === "rtl" || currentSearch.dir === "ltr" ? currentSearch.dir : undefined;
 	const previewDir = stageLocale === null ? explicitDir : undefined;
 	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
 	useEffect(() => {

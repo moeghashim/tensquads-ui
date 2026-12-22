@@ -77,6 +77,36 @@ try {
 		await frame.locator('a[target="_top"][href^="/components/AgentRun"]').click();
 		await expect(page).toHaveURL(/\/components\/AgentRun\?.*example=finish-step/);
 		await settings();
+
+		if (!ar) {
+			for (const [path, selector, destination] of [
+				["/components/Tabs", "iframe.comp-stage-phone", "/components"],
+				["/templates/dashboard", "iframe.stage-frame", "/templates/chat"],
+			] as const) {
+				await page.goto(`${origin}${path}?${search}`);
+				await settings();
+				for (const choice of ["العربية", "Dark", "390px"]) {
+					await stage.getByRole("radio", { name: choice, exact: true }).click();
+				}
+				const preview = page.frameLocator(selector);
+				const html = preview.locator("html");
+				await expect(html).toHaveAttribute("data-hydrated", "true");
+				await expect(html).toHaveAttribute("lang", "ar");
+				await expect(html).toHaveAttribute("dir", "rtl");
+				await expect(html).toHaveAttribute("data-theme", "dark");
+				await expect.poll(() => html.evaluate(() => window.innerWidth)).toBe(390);
+				const back = destination === "/components";
+				const exit = back ? preview.locator("a.route-example") : preview.getByRole("link", { name: "اسأل بيترا" });
+				for (const theme of ["Light", "System"]) {
+					await page.locator(".site-theme").getByRole("radio", { name: theme }).click();
+					await expect(exit).toHaveAttribute("href", new RegExp(`[?&]theme=${theme.toLowerCase()}(&|$)`));
+				}
+				if (back) await exit.evaluate((anchor: HTMLAnchorElement) => anchor.click());
+				else await exit.click();
+				await expect(page).toHaveURL((url) => url.pathname === destination);
+				await settings();
+			}
+		}
 		await page.close();
 	}
 } finally {
