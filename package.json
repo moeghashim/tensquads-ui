@@ -4,6 +4,10 @@
 	"description": "Shared UI components for tensquads and بنّاء",
 	"license": "MIT",
 	"type": "module",
+	"sideEffects": [
+		"**/*.css",
+		"**/*.openui.js"
+	],
 	"files": [
 		"packages/ui/dist/**",
 		"llms.txt",
