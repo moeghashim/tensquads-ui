@@ -43,6 +43,7 @@ Sample copy and squad defaults live in `templates/app-shell/AppShell.tsx` (`appS
 - `current`: active destination key.
 - `squad`: `readonly Omit<SidebarAgentProps, "locale">[]` replacing the sample squad list. The first entry below is the lead. It sets `featured` and `meta`, which shows in place of `roleLabel`.
 - `showLauncher`: boolean (defaults to `true`; hides `ChatLauncher` when `false` or when `current === "chat"`).
+- `embedded`: boolean (defaults to `false`; set it when the page around the shell already has the `main` landmark).
 - `children`: page content rendered inside `<main id="main">`.
 
 A squad list with the lead and one member:

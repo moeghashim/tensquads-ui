@@ -59,8 +59,8 @@ function AdminDashboard() {
 	const go = (next: Record<string, unknown>) => void navigate({ to: ".", search: next as never });
 	const data = dashboardData[locale];
 	return (
-		<div className="sl-demo-page dashboard-page" data-layout="full" dir={direction}>
-			<section className="sl-demo-intro" aria-label={copy.adminTitle}>
+		<main id="main" className="sl-demo-page dashboard-page" data-layout="full" dir={direction}>
+			<header className="sl-demo-intro">
 				<div className="sl-demo-intro__copy">
 					<h1>{copy.adminTitle}</h1>
 					<details className="dashboard-notes">
@@ -84,11 +84,12 @@ function AdminDashboard() {
 						{copy.chatAction}
 					</Button>
 				</div>
-			</section>
+			</header>
 			<div className="dashboard-window dashboard-window--admin">
 				<SuperAdmin
 					locale={locale}
 					headingLevel={2}
+					embedded
 					onLocaleChange={(next) => go({ ...search, locale: next, dir: undefined })}
 					brandMark={
 						<>
@@ -126,7 +127,7 @@ function AdminDashboard() {
 					]}
 				/>
 			</div>
-		</div>
+		</main>
 	);
 }
 

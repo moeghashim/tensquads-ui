@@ -38,6 +38,8 @@ export type SuperAdminProps = {
 	onLocaleChange?: (locale: Locale) => void;
 	/** Use 2 when the page around the template has the first heading. */
 	headingLevel?: 1 | 2;
+	/** Use when the page around the template has the main landmark. */
+	embedded?: boolean;
 	/** The mark beside the product name. */
 	brandMark?: ReactNode;
 	/** Why the data of one card is not there. The other cards work. */
@@ -185,6 +187,8 @@ export type WorkspaceContext = {
 	mode: "view" | "edit";
 	locale: Locale;
 	headingLevel: 1 | 2;
+	/** The workspace is inside the main landmark of the host. */
+	embedded: boolean;
 	onLocaleChange: () => void;
 };
 
@@ -204,6 +208,7 @@ function Admin({
 	locale,
 	changeLocale,
 	headingLevel = 1,
+	embedded = false,
 	brandMark,
 	cards: ownCards = {},
 	status,
@@ -318,6 +323,7 @@ function Admin({
 			mode: session.mode,
 			locale,
 			headingLevel,
+			embedded,
 			onLocaleChange: changeLocale,
 		} satisfies WorkspaceContext;
 		return (
@@ -349,9 +355,11 @@ function Admin({
 		);
 	}
 
+	const Rail = embedded ? "div" : "aside";
+	const Main = embedded ? "div" : "main";
 	return (
 		<div ref={main} className="super-admin">
-			<aside className="super-admin__sidebar" aria-label={ui.copy.adminNav}>
+			<Rail className="super-admin__sidebar" aria-label={embedded ? undefined : ui.copy.adminNav}>
 				<AdminSidebar
 					ui={ui}
 					admin={admin}
@@ -364,8 +372,8 @@ function Admin({
 					onLog={() => open({ name: "log" })}
 					changeLocale={changeLocale}
 				/>
-			</aside>
-			<main id="main" className="super-admin__main">
+			</Rail>
+			<Main id={embedded ? undefined : "main"} className="super-admin__main">
 				{hostView ? (
 					hostView.content
 				) : screen.name === "log" ? (
@@ -401,7 +409,7 @@ function Admin({
 						announce={setMessage}
 					/>
 				)}
-			</main>
+			</Main>
 			<p className="ts-visually-hidden" role="status">
 				{message}
 			</p>

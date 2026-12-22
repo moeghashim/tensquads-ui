@@ -31,6 +31,7 @@ export type OwnerWorkspaceProps = {
 	locale: Locale;
 	now: string;
 	headingLevel?: 1 | 2;
+	embedded?: boolean;
 	approvals?: (store: StoreRecord) => readonly Approval[];
 	onLocaleChange?: () => void;
 };
@@ -42,6 +43,7 @@ export function OwnerWorkspace({
 	locale,
 	now,
 	headingLevel = 1,
+	embedded,
 	approvals = sampleApprovals,
 	onLocaleChange,
 }: OwnerWorkspaceProps) {
@@ -72,6 +74,7 @@ export function OwnerWorkspace({
 				locale={locale}
 				current="overview"
 				showLauncher={false}
+				embedded={embedded}
 				copy={{
 					...appShellCopy[locale],
 					nav: name,

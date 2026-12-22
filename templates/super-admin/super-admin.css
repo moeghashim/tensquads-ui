@@ -496,10 +496,6 @@
 	--ts-stat-grid-columns: 4;
 }
 
-.super-admin-workspace__grid.template-dashboard__grid {
-	align-items: stretch;
-}
-
 .super-admin-workspace__approvals {
 	display: grid;
 	gap: var(--ts-space-3);

@@ -259,17 +259,14 @@ export function sampleApprovals(store: StoreRecord): Approval[] {
 			id: "refund",
 			title: both("Refund", "ردّ مبلغ"),
 			agent: "kyoto",
-			content: both(
-				"Refund $42.00 for order 2198. One dish was missing.",
-				"ردّ \u2068٤٢ $\u2069 عن الطلب رقم ٢١٩٨ بسبب طبق ناقص.",
-			),
+			content: both("Refund order 2198. One dish was missing.", "ردّ مبلغ الطلب رقم ٢١٩٨ بسبب طبق ناقص."),
 			amount: 42,
 		},
 		{
 			id: "order",
 			title: both("Supplier order", "طلب من المورّد"),
 			agent: "giza",
-			content: both(`${en}, $${price}.`, `${ar} بقيمة \u2068${new Intl.NumberFormat("ar-EG-u-nu-arab").format(price)} $\u2069.`),
+			content: both(`${en}.`, `${ar}.`),
 			amount: price,
 		},
 	];
