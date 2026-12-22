@@ -1,6 +1,6 @@
 ---
 name: tensquads-ui
-description: Build frontend interfaces and OpenUI streams with @tensquads/ui that look like tensquads. Read DESIGN.md first for layouts and visual rules. Covers install, styles, locale and direction, choosing and composing library components, Squadmate, and the OpenUI client and server APIs. Use with the installed ui-sdk skill for UI behavior and components.
+description: Build frontend interfaces and OpenUI streams with @tensquads/ui that look like tensquads. For more than one screen, a new layout or a new component, read DESIGN.md first. Covers install, styles, locale and direction, choosing and composing library components, Squadmate, and the OpenUI client and server APIs. Use with the installed ui-sdk skill for UI behavior and components.
 ---
 
 <!-- start:start -->
@@ -132,7 +132,7 @@ Long, skip for one screen: the design guide, https://tensquads-ui-preview.moe-67
 
 ## Before you build
 
-- Read [DESIGN.md](https://github.com/moeghashim/tensquads-ui/blob/main/DESIGN.md) (also `/foundations/guide.md` on the site). The components alone do not make a tensquads screen. Pick the closest page layout, build it, then compare it with its reference screen. Cards are `--ts-surface` on the `--ts-canvas` ground with a subtle line and a small shadow (PLAN.md D51).
+- For one screen, the start rules above and the closest template are enough. For more than one screen, a new layout or a new component, first read [DESIGN.md](https://github.com/moeghashim/tensquads-ui/blob/main/DESIGN.md) (also `/foundations/guide.md` on the site). The components alone do not make a tensquads screen. Pick the closest page layout, build it, then compare it with its reference screen. Cards are `--ts-surface` on the `--ts-canvas` ground with a subtle line and a small shadow (PLAN.md D51).
 - Read the installed [`ui-sdk` skill](../ui-sdk/SKILL.md) for behaviors, composition and accessibility. This skill does not replace it.
 - Read the page of each component before you use it: `npx tensquads-ui docs <Name>`. For a version that you did not install, read the page in that commit.
 
