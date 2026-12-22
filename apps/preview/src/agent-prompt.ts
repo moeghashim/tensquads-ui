@@ -1,4 +1,4 @@
-import { createExample, installExample } from "./get-started-examples";
+import { createExample, installExample } from "./install-commands";
 import type { Locale } from "./state";
 
 export const galleryOrigin = "https://tensquads-ui-preview.moe-678.workers.dev";
