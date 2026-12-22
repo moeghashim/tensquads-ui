@@ -43,6 +43,53 @@ export function TemplateMiniature({ id, locale }: { id: TemplateName; locale: Lo
 				</div>
 			);
 
+		case "owner-home":
+			return (
+				<div className="mini-dash" aria-hidden="true">
+					<div className="mini-dash__stats">
+						<div className="mini-stat">
+							<b>{ar ? "١٬٢٨٠" : "$1,280"}</b>
+							<i className="is-pos" />
+						</div>
+						<div className="mini-stat">
+							<b>{formatTemplateNumber(146, locale)}</b>
+							<i className="is-pos" />
+						</div>
+						<div className="mini-stat">
+							<b>{ar ? "٩٦٪" : "96%"}</b>
+							<i />
+						</div>
+					</div>
+					<div className="mini-dash__mid">
+						<div className="mini-box mini-form">
+							<div className="mini-turn">
+								<Squadmate agent="giza" state="waiting" size={18} locale={locale} />
+								<span className="mini-line is-head" />
+							</div>
+							<span className="mini-btn is-solid" />
+							<span className="mini-btn is-soft" />
+						</div>
+						<div className="mini-box mini-form">
+							<div className="mini-turn">
+								<Squadmate agent="pisa" state="running" size={18} locale={locale} />
+								<span className="mini-line is-head" />
+							</div>
+							<div className="mini-prog">
+								<i className="mini-prog__fill" />
+							</div>
+							<span className="mini-line is-sub" />
+						</div>
+					</div>
+					<div className="mini-box mini-chart">
+						<i className="mini-chart__bar is-50" />
+						<i className="mini-chart__bar is-64" />
+						<i className="mini-chart__bar is-42" />
+						<i className="mini-chart__bar is-68" />
+						<i className="mini-chart__bar is-94 is-hi" />
+					</div>
+				</div>
+			);
+
 		case "dashboard":
 			return (
 				<div className="mini-dash" aria-hidden="true">

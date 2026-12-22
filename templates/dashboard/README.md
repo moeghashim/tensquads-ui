@@ -8,7 +8,7 @@ An overview dashboard with six headline `StatTile` metrics, a 14-day `BarChart` 
 
 ## Files
 
-- `Dashboard.tsx` — Renders `Dashboard`, sample metrics and `DashboardProps`; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
+- `Dashboard.tsx` — Renders `Dashboard`, sample data and `DashboardProps`; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `agent.ts` — client file (`"use client"`). Creates one browser UI SDK agent bridge (`getDashboardAgent`) and registers WebMCP tools with `registerTools(agent, { allow: (step) => !step.confirm })` via `registerDashboardAgentTools` and `useDashboardAgentTools`.
 - `dashboard.css` — 3:2 chart and breakdown grid and responsive stacking; stylesheet, not a client file.
 
@@ -54,13 +54,15 @@ export default function Page() {
 
 ## Data
 
-Sample data lives in `templates/dashboard/Dashboard.tsx`. Numeric metric values, comparison deltas, 14-day revenue points and squad breakdown values are hardcoded in `Dashboard`, not supplied by `copy`. `DashboardProps` accepts:
+Sample data lives in `templates/dashboard/Dashboard.tsx`. `DashboardProps` accepts:
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
-- `copy`: localized headings, labels and default task titles. It does not supply numeric metrics or chart series.
+- `copy`: localized headings, labels and default task titles.
+- `numbers`: `DashboardNumbers`, the headline figures (`revenue`, `revenueChange`, `orders`, `averageOrder`, `margin`, `tasksDone`, `hoursSaved`). Money is in US dollars; changes and margin are fractions.
+- `points`: `DashboardPoint[]` (`{ date, value }`, oldest first). The chart highlights the second half and the revenue sparkline uses the last seven points.
 - `tasks`: `Task[]` in newest-first order (`{ id, title, squad }`). Pass an empty array `[]` to display the `EmptyState`.
 
-Every task renders with the completed status label ("Done" in English). To show live metrics, chart series or task statuses, change the copied `Dashboard.tsx` to accept those values and use them in the metric, chart and table mappings. Passing `copy` or `tasks` alone leaves the hardcoded sample figures in place.
+Every task renders with the completed status label ("Done" in English). To show other statuses, change the copied `Dashboard.tsx`.
 
 ## Components used
 

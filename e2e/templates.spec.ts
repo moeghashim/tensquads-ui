@@ -6,6 +6,7 @@ import { filterRoutes, isRoutePrefixSelected, isRouteSelected } from "./helpers/
 import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 const templates = [
+	["owner-home", "OwnerHome.tsx", "Dune Loaf Bakery", "مخبز رغيف الكثبان"],
 	["app-shell", "AppShell.tsx", "Workspace overview", "نظرة عامة على مساحة العمل"],
 	["dashboard", "Dashboard.tsx", "Store overview", "نظرة عامة على المتجر"],
 	["list", "List.tsx", "Accounts", "الحسابات"],
@@ -18,6 +19,11 @@ const templates = [
 ] as const;
 
 const templateDocs = {
+	"owner-home": {
+		en: "Owner home",
+		ar: "الصفحة الرئيسية للمالك",
+		components: ["PageHeader", "Squadmate", "StatTile", "ApprovalCard", "BarChart", "TaskQueue", "ThemeToggle"],
+	},
 	"app-shell": {
 		en: "App shell",
 		ar: "هيكل التطبيق",
@@ -173,7 +179,7 @@ test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 	await expect(featured).toHaveAttribute("href", /^\/templates\/team-board(?:\?|$)/);
 
 	const cards = main.locator(".tpl-grid .tpl-card");
-	await expect(cards).toHaveCount(8);
+	await expect(cards).toHaveCount(9);
 	await expect
 		.poll(() =>
 			cards.evaluateAll((items) => items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort()),
@@ -185,6 +191,7 @@ test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 			"/templates/list",
 			"/templates/list-detail",
 			"/templates/onboarding",
+			"/templates/owner-home",
 			"/templates/products",
 			"/templates/settings",
 		]);
@@ -221,10 +228,10 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	const sidebar = page.locator(".sl-sidebar");
 	const allLink = sidebar.getByRole("link", { name: /^All templates/ });
 	await expect(allLink).toHaveAttribute("aria-current", "page");
-	await expect(allLink).toContainText("9");
+	await expect(allLink).toContainText("10");
 
 	for (const [groupId, label, members] of [
-		["workspace", "Workspace", ["app-shell", "settings"]],
+		["workspace", "Workspace", ["app-shell", "owner-home", "settings"]],
 		["data", "Data", ["dashboard", "list", "list-detail", "products"]],
 		["conversation", "Conversation", ["team-board", "chat", "onboarding"]],
 	] as const) {
@@ -254,7 +261,7 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	await expect(allLink).toHaveAttribute("aria-current", "page");
 	expect(new URL(page.url()).searchParams.has("group")).toBe(false);
 	await expect(page.locator(".tpl-featured")).toBeVisible();
-	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(8);
+	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(9);
 });
 
 for (const [name, file, english] of templates) {
@@ -599,7 +606,7 @@ test("templates are discoverable from the site navigation and the agent index", 
 	const index = page.getByRole("main");
 	await expect(index.getByRole("heading", { name: "Templates" })).toBeVisible();
 	await expect(index.locator(".tpl-featured")).toBeVisible();
-	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(8);
+	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(9);
 	await index.getByRole("link", { name: /Dashboard/ }).click();
 	await expect(page.locator(".doc-head h1")).toHaveText("Dashboard");
 	await expect(

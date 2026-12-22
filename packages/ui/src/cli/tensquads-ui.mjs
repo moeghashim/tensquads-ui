@@ -9,6 +9,8 @@ const PACKAGE_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
 const DEFAULT_TARGET = "src/tensquads";
 const IMAGE_FILE = /\.(webp|png|jpe?g|svg)$/;
 const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
+/** The screen that a person adds first. Every list of templates starts with it. */
+export const FIRST_TEMPLATE = "owner-home";
 
 const HELP = `tensquads-ui adds screens and prints component pages from @tensquads/ui. It needs no network.
 
@@ -139,7 +141,8 @@ async function readTemplates() {
 	const root = join(PACKAGE_ROOT, "templates");
 	const templates = new Map();
 	const entries = await readdir(root, { withFileTypes: true });
-	for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
+	const rank = ({ name }) => (name === FIRST_TEMPLATE ? 0 : 1);
+	for (const entry of entries.sort((left, right) => rank(left) - rank(right) || left.name.localeCompare(right.name))) {
 		if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
 		const dir = join(root, entry.name);
 		const readme = await readReadme(dir);

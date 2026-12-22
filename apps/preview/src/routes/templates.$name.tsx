@@ -21,6 +21,7 @@ import { Dashboard } from "../../../../templates/dashboard/Dashboard";
 import { List, type ListProps } from "../../../../templates/list/List";
 import { ListDetail, type ListDetailProps, type Order } from "../../../../templates/list-detail/ListDetail";
 import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo";
+import { OwnerHome } from "../../../../templates/owner-home/OwnerHome";
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
@@ -63,6 +64,7 @@ import "../../../../templates/list/list.css";
 import "../../../../templates/list-detail/list-detail.css";
 import "../../../../templates/onboarding/menu/menu-kiosk.css";
 import "../../../../templates/onboarding/onboarding.css";
+import "../../../../templates/owner-home/owner-home.css";
 import "../../../../templates/products/products.css";
 import "../../../../templates/settings/settings.css";
 import "../../../../templates/team-board/team-board.css";
@@ -150,6 +152,21 @@ function SettingsPreview({ locale }: { locale: Locale }) {
 					{ id: `local-${rules.length}`, name, enabled, detail: approval === "ask" ? copy.ask : copy.under },
 				]);
 				setSaved(true);
+			}}
+		/>
+	);
+}
+
+// The preview keeps the theme on the page only, so it does not write the site's stored theme.
+function OwnerHomePreview({ locale, theme }: { locale: Locale; theme: "light" | "dark" }) {
+	const [chosen, setChosen] = useState<"light" | "dark">();
+	return (
+		<OwnerHome
+			locale={locale}
+			theme={chosen ?? theme}
+			onThemeChange={(next) => {
+				document.documentElement.dataset.theme = next;
+				setChosen(next);
 			}}
 		/>
 	);
@@ -514,7 +531,8 @@ function TemplatePage() {
 		name === "list-detail" ||
 		name === "products" ||
 		name === "team-board" ||
-		name === "onboarding"
+		name === "onboarding" ||
+		name === "owner-home"
 			? null
 			: pages[name];
 	const clipboard = siteCopy[locale].getStartedPage;
@@ -633,6 +651,7 @@ function TemplatePage() {
 		if (name === "list-detail") {
 			return <ListDetailPreview locale={locale} links={{ ...links, orders: href(name) }} />;
 		}
+		if (name === "owner-home") return <OwnerHomePreview locale={locale} theme={previewThemeValue} />;
 		if (name === "products") {
 			return <Products locale={locale} links={{ ...links, products: href(name) }} />;
 		}

@@ -79,6 +79,7 @@ Start each page like this: one `main` with these styles and one `PageHeader`. `a
 
 | Need | Use |
 | --- | --- |
+| The owner's first screen | `npx tensquads-ui add owner-home` |
 | Full page | `npx tensquads-ui add <template>` |
 | Page title, headline numbers | `PageHeader`, `StatTile` |
 | Records | `DataTable`; `RecordTable` to edit |
@@ -243,6 +244,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 
 ## Templates
 
+- [Owner home](https://tensquads-ui-preview.moe-678.workers.dev/templates/owner-home.md): The first screen an owner needs: numbers, one decision and the squad's work.
 - [App shell](https://tensquads-ui-preview.moe-678.workers.dev/templates/app-shell.md): Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground.
 - [Chat](https://tensquads-ui-preview.moe-678.workers.dev/templates/chat.md): Show a conversation with Petra, an inline form action and squad hand-offs.
 - [Dashboard](https://tensquads-ui-preview.moe-678.workers.dev/templates/dashboard.md): Show store metrics, a revenue trend, work by squad and recent activity.

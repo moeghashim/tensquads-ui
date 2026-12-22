@@ -1,0 +1,65 @@
+.owner-home {
+	display: grid;
+	gap: var(--ts-space-4);
+	inline-size: min(100%, 80rem);
+	min-inline-size: 0;
+	margin-inline: auto;
+	padding: var(--ts-space-6) var(--ts-space-4);
+}
+
+.owner-home__head {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ts-space-4);
+	margin-block-end: var(--ts-space-2);
+}
+
+.owner-home__head > .ts-page-header {
+	flex: 1;
+}
+
+.owner-home__ask {
+	display: grid;
+	gap: var(--ts-space-3);
+}
+
+.owner-home__stats {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.owner-home__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-rows: auto 1fr;
+	grid-template-areas:
+		"decision tasks"
+		"chart tasks";
+	gap: var(--ts-space-4);
+}
+
+.owner-home__decision {
+	grid-area: decision;
+}
+
+.owner-home__chart {
+	grid-area: chart;
+}
+
+.owner-home__tasks {
+	grid-area: tasks;
+}
+
+@media (max-width: 60rem) {
+	.owner-home__stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.owner-home__grid {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		grid-template-areas:
+			"decision"
+			"chart"
+			"tasks";
+	}
+}

@@ -29,6 +29,7 @@ const templateRoutes = [
 	"/templates/list",
 	"/templates/list-detail",
 	"/templates/onboarding",
+	"/templates/owner-home",
 	"/templates/products",
 	"/templates/settings",
 	"/templates/team-board",

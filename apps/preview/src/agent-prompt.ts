@@ -38,10 +38,10 @@ export function agentPrompt(target: AgentPromptTarget, locale: Locale, install =
 			? "الهدف: إنشاء تطبيق React جديد يعرض شاشة واحدة جاهزة من @tensquads/ui."
 			: "Goal: make a new React app that shows one working screen from @tensquads/ui.";
 		run = ar ? "نفّذ هذه الأوامر:" : "Run these commands:";
-		commands = [createExample, install, addCommand("app-shell"), addCommand("dashboard")];
+		commands = [createExample, install, addCommand("owner-home")];
 		next = ar
-			? `بعدها نفّذ ما يطبعه أمرا add. ضع أسطر الأنماط في src/main.tsx مكان السطر الذي يستورد index.css. ثم ضع في src/App.tsx الصفحة ذات التنقّل الجانبي بدل محتواه. ${data}`
-			: `Then do what both add commands print. Put the style lines in src/main.tsx in place of the line that imports index.css. Replace src/App.tsx with the page that has the side navigation. ${data}`;
+			? `بعدها نفّذ ما يطبعه أمر add. ضع أسطر الأنماط في src/main.tsx مكان السطر الذي يستورد index.css. ثم ضع تلك الصفحة في src/App.tsx بدل محتواه. ${data}`
+			: `Then do what the add command prints. Put the style lines in src/main.tsx in place of the line that imports index.css. Replace src/App.tsx with that page. ${data}`;
 	} else if (target.kind === "component") {
 		goal = ar
 			? `الهدف: إضافة مكوّن ${target.name} من @tensquads/ui إلى تطبيق React الحالي.`
