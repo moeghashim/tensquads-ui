@@ -120,6 +120,8 @@ describe("getting started example exports", () => {
 				{ language: "sh", code: "node --version\nnpm ls react react-dom" },
 			]);
 			expect(sectionBlocks(twin, copy.stylesTitle)).toEqual([
+				// A new Vite app takes the same files in src/main.tsx.
+				{ language: "ts", code: readmeStyles?.code?.replaceAll("@import", "import") },
 				readmeStyles,
 				{ language: "html", code: localeExample },
 			]);

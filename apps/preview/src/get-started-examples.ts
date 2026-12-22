@@ -7,6 +7,8 @@ export const checkExample = "node --version\nnpm ls react react-dom";
 export const localeExample = `<html lang="en" dir="ltr">
 <html lang="ar" dir="rtl" data-theme="dark">`;
 export const styleExample = `@import "@tensquads/ui/layer.css";\n@import "@tensquads/ui/fonts.css";\n@import "@tensquads/ui/tokens.css";\n@import "@tensquads/ui/styles.css";\n@import "@tensquads/ui/base.css";`;
+// A new Vite app takes the same files as JavaScript imports, in place of its index.css import.
+export const viteStyleExample = styleExample.replaceAll("@import", "import");
 export const skillInstallExample = `npx skills@latest add moeghashim/tensquads-ui --skill tensquads-ui\nnpx skills@latest add vercel-labs/ui --skill ui-sdk`;
 export const runExample = "npm run dev";
 export const reactExample = `import { useState } from "react";

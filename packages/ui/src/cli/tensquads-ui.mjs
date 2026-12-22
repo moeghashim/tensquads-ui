@@ -200,7 +200,7 @@ function entryPoint(cwd, target) {
 		const layout = extensions.find((ext) => existsSync(join(base, `layout.${ext}`)));
 		if (layout) {
 			const page = extensions.find((ext) => existsSync(join(base, `page.${ext}`))) ?? layout;
-			return { base, styles: `${folder}/layout.${layout}`, page: `${folder}/page.${page}` };
+			return { base, styles: `${folder}/layout.${layout}`, page: `${folder}/page.${page}`, next: true };
 		}
 	}
 	const base = target === cwd ? cwd : dirname(target);
@@ -229,7 +229,12 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	].map((path) => `import "${path}";`);
 
 	const lines = ["", `1. Styles. Add these lines to ${entry.styles}, in this order:`, "", ...imports];
-	lines.push("", "In a new app, remove starter rules that override the library styles. Keep your own styles.");
+	lines.push(
+		"",
+		entry.next
+			? "In a new app, remove starter rules that override the library styles. Keep your own styles."
+			: 'In a new Vite app, put these lines in src/main.tsx in place of the index.css import. Keep your own styles.',
+	);
 	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
 	const pages = fences(copyIt, "tsx");
 	for (const [index, { code, lead }] of pages.entries()) {

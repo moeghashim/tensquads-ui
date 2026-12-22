@@ -32,6 +32,7 @@ import {
 	uiSdkVersion,
 	viteRecipeCopy,
 	viteRuntimeExample,
+	viteStyleExample,
 	workerExample,
 } from "../get-started-examples";
 import { getPreviewState } from "../state";
@@ -71,7 +72,7 @@ function GetStartedPage() {
 		copy.pnpmNote,
 		copy.stylesLead,
 		existing ? copy.migration : copy.starterStyles,
-		styleExample,
+		existing ? styleExample : viteStyleExample,
 		copy.localeLead,
 		localeExample,
 		skillInstallExample,
@@ -131,7 +132,11 @@ function GetStartedPage() {
 				<p className="get-started-note">{existing ? copy.migration : copy.starterStyles}</p>
 				<div className="setup-grid">
 					<div className="setup-rules">
-						<CopyableCode code={styleExample} label={copy.stylesCodeLabel} copy={copy} />
+						<CopyableCode
+							code={existing ? styleExample : viteStyleExample}
+							label={existing ? copy.stylesCodeLabel : "src/main.tsx"}
+							copy={copy}
+						/>
 						<p className="get-started-note">
 							{copy.stylesNote}{" "}
 							<Link to="/foundations/$name" params={{ name: "typography" }} search={search}>

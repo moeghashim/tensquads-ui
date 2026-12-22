@@ -169,13 +169,15 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	const cssBlock = stylesSection.match(/```css\n([\s\S]*?)\n```/);
 	expect(cssBlock).toBeTruthy();
 	const expectedImports = cssBlock![1].trim().split("\n");
-	const stylesheet = page.getByRole("region", { name: "Global stylesheet", exact: true }).locator("code");
-	async function expectStyles() {
-		await expect(stylesheet).toHaveText(expectedImports.join("\n"), { useInnerText: true });
-		const imports = (await instructions.innerText()).split("\n").filter((line) => line.startsWith("@import "));
-		expect(imports).toEqual(expectedImports);
+	async function expectStyles(label: string, lines: string[]) {
+		const stylesheet = page.getByRole("region", { name: label, exact: true }).locator("code");
+		await expect(stylesheet).toHaveText(lines.join("\n"), { useInnerText: true });
+		const imports = (await instructions.innerText()).split("\n").filter((line) => /^@?import "@tensquads/.test(line));
+		expect(imports).toEqual(lines);
 	}
-	await expectStyles();
+	// A new Vite app takes the same files in src/main.tsx.
+	const viteImports = expectedImports.map((line) => line.replace("@import", "import"));
+	await expectStyles("src/main.tsx", viteImports);
 	await expect(instructions).toContainText("npm run dev");
 	await expect(page.locator("[aria-labelledby=react-heading]")).toContainText("npm run dev");
 	await app.press("ArrowRight");
@@ -184,7 +186,7 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	await expect(instructions).toContainText("npm ls react react-dom");
 	await expect(instructions).not.toContainText("npm create vite");
 	await expect(instructions).toContainText("@layer ui-sdk, tensquads");
-	await expectStyles();
+	await expectStyles("Global stylesheet", expectedImports);
 	await expectAccessible(page);
 	await details.locator("summary").press("Space");
 	await expect(instructions).toBeHidden();

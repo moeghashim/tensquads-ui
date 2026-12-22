@@ -427,8 +427,9 @@ const ar = {
 		pnpmNote:
 			"إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.",
 		stylesTitle: "تحميل الأنماط",
-		stylesLead: "يأتي استيراد layer.css أولًا في ملف الأنماط العام، قبل Tailwind عند استخدامه.",
-		starterStyles: "تحل هذه الاستيرادات محل الأنماط الأولية في src/index.css، ويُحذف استيراد App.css من src/App.tsx.",
+		stylesLead: "يأتي استيراد layer.css أولًا، قبل Tailwind عند استخدامه.",
+		starterStyles:
+			'توضع هذه الأسطر في src/main.tsx مكان السطر import "./index.css";‎. ويحل مثال App.tsx أدناه محل الملف الأولي واستيراد App.css فيه.',
 		migration:
 			"يحل استيراد layer.css محل السطر القديم @layer ui-sdk, tensquads;‎. يمكن الاستغناء عن base.css فقط إذا كان التطبيق يحدّد أنماط المستند الافتراضية.",
 		stylesCodeLabel: "ملف الأنماط العام",
