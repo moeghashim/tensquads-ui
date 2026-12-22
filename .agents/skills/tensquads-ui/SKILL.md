@@ -3,198 +3,158 @@ name: tensquads-ui
 description: Build frontend interfaces and OpenUI streams with @tensquads/ui that look like tensquads. Read DESIGN.md first for layouts and visual rules. Covers install, styles, locale and direction, choosing and composing library components, Squadmate, and the OpenUI client and server APIs. Use with the installed ui-sdk skill for UI behavior and components.
 ---
 
-# Build with tensquads-ui
+<!-- start:start -->
 
-Use `@tensquads/ui` for shared tensquads and بنّاء interfaces. It provides React components styled with Agent-UI tokens, Squadmate artwork, shared schemas, and an OpenUI Lang renderer and server bridge.
+# tensquads UI: start here
 
-## Read first
+`@tensquads/ui` is a React library for tensquads and بنّاء screens, in English and Arabic, light and dark.
 
-**Before you build a screen, read [DESIGN.md](https://github.com/moeghashim/tensquads-ui/blob/main/DESIGN.md)** (also at `/foundations/guide` on the [design system site](https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide)). The components alone do not make a tensquads screen: the layout, spacing, type and colour rules do. Follow its "Start here" steps: pick the closest page layout and its reference screen, build only from library components and `--ts-*` tokens, check both locales and themes, and compare your screen with the reference before you finish. For surfaces, follow DESIGN.md sections 3 and 5: the page is the `--ts-canvas` ground, and cards are `--ts-surface` with a subtle line and a small shadow (PLAN.md D51). If your screen has more colour, shadow or borders than the live templates, remove them.
+## Install
 
-Read the installed [`ui-sdk` skill](../ui-sdk/SKILL.md). It explains UI SDK behaviors, composition, accessibility, testing, and how to build a missing behavior with `@ui-sdk/core`. This skill adds the tensquads library API and conventions; it does not replace the UI SDK guidance.
-
-Read the component contract in the repository's [llms.txt](https://github.com/moeghashim/tensquads-ui/blob/main/llms.txt), then follow its link to the relevant `X.md` page for props and composition. The link points at `main`; for the API of the exact version you installed, read `llms.txt` in that commit.
-
-## Install and style
-
-Install the package from a pinned Git commit:
+React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
 npm install github:moeghashim/tensquads-ui#<commit-sha>
 ```
 
-If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add the entry that the error suggests (for example, `@tensquads/ui`) to `onlyBuiltDependencies` in your app’s `pnpm-workspace.yaml`. Then retry the install.
+## Styles
 
-The package builds its distribution during git installation, which requires Node 20.20 or newer. Consumer apps run on Node 20.20 or newer (working on this repository uses Node 26) with React and React DOM 19.2 or newer within 19.x as peer dependencies. For the App Router, use Next.js 16 or newer.
+In the global stylesheet, in order:
 
-Follow the [consumer stylesheet setup](../../../README.md#styles-locale-and-theme): import `@tensquads/ui/layer.css` first, then `@tensquads/ui/fonts.css`, `@tensquads/ui/tokens.css`, `@tensquads/ui/styles.css`, and `@tensquads/ui/base.css`. `fonts.css` self-hosts IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. See the [touch-screen typography rule](../../../DESIGN.md#type) for the sizing shipped by `styles.css` and the requirements for custom text-entry controls.
-
-Set `lang` and `dir` on `<html>`. Use `data-theme="light"` or `data-theme="dark"`, or leave it unset to follow the system preference. Arabic pages should normally use `lang="ar" dir="rtl"`. Components use logical CSS properties and need no direction provider.
-
-## Choose and compose components
-
-Import React components from `@tensquads/ui/react`, except `Squadmate`, which is also available at `@tensquads/ui/squadmates`.
-
-- Use `Button` for an action or link. Use `Chip` for an action tied to an object identifier.
-- Use `Field`, `FieldLabel`, and `Input` for named text inputs. Add `FieldDescription` and `FieldError` where useful.
-- Use `Menu` parts for popup actions and `Dialog` parts for modal content.
-- Use `Badge` for a short, non-interactive status label.
-- Use `Squadmate` for an agent image with a localized accessible name.
-
-Compose each interactive control from the library's component and parts. Preserve UI SDK behavior and props such as `render`, `value`, `onValueChange(value, details)`, and state callbacks. Give every control a visible label or an accessible name. Use React for event handlers, custom compositions, and non-serializable children.
-
-Render menu and select triggers with the library's `MenuTrigger` and `SelectTrigger` from `@tensquads/ui/react` directly, without `render={<Button />}`. Wrapping a `Button` via `render` registers a duplicate agent control. `MenuTrigger` renders a medium `Button` and accepts only `variant` (`"solid"`, `"soft"`, or `"ghost"`); it has no `size` prop. For a compact icon-only trigger, add a scoped rule in your stylesheet (for example `.builder-bar__overflow [data-slot="menu-trigger"].ts-menu-trigger` in `templates/workflow-builder/workflow-builder.css` using `--ts-control-sm` and `--ts-button-sm-*` tokens).
-
-```tsx
-<Menu>
-  <MenuTrigger variant="ghost" aria-label="Row actions">
-    <Icon name="more" size={16} />
-  </MenuTrigger>
-  <MenuContent>
-    <MenuItem value="duplicate">Duplicate</MenuItem>
-  </MenuContent>
-</Menu>
-
-<Select defaultValue="pisa" placeholder="Choose squadmate">
-  <SelectLabel>Squadmate</SelectLabel>
-  <SelectTrigger>
-    <SelectValue />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectList>
-      <SelectItem value="pisa">
-        Pisa
-        <SelectItemIndicator />
-      </SelectItem>
-    </SelectList>
-  </SelectContent>
-</Select>
+```css
+@import "@tensquads/ui/layer.css";
+@import "@tensquads/ui/fonts.css";
+@import "@tensquads/ui/tokens.css";
+@import "@tensquads/ui/styles.css";
+@import "@tensquads/ui/base.css";
 ```
 
-For a behavior UI SDK provides, wrap the corresponding UI SDK component. Do not copy its implementation or import `internal/*`. When UI SDK has no component for the behavior, use `@ui-sdk/core` primitives as described in the UI SDK skill. Use Agent-UI tokens only and logical CSS properties.
+Set `lang` and `dir` on `<html>`. Without `data-theme`, the page follows the system theme.
+
+## A small screen: `src/Today.tsx`
 
 ```tsx
-import { Button, Field, FieldLabel, Input } from "@tensquads/ui/react";
+import { ApprovalCard, Card, PageHeader, StatTile } from "@tensquads/ui/react";
+import type { ReactNode } from "react";
 
-export function ProfileForm() {
+const copy = {
+  en: { title: "Today", orders: "Orders", revenue: "Revenue", unit: "SAR", foot: "vs last week",
+    waiting: "Waiting for you", action: "Refund order 1042", reason: "The parcel arrived damaged." },
+  ar: { title: "اليوم", orders: "الطلبات", revenue: "الإيرادات", unit: "ر.س", foot: "عن الأسبوع الماضي",
+    waiting: "بانتظارك", action: "استرداد الطلب ١٠٤٢", reason: "وصل الطرد تالفًا." },
+};
+
+export function Today({ locale = "en", actions }: { locale?: "en" | "ar"; actions?: ReactNode }) {
+  const t = copy[locale];
+  const tag = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
+  const number = new Intl.NumberFormat(tag);
+  const change = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" });
   return (
-    <form>
-      <Field name="displayName">
-        <FieldLabel>Display name</FieldLabel>
-        <Input placeholder="Your name" />
-      </Field>
-      <Button type="submit">Save profile</Button>
-    </form>
+    <main style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--ts-space-4)",
+      maxInlineSize: "60rem", marginInline: "auto", padding: "var(--ts-space-6) var(--ts-space-4)" }}>
+      <PageHeader title={t.title} actions={actions} />
+      <div className="ts-stat-grid">
+        <StatTile label={t.orders} value={number.format(42)} foot={t.foot}
+          delta={{ text: change.format(0.08), tone: "positive" }} />
+        <StatTile label={t.revenue} value={number.format(1240)} unit={t.unit} />
+      </div>
+      <Card title={t.waiting}>
+        <ApprovalCard
+          locale={locale}
+          request={{
+            approvalId: "a1",
+            action: t.action,
+            content: t.reason,
+            contentHash: "h1",
+            rule: null,
+            limit: null,
+            amount: 12_000_000,
+            bot: "orders",
+            taskId: "task-1042",
+          }}
+          onDecision={() => {}}
+        />
+      </Card>
+    </main>
   );
 }
 ```
 
-## Squadmate
+Start each page like this: one `main` with these styles and one `PageHeader`. `amount` is in millionths of a US dollar. Pass `locale` to each component that takes it.
 
-`Squadmate` accepts an `agent` slug, an `AgentState`, a pixel `size`, and a `locale`:
+## Choose a component
 
-```tsx
-import { Squadmate } from "@tensquads/ui/squadmates";
+| Need | Use |
+| --- | --- |
+| Full page | `npx tensquads-ui add <template>` |
+| Page title, headline numbers | `PageHeader`, `StatTile` |
+| Records | `DataTable`; `RecordTable` to edit |
+| Trend, breakdown | `BarChart`; `Bars`, `Distribution` |
+| A decision for the owner | `ApprovalCard` |
+| Squad at work | `AgentRun`, `ActivityFeed`, `BuildStatus` |
+| Chat | `Chat`, `ChatReply` |
+| Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
+| App navigation | `Sidebar` |
 
-<Squadmate agent="petra" state="planning" locale="ar" size={64} />;
+## Commands
+
+```sh
+npx tensquads-ui list
+npx tensquads-ui add dashboard src/tensquads
+npx tensquads-ui docs ApprovalCard
 ```
 
-Add `animated` to let one squadmate act out its state (D33). Animate only the squadmate that is working or focused; leave squadmates in lists still. Motion stops under reduced motion. See `/foundations/mascots/motion`.
+`add` writes a working screen and prints how to use it. `docs` prints one component page.
 
-```tsx
-<Squadmate agent="petra" state="running" size={96} animated />;
-```
+## Five rules
 
-Role IDs such as `master` differ from character slugs such as `petra`. Convert with `AGENT_ROLE_TO_SLUG` or `AGENT_SLUG_TO_ROLE` from `@tensquads/ui/schemas`.
+1. Use library components and `--ts-*` tokens only. No other colour, font, radius or shadow.
+2. Use logical CSS properties (`margin-inline-start`, not `margin-left`).
+3. One solid button for each card, dialog or page header. Blue is only for links and focus.
+4. Give every control a visible label or an accessible name.
+5. Check English and Arabic, light and dark, at 1440 and 390 px. No horizontal scroll.
 
-## OpenUI in the browser
+## More
 
-Use `TensquadsRenderer` from `@tensquads/ui/openui` to render OpenUI Lang text:
+- Component pages: https://tensquads-ui-preview.moe-678.workers.dev/components/<Name>.md, list: https://tensquads-ui-preview.moe-678.workers.dev/llms.txt, data: https://tensquads-ui-preview.moe-678.workers.dev/components.json
+- Design guide: https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide.md
+- Setup, Next.js, Vite, OpenUI: https://tensquads-ui-preview.moe-678.workers.dev/get-started.md
+- Templates: https://tensquads-ui-preview.moe-678.workers.dev/templates.md
+- All text in one file: https://tensquads-ui-preview.moe-678.workers.dev/llms-full.txt
 
-```tsx
-import { TensquadsRenderer } from "@tensquads/ui/openui";
+<!-- start:end -->
 
-export function GeneratedPanel({ stream }: { stream: string | null }) {
-  return (
-    <TensquadsRenderer
-      stream={stream}
-      locale="ar"
-      onError={(errors) => {
-        if (errors.length > 0) console.error(errors);
-      }}
-    />
-  );
-}
-```
+## Before you build
 
-The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Definitions use Zod props schemas and React components. Pass the chat's active locale to the renderer; see the [renderer locale contract](../../../packages/ui/src/openui/TensquadsRenderer.md) for built-in copy and component overrides. OpenUI props must be serializable. Use React when a composition needs callbacks, arbitrary nodes, or client-side actions. `onError` also receives `[]` on a clean render or when errors clear, so check `errors.length > 0` before logging.
+- Read [DESIGN.md](https://github.com/moeghashim/tensquads-ui/blob/main/DESIGN.md) (also `/foundations/guide.md` on the site). The components alone do not make a tensquads screen. Pick the closest page layout, build it, then compare it with its reference screen. Cards are `--ts-surface` on the `--ts-canvas` ground with a subtle line and a small shadow (PLAN.md D51).
+- Read the installed [`ui-sdk` skill](../ui-sdk/SKILL.md) for behaviors, composition and accessibility. This skill does not replace it.
+- Read the page of each component before you use it: `npx tensquads-ui docs <Name>`. For a version that you did not install, read the page in that commit.
 
-OpenUI Lang calls take positional arguments in the exact order of the component's signature in its `X.md` doc. Optional trailing arguments (marked with `?`) may be omitted. Pass `null` to skip a non-nullable optional argument before a later argument; if it has a default, `null` applies that default. For a nullable argument, `null` is a value with the meaning given in the component doc. For example, CompetitorMap uses `null` to hide its radius or clear its selection. Check the component doc before passing `null`.
+## Install notes
 
-See the [OpenUI client guide](../../../README.md#openui-client) for root selection, statement order, and a multi-component program.
+If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add `@tensquads/ui` to `onlyBuiltDependencies` in `pnpm-workspace.yaml`. React and React DOM are peer dependencies (19.2 or newer within 19.x). The App Router needs Next.js 16 or newer. `fonts.css` self-hosts IBM Plex Sans, IBM Plex Sans Arabic and JetBrains Mono. See the [touch-screen typography rule](../../../DESIGN.md#type).
 
-In development, `@openuidev/react-lang` mounts an OpenUI "Inspect" button on its own. It is a dev tool, not part of your screen. To hide it, add `[data-openui-devtools-root] { display: none; }` to the app's global stylesheet. See [TensquadsRenderer](../../../packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
+## Compose components
+
+- Keep UI SDK behavior and props: `render`, `value`, `onValueChange(value, details)` and state callbacks.
+- Render `MenuTrigger` and `SelectTrigger` directly. A `Button` passed through `render` registers a second agent control. `MenuTrigger` takes `variant` only.
+- Import icons from `@tensquads/ui/icons`. Do not draw new icons (PLAN.md D54).
+- For a behavior that UI SDK has, wrap its component. Never import `internal/*`. Otherwise build on `@ui-sdk/core`.
+- Animate only the `Squadmate` that works or has focus (D33). Role IDs differ from character slugs: convert with `AGENT_ROLE_TO_SLUG` from `@tensquads/ui/schemas`.
 
 ## Templates
 
-Copyable page templates live under `templates/`. They are examples, not package exports.
-
-- Import library parts from `@tensquads/ui/react`, even where the library only re-exports a UI SDK part (for example `Select` and its parts).
-- Import icons from `@tensquads/ui/icons`. Do not draw new icons. New glyphs come from a design-system change (PLAN.md D54). Where an approved comp uses a glyph the set does not have, the template keeps that glyph as a local `aria-hidden` SVG with `currentColor` and lists it in its README.
-- The one direct UI SDK import in template code is `@ui-sdk/react/agent` (`createAgent`, `registerTools`) for agent tools.
-- When copying a template, also copy any sibling template folder it imports (for example, `templates/products/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` next to it and import both `products.css` and `app-shell.css`). `templates/list-detail/` and `templates/team-board/` also need `templates/app-shell/`, and `templates/workflows/` needs `templates/workflow-builder/`.
-- Images in `templates/onboarding/data/menus.ts` use `makePhoto`, which accepts either a Vite URL string or a Next.js static image object (`{ src: string }`), so the onboarding template works in both Vite and Next.js without edits.
+`npx tensquads-ui add <template>` copies a screen and the sibling folders that it imports. The one direct UI SDK import in template code is `@ui-sdk/react/agent` for agent tools.
 
 ## Next.js App Router
 
-Follow [Next.js App Router in README.md](../../../README.md#nextjs-app-router) for the complete setup:
+Follow [Next.js App Router](../../../README.md#nextjs-app-router): import the five stylesheets in `app/globals.css`, run `npx tensquads-ui copy-portraits public/squadmates/portraits`, wrap the body in `SquadmatePortraits`, and keep the [client and server-safe imports](../../../README.md#nextjs-app-router) apart.
 
-- Install from a pinned commit (Node 20.20+ works for consumer apps) and import `layer.css` first, then `fonts.css`, `tokens.css`, `styles.css`, and `base.css` in `app/globals.css`.
-- Copy portraits with `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the body in `<SquadmatePortraits baseUrl="/squadmates/portraits">` in a server `app/layout.tsx` with `lang` and `dir` on `<html>`. `themeInitScript` sets `data-theme` from the stored choice or the system preference. For a fixed theme, set `data-theme="light"` or `data-theme="dark"` on `<html>` and omit `themeInitScript` and `ThemeToggle`.
-- Follow [Client vs. server-safe imports](../../../README.md#nextjs-app-router) for client boundaries and the server-safe export inventory.
-- In `app/api/chat/route.ts`, import from `@tensquads/ui/openui/server` and `@tensquads/ui/openui/server/anthropic`.
+## OpenUI
 
-## OpenUI on the server
-
-Import backend helpers from `@tensquads/ui/openui/server`. That entry does not import React components or create React context, so it runs in Workers and Next.js App Router route handlers. Validate the request, pass the returned `locale` to `buildSystemPrompt` (`useChat` posts `{ locale, turns }`), then stream the provider response:
-
-```ts
-import {
-  buildSystemPrompt,
-  OpenUIServerError,
-  readOpenUIRequest,
-  streamOpenUIResponse,
-} from "@tensquads/ui/openui/server";
-import { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";
-
-export async function handleOpenUI(request: Request, apiKey: string): Promise<Response> {
-  try {
-    const { turns, locale } = await readOpenUIRequest(request);
-    if (turns.length === 0 || turns.at(-1)?.role !== "user") {
-      return new Response("A user turn is required.", { status: 400 });
-    }
-    const system = buildSystemPrompt({
-      locale,
-      mode: "chat",
-      persona: "You are Petra, the lead squadmate for an online store.",
-      extra: "Use StatTile and BarChart for sales metrics, and ApprovalCard when a decision is needed.",
-    });
-    const provider = createAnthropicProvider(apiKey, "claude-haiku-5-5", { maxTokens: 2048 });
-    return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
-  } catch (error) {
-    if (error instanceof OpenUIServerError) {
-      return Response.json({ error: error.code }, { status: error.status });
-    }
-    throw error;
-  }
-}
-```
-
-Apps using the Anthropic provider install `@anthropic-ai/sdk` themselves at the tested version `1.10.0`.
-
-See [OpenUI server](../../../README.md#openui-server) for all `buildSystemPrompt` options (`library`, `locale`, `persona`, `extra`, `mode`), steering toward named components via `extra`, accepted turn formats, action conversion, and request caps. Handle `OpenUIServerError` to return its typed code and status. `streamOpenUIResponse` returns a plain text `Response` and closes the provider when the client cancels. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, defaults `model` to `"claude-haiku-5-5"`, and defaults `options.maxTokens` to `1024`. Keep credentials on the server.
-
-To use another model provider or a test double, implement `OpenUIStreamProvider`. [Custom providers in README.md](../../../README.md#custom-providers-openuistreamprovider) owns its input, output, cancellation, and error contracts. A scripted test double can use this implementation:
+- Browser: `TensquadsRenderer` from `@tensquads/ui/openui` renders OpenUI Lang. Pass the chat locale ([renderer](../../../packages/ui/src/openui/TensquadsRenderer.md)). `onError` also gets `[]`, so check `errors.length > 0`. Calls take positional arguments in the order of the signature on the component page or in `/components.json`. Pass `null` to skip a non-nullable optional argument.
+- Server: `readOpenUIRequest`, `buildSystemPrompt({ locale, mode: "chat" })` and `streamOpenUIResponse` from `@tensquads/ui/openui/server`, with `createAnthropicProvider` from `@tensquads/ui/openui/server/anthropic`. Install `@anthropic-ai/sdk@1.10.0` yourself. Keep keys on the server. See [OpenUI server](../../../README.md#openui-server).
+- Another provider implements `OpenUIStreamProvider` ([Custom providers](../../../README.md#custom-providers-openuistreamprovider)). A test double:
 
 ```ts
 import type { OpenUIRequestTurn, OpenUIStreamProvider } from "@tensquads/ui/openui/server";
@@ -224,33 +184,10 @@ export function createScriptedProvider(chunks: readonly string[]): OpenUIStreamP
 }
 ```
 
-See [Custom providers in README.md](../../../README.md#custom-providers-openuistreamprovider) for a `fetch`-backed provider example.
-
-For Arabic output, `useChat` sends `locale: "ar"` and `readOpenUIRequest` returns it for `buildSystemPrompt`; pass `locale="ar"` to the renderer and send Arabic user content. See [ChatReply](../../../packages/ui/src/react/ChatReply/ChatReply.md) for rendering chat replies.
-
 ## Agent-ready screens
 
-Follow [Agent-ready screens in README.md](../../../README.md#agent-ready-screens) for the exact direct dependency version, how to find it after an upgrade, the client-only bridge, and WebMCP registration.
+Follow [Agent-ready screens](../../../README.md#agent-ready-screens) for the dependency version, the client-only bridge, WebMCP and the approval policy. Use a host-owned approval dialog, not a prompt inside `allow`. Examples: [dashboard](../../../templates/dashboard/agent.ts), [workflow builder](../../../templates/workflow-builder/agent.ts).
 
-Worked examples in this repository:
+## Add a component to this repository
 
-- [templates/dashboard/agent.ts](../../../templates/dashboard/agent.ts): `createAgent`, `registerTools`, and `useDashboardAgentTools` with `allow: (step) => !step.confirm`.
-- [templates/workflow-builder/agent.ts](../../../templates/workflow-builder/agent.ts): `createAgent`, `registerTools`, and a host confirm handler (`setBuilderAgentConfirmHandler`) for scripted deletes.
-
-That section owns the host approval policy, the actions that need a person, and the snapshot naming rule for custom primitives. Use its refusal-only setup and a host-owned approval dialog; the upstream `ui-sdk` skill's default prompts inside `allow`. Follow the linked component references for each action's confirmation contract.
-
-## Add a component
-
-Follow PLAN.md §7, §8, §12, [Add an OpenUI component](../../../README.md#add-an-openui-component), and the D20 screenshot policy:
-
-1. Add `X.tsx`, `X.test.tsx`, and `X.md` under `packages/ui/src/react/<Name>/`.
-2. For an OpenUI component, also add:
-   - `X.openui.schema.ts` — server-safe spec exporting `<Name>OpenUISpec` (`name`, `description`, `props`) using `zod` only (no React, no `"use client"`).
-   - `X.openui.ts` — starts with `"use client";`, spreads `<Name>OpenUISpec`, adds `component`, and calls `registerComponent`.
-   - English and Arabic fixture files (`X.fixture.en.txt` and `X.fixture.ar.txt`).
-   - An import and entry in `packages/ui/src/openui/server/registry.ts` and a side-effect import in `packages/ui/src/openui/registry.ts`.
-   If the component has no OpenUI definition, explain why in `X.md`.
-3. Test keyboard and focus behavior, all documented states, and the OpenUI round trip in both locales.
-4. Add preview coverage for English/LTR and Arabic/RTL in light and dark themes. Check mobile overflow and accessibility.
-5. Use Agent-UI tokens only. Keep screenshots as CI artifacts for review; do not add pixel comparisons or committed baselines.
-6. Regenerate `llms.txt` and the README component table with `pnpm run docs`, then run `pnpm run verify`.
+Follow PLAN.md §7, §8 and §12 and [Add an OpenUI component](../../../README.md#add-an-openui-component). The page `X.md` needs a complete first `tsx` example and `## Props` tables. Then run `pnpm run docs` and `pnpm run verify`.

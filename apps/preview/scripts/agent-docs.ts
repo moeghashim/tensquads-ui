@@ -13,7 +13,7 @@ export function agentDocs(): Plugin {
 		},
 		load(id) {
 			if (id !== `\0${moduleId}`) return;
-			const { files, routePatterns } = buildMarkdown();
+			const { files, routePatterns, htmlPaths } = buildMarkdown();
 			if (this.environment.mode === "build") {
 				const tree = readFileSync(routeTree, "utf8");
 				const routes = /export interface FileRoutesByFullPath \{\n([^}]+)\}/.exec(tree);
@@ -23,7 +23,7 @@ export function agentDocs(): Plugin {
 				}
 				if (paths.size) throw new Error(`Missing Markdown twins for: ${Array.from(paths).join(", ")}`);
 			}
-			return `export default ${JSON.stringify(files)};`;
+			return `export const htmlPaths = ${JSON.stringify(htmlPaths)}; export default ${JSON.stringify(files)};`;
 		},
 	};
 }

@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { documentationIndex } from "../scripts/documentation-index.mjs";
 import { filterRoutes, isAnyRouteSelected, isRoutePrefixSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { expectSharedInlineEdges, openPreview } from "./helpers/preview";
 
@@ -7,11 +7,8 @@ const widths = [1440, 1024, 390] as const;
 
 const state = { locale: "en", direction: "ltr", theme: "light" } as const;
 
-// Use the published index as the route inventory; each page gets its own timeout.
-const index = readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
-const paths = Array.from(index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm), ([, url]) => new URL(url))
-	.filter((url) => url.origin === "https://tensquads-ui-preview.moe-678.workers.dev")
-	.map(({ pathname }) => (pathname === "/index.md" ? "/" : pathname.slice(0, -3)));
+// Use the documentation index as the route inventory; each page gets its own timeout.
+const paths = documentationIndex().sections.flatMap(({ entries }) => entries.flatMap(({ route }) => route ?? []));
 
 for (const path of filterRoutes([...new Set(paths)], (path) => path)) {
 	test(`${path} uses the shared inline edges in ltr`, async ({ page }) => {

@@ -2,36 +2,76 @@
 
 `SearchActivity` shows a web search that the host reports: what is searched, which sources are read, and what was found. It draws the search line (search icon, query, source count), a field with a centre hub and up to eight source pills, a status line with a live dot, and a findings row. The host sends every change as a prop. The component starts no timer. It is built on a `@ui-sdk/core` primitive. It is the Market scene of the build status panel (PLAN.md D70).
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `state` | `"searching" \| "done"` | Required. `searching` while the search runs. `done` stops every loop and turns the live dot to the success colour. |
-| `sources` | `readonly SearchActivitySource[]` | Required. Each source has `id`, `label` and `state` (`"queued" \| "reading" \| "done"`). The first eight are drawn in the field. All of them are in the source list for assistive technology. |
-| `query` | `string` | The search that runs now. A new value types in and sends one ring out from the hub. |
-| `sourceCount` | `number` | Sources read so far, shown with the rolling digits of `RollingNumber`. Defaults to the number of sources in `done`. |
-| `status` | `string` | One status sentence, for example `"Reading · Reviews"`. Defaults to the state word (`Searching` or `Search done`). |
-| `findings` | `readonly SearchActivityFinding[]` | Findings so far, one chip each (`{ id, label }`). |
-| `locale` | `"en" \| "ar"` | Locale for the built-in words, the plural forms and the digits (`en-US` or `ar-EG-u-nu-arab`). Defaults to `"en"`. |
-| `labels` | `Partial<SearchActivityLabels>` | Replaces built-in words. See [Labels](#labels). |
-
-Standard `div` props, such as `className`, `id` and `aria-label`, go to the root. Keep each `id` stable. IDs must be unique within the source list and within the findings list.
-
 ```tsx
 import { SearchActivity } from "@tensquads/ui/react";
 
-<SearchActivity
-	state="searching"
-	query="café reviews, weekday peaks"
-	sources={[
-		{ id: "maps", label: "Maps", state: "done" },
-		{ id: "menus", label: "Menus", state: "done" },
-		{ id: "reviews", label: "Reviews", state: "reading" },
-		{ id: "social", label: "Social", state: "queued" },
-	]}
-	sourceCount={9}
-	status="Reading · Reviews"
-	findings={[{ id: "cafes", label: "9 cafés" }]}
-/>;
+export function ReviewSearch() {
+	return (
+		<SearchActivity
+			state="searching"
+			query="café reviews, weekday peaks"
+			sources={[
+				{ id: "maps", label: "Maps", state: "done" },
+				{ id: "menus", label: "Menus", state: "done" },
+				{ id: "reviews", label: "Reviews", state: "reading" },
+				{ id: "social", label: "Social", state: "queued" },
+			]}
+			sourceCount={9}
+			status="Reading · Reviews"
+			findings={[{ id: "cafes", label: "9 cafés" }]}
+		/>
+	);
+}
 ```
+
+Standard `div` props, such as `className`, `id` and `aria-label`, go to the root. Keep each `id` stable. IDs must be unique within the source list and within the findings list.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `state` | `"searching" \| "done"` | Yes | — | `"searching"` while the search runs; `"done"` stops every loop. |
+| `sources` | `readonly SearchActivitySource[]` | Yes | — | Sources. The first eight are drawn; all are listed for assistive technology. |
+| `query` | `string` | No | — | Current search. A new value types in and sends one ring from the hub. |
+| `sourceCount` | `number` | No | — | Sources read so far. Default is the number of `done` sources. |
+| `status` | `string` | No | — | Status sentence. Default is the state word. |
+| `findings` | `readonly SearchActivityFinding[]` | No | `[]` | Findings, one chip each. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Built-in words, plurals and digits. |
+| `labels` | `Partial<SearchActivityLabels>` | No | — | Replaces built-in words. See [Labels](#labels). |
+
+Native `div` props (except `children`) go to the root. Keep each `id` stable and unique within its list.
+
+### SearchActivitySource
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique id. |
+| `label` | `string` | Yes | Source name. |
+| `state` | `"queued" \| "reading" \| "done"` | Yes | `"queued" \| "reading" \| "done"`. |
+
+### SearchActivityFinding
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique id. |
+| `label` | `string` | Yes | Finding text. |
+
+### SearchActivityLabels
+
+Pass any subset. The default texts are under [Labels](#labels).
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `sourceCount` | `(count: string, n: number) => string` | Yes | Source count phrase. |
+| `query` | `string` | Yes | Prefix of the query. |
+| `sourceList` | `string` | Yes | Name of the source list. |
+| `findings` | `string` | Yes | Findings heading. |
+| `queued` | `string` | Yes | Queued state word. |
+| `reading` | `string` | Yes | Reading state word. |
+| `sourceDone` | `string` | Yes | Done state word. |
+| `searching` | `string` | Yes | Searching status. |
+| `done` | `string` | Yes | Done status. |
+| `found` | `(label: string) => string` | Yes | Announcement of a new finding. |
 
 ## When to use
 

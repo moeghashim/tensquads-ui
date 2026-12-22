@@ -5,7 +5,7 @@ const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" }
 
 test("Tooltip placement, focus and descriptions in LTR", async ({ page }) => {
 	await openPreview(page, enLight, "/components/Tooltip");
-	await expect(page.getByRole("heading", { name: "Tooltip" })).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Tooltip", level: 1 })).toBeVisible();
 	const preview = page.getByRole("region", {
 		name: "Tooltip placements",
 	});

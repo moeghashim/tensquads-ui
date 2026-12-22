@@ -54,6 +54,38 @@ test("getting started covers agent setup", async ({ page }) => {
 	await expect(tocDisclosure.getByRole("link", { name: "Install the agent skills" })).toBeVisible();
 });
 
+test("getting started opens with the agent prompt for a new app", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await openPreview(page, enLight, "/get-started");
+	const handoff = page.getByRole("region", { name: "Give it to your agent" });
+	const prompt = handoff.locator("code");
+	await expect(prompt).toContainText("/start.md");
+	await expect(prompt).toContainText("npx tensquads-ui add dashboard");
+	await handoff.getByRole("button", { name: "Copy prompt" }).click();
+	await expect(handoff.getByRole("status")).toHaveText("Copied");
+	const copied = await page.evaluate(() => navigator.clipboard.readText());
+	expect(copied).toBe(await prompt.textContent());
+	const twin = await page.request.get("/get-started.md");
+	expect(await twin.text()).toContain(copied);
+	await page.evaluate(() => navigator.clipboard.writeText("before rail copy"));
+	await page.locator(".sl-rail").getByRole("button", { name: "Copy prompt" }).click();
+	await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(copied);
+});
+
+test("the Arabic prompt gives text and commands their own direction", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/get-started");
+	const handoff = page.getByRole("region", { name: "سلّم المهمة لوكيلك" });
+	const lines = handoff.locator("[data-line]");
+	await expect(lines.first()).toHaveCSS("direction", "rtl");
+	for (const command of await lines.filter({ hasText: /^(?:npm|npx|cd) / }).all()) {
+		await expect(command).toHaveCSS("direction", "ltr");
+	}
+	await handoff.getByRole("button", { name: "نسخ التوجيه" }).click();
+	await expect(handoff.getByRole("status")).toHaveText("تم النسخ");
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await handoff.locator("code").textContent());
+});
+
 test("getting started code blocks copy their content", async ({ page }) => {
 	await openPreview(page, enLight, "/get-started");
 	await page.evaluate(() => {

@@ -6,38 +6,62 @@ Import `FileInput`, `FileInputDropzone`, `FileInputTrigger`, `FileInputList`, `F
 
 ```tsx
 import {
-  Field,
-  FieldLabel,
-  FileInput,
-  FileInputDropzone,
-  FileInputItem,
-  FileInputItemRemove,
-  FileInputList,
-  FileInputTrigger,
-  formatFileSize,
+	Field,
+	FieldLabel,
+	FileInput,
+	FileInputDropzone,
+	FileInputItem,
+	FileInputItemRemove,
+	FileInputList,
+	FileInputTrigger,
+	formatFileSize,
 } from "@tensquads/ui/react";
 
-<Field name="logo">
-  <FieldLabel>Invoice header logo</FieldLabel>
-  <FileInput accept={["image/png", "image/svg+xml"]}>
-    <FileInputDropzone>
-      <p className="ts-file-input__title">Drop PNG or SVG here, or browse</p>
-      <FileInputTrigger>Choose file</FileInputTrigger>
-    </FileInputDropzone>
-    <FileInputList aria-label="Attached files">
-      <FileInputItem>
-        {({ file }) => (
-          <>
-            <span className="ts-file-input__file-name">{file.name}</span>
-            <span className="ts-file-input__file-size">{formatFileSize(file.size)}</span>
-            <FileInputItemRemove />
-          </>
-        )}
-      </FileInputItem>
-    </FileInputList>
-  </FileInput>
-</Field>;
+export function LogoUpload() {
+	return (
+		<Field name="logo">
+			<FieldLabel>Invoice header logo</FieldLabel>
+			<FileInput accept={["image/png", "image/svg+xml"]} onValueChange={(files) => console.log(files.length)}>
+				<FileInputDropzone>
+					<p className="ts-file-input__title">Drop PNG or SVG here, or browse</p>
+					<FileInputTrigger>Choose file</FileInputTrigger>
+				</FileInputDropzone>
+				<FileInputList aria-label="Attached files">
+					<FileInputItem>
+						{({ file }) => (
+							<>
+								<span className="ts-file-input__file-name">{file.name}</span>
+								<span className="ts-file-input__file-size">{formatFileSize(file.size)}</span>
+								<FileInputItemRemove />
+							</>
+						)}
+					</FileInputItem>
+				</FileInputList>
+			</FileInput>
+		</Field>
+	);
+}
 ```
+
+## Props
+
+### FileInput
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `File[]` | No | — | Files (controlled). |
+| `defaultValue` | `File[]` | No | — | Files at first render. |
+| `onValueChange` | `(value: File[], details: FileInputValueChangeDetails) => void` | No | — | Called when the files change. |
+| `onReject` | `(rejected: FileRejection[], details: CommitDetails<FileInputValueChangeReason>) => void` | No | — | Called for refused files. |
+| `accept` | `string \| readonly string[]` | No | — | MIME types or extensions. |
+| `multiple` | `boolean` | No | `false` | Allows several files. |
+| `maxFiles` | `number` | No | — | Maximum number of files. |
+| `maxSize` | `number` | No | — | Maximum file size in bytes. |
+| `disabled` | `boolean` | No | `false` | Disables the input. |
+
+The root also forwards other UI SDK FileInput props, such as `name`, `required` and `validate`.
+
+The parts need no props. Other props of each part (`className`, `style`, `render`, `children` and native HTML props) are forwarded to UI SDK and the DOM element.
 
 ## Motion
 

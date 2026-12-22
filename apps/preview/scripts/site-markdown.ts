@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { documentationIndex, indexLink } from "../../../scripts/documentation-index.mjs";
+import { documentationIndex, site as origin } from "../../../scripts/documentation-index.mjs";
 import tokens from "../../../design/tokens.json";
 import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate/Squadmate";
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
@@ -31,9 +31,12 @@ import {
 	skillInstallExample,
 	styleExample,
 	uiSdkVersion,
+	viteRecipeCopy,
+	viteRuntimeExample,
 	workerExample,
 } from "../src/get-started-examples";
-import { taskDescription, taskJumps, taskParams, taskText } from "../src/task-index";
+import { agentPrompt, handoffCopy } from "../src/agent-prompt";
+import { taskJumps, taskParams, taskText } from "../src/task-index";
 import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
 import { markdownPath } from "../src/markdown-path";
 import { getMascotHeroCopy } from "../src/mascot-hero-copy";
@@ -57,6 +60,8 @@ import {
 	parseTemplateReadmeFiles,
 } from "../src/template-readme";
 import { foundationMarkdown, mascotMotionMarkdown, mascotStates } from "./foundation-markdown";
+import { componentsJson } from "./components-json";
+import { llmsIndex, startText } from "./llms-index";
 import { blocks, code, fence, heading, item, link } from "./markdown-format";
 
 function jumpSection(area: "components" | "templates", locale: Locale) {
@@ -70,7 +75,6 @@ function jumpSection(area: "components" | "templates", locale: Locale) {
 }
 
 const repo = new URL("../../../", import.meta.url);
-const origin = "https://tensquads-ui-preview.moe-678.workers.dev";
 const sourceUrl = "https://github.com/moeghashim/tensquads-ui/blob/main";
 const dashboardData = { en: enDashboard, ar: arDashboard };
 
@@ -397,6 +401,9 @@ function routePages(locale: Locale, commit: string): RoutePages {
 				gettingStarted.intro,
 				blocks(
 					gettingStarted.prerequisites,
+					heading(2, handoffCopy[locale].title),
+					handoffCopy[locale].lead,
+					fence("text", agentPrompt({ kind: "app" }, locale, installExample)),
 					heading(2, gettingStarted.newApp),
 					gettingStarted.newLead,
 					fence("sh", createExample),
@@ -438,6 +445,9 @@ function routePages(locale: Locale, commit: string): RoutePages {
 					fence("tsx", reactExample),
 					`**${gettingStarted.newApp}** — ${gettingStarted.runLabel}`,
 					fence("sh", runExample),
+					heading(2, viteRecipeCopy[locale].title),
+					viteRecipeCopy[locale].lead,
+					fence("tsx", viteRuntimeExample),
 					heading(2, gettingStarted.openuiClientTitle),
 					gettingStarted.openuiClientLead,
 					fence("tsx", openuiClientExample),
@@ -629,6 +639,11 @@ const groups: PageGroup[] = [
 	},
 ];
 
+function sitemap(paths: string[]) {
+	const urls = paths.map((path) => `\t<url><loc>${origin}${path}</loc></url>`);
+	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+}
+
 export function buildMarkdown(commit = buildCommit) {
 	const index = documentationIndex();
 	const routes = { en: routePages("en", commit), ar: routePages("ar", commit) };
@@ -649,18 +664,14 @@ export function buildMarkdown(commit = buildCommit) {
 			}
 		}
 	}
-	files["/llms.txt"] = `${blocks(
-		heading(1, "tensquads design system"),
-		`> ${siteCopy.en.designSystem.lead}`,
-		...index.sections.map(({ title, entries }) =>
-			blocks(
-				heading(2, title),
-				entries.map((entry) => item(entry.title, indexLink(entry, origin, true), taskDescription(entry))).join("\n"),
-			),
-		),
-	)}\n`;
+	files["/llms.txt"] = llmsIndex(commit);
+	const start = `${startText(commit)}\n`;
+	for (const path of ["/start.md", "/AGENTS.md", "/agents.md", "/skill.md"]) files[path] = start;
+	files["/components.json"] = componentsJson();
+	const htmlPaths = pages.map(({ path }) => path.replace(/\/$/, "") || "/");
+	files["/sitemap.xml"] = sitemap(htmlPaths);
 	const order = index.sections.flatMap(({ entries }) => entries.map(({ route }) => route));
 	pages.sort((left, right) => order.indexOf(left.path) - order.indexOf(right.path));
 	files["/llms-full.txt"] = `${pages.map(({ body }) => body).join("\n\n---\n\n")}\n`;
-	return { files, routePatterns };
+	return { files, routePatterns, htmlPaths };
 }

@@ -7,13 +7,44 @@ Use `defaultChecked` or controlled `checked` with `onCheckedChange(checked, deta
 ```tsx
 import { Checkbox, CheckboxIndicator } from "@tensquads/ui/react";
 
-<label className="ts-checkbox-field">
-  <Checkbox defaultChecked>
-    <CheckboxIndicator />
-  </Checkbox>
-  <span>Auto-assign to Pisa</span>
-</label>;
+export function AutoAssign() {
+	return (
+		<label className="ts-checkbox-field">
+			<Checkbox defaultChecked onCheckedChange={(checked) => console.log(checked)}>
+				<CheckboxIndicator />
+			</Checkbox>
+			<span>Auto-assign to Pisa</span>
+		</label>
+	);
+}
 ```
+
+## Props
+
+### Checkbox
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `checked` | `boolean \| "indeterminate"` | No | — | State (controlled). |
+| `defaultChecked` | `boolean \| "indeterminate"` | No | `false` | State at first render. |
+| `onCheckedChange` | `(checked: boolean \| "indeterminate", details: ChangeDetails<CheckboxCheckedChangeReason>) => void` | No | — | Called when the state changes. |
+| `disabled` | `boolean` | No | `false` | Disables the box. |
+| `value` | `string` | No | — | Value in a group and in form data. |
+| `parent` | `boolean` | No | `false` | Makes this box select all of a group. |
+
+The box also takes UI SDK `readOnly`, `required`, `name` and `form`.
+
+### CheckboxGroup
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string[]` | No | — | Checked values (controlled). |
+| `defaultValue` | `string[]` | No | — | Checked values at first render. |
+| `onValueChange` | `(value: string[], details: ChangeDetails<CheckboxGroupValueChangeReason>) => void` | No | — | Called when the checked values change. |
+| `allValues` | `string[]` | No | — | All values, for a `parent` box. |
+| `disabled` | `boolean` | No | `false` | Disables every box. |
+
+`CheckboxIndicator` needs no props. Other props of each part (`className`, `style`, `render`, `children` and native HTML props) are forwarded to UI SDK and the DOM element.
 
 ## Motion
 

@@ -307,11 +307,6 @@ export function taskText(route: string) {
 	return [...new Set(phrases)].join(" • ");
 }
 
-export function taskDescription(entry: { route: string | null; description: string }) {
-	const tasks = entry.route && taskText(entry.route);
-	return tasks ? `${entry.description} Tasks: ${tasks}.` : entry.description;
-}
-
 export function taskPhrase(task: GalleryTask, locale: Locale) {
 	const phrase = task.phrases[locale][0];
 	return locale === "en" ? phrase.charAt(0).toUpperCase() + phrase.slice(1) : phrase;
