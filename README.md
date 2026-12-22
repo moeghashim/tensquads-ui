@@ -177,8 +177,8 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 
 ## Requirements
 
-- **Consumer apps:** Node 20.20 or newer (tested on Node 20.20.2 with Next.js 16.5.1), plus React and React DOM peer dependencies at version 19.2 or newer within 19.x. For the App Router, use Next.js 16 or newer. When installing on Node 20–24, `npm` prints an informational `EBADENGINE` warning because the root `package.json` declares `engines.node: "26.x"` for repository development.
-- **Working on this repository:** Node 26 (`26.13.1`) and pnpm 10 (`10.34.9`), pinned in `mise.toml` and `packageManager`. Install [mise](https://mise.jdx.dev/), then run `mise trust` and `mise install` in the repository root. Run pnpm commands with `mise exec -- pnpm …`.
+- **Consumer apps:** Node 20.20 or newer (tested on Node 20.20.2 with Next.js 16.5.1), plus React and React DOM peer dependencies at version 19.2 or newer within 19.x. For the App Router, use Next.js 16 or newer. The package declares `engines.node: ">=20.20"`.
+- **Working on this repository:** Node 26 (`26.13.1`) and pnpm 10 (`10.34.9`), pinned in `mise.toml`, `packageManager` and `devEngines` (which only warns). Install [mise](https://mise.jdx.dev/), then run `mise trust` and `mise install` in the repository root. Run pnpm commands with `mise exec -- pnpm …`.
 
 ## Install
 
@@ -223,6 +223,8 @@ Set the document language and direction on `<html>`. Choose `data-theme="light"`
 ```html
 <html lang="ar" dir="rtl" data-theme="dark">
 ```
+
+**Portraits:** Vite and webpack need no step for squadmate portraits. In Next.js, run `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the children of your root layout in `<SquadmatePortraits baseUrl="/squadmates/portraits">` from `@tensquads/ui/squadmates`.
 
 The font stylesheet bundles IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. All three use the SIL Open Font License 1.1. See [font details](packages/ui/src/fonts/README.md).
 

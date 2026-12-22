@@ -46,18 +46,14 @@ The gallery renders `WorkflowBuilder` inside its shared site header (`64px` tall
 - Optional `commandPalette` to render the builder's commands with a host palette that accepts the same props as `CommandPalette`; the gallery uses it to add site search under the builder commands.
 
 ```tsx
-import { WorkflowBuilder } from "./WorkflowBuilder";
 import { demoWorkflow } from "./demo-workflows";
+import { WorkflowBuilder } from "./WorkflowBuilder";
 
-export function BuilderPage() {
+export default function Page() {
 	return (
-		<WorkflowBuilder
-			workflow={demoWorkflow("support", "en")}
-			locale="en"
-			dir="ltr"
-			theme="light"
-			workflowsHref="/workflows"
-		/>
+		<div style={{ blockSize: "100dvh", minBlockSize: "38rem", display: "flex", flexDirection: "column" }}>
+			<WorkflowBuilder workflow={demoWorkflow("support", "en")} locale="en" dir="ltr" theme="light" />
+		</div>
 	);
 }
 ```

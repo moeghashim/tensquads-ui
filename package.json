@@ -6,11 +6,22 @@
 	"type": "module",
 	"files": [
 		"packages/ui/dist/**",
+		"llms.txt",
+		"templates/**",
+		"!templates/**/*.test.*",
+		"packages/ui/src/react/*/*.md",
+		"packages/ui/src/icons/Icon.md",
 		"THIRD_PARTY_NOTICES.md"
 	],
 	"engines": {
-		"node": "26.x",
-		"pnpm": "10.x"
+		"node": ">=20.20"
+	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "26.x",
+			"onFail": "warn"
+		}
 	},
 	"packageManager": "pnpm@10.34.9",
 	"bin": {

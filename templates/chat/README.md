@@ -22,6 +22,31 @@ Copy `templates/chat/` into your app. For a complete workspace page inside `AppS
 
 Omit `../app-shell/app-shell.css` if you mount `ChatPage` inside your own shell.
 
+The page:
+
+```tsx
+import { ChatPage } from "./ChatPage";
+
+export default function Page() {
+	return <ChatPage locale="en" />;
+}
+```
+
+With the side navigation, run `npx tensquads-ui add app-shell` for its files and style line, then use this page:
+
+```tsx
+import { AppShell } from "../app-shell/AppShell";
+import { ChatPage } from "./ChatPage";
+
+export default function Page() {
+	return (
+		<AppShell locale="en" current="chat">
+			<ChatPage locale="en" />
+		</AppShell>
+	);
+}
+```
+
 ## Data
 
 Sample conversation turns, inline OpenUI form markup, suggestions and squad hand-offs live in `templates/chat/ChatPage.tsx` (`defaults`). Pass `ChatPageProps` to customize:

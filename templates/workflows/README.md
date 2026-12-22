@@ -23,7 +23,6 @@ Import the library stylesheets in order, then your host shell stylesheet (such a
 @import "@tensquads/ui/tokens.css";
 @import "@tensquads/ui/styles.css";
 @import "@tensquads/ui/base.css";
-@import "./site-layout.css"; /* or your host shell stylesheet */
 @import "./workflows.css";
 ```
 
@@ -32,8 +31,8 @@ The gallery wraps `Workflows` in `DocsLayout` with `DocsPageHeader` and `Sibling
 ```tsx
 import { Workflows } from "./Workflows";
 
-export function WorkflowsPage() {
-	return <Workflows locale="en" getHref={(id) => `/nodes/${id}`} />;
+export default function Page() {
+	return <Workflows locale="en" />;
 }
 ```
 

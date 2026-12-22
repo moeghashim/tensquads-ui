@@ -1,16 +1,31 @@
 // @vitest-environment node
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import { copyPortraits, runCli, suggestBaseUrl } from "./tensquads-ui.mjs";
+import { closestName, copyPortraits, runCli, suggestBaseUrl } from "./tensquads-ui.mjs";
 
+const root = fileURLToPath(new URL("../../../../", import.meta.url));
+const templateNames = readdirSync(join(root, "templates"), { withFileTypes: true })
+	.filter((entry) => entry.isDirectory())
+	.map((entry) => entry.name)
+	.sort();
+const toPosix = (path: string) => path.split(sep).join("/");
 const tempDirs: string[] = [];
 
 async function makeTempDir() {
 	const dir = await mkdtemp(join(tmpdir(), "tensquads-ui-cli-"));
 	tempDirs.push(dir);
 	return dir;
+}
+
+async function run(argv: string[], cwd = tmpdir()) {
+	const out: string[] = [];
+	const err: string[] = [];
+	const code = await runCli(argv, { cwd, stdout: (line) => out.push(line), stderr: (line) => err.push(line) });
+	return { code, out: out.join("\n"), err: err.join("\n") };
 }
 
 afterEach(async () => {
@@ -108,5 +123,209 @@ describe("tensquads-ui copy-portraits", () => {
 		["publicity/portraits", null],
 	])("uses the last exact public segment to suggest the URL for %s", (destination, baseUrl) => {
 		expect(suggestBaseUrl(destination)).toBe(baseUrl);
+	});
+});
+
+describe("tensquads-ui --help", () => {
+	it.each([["--help"], ["-h"], ["help"], ["add", "--help"]])(
+		"shows each command with an example for %s",
+		async (...argv) => {
+			const { code, out } = await run(argv);
+			expect(code).toBe(0);
+			for (const command of ["list", "add", "docs", "copy-portraits"]) {
+				expect(out).toContain(`npx tensquads-ui ${command}`);
+			}
+			expect(out).not.toContain("\u001b");
+		},
+	);
+
+	it("fails with the help when there is no command", async () => {
+		const { code, err } = await run([]);
+		expect(code).toBe(1);
+		expect(err).toContain("npx tensquads-ui add");
+	});
+
+	it.each([
+		[["lst"], 'Unknown command "lst". Did you mean "list"?'],
+		[["list", "--yaml"], 'Unknown option "--yaml" for list.'],
+		[["list", "extra"], "Usage: tensquads-ui list [--json]"],
+		[["add"], "Usage: tensquads-ui add <template> [dir] [--force] [--dry-run]"],
+		[["docs", "Card", "Button"], "Usage: tensquads-ui docs [Component]"],
+		[["copy-portraits"], "Usage: tensquads-ui copy-portraits <dir>"],
+	])("refuses %j", async (argv, message) => {
+		const { code, out, err } = await run(argv);
+		expect(code).toBe(1);
+		expect(out).toBe("");
+		expect(err).toContain(message);
+	});
+
+	it.each([
+		["dashbord", "dashboard"],
+		["SidebarAgent", "sidebar"],
+		["team", "team-board"],
+	])("suggests a name for %s", (input, expected) => {
+		expect(closestName(input, ["dashboard", "sidebar", "team-board", "list"])).toBe(expected);
+	});
+});
+
+describe("tensquads-ui list", () => {
+	it("prints each template with one line", async () => {
+		const { code, out } = await run(["list"]);
+		expect(code).toBe(0);
+		const rows = out.split("\n\n")[0]?.split("\n") ?? [];
+		expect(rows.map((row) => row.split(" ")[0])).toEqual(templateNames);
+		for (const row of rows) expect(row).toMatch(/^\S+ +[^`]+\.$/);
+	});
+
+	it("prints the same as JSON and names the folders that a template needs", async () => {
+		const { out } = await run(["list", "--json"]);
+		const rows = JSON.parse(out) as { name: string; description: string; requires: string[] }[];
+		expect(rows.map(({ name }) => name)).toEqual(templateNames);
+		expect(rows.find(({ name }) => name === "list-detail")?.requires).toEqual(["app-shell"]);
+		expect(rows.find(({ name }) => name === "workflows")?.requires).toEqual(["workflow-builder"]);
+		expect(rows.find(({ name }) => name === "dashboard")?.requires).toEqual([]);
+	});
+});
+
+describe("tensquads-ui add", () => {
+	it.each(templateNames)("writes %s with no tests and prints lines that point at real files", async (name) => {
+		const cwd = await makeTempDir();
+		const { code, out, err } = await run(["add", name], cwd);
+		expect(err).toBe("");
+		expect(code).toBe(0);
+		const written = await readdir(join(cwd, "src/tensquads"), { recursive: true });
+		expect(written.filter((file) => file.includes(".test."))).toEqual([]);
+		expect(written).toContain(join(name, "README.md"));
+		for (const [, path] of out.matchAll(/(?:from|import) "(\.\/[^"]+)"/g)) {
+			const full = join(cwd, "src", path ?? "");
+			expect([full, `${full}.tsx`, `${full}.ts`].some(existsSync), path).toBe(
+				path?.includes("app-shell/AppShell") ? existsSync(join(cwd, "src/tensquads/app-shell")) : true,
+			);
+		}
+		const styles = [...out.matchAll(/^import "([^"]+\.css)";$/gm)].map(([, path]) => path);
+		expect(styles.slice(0, 5)).toEqual(
+			["layer", "fonts", "tokens", "styles", "base"].map((file) => `@tensquads/ui/${file}.css`),
+		);
+		// Each stylesheet of the template has its line, and no line names a missing file.
+		for (const path of styles.slice(5)) expect(existsSync(join(cwd, "src", path ?? "")), path).toBe(true);
+		for (const file of written.filter((file) => file.startsWith(name + sep) && file.endsWith(".css"))) {
+			expect(styles).toContain(`./tensquads/${toPosix(file)}`);
+		}
+		expect(out).toContain("export default function Page()");
+		expect(out).toContain("Portraits:");
+	});
+
+	it("copies a sibling folder that the template imports and names a dependency to install", async () => {
+		const cwd = await makeTempDir();
+		const { out } = await run(["add", "workflows"], cwd);
+		expect(existsSync(join(cwd, "src/tensquads/workflow-builder/demo-workflows.ts"))).toBe(true);
+		const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+		expect(out).toContain(`npm install @ui-sdk/react@${manifest.dependencies["@ui-sdk/react"]}`);
+	});
+
+	it("writes into the folder that the caller gives", async () => {
+		const cwd = await makeTempDir();
+		const { out } = await run(["add", "dashboard", "web/screens"], cwd);
+		expect(existsSync(join(cwd, "web/screens/dashboard/Dashboard.tsx"))).toBe(true);
+		expect(out).toContain('import { Dashboard } from "./screens/dashboard/Dashboard";');
+	});
+
+	it.each(["app", "src/app"])("prints the paths for the Next.js layout in %s", async (folder) => {
+		const cwd = await makeTempDir();
+		await mkdir(join(cwd, folder), { recursive: true });
+		await writeFile(join(cwd, folder, "layout.tsx"), "");
+		const { out } = await run(["add", "dashboard"], cwd);
+		const path = folder === "app" ? "../src/tensquads" : "../tensquads";
+		expect(out).toContain(`Add these lines to ${folder}/layout.tsx`);
+		expect(out).toContain(`import { Dashboard } from "${path}/dashboard/Dashboard";`);
+	});
+
+	it("counts images instead of naming each one", async () => {
+		const cwd = await makeTempDir();
+		const { out } = await run(["add", "onboarding"], cwd);
+		expect(out).toMatch(/\d+ images in src\/tensquads\/onboarding\/assets\/ \(new\)/);
+		expect(out).not.toContain(".webp");
+	});
+
+	it("refuses to overwrite a changed file, names it and writes nothing", async () => {
+		const cwd = await makeTempDir();
+		await run(["add", "dashboard"], cwd);
+		const changed = join(cwd, "src/tensquads/dashboard/Dashboard.tsx");
+		const removed = join(cwd, "src/tensquads/dashboard/agent.ts");
+		await writeFile(changed, "mine");
+		await rm(removed);
+
+		const refused = await run(["add", "dashboard"], cwd);
+		expect(refused.code).toBe(1);
+		expect(refused.out).toBe("");
+		expect(refused.err).toContain("src/tensquads/dashboard/Dashboard.tsx");
+		expect(refused.err).toContain("--force");
+		expect(await readFile(changed, "utf8")).toBe("mine");
+		expect(existsSync(removed)).toBe(false);
+
+		const forced = await run(["add", "dashboard", "--force"], cwd);
+		expect(forced.code).toBe(0);
+		expect(forced.out).toContain("Added dashboard: 2 files written");
+		expect(await readFile(changed, "utf8")).toBe(
+			await readFile(join(root, "templates/dashboard/Dashboard.tsx"), "utf8"),
+		);
+	});
+
+	it("lists and writes nothing in a dry run", async () => {
+		const cwd = await makeTempDir();
+		const first = await run(["add", "list-detail", "--dry-run"], cwd);
+		expect(first.code).toBe(0);
+		expect(first.out).toContain("Nothing was written");
+		expect(first.out).toContain("src/tensquads/app-shell/AppShell.tsx (new)");
+		expect(await readdir(cwd)).toEqual([]);
+
+		await run(["add", "dashboard"], cwd);
+		await writeFile(join(cwd, "src/tensquads/dashboard/Dashboard.tsx"), "mine");
+		const second = await run(["add", "dashboard", "--dry-run"], cwd);
+		expect(second.code).toBe(0);
+		expect(second.out).toContain("Dashboard.tsx (changed, needs --force)");
+		expect(await readFile(join(cwd, "src/tensquads/dashboard/Dashboard.tsx"), "utf8")).toBe("mine");
+	});
+
+	it("refuses an unknown template with the closest name", async () => {
+		const cwd = await makeTempDir();
+		const { code, err } = await run(["add", "dashbord"], cwd);
+		expect(code).toBe(1);
+		expect(err).toContain('Did you mean "dashboard"?');
+		expect(await readdir(cwd)).toEqual([]);
+	});
+
+	it("reports a file that stands where a folder must go", async () => {
+		const cwd = await makeTempDir();
+		await writeFile(join(cwd, "src"), "not a folder");
+		const { code, err } = await run(["add", "dashboard"], cwd);
+		expect(code).toBe(1);
+		expect(err).toContain("Cannot write src/tensquads/dashboard/");
+	});
+});
+
+describe("tensquads-ui docs", () => {
+	it("prints the index", async () => {
+		const { code, out } = await run(["docs"]);
+		expect(code).toBe(0);
+		expect(out).toContain((await readFile(join(root, "llms.txt"), "utf8")).trimEnd());
+		expect(out).toContain("npx tensquads-ui docs <Component>");
+	});
+
+	it.each([
+		["StatTile", "packages/ui/src/react/StatTile/StatTile.md"],
+		["stattile", "packages/ui/src/react/StatTile/StatTile.md"],
+		["Icon", "packages/ui/src/icons/Icon.md"],
+	])("prints the page of %s", async (name, path) => {
+		const { code, out } = await run(["docs", name]);
+		expect(code).toBe(0);
+		expect(out).toBe((await readFile(join(root, path), "utf8")).trimEnd());
+	});
+
+	it("refuses an unknown component with the closest name", async () => {
+		const { code, out, err } = await run(["docs", "StatTiles"]);
+		expect(code).toBe(1);
+		expect(out).toBe("");
+		expect(err).toContain('Did you mean "StatTile"?');
 	});
 });
