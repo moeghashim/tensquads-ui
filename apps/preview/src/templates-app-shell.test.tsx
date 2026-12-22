@@ -9,7 +9,7 @@ const mark = () => document.querySelector(".ts-sidebar-brand-icon")?.textContent
 
 test.each([
 	["en", "N", "Acme Store", "A"],
-	["ar", "ن", "دكان القمر", "د"],
+	["ar", "م", "دكان القمر", "د"],
 ] as const)("the %s brand mark follows the brand unless the host gives one", (locale, sample, brand, letter) => {
 	const copy = appShellCopy[locale];
 	const { rerender } = render(<AppShell locale={locale} />);

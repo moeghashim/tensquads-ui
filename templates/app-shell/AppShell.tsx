@@ -36,7 +36,6 @@ export const appShellCopy = {
 		nav: "Workspace navigation",
 		open: "Open workspace navigation",
 		brand: "Northstar Goods",
-		brandMark: undefined as string | undefined,
 		workspace: "Store workspace",
 		owner: "Sam",
 		initials: "S",
@@ -62,7 +61,6 @@ export const appShellCopy = {
 		nav: "تنقّل مساحة العمل",
 		open: "فتح قائمة مساحة العمل",
 		brand: "متجر النجم",
-		brandMark: undefined as string | undefined,
 		workspace: "مساحة عمل المتجر",
 		owner: "سام",
 		initials: "س",
@@ -86,15 +84,9 @@ export const appShellCopy = {
 	},
 };
 
-// The Arabic sample uses the letter of "النجم", not the first letter of the full name.
-function defaultBrandMark(brand: string): string {
-	if (brand === appShellCopy.ar.brand) return "ن";
-	return Array.from(brand.trim())[0] ?? "";
-}
-
 export type AppShellProps = {
 	locale?: Locale;
-	copy?: Omit<typeof appShellCopy.en, "links" | "brandMark"> & {
+	copy?: Omit<typeof appShellCopy.en, "links"> & {
 		brandMark?: string;
 		links: Omit<typeof appShellCopy.en.links, "orders" | "board" | "products"> & {
 			orders?: string;
@@ -123,7 +115,7 @@ export function AppShell({
 			<aside className="template-shell__sidebar" aria-label={copy.workspace}>
 				<Sidebar className="template-shell__navigation" label={copy.nav} mobileLabel={copy.open}>
 					<SidebarBrand
-						icon={copy.brandMark ?? defaultBrandMark(copy.brand)}
+						icon={copy.brandMark ?? Array.from(copy.brand)[0]}
 						title={copy.brand}
 						subtitle={copy.workspace}
 					/>

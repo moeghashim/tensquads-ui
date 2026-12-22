@@ -38,7 +38,7 @@ Pass `links` for destinations your app provides.
 Sample copy and squad defaults live in `templates/app-shell/AppShell.tsx` (`appShellCopy` and the default squad list). Pass `AppShellProps` to replace them:
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
-- `copy`: workspace labels, brand, owner and navigation labels (import `appShellCopy` from `AppShell.tsx` in a client component to extend defaults). The brand mark shows `copy.brandMark`. Without it, the mark is the first character of `copy.brand` (the Arabic sample name shows "ن").
+- `copy`: workspace labels, brand, owner and navigation labels (import `appShellCopy` from `AppShell.tsx` in a client component to extend defaults). The brand mark shows `copy.brandMark`. Without it, the mark is the first character of `copy.brand`.
 - `links`: `Partial<Record<Destination, string>>` mapping `overview`, `board`, `products`, `orders`, `accounts`, `rules` and `chat` to app routes. A destination appears only when its link is set or when it is `current`.
 - `current`: active destination key.
 - `squad`: `readonly Omit<SidebarAgentProps, "locale">[]` replacing the sample squad list. The first entry below is the lead. It sets `featured` and `meta`, which shows in place of `roleLabel`.
