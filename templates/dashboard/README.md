@@ -27,6 +27,31 @@ The store and admin demos put implementation notes in a closed **How it works** 
 
 Follow the [agent bridge dependency setup](../../README.md#agent-ready-screens). Call `useDashboardAgentTools()` from `./agent` in your dashboard page to register WebMCP tools on mount and remove them on unmount. `Dashboard` does not call this hook itself. Browsers without `document.modelContext` see no change. Steps marked with `data-agent-confirm` (such as money approvals) are refused by `allow: (step) => !step.confirm`.
 
+The page:
+
+```tsx
+import { Dashboard } from "./Dashboard";
+
+export default function Page() {
+	return <Dashboard locale="en" />;
+}
+```
+
+With the side navigation, run `npx tensquads-ui add app-shell` for its files and style line, then use this page:
+
+```tsx
+import { AppShell } from "../app-shell/AppShell";
+import { Dashboard } from "./Dashboard";
+
+export default function Page() {
+	return (
+		<AppShell locale="en" current="overview">
+			<Dashboard locale="en" />
+		</AppShell>
+	);
+}
+```
+
 ## Data
 
 Sample data lives in `templates/dashboard/Dashboard.tsx`. Numeric metric values, comparison deltas, 14-day revenue points and squad breakdown values are hardcoded in `Dashboard`, not supplied by `copy`. `DashboardProps` accepts:

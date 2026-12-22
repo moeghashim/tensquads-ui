@@ -50,7 +50,7 @@ test("renders TeamBoard with attribution, presence dots, AgentRuns, and RunWater
 	const { container } = render(<TeamBoard locale="en" />);
 
 	expect(screen.getByRole("heading", { name: "Team board", level: 1 })).toBeTruthy();
-	expect(screen.getAllByText("via Moe").length).toBeGreaterThanOrEqual(2);
+	expect(screen.getAllByText("via Sam").length).toBeGreaterThanOrEqual(2);
 	expect(screen.getByText("Prepare express dispatch")).toBeTruthy();
 	expect(screen.getByText("Research the Riyadh home-goods market")).toBeTruthy();
 
@@ -90,7 +90,7 @@ test("emits mention, post, reply, react, and run actions from plain data", () =>
 	// Reply to first message
 	const replyButtons = screen.getAllByRole("button", { name: "Reply" });
 	fireEvent.click(replyButtons[0]!);
-	expect(screen.getByText("Replying to Moe")).toBeTruthy();
+	expect(screen.getByText("Replying to Sam")).toBeTruthy();
 
 	// Mention via keyboard in composer
 	const composer = screen.getByRole("textbox", {
@@ -117,7 +117,7 @@ test("uses segmented tabs and opens run timeline as a bottom sheet on phones", (
 	render(<TeamBoard locale="ar" />);
 
 	expect(screen.getByRole("heading", { name: "لوحة الفريق", level: 1 })).toBeTruthy();
-	expect(screen.getAllByText("عبر مو").length).toBeGreaterThanOrEqual(2);
+	expect(screen.getAllByText("عبر سام").length).toBeGreaterThanOrEqual(2);
 
 	const liveWorkTab = screen.getByRole("radio", { name: /العمل الجاري/ });
 	fireEvent.click(liveWorkTab);

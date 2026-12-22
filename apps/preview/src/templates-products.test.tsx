@@ -160,6 +160,10 @@ test.each(["en", "ar"] as const)(
 		];
 
 		render(<Products locale={locale} initialProducts={initialProducts} />);
+		const navLabel = locale === "ar" ? "تنقّل مساحة العمل" : "Workspace navigation";
+		const nav = screen.getByRole("navigation", { name: navLabel });
+		expect(nav.querySelector(".ts-sidebar-user strong")?.textContent).toBe(locale === "ar" ? "سام" : "Sam");
+		expect(nav.querySelector(".ts-sidebar-brand-icon")?.textContent).toBe(locale === "ar" ? "ن" : "N");
 
 		const grid = screen.getByRole("grid", { name: locale === "ar" ? "المنتجات" : "Products" });
 		const row1Check = grid.querySelector<HTMLElement>('tbody tr[data-row-id="p-01"] [role="checkbox"]')!;
