@@ -407,9 +407,9 @@
 		gap: var(--ts-space-6);
 		min-inline-size: 0;
 	}
-	.home-browse[data-away] *,
-	.home-browse[data-away] *::before,
-	.home-browse[data-away] *::after {
+	.home-browse[data-ts-motion-reduced] *,
+	.home-browse[data-ts-motion-reduced] *::before,
+	.home-browse[data-ts-motion-reduced] *::after {
 		animation-play-state: paused !important;
 	}
 	.home-browse__head {

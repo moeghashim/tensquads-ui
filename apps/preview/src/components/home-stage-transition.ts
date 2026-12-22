@@ -1,4 +1,4 @@
-import { flushSync } from "react-dom";
+import { startTransition } from "react";
 
 /*
  * One crossing for every change of the screen (PLAN.md D75, D76). A soft edge moves across the screen
@@ -61,16 +61,22 @@ function forwardPresses(screen: HTMLElement, transition: ViewTransition) {
  * Applies `update` with the crossing. A call during a crossing ends it and starts the next one.
  * `update` must be safe to run late: it reads the latest state.
  */
-export function crossing(screen: HTMLElement | null, direction: "ltr" | "rtl", update: () => void) {
+export function crossing(
+	screen: HTMLElement | null,
+	direction: "ltr" | "rtl",
+	update: (ready: (() => void) | null) => void,
+) {
 	const motion = motionPreference();
 	if (!screen || motion.matches || typeof document.startViewTransition !== "function") {
-		update();
+		update(null);
 		return;
 	}
 	active?.skipTransition();
 	const root = document.documentElement;
 	root.dataset.hxCross = direction;
-	const transition = document.startViewTransition(() => flushSync(update));
+	const transition = document.startViewTransition(
+		() => new Promise<void>((ready) => startTransition(() => update(ready))),
+	);
 	active = transition;
 	const settle = () => transition.skipTransition();
 	const release = forwardPresses(screen, transition);

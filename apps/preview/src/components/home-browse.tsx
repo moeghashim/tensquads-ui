@@ -32,14 +32,14 @@ export function HomeBrowse({
 		const node = section.current;
 		if (!node) return;
 		const observer = new IntersectionObserver(([entry]) => {
-			node.toggleAttribute("data-away", !entry?.isIntersecting);
+			node.toggleAttribute("data-ts-motion-reduced", !entry?.isIntersecting);
 		});
 		observer.observe(node);
 		return () => observer.disconnect();
 	}, []);
 
 	return (
-		<section className="home-browse" ref={section} aria-labelledby="browse-heading">
+		<section className="home-browse" ref={section} aria-labelledby="browse-heading" data-ts-motion-reduced="">
 			<header className="home-browse__head">
 				<h2 id="browse-heading">{copy.browseTitle}</h2>
 				<p>{copy.browseLead(totalComponents, groupIds.length)}</p>

@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import {
 	Button,
 	SegmentedControl,
-	SegmentedControlIndicator,
 	SegmentedControlItem,
 	SidebarAgent,
 	SidebarBrand,
@@ -10,7 +9,7 @@ import {
 	SidebarSection,
 	squadmateCharacterName,
 } from "@tensquads/ui/react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { homeCopy } from "../copy/home";
 import { type StageView, stageCopy, stageSquad, stageViews } from "../copy/home-stage";
 import type { Locale, Theme } from "../state";
@@ -35,6 +34,18 @@ export function HomeStage({
 }) {
 	const [state, setState] = useState(startState);
 	const latest = useRef(state);
+	// Hold the old snapshot until React commits the new screen, even if rendering yields.
+	const pending = useRef<(() => void) | null>(null);
+	const finish = useCallback(() => {
+		pending.current?.();
+		pending.current = null;
+	}, []);
+	useLayoutEffect(() => finish, [finish]);
+	useLayoutEffect(() => {
+		const { view, locale, theme } = latest.current;
+		if (state.view === view && state.locale === locale && state.theme === theme) finish();
+	}, [state, finish]);
+
 	const region = useRef<HTMLElement>(null);
 	const screen = useRef<HTMLElement>(null);
 	const [systemTheme, setSystemTheme] = useState<StageTheme>();
@@ -62,7 +73,11 @@ export function HomeStage({
 			return;
 		}
 		const direction = (latest.current.locale ?? pageLocale) === "ar" ? "rtl" : "ltr";
-		crossing(screen.current, direction, () => setState(latest.current));
+		crossing(screen.current, direction, (ready) => {
+			finish();
+			pending.current = ready;
+			setState(latest.current);
+		});
 	};
 
 	const tour = useTour(region, screen, (): readonly TourStep[] => {
@@ -186,7 +201,6 @@ export function HomeStage({
 							{page.views[id]}
 						</SegmentedControlItem>
 					))}
-					<SegmentedControlIndicator />
 				</SegmentedControl>
 				<SegmentedControl
 					aria-label={page.language}
@@ -201,7 +215,6 @@ export function HomeStage({
 						<span className="hx-long">العربية</span>
 						<span className="hx-short">ع</span>
 					</SegmentedControlItem>
-					<SegmentedControlIndicator />
 				</SegmentedControl>
 				<SegmentedControl
 					aria-label={page.theme}
@@ -210,7 +223,6 @@ export function HomeStage({
 				>
 					<SegmentedControlItem value="light">{page.light}</SegmentedControlItem>
 					<SegmentedControlItem value="dark">{page.dark}</SegmentedControlItem>
-					<SegmentedControlIndicator />
 				</SegmentedControl>
 				<Button
 					data-hx-tour=""

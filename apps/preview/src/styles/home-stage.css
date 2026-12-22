@@ -47,6 +47,11 @@
 		align-items: center;
 		gap: var(--ts-space-3);
 	}
+	/* Paint the selection without measuring an indicator during the screen change. */
+	.hx-controls .ts-segmented-control__item[data-checked] {
+		background: var(--ts-segmented-thumb);
+		box-shadow: var(--ts-shadow-100);
+	}
 	.hx-controls__tour {
 		margin-inline-start: auto;
 		gap: var(--ts-space-2);
