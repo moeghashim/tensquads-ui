@@ -4,7 +4,7 @@ The first screen an owner needs: numbers, one decision and the squad's work.
 
 ## What it shows
 
-Petra, one `Ask Petra` action, language and theme controls, four numbers, one decision, seven days of sales and the squad's tasks.
+Four numbers, one decision, seven days of sales, the squad's tasks and `Ask Petra`.
 
 ## Files
 
@@ -44,7 +44,7 @@ The language button sets `lang` and `dir` on `<html>`. The decision and the queu
 
 ## Layout
 
-Above `60rem`: four numbers in a row, then the decision over the chart beside the queue. At `60rem` and below: two numbers in a row, then decision, chart and queue in one column. The width stops at `80rem`.
+Wide: the decision and chart beside the queue. At `60rem` and below: one column, decision first.
 
 ## Motion and reduced motion
 
