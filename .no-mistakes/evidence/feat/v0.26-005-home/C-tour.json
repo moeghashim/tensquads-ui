@@ -1,0 +1,147 @@
+{
+  "start": 84,
+  "end": 84,
+  "begin": 862.7999999523163,
+  "tourTasks": [],
+  "cls": 0.00004037483121141975,
+  "states": [
+    [
+      862.7999999523163,
+      "dashboard|en||Stop the tour|"
+    ],
+    [
+      2056.899999856949,
+      "dashboard|en||Stop the tour|ltr"
+    ],
+    [
+      2170.7999999523163,
+      "chat|en||Stop the tour|ltr"
+    ],
+    [
+      2907,
+      "chat|en||Stop the tour|"
+    ],
+    [
+      3959.399999856949,
+      "chat|en||Stop the tour|ltr"
+    ],
+    [
+      4031.899999856949,
+      "menu|en||Stop the tour|ltr"
+    ],
+    [
+      4729.200000047684,
+      "menu|en||Stop the tour|"
+    ],
+    [
+      5857,
+      "menu|en||Stop the tour|rtl"
+    ],
+    [
+      5923.5,
+      "menu|ar||Stop the tour|rtl"
+    ],
+    [
+      6614.899999856949,
+      "menu|ar||Stop the tour|"
+    ],
+    [
+      7756.200000047684,
+      "menu|ar||Stop the tour|rtl"
+    ],
+    [
+      7785.899999856949,
+      "menu|ar|dark|Stop the tour|rtl"
+    ],
+    [
+      8513.599999904633,
+      "menu|ar|dark|Stop the tour|"
+    ],
+    [
+      9657.299999952316,
+      "menu|ar|dark|Stop the tour|ltr"
+    ],
+    [
+      9658.599999904633,
+      "menu|ar|dark|Play the tour|ltr"
+    ],
+    [
+      9810.599999904633,
+      "dashboard|en||Play the tour|ltr"
+    ],
+    [
+      10558.799999952316,
+      "dashboard|en||Play the tour|"
+    ]
+  ],
+  "tasks": [
+    [
+      144.59999990463257,
+      101
+    ],
+    [
+      291.39999985694885,
+      65
+    ],
+    [
+      445.7000000476837,
+      377
+    ]
+  ],
+  "shifts": [
+    [
+      290.7999999523163,
+      0.00002926372010030864
+    ],
+    [
+      829.2000000476837,
+      0.000011111111111111112
+    ]
+  ],
+  "scripts": [
+    [
+      291.39999985694885,
+      64.80000019073486,
+      "http://127.0.0.1:55693/assets/index-DSzptsKL.js",
+      0
+    ],
+    [
+      445.7000000476837,
+      377.2999999523163,
+      "MessagePort.onmessage",
+      71.5
+    ],
+    [
+      5919,
+      25.5,
+      "MessagePort.onmessage",
+      15.6
+    ],
+    [
+      9792.200000047684,
+      18.799999952316284,
+      "MessagePort.onmessage",
+      8.1
+    ]
+  ],
+  "paint": [
+    {
+      "name": "first-paint",
+      "entryType": "paint",
+      "startTime": 128,
+      "duration": 0,
+      "navigationId": 325,
+      "paintTime": 126.79999995231628,
+      "presentationTime": 128
+    },
+    {
+      "name": "first-contentful-paint",
+      "entryType": "paint",
+      "startTime": 292,
+      "duration": 0,
+      "navigationId": 325,
+      "paintTime": 280.5,
+      "presentationTime": 292
+    }
+  ]
+}

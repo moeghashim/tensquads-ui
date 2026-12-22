@@ -1,0 +1,58 @@
+{
+  "steps": [
+    [
+      884.7000000476837,
+      "dashboard/en//Stop the tour"
+    ],
+    [
+      2174.2000000476837,
+      "chat/en//Stop the tour"
+    ],
+    [
+      4048.5999999046326,
+      "menu/en//Stop the tour"
+    ],
+    [
+      5999.200000047684,
+      "menu/ar//Stop the tour"
+    ],
+    [
+      7861.599999904633,
+      "menu/ar/dark/Stop the tour"
+    ],
+    [
+      9683.5,
+      "menu/ar/dark/Play the tour"
+    ],
+    [
+      9755.299999952316,
+      "dashboard/en//Play the tour"
+    ]
+  ],
+  "tasks": [
+    [
+      215.39999985694885,
+      103
+    ],
+    [
+      376.39999985694885,
+      66
+    ],
+    [
+      533.0999999046326,
+      313
+    ]
+  ],
+  "cls": 0.0037649059070644715,
+  "paint": [
+    [
+      "first-paint",
+      352
+    ],
+    [
+      "first-contentful-paint",
+      352
+    ]
+  ],
+  "idleLayouts": 0
+}

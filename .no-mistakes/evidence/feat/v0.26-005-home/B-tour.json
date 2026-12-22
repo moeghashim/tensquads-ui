@@ -1,0 +1,123 @@
+{
+  "events": [
+    [
+      497.39999985694885,
+      "dashboard/en///Play the tour"
+    ],
+    [
+      2651.399999856949,
+      "dashboard/en///Stop the tour"
+    ],
+    [
+      3430.5999999046326,
+      "dashboard/en//ltr/Stop the tour"
+    ],
+    [
+      3587.699999809265,
+      "chat/en//ltr/Stop the tour"
+    ],
+    [
+      4268.699999809265,
+      "chat/en///Stop the tour"
+    ],
+    [
+      5332.299999952316,
+      "chat/en//ltr/Stop the tour"
+    ],
+    [
+      5398.5,
+      "menu/en//ltr/Stop the tour"
+    ],
+    [
+      6194.5,
+      "menu/en///Stop the tour"
+    ],
+    [
+      7232.299999952316,
+      "menu/en//rtl/Stop the tour"
+    ],
+    [
+      7303,
+      "menu/ar//rtl/Stop the tour"
+    ],
+    [
+      8071.5,
+      "menu/ar///Stop the tour"
+    ],
+    [
+      9130.699999809265,
+      "menu/ar//rtl/Stop the tour"
+    ],
+    [
+      9214.599999904633,
+      "menu/ar/dark/rtl/Stop the tour"
+    ],
+    [
+      9974.199999809265,
+      "menu/ar/dark//Stop the tour"
+    ],
+    [
+      11035.5,
+      "menu/ar/dark/ltr/Stop the tour"
+    ],
+    [
+      11136.5,
+      "dashboard/en//ltr/Play the tour"
+    ],
+    [
+      11852.5,
+      "dashboard/en///Play the tour"
+    ]
+  ],
+  "long": [
+    [
+      392.09999990463257,
+      105
+    ],
+    [
+      681.3999998569489,
+      100
+    ],
+    [
+      968.0999999046326,
+      179
+    ],
+    [
+      1425.2999999523163,
+      755
+    ],
+    [
+      2458.399999856949,
+      193
+    ],
+    [
+      9626.699999809265,
+      74
+    ],
+    [
+      9701.299999952316,
+      54
+    ],
+    [
+      11094.799999952316,
+      55
+    ]
+  ],
+  "cls": 0.0037266745568629973,
+  "fcp": 796,
+  "idleLayouts": 0,
+  "tourTasks": [
+    [
+      9626.699999809265,
+      74
+    ],
+    [
+      9701.299999952316,
+      54
+    ],
+    [
+      11094.799999952316,
+      55
+    ]
+  ]
+}
