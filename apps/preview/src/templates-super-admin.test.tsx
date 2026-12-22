@@ -195,7 +195,7 @@ test("a pending leave blocks changes and returns to Stores if the store disappea
 	expect(bar.isConnected).toBe(true);
 	await act(async () => resolve());
 	expect(screen.getByText("No stores yet")).toBeTruthy();
-	expect(within(screen.getByRole("main")).getByText(/You left the owner view of Harbor Grill/)).toBeTruthy();
+	expect(within(screen.getByRole("main")).getByText("You left the owner view of Harbor Grill.")).toBeTruthy();
 	fireEvent.click(screen.getByRole("button", { name: "Access log" }));
 	expect(screen.getByText("View only")).toBeTruthy();
 });
@@ -224,6 +224,7 @@ test("an empty host log stays empty in store history and the access log", async 
 	const bar = await openOwnerView();
 	fireEvent.click(within(bar).getByRole("button", { name: "Leave" }));
 	await act(async () => {});
+	expect(screen.getByText("You left the owner view of Harbor Grill.")).toBeTruthy();
 	expect(screen.getByText("Nobody has opened this store")).toBeTruthy();
 	fireEvent.click(screen.getByRole("button", { name: "Access log" }));
 	expect(screen.getByText("No visits yet")).toBeTruthy();
@@ -338,6 +339,28 @@ test("error columns use the highest count and the latest instant across offsets"
 	expect(lastSeen(store)).toBe(Date.parse("2026-12-22T12:00Z"));
 	expect(sortStores([store, other], "errors", { key: "common", direction: "asc" }, "en")[0]).toBe(other);
 	expect(sortStores([store, other], "errors", { key: "last", direction: "desc" }, "en")[0]).toBe(other);
+});
+
+test.each(["asc", "desc"] as const)("missing table values stay last when sorting %s", (direction) => {
+	const paused = byId("marrow-rye");
+	const empty = { ...paused, sales: { ...paused.sales, daily: [] } };
+	const populated = byId("harbor-grill");
+	for (const [view, key] of [
+		["overview", "servers"],
+		["servers", "web"],
+		["servers", "squad"],
+		["servers", "db"],
+		["servers", "uptime"],
+		["errors", "common"],
+		["errors", "last"],
+		["sales", "avg"],
+		["sales", "days"],
+	] as const) {
+		expect(sortStores([empty, populated], view, { key, direction }, "en").at(-1)).toBe(empty);
+	}
+	const running = byId("olive-thyme");
+	const sorted = sortStores([empty, populated, running], "servers", { key: "squad", direction }, "en");
+	expect(sorted[0]).toBe(direction === "asc" ? populated : running);
 });
 
 test("a host restart is already busy", () => {

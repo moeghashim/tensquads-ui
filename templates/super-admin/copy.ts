@@ -213,7 +213,7 @@ export const superAdminCopy = {
 		expired: "Your hour ended. You left the owner view of {store}.",
 		announce: {
 			viewing: "Viewing {store} as its owner. View only.",
-			left: "You left the owner view of {store}. The visit is in the access log.",
+			left: "You left the owner view of {store}.",
 			restarting: "Restarting the {server}.",
 			restarted: "The {server} is running.",
 			on: "Changes are on. What you change is recorded under your name.",
@@ -524,7 +524,7 @@ export const superAdminCopy = {
 		expired: "انتهت الساعة، وانتهى استعراض {store} كمالك.",
 		announce: {
 			viewing: "استعراض {store} كمالك. عرض فقط.",
-			left: "انتهى استعراض {store} كمالك، وأُضيفت الزيارة إلى السجل.",
+			left: "انتهى استعراض {store} كمالك.",
 			restarting: "تجري إعادة تشغيل {server}.",
 			restarted: "{server} يعمل.",
 			on: "التعديل مفعّل، ويُسجَّل كل تعديل باسمك.",

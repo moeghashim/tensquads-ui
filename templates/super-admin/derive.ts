@@ -122,7 +122,7 @@ export function nextSort(current: Sort, key: SortKey): Sort {
 	return { key, direction: ascendingFirst.includes(key) ? "asc" : "desc" };
 }
 
-const serverOrder = { stopped: 0, restarting: 1, running: 2, off: 3 } as const;
+const serverOrder = { stopped: 0, restarting: 1, running: 2, off: null } as const;
 
 export const mostCommon = (store: StoreRecord) =>
 	store.errors.reduce<ErrorGroup | null>((top, group) => !top || group.count > top.count ? group : top, null);
@@ -141,7 +141,7 @@ function sortValue(store: StoreRecord, key: SortKey, locale: Locale): number | s
 		case "cost":
 			return costOf(store);
 		case "servers":
-			return countedServers(store).length ? runningServers(store) : serverKinds.length + 1;
+			return countedServers(store).length ? runningServers(store) : null;
 		case "errors":
 			return errorCount(store);
 		case "month":
@@ -149,9 +149,9 @@ function sortValue(store: StoreRecord, key: SortKey, locale: Locale): number | s
 		case "orders":
 			return store.sales.orders;
 		case "avg":
-			return averageOrder(store);
+			return store.sales.orders ? averageOrder(store) : null;
 		case "days":
-			return salesInChart(store);
+			return store.sales.daily.length ? salesInChart(store) : null;
 		case "pays":
 			return planPays(store);
 		case "keep":
@@ -161,7 +161,7 @@ function sortValue(store: StoreRecord, key: SortKey, locale: Locale): number | s
 		case "rest":
 			return costOf(store) - store.cost.models;
 		case "uptime":
-			return averageUptime(store) ?? 101;
+			return averageUptime(store);
 		case "common": {
 			const top = mostCommon(store);
 			return top ? text(top.what, locale) : null;
@@ -173,10 +173,15 @@ function sortValue(store: StoreRecord, key: SortKey, locale: Locale): number | s
 	}
 }
 
-/** Empty values sort after words. */
-function compare(a: number | string | null, b: number | string | null, locale: Locale) {
+function compare(
+	a: number | string | null,
+	b: number | string | null,
+	locale: Locale,
+	direction: Sort["direction"] = "asc",
+) {
 	if (a === null || b === null) return Number(a === null) - Number(b === null);
-	return typeof a === "string" ? a.localeCompare(String(b), locale) : a - Number(b);
+	const order = typeof a === "string" ? a.localeCompare(String(b), locale) : a - Number(b);
+	return direction === "asc" ? order : -order;
 }
 
 export function sortStores(
@@ -187,12 +192,12 @@ export function sortStores(
 ): StoreRecord[] {
 	const tie = (a: StoreRecord, b: StoreRecord) => {
 		if (view === "overview") return b.sales.total - a.sales.total;
-		if (view === "servers") return (averageUptime(a) ?? 101) - (averageUptime(b) ?? 101);
+		if (view === "servers") return compare(averageUptime(a), averageUptime(b), locale);
 		return compare(text(a.name, locale), text(b.name, locale), locale);
 	};
-	const sign = sort.direction === "asc" ? 1 : -1;
 	return [...stores].sort(
-		(a, b) => compare(sortValue(a, sort.key, locale), sortValue(b, sort.key, locale), locale) * sign || tie(a, b),
+		(a, b) =>
+			compare(sortValue(a, sort.key, locale), sortValue(b, sort.key, locale), locale, sort.direction) || tie(a, b),
 	);
 }
 
