@@ -4,17 +4,17 @@ The first screen an owner needs: numbers, one decision and the squad's work.
 
 ## What it shows
 
-Four numbers, one decision, seven days of sales, the squad's tasks and `Ask Petra`.
+Daily figures, sales, a decision and tasks.
 
 ## Files
 
-- `OwnerHome.tsx` — The screen. Client file (`"use client"`).
-- `data.ts` — Sample data in English and Arabic, and its types.
-- `owner-home.css` — Layout; stylesheet.
+- `OwnerHome.tsx` — Client file (`"use client"`).
+- `data.ts` — Typed bilingual data.
+- `owner-home.css` — Layout stylesheet.
 
 ## Copy it
 
-Copy `templates/owner-home/` into your app and import the stylesheet after the [library styles](../../README.md#styles-locale-and-theme):
+Copy `templates/owner-home/`. After the library styles add
 
 ```css
 @import "./owner-home.css";
@@ -30,13 +30,13 @@ export default function Page() {
 }
 ```
 
-To use the app shell, run `npx tensquads-ui add app-shell` and render `<OwnerHome />` as the children of `<AppShell>`.
+Optional shell: `npx tensquads-ui add app-shell`, then `<AppShell><OwnerHome /></AppShell>`.
 
 ## Data
 
-Change the business in `data.ts`, or pass `data` (`Record<"en" | "ar", OwnerHomeData>`). Other props: `locale`, `onLocaleChange`, `theme`, `onThemeChange`. Money is in US dollars.
+Pass `data` in USD. Share IDs across languages. Changing the business `id` or decision task ID resets tasks and approval.
 
-The language button sets `lang` and `dir` on `<html>`. The decision and the queue are the screen's state: connect your server there.
+Other props: `locale`, `onLocaleChange`, `theme` and `onThemeChange`. Switching language updates HTML `lang` and `dir`.
 
 ## Components used
 
@@ -44,16 +44,16 @@ The language button sets `lang` and `dir` on `<html>`. The decision and the queu
 
 ## Layout
 
-Wide: the decision and chart beside the queue. At `60rem` and below: one column, decision first.
+Decision first on phones. Queue alongside on desktop.
 
 ## Motion and reduced motion
 
-Petra moves and the chart reveals once. Reduced motion stops both.
+Reduced motion stops Petra and chart animation.
 
 ## Right to left
 
-Logical properties. Text, numbers and the chart follow the language.
+Text, numbers and chart follow locale.
 
 ## Accessibility
 
-Every control has a name. Petra's line is a status. An agent cannot approve money. Arrow keys reorder the queue.
+Petra announces status. Arrow keys reorder tasks.

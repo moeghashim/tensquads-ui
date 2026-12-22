@@ -7,12 +7,26 @@ import { OwnerHome } from "../../../templates/owner-home/OwnerHome";
 vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
 afterEach(cleanup);
 
-test("another business changes the words and numbers through data only", () => {
+test("a new business starts with its own queue and pending decision", async () => {
+	const { rerender } = render(<OwnerHome />);
+	fireEvent.click(screen.getByRole("button", { name: "Approve" }));
+	expect(await screen.findByText("Send the flour order")).toBeTruthy();
+	rerender(<OwnerHome data={structuredClone(ownerHomeData)} locale="ar" />);
+	expect(screen.getByText("إرسال طلب الدقيق")).toBeTruthy();
+
 	const data = structuredClone(ownerHomeData);
+	data.en.id = "kettle";
+	data.ar.id = "kettle";
+	data.en.decision.amount = 130.02;
+	data.en.decision.limit = 65.01;
 	data.en.title = "North Kettle";
 	data.en.stats[1] = { label: "Cups", value: 512, format: "number", change: -0.04, foot: "vs yesterday" };
-	data.en.tasks[1] = { id: "offer", agent: "rio", title: "Print the tea list", state: "queued" };
-	render(<OwnerHome data={data} />);
+	data.en.tasks[1] = { id: "tea", agent: "rio", title: "Print the tea list", state: "queued" };
+	rerender(<OwnerHome data={data} />);
+	expect(screen.queryByText("Send the flour order")).toBeNull();
+	expect(screen.getByText("$130.02")).toBeTruthy();
+	expect(screen.getByText("Your limit $65.01")).toBeTruthy();
+	expect(screen.getByRole("button", { name: "Approve" }).hasAttribute("disabled")).toBe(false);
 	expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("North Kettle");
 	expect(screen.getByText("Print the tea list")).toBeTruthy();
 	expect(screen.getByText("-4%")).toBeTruthy();

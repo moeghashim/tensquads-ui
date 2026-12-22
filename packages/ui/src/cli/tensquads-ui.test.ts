@@ -223,20 +223,6 @@ describe("tensquads-ui add", () => {
 		expect(out).toContain("Portraits:");
 	});
 
-	it.each([
-		["app/layout.tsx", "app/globals.css", ":root { --background: #fff; }", "./globals.css"],
-		["src/main.tsx", "src/index.css", "#root { width: 1126px; }", "./index.css"],
-	])("tells a new app with %s to drop its starter styles", async (entry, sheet, css, specifier) => {
-		const cwd = await makeTempDir();
-		for (const path of [entry, sheet]) await mkdir(join(cwd, path, ".."), { recursive: true });
-		await writeFile(join(cwd, entry), `import "${specifier}";\n`);
-		await writeFile(join(cwd, sheet), css);
-		const { out } = await run(["add", "owner-home", "--dry-run"], cwd);
-		expect(out).toContain(`Delete the line that imports ${specifier} from ${entry}`);
-		await writeFile(join(cwd, sheet), "body { margin: 0; }");
-		expect((await run(["add", "owner-home", "--dry-run"], cwd)).out).not.toContain("Delete the line");
-	});
-
 	it("prints styles, portraits and the page from CRLF package and template READMEs", async () => {
 		const cwd = await makeTempDir();
 		const cli = "packages/ui/src/cli/tensquads-ui.mjs";

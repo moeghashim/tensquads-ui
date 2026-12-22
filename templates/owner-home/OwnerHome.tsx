@@ -31,18 +31,43 @@ export type OwnerHomeProps = {
 	onThemeChange?: (theme: "light" | "dark") => void;
 };
 
-export function OwnerHome({
-	data = ownerHomeData,
-	locale = "en",
-	onLocaleChange,
-	theme,
-	onThemeChange,
-}: OwnerHomeProps) {
-	// The person's choice wins until the host passes another locale.
+export function OwnerHome({ data = ownerHomeData, locale = "en", onLocaleChange, ...appearance }: OwnerHomeProps) {
 	const [choice, setChoice] = useState({ from: locale, shown: locale });
 	if (choice.from !== locale) setChoice({ from: locale, shown: locale });
 	const shown = choice.shown;
 	const copy = data[shown];
+	const changeLocale = () => {
+		const next = shown === "en" ? "ar" : "en";
+		setChoice({ from: locale, shown: next });
+		document.documentElement.lang = next;
+		document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+		onLocaleChange?.(next);
+	};
+
+	return (
+		<Home
+			key={JSON.stringify([copy.id, copy.decision.task.id])}
+			copy={copy}
+			shown={shown}
+			changeLocale={changeLocale}
+			{...appearance}
+		/>
+	);
+}
+
+const millionths = (value: number) => Math.round(value * 1_000_000);
+
+function Home({
+	copy,
+	shown,
+	changeLocale,
+	theme,
+	onThemeChange,
+}: Pick<OwnerHomeProps, "theme" | "onThemeChange"> & {
+	copy: OwnerHomeData;
+	shown: Locale;
+	changeLocale: () => void;
+}) {
 	const [tasks, setTasks] = useState<TaskQueueItem[]>(copy.tasks);
 	const [decision, setDecision] = useState<"approve" | "reject">();
 	const [asking, setAsking] = useState(false);
@@ -54,31 +79,20 @@ export function OwnerHome({
 			currency: "USD",
 			minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
 		}).format(value);
-	const number = new Intl.NumberFormat(tag);
 	const percent = new Intl.NumberFormat(tag, { style: "percent" });
 	const change = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" });
-	const format = { money, number: number.format, percent: percent.format };
+	const format = { money, number: new Intl.NumberFormat(tag).format, percent: percent.format };
 	const end = Date.parse(copy.today);
 	const date = (time: number, options: Intl.DateTimeFormatOptions) =>
 		new Intl.DateTimeFormat(tag, { ...options, timeZone: "UTC" }).format(time);
 	const { sales } = copy.chart;
 	const total = sales.reduce((sum, value) => sum + value, 0);
 
-	// The queue keeps state by id. The words always come from the current language.
 	const words = new Map([...copy.tasks, copy.decision.task].map((task) => [task.id, task]));
 	const queue = tasks.map((task) => {
 		const word = words.get(task.id);
-		// A request of the owner keeps its text. Only the line about Petra changes.
 		return word ? { ...task, title: word.title, step: word.step, meta: word.meta } : { ...task, meta: copy.ask.meta };
 	});
-
-	const changeLocale = () => {
-		const next = shown === "en" ? "ar" : "en";
-		setChoice({ from: locale, shown: next });
-		document.documentElement.lang = next;
-		document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-		onLocaleChange?.(next);
-	};
 
 	const ask = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -149,8 +163,8 @@ export function OwnerHome({
 							content: copy.decision.reason,
 							contentHash: "sample",
 							rule: "limit",
-							limit: copy.decision.limit * 1_000_000,
-							amount: copy.decision.amount * 1_000_000,
+							limit: millionths(copy.decision.limit),
+							amount: millionths(copy.decision.amount),
 							bot: copy.decision.agent,
 							taskId: "",
 						}}

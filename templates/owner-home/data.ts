@@ -10,11 +10,11 @@ export type OwnerHomeStat = {
 };
 
 export type OwnerHomeData = {
+	id: string;
 	title: string;
 	/** ISO date of today. The chart ends on this day. */
 	today: string;
 	sample: string;
-	/** The name of the other language. */
 	language: string;
 	petra: { waiting: string; approve: string; reject: string };
 	ask: { button: string; title: string; label: string; send: string; meta: string };
@@ -25,11 +25,9 @@ export type OwnerHomeData = {
 		title: string;
 		reason: string;
 		agent: AgentSlug;
-		/** US dollars. */
 		amount: number;
 		limit: number;
 		limitLabel: string;
-		/** Added to the queue after approval. */
 		task: TaskQueueItem;
 	};
 	tasksTitle: string;
@@ -41,7 +39,6 @@ const sales = [1040, 1120, 980, 1190, 1450, 1180, 1280];
 
 type Labels = [string, string, string, string];
 
-/** One set of numbers for both languages. */
 const stats = (foot: string, [a, b, c, d]: Labels): OwnerHomeStat[] => [
 	{ label: a, value: 1280, format: "money", change: 0.08, foot },
 	{ label: b, value: 146, format: "number", change: 0.05, foot },
@@ -64,6 +61,7 @@ const pack = (title: string, step: string): TaskQueueItem => ({
 
 export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 	en: {
+		id: "dune",
 		title: "Dune Loaf Bakery",
 		today,
 		sample: "Sample data",
@@ -102,6 +100,7 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 		],
 	},
 	ar: {
+		id: "dune",
 		title: "مخبز رغيف الكثبان",
 		today,
 		sample: "بيانات تجريبية",
