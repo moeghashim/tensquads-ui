@@ -65,14 +65,13 @@ import { Today } from "./Today";
 type Locale = "en" | "ar";
 const names = { en: "English", ar: "العربية" };
 
-export function App() {
-  const [locale, setLocale] = useState<Locale>(() => (localStorage.getItem("locale") === "ar" ? "ar" : "en"));
+export default function App() {
+  const [locale, setLocale] = useState<Locale>("en");
   const next = locale === "en" ? "ar" : "en";
 
   useLayoutEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-    localStorage.setItem("locale", locale);
   }, [locale]);
 
   return (

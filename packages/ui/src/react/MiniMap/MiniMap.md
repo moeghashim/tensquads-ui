@@ -24,7 +24,7 @@ export function LargeWorkflow() {
 			}}
 			selection={selection}
 			onSelectionChange={setSelection}
-			style={{ height: 320 }}
+			style={{ height: 320, maxInlineSize: 480 }}
 		>
 			<MiniMap placement="start" />
 		</Canvas>

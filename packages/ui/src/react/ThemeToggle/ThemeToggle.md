@@ -4,11 +4,9 @@ Import `ThemeToggle` from `@tensquads/ui/react`. It switches between light and d
 
 ```tsx
 import { ThemeToggle } from "@tensquads/ui/react";
-import { useState } from "react";
 
 export function PreviewThemeToggle() {
-	const [theme, setTheme] = useState<"light" | "dark">("light");
-	return <ThemeToggle value={theme} onValueChange={setTheme} />;
+	return <ThemeToggle />;
 }
 ```
 

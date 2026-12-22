@@ -40,12 +40,13 @@ Use [Form](../Form/Form.md) inside an OpenUI block to submit its supported contr
 | --- | --- | --- | --- | --- |
 | `reply` | `string` | Yes | — | Full accumulated reply text. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Locale of the OpenUI blocks. |
+| `isStreaming` | `boolean` | No | `false` | Marks a live reply for the renderer and enables stream motion on first render. |
 | `plainText` | `boolean` | No | `false` | Shows Markdown, HTML and fences as literal text. |
 | `onError` | `(errors: OpenUIError[]) => void` | No | — | Renderer errors of each OpenUI block, also empty arrays. |
 | `onAction` | `(event: ActionEvent, blockId: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Action handler. `false` vetoes. |
 | `locked` | `boolean \| ((blockId: string) => boolean)` | No | `false` | Disables blocks and shows a Sent note. |
 
-The other [TensquadsRenderer](../../openui/TensquadsRenderer.md) props, such as `isStreaming`, pass to each block.
+The other [TensquadsRenderer](../../openui/TensquadsRenderer.md) props pass to each block.
 
 ## Motion
 

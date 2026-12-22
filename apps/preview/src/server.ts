@@ -57,7 +57,6 @@ function closestPages(path: string) {
 
 /**
  * Browsers and `*\/*` get HTML. A client that asks for Markdown, at least as much as for HTML, gets text.
- * Plain text counts only when the client asks for neither HTML nor any type.
  */
 function wantsText(request: Request) {
 	const ranges = new Map(
@@ -68,8 +67,9 @@ function wantsText(request: Request) {
 		}),
 	);
 	const markdown = ranges.get("text/markdown") ?? 0;
-	if (markdown > 0) return markdown >= (ranges.get("text/html") ?? 0);
-	return (ranges.get("text/plain") ?? 0) > 0 && !ranges.has("text/html") && !ranges.has("*/*");
+	const html = ranges.get("text/html") ?? 0;
+	const plain = ranges.get("text/plain") ?? 0;
+	return (markdown > 0 && markdown >= html) || (plain > 0 && plain >= html && plain > (ranges.get("*/*") ?? 0));
 }
 
 function notFound(request: Request, path: string) {

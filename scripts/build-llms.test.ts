@@ -80,10 +80,19 @@ describe("component page check", () => {
 		expect(pageProblems(page.replace("`Item[]`", "`(...args: string[]) => void`"), parts)).toEqual([]);
 	});
 
-	it("looks for the props of a part under the heading of that part first", () => {
+	it("requires each part to own its prop rows", () => {
 		const compound = page.replace("## Props\n", "## Props\n\n### `Thing`\n");
 		expect(pageProblems(compound, parts)).toEqual([]);
-		expect(pageProblems(compound, [{ name: "ThingItem", props: ["value"] }])).toEqual([]);
+		const both = [...parts, { name: "ThingItem", props: ["value"] }];
+		for (const rootOnly of [page, compound]) {
+			expect(pageProblems(rootOnly, both)).toEqual(["does not list the prop ThingItem.value"]);
+		}
+		const itemOnly = compound.replace("### `Thing`", "### `ThingItem`");
+		expect(pageProblems(itemOnly, both)).toEqual([
+			"does not list the prop Thing.value",
+			"does not list the prop Thing.items",
+		]);
+		expect(pageProblems(compound.replace("### `Thing`", "### `Thing` and `ThingItem`"), both)).toEqual([]);
 		expect(pageProblems(compound, [{ name: "Thing", props: ["id"] }])).toEqual(["does not list the prop Thing.id"]);
 	});
 
@@ -110,6 +119,9 @@ describe("component page check", () => {
 			// These names come from React's DOM types only. The component gives them no meaning.
 			for (const prop of ["defaultChecked", "defaultValue", "value"]) expect(part(name, name)).not.toContain(prop);
 		}
+		expect(part("RecordTable", "RecordTable.Footer")).toContain("children");
+		expect(part("RecordTable", "RecordTable.FilterBar")).toContain("filters");
+		expect(part("RecordTable", "RecordTable.ColumnsButton")).toContain("hiddenColumns");
 		expect(part("Sidebar", "SidebarAgent")).toContain("featured");
 	});
 });

@@ -11,4 +11,4 @@ export declare function pageProblems(
 	unions?: Map<string, string[]>,
 ): string[];
 export declare function compileExamples(examples: { name: string; code: string }[]): string;
-export declare function checkPages(options?: { pageRoot?: string }): Promise<string[]>;
+export declare function checkPages(): Promise<string[]>;

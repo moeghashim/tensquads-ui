@@ -68,16 +68,20 @@ export function pageProblems(markdown, parts, unions = new Map()) {
 	else if (!isComplete(example)) {
 		problems.push("has a first tsx block that is not a complete example");
 	}
-	const tables = pageProps(markdown).filter((table) => table.kind === "props");
-	const all = new Set(tables.flatMap((table) => table.rows.map((row) => row.name)));
+	const tables = pageProps(markdown);
+	const rootName = markdown.match(/^# (\w+)\s*$/m)?.[1];
 	for (const part of parts) {
-		const own = tables.find((table) => table.name === part.name);
-		const names = own ? new Set(own.rows.map((row) => row.name)) : all;
+		const names = new Set();
+		for (const table of tables) {
+			if (table.kind === "props" && (table.name ?? rootName) === part.name) {
+				for (const row of table.rows) names.add(row.name);
+			}
+		}
 		for (const prop of part.props) {
 			if (!names.has(prop)) problems.push(`does not list the prop ${part.name}.${prop}`);
 		}
 	}
-	for (const table of pageProps(markdown)) {
+	for (const table of tables) {
 		for (const row of table.rows) {
 			for (const name of new Set(row.type.match(/\b[A-Z]\w*/g))) {
 				const values = unions.get(name);
@@ -134,14 +138,14 @@ export function compileExamples(examples) {
 }
 
 /** Checks every component page against the public props of its component. */
-export async function checkPages({ pageRoot = root } = {}) {
+export async function checkPages() {
 	const { componentTypes } = await import("./build-llms.props.mjs");
 	const { pages, unions } = componentTypes();
 	const { startText } = await loadIndex();
 	const examples = [{ name: "start", code: pageExample(startText()) }];
 	const problems = [];
 	for (const entry of documentationIndex().components) {
-		const markdown = readFileSync(join(pageRoot, entry.path), "utf8");
+		const markdown = readFileSync(join(root, entry.path), "utf8");
 		const directory = entry.path.split("/").at(-2);
 		const found = pageProblems(markdown, pages.get(directory) ?? [], unions);
 		problems.push(...found.map((problem) => `${entry.name} ${problem}`));
