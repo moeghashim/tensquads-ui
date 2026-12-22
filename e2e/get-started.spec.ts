@@ -132,7 +132,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 	});
 }
 
-test("both setup paths show the build pin and matching agent instructions", async ({ page }) => {
+test("both setup paths show the release address and matching agent instructions", async ({ page }) => {
 	await openPreview(page, enLight, "/get-started");
 	const app = page.getByRole("radio", { name: "New app" });
 	await expect(app).toBeChecked();
