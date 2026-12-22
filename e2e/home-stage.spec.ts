@@ -62,6 +62,19 @@ test("focus stays on the menu item, and the controls of the screen work", async 
 	await expect(workspace(page).getByRole("status")).toContainText("Your menu is live.");
 });
 
+test("each day on the phone chart receives a press at the far edge of its 44px target", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await openPreview(page, enLight);
+	const days = workspace(page).locator(".ts-bar-chart__column");
+	await expect(days).toHaveCount(7);
+	for (const day of await days.all()) {
+		await day.scrollIntoViewIfNeeded();
+		await day.click({ position: { x: 43, y: 43 } });
+		await expect(day).toBeFocused();
+	}
+});
+
 test("Approve shows its result and Petra answers", async ({ page }) => {
 	await openAtRest(page);
 	await expect(workspace(page)).not.toContainText("task-");
