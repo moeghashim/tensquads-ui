@@ -632,7 +632,7 @@ On the store owner dashboard, the first four metric tiles show weekly comparison
 
 ## Deploy
 
-The free plan of Cloudflare gives a request 10 ms of CPU time, and a rendered page needs more. So the deploy renders every page of the gallery one time, for each language and theme, and the Worker sends the file. An address without a file, such as one with a tracking parameter, renders as before.
+The free plan of Cloudflare gives a request 10 ms of CPU time, and a rendered page needs more. So the deploy renders every page of the gallery one time, for each language and theme, and the Worker sends the file. An address with a tracking parameter, such as `utm_source`, redirects to the same address without it, and any other address without a file renders as before.
 
 `mise exec -- pnpm run deploy:preview` builds, renders and deploys. To upload a review version, render between the build and the upload:
 

@@ -70,6 +70,28 @@ export async function pageFile(url: URL) {
 	return `${pagesFolder}/${address.locale}-${address.theme}/${name}.page`;
 }
 
+/** Parameters that only tell where a visitor came from. No page reads them. */
+const tracking = /^(utm_.*|fbclid|gclid|msclkid|igshid|mc_cid|mc_eid|ref_src)$/;
+
+/**
+ * A page copies its address into its links, so a tracked address has no file and would render.
+ * The answer sends the visitor to the same address without the tracking parameters.
+ */
+export function untrackedRedirect(request: Request, pages: readonly string[]) {
+	const { pathname, search } = new URL(request.url);
+	// The path of a listed page starts with one slash, so `Location` cannot name another host.
+	if (!pages.includes(pathname)) return undefined;
+	const parts = search.slice(1).split("&");
+	// The parts that stay keep their spelling.
+	const kept = parts.filter((part) => !tracking.test(new URLSearchParams(part).keys().next().value ?? ""));
+	if (kept.length === parts.length) return undefined;
+	const query = kept.join("&");
+	return new Response(null, {
+		status: 302,
+		headers: { Location: query ? `${pathname}?${query}` : pathname, Vary: "Accept" },
+	});
+}
+
 /** The answer from the file of this page, or nothing when the Worker must render it. */
 export async function prerenderedPage(request: Request, pages: readonly string[], assets: Assets | undefined) {
 	const url = new URL(request.url);

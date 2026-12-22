@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import files, { htmlPaths as pages } from "virtual:agent-docs";
 import start, { createServerEntry } from "@tanstack/react-start/server-entry";
-import { prerenderedPage } from "./prerendered";
+import { prerenderedPage, untrackedRedirect } from "./prerendered";
 
 const types: Record<string, string> = {
 	".md": "text/markdown; charset=utf-8",
@@ -130,8 +130,8 @@ export default createServerEntry({
 		// The second test is the one that TanStack Start makes before it answers 406.
 		const wantsHtml = format === "html" || /(^|,)\s*(\*\/\*|text\/html)/.test(request.headers.get("Accept") || "*/*");
 		if (reading && format !== "markdown" && wantsHtml) {
-			const file = await prerenderedPage(request, pages, env.ASSETS);
-			if (file) return file;
+			const answer = untrackedRedirect(request, pages) ?? (await prerenderedPage(request, pages, env.ASSETS));
+			if (answer) return answer;
 		}
 		let htmlRequest = request;
 		if (format === "html") {

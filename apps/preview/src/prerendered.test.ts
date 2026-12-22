@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { pageFile, prerenderedPage } from "./prerendered";
+import { pageFile, prerenderedPage, untrackedRedirect } from "./prerendered";
 
 const file = (address: string) => pageFile(new URL(address, "https://gallery.test"));
 const pages = ["/", "/components"];
@@ -63,7 +63,7 @@ test("a page with a file has the headers of a rendered page", async () => {
 
 test("the Worker renders an address without a file", async () => {
 	const assets = await assetsWith("/components");
-	expect(await answer("/components?utm_source=a", assets)).toBeUndefined();
+	expect(await answer("/components?q=a", assets)).toBeUndefined();
 	expect(await answer("/components?dir=rtl", assets)).toBeUndefined();
 	expect(await prerenderedPage(new Request("https://gallery.test/components"), pages, undefined)).toBeUndefined();
 });
@@ -73,4 +73,40 @@ test("an address that is not a page reads no file", async () => {
 	expect(await answer("/__pages/manifest.json", assets)).toBeUndefined();
 	expect(await answer("/components/", assets)).toBeUndefined();
 	expect(assets.asked).toEqual([]);
+});
+
+const redirect = (address: string) => untrackedRedirect(new Request(`https://gallery.test${address}`), pages);
+
+test("a tracked address redirects to the same address without the tracking parameters", () => {
+	const names = ["utm_source", "utm_x", "fbclid", "gclid", "msclkid", "igshid", "mc_cid", "mc_eid", "ref_src"];
+	for (const name of names) {
+		const response = redirect(`/components?${name}=1`);
+		expect(response?.status).toBe(302);
+		expect([...(response?.headers ?? [])]).toEqual([
+			["location", "/components"],
+			["vary", "Accept"],
+		]);
+	}
+	expect(redirect("/?gclid=1")?.headers.get("Location")).toBe("/");
+});
+
+test("the other parameters keep their spelling and order", () => {
+	const location = redirect("/components?q=a%20b&utm_source=x&locale=ar&fbclid=1&x=1&x=2")?.headers.get("Location");
+	expect(location).toBe("/components?q=a%20b&locale=ar&x=1&x=2");
+	expect(redirect(location ?? "")).toBeUndefined();
+});
+
+test("no redirect for a clean address or for a path that is not a page", () => {
+	for (const address of [
+		"/components",
+		"/components?locale=ar",
+		"/components?utm=1&ref=2",
+		// The router already redirects a trailing slash without a render.
+		"/components/?utm_source=x",
+		"/nope?utm_source=x",
+		"//evil.test/?utm_source=x",
+		"//evil.test?utm_source=x",
+	]) {
+		expect(redirect(address), address).toBeUndefined();
+	}
 });
