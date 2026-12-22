@@ -2,7 +2,7 @@ import { galleryOrigin } from "../../../scripts/gallery-origin";
 import { createExample, installExample } from "./install-commands";
 import type { Locale } from "./state";
 
-export const startUrl = `${galleryOrigin}/start.md`;
+const startUrl = `${galleryOrigin}/start.md`;
 
 export function addCommand(template: string) {
 	return `npx tensquads-ui add ${template}`;
