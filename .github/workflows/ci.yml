@@ -122,6 +122,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVIDENCE_FOUND: ${{ steps.evidence.outputs.found }}
           EVIDENCE_RAN: ${{ steps.evidence.outputs.git_install }}
         run: |
           if [ "$EVIDENCE_RAN" = "true" ]; then
@@ -130,7 +131,7 @@ jobs:
             exit 0
           fi
 
-          if [ "$EVENT_NAME" != "pull_request" ]; then
+          if [ "$EVIDENCE_FOUND" = "true" ] || [ "$EVENT_NAME" != "pull_request" ]; then
             echo "Event is $EVENT_NAME; running check:git-install."
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
@@ -211,6 +212,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVIDENCE_FOUND: ${{ steps.evidence.outputs.found }}
           EVIDENCE_RAN: ${{ steps.evidence.outputs.next }}
         run: |
           if [ "$EVIDENCE_RAN" = "true" ]; then
@@ -219,7 +221,7 @@ jobs:
             exit 0
           fi
 
-          if [ "$EVENT_NAME" != "pull_request" ]; then
+          if [ "$EVIDENCE_FOUND" = "true" ] || [ "$EVENT_NAME" != "pull_request" ]; then
             echo "Event is $EVENT_NAME; running check:next."
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0

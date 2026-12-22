@@ -25,29 +25,25 @@ const MAX_PARENTS = 10;
  * The evidence for one tree, or null. The API decides which run it is; the artifact only adds which
  * optional checks ran. Several artifacts can have the name (another run, a fork).
  */
-export function lookup(api, repo, tree) {
+function lookup(api, repo, tree) {
 	const name = `ci-evidence-${tree}`;
 	for (const artifact of api.artifacts(name).slice(0, MAX_ARTIFACTS)) {
-		try {
-			const id = artifact.workflow_run.id;
-			if (artifact.name !== name || artifact.expired !== false || !Number.isSafeInteger(id)) continue;
-			const run = api.run(id);
-			const proven =
-				run.id === id &&
-				run.path === WORKFLOW &&
-				run.repository.full_name === repo &&
-				run.head_repository.full_name === repo &&
-				run.status === "completed" &&
-				run.conclusion === "success" &&
-				run.head_commit.tree_id === tree;
-			if (!proven) continue;
-			const content = api.content(id, name);
-			if (content.tree !== tree || content.runId !== id) continue;
-			if (typeof content.gitInstall !== "boolean" || typeof content.next !== "boolean") continue;
-			return { runId: id, gitInstall: content.gitInstall, next: content.next };
-		} catch (error) {
-			console.log(`One ${name} artifact cannot be checked: ${error.message}`);
-		}
+		const id = artifact.workflow_run.id;
+		if (artifact.name !== name || artifact.expired !== false || !Number.isSafeInteger(id)) continue;
+		const run = api.run(id);
+		const proven =
+			run.id === id &&
+			run.path === WORKFLOW &&
+			run.repository.full_name === repo &&
+			run.head_repository.full_name === repo &&
+			run.status === "completed" &&
+			run.conclusion === "success" &&
+			run.head_commit.tree_id === tree;
+		if (!proven) continue;
+		const content = api.content(id, name);
+		if (content.tree !== tree || content.runId !== id) continue;
+		if (typeof content.gitInstall !== "boolean" || typeof content.next !== "boolean") continue;
+		return { runId: id, gitInstall: content.gitInstall, next: content.next };
 	}
 	return null;
 }

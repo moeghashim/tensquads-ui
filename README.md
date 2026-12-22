@@ -685,7 +685,7 @@ Each job looks for evidence before its setup. The evidence is valid only when al
 - The run completed with success.
 - The tree of its head commit is the same tree.
 
-With valid evidence, `check`, `unit` and `e2e` end at once. `git-install` and `check:next` end at once only when the evidence says that they ran. Otherwise they follow their usual rules.
+With valid evidence, `check`, `unit` and `e2e` end at once. `git-install` and `check:next` end at once only when the evidence says that they ran. Otherwise they run.
 
 A push to `main` can have no evidence for its tree. CI then looks at up to ten first parents. It takes the nearest one with evidence. It asks the selector for the changes since that commit. If the answer is `none`, no browser test runs. All other checks run. Any other answer runs the full suite.
 

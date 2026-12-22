@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { decide, find, lookup } from "./ci-evidence.mjs";
+import { decide, find } from "./ci-evidence.mjs";
 
 const REPO = "owner/repo";
 const TREE = "a".repeat(40);
@@ -78,9 +78,13 @@ describe("evidence for one tree", () => {
 		expect(search(api).full?.runId).toBe(1);
 	});
 
-	it("goes on when the check of one artifact throws", () => {
-		const api = fakeApi({ artifacts: [artifact(9), artifact(1)] });
-		expect(lookup(api, REPO, TREE)?.runId).toBe(1);
+	it.each(["run", "content"] as const)("stops before a valid second artifact when %s fails", (call) => {
+		const api = fakeApi({ artifacts: [artifact(9), artifact(1)], runs: [run(9), run(1)] });
+		const failing = (id: number) => {
+			if (id === 9) throw new Error("HTTP 503");
+			return api[call](id);
+		};
+		expect(search({ ...api, [call]: failing })).toEqual(NOTHING);
 	});
 
 	it.each(["artifacts", "run", "content"])("finds nothing when the API call %s fails", (call) => {
@@ -133,6 +137,18 @@ describe("the parent rule", () => {
 		});
 		return { result, planned };
 	};
+
+	it("does not reuse a proven parent after a failed head lookup", () => {
+		const broken = {
+			...api,
+			artifacts: (name: string) => (name === NAME ? [artifact(9)] : api.artifacts(name)),
+			run: (id: number) => {
+				if (id === 9) throw new Error("HTTP 503");
+				return api.run(id);
+			},
+		};
+		expect(push(commits(2, 1), "none", { api: broken })).toEqual({ result: NOTHING, planned: [] });
+	});
 
 	it("uses the nearest first parent with evidence when the selector says none", () => {
 		const rows = commits(5, 2);

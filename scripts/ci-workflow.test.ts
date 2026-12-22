@@ -932,14 +932,24 @@ describe("CI evidence in the workflow", () => {
 		expect(proof.id).toBe("proof");
 		const dir = mkdtempSync(join(tmpdir(), "ci-scope-"));
 		try {
-			for (const [value, expected] of [
-				["true", "reused=true"],
-				["false", "run=true"],
-				["", "run=true"],
+			for (const [event, value, expected] of [
+				["push", "true", "reused=true"],
+				["push", "false", "run=true"],
+				["push", "", "run=true"],
+				["pull_request", "true", "reused=true"],
+				["pull_request", "false", "run=true"],
 			] as const) {
-				const output = join(dir, `output-${value}`);
+				const output = join(dir, `output-${event}-${value}`);
+				const steps = { evidence: { outputs: { found: value ? "true" : "", [key]: value } } };
 				execFileSync("bash", ["-ec", scope.run!], {
-					env: { ...process.env, EVENT_NAME: "push", EVIDENCE_RAN: value, GITHUB_OUTPUT: output },
+					cwd: dir,
+					env: {
+						...process.env,
+						EVENT_NAME: event,
+						EVIDENCE_FOUND: String(evaluateExpression(scope.env!.EVIDENCE_FOUND!, { steps })),
+						EVIDENCE_RAN: String(evaluateExpression(scope.env!.EVIDENCE_RAN!, { steps })),
+						GITHUB_OUTPUT: output,
+					},
 				});
 				expect(readFileSync(output, "utf8").trim()).toBe(expected);
 			}
