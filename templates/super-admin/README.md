@@ -46,7 +46,9 @@ export default function Page() {
 
 Change `stores`, not the screens. `types.ts` types each `StoreRecord`. Totals and health come from the list.
 
-With your own `stores`, also pass `now`, `currency` and `visits`. Supply every amount across all stores in that currency. Totals and comparisons use the amounts as given, without conversion. Without `now`, the screens read the date of the sample. Without `visits`, the access log is empty.
+With your own `stores`, also pass `now` and `currency`. Supply every amount across all stores in that currency. Totals and comparisons use the amounts as given, without conversion. Without `now`, the screens read the date of the sample.
+
+If you pass `visits`, the access log and store history show only the visits you supply. Add each completed visit in `onLeave` and pass the updated list, newest first. If you omit `visits`, the template keeps visits for this session and includes sample history only when you use the sample stores.
 
 | Callback | When | Refused |
 | --- | --- | --- |

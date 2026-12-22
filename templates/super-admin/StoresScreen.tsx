@@ -48,7 +48,7 @@ import {
 	viewSort,
 } from "./derive";
 import { fill, text } from "./format";
-import { CardState, HealthBadge, Tiles, type Ui } from "./parts";
+import { CardState, HealthBadge, serverProblem, Tiles, type Ui } from "./parts";
 import { type CardId, costCategories, type LoadStatus, type ServerKind, type StoreRecord } from "./types";
 
 /** What a person chose on the list. It stays while a store is open. */
@@ -276,12 +276,8 @@ export function StoresScreen({
 		let focus: "problem" | "cost" = "problem";
 		if (down) {
 			const state = store.servers[down].state;
-			const since = store.servers[down].stoppedAt;
-			const minutes = since ? Math.max(0, Math.round((Date.parse(now) - Date.parse(since)) / 60_000)) : 0;
 			message = [
-				state === "restarting"
-					? fill(copy.needs.restarting, { server: copy.serverNames[down] })
-					: fill(copy.needs.stopped, { server: copy.serverNames[down], ago: f.plural(copy.minutesAgo, minutes) }),
+				serverProblem(ui, store, down, now),
 				store.waitingOrders ? f.plural(copy.waiting, store.waitingOrders) : "",
 			].join(" ");
 			label = state === "stopped" ? copy.needs.fix : copy.needs.open;
@@ -351,7 +347,9 @@ export function StoresScreen({
 					{
 						label: copy.tiles.costMonth,
 						value: money(totals.cost, 2),
-						foot: fill(copy.ofPlan, { p: f.percent(totals.planRevenue ? totals.cost / totals.planRevenue : 0) }),
+						foot: totals.planRevenue
+							? fill(copy.ofPlan, { p: f.percent(totals.cost / totals.planRevenue) })
+							: copy.foots.thisMonth,
 					},
 					{
 						label: copy.tiles.serversRunning,
@@ -364,7 +362,7 @@ export function StoresScreen({
 									: "",
 							]
 								.filter(Boolean)
-								.join(" · ") || copy.allRunning,
+								.join(locale === "ar" ? "، " : ", ") || copy.allRunning,
 					},
 					{
 						label: copy.tiles.errors,

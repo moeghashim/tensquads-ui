@@ -3,7 +3,7 @@
 import { Icon } from "@tensquads/ui/icons";
 import { Button, Sidebar, SidebarBrand, SidebarItem, SidebarUser } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AccessLog } from "./AccessLog";
 import { sampleAdmin, sampleNow, sampleStores, sampleVisits } from "./data";
 import { countedServers, needingStores } from "./derive";
@@ -16,9 +16,9 @@ import { firstChoice, type ListChoice, StoresScreen } from "./StoresScreen";
 import type { AdminUser, CardId, LoadStatus, ServerKind, StoreRecord, Visit } from "./types";
 
 export type SuperAdminProps = {
-	/** Your stores. With them, also pass `now`, `currency` and `visits`: the defaults are for the sample. */
+	/** Your stores. With them, also pass `now` and `currency`: the defaults are for the sample. */
 	stores?: readonly StoreRecord[];
-	/** Every visit of an admin to a store, newest first. */
+	/** The complete log, newest first. Add visits in onLeave. If omitted, the template keeps local visits and includes sample history only for sample stores. */
 	visits?: readonly Visit[];
 	/** Restarts one server of one store. Reject the promise to refuse. */
 	onRestartServer?: (storeId: string, server: ServerKind) => unknown;
@@ -76,29 +76,16 @@ export function SuperAdmin({ locale = "en", onLocaleChange, ...props }: SuperAdm
 	return <Admin {...props} locale={shown} changeLocale={changeLocale} />;
 }
 
-type Screen = { name: "stores" } | { name: "log" } | { name: "store" | "owner"; id: string };
+type Screen = { name: "stores" } | { name: "log" } | { name: "store"; id: string };
 type Target = "title" | "problem" | "cost" | "bar";
 type Session = {
-	storeId: string;
+	store: StoreRecord;
 	mode: "view" | "edit";
 	reason?: string;
 	startedAt: number;
 	endsAt: number;
 };
 const VISIT_LENGTH = 60 * 60 * 1000;
-// One array for every render, so the visits of this screen are not reset.
-const noVisits: readonly Visit[] = [];
-
-/** The visits of the host with the ones that ended on this screen. New data from the host replaces them. */
-function useVisits(given: readonly Visit[]) {
-	const [work, setWork] = useState({ from: given, added: [] as Visit[] });
-	if (work.from !== given) setWork({ from: given, added: [] });
-	const record = (visit: Visit) => {
-		// A host that adds the visit itself in onLeave has already passed new data.
-		setWork((current) => (current.from === given ? { ...current, added: [visit, ...current.added] } : current));
-	};
-	return { visits: [...work.added, ...given], record };
-}
 
 /** Moves focus to the title or to one section after a screen opens. */
 function useFocusAfterNavigation() {
@@ -162,22 +149,26 @@ function useRestarts(
 			}
 			return { ...current, runs: { ...current.runs, [id]: runs } };
 		});
-	const stores = given.map((store) => {
-		const restarts = Object.entries(work.runs[store.id] ?? {}) as [ServerKind, Restart][];
-		const updated = restarts.reduce<StoreRecord>((result, [kind, run]) => {
-			if (run.status === "failed") return result;
-			const { stoppedAt, ...server } = result.servers[kind];
-			const state = run.status === "restarted" ? ("running" as const) : ("restarting" as const);
-			return {
-				...result,
-				servers: {
-					...result.servers,
-					[kind]: { ...server, state, stoppedAt: run.status === "restarted" ? undefined : stoppedAt },
-				},
-			};
-		}, store);
-		return restarts.some(([, run]) => run.orders) ? { ...updated, waitingOrders: undefined } : updated;
-	});
+	const stores = useMemo(
+		() =>
+			given.map((store) => {
+				const restarts = Object.entries(work.runs[store.id] ?? {}) as [ServerKind, Restart][];
+				const updated = restarts.reduce<StoreRecord>((result, [kind, run]) => {
+					if (run.status === "failed") return result;
+					const { stoppedAt, ...server } = result.servers[kind];
+					const state = run.status === "restarted" ? ("running" as const) : ("restarting" as const);
+					return {
+						...result,
+						servers: {
+							...result.servers,
+							[kind]: { ...server, state, stoppedAt: run.status === "restarted" ? undefined : stoppedAt },
+						},
+					};
+				}, store);
+				return restarts.some(([, run]) => run.orders) ? { ...updated, waitingOrders: undefined } : updated;
+			}),
+		[given, work.runs],
+	);
 	const restart = async (id: string, server: ServerKind) => {
 		const store = stores.find((item) => item.id === id);
 		if (!store || store.servers[server].state !== "stopped") return;
@@ -229,8 +220,8 @@ function Admin({
 	onViewChange,
 }: AdminProps) {
 	const given = hostStores ?? sampleStores;
-	// The sample visits belong to the sample stores. A host with its own stores sees only its own visits.
-	const givenVisits = hostVisits ?? (hostStores ? noVisits : sampleVisits);
+	const [localVisits, setLocalVisits] = useState<Visit[]>([]);
+	const visits = hostVisits ?? (hostStores ? localVisits : [...localVisits, ...sampleVisits]);
 	const ui = makeUi(locale, { currency, headingLevel, onRetry });
 	const [list, setList] = useState<ListChoice>(firstChoice);
 	const [message, setMessage] = useState("");
@@ -241,14 +232,13 @@ function Admin({
 		),
 	);
 	const { main, focusOn } = useFocusAfterNavigation();
-	const { visits, record } = useVisits(givenVisits);
 	const [session, setSession] = useState<Session>();
 	const [opening, setOpening] = useState<string>();
 	const [leaving, setLeaving] = useState(false);
 	const [leaveFailed, setLeaveFailed] = useState(false);
 	const [notice, setNotice] = useState<{ storeId: string; tone: "info" | "danger"; text: string }>();
 	const openingRef = useRef(false);
-	const pendingLeave = useRef<typeof record | undefined>(undefined);
+	const pendingLeave = useRef<number | undefined>(undefined);
 	const store = "id" in screen ? stores.find((item) => item.id === screen.id) : undefined;
 	const hostView = views.find((item) => item.id === view);
 	const open = (next: Screen, focus: Target = "title") => {
@@ -257,22 +247,19 @@ function Admin({
 		setScreen(next);
 		focusOn(focus);
 	};
-	const nameOf = (id: string) => {
-		const found = stores.find((item) => item.id === id);
-		return found ? text(found.name, locale) : id;
-	};
 	const viewAsOwner = async (id: string) => {
-		if (openingRef.current) return;
+		const target = stores.find((item) => item.id === id);
+		if (!target || openingRef.current) return;
 		openingRef.current = true;
 		setOpening(id);
 		setNotice(undefined);
 		try {
 			await onOpenAsOwner?.(id);
 			const startedAt = Date.now();
-			setSession({ storeId: id, mode: "view", startedAt, endsAt: startedAt + VISIT_LENGTH });
+			setSession({ store: target, mode: "view", startedAt, endsAt: startedAt + VISIT_LENGTH });
 			setLeaveFailed(false);
-			open({ name: "owner", id }, "bar");
-			setMessage(fill(ui.copy.announce.viewing, { store: nameOf(id) }));
+			open({ name: "store", id }, "bar");
+			setMessage(fill(ui.copy.announce.viewing, { store: text(target.name, locale) }));
 		} catch {
 			setNotice({ storeId: id, tone: "danger", text: ui.copy.openFailed });
 		} finally {
@@ -280,38 +267,50 @@ function Admin({
 			setOpening(undefined);
 		}
 	};
-	const finish = (visit: Session, save: typeof record, expired: boolean) => {
+	const finish = (expired: boolean) => {
+		const visit = session;
+		if (!visit) return;
 		pendingLeave.current = undefined;
 		setLeaving(false);
-		save({
-			id: `visit-${visit.startedAt}`,
-			admin: admin.name,
-			storeId: visit.storeId,
-			at: now,
-			mode: visit.mode === "edit" ? "changes" : "view",
-			reason: visit.reason,
-			seconds: Math.floor((Math.min(Date.now(), visit.endsAt) - visit.startedAt) / 1000),
-		});
+		const storeId = visit.store.id;
+		if (!hostVisits) {
+			const entry: Visit = {
+				id: `visit-${visit.startedAt}`,
+				admin: admin.name,
+				storeId,
+				at: now,
+				mode: visit.mode === "edit" ? "changes" : "view",
+				reason: visit.reason,
+				seconds: Math.floor((Math.min(Date.now(), visit.endsAt) - visit.startedAt) / 1000),
+			};
+			setLocalVisits((current) => [entry, ...current]);
+		}
 		setSession(undefined);
-		open({ name: "store", id: visit.storeId });
-		const message = fill(expired ? ui.copy.expired : ui.copy.announce.left, { store: nameOf(visit.storeId) });
-		if (expired) setNotice({ storeId: visit.storeId, tone: "info", text: message });
+		open(store ? { name: "store", id: storeId } : { name: "stores" });
+		const message = fill(expired ? ui.copy.expired : ui.copy.announce.left, {
+			store: text(visit.store.name, locale),
+		});
+		if (expired || !store) setNotice({ storeId, tone: "info", text: message });
 		setMessage(message);
 	};
+	const finishCurrent = useRef(finish);
+	useLayoutEffect(() => {
+		finishCurrent.current = finish;
+	});
 	const leave = async (visit: Session, expired: boolean) => {
-		const pending = pendingLeave.current;
+		const pending = pendingLeave.current !== undefined;
 		if (expired || Date.now() >= visit.endsAt) {
-			finish(visit, pending ?? record, true);
+			finish(true);
 		} else if (!pending) {
-			pendingLeave.current = record;
+			pendingLeave.current = visit.startedAt;
 			setLeaving(true);
 			setLeaveFailed(false);
 		}
 		if (pending) return;
 		try {
-			await onLeave?.(visit.storeId);
+			await onLeave?.(visit.store.id);
 		} catch {
-			if (pendingLeave.current !== record) return;
+			if (pendingLeave.current !== visit.startedAt) return;
 			if (Date.now() < visit.endsAt) {
 				pendingLeave.current = undefined;
 				setLeaving(false);
@@ -319,7 +318,7 @@ function Admin({
 				return;
 			}
 		}
-		if (pendingLeave.current === record) finish(visit, record, Date.now() >= visit.endsAt);
+		if (pendingLeave.current === visit.startedAt) finishCurrent.current(Date.now() >= visit.endsAt);
 	};
 	const cards: Partial<Record<CardId, LoadStatus>> = status
 		? {
@@ -336,7 +335,9 @@ function Admin({
 			}
 		: ownCards;
 
-	if (screen.name === "owner" && store && session) {
+	if (session) {
+		if (store && store !== session.store) setSession({ ...session, store });
+		const ownerStore = session.store;
 		const context = {
 			mode: session.mode,
 			locale,
@@ -348,13 +349,15 @@ function Admin({
 			<div ref={main} className="super-admin super-admin--owner">
 				<OwnerView
 					ui={ui}
-					store={store}
+					store={ownerStore}
 					mode={session.mode}
 					endsAt={session.endsAt}
 					leaving={leaving}
 					leaveFailed={leaveFailed}
 					onAllowChanges={async (reason) => {
-						await onAllowChanges?.(store.id, reason);
+						if (pendingLeave.current !== undefined) return;
+						await onAllowChanges?.(ownerStore.id, reason);
+						if (pendingLeave.current !== undefined) return;
 						// This answer can come after the visit ended and another one started.
 						setSession((current) =>
 							current?.startedAt === session.startedAt ? { ...current, mode: "edit", reason } : current,
@@ -364,9 +367,9 @@ function Admin({
 					onExpire={() => leave(session, true)}
 				>
 					{renderWorkspace ? (
-						renderWorkspace(store, context)
+						renderWorkspace(ownerStore, context)
 					) : (
-						<OwnerWorkspace key={store.id} store={store} now={now} {...context} />
+						<OwnerWorkspace key={ownerStore.id} store={ownerStore} now={now} {...context} />
 					)}
 				</OwnerView>
 				<p className="ts-visually-hidden" role="status">

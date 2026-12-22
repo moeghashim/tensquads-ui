@@ -171,7 +171,7 @@ const openOwnerView = async () => {
 test.each([true, false])("expiry ends the visit with an unanswered leave (manual: %s)", async (manual) => {
 	vi.useFakeTimers();
 	const onLeave = vi.fn(() => new Promise<void>(() => {}));
-	render(<SuperAdmin visits={[]} onLeave={onLeave} />);
+	render(<SuperAdmin stores={sampleStores} onLeave={onLeave} />);
 	const bar = await openOwnerView();
 	if (manual) fireEvent.click(within(bar).getByRole("button", { name: "Leave" }));
 	await act(() => vi.advanceTimersByTimeAsync(HOUR));
@@ -179,6 +179,54 @@ test.each([true, false])("expiry ends the visit with an unanswered leave (manual
 	expect(screen.getByText("60 min")).toBeTruthy();
 	expect(screen.getAllByText("Your hour ended. You left the owner view of Harbor Grill.").length).toBeGreaterThan(0);
 	expect(onLeave).toHaveBeenCalledTimes(1);
+});
+
+test("a pending leave blocks changes and returns to Stores if the store disappears", async () => {
+	let resolve = () => {};
+	const leave = new Promise<void>((done) => {
+		resolve = done;
+	});
+	const { rerender } = render(<SuperAdmin stores={sampleStores} onLeave={() => leave} />);
+	const bar = await openOwnerView();
+	fireEvent.click(within(bar).getByRole("button", { name: "Leave" }));
+	fireEvent.click(within(bar).getByRole("button", { name: "Allow changes" }));
+	expect(screen.queryByRole("dialog", { hidden: true })).toBeNull();
+	rerender(<SuperAdmin stores={[]} />);
+	expect(bar.isConnected).toBe(true);
+	await act(async () => resolve());
+	expect(screen.getByText("No stores yet")).toBeTruthy();
+	expect(within(screen.getByRole("main")).getByText(/You left the owner view of Harbor Grill/)).toBeTruthy();
+	fireEvent.click(screen.getByRole("button", { name: "Access log" }));
+	expect(screen.getByText("View only")).toBeTruthy();
+});
+
+test("expiry uses the last known store and a refresh cannot reopen the visit", async () => {
+	vi.useFakeTimers();
+	const onLeave = vi.fn();
+	const { rerender } = render(<SuperAdmin stores={sampleStores} onLeave={onLeave} />);
+	const bar = await openOwnerView();
+	rerender(<SuperAdmin stores={[{ ...byId("harbor-grill"), name: "Harbor Cafe" }]} onLeave={onLeave} />);
+	rerender(<SuperAdmin stores={[]} onLeave={onLeave} />);
+	expect(bar.textContent).toContain("Harbor Cafe");
+	await act(() => vi.advanceTimersByTimeAsync(HOUR));
+	expect(onLeave).toHaveBeenCalledTimes(1);
+	expect(
+		within(screen.getByRole("main")).getByText("Your hour ended. You left the owner view of Harbor Cafe."),
+	).toBeTruthy();
+	rerender(<SuperAdmin stores={sampleStores} onLeave={onLeave} />);
+	expect(screen.getByRole("searchbox")).toBeTruthy();
+	fireEvent.click(screen.getByRole("button", { name: "Access log" }));
+	expect(screen.getByText("60 min")).toBeTruthy();
+});
+
+test("an empty host log stays empty in store history and the access log", async () => {
+	render(<SuperAdmin visits={[]} />);
+	const bar = await openOwnerView();
+	fireEvent.click(within(bar).getByRole("button", { name: "Leave" }));
+	await act(async () => {});
+	expect(screen.getByText("Nobody has opened this store")).toBeTruthy();
+	fireEvent.click(screen.getByRole("button", { name: "Access log" }));
+	expect(screen.getByText("No visits yet")).toBeTruthy();
 });
 
 test("the host can supply the visit before leave resolves", async () => {
@@ -330,4 +378,20 @@ test("the 14-day column includes sales from the previous month", () => {
 	render(<SuperAdmin stores={[{ ...store, sales }]} now="2027-01-01T12:00Z" />);
 	fireEvent.click(screen.getByRole("radio", { name: "Sales" }));
 	expect(screen.getByRole("img", { name: "$25 in the last 14 days" })).toBeTruthy();
+});
+
+test("a trial without revenue shows the cost period instead of a percentage", () => {
+	render(<SuperAdmin stores={[byId("casa-verde")]} />);
+	expect(screen.getByText("This month")).toBeTruthy();
+	expect(screen.queryByText(/% of plan revenue/)).toBeNull();
+});
+
+test("Needs you and the store banner omit unknown stoppage times", () => {
+	const store = byId("harbor-grill");
+	render(
+		<SuperAdmin stores={[{ ...store, servers: { ...store.servers, squad: { state: "stopped", uptime: 95 } } }]} />,
+	);
+	expect(screen.getByText("The squad server is stopped. 6 orders are waiting.")).toBeTruthy();
+	fireEvent.click(screen.getByRole("button", { name: "Fix: Harbor Grill" }));
+	expect(screen.getByText("The squad server is stopped.")).toBeTruthy();
 });

@@ -19,7 +19,7 @@ import { superAdminCopy } from "./copy";
 import { sampleApprovals } from "./data";
 import { averageOrder, hasDailySales, runningServers, salesInChart } from "./derive";
 import { fill, formats, initials, text } from "./format";
-import type { Approval, StoreRecord } from "./types";
+import type { StoreRecord } from "./types";
 
 const agents = ["pisa", "kyoto", "rio", "zurich", "giza"] as const;
 const DAY = 86_400_000;
@@ -32,7 +32,6 @@ export type OwnerWorkspaceProps = {
 	now: string;
 	headingLevel?: 1 | 2;
 	embedded?: boolean;
-	approvals?: (store: StoreRecord) => readonly Approval[];
 	onLocaleChange?: () => void;
 };
 
@@ -44,14 +43,13 @@ export function OwnerWorkspace({
 	now,
 	headingLevel = 1,
 	embedded,
-	approvals = sampleApprovals,
 	onLocaleChange,
 }: OwnerWorkspaceProps) {
 	const all = superAdminCopy[locale];
 	const copy = all.owner;
 	const f = formats(locale);
 	const [decisions, setDecisions] = useState<Record<string, "approve" | "reject">>({});
-	const items = approvals(store);
+	const items = sampleApprovals(store);
 	const paused = store.state === "paused";
 	const offline = !paused && store.servers.squad.state !== "running";
 	const presence = paused ? copy.paused : offline ? copy.offline : copy.online;

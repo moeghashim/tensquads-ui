@@ -69,6 +69,7 @@ export const superAdminCopy = {
 		},
 		needs: {
 			title: "Needs you",
+			stoppedWithoutTime: "The {server} is stopped.",
 			stopped: "The {server} stopped {ago}.",
 			restarting: "The {server} is restarting.",
 			over: "Costs {amount} more than its plan pays this month. Models are {p} of the cost.",
@@ -379,6 +380,7 @@ export const superAdminCopy = {
 		},
 		needs: {
 			title: "بحاجة إلى تدخّل",
+			stoppedWithoutTime: "{server} متوقف.",
 			stopped: "توقف {server} {ago}.",
 			restarting: "تجري إعادة تشغيل {server}.",
 			over: "التكلفة هذا الشهر تزيد على ما تدفعه الباقة بمقدار {amount}. حصة النماذج منها {p}.",

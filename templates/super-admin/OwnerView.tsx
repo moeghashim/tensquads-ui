@@ -63,10 +63,13 @@ export function OwnerView({
 				endsAt={endsAt}
 				locale={locale}
 				onRequestChanges={() => {
+					if (leaving) return;
 					setAllowed(false);
 					setAsking(true);
 				}}
-				onLeave={onLeave}
+				onLeave={() => {
+					if (!asking) onLeave();
+				}}
 				onExpire={onExpire}
 			>
 				{leaving && (
@@ -92,7 +95,7 @@ export function OwnerView({
 					</DialogDescription>
 					<AskForm
 						ui={ui}
-						busy={busy}
+						busy={busy || leaving}
 						onAllow={async (reason) => {
 							setBusy(true);
 							try {

@@ -5,7 +5,7 @@ import { AlertBanner, BarChart, Bars, Button, Card, DataTable, EmptyState, PageH
 import { useEffect, useRef } from "react";
 import { costOf, errorCount, hasDailySales, healthOf, keepOf, planPays, problemServer, salesInChart } from "./derive";
 import { fill, text } from "./format";
-import { CardState, HealthBadge, Tiles, type Ui } from "./parts";
+import { CardState, HealthBadge, serverProblem, Tiles, type Ui } from "./parts";
 import { ServerDot } from "./StoresScreen";
 import {
 	type CardId,
@@ -87,14 +87,8 @@ export function StorePage({
 		let description: string;
 		let action: ServerKind | undefined;
 		if (down) {
-			const since = store.servers[down].stoppedAt;
 			tone = "danger";
-			title = busy(down)
-				? fill(copy.needs.restarting, { server: copy.serverNames[down] })
-				: fill(copy.banner.downTitle, {
-						server: copy.serverNames[down],
-						time: since ? f.clock(since) : f.clock(now),
-					});
+			title = serverProblem(ui, store, down);
 			description = [
 				store.waitingOrders ? f.plural(copy.waiting, store.waitingOrders) : "",
 				down !== "web" && store.servers.web.state === "running" ? copy.banner.websiteUp : "",

@@ -6,7 +6,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { type SuperAdminCopy, superAdminCopy } from "./copy";
 import { healthOf } from "./derive";
 import { fill, formats } from "./format";
-import type { LoadStatus, StoreRecord } from "./types";
+import type { LoadStatus, ServerKind, StoreRecord } from "./types";
 
 export type Ui = {
 	locale: Locale;
@@ -20,6 +20,17 @@ export type Ui = {
 
 export function makeUi(locale: Locale, rest: Pick<Ui, "currency" | "headingLevel" | "onRetry">): Ui {
 	return { locale, copy: superAdminCopy[locale], f: formats(locale), ...rest };
+}
+
+export function serverProblem(ui: Ui, store: StoreRecord, kind: ServerKind, now?: string) {
+	const { copy, f } = ui;
+	const server = copy.serverNames[kind];
+	const { state, stoppedAt } = store.servers[kind];
+	if (state === "restarting") return fill(copy.needs.restarting, { server });
+	if (!stoppedAt) return fill(copy.needs.stoppedWithoutTime, { server });
+	if (!now) return fill(copy.banner.downTitle, { server, time: f.clock(stoppedAt) });
+	const minutes = Math.max(0, Math.round((Date.parse(now) - Date.parse(stoppedAt)) / 60_000));
+	return fill(copy.needs.stopped, { server, ago: f.plural(copy.minutesAgo, minutes) });
 }
 
 export function healthLabel(ui: Ui, store: StoreRecord) {
