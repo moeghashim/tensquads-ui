@@ -360,6 +360,7 @@ export function MenuKiosk({
 						}}
 						className="ob-kiosk__seg"
 					>
+						<SegmentedControlIndicator />
 						{menuDef.categories.map((cat) => (
 							<SegmentedControlItem key={cat.id} value={cat.id}>
 								{cat.label}
