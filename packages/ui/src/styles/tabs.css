@@ -110,7 +110,7 @@
 			block-size var(--ts-duration-spring-snappy) var(--ts-spring-snappy);
 	}
 
-	[dir="rtl"] [data-slot="tabs-indicator"].ts-tabs__indicator {
+	[data-slot="tabs-indicator"].ts-tabs__indicator:dir(rtl) {
 		inset-inline-start: calc(var(--active-tab-right) + var(--ts-space-2));
 	}
 

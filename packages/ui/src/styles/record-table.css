@@ -583,7 +583,7 @@
 		box-shadow: 4px 0 8px -4px var(--ts-alpha-10);
 	}
 
-	[dir="rtl"] .ts-rt-table[data-scrolled-inline] .ts-rt-pin-first {
+	.ts-rt-table[data-scrolled-inline] .ts-rt-pin-first:dir(rtl) {
 		box-shadow: -4px 0 8px -4px var(--ts-alpha-10);
 	}
 

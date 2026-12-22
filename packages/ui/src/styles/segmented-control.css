@@ -5,5 +5,5 @@
 	[data-slot="segmented-control-item"].ts-segmented-control__item[data-disabled] { color: var(--ts-text-disabled); cursor: not-allowed; }
 	[data-slot="segmented-control-item"].ts-segmented-control__item:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; }
 	[data-slot="segmented-control-indicator"].ts-segmented-control__indicator { position: absolute; z-index: -1; inset-block-start: var(--segmented-control-indicator-top); inset-inline-start: var(--segmented-control-indicator-left); inline-size: var(--segmented-control-indicator-width); block-size: var(--segmented-control-indicator-height); border-radius: var(--ts-radius-full); background: var(--ts-segmented-thumb); box-shadow: var(--ts-shadow-100); }
-	[dir="rtl"] [data-slot="segmented-control-indicator"].ts-segmented-control__indicator { inset-inline-start: var(--segmented-control-indicator-right); }
+	[data-slot="segmented-control-indicator"].ts-segmented-control__indicator:dir(rtl) { inset-inline-start: var(--segmented-control-indicator-right); }
 }

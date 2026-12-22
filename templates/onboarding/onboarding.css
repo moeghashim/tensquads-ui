@@ -42,7 +42,7 @@
 	vertical-align: middle;
 }
 
-[dir="rtl"] .ob-icon--mirror {
+.ob-icon--mirror:dir(rtl) {
 	transform: scaleX(-1);
 }
 
@@ -50,7 +50,7 @@
 	transform: scaleX(-1);
 }
 
-[dir="rtl"] .ob-icon--fwd {
+.ob-icon--fwd:dir(rtl) {
 	transform: none;
 }
 
