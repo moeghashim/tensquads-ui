@@ -185,6 +185,73 @@ export function renderAll() {
 	await verifyBundledCss("webpack 5", webpackOut);
 }
 
+// A simple screen must not pay for OpenUI or three.js, and tree shaking must keep the OpenUI registry.
+async function proveTreeShaking(fixtureDir) {
+	const previewRequire = createRequire(join(root, "apps/preview/package.json"));
+	const { build } = await import(pathToFileURL(previewRequire.resolve("vite")).href);
+	const bundle = async (name, code, external) => {
+		const entry = join(fixtureDir, `${name}.jsx`);
+		await writeFile(entry, code);
+		const { output } = await build({
+			root: fixtureDir,
+			configFile: false,
+			logLevel: "silent",
+			build: {
+				outDir: join(fixtureDir, `dist-${name}`),
+				rollupOptions: {
+					input: entry,
+					external,
+					preserveEntrySignatures: "exports-only",
+					output: { entryFileNames: "[name].mjs", chunkFileNames: "[name]-[hash].mjs" },
+				},
+			},
+		});
+		return output.filter((item) => item.type === "chunk");
+	};
+
+	const screen = await bundle(
+		"screen",
+		`import { ApprovalCard, BarChart, Button, Card, PageHeader, StatTile, TaskQueue } from "@tensquads/ui/react";
+import { createRoot } from "react-dom/client";
+createRoot(document.body).render(
+	<Card>{[ApprovalCard, BarChart, Button, PageHeader, StatTile, TaskQueue].map((Part) => Part.name)}</Card>,
+);
+`,
+	);
+	// The entry script is the entry chunk and every chunk that it imports without a delay.
+	const byName = new Map(screen.map((chunk) => [chunk.fileName, chunk]));
+	const loaded = new Set(screen.filter((chunk) => chunk.isEntry).map((chunk) => chunk.fileName));
+	for (const name of loaded) for (const next of byName.get(name).imports) if (byName.has(next)) loaded.add(next);
+	const entryChunks = screen.filter((chunk) => loaded.has(chunk.fileName));
+
+	const openui = await bundle(
+		"openui",
+		`import { createTensquadsLibrary, TensquadsRenderer } from "@tensquads/ui/openui";
+import { renderToStaticMarkup } from "react-dom/server";
+export const render = () => renderToStaticMarkup(<TensquadsRenderer stream='root = Button("Continue")' />);
+export const count = () => Object.keys(createTensquadsLibrary("en").components).length;
+`,
+		[/^react($|[-/])/],
+	);
+	for (const [name, dependency, control] of [
+		["OpenUI", /\/node_modules\/@openuidev\//, openui],
+		["three.js", /\/node_modules\/three\//, screen],
+	]) {
+		const contributes = (chunk) =>
+			chunk.moduleIds.some((id) => dependency.test(id) && chunk.modules[id].renderedLength > 0);
+		if (entryChunks.some(contributes)) throw new Error(`The entry script of a simple screen contains ${name}.`);
+		if (!control.some(contributes)) throw new Error(`The control bundle contains no rendered ${name} modules.`);
+	}
+
+	const installed = join(fixtureDir, "node_modules/@tensquads/ui/packages/ui/dist/react");
+	const expected = (await listFiles(installed)).filter((file) => file.endsWith(".openui.js")).length;
+	const built = await import(pathToFileURL(join(fixtureDir, "dist-openui/openui.mjs")).href);
+	if (built.count() !== expected || !built.render().includes("Continue")) {
+		throw new Error(`A bundled OpenUI app has ${built.count()} of ${expected} components or renders no stream.`);
+	}
+	console.log(`Tree shaking proof passed (${expected} OpenUI components, none in a simple screen).`);
+}
+
 // A Vite app that holds every template, added and wired with what the command prints.
 async function proveTemplates() {
 	const app = join(fixture, "vite-app");
@@ -388,6 +455,7 @@ try {
 		stdio: "inherit",
 	});
 	await proveBundlers(fixture);
+	await proveTreeShaking(fixture);
 	await proveTemplates();
 } finally {
 	await rm(fixture, { recursive: true, force: true });

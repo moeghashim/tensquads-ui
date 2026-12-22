@@ -180,6 +180,12 @@ export function SiteShell() {
 			<a className="site-skip" href="#main">
 				{design.skip}
 			</a>
+			{/* For agents that read the body. It comes after the skip link, so that stays the first page link. */}
+			<nav aria-label={locale === "ar" ? "لوكلاء البرمجة" : "For coding agents"} className="ts-visually-hidden">
+				<a href="/start.md" tabIndex={-1}>
+					{locale === "ar" ? "ابدأ من هنا: start.md" : "Start here: start.md"}
+				</a>
+			</nav>
 			<header className="site-header">
 				<div className="site-header__inner">
 					<div className="sl-header__start">

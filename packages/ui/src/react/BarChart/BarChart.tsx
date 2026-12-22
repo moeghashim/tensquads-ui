@@ -2,6 +2,7 @@
 
 import { type CSSProperties, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../Tooltip/Tooltip.js";
 
@@ -82,6 +83,33 @@ function useTickLayout(points: BarChartPoint[]) {
 	const measureRef = useRef<HTMLDivElement>(null);
 	const dates = useMemo(() => points.map((point) => compactDateLabel(point.label)), [points]);
 	const [layout, setLayout] = useState<TickLayout>({ compact: false, minPlotWidth: null });
+	// The plot starts at the newest point and stays there until the reader scrolls away.
+	const atNewest = useRef(true);
+	useEffect(() => {
+		const scroll = scrollRef.current;
+		const canvas = scroll?.firstElementChild;
+		if (!scroll || !canvas || typeof ResizeObserver === "undefined") return;
+		let placed = 0;
+		const onScroll = () => {
+			const hidden = scroll.scrollWidth - scroll.clientWidth;
+			if (Math.abs(scroll.scrollLeft) >= hidden - 1) atNewest.current = true;
+			else if (scroll.scrollLeft !== placed) atNewest.current = false;
+		};
+		const observer = new ResizeObserver(() => {
+			if (!atNewest.current) return;
+			// scrollLeft moves only the plot, never the page. It counts down from 0 in right-to-left.
+			const hidden = scroll.scrollWidth - scroll.clientWidth;
+			scroll.scrollLeft = getComputedStyle(scroll).direction === "rtl" ? -hidden : hidden;
+			placed = scroll.scrollLeft;
+		});
+		observer.observe(scroll);
+		observer.observe(canvas);
+		scroll.addEventListener("scroll", onScroll, { passive: true });
+		return () => {
+			observer.disconnect();
+			scroll.removeEventListener("scroll", onScroll);
+		};
+	}, []);
 	useEffect(() => {
 		const scroll = scrollRef.current;
 		const ticks = ticksRef.current;
@@ -171,7 +199,7 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 				<div className="ts-bar-chart__axis" aria-hidden="true">
 					{[0, 1, 2].map((line) => (
 						<div className="ts-bar-chart__gridline" key={line} style={{ gridRow: line + 1 }}>
-							<span>{format((max * (2 - line)) / 2)}</span>
+							<span>{isolateCurrency(format((max * (2 - line)) / 2))}</span>
 						</div>
 					))}
 				</div>
@@ -246,13 +274,13 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 												</span>
 											</TooltipTrigger>
 											<TooltipContent>
-												{point.label}: {format(total)}
+												{point.label}: {isolateCurrency(format(total))}
 												{parts.length > 1 &&
 													parts.map((part) => (
 														<span key={part.key}>
 															{" "}
 															· {keys.find((item) => item.key === part.key)?.label ?? part.key}:{" "}
-															{format(part.value)}
+															{isolateCurrency(format(part.value))}
 														</span>
 													))}
 											</TooltipContent>

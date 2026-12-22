@@ -266,6 +266,7 @@ function routePages(locale: Locale, commit: string): RoutePages {
 				home.title,
 				home.lead,
 				blocks(
+					[link("start.md", "/start.md"), link("llms.txt", "/llms.txt")].join(" / "),
 					[
 						link(home.ctaPrimary, markdownPath("/components", locale)),
 						link(home.ctaSecondary, markdownPath("/get-started", locale)),

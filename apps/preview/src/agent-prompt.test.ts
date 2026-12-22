@@ -5,7 +5,6 @@ import { templateNames } from "./template-catalog";
 
 const targets: [AgentPromptTarget, string][] = [
 	[{ kind: "app" }, "npx tensquads-ui add dashboard"],
-	[{ kind: "app" }, "npx tensquads-ui add app-shell"],
 	[{ kind: "component", name: "OwnerMessageView", page: "OwnerMessage" }, "npx tensquads-ui docs OwnerMessage"],
 	[{ kind: "template", name: "list-detail", title: "List and detail" }, "npx tensquads-ui add list-detail"],
 ];
@@ -21,6 +20,12 @@ describe("agent prompt", () => {
 			expect(prompt).not.toContain("·");
 			expect(prompt.length).toBeLessThan(800);
 		}
+	});
+
+	it("asks for the app shell only for an app with more than one page", () => {
+		const prompt = agentPrompt({ kind: "app" }, "en");
+		expect(prompt.split("\n")).not.toContain("npx tensquads-ui add app-shell");
+		expect(prompt).toContain("only if my app has more than one page: npx tensquads-ui add app-shell.");
 	});
 
 	it("names only templates that the package holds", () => {

@@ -440,7 +440,9 @@
         "005-gallery-delight",
         "006-accept",
         "007-nested-direction",
-        "008-component-cards"
+        "008-component-cards",
+        "009-first-screen-gaps",
+        "010-owner-home-template"
       ]
     }
   ]

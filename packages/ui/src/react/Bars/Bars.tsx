@@ -2,6 +2,7 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../Tooltip/Tooltip.js";
 
@@ -75,7 +76,7 @@ export function Bars({ rows, style = "ranked", caption, target, highlightLabel, 
 								) : (
 									<span>{row.label}</span>
 								)}
-								<span>{row.display}</span>
+								<span>{isolateCurrency(row.display)}</span>
 							</div>
 							<Tooltip>
 								<TooltipTrigger
@@ -105,7 +106,7 @@ export function Bars({ rows, style = "ranked", caption, target, highlightLabel, 
 										/>
 									)}
 								</TooltipTrigger>
-								<TooltipContent>{rowAriaLabel}</TooltipContent>
+								<TooltipContent>{isolateCurrency(rowAriaLabel)}</TooltipContent>
 							</Tooltip>
 						</li>
 					);
@@ -122,12 +123,12 @@ export function Bars({ rows, style = "ranked", caption, target, highlightLabel, 
 					{target && (
 						<li>
 							<span className="ts-bars__swatch ts-bars__swatch--target" aria-hidden="true" />
-							<span>{target.label}</span>
+							<span>{isolateCurrency(target.label)}</span>
 						</li>
 					)}
 				</ul>
 			)}
-			{caption && <p className="ts-bars__caption">{caption}</p>}
+			{caption && <p className="ts-bars__caption">{isolateCurrency(caption)}</p>}
 		</div>
 	);
 }

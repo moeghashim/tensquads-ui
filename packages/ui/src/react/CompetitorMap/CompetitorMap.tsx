@@ -12,6 +12,7 @@ import { createParts } from "@ui-sdk/react/primitive";
 import { type CSSProperties, type HTMLAttributes, type ReactNode, useMemo, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
+import { isolateCurrency } from "../internal/currency.js";
 
 export interface CompetitorMapPosition {
 	x: number;
@@ -243,7 +244,7 @@ function DefaultPlaceDetails({ place, locale }: { place: CompetitorMapPlace; loc
 					{details.facts.map((fact) => (
 						<div key={fact.label} className="ts-competitor-map__fact">
 							<dt className="ts-competitor-map__fact-label">{fact.label}</dt>
-							<dd className="ts-competitor-map__fact-value">{fact.value}</dd>
+							<dd className="ts-competitor-map__fact-value">{isolateCurrency(fact.value)}</dd>
 						</div>
 					))}
 				</dl>
@@ -253,7 +254,7 @@ function DefaultPlaceDetails({ place, locale }: { place: CompetitorMapPlace; loc
 					{details.notes.map((note) => (
 						<div key={note.label} className="ts-competitor-map__note" data-tone={note.tone ?? "default"}>
 							<dt className="ts-competitor-map__note-label">{note.label}</dt>
-							<dd className="ts-competitor-map__note-value">{note.value}</dd>
+							<dd className="ts-competitor-map__note-value">{isolateCurrency(note.value)}</dd>
 						</div>
 					))}
 				</dl>

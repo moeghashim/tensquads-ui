@@ -10,6 +10,7 @@ import { Badge } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { Field, FieldError, FieldLabel } from "../Field/Field.js";
 import { Input } from "../Input/Input.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { Popover, PopoverContent, PopoverTrigger } from "../Popover/Popover.js";
 import {
 	Select,
@@ -351,7 +352,7 @@ export function FilterChipsBar<T>({
 						>
 							<strong className="ts-rt-filter-chip__col">{col.header}</strong>
 							<span className="ts-rt-filter-chip__op">{labels[f.operator]}</span>
-							{val && <strong className="ts-rt-filter-chip__val">{val}</strong>}
+							{val && <strong className="ts-rt-filter-chip__val">{isolateCurrency(val)}</strong>}
 						</button>
 						<button
 							type="button"
