@@ -641,6 +641,7 @@ function ComponentPage() {
 							labels={{ copy: stageCopy.copyCode, copied: copy.copied, failed: copy.copyFailed }}
 						/>
 						<CopyButton
+							className="head-copy-page"
 							value={copyPageValue}
 							variant="outline"
 							size="sm"
@@ -660,6 +661,13 @@ function ComponentPage() {
 								{locale === "ar" ? "المزيد" : "More"}
 							</PopoverTrigger>
 							<PopoverContent className="comp-more-panel" align="end">
+								<CopyButton
+									className="more-copy-page"
+									value={copyPageValue}
+									variant="soft"
+									size="sm"
+									labels={{ copy: stageCopy.copyPage, copied: copy.copied, failed: copy.copyFailed }}
+								/>
 								<PopoverTitle>{dsCopy.onPage}</PopoverTitle>
 								<nav aria-label={dsCopy.onPage}>
 									{tocItems.map((item) => (

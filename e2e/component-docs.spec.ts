@@ -241,6 +241,18 @@ test("component page uses three-column DocsLayout with stage controls, rail and 
 	await expect(page.getByRole("button", { name: "Copy prompt" })).toBeVisible();
 });
 
+test("a phone moves Copy page into More", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/Timeline");
+	const row = page.locator(".doc-actions");
+	for (const name of ["Copy code", "Copy prompt", "More"]) {
+		await expect(row.getByRole("button", { name, exact: true })).toBeVisible();
+	}
+	await expect(page.getByRole("button", { name: "Copy page" })).toHaveCount(0);
+	await row.getByRole("button", { name: "More", exact: true }).click();
+	await expect(page.getByRole("button", { name: "Copy page" })).toBeVisible();
+});
+
 for (const [name, label, role] of [
 	["Checkbox", "Notify customer by SMS", "checkbox"],
 	["Radio", "Standard national carrier", "radio"],

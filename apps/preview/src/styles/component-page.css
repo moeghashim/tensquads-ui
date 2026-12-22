@@ -259,6 +259,17 @@
 		display: none;
 	}
 }
+/* On a phone the title row has no room for Copy page, so it moves into More. */
+@media (min-width: 30.0625rem) {
+	.comp-more-panel .more-copy-page {
+		display: none;
+	}
+}
+@media (max-width: 30rem) {
+	.doc-actions .head-copy-page {
+		display: none;
+	}
+}
 .guided-example {
 	grid-template-columns: minmax(0, 1fr);
 	font-size: var(--ts-text-sm-font-size);
