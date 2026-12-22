@@ -24,6 +24,7 @@ afterEach(() => {
 
 interface FakeTransition {
 	readonly update: () => void;
+	readonly rejectReady: () => void;
 	readonly skipTransition: ReturnType<typeof vi.fn>;
 	readonly finish: () => void;
 }
@@ -33,13 +34,25 @@ function stubViewTransitions(): FakeTransition[] {
 	const runs: FakeTransition[] = [];
 	Object.assign(document, {
 		startViewTransition: (update: () => void) => {
+			let resolveReady = () => {};
+			let rejectReady = () => {};
+			const ready = new Promise<void>((resolve, reject) => {
+				resolveReady = resolve;
+				rejectReady = () => reject(new Error("capture failed"));
+			});
 			let finish = () => {};
 			const finished = new Promise<void>((resolve) => {
-				finish = resolve;
+				finish = () => {
+					resolveReady();
+					resolve();
+				};
 			});
-			const skipTransition = vi.fn(() => finish());
-			runs.push({ update, skipTransition, finish });
-			return { ready: Promise.resolve(), finished, updateCallbackDone: finished, skipTransition };
+			const skipTransition = vi.fn(() => {
+				rejectReady();
+				finish();
+			});
+			runs.push({ update, rejectReady, skipTransition, finish });
+			return { ready, finished, updateCallbackDone: finished, skipTransition };
 		},
 	});
 	return runs;
@@ -105,15 +118,43 @@ describe("transitionStage", () => {
 		expect(screen.getByText("two")).toBeInTheDocument();
 	});
 
+	test.each(["before", "after"])("a capture failure %s the update commits once and starts CSS", async (when) => {
+		const runs = stubViewTransitions();
+		const { shell, work } = setup();
+		const update = vi.fn(() => change("two"));
+		const arrivals: string[] = [];
+		Object.assign(work.parentElement as HTMLElement, {
+			getAnimations: () => {
+				if (!document.documentElement.hasAttribute("data-ob-transition")) {
+					arrivals.push(shell.dataset.obArrive ?? "");
+				}
+				return [];
+			},
+		});
+		act(() => transitionStage(shell, "forward", update));
+		if (when === "after") await act(async () => runs[0]?.update());
+		await act(async () => runs[0]?.rejectReady());
+		expect(work).toHaveTextContent("two");
+		expect(names(work)).toBe("");
+		expect(arrivals).toEqual(["forward"]);
+		if (when === "before") await act(async () => runs[0]?.update());
+		await act(async () => runs[0]?.finish());
+		expect(update).toHaveBeenCalledOnce();
+		expect(shell).not.toHaveAttribute("data-ob-arrive");
+	});
+
 	test("a second change during the first applies both in order and ends the first motion", async () => {
 		const runs = stubViewTransitions();
-		const { work, go } = setup();
+		const { shell, work, go } = setup();
 		go("two");
 		go("three", "back");
+		const animations = vi.fn(() => []);
+		Object.assign(work.parentElement as HTMLElement, { getAnimations: animations });
+		await act(async () => runs[0]?.update());
+		expect(animations).not.toHaveBeenCalled();
+		expect(shell).not.toHaveAttribute("data-ob-arrive");
 		expect(screen.getByText("two")).toBeInTheDocument();
 		expect(runs[0]?.skipTransition).toHaveBeenCalledOnce();
-		// The browser still calls the skipped update. It must not apply the old change again.
-		act(() => runs[0]?.update());
 		await act(async () => runs[1]?.update());
 		expect(screen.getByText("three")).toBeInTheDocument();
 		expect(document.documentElement).toHaveAttribute("data-ob-transition", "back");

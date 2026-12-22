@@ -136,7 +136,7 @@ const arrivals = new WeakMap<HTMLElement, symbol>();
  * makes the browser style the view that leaves. The returned function removes them when the arrival
  * has played.
  */
-function arrive(shell: HTMLElement, motion: StageMotion | "fade"): () => void {
+function arrive(shell: HTMLElement, motion: StageMotion | "report-fallback" | "fade"): () => void {
 	const token = Symbol();
 	arrivals.set(shell, token);
 	// A second change restarts the arrival from its first frame.
@@ -176,18 +176,23 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 	const document = shell.ownerDocument;
 	settleStageTransition(shell);
 
+	let pending = true;
 	const commit = () => {
+		if (!pending) return false;
+		pending = false;
 		applying = true;
 		try {
 			flushSync(update);
 		} finally {
 			applying = false;
 		}
+		return true;
 	};
 	const reduced = prefersReducedMotion() || Boolean(shell.closest("[data-ts-motion-reduced]"));
 	const applyNow = () => {
 		commit();
-		arrive(shell, reduced ? "fade" : motion)();
+		const arrival = motion === "report" ? "report-fallback" : motion;
+		arrive(shell, reduced ? "fade" : arrival)();
 	};
 	if (reduced || typeof document.startViewTransition !== "function") {
 		applyNow();
@@ -197,13 +202,10 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 	const root = document.documentElement;
 	let unname = name(shell, NAMES[motion]);
 	const before = shell.querySelector(".ob-work-content")?.getBoundingClientRect();
-	let pending = true;
 	// Set from the change until the arrival is under way.
 	let played: (() => void) | undefined;
 	const swap = () => {
-		if (!pending) return false;
-		pending = false;
-		commit();
+		if (!commit()) return false;
 		played = arrive(shell, motion);
 		return true;
 	};
@@ -258,15 +260,17 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 	root.toggleAttribute("data-ob-old-preview", preview);
 	runs.set(document, run);
 	release = forwardPresses(shell, run.settle);
+	const fallback = () => {
+		if (runs.get(document) !== run) return;
+		clean();
+		applyNow();
+	};
 	try {
 		transition = document.startViewTransition(apply);
 	} catch {
-		pending = false;
-		clean();
-		applyNow();
+		fallback();
 		return;
 	}
-	// A skipped capture rejects `ready`. The update still runs.
-	transition.ready.catch(() => {});
+	transition.ready.catch(fallback);
 	transition.finished.then(clean, clean);
 }

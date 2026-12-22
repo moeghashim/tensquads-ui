@@ -1784,7 +1784,7 @@
 }
 
 /* In the report, the new cards below the wave follow it. */
-.ob-shell[data-ob-arrive="report"] {
+.ob-shell[data-ob-arrive|="report"] {
 	--ob-arrive-after: calc(2 * var(--ts-stagger));
 }
 
@@ -1802,7 +1802,7 @@
 	--ob-arrive-x: var(--ts-space-6);
 }
 
-.ob-shell[data-ob-arrive="report"],
+.ob-shell[data-ob-arrive|="report"],
 .ob-shell[data-ob-arrive="expand"],
 .ob-shell[data-ob-arrive="collapse"] {
 	--ob-arrive-x: 0px;
@@ -1837,20 +1837,21 @@
 }
 
 :root:not([data-ob-transition]) .ob-shell:is([data-ob-arrive="expand"], [data-ob-arrive="collapse"]) .ob-work-content,
+.ob-shell[data-ob-arrive="report-fallback"] .ob-research > *,
 .ob-shell[data-ob-arrive="report"]
 	.ob-research
 	> :not(.ob-page-head, .ob-research-stats, .ob-grid-2:has([data-ob-morph])) {
 	animation: ob-arrive var(--ts-duration-enter) var(--ts-ease-enter) var(--ob-arrive-after) both;
 }
 
-.ob-shell:is([data-ob-arrive="forward"], [data-ob-arrive="back"], [data-ob-arrive="report"])
+.ob-shell:is([data-ob-arrive="forward"], [data-ob-arrive="back"], [data-ob-arrive|="report"])
 	.ob-work-content
 	> :not(.ob-kiosk)
 	> :nth-child(2) {
 	animation-delay: calc(var(--ob-arrive-after) + var(--ts-stagger));
 }
 
-.ob-shell:is([data-ob-arrive="forward"], [data-ob-arrive="back"], [data-ob-arrive="report"])
+.ob-shell:is([data-ob-arrive="forward"], [data-ob-arrive="back"], [data-ob-arrive|="report"])
 	.ob-work-content
 	> :not(.ob-kiosk)
 	> :nth-child(n + 3) {
@@ -1858,28 +1859,28 @@
 }
 
 /* Pins drop onto the map in order, after it has opened. */
-.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"] {
+.ob-shell[data-ob-arrive|="report"] [data-slot="competitor-map-pin"] {
 	animation: ob-arrive-pin var(--ts-duration-enter) var(--ts-ease-pop) both;
 	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6);
 }
 
-.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(2) {
+.ob-shell[data-ob-arrive|="report"] [data-slot="competitor-map-pin"]:nth-of-type(2) {
 	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + var(--ts-stagger));
 }
 
-.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(3) {
+.ob-shell[data-ob-arrive|="report"] [data-slot="competitor-map-pin"]:nth-of-type(3) {
 	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 2 * var(--ts-stagger));
 }
 
-.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(4) {
+.ob-shell[data-ob-arrive|="report"] [data-slot="competitor-map-pin"]:nth-of-type(4) {
 	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 3 * var(--ts-stagger));
 }
 
-.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(5) {
+.ob-shell[data-ob-arrive|="report"] [data-slot="competitor-map-pin"]:nth-of-type(5) {
 	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 4 * var(--ts-stagger));
 }
 
-.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(6) {
+.ob-shell[data-ob-arrive|="report"] [data-slot="competitor-map-pin"]:nth-of-type(6) {
 	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 5 * var(--ts-stagger));
 }
 
