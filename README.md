@@ -31,6 +31,7 @@ The library ships these components today. Each row links to its reference and it
 
 | Component | What it is | Live |
 |---|---|---|
+| [AccessBar](packages/ui/src/react/AccessBar/AccessBar.md) | It is a bar for a person who uses another person's account. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AccessBar) |
 | [Accordion](packages/ui/src/react/Accordion/Accordion.md) | Expandable rows with hairline borders and rotating chevrons for policies or answers. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Accordion) |
 | [ActivityFeed](packages/ui/src/react/ActivityFeed/ActivityFeed.md) | A host-driven live activity feed of queued, running, and done steps with rolling counts, state labels, and an optional squadmate. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ActivityFeed) |
 | [AgentRun](packages/ui/src/react/AgentRun/AgentRun.md) | A live run card showing a squadmate's steps, elapsed time, state, and optional action. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AgentRun) |

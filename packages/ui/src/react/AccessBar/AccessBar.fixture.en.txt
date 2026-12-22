@@ -1,0 +1,1 @@
+AccessBar has no OpenUI definition. A model must never draw a permission bar.

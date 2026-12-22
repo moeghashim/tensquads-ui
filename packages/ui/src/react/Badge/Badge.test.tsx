@@ -8,7 +8,7 @@ import { Badge } from "./Badge.js";
 afterEach(cleanup);
 
 describe("Badge", () => {
-	it.each(["default", "success", "warning", "danger", "info"] as const)(
+	it.each(["default", "success", "warning", "danger", "info", "caution"] as const)(
 		"renders the %s tone as a plain label",
 		(tone) => {
 			const { getByText } = render(

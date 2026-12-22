@@ -38,8 +38,8 @@ const COPY = {
 		editAnnounced: "Changes are on",
 	},
 	ar: {
-		region: "العرض كمالك",
-		who: ["عرض ", " كمالك: "],
+		region: "الاستعراض كمالك",
+		who: ["استعراض ", " كمالك: "],
 		view: "عرض فقط",
 		edit: "التعديل مفعّل",
 		ends: "ينتهي بعد",
