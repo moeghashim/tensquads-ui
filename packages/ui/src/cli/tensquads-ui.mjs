@@ -131,20 +131,25 @@ function fences(markdown, language) {
 	return blocks;
 }
 
-async function readTemplates(packageRoot) {
-	const root = join(packageRoot, "templates");
+async function readReadme(directory) {
+	return (await readFile(join(directory, "README.md"), "utf8")).replaceAll("\r\n", "\n");
+}
+
+async function readTemplates() {
+	const root = join(PACKAGE_ROOT, "templates");
 	const templates = new Map();
 	const entries = await readdir(root, { withFileTypes: true });
 	for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
 		if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
-		const readme = await readFile(join(root, entry.name, "README.md"), "utf8");
-		const [heading, , description] = readme.split(/\r?\n/);
+		const dir = join(root, entry.name);
+		const readme = await readReadme(dir);
+		const [heading, , description] = readme.split("\n");
 		templates.set(entry.name, {
 			name: entry.name,
 			title: heading.replace(/^# /, ""),
 			description: description.replaceAll("`", ""),
 			readme,
-			dir: join(root, entry.name),
+			dir,
 		});
 	}
 	return templates;
@@ -201,12 +206,12 @@ function entryPoint(cwd, target) {
 	return { base, styles: `${file} (for example ${posix.join(folder, "main.tsx")})`, page: file };
 }
 
-async function nextSteps({ template, closure, packageRoot, cwd, target, targetArg }) {
+async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	const entry = entryPoint(cwd, target);
 	// `path` is relative to the templates folder, as in "dashboard/Dashboard".
 	const specifier = (path) => dotted(toPosix(relative(entry.base, join(target, path))));
 	const fromTemplate = (path) => posix.join(template.name, path);
-	const readme = await readFile(join(packageRoot, "README.md"), "utf8");
+	const readme = await readReadme(PACKAGE_ROOT);
 	const styles = section(readme, "Styles, locale, and theme");
 	const libraryStyles = [...(fences(styles, "css")[0]?.code ?? "").matchAll(/@import "(@tensquads\/ui\/[^"]+)";/g)];
 	const portraits = styles.match(/^\*\*Portraits:\*\*.*$/m)?.[0];
@@ -231,12 +236,12 @@ async function nextSteps({ template, closure, packageRoot, cwd, target, targetAr
 		}
 		const rebased = code.replace(/(["'])(\.\.?\/[^"']+)\1/g, (match, quote, path) => {
 			const inTemplates = fromTemplate(path);
-			return templateExists(inTemplates, packageRoot) ? `${quote}${specifier(inTemplates)}${quote}` : match;
+			return templateExists(inTemplates) ? `${quote}${specifier(inTemplates)}${quote}` : match;
 		});
 		lines.push("", title, "", rebased);
 	}
 
-	const manifest = JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8"));
+	const manifest = JSON.parse(await readFile(join(PACKAGE_ROOT, "package.json"), "utf8"));
 	const extra = new Set();
 	for (const { sources } of closure.values()) {
 		for (const source of sources) {
@@ -256,13 +261,13 @@ async function nextSteps({ template, closure, packageRoot, cwd, target, targetAr
 }
 
 // Only rewrite quoted paths that name a file of a template.
-function templateExists(path, packageRoot) {
-	const full = join(packageRoot, "templates", path);
+function templateExists(path) {
+	const full = join(PACKAGE_ROOT, "templates", path);
 	return ["", ".tsx", ".ts"].some((extension) => existsSync(`${full}${extension}`));
 }
 
-async function addTemplate({ name, targetArg, force, dryRun, packageRoot, cwd, stdout, stderr }) {
-	const templates = await readTemplates(packageRoot);
+async function addTemplate({ name, targetArg, force, dryRun, cwd, stdout, stderr }) {
+	const templates = await readTemplates();
 	const template = templates.get(name);
 	if (!template) {
 		stderr(`Unknown template "${name}". Did you mean "${closestName(name, [...templates.keys()])}"?`);
@@ -323,12 +328,12 @@ async function addTemplate({ name, targetArg, force, dryRun, packageRoot, cwd, s
 		stdout(`  ${shown(file.destination)} (${state})`);
 	}
 	for (const [key, count] of images) stdout(`  ${count} images in ${key}`);
-	for (const line of await nextSteps({ template, closure, packageRoot, cwd, target, targetArg })) stdout(line);
+	for (const line of await nextSteps({ template, closure, cwd, target, targetArg })) stdout(line);
 	return 0;
 }
 
-async function componentPages(packageRoot) {
-	const react = join(packageRoot, "packages/ui/src/react");
+async function componentPages() {
+	const react = join(PACKAGE_ROOT, "packages/ui/src/react");
 	const pages = new Map();
 	async function register(name, path) {
 		const content = (await readFile(path, "utf8")).trimEnd();
@@ -340,17 +345,17 @@ async function componentPages(packageRoot) {
 		const page = join(react, entry.name, `${entry.name}.md`);
 		if (entry.isDirectory() && existsSync(page)) await register(entry.name, page);
 	}
-	await register("Icon", join(packageRoot, "packages/ui/src/icons", "Icon.md"));
+	await register("Icon", join(PACKAGE_ROOT, "packages/ui/src/icons", "Icon.md"));
 	return pages;
 }
 
-async function printDocs({ name, packageRoot, stdout, stderr }) {
+async function printDocs({ name, stdout, stderr }) {
 	if (name === undefined) {
-		stdout((await readFile(join(packageRoot, "llms.txt"), "utf8")).trimEnd());
+		stdout((await readFile(join(PACKAGE_ROOT, "llms.txt"), "utf8")).trimEnd());
 		stdout("\nPrint one page: npx tensquads-ui docs <Component>");
 		return 0;
 	}
-	const pages = await componentPages(packageRoot);
+	const pages = await componentPages();
 	const wanted = [...pages.keys()].find((page) => page.toLowerCase() === name.toLowerCase());
 	if (!wanted) {
 		stderr(`Unknown component "${name}". Did you mean "${closestName(name, [...pages.keys()])}"?`);
@@ -361,8 +366,8 @@ async function printDocs({ name, packageRoot, stdout, stderr }) {
 	return 0;
 }
 
-async function listTemplates({ json, packageRoot, stdout }) {
-	const templates = await readTemplates(packageRoot);
+async function listTemplates({ json, stdout }) {
+	const templates = await readTemplates();
 	const rows = [];
 	for (const { name, title, description } of templates.values()) {
 		const closure = await templateClosure(name, templates);
@@ -380,7 +385,7 @@ async function listTemplates({ json, packageRoot, stdout }) {
 
 export async function runCli(
 	argv,
-	{ stdout = console.log, stderr = console.error, sourceDir, packageRoot = PACKAGE_ROOT, cwd = process.cwd() } = {},
+	{ stdout = console.log, stderr = console.error, sourceDir, cwd = process.cwd() } = {},
 ) {
 	if (argv.includes("--help") || argv.includes("-h") || argv[0] === "help") {
 		stdout(HELP);
@@ -407,15 +412,14 @@ export async function runCli(
 		return 1;
 	}
 	try {
-		if (command === "list") return await listTemplates({ json: flags.includes("--json"), packageRoot, stdout });
-		if (command === "docs") return await printDocs({ name: args[0], packageRoot, stdout, stderr });
+		if (command === "list") return await listTemplates({ json: flags.includes("--json"), stdout });
+		if (command === "docs") return await printDocs({ name: args[0], stdout, stderr });
 		if (command === "add") {
 			return await addTemplate({
 				name: args[0],
 				targetArg: args[1],
 				force: flags.includes("--force"),
 				dryRun: flags.includes("--dry-run"),
-				packageRoot,
 				cwd,
 				stdout,
 				stderr,

@@ -1,3 +1,5 @@
+"use client";
+
 import { Icon, type IconName } from "@tensquads/ui/icons";
 import {
 	Card,

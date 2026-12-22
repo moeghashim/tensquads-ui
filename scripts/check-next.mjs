@@ -3,6 +3,7 @@ import { cp, mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { JSDOM } from "jsdom";
 import { addEveryTemplate } from "./add-templates.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -214,6 +215,13 @@ try {
 		if (!html.includes(label)) {
 			throw new Error(`Server HTML is missing the direct component label: ${label}.`);
 		}
+	}
+
+	const shell = await fetch(`${baseUrl}/screens/app-shell-0`);
+	if (!shell.ok) throw new Error(`App shell returned status ${shell.status}.`);
+	const phoneTitle = JSDOM.fragment(await shell.text()).querySelector(".ts-sidebar-mobile-bar > span")?.textContent;
+	if (phoneTitle !== "Northstar Goods") {
+		throw new Error(`Expected the phone bar to show Northstar Goods, received ${phoneTitle}.`);
 	}
 
 	const chatResponse = await fetch(`${baseUrl}/api/chat`, {

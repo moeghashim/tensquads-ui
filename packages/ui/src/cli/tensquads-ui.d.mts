@@ -14,7 +14,6 @@ export function runCli(
 		stdout?: (line: string) => void;
 		stderr?: (line: string) => void;
 		sourceDir?: string;
-		packageRoot?: string;
 		cwd?: string;
 	},
 ): Promise<number>;

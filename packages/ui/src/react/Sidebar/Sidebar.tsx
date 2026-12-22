@@ -45,7 +45,7 @@ function ActiveIndicator() {
 	return <span aria-hidden="true" className="ts-sidebar-indicator" ref={ref} />;
 }
 
-// The phone bar names the product: the title of a direct `SidebarBrand` child, else the navigation label.
+// The phone bar uses a direct SidebarBrand child’s title. When a server component creates SidebarBrand, it shows label.
 function brandTitle(children: ReactNode): string | undefined {
 	for (const child of Children.toArray(children)) {
 		if (isValidElement<SidebarBrandProps>(child) && child.type === SidebarBrand) return child.props.title;

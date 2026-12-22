@@ -1,6 +1,7 @@
 // @vitest-environment node
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -220,6 +221,23 @@ describe("tensquads-ui add", () => {
 		}
 		expect(out).toContain("export default function Page()");
 		expect(out).toContain("Portraits:");
+	});
+
+	it("prints styles, portraits and the page from CRLF package and template READMEs", async () => {
+		const cwd = await makeTempDir();
+		const cli = "packages/ui/src/cli/tensquads-ui.mjs";
+		for (const path of [cli, "package.json", "templates/dashboard"]) {
+			await cp(join(root, path), join(cwd, path), { recursive: true });
+		}
+		for (const path of ["README.md", "templates/dashboard/README.md"]) {
+			const markdown = await readFile(join(root, path), "utf8");
+			await writeFile(join(cwd, path), markdown.replace(/\r?\n/g, "\r\n"));
+		}
+		const out = execFileSync(process.execPath, [cli, "add", "dashboard", "--dry-run"], { cwd, encoding: "utf8" });
+		expect(out).toContain('import "@tensquads/ui/layer.css";');
+		expect(out).toContain('import "./tensquads/dashboard/dashboard.css";');
+		expect(out).toContain("npx tensquads-ui copy-portraits");
+		expect(out).toContain('return <Dashboard locale="en" />;');
 	});
 
 	it("copies a sibling folder that the template imports and names a dependency to install", async () => {

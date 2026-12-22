@@ -8,7 +8,7 @@ A two-column signed-in workspace frame with a persistent `Sidebar` (brand, works
 
 ## Files
 
-- `AppShell.tsx` — Renders the `AppShell` workspace layout, `appShellCopy` defaults and `AppShellProps` types; not a client file (no hooks or event handlers, needs no `"use client"` directive, and can be rendered directly from a Next.js App Router server page).
+- `AppShell.tsx` — A client component that renders the workspace layout. A server page can pass server components as `children`.
 - `app-shell.css` — Layout grid, responsive sidebar breakpoints and floating launcher positioning; stylesheet, not a client file.
 
 ## Copy it
@@ -29,6 +29,8 @@ export default function Page() {
 }
 ```
 
+`AppShell` creates `SidebarBrand` on the client so the phone bar shows the brand title. When a server component creates `SidebarBrand`, the phone bar shows the `Sidebar` prop `label`.
+
 Pass `links` for destinations your app provides.
 
 ## Data
@@ -36,7 +38,7 @@ Pass `links` for destinations your app provides.
 Sample copy and squad defaults live in `templates/app-shell/AppShell.tsx` (`appShellCopy` and the default squad list). Pass `AppShellProps` to replace them:
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
-- `copy`: workspace labels, brand, owner and navigation labels (import `appShellCopy` from `AppShell.tsx` to extend defaults).
+- `copy`: workspace labels, brand, owner and navigation labels (import `appShellCopy` from `AppShell.tsx` in a client component to extend defaults).
 - `links`: `Partial<Record<Destination, string>>` mapping `overview`, `board`, `products`, `orders`, `accounts`, `rules` and `chat` to app routes. A destination appears only when its link is set or when it is `current`.
 - `current`: active destination key.
 - `squad`: `readonly Omit<SidebarAgentProps, "locale">[]` replacing the sample squad list. The first entry below is the lead. It sets `featured` and `meta`, which shows in place of `roleLabel`.
