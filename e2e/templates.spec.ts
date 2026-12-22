@@ -22,7 +22,20 @@ const templateDocs = {
 	"owner-home": {
 		en: "Owner home",
 		ar: "الصفحة الرئيسية للمالك",
-		components: ["PageHeader", "Squadmate", "StatTile", "ApprovalCard", "BarChart", "TaskQueue", "ThemeToggle"],
+		components: [
+			"PageHeader",
+			"Squadmate",
+			"Badge",
+			"Button",
+			"ThemeToggle",
+			"Dialog",
+			"Input",
+			"StatTile",
+			"Card",
+			"ApprovalCard",
+			"BarChart",
+			"TaskQueue",
+		],
 	},
 	"app-shell": {
 		en: "App shell",
