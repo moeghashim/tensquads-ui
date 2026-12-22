@@ -7,7 +7,7 @@
 web
 
 ## Users
-Developers who build tensquads and بنّاء screens, and the coding agents they point at this library. They arrive to learn what `@tensquads/ui` is, install it from a pinned commit, and find the right component with copyable code. Server agents that stream OpenUI are a second audience, reached through the same docs. (Confirmed by Moe, 2026-11-18.)
+Developers who build tensquads and بنّاء screens, and the coding agents they point at this library. They arrive to learn what `@tensquads/ui` is, install it from a release file, and find the right component with copyable code. Server agents that stream OpenUI are a second audience, reached through the same docs. (Confirmed by Moe, 2026-11-18.)
 
 ## Product Purpose
 See the [README introduction](../../README.md#tensquads-ui) for the product and the [Site guide](../../README.md#site) for the public site's foundations and component catalog. Success: a developer or agent goes from landing to a working install and the right component without asking anyone.
