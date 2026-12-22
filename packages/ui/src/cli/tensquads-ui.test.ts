@@ -223,6 +223,15 @@ describe("tensquads-ui add", () => {
 		expect(out).toContain("Portraits:");
 	});
 
+	it("asks for no lang, dir or padding when the template brings them", async () => {
+		const own = (await run(["add", "owner-home", "--dry-run"], await makeTempDir())).out;
+		expect(own).toContain("The template brings its own page padding.");
+		expect(own).toContain('change locale="en" to locale="ar". The template sets lang and dir');
+		const dashboard = (await run(["add", "dashboard", "--dry-run"], await makeTempDir())).out;
+		expect(dashboard).not.toContain("page padding");
+		expect(dashboard).toContain('set lang="ar" dir="rtl" on <html>');
+	});
+
 	it("prints styles, portraits and the page from CRLF package and template READMEs", async () => {
 		const cwd = await makeTempDir();
 		const cli = "packages/ui/src/cli/tensquads-ui.mjs";

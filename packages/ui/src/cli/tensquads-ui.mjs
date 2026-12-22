@@ -258,13 +258,28 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 		const packages = [...extra].sort().map((name) => `${name}@${manifest.dependencies[name]}`);
 		lines.push("", `Also install: npm install ${packages.join(" ")}`);
 	}
+	const own = closure.get(template.name).sources;
+	if (bringsPadding(template.name, own)) lines.push("", "The template brings its own page padding. Add none.");
 	lines.push(
 		"",
-		'Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".',
+		setsDocumentLocale(own)
+			? 'Arabic: change locale="en" to locale="ar". The template sets lang and dir on <html> itself.'
+			: 'Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".',
 		"One screen needs no template page and no Get started.",
 		"Component pages: npx tensquads-ui docs <Component>",
 	);
 	return lines;
+}
+
+// A template that writes both attributes follows its locale prop, so the page sets neither.
+function setsDocumentLocale(sources) {
+	return ["lang", "dir"].every((name) => sources.some((source) => new RegExp(`\\.${name}\\s*=[^=]`).test(source)));
+}
+
+// The stylesheet of the template gives its root class an inline padding.
+function bringsPadding(name, sources) {
+	const rule = new RegExp(`^\\s*\\.(?:template-)?${name}\\s*\\{[^}]*?\\bpadding(?:-inline)?:\\s*(?!0[;\\s])`, "m");
+	return sources.some((source) => rule.test(source));
 }
 
 // Only rewrite quoted paths that name a file of a template.
