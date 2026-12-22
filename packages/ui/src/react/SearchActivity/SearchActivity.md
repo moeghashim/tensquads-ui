@@ -110,6 +110,8 @@ Pills use `inset-inline-start`, so their places mirror in RTL. The lines, rings 
 
 Only the reading state and the live dot loop, and only while `state` is `searching`.
 
+A changing `clip-path` reveals the query. The caret and travelling dots use `translate`, and the ring uses `scale`. These animations need no per-frame layout.
+
 ### Reduced motion
 
 Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no typing, ring, travelling dot, pulse, beat or flash. The line, the tick, the status text and a new finding fade in. The query and the count show their final value at once.
