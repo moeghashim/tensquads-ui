@@ -22,13 +22,17 @@ A Claude Sonnet 5.6 agent got only the gallery link and built a coffee shop dash
 
 ## Targets (same test, same model, `006-accept.md`)
 
-| Measure | Before | Target |
-|---|---|---|
-| Text the agent read | about 105 KB | 40 KB or less |
-| Pages opened | 19 | 8 or fewer |
-| Files opened in `node_modules` to learn an API | 5 | 0 |
-| Faults to fix by hand in what it copied | 5 | 0 |
-| Component pages without a complete example | 31 | 0 |
+"Claude" is Sonnet 5.6, the model of the first test. "GPT" is Astra 6.3. Both started outside this repository, with only the link of a review build. Final round: 2026-12-22, a28eb125.
+
+| Measure | Before | Target | Claude | GPT | Met |
+|---|---|---|---|---|---|
+| Text the agent read | about 105 KB | 40 KB or less | about 29 KB | about 22 KB | yes |
+| Pages opened | 19 | 8 or fewer | 2 | 2 | yes |
+| Files opened in `node_modules` to learn an API | 5 | 0 | 0 | 0 | yes |
+| Faults to fix by hand in what it copied | 5 | 0 | 0 | 0 | yes |
+| Component pages without a complete example | 31 | 0 | 0 | 0 | yes |
+
+"Text the agent read" counts pages, command output and the template files that `add` wrote. It does not count the parts of the home page (183 KB) that an agent downloaded and did not open, and not the build warnings.
 
 ## Shared rules for every task
 
@@ -44,3 +48,5 @@ A Claude Sonnet 5.6 agent got only the gallery link and built a coffee shop dash
 ## Order
 
 002 and 003 change different files and run at the same time. 004 follows 003. 005 starts after v0.25 is merged. 006 (orchestrator) accepts and deploys.
+
+Added after the plan: 007 to 010 from reviews and the first agent rounds, 011 to 013 from later rounds, 014 from the acceptance check.

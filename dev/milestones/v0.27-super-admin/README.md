@@ -32,7 +32,7 @@ The comp in `comp/` is the design. When this text and the comp disagree, this te
 
 - Data sources, sign-in and permissions. This is a UI library (Moe, 2026-12-22: "This is a UI. Don't worry about it."). The template takes data and callbacks as props.
 - The access bar only shows the mode. The host app must refuse writes on its server while the mode is view only. The docs say this.
-- Changes in `moeghashim/tensquads` and `tensquads-platform`. In `tensquads`, `tasks/03-super-admin.md` answer 5 gives a super admin full owner rights and no log. That app needs its own task to follow D77.
+- Changes in `moeghashim/tensquads` and `tensquads-platform`. In `tensquads`, `tasks/03-super-admin.md` answer 5 gives a super admin full owner rights and no log.
 
 ## Shared rules for every task
 
