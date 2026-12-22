@@ -22,7 +22,16 @@ import {
 	type WebsiteBuildDevice,
 } from "@tensquads/ui/react";
 import type { AgentState, Locale } from "@tensquads/ui/schemas";
-import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+	type CSSProperties,
+	useCallback,
+	useDeferredValue,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import { BuildRail, type BuildRailInput, buildRailModel } from "./BuildRail";
 import {
 	BUILD_TICKS,
@@ -302,6 +311,13 @@ export function OnboardingDemo({
 		published,
 	};
 	const rail = buildRailModel(railInput);
+	// The panel follows a stage change or the report one render later, so the change is two short tasks
+	// and not one long one. It keeps the old props until then, so the first task does not render it. A tick is not
+	// deferred: a finding must be in the panel when the travel reads it.
+	const railKey = `${stage}:${researchPhase}`;
+	const shownRailKey = useDeferredValue(railKey);
+	const panel = useRef({ model: rail, input: railInput });
+	if (shownRailKey === railKey) panel.current = { model: rail, input: railInput };
 	const nextStage = stage === "market" || stage === "website" ? ONBOARDING_STAGES[activeIndex + 1] : undefined;
 
 	const nextStageId = nextStage?.id;
@@ -601,7 +617,7 @@ export function OnboardingDemo({
 					) : null}
 				</div>
 				<div className="ob-rail" hidden={expanded}>
-					<BuildRail model={rail} input={railInput} />
+					<BuildRail model={panel.current.model} input={panel.current.input} />
 				</div>
 			</main>
 		</div>

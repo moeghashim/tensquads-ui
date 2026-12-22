@@ -27,7 +27,7 @@ import {
 	squadmateCharacterName,
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { useId, useMemo, useState } from "react";
+import { useDeferredValue, useId, useMemo, useState } from "react";
 import type { ResearchSnapshot } from "./build-progress";
 import type { MenuKind } from "./data/menus";
 import { AGENT_ROLES, COMMON_COPY, getPathDataset, type PriceFilter } from "./data/onboarding-data";
@@ -84,6 +84,9 @@ export function ResearchStage({
 		() => filterCompetitors(dataset.competitors, { priceLevel: priceFilter, openNow: openNowOnly }),
 		[dataset.competitors, priceFilter, openNowOnly],
 	);
+
+	// One render behind `phase` only when the live view becomes the report.
+	const shownPhase = useDeferredValue(phase);
 
 	const resolvedSelectedId = useMemo(
 		() => resolveSelectedCompetitorId(filteredCompetitors, selectedId),
@@ -413,92 +416,97 @@ export function ResearchStage({
 				</Card>
 			</div>
 
-			<div className="ob-grid-2">
-				<Card title={copy.priceChartTitle} subtitle={copy.priceChartSubtitle}>
-					<Bars
-						rows={priceBarsRows}
-						target={{ value: dataset.yourTargetPrice, label: targetPriceLegend }}
-						locale={locale}
-					/>
-				</Card>
+			{/* The cards below the fold render right after the change, so it stays a short task. */}
+			{shownPhase === phase ? (
+				<>
+					<div className="ob-grid-2">
+						<Card title={copy.priceChartTitle} subtitle={copy.priceChartSubtitle}>
+							<Bars
+								rows={priceBarsRows}
+								target={{ value: dataset.yourTargetPrice, label: targetPriceLegend }}
+								locale={locale}
+							/>
+						</Card>
 
-				<Card title={copy.scatterTitle} subtitle={copy.scatterSubtitle}>
-					<ScatterPlot
-						points={scatterPoints}
-						xLabel={copy.scatterXLabel}
-						yLabel={copy.scatterYLabel}
-						xDomain={dataset.priceDomain}
-						yDomain={[3.6, 5.0]}
-						formatX={(value) => formatOnboardingSar(value, locale)}
-						formatY={(value) => formatOnboardingDecimal(value, locale, 1)}
-						highlight={{
-							x: dataset.yourTargetPrice,
-							y: dataset.yourTargetRating,
-							label: copy.yourSpot,
-						}}
-						selectedId={resolvedSelectedId}
-						onSelectedChange={(id) => {
-							if (id) setSelectedId(id);
-						}}
-						label={copy.scatterTitle}
-						locale={locale}
-					/>
-				</Card>
-			</div>
-
-			<Card title={copy.hoursTitle} subtitle={copy.hoursSubtitle} className="ob-section-card">
-				<HoursGrid
-					caption={copy.hoursCaption}
-					startHour={dataset.hoursStart}
-					endHour={dataset.hoursEnd}
-					rows={hoursRows}
-					highlightedRowId="your-spot"
-					gap={{
-						start: dataset.hoursGap.start,
-						end: dataset.hoursGap.end,
-						label: dataset.hoursGap.label[locale],
-					}}
-					locale={locale}
-				/>
-			</Card>
-
-			<Card title={copy.themesTitle} subtitle={copy.themesSubtitle} className="ob-section-card">
-				<div className="ob-themes-cols">
-					<div>
-						<h3 className="ob-theme-group-title">{copy.praiseHeading}</h3>
-						<Bars rows={praiseRows} locale={locale} />
+						<Card title={copy.scatterTitle} subtitle={copy.scatterSubtitle}>
+							<ScatterPlot
+								points={scatterPoints}
+								xLabel={copy.scatterXLabel}
+								yLabel={copy.scatterYLabel}
+								xDomain={dataset.priceDomain}
+								yDomain={[3.6, 5.0]}
+								formatX={(value) => formatOnboardingSar(value, locale)}
+								formatY={(value) => formatOnboardingDecimal(value, locale, 1)}
+								highlight={{
+									x: dataset.yourTargetPrice,
+									y: dataset.yourTargetRating,
+									label: copy.yourSpot,
+								}}
+								selectedId={resolvedSelectedId}
+								onSelectedChange={(id) => {
+									if (id) setSelectedId(id);
+								}}
+								label={copy.scatterTitle}
+								locale={locale}
+							/>
+						</Card>
 					</div>
-					<div>
-						<h3 className="ob-theme-group-title">{copy.complaintHeading}</h3>
-						<Bars rows={complaintRows} locale={locale} />
-					</div>
-				</div>
-			</Card>
 
-			<div className="ob-gaps-head">
-				<h2 className="ob-gaps-title">{copy.gapsTitle}</h2>
-				<p className="ob-gaps-sub">{copy.gapsSubtitle}</p>
-			</div>
-
-			<div className="ob-grid-3">
-				{dataset.gaps.map((gap) => {
-					const applied = appliedGapIds.includes(gap.id);
-					const localized = gap[locale];
-					return (
-						<InsightCard
-							key={gap.id}
-							title={localized.title}
-							finding={localized.body}
-							squadmate="machu"
-							actionLabel={copy.useThis}
-							appliedLabel={copy.usedLabel}
-							applied={applied}
-							onAppliedChange={() => onToggleGap(gap.id)}
+					<Card title={copy.hoursTitle} subtitle={copy.hoursSubtitle} className="ob-section-card">
+						<HoursGrid
+							caption={copy.hoursCaption}
+							startHour={dataset.hoursStart}
+							endHour={dataset.hoursEnd}
+							rows={hoursRows}
+							highlightedRowId="your-spot"
+							gap={{
+								start: dataset.hoursGap.start,
+								end: dataset.hoursGap.end,
+								label: dataset.hoursGap.label[locale],
+							}}
 							locale={locale}
 						/>
-					);
-				})}
-			</div>
+					</Card>
+
+					<Card title={copy.themesTitle} subtitle={copy.themesSubtitle} className="ob-section-card">
+						<div className="ob-themes-cols">
+							<div>
+								<h3 className="ob-theme-group-title">{copy.praiseHeading}</h3>
+								<Bars rows={praiseRows} locale={locale} />
+							</div>
+							<div>
+								<h3 className="ob-theme-group-title">{copy.complaintHeading}</h3>
+								<Bars rows={complaintRows} locale={locale} />
+							</div>
+						</div>
+					</Card>
+
+					<div className="ob-gaps-head">
+						<h2 className="ob-gaps-title">{copy.gapsTitle}</h2>
+						<p className="ob-gaps-sub">{copy.gapsSubtitle}</p>
+					</div>
+
+					<div className="ob-grid-3">
+						{dataset.gaps.map((gap) => {
+							const applied = appliedGapIds.includes(gap.id);
+							const localized = gap[locale];
+							return (
+								<InsightCard
+									key={gap.id}
+									title={localized.title}
+									finding={localized.body}
+									squadmate="machu"
+									actionLabel={copy.useThis}
+									appliedLabel={copy.usedLabel}
+									applied={applied}
+									onAppliedChange={() => onToggleGap(gap.id)}
+									locale={locale}
+								/>
+							);
+						})}
+					</div>
+				</>
+			) : null}
 		</div>
 	);
 }
