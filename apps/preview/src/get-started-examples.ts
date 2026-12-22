@@ -59,19 +59,16 @@ export const viteRecipeCopy = {
 	},
 };
 export const viteRuntimeExample = `import { useLayoutEffect, useState } from "react";
-import {
-  PageHeader,
-  SegmentedControl,
-  SegmentedControlIndicator,
-  SegmentedControlItem,
-  ThemeToggle,
-} from "@tensquads/ui/react";
+import { Button, PageHeader, ThemeToggle } from "@tensquads/ui/react";
 
 type Locale = "en" | "ar";
 const titles = { en: "Today", ar: "اليوم" };
+const names = { en: "English", ar: "العربية" };
 
 export function App() {
   const [locale, setLocale] = useState<Locale>(() => (localStorage.getItem("locale") === "ar" ? "ar" : "en"));
+
+  const next = locale === "en" ? "ar" : "en";
 
   useLayoutEffect(() => {
     document.documentElement.lang = locale;
@@ -82,15 +79,9 @@ export function App() {
   return (
     <main>
       <PageHeader title={titles[locale]} />
-      <SegmentedControl
-        aria-label={locale === "ar" ? "اللغة" : "Language"}
-        value={locale}
-        onValueChange={(value) => setLocale(value === "ar" ? "ar" : "en")}
-      >
-        <SegmentedControlIndicator />
-        <SegmentedControlItem value="en">English</SegmentedControlItem>
-        <SegmentedControlItem value="ar">العربية</SegmentedControlItem>
-      </SegmentedControl>
+      <Button variant="ghost" size="sm" lang={next} onClick={() => setLocale(next)}>
+        {names[next]}
+      </Button>
       <ThemeToggle locale={locale} />
     </main>
   );
