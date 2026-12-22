@@ -39,6 +39,8 @@ function Thread({ locale, state, actions }: PetraProps) {
 		// biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users scroll the thread.
 		<div className="hx-thread" ref={scroller} tabIndex={0}>
 			<div className="hx-thread__list">
+				<ChatUserMessage className="hx-earlier">{copy.earlier.ask}</ChatUserMessage>
+				<ChatAssistantMessage className="hx-earlier">{copy.earlier.reply}</ChatAssistantMessage>
 				<ChatUserMessage>{copy.ask}</ChatUserMessage>
 				<ChatAssistantMessage>{copy.reply}</ChatAssistantMessage>
 				{copy.steps.map((step) => (
@@ -99,11 +101,9 @@ export function PetraPanel({ locale, state, actions }: PetraProps) {
 									{answer ? copy.answers[answer] : copy.petra[view as keyof typeof copy.petra]}
 								</ChatAssistantMessage>
 							</div>
-							{stageSquad
-								.filter((agent) => agent !== now.agent)
-								.map((agent) => (
-									<Step key={agent} locale={locale} agent={agent} text={copy.log[agent]} />
-								))}
+							{stageSquad.map((agent) => (
+								<Step key={agent} locale={locale} agent={agent} text={copy.log[agent]} />
+							))}
 						</div>
 					</>
 				) : (

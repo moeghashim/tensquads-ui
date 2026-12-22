@@ -9,10 +9,18 @@ test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 const screen = (page: Page) => page.locator(".hx-screen");
 const workspace = (page: Page) => page.getByRole("region", { name: "A tensquads workspace that you can change" });
 const control = (page: Page, group: string, name: string) =>
-	page.getByRole("radiogroup", { name: group }).getByRole("radio", { name, exact: true });
+	page.locator(".hx-controls").getByRole("radiogroup", { name: group }).getByRole("radio", { name, exact: true });
+
+/** Opens the page with a stopped clock, so that the tour waits at the start while the test acts. */
+async function openAtRest(page: Page) {
+	await page.clock.install({ time: 0 });
+	await page.clock.pauseAt(1000);
+	await openPreview(page, enLight);
+	await expect(page.getByRole("button", { name: "Stop the tour" })).toBeVisible();
+}
 
 test("the three controls change the screen and not the site", async ({ page }) => {
-	await openPreview(page, enLight);
+	await openAtRest(page);
 	await control(page, "Start from", "Menu").click();
 	await expect(screen(page)).toHaveAttribute("data-view", "menu");
 	await expect(workspace(page).getByRole("heading", { name: "Menu" })).toBeVisible();
@@ -27,7 +35,7 @@ test("the three controls change the screen and not the site", async ({ page }) =
 });
 
 test("focus stays on the menu item, and the controls of the screen work", async ({ page }) => {
-	await openPreview(page, enLight);
+	await openAtRest(page);
 	const menu = workspace(page).getByRole("navigation", { name: "Workspace" });
 	const item = menu.getByRole("button", { name: "Menu" });
 	await item.click();
@@ -46,7 +54,7 @@ test("focus stays on the menu item, and the controls of the screen work", async 
 });
 
 test("Approve shows its result and Petra answers", async ({ page }) => {
-	await openPreview(page, enLight);
+	await openAtRest(page);
 	await expect(workspace(page)).not.toContainText("task-");
 	await workspace(page).getByRole("button", { name: "Approve", exact: true }).click();
 	await expect(workspace(page).locator("[data-decision='approve']")).toHaveText("Approved");
@@ -54,7 +62,7 @@ test("Approve shows its result and Petra answers", async ({ page }) => {
 });
 
 test("a message to Petra opens the chat with one demo answer", async ({ page }) => {
-	await openPreview(page, enLight);
+	await openAtRest(page);
 	const composer = workspace(page).getByRole("textbox", { name: "Message Petra" });
 	await composer.fill("Order more cups");
 	await composer.press("Enter");
@@ -110,7 +118,7 @@ test("reduced motion has no tour and no crossing", async ({ page }) => {
 });
 
 test("Arabic in an English page is a mirror", async ({ page }) => {
-	await openPreview(page, enLight);
+	await openAtRest(page);
 	const rail = page.locator(".hx-rail");
 	const petra = page.locator(".hx-petra");
 	const before = [await rail.boundingBox(), await petra.boundingBox()];

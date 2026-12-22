@@ -73,7 +73,7 @@ export const stageCopy = {
 			machu: "found two cafés near you that open later",
 			angkor: "finished the first page of your site",
 			alexandria: "matched a photo to every drink",
-			giza: `counted the oat milk: ${litres(oatMilkLitres, "en")} left`,
+			giza: "checked the fridge when the café opened",
 		},
 		demoReply:
 			"This is a demo, so I cannot do that here. In a real workspace I ask your squad and tell you what they find.",
@@ -98,6 +98,11 @@ export const stageCopy = {
 			top: "Top drinks today",
 			cups: (count: number) => `${formatNumber(count, "en")} cups`,
 		},
+		earlier: {
+			ask: "How did we do yesterday?",
+			reply: `${formatSar(3500, "en")} in sales. A quiet Monday, and nothing needed you.`,
+		},
+		newPrices: { title: "Oat milk drinks, new price", off: 2 },
 		refundAction: "Refund",
 		refund: `Order 1042, ${formatSar(34, "en")}: the cup arrived broken`,
 		ask: "Can we lower the price of oat milk drinks?",
@@ -168,7 +173,7 @@ export const stageCopy = {
 			machu: "وجد مقهيين قريبين يغلقان في وقت متأخر",
 			angkor: "أنهى الصفحة الأولى من موقعك",
 			alexandria: "وضعت صورة لكل مشروب",
-			giza: `جردت حليب الشوفان: بقيت ${litres(oatMilkLitres, "ar")}`,
+			giza: "فحصت الثلاجة عند فتح المقهى",
 		},
 		demoReply: "هذا عرض تجريبي، فلا أستطيع تنفيذ ذلك هنا. في مساحة عمل حقيقية أسأل فريقك وأخبرك بما يجدونه.",
 		answers: {
@@ -192,6 +197,11 @@ export const stageCopy = {
 			top: "أكثر المشروبات طلبًا اليوم",
 			cups: cupsAr,
 		},
+		earlier: {
+			ask: "كيف كان يوم أمس؟",
+			reply: `المبيعات ${formatSar(3500, "ar")}. يوم اثنين هادئ، ولم يحتج شيء إلى قرارك.`,
+		},
+		newPrices: { title: "مشروبات حليب الشوفان بالسعر الجديد", off: 2 },
 		refundAction: "استرداد",
 		refund: `الطلب ١٠٤٢، ${formatSar(34, "ar")}: وصل الكوب مكسورًا`,
 		ask: "هل نخفّض سعر مشروبات حليب الشوفان؟",

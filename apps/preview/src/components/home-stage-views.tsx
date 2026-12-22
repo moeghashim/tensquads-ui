@@ -207,6 +207,8 @@ export function MenuView({ locale, state, actions }: ViewProps) {
 
 export const dishSizes = "(max-width: 48rem) 10rem, 13rem";
 
+const oatDrinks = ["matcha", "latte", "cortado"];
+
 /** The evidence beside the chat: what the squad found. */
 export function ChatEvidence({ locale }: { locale: Locale }) {
 	const copy = stageCopy[locale];
@@ -222,6 +224,20 @@ export function ChatEvidence({ locale }: { locale: Locale }) {
 				/>
 			</Card>
 			<StatTile aria-live="off" label={copy.stock.label} value={copy.stock.value} foot={copy.stock.foot} />
+			<Card className="hx-prices" title={copy.newPrices.title}>
+				<ul>
+					{getMenu("cafe", locale)
+						.items.filter((drink) => oatDrinks.includes(drink.id))
+						.map((drink) => (
+							<li key={drink.id}>
+								<img src={drink.photo.src320} alt="" width={drink.photo.width} height={drink.photo.height} />
+								<strong>{drink.name}</strong>
+								<del>{formatSar(drink.price, locale)}</del>
+								<span>{formatSar(drink.price - copy.newPrices.off, locale)}</span>
+							</li>
+						))}
+				</ul>
+			</Card>
 		</div>
 	);
 }
