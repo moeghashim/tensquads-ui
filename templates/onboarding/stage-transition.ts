@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "./onboarding-logic";
 /*
  * One continuous surface (PLAN.md D75). Every change of the work view runs through
  * `transitionStage`. With the View Transitions API, the elements that stay keep a
- * `view-transition-name` and move to their new place, and the new view arrives in parts.
+ * `view-transition-name` and move to their new place.
  * Without it, or with reduced motion, the change applies at once and only the CSS arrival runs.
  *
  * Names and attributes exist only while a change plays.
@@ -16,7 +16,7 @@ export type StageMotion = "forward" | "back" | "report" | "expand" | "collapse";
 
 type Names = readonly (readonly [selector: string, name: string])[];
 
-/** The rail has its own live handoff, so the picture of it is never shown (see onboarding.css). */
+/** Isolate the rail so its handoff can run independently of the work view. */
 const RAIL: Names = [[".ob-rail", "ob-rail"]];
 const STAGE: Names = [
 	[".ob-work-content", "ob-work"],

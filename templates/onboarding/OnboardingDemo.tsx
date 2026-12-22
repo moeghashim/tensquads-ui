@@ -337,9 +337,8 @@ export function OnboardingDemo({
 		published,
 	};
 	const rail = buildRailModel(railInput);
-	// The panel follows a stage change or the report one render later, so the change is two short tasks
-	// and not one long one. It keeps the old props until then, so the first task does not render it. A tick is not
-	// deferred: a finding must be in the panel when the travel reads it.
+	// Keep the previous panel props while a stage or report change is pending.
+	// A tick must reach the panel before the travelling finding measures its chip.
 	const railKey = `${stage}:${researchPhase}`;
 	const shownRailKey = useDeferredValue(railKey);
 	const panel = useRef({ model: rail, input: railInput });
