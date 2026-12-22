@@ -96,6 +96,10 @@ async function runParallel(tasks) {
 		const duration = formatDuration(result.durationMs);
 		if (result.passed) {
 			process.stdout.write(`PASS ${result.name} (${duration})\n`);
+			// `--logs` keeps the output of a task that passed, folded in a GitHub log.
+			if (logs && result.output) {
+				process.stdout.write(`::group::${result.name} output\n${result.output.trimEnd()}\n::endgroup::\n`);
+			}
 			return;
 		}
 
@@ -127,5 +131,7 @@ async function runParallel(tasks) {
 	return failed.length === 0 ? 0 : failed[0]?.exitCode || 1;
 }
 
-const tasks = parseTaskArgs(process.argv.slice(2));
+const args = process.argv.slice(2);
+const logs = args[0] === "--logs";
+const tasks = parseTaskArgs(logs ? args.slice(1) : args);
 process.exitCode = await runParallel(tasks);
