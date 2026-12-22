@@ -12,6 +12,15 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
+test("Arabic orders show the localized workspace owner and brand", () => {
+	vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+	render(<ListDetail locale="ar" />);
+	const nav = screen.getByRole("navigation", { name: "تنقّل مساحة العمل" });
+	expect(nav.querySelector(".ts-sidebar-user strong")?.textContent).toBe("سام");
+	expect(nav.querySelector(".ts-sidebar-avatar")?.textContent).toBe("س");
+	expect(nav.querySelector(".ts-sidebar-brand-icon")?.textContent).toBe("ن");
+});
+
 test("agents can find named order tools and need approval to request a refund", async () => {
 	vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
 	const refund = vi.fn();

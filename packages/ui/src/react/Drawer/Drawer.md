@@ -15,7 +15,7 @@ export function OrderDrawer() {
 			<DrawerContent>
 				<DrawerTitle>Order #1044</DrawerTitle>
 				<DrawerDescription>Paid via Mada ending in 4421.</DrawerDescription>
-				<div data-slot="drawer-body">Handled by Pisa for Yousef Nasser.</div>
+				<div data-slot="drawer-body">Handled by Pisa.</div>
 				<div data-slot="drawer-actions">
 					<DrawerClose render={<Button variant="solid" />}>Close</DrawerClose>
 				</div>
@@ -26,6 +26,21 @@ export function OrderDrawer() {
 ```
 
 Use `Drawer(triggerLabel, title, description, body, closeLabel, side?)`. The OpenUI definition requires serializable `triggerLabel`, `title`, `description`, `body`, and `closeLabel` props. Its optional `side` accepts `"inline-end"` (the default), `"inline-start"`, or `"bottom"`. The OpenUI view loads its Drawer parts after mounting in the browser and renders no server content.
+
+## Props
+
+### Drawer
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `side` | `"inline-end" \| "inline-start" \| "bottom" \| "top" \| "start" \| "end" \| "left" \| "right"` | No | `"inline-end"` | Edge of the sheet. Below `32rem`, inline sides become `bottom`. |
+| `open` | `boolean` | No | — | Open state (controlled). |
+| `defaultOpen` | `boolean` | No | `false` | Open state at first render. |
+| `onOpenChange` | `(open: boolean, details: DialogOpenChangeDetails<DrawerOpenChangeReason>) => void` | No | — | Called when the drawer opens or closes. |
+
+The root also forwards other UI SDK Drawer props, such as `snapPoints`, `dismissible` and `controller`.
+
+The parts need no props. Other props of each part (`className`, `style`, `render`, `children` and native HTML props) are forwarded to UI SDK and the DOM element.
 
 ## Motion
 

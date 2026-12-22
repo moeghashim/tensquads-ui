@@ -6,3 +6,36 @@ Import `Distribution`, `DistributionProps`, and `DistributionPart` from `@tensqu
 - `label` sets the accessible name. `locale` selects generated English or Arabic copy.
 
 Motion recipe: Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`, `--ts-stagger`). Segments grow along the inline direction and mirror in RTL the first time the chart enters view. Reduced motion replaces growth with a fade. Motion recipes adapt ideas from UI Stacks.
+
+```tsx
+import { Card, Distribution, type DistributionPart } from "@tensquads/ui/react";
+
+const parts: DistributionPart[] = [
+	{ label: "Delivery", value: 62 },
+	{ label: "Pickup", value: 28 },
+	{ label: "Dine in", value: 10 },
+];
+
+export function OrderChannels() {
+	return (
+		<Card title="Order channels">
+			<Distribution label="Orders by channel" parts={parts} />
+		</Card>
+	);
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `parts` | `DistributionPart[]` | Yes | — | Parts with counts. |
+| `label` | `string` | No | — | Accessible name. Defaults to `Distribution` or `التوزيع`. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Generated copy and digits. |
+
+### DistributionPart
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | Yes | Part name. |
+| `value` | `number` | Yes | Non-negative count. |

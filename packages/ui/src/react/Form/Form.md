@@ -25,3 +25,27 @@ OpenUI form state uses the upstream shape: `{ formName: { fieldName: { value, co
 FileInput does not upload files through the chat action. Use the React component in a host-owned upload flow when you need file contents.
 
 Example OpenUI program: `root = Form("Project", [Field("Project name", "project", "", "Northstar"), Switch("Email updates", true, false, "emailUpdates"), SegmentedControl("Layout", ["List", "Grid"], "List", false, "layout")], "Save project", {type: "SaveProject"})`.
+
+```tsx
+import { Button, Field, FieldLabel, Form, Input } from "@tensquads/ui/react";
+
+export function ProjectForm() {
+	return (
+		<Form aria-label="Project" onSubmit={(event) => console.log(new FormData(event.currentTarget).get("project"))}>
+			<Field name="project">
+				<FieldLabel>Project name</FieldLabel>
+				<Input defaultValue="Northstar" />
+			</Field>
+			<Button type="submit">Save project</Button>
+		</Form>
+	);
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `disabled` | `boolean` | No | `false` | Disables the field set and blocks submission. |
+
+The form also takes native `<form>` props. `onSubmit` runs with page navigation prevented, and only when the form is enabled.

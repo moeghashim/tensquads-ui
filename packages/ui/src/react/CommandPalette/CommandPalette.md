@@ -16,6 +16,86 @@ The palette uses UI SDK `Dialog` and `Command` for focus management, dismissal, 
 
 Call `useCommandPaletteShortcut(() => setOpen(true))` in the host component to open the palette with `⌘K` on Apple platforms or `Ctrl+K` elsewhere. The hook attaches its listener in an effect and removes it on cleanup. It prevents the browser default for the shortcut and ignores events during IME composition.
 
+```tsx
+import { CommandPalette, type CommandPaletteGroup, useCommandPaletteShortcut } from "@tensquads/ui/react";
+import { useState } from "react";
+
+const groups: CommandPaletteGroup[] = [
+	{
+		id: "orders",
+		label: "Orders",
+		items: [
+			{ id: "open", label: "Open orders", keywords: ["list"], onSelect: () => console.log("open orders") },
+			{ id: "new", label: "New order", hint: ["⌘", "N"], onSelect: () => console.log("new order") },
+		],
+	},
+];
+
+export function StorePalette() {
+	const [open, setOpen] = useState(false);
+	useCommandPaletteShortcut(() => setOpen(true));
+
+	return (
+		<CommandPalette
+			open={open}
+			onOpenChange={setOpen}
+			groups={groups}
+			labels={{
+				title: "Commands",
+				placeholder: "Search commands",
+				empty: "No results.",
+				navigate: "Navigate",
+				select: "Select",
+				close: "Close",
+			}}
+		/>
+	);
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `open` | `boolean` | Yes | — | Visibility. |
+| `onOpenChange` | `(open: boolean) => void` | Yes | — | Called to open or close. |
+| `groups` | `readonly CommandPaletteGroup[]` | Yes | — | Flat groups of commands. |
+| `labels` | `CommandPaletteLabels` | Yes | — | All copy of the palette. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | `ar` gives right-to-left layout. |
+| `className` | `string` | No | — | Added to the dialog content. |
+
+`useCommandPaletteShortcut(onOpen: () => void)` binds `⌘K` or `Ctrl+K`.
+
+### CommandPaletteGroup
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Group ID. |
+| `label` | `string` | Yes | Group name. |
+| `items` | `readonly CommandPaletteItem[]` | Yes | Commands. |
+
+### CommandPaletteItem
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique ID in the palette. |
+| `label` | `string` | Yes | Command text. |
+| `onSelect` | `() => void` | Yes | Runs the command. |
+| `keywords` | `readonly string[]` | No | Extra search words. |
+| `icon` | `ReactNode` | No | Icon. |
+| `hint` | `readonly string[]` | No | Key hints. They do not bind keys. |
+
+### CommandPaletteLabels
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `title` | `string` | Yes | Name of the dialog. |
+| `placeholder` | `string` | Yes | Name and placeholder of the search input. |
+| `empty` | `string` | Yes | No-results message. |
+| `navigate` | `string` | Yes | Footer hint. |
+| `select` | `string` | Yes | Footer hint. |
+| `close` | `string` | Yes | Footer hint. |
+
 ## Motion
 
 The dialog scales in with `--ts-spring-smooth` as the backdrop fades. A snappy spring follows the measured height of the results as the query changes. Reduced motion fades the dialog and updates result height immediately.

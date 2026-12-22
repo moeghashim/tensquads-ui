@@ -24,6 +24,103 @@ The Canvas agent bridge exposes `select(nodes, edges?)`, `move(node, x, y)`, and
 
 Use `ref` with `CanvasHandle` and call `getNodeSizes()` to read measured node sizes for `tidyLayout`. `pointAt(clientX, clientY)` returns the rounded logical graph position under a client point, or `null` outside the Canvas, on an overlay, or when another element is topmost there. Before a node is measured, its edge uses the shared width estimate (`DEFAULT_NODE_WIDTH`, `180` graph units).
 
+```tsx
+import { Canvas, type CanvasSelection } from "@tensquads/ui/react";
+import type { WorkflowGraph } from "@tensquads/ui/schemas";
+import { useState } from "react";
+
+const initial: WorkflowGraph = {
+	nodes: [
+		{ id: "start", kind: "start", title: "Start", position: { x: 40, y: 80 } },
+		{ id: "triage", kind: "agent", title: "Triage request", meta: "Support agent", position: { x: 280, y: 80 } },
+		{ id: "end", kind: "end", title: "End", position: { x: 520, y: 80 } },
+	],
+	edges: [
+		{ id: "start-triage", from: "start", to: "triage" },
+		{ id: "triage-end", from: "triage", to: "end" },
+	],
+};
+
+export function SupportFlow() {
+	const [graph, setGraph] = useState(initial);
+	const [selection, setSelection] = useState<CanvasSelection>({ nodes: [], edges: [] });
+
+	return (
+		<div style={{ blockSize: "20rem" }}>
+			<Canvas
+				graph={graph}
+				label="Support workflow"
+				selection={selection}
+				onSelectionChange={setSelection}
+				onNodeMove={(id, position) =>
+					setGraph((current) => ({
+						...current,
+						nodes: current.nodes.map((node) => (node.id === id ? { ...node, position } : node)),
+					}))
+				}
+			/>
+		</div>
+	);
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `graph` | `WorkflowGraph` | Yes | — | Nodes and edges. The type is on the [Node page](../Node/Node.md). |
+| `label` | `string` | Yes | — | Accessible name of the canvas. |
+| `viewport` | `CanvasViewport` | No | — | Pan and zoom (controlled). |
+| `defaultViewport` | `CanvasViewport` | No | `{ x: 0, y: 0, zoom: 1 }` | Pan and zoom at first render. |
+| `onViewportChange` | `(viewport: CanvasViewport, details: ChangeDetails) => void` | No | — | Called on pan and zoom. |
+| `selection` | `CanvasSelection` | No | — | Selected IDs (controlled). |
+| `onSelectionChange` | `(selection: CanvasSelection, details: ChangeDetails) => void` | No | — | Called when the selection changes. |
+| `onNodeMove` | `(id: string, position: { x: number; y: number }, details: ChangeDetails) => void` | No | — | Makes nodes movable. The host updates the graph. |
+| `onConnect` | `(connection: CanvasConnection, details: ChangeDetails) => void` | No | — | Lets users draw edges. The host adds the edge. |
+| `onDelete` | `(selection: CanvasSelection, details: ChangeDetails) => void` | No | — | Handles Delete and Backspace. The host removes the items. |
+| `grid` | `boolean` | No | `true` | Dot grid. |
+| `mode` | `"select" \| "pan"` | No | `"select"` | In `pan`, dragging pans and pointer selection, movement and connection are off. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Generated labels and announcements. |
+| `dir` | `"ltr" \| "rtl"` | No | — | Canvas direction. Defaults from `locale`. |
+| `highlightPath` | `boolean` | No | — | Highlights the paths of the selected nodes. |
+| `edgeActivity` | `Record<string, number>` | No | — | Calls per minute by edge ID; positive values show travelling dots. |
+| `nodeStates` | `Record<string, CanvasNodeState>` | No | — | State by node ID: `idle`, `running`, `done`, `needs-you` or `failed`. |
+| `paused` | `boolean` | No | — | Stops the flow motion. |
+| `children` | `ReactNode` | No | — | Overlays, such as a toolbar. |
+| `ref` | `Ref<CanvasHandle>` | No | — | Handle for measuring. |
+
+`ChangeDetails` comes from `@ui-sdk/core`. Other `<div>` props are forwarded.
+
+### CanvasViewport
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `x` | `number` | Yes | Pan from the inline start. |
+| `y` | `number` | Yes | Pan from the top. |
+| `zoom` | `number` | Yes | Zoom factor, limited to 0.5 to 2. |
+
+### CanvasSelection
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `nodes` | `string[]` | Yes | Selected node IDs. |
+| `edges` | `string[]` | Yes | Selected edge IDs. |
+
+### CanvasConnection
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `from` | `string` | Yes | Source node ID. |
+| `fromPort` | `number` | No | Output port, only for nodes with branches. |
+| `to` | `string` | Yes | Target node ID. |
+
+### CanvasHandle
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `getNodeSizes` | `() => Record<string, NodeSize>` | Yes | Measured node sizes for `tidyLayout`. |
+| `pointAt` | `(clientX: number, clientY: number) => { x: number; y: number } \| null` | Yes | Graph position under a client point, or `null`. |
+
 ## Motion
 
 Layout changes move nodes with `--ts-spring-gentle`. Camera changes use `--ts-spring-smooth`. Direct dragging and panning track the pointer. A target port pulses with `--ts-spring-bouncy` when a connection reaches it. Reduced motion skips travel and the port pulse.

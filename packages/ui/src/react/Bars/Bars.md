@@ -30,6 +30,34 @@ export function ComparablePricesCard() {
 - A legend renders only when at least one of the eight visible rows uses `highlight` or when `target` is set. It contains the highlight label and target label when present; ordinary rows have no legend entry.
 - `locale` (`"en" | "ar"`) sets the default highlight label when `highlightLabel` is omitted.
 
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `rows` | `BarsRow[]` | Yes | — | Rows. The chart sorts them by value and shows up to eight. |
+| `style` | `"ranked" \| "progress"` | No | `"ranked"` | Horizontal magnitude bars or plan rows. |
+| `caption` | `string` | No | — | Context under the chart. |
+| `target` | `BarsTarget` | No | — | Marker line across every track. |
+| `highlightLabel` | `string` | No | — | Text on a highlighted row. Defaults to `You` or `أنت`. |
+| `locale` | `"en" \| "ar"` | No | — | Sets the default highlight label. Without it the page `lang` decides. |
+
+### BarsRow
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | Yes | Row name. |
+| `value` | `number` | Yes | Non-negative value for the scale. |
+| `display` | `string` | Yes | Text shown to the reader. |
+| `tone` | `"default" \| "info"` | No | Fill tone. |
+| `highlight` | `boolean` | No | Marks the owner's row. It takes precedence over `tone`. |
+
+### BarsTarget
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `value` | `number` | Yes | Position of the marker on the scale. |
+| `label` | `string` | Yes | Legend text of the marker. |
+
 ## OpenUI
 
 Use `Bars(rows, style?, caption?, target?, highlightLabel?, locale?)`. Pass `null` for omitted optional arguments before a later argument. Omit trailing optional arguments or pass `null`. When `locale` is omitted or `null`, the adapter uses `OpenUILocaleContext`, then `"en"`.

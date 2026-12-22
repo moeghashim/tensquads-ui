@@ -27,19 +27,6 @@ import {
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 
-function parseIndex(markdown: string) {
-	let section = "";
-	const entries: { section: string; title: string; url: string; description: string }[] = [];
-	for (const line of markdown.split(/\r?\n/)) {
-		if (line.startsWith("## ")) section = line.slice(3);
-		const entry = /^- \[([^\]]+)\]\(([^)]+)\): (.*)$/.exec(line);
-		if (entry?.[1] && entry[2]) {
-			entries.push({ section, title: entry[1], url: entry[2], description: entry[3] ?? "" });
-		}
-	}
-	return entries;
-}
-
 function withoutLinkTargets(markdown: string): string {
 	return markdown.replace(/\]\([^)]*\)/g, "](LINK)");
 }
@@ -173,59 +160,43 @@ test("index sidebars and Markdown twins expose the same registered task destinat
 });
 
 describe("documentation indexes", () => {
-	const { files } = buildMarkdown();
+	const { files } = buildMarkdown("");
 
-	test("repo and live indexes publish the same complete ordered inventory", () => {
-		const repo = parseIndex(readFileSync(`${repoRoot}llms.txt`, "utf8"));
-		const live = parseIndex(files["/llms.txt"] ?? "");
-		const orderedTitles = (entries: typeof repo) => entries.map(({ section, title }) => [section, title]);
-		expect(orderedTitles(live)).toEqual(orderedTitles(repo));
-		expect([...new Set(repo.map(({ section }) => section))]).toEqual([
-			"Start here",
-			"Components",
-			"Templates",
-			"Foundations",
-			"Guides",
-			"Demos",
-		]);
-		expect(repo.filter(({ section }) => section === "Start here").map(({ title }) => title)).toEqual([
-			"Design guide",
-			"Setup and API",
-			"Agent skill",
-			"Home",
-		]);
-		expect(
-			repo
-				.filter(({ section }) => section === "Guides")
-				.slice(0, 7)
-				.map(({ title }) => title),
-		).toEqual([
-			"Principles",
-			"Data display",
-			"TensquadsRenderer",
-			"Fonts",
-			"Product screens",
-			"Page designs",
-			"Mascot states",
-		]);
-		const components = repo
-			.filter(({ section, title }) => section === "Components" && title !== "Components index")
-			.map(({ title }) => title);
-		expect(components).toContain("Icon");
-		expect(components).toEqual([...components].sort((a, b) => a.localeCompare(b)));
+	test("the repo and live indexes are the same short index", () => {
+		const repo = readFileSync(`${repoRoot}llms.txt`, "utf8");
+		expect(files["/llms.txt"]).toBe(repo);
+		for (const heading of ["Components", "Templates", "Reference"]) expect(repo).toContain(`\n## ${heading}\n`);
+	});
+
+	test("the sitemap lists the HTML page of every Markdown twin", () => {
 		const origin = "https://tensquads-ui-preview.moe-678.workers.dev";
-		const twins = new Set(Object.keys(files).filter((path) => path.endsWith(".md") && !path.includes("?")));
-		const indexedTwins = new Set(
-			live.filter(({ url }) => url.startsWith(origin)).map(({ url }) => new URL(url).pathname),
-		);
-		expect([...indexedTwins].sort()).toEqual([...twins].sort());
-		for (const [i, entry] of repo.entries()) {
-			expect(live[i]?.url).toBe(
-				entry.url.startsWith("https://")
-					? entry.url
-					: `https://github.com/moeghashim/tensquads-ui/blob/main/${entry.url}`,
-			);
+		const twins = Object.keys(files)
+			.filter((path) => path.endsWith(".md") && !path.includes("?"))
+			.filter((path) => !["/start.md", "/AGENTS.md", "/agents.md", "/skill.md"].includes(path))
+			.map((path) => `${origin}${path === "/index.md" ? "/" : path.slice(0, -3)}`);
+		const urls = Array.from(files["/sitemap.xml"]?.matchAll(/<loc>([^<]+)<\/loc>/g) ?? [], (match) => match[1]);
+		expect(urls.sort()).toEqual(twins.sort());
+	});
+
+	test("the start pages serve one text, with the build commit", () => {
+		const built = buildMarkdown("a".repeat(40)).files;
+		for (const path of ["/AGENTS.md", "/agents.md", "/skill.md"]) expect(built[path]).toBe(built["/start.md"]);
+		expect(built["/start.md"]).toContain(`tensquads-ui#${"a".repeat(40)}`);
+		expect(built["/llms.txt"]?.startsWith(built["/start.md"]?.trim() ?? "-")).toBe(true);
+	});
+
+	test("components.json holds each catalog component with its import and page", () => {
+		const data = JSON.parse(files["/components.json"] ?? "{}") as {
+			components: { name: string; summary: string; import: string; page: string; openui: string | null }[];
+		};
+		expect(data.components.map(({ name }) => name).sort()).toEqual(Object.values(catalogGroups).flat().sort());
+		for (const component of data.components) {
+			expect(component.summary, component.name).toBeTruthy();
+			expect(component.page).toContain(`/components/${component.name}.md`);
 		}
+		const approval = data.components.find(({ name }) => name === "ApprovalCard");
+		expect(approval?.import).toBe('import { ApprovalCard } from "@tensquads/ui/react";');
+		expect(approval?.openui).toMatch(/^ApprovalCard\(approvalId, action, content, contentHash, rule\?/);
 	});
 });
 
@@ -309,16 +280,12 @@ describe("workflow Markdown copy contract", () => {
 describe("component Markdown twins", () => {
 	const { files } = buildMarkdown();
 
-	test("component twins and both indexes include the bilingual search phrases", () => {
-		const indexes = [parseIndex(files["/llms.txt"] ?? ""), parseIndex(readFileSync(`${repoRoot}llms.txt`, "utf8"))];
+	test("component twins include the bilingual search phrases", () => {
 		for (const task of taskIndex) {
 			if (task.kind !== "component") continue;
-			const url = `https://tensquads-ui-preview.moe-678.workers.dev/components/${task.name}.md`;
-			const descriptions = indexes.map((entries) => entries.find((entry) => entry.url === url)?.description);
 			for (const phrase of [...task.phrases.en, ...task.phrases.ar]) {
 				for (const locale of ["en", "ar"] as const)
 					expect(files[markdownPath(task.route, locale)]).toContain(phrase);
-				for (const description of descriptions) expect(description, url).toContain(phrase);
 			}
 		}
 	});

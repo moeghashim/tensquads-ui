@@ -7,3 +7,19 @@ Import `Badge` and the `BadgeProps` type from `@tensquads/ui/react`. Badge is a 
 On selected DataTable rows, the default tone uses the surface background and a hairline shadow, with unchanged text color. The info tone uses `info-surface-text` in light themes and `info-text` in dark themes. Dark success, warning, and danger use `green-300`, `orange-200`, and `red-200` text. These overrides preserve contrast when translucent badge surfaces blend with the selection fill.
 
 All other props follow the native span API. Badge does not open a menu. Use `Badge(label, tone?)`. The OpenUI definition accepts a visible `label` and `tone` because OpenUI props are serializable.
+
+```tsx
+import { Badge } from "@tensquads/ui/react";
+
+export function OrderStatus() {
+	return <Badge tone="success">Paid</Badge>;
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `tone` | `"default" \| "success" \| "warning" \| "danger" \| "info"` | No | `"default"` | Colour of the label. Keep a state name in the text. |
+
+Other native `<span>` props are forwarded.

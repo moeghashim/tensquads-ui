@@ -11,3 +11,49 @@ Use `Dialog(triggerLabel, title, description, body, cancelLabel, actionLabel, de
 The content uses `panel`, `panel-border`, `radius-2xl`, `shadow-overlay`, and panel title and description typography tokens. Layout uses logical properties and constrains the content to the viewport.
 
 Motion recipe: Enter and exit on `DialogBackdrop` and `DialogContent` (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit). Reduced motion replaces scale with a fade. Motion recipes adapt ideas from UI Stacks.
+
+```tsx
+import {
+	Button,
+	Dialog,
+	DialogBackdrop,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogTitle,
+	DialogTrigger,
+} from "@tensquads/ui/react";
+
+export function ArchiveDialog() {
+	return (
+		<Dialog>
+			<DialogTrigger render={<Button variant="outline" />}>Archive order</DialogTrigger>
+			<DialogBackdrop />
+			<DialogContent>
+				<DialogTitle>Archive order #1044?</DialogTitle>
+				<DialogDescription>The order leaves the active list.</DialogDescription>
+				<DialogClose render={<Button variant="soft" />}>Keep order</DialogClose>
+				<DialogClose render={<Button />}>Archive</DialogClose>
+			</DialogContent>
+		</Dialog>
+	);
+}
+```
+
+## Props
+
+### Dialog
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `open` | `boolean` | No | — | Open state (controlled). |
+| `defaultOpen` | `boolean` | No | `false` | Open state at first render. |
+| `onOpenChange` | `(open: boolean, details: DialogOpenChangeDetails<DialogOpenChangeReason>) => void` | No | — | Called when the dialog opens or closes. |
+
+### DialogClose
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `data-agent-confirm` | `string` | No | — | Sentence that names the effect. The agent bridge then needs a person's confirmation. |
+
+The other parts need no props. Other props of each part (`className`, `style`, `render`, `children` and native HTML props) are forwarded to UI SDK and the DOM element.

@@ -2,25 +2,6 @@
 
 Import `BulkGeneration`, `BulkGenerationProps`, `BulkGenerationRow`, `BulkGenerationRowStatus`, `BulkGenerationStatus`, and `BulkGenerationLabels` from `@tensquads/ui/react`. `BulkGeneration` tracks one instruction applied across many rows, with a compact cell map, completion counts, SAR cost, review toggles, retry, apply, and undo.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `title` | `string` | Job title shown in the card header and in the D31 Apply confirmation sentence. |
-| `instruction` | `string` | Instruction applied across every row. |
-| `rows` | `readonly BulkGenerationRow[]` | Rows require `id`, `name`, and `status` (`"queued" \| "running" \| "done" \| "failed"`). `meta`, `before`, `output`, and `error` are optional. The host updates row data. |
-| `status`, `defaultStatus` | `BulkGenerationStatus` | Controlled or uncontrolled lifecycle status: `"running"`, `"paused"`, `"review"`, `"applying"`, or `"applied"`. Defaults to `"running"`. |
-| `onStatusChange` | `(status) => void` | Called when an action requests a status transition. |
-| `costPerRow` | `number` | Cost per done row in SAR major units (for example `0.22` is `SAR 0.22`). Formats `costPerRow * doneCount` with `Intl.NumberFormat` (`en-US` in English, `ar-EG-u-nu-arab` with Arabic-Indic digits in Arabic). |
-| `agent` | `AgentSlug` | Optional squadmate shown beside the counts and cost. |
-| `excludedIds`, `defaultExcludedIds` | `readonly string[]` | Controlled or uncontrolled IDs of `done` rows excluded during review. `onExcludedIdsChange` receives the updated list. |
-| `applyProgress` | `number` | Optional percentage (`0`–`100`) shown with UI SDK `Progress` while `status` is `"applying"`. Omit for an indeterminate bar. |
-| `appliedSummary` | `string` | Optional summary text shown in the applied banner. |
-| `confirmApplyText` | `string` | Optional `data-agent-confirm` sentence on the Apply button. Defaults to a localized sentence naming the count and job title (PLAN.md D31). |
-| `locale` | `"en" \| "ar"` | Language for copy, counts, and SAR formatting. Defaults to `"en"`. |
-| `headingLevel` | `2 \| 3 \| 4` | Heading level for `title`. Defaults to `3`. |
-| `disabled` | `boolean` | Disables interactive controls. |
-| `labels` | `Partial<BulkGenerationLabels>` | Overrides default localized copy. |
-| `onPause`, `onResume`, `onCancel`, `onRetryRow`, `onRetryFailed`, `onApply`, `onUndo` | callbacks | Return `void`, a boolean, or a promise of either. Returning `false`, throwing, or rejecting prevents the status transition and `onStatusChange` call. Controls are disabled while a promise is pending. |
-
 The host supplies generation results through `rows` and enters `review` through `status`; completing every row does not change the lifecycle automatically. Pause requests `paused`, Resume requests `running`, Apply requests `applied`, and Undo requests `review`. Cancel requests `paused` when running and leaves the status unchanged when already paused. Controlled status changes require the host to update `status`.
 
 `onRetryRow` receives one failed row ID. `onRetryFailed` receives all failed row IDs. Retry handlers do not change row data or lifecycle status. `onApply` receives only included `done` row IDs. To show application progress, control `status` and set it to `applying` while the apply promise is pending. Its accepted completion requests `applied`. Other status changes supersede pending action transitions, even if the status later returns to its original value. The component displays Apply and Undo results; the host performs and reverses the actual writes.
@@ -60,6 +41,86 @@ export function CatalogBulkEdit() {
   );
 }
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `title` | `string` | Yes | — | Job title, in the card header and the Apply confirmation. |
+| `instruction` | `string` | Yes | — | Instruction applied to every row. |
+| `rows` | `readonly BulkGenerationRow[]` | Yes | — | Rows. The host updates their data. |
+| `status` | `BulkGenerationStatus` | No | — | Lifecycle status (controlled): `running`, `paused`, `review`, `applying` or `applied`. |
+| `defaultStatus` | `BulkGenerationStatus` | No | `"running"` | Status at first render. |
+| `onStatusChange` | `(status: BulkGenerationStatus) => void` | No | — | Called when an action requests a status. |
+| `costPerRow` | `number` | No | — | Cost of a done row in SAR (`0.22` is SAR 0.22). |
+| `agent` | `AgentSlug` | No | — | Squadmate beside the counts. |
+| `excludedIds` | `readonly string[]` | No | — | IDs of done rows left out in review (controlled). |
+| `defaultExcludedIds` | `readonly string[]` | No | `[]` | Left-out IDs at first render. |
+| `onExcludedIdsChange` | `(excludedIds: string[]) => void` | No | — | Receives the new list. |
+| `applyProgress` | `number` | No | — | Percentage while `applying`. Omit for an indeterminate bar. |
+| `appliedSummary` | `string` | No | — | Text in the applied banner. |
+| `confirmApplyText` | `string` | No | — | `data-agent-confirm` sentence on Apply. Defaults to a localized sentence with the count and title. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Copy, counts and SAR format. |
+| `headingLevel` | `2 \| 3 \| 4` | No | `3` | Level of the title heading. |
+| `disabled` | `boolean` | No | `false` | Disables controls. |
+| `labels` | `Partial<BulkGenerationLabels>` | No | — | Overrides default copy. |
+| `onPause` | `() => void \| boolean \| Promise<void \| boolean>` | No | — | Pause request. |
+| `onResume` | `() => void \| boolean \| Promise<void \| boolean>` | No | — | Resume request. |
+| `onCancel` | `() => void \| boolean \| Promise<void \| boolean>` | No | — | Cancel request. |
+| `onRetryRow` | `(rowId: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Retry of one failed row. |
+| `onRetryFailed` | `(rowIds: string[]) => void \| boolean \| Promise<void \| boolean>` | No | — | Retry of all failed rows. |
+| `onApply` | `(includedRowIds: string[]) => void \| boolean \| Promise<void \| boolean>` | No | — | Apply of the included done rows. |
+| `onUndo` | `() => void \| boolean \| Promise<void \| boolean>` | No | — | Undo request. |
+
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`.
+
+Returning `false`, throwing or rejecting from a callback stops the status change. Controls are disabled while a promise is pending. Other `<article>` props are forwarded.
+
+### BulkGenerationRow
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Row ID. |
+| `name` | `string` | Yes | Row name. |
+| `status` | `"queued" \| "running" \| "done" \| "failed"` | Yes | Row status. |
+| `meta` | `string` | No | Short code or detail. |
+| `before` | `string` | No | Old text. |
+| `output` | `string` | No | Generated text. |
+| `error` | `string` | No | Failure text. |
+
+### BulkGenerationLabels
+
+In `labels`, each field is optional.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `statusRunning` | `string` | Yes | Badge while running. |
+| `statusPaused` | `string` | Yes | Badge while paused. |
+| `statusReview` | `string` | Yes | Badge in review. |
+| `statusApplying` | `string` | Yes | Badge while applying. |
+| `statusApplied` | `string` | Yes | Badge after apply. |
+| `rowQueued` | `string` | Yes | Queued row text. |
+| `rowRunning` | `string` | Yes | Running row text. |
+| `rowDone` | `string` | Yes | Done row text. |
+| `rowFailed` | `string` | Yes | Failed row text. |
+| `cost` | `string` | Yes | Word before the cost. |
+| `pause` | `string` | Yes | Pause button. |
+| `resume` | `string` | Yes | Resume button. |
+| `cancel` | `string` | Yes | Cancel button. |
+| `retry` | `string` | Yes | Row retry button. |
+| `undo` | `string` | Yes | Undo button. |
+| `applyingNote` | `string` | Yes | Note while applying. |
+| `reviewRows` | `string` | Yes | Name of the review rows. |
+| `ofTotal` | `(total: string) => string` | Yes | Done count text. |
+| `failedCount` | `(count: string) => string` | Yes | Failed count text. |
+| `queuedCount` | `(count: string) => string` | Yes | Queued count text. |
+| `retryFailed` | `(count: string) => string` | Yes | Retry failed button. |
+| `apply` | `(count: string, rawCount: number) => string` | Yes | Apply button. |
+| `appliedSummary` | `(count: string, rawCount: number) => string` | Yes | Applied banner text. |
+| `confirmApply` | `(count: string, rawCount: number, title: string) => string` | Yes | Agent confirmation sentence. |
+| `includeRow` | `(name: string) => string` | Yes | Name of a row checkbox. |
+| `retryRow` | `(name: string) => string` | Yes | Name of a row retry button. |
+| `progressAnnouncement` | `(params: { statusLabel: string; done: string; total: string; failed: string; failedRaw: number }) => string` | Yes | Live region text. |
 
 ## Accessibility and keyboard
 

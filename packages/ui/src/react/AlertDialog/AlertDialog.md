@@ -34,3 +34,22 @@ Use `AlertDialog(triggerLabel, title, description, cancelLabel, confirmLabel, de
 The panel uses `panel`, `panel-border`, `radius-2xl`, `shadow-overlay`, and panel title typography tokens. The backdrop fades over `--ts-duration-exit` and `--ts-ease-exit`. The panel scales from `0.98` to `1` and fades via `data-starting-style` and `data-ending-style` over `--ts-duration-enter` and `--ts-ease-enter` on entry and `--ts-duration-exit` and `--ts-ease-exit` on exit. Reduced motion replaces scaling with a fade.
 
 Credits: motion recipe ideas from UI Stacks (MIT), rebuilt with Agent-UI tokens and UI SDK.
+
+## Props
+
+### AlertDialog
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `open` | `boolean` | No | — | Open state (controlled). |
+| `defaultOpen` | `boolean` | No | `false` | Open state at first render. |
+| `onOpenChange` | `(open: boolean, details: DialogOpenChangeDetails<AlertDialogOpenChangeReason>) => void` | No | — | Called when the dialog opens or closes. |
+
+### AlertDialogClose
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | No | — | Result of the close. Use `confirm` for the confirming button. |
+| `data-agent-confirm` | `string` | No | — | Sentence that names the effect. The agent bridge then needs a person's confirmation. |
+
+The other parts need no props. Other props of each part (`className`, `style`, `render`, `children` and native HTML props) are forwarded to UI SDK and the DOM element. `AlertDialogContent` also accepts UI SDK `initialFocus`, `finalFocus` and `keepMounted`.
