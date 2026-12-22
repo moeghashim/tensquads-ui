@@ -17,7 +17,7 @@ const ar = {
 		deployed: "منشورة",
 		bugs: "الأخطاء",
 		images: "الصور",
-		imagesFoot: "{stable} مستقرة · {preview} تجريبية أو مسودة",
+		imagesFoot: "{stable} مستقرة، {preview} تجريبية أو مسودة",
 		deployments: "عمليات النشر",
 		deploymentsFoot: "{count} متأخرة عن أحدث إصدار",
 		openBugs: "الأخطاء المفتوحة",

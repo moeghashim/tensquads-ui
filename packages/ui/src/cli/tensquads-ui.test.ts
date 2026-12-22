@@ -227,6 +227,9 @@ describe("tensquads-ui add", () => {
 		const own = (await run(["add", "owner-home", "--dry-run"], await makeTempDir())).out;
 		expect(own).toContain("The template brings its own page padding.");
 		expect(own).toContain('change locale="en" to locale="ar". The template sets lang and dir');
+		const shell = (await run(["add", "app-shell", "--dry-run"], await makeTempDir())).out;
+		expect(shell).toContain("The template brings its own page padding.");
+		expect(shell).toContain('set lang="ar" dir="rtl" on <html>');
 		const dashboard = (await run(["add", "dashboard", "--dry-run"], await makeTempDir())).out;
 		expect(dashboard).not.toContain("page padding");
 		expect(dashboard).toContain('set lang="ar" dir="rtl" on <html>');

@@ -46,9 +46,9 @@ const { en } = ownerHomeData;
 const mine = {
 	...en, // Also: today, petra, chart.sales, tasks.
 	id: "cedar",
-	title: "Cedar Coffee",
+	title: "Cedar Bakery",
 	stats: [{ label: "Rating", value: 4.8, unit: "/ 5", format: "number" as const, change: 0, foot: "Reviews" }],
-	decision: { ...en.decision, title: "Order beans", amount: 260, limit: 200 },
+	decision: { ...en.decision, amount: 260, limit: 200 },
 };
 
 export default function Page() {
