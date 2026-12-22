@@ -78,6 +78,11 @@ test("status component prop tables keep union types in one cell on mobile", asyn
 				await expect(row.getByRole("cell")).toHaveCount(columns);
 			}
 		}
+		// No cell may spill into the next column.
+		const spilled = await tables
+			.locator("th, td")
+			.evaluateAll((cells) => cells.filter((cell) => cell.scrollWidth > cell.clientWidth + 1).length);
+		expect(spilled).toBe(0);
 		if (component === "AvatarStack") {
 			await expect(tables.getByRole("cell", { name: '"sm" | "md" | "lg"', exact: true }).first()).toBeVisible();
 		}

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { slugifyHeading } from "../../markdown-path";
 import { CopyCodeButton } from "../copy-code-button";
 
@@ -130,7 +131,27 @@ function parseMarkdown(markdown: string): MarkdownBlock[] {
 	return blocks;
 }
 
-function InlineMarkdown({ text, resolveHref }: { text: string; resolveHref?: (href: string) => string }) {
+// A long type may break after these characters, so no identifier is cut.
+function withBreaks(type: string) {
+	const parts = type.split(/(?<=[<(,])/);
+	return parts.map((part, index) => (
+		// biome-ignore lint/suspicious/noArrayIndexKey: the parts of one string never reorder.
+		<Fragment key={index}>
+			{index > 0 && <wbr />}
+			{part}
+		</Fragment>
+	));
+}
+
+function InlineMarkdown({
+	text,
+	resolveHref,
+	breakTypes = false,
+}: {
+	text: string;
+	resolveHref?: (href: string) => string;
+	breakTypes?: boolean;
+}) {
 	const segments = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
 	return (
 		<>
@@ -138,7 +159,8 @@ function InlineMarkdown({ text, resolveHref }: { text: string; resolveHref?: (hr
 				const occurrence = segments.slice(0, index).filter((previous) => previous === segment).length;
 				const key = `${segment}-${occurrence}`;
 				if (segment.startsWith("`") && segment.endsWith("`")) {
-					return <code key={key}>{segment.slice(1, -1)}</code>;
+					const code = segment.slice(1, -1);
+					return <code key={key}>{breakTypes ? withBreaks(code) : code}</code>;
 				}
 				if (segment.startsWith("**") && segment.endsWith("**")) {
 					return <strong key={key}>{segment.slice(2, -2)}</strong>;
@@ -234,7 +256,7 @@ function ProseBlocks({
 								<thead>
 									<tr>
 										{block.headers.map((cell) => (
-											<th key={cell} scope="col">
+											<th key={cell} scope="col" data-column={cell.toLowerCase()}>
 												<InlineMarkdown text={cell} resolveHref={resolveHref} />
 											</th>
 										))}
@@ -244,8 +266,15 @@ function ProseBlocks({
 									{block.rows.map((row) => (
 										<tr key={row.join("|")}>
 											{row.map((cell, columnIndex) => (
-												<td key={block.headers[columnIndex]}>
-													<InlineMarkdown text={cell} resolveHref={resolveHref} />
+												<td
+													key={block.headers[columnIndex]}
+													data-column={block.headers[columnIndex]?.toLowerCase()}
+												>
+													<InlineMarkdown
+														text={cell}
+														resolveHref={resolveHref}
+														breakTypes={block.headers[columnIndex] === "Type"}
+													/>
 												</td>
 											))}
 										</tr>
