@@ -1,0 +1,11 @@
+Changed paths: ['README.md'] Weights: repository
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.trial
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 1 commit from HEAD)
+[e2e:gate] mode: none
+[e2e:gate] env: (none)
+[e2e:gate] specs (0): none
+[e2e:gate] skipping Playwright (mode=none)
+exit 0

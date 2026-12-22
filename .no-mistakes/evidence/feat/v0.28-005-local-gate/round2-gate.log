@@ -1,0 +1,232 @@
+### none
+Changed paths: ['README.md'] Weights: repository
+> node scripts/gate-e2e.mjs
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 1 commit from HEAD)
+[e2e:gate] mode: none
+[e2e:gate] env: (none)
+[e2e:gate] specs (0): none
+[e2e:gate] skipping Playwright (mode=none)
+exit 0
+### selected
+Changed paths: ['packages/ui/src/react/Timeline/Timeline.md'] Weights: repository
+> node scripts/gate-e2e.mjs
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 8 commits from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: SMOKE_ROUTES=["/components/Timeline"] E2E_ROUTES=["/components/Timeline"]
+[e2e:gate] specs (5):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/status-components.spec.ts
+[e2e:gate] port: 55943
+Running 140 tests using 5 workers
+  36 passed (14.4s)
+exit 0
+component-docs.spec.ts Timeline docs load with fixtures and navigation ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+### mixed
+Changed paths: ['package.json', 'packages/ui/src/react/Timeline/Timeline.md', 'e2e/home-stage.spec.ts'] Weights: repository
+> node scripts/gate-e2e.mjs
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 9 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/templates/dashboard"]
+[e2e:gate] specs (6):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/status-components.spec.ts
+[e2e:gate] predicted browser test time: 47s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+[e2e:gate] port: 56186
+Running 308 tests using 5 workers
+  308 passed (53.4s)
+exit 0
+component-docs.spec.ts Timeline docs load with fixtures and navigation ['expected']
+home-stage.spec.ts the three controls change the screen and not the site ['expected']
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+### combined
+Changed paths: ['package.json', 'packages/ui/src/react/Timeline/Timeline.md', 'e2e/home-stage.spec.ts', 'templates/workflow-builder/demo-workflows.ts'] Weights: {'e2e/agent-docs.spec.ts': 0.1, 'e2e/agent-run.spec.ts': 0.1, 'e2e/approval-sizing.spec.ts': 0.1, 'e2e/badge.spec.ts': 130, 'e2e/bar-chart-layout.spec.ts': 0.1, 'e2e/bulk-generation.spec.ts': 0.1, 'e2e/button.spec.ts': 0.1, 'e2e/canvas-flow.spec.ts': 0.1, 'e2e/canvas.spec.ts': 0.1, 'e2e/chat-arrow.spec.ts': 0.1, 'e2e/chat-composer.spec.ts': 0.1, 'e2e/chat-demo.spec.ts': 0.1, 'e2e/chat-reply.spec.ts': 0.1, 'e2e/chat-set.spec.ts': 0.1, 'e2e/chat.spec.ts': 0.1, 'e2e/chip.spec.ts': 0.1, 'e2e/choice.spec.ts': 0.1, 'e2e/code-and-copy.spec.ts': 0.1, 'e2e/command-palette.spec.ts': 0.1, 'e2e/component-docs.spec.ts': 100, 'e2e/component-motion.spec.ts': 0.1, 'e2e/copy-code.spec.ts': 0.1, 'e2e/dashboard-components.spec.ts': 0.1, 'e2e/dashboard-demos.spec.ts': 0.1, 'e2e/data-table-empty-state.spec.ts': 0.1, 'e2e/date-range-picker.spec.ts': 0.1, 'e2e/design-guide.spec.ts': 0.1, 'e2e/design-reference.spec.ts': 0.1, 'e2e/dialog.spec.ts': 0.1, 'e2e/focus-regressions.spec.ts': 0.1, 'e2e/form.spec.ts': 0.1, 'e2e/generation-queue.spec.ts': 0.1, 'e2e/get-started.spec.ts': 0.1, 'e2e/goal-card.spec.ts': 0.1, 'e2e/input-field.spec.ts': 0.1, 'e2e/inspector.spec.ts': 0.1, 'e2e/live-runs.spec.ts': 0.1, 'e2e/locale-theme-smoke-1.spec.ts': 0.1, 'e2e/locale-theme-smoke-2.spec.ts': 0.1, 'e2e/locale-theme-smoke-3.spec.ts': 0.1, 'e2e/locale-theme-smoke-4.spec.ts': 0.1, 'e2e/locale-theme-smoke-5.spec.ts': 0.1, 'e2e/locale-theme-smoke-6.spec.ts': 0.1, 'e2e/locale-theme-smoke-7.spec.ts': 0.1, 'e2e/locale-theme-smoke-8.spec.ts': 0.1, 'e2e/mascot-motion.spec.ts': 0.1, 'e2e/menu.spec.ts': 0.1, 'e2e/motion-recipes.spec.ts': 0.1, 'e2e/navigation.spec.ts': 0.1, 'e2e/node.spec.ts': 0.1, 'e2e/nodes-builder.spec.ts': 0.1, 'e2e/numbers-and-inputs.spec.ts': 0.1, 'e2e/openui/fixtures.spec.ts': 0.1, 'e2e/overlays.spec.ts': 0.1, 'e2e/page-width.spec.ts': 0.1, 'e2e/palette.spec.ts': 0.1, 'e2e/platform-messages.spec.ts': 0.1, 'e2e/preview.spec.ts': 0.1, 'e2e/run-waterfall.spec.ts': 0.1, 'e2e/sidebar.spec.ts': 0.1, 'e2e/squadmate.spec.ts': 0.1, 'e2e/stat-tile-layout.spec.ts': 0.1, 'e2e/status-and-feedback.spec.ts': 0.1, 'e2e/status-components.spec.ts': 0.1, 'e2e/switch-segmented-control.spec.ts': 0.1, 'e2e/task-queue.spec.ts': 0.1, 'e2e/templates.spec.ts': 0.1, 'e2e/text-entry.spec.ts': 0.1, 'e2e/theme-toggle.spec.ts': 0.1, 'e2e/toolbar.spec.ts': 0.1, 'e2e/tooltip.spec.ts': 0.1, 'e2e/workflow-components.spec.ts': 0.1, 'e2e/home-stage.spec.ts': 110}
+> node scripts/gate-e2e.mjs
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 7 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 49s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  changed files whose plan together is the full suite (2): e2e/home-stage.spec.ts, packages/ui/src/react/Timeline/Timeline.md
+[e2e:gate] port: 55734
+Running 24 tests using 5 workers
+  24 passed (19.4s)
+exit 0
+home-stage.spec.ts the three controls change the screen and not the site ['expected']
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /nodes/support renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /nodes/onboarding renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+### slice
+Changed paths: ['package.json', 'e2e/locale-theme-smoke-3.spec.ts'] Weights: repository
+> node scripts/gate-e2e.mjs
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 10 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] changed smoke slices without route filters: e2e/locale-theme-smoke-3.spec.ts
+[e2e:gate] predicted browser test time: 35s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): e2e/locale-theme-smoke-3.spec.ts, package.json
+[e2e:gate] port: 58178
+Running 4 tests using 4 workers
+  4 passed (15.2s)
+Running 19 tests using 5 workers
+[19/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /reference/screens/agents renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  19 passed (19.4s)
+exit 0
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+### helper
+Changed paths: ['package.json', 'packages/ui/src/react/workflow/geometry.ts'] Weights: repository
+> node scripts/gate-e2e.mjs --dry-run
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 5 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"] E2E_ROUTES=["/","/components","/components/Canvas","/components/MiniMap","/components/Palette","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/workflows"] OPENUI_COMPONENTS=["WorkflowCard"]
+[e2e:gate] specs (25):
+  - e2e/agent-docs.spec.ts
+  - e2e/canvas-flow.spec.ts
+  - e2e/canvas.spec.ts
+  - e2e/catalog-cards.spec.ts
+  - e2e/command-palette.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/component-motion.spec.ts
+  - e2e/design-guide.spec.ts
+  - e2e/design-reference.spec.ts
+  - e2e/find-by-task.spec.ts
+  - e2e/focus-regressions.spec.ts
+  - e2e/gallery-shell-docs.spec.ts
+  - e2e/guided-examples.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/layer-css.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/node.spec.ts
+  - e2e/nodes-builder.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/palette.spec.ts
+  - e2e/site-agent-tools.spec.ts
+  - e2e/templates.spec.ts
+  - e2e/toolbar.spec.ts
+  - e2e/workflow-components.spec.ts
+[e2e:gate] predicted browser test time: 109s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  smoke routes dropped for time (11): /components, /components/Canvas, /components/MiniMap, /components/Palette, /components/Toolbar, /components/WorkflowCard, /nodes, /nodes/onboarding, /nodes/orders, /nodes/support, /workflows
+  specs not run here (1): e2e/preview.spec.ts
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/canvas-flow.spec.ts e2e/canvas.spec.ts e2e/catalog-cards.spec.ts e2e/command-palette.spec.ts e2e/component-docs.spec.ts e2e/component-motion.spec.ts e2e/design-guide.spec.ts e2e/design-reference.spec.ts e2e/find-by-task.spec.ts e2e/focus-regressions.spec.ts e2e/gallery-shell-docs.spec.ts e2e/guided-examples.spec.ts e2e/home-stage.spec.ts e2e/layer-css.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/node.spec.ts e2e/nodes-builder.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts e2e/palette.spec.ts e2e/site-agent-tools.spec.ts e2e/templates.spec.ts e2e/toolbar.spec.ts e2e/workflow-components.spec.ts
+exit 0
+### prune
+Changed paths: ['package.json', 'packages/ui/src/react/Timeline/Timeline.md', 'e2e/home-stage.spec.ts'] Weights: {'e2e/agent-docs.spec.ts': 5.64, 'e2e/agent-run.spec.ts': 1.03, 'e2e/approval-sizing.spec.ts': 1.28, 'e2e/badge.spec.ts': 2000, 'e2e/bar-chart-layout.spec.ts': 2.34, 'e2e/bulk-generation.spec.ts': 1.58, 'e2e/button.spec.ts': 1.27, 'e2e/canvas-flow.spec.ts': 20.03, 'e2e/canvas.spec.ts': 5.63, 'e2e/chat-arrow.spec.ts': 1.3, 'e2e/chat-composer.spec.ts': 3.49, 'e2e/chat-demo.spec.ts': 43, 'e2e/chat-reply.spec.ts': 0.59, 'e2e/chat-set.spec.ts': 4.6, 'e2e/chat.spec.ts': 1.95, 'e2e/chip.spec.ts': 0.79, 'e2e/choice.spec.ts': 4.84, 'e2e/code-and-copy.spec.ts': 3.25, 'e2e/command-palette.spec.ts': 3.9, 'e2e/component-docs.spec.ts': 46.79, 'e2e/component-motion.spec.ts': 8.33, 'e2e/copy-code.spec.ts': 4.55, 'e2e/dashboard-components.spec.ts': 4.04, 'e2e/dashboard-demos.spec.ts': 12.39, 'e2e/data-table-empty-state.spec.ts': 2.03, 'e2e/date-range-picker.spec.ts': 7.16, 'e2e/design-guide.spec.ts': 1.42, 'e2e/design-reference.spec.ts': 15.06, 'e2e/dialog.spec.ts': 7.68, 'e2e/focus-regressions.spec.ts': 3.02, 'e2e/form.spec.ts': 1.8, 'e2e/generation-queue.spec.ts': 3.7, 'e2e/get-started.spec.ts': 1.78, 'e2e/goal-card.spec.ts': 1.69, 'e2e/input-field.spec.ts': 1.03, 'e2e/inspector.spec.ts': 4.08, 'e2e/live-runs.spec.ts': 1.46, 'e2e/locale-theme-smoke-1.spec.ts': 86.54, 'e2e/locale-theme-smoke-2.spec.ts': 117.91, 'e2e/locale-theme-smoke-3.spec.ts': 89.78, 'e2e/locale-theme-smoke-4.spec.ts': 99.26, 'e2e/locale-theme-smoke-5.spec.ts': 96.44, 'e2e/locale-theme-smoke-6.spec.ts': 81.65, 'e2e/locale-theme-smoke-7.spec.ts': 85.05, 'e2e/locale-theme-smoke-8.spec.ts': 83.76, 'e2e/mascot-motion.spec.ts': 5.62, 'e2e/menu.spec.ts': 3.04, 'e2e/motion-recipes.spec.ts': 6.46, 'e2e/navigation.spec.ts': 3.93, 'e2e/node.spec.ts': 0.9, 'e2e/nodes-builder.spec.ts': 25.98, 'e2e/numbers-and-inputs.spec.ts': 2.27, 'e2e/openui/fixtures.spec.ts': 41.14, 'e2e/overlays.spec.ts': 12.73, 'e2e/page-width.spec.ts': 58.18, 'e2e/palette.spec.ts': 2.84, 'e2e/platform-messages.spec.ts': 0.97, 'e2e/preview.spec.ts': 64.55, 'e2e/run-waterfall.spec.ts': 4.28, 'e2e/sidebar.spec.ts': 2.15, 'e2e/squadmate.spec.ts': 0.82, 'e2e/stat-tile-layout.spec.ts': 0.78, 'e2e/status-and-feedback.spec.ts': 2.17, 'e2e/status-components.spec.ts': 6.19, 'e2e/switch-segmented-control.spec.ts': 1.84, 'e2e/task-queue.spec.ts': 1.12, 'e2e/templates.spec.ts': 39.59, 'e2e/text-entry.spec.ts': 4.47, 'e2e/theme-toggle.spec.ts': 1.41, 'e2e/toolbar.spec.ts': 1, 'e2e/tooltip.spec.ts': 1.22, 'e2e/workflow-components.spec.ts': 2.75, 'e2e/home-stage.spec.ts': 300}
+> node scripts/gate-e2e.mjs --dry-run
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 4 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (4):
+  - e2e/agent-docs.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/status-components.spec.ts
+[e2e:gate] predicted browser test time: 110s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  smoke routes dropped for time (1): /components/Timeline
+  specs not run here (2): e2e/component-docs.spec.ts, e2e/page-width.spec.ts
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/home-stage.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/status-components.spec.ts
+exit 0
+### reject
+Changed paths: ['package.json', 'packages/ui/src/react/Timeline/Timeline.md', 'e2e/home-stage.spec.ts'] Weights: {'e2e/agent-docs.spec.ts': 5.64, 'e2e/agent-run.spec.ts': 1.03, 'e2e/approval-sizing.spec.ts': 1.28, 'e2e/badge.spec.ts': 3.82, 'e2e/bar-chart-layout.spec.ts': 2.34, 'e2e/bulk-generation.spec.ts': 1.58, 'e2e/button.spec.ts': 1.27, 'e2e/canvas-flow.spec.ts': 20.03, 'e2e/canvas.spec.ts': 5.63, 'e2e/chat-arrow.spec.ts': 1.3, 'e2e/chat-composer.spec.ts': 3.49, 'e2e/chat-demo.spec.ts': 43, 'e2e/chat-reply.spec.ts': 0.59, 'e2e/chat-set.spec.ts': 4.6, 'e2e/chat.spec.ts': 1.95, 'e2e/chip.spec.ts': 0.79, 'e2e/choice.spec.ts': 4.84, 'e2e/code-and-copy.spec.ts': 3.25, 'e2e/command-palette.spec.ts': 3.9, 'e2e/component-docs.spec.ts': 46.79, 'e2e/component-motion.spec.ts': 8.33, 'e2e/copy-code.spec.ts': 4.55, 'e2e/dashboard-components.spec.ts': 4.04, 'e2e/dashboard-demos.spec.ts': 12.39, 'e2e/data-table-empty-state.spec.ts': 2.03, 'e2e/date-range-picker.spec.ts': 7.16, 'e2e/design-guide.spec.ts': 1.42, 'e2e/design-reference.spec.ts': 15.06, 'e2e/dialog.spec.ts': 7.68, 'e2e/focus-regressions.spec.ts': 3.02, 'e2e/form.spec.ts': 1.8, 'e2e/generation-queue.spec.ts': 3.7, 'e2e/get-started.spec.ts': 1.78, 'e2e/goal-card.spec.ts': 1.69, 'e2e/input-field.spec.ts': 1.03, 'e2e/inspector.spec.ts': 4.08, 'e2e/live-runs.spec.ts': 1.46, 'e2e/locale-theme-smoke-1.spec.ts': 86.54, 'e2e/locale-theme-smoke-2.spec.ts': 117.91, 'e2e/locale-theme-smoke-3.spec.ts': 89.78, 'e2e/locale-theme-smoke-4.spec.ts': 99.26, 'e2e/locale-theme-smoke-5.spec.ts': 96.44, 'e2e/locale-theme-smoke-6.spec.ts': 81.65, 'e2e/locale-theme-smoke-7.spec.ts': 85.05, 'e2e/locale-theme-smoke-8.spec.ts': 83.76, 'e2e/mascot-motion.spec.ts': 5.62, 'e2e/menu.spec.ts': 3.04, 'e2e/motion-recipes.spec.ts': 6.46, 'e2e/navigation.spec.ts': 3.93, 'e2e/node.spec.ts': 0.9, 'e2e/nodes-builder.spec.ts': 25.98, 'e2e/numbers-and-inputs.spec.ts': 2.27, 'e2e/openui/fixtures.spec.ts': 41.14, 'e2e/overlays.spec.ts': 12.73, 'e2e/page-width.spec.ts': 58.18, 'e2e/palette.spec.ts': 2.84, 'e2e/platform-messages.spec.ts': 0.97, 'e2e/preview.spec.ts': 64.55, 'e2e/run-waterfall.spec.ts': 4.28, 'e2e/sidebar.spec.ts': 2.15, 'e2e/squadmate.spec.ts': 0.82, 'e2e/stat-tile-layout.spec.ts': 0.78, 'e2e/status-and-feedback.spec.ts': 2.17, 'e2e/status-components.spec.ts': 6.19, 'e2e/switch-segmented-control.spec.ts': 1.84, 'e2e/task-queue.spec.ts': 1.12, 'e2e/templates.spec.ts': 39.59, 'e2e/text-entry.spec.ts': 4.47, 'e2e/theme-toggle.spec.ts': 1.41, 'e2e/toolbar.spec.ts': 1, 'e2e/tooltip.spec.ts': 1.22, 'e2e/workflow-components.spec.ts': 2.75, 'e2e/home-stage.spec.ts': 500}
+> node scripts/gate-e2e.mjs
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 3 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 174s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  smoke routes dropped for time (1): /components/Timeline
+  specs not run here (4): e2e/agent-docs.spec.ts, e2e/component-docs.spec.ts, e2e/page-width.spec.ts, e2e/status-components.spec.ts
+[e2e:gate] plan rejected: the changed specs and the fixed set exceed the time limit
+exit 1
+### rejectdry
+Changed paths: ['package.json', 'packages/ui/src/react/Timeline/Timeline.md', 'e2e/home-stage.spec.ts'] Weights: {'e2e/agent-docs.spec.ts': 5.64, 'e2e/agent-run.spec.ts': 1.03, 'e2e/approval-sizing.spec.ts': 1.28, 'e2e/badge.spec.ts': 3.82, 'e2e/bar-chart-layout.spec.ts': 2.34, 'e2e/bulk-generation.spec.ts': 1.58, 'e2e/button.spec.ts': 1.27, 'e2e/canvas-flow.spec.ts': 20.03, 'e2e/canvas.spec.ts': 5.63, 'e2e/chat-arrow.spec.ts': 1.3, 'e2e/chat-composer.spec.ts': 3.49, 'e2e/chat-demo.spec.ts': 43, 'e2e/chat-reply.spec.ts': 0.59, 'e2e/chat-set.spec.ts': 4.6, 'e2e/chat.spec.ts': 1.95, 'e2e/chip.spec.ts': 0.79, 'e2e/choice.spec.ts': 4.84, 'e2e/code-and-copy.spec.ts': 3.25, 'e2e/command-palette.spec.ts': 3.9, 'e2e/component-docs.spec.ts': 46.79, 'e2e/component-motion.spec.ts': 8.33, 'e2e/copy-code.spec.ts': 4.55, 'e2e/dashboard-components.spec.ts': 4.04, 'e2e/dashboard-demos.spec.ts': 12.39, 'e2e/data-table-empty-state.spec.ts': 2.03, 'e2e/date-range-picker.spec.ts': 7.16, 'e2e/design-guide.spec.ts': 1.42, 'e2e/design-reference.spec.ts': 15.06, 'e2e/dialog.spec.ts': 7.68, 'e2e/focus-regressions.spec.ts': 3.02, 'e2e/form.spec.ts': 1.8, 'e2e/generation-queue.spec.ts': 3.7, 'e2e/get-started.spec.ts': 1.78, 'e2e/goal-card.spec.ts': 1.69, 'e2e/input-field.spec.ts': 1.03, 'e2e/inspector.spec.ts': 4.08, 'e2e/live-runs.spec.ts': 1.46, 'e2e/locale-theme-smoke-1.spec.ts': 86.54, 'e2e/locale-theme-smoke-2.spec.ts': 117.91, 'e2e/locale-theme-smoke-3.spec.ts': 89.78, 'e2e/locale-theme-smoke-4.spec.ts': 99.26, 'e2e/locale-theme-smoke-5.spec.ts': 96.44, 'e2e/locale-theme-smoke-6.spec.ts': 81.65, 'e2e/locale-theme-smoke-7.spec.ts': 85.05, 'e2e/locale-theme-smoke-8.spec.ts': 83.76, 'e2e/mascot-motion.spec.ts': 5.62, 'e2e/menu.spec.ts': 3.04, 'e2e/motion-recipes.spec.ts': 6.46, 'e2e/navigation.spec.ts': 3.93, 'e2e/node.spec.ts': 0.9, 'e2e/nodes-builder.spec.ts': 25.98, 'e2e/numbers-and-inputs.spec.ts': 2.27, 'e2e/openui/fixtures.spec.ts': 41.14, 'e2e/overlays.spec.ts': 12.73, 'e2e/page-width.spec.ts': 58.18, 'e2e/palette.spec.ts': 2.84, 'e2e/platform-messages.spec.ts': 0.97, 'e2e/preview.spec.ts': 64.55, 'e2e/run-waterfall.spec.ts': 4.28, 'e2e/sidebar.spec.ts': 2.15, 'e2e/squadmate.spec.ts': 0.82, 'e2e/stat-tile-layout.spec.ts': 0.78, 'e2e/status-and-feedback.spec.ts': 2.17, 'e2e/status-components.spec.ts': 6.19, 'e2e/switch-segmented-control.spec.ts': 1.84, 'e2e/task-queue.spec.ts': 1.12, 'e2e/templates.spec.ts': 39.59, 'e2e/text-entry.spec.ts': 4.47, 'e2e/theme-toggle.spec.ts': 1.41, 'e2e/toolbar.spec.ts': 1, 'e2e/tooltip.spec.ts': 1.22, 'e2e/workflow-components.spec.ts': 2.75, 'e2e/home-stage.spec.ts': 500}
+> node scripts/gate-e2e.mjs --dry-run
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 2 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 174s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  smoke routes dropped for time (1): /components/Timeline
+  specs not run here (4): e2e/agent-docs.spec.ts, e2e/component-docs.spec.ts, e2e/page-width.spec.ts, e2e/status-components.spec.ts
+[e2e:gate] plan rejected: the changed specs and the fixed set exceed the time limit
+exit 1
+### nobase
+> node scripts/gate-e2e.mjs
+[e2e:gate] base: none found (running the fixed set)
+[e2e:gate] e2e/durations.json missing or invalid, using default weights
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 4s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+[e2e:gate] port: 55559
+Running 4 tests using 4 workers
+  4 passed (21.1s)
+exit 0
+### missing
+Changed paths: ['package.json'] Weights: invalid
+> node scripts/gate-e2e.mjs
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 6 commits from HEAD)
+[e2e:gate] plan: unavailable (running the fixed set)
+[e2e:gate] e2e/durations.json missing or invalid, using default weights
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 4s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+[e2e:gate] port: 55649
+Running 4 tests using 4 workers
+  4 passed (15.5s)
+exit 0
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']

@@ -1,0 +1,15 @@
+Local history replay. #351–363 use squash diffs. #364 uses the local template branch merge-base diff as a proxy. Full estimates are local seconds with 5 workers. Selected estimates are selector seconds.
+351 1c3fda36^..1c3fda36 21 files full 119 s 19 specs 10 routes
+352 2c347c70^..2c347c70 26 files full 67 s 10 specs 3 routes
+353 43198f93^..43198f93 38 files full 110 s 46 specs 3 routes
+354 6ea51052^..6ea51052 14 files full 107 s 16 specs 7 routes
+355 17b35666^..17b35666 29 files full 64 s 9 specs 14 routes
+356 f2f263ac^..f2f263ac 43 files full 114 s 36 specs 3 routes
+357 05e282f0^..05e282f0 5 files full 8 s 4 specs 3 routes
+358 a28eb125^..a28eb125 40 files full 21 s 1 specs 15 routes
+359 27e7a110^..27e7a110 51 files full 4 s 1 specs 3 routes
+360 f05c28df^..f05c28df 362 files full 120 s 18 specs 15 routes
+361 cf1b0f83^..cf1b0f83 34 files full 75 s 14 specs 5 routes
+362 791427c0^..791427c0 33 files full 104 s 26 specs 3 routes
+363 29038477^..29038477 11 files full 120 s 24 specs 5 routes
+364 c4de0dc2...8865e88f 44 files full 107 s 23 specs 3 routes

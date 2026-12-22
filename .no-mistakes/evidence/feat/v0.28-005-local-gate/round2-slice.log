@@ -1,0 +1,82 @@
+Changed paths: ['package.json', 'e2e/locale-theme-smoke-3.spec.ts'] Weights: repository
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.trial
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 10 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] changed smoke slices without route filters: e2e/locale-theme-smoke-3.spec.ts
+[e2e:gate] predicted browser test time: 35s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): e2e/locale-theme-smoke-3.spec.ts, package.json
+  every other spec and route that is not in this list
+[e2e:gate] port: 58178
+[WebServer] (node:42395) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+(node:42433) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42431) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42430) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+····
+  4 passed (15.2s)
+[WebServer] (node:42513) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 19 tests using 5 workers
+
+(node:42549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:42550) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:42548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:42551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:42552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /dashboards/admin renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[2/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[3/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Input renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[4/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/CodeBlock renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[5/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Autocomplete renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[6/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Slider renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[7/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Dialog renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[8/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Skeleton renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[9/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/ScatterPlot renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[10/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/VideoPlayer renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[11/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/BulkGeneration renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[12/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/OwnerMessageView renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[13/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/LiveRuns renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[14/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Pagination renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[15/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Palette renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[16/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /foundations/shadow renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[17/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /templates/list-detail renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[18/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[19/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /reference/screens/agents renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  19 passed (19.4s)
+exit 0
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs ['expected']
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']

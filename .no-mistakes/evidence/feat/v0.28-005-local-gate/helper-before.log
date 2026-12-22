@@ -1,0 +1,41 @@
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components","/components/Button","/components/Canvas","/components/MiniMap","/components/Palette","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard","/workflows"] E2E_ROUTES=["/","/components","/components/Canvas","/components/MiniMap","/components/Palette","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/workflows"] OPENUI_COMPONENTS=["WorkflowCard"]
+[e2e:gate] specs (26):
+  - e2e/agent-docs.spec.ts
+  - e2e/canvas-flow.spec.ts
+  - e2e/canvas.spec.ts
+  - e2e/catalog-cards.spec.ts
+  - e2e/command-palette.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/component-motion.spec.ts
+  - e2e/design-guide.spec.ts
+  - e2e/design-reference.spec.ts
+  - e2e/find-by-task.spec.ts
+  - e2e/focus-regressions.spec.ts
+  - e2e/gallery-shell-docs.spec.ts
+  - e2e/guided-examples.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/layer-css.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/node.spec.ts
+  - e2e/nodes-builder.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/palette.spec.ts
+  - e2e/preview.spec.ts
+  - e2e/site-agent-tools.spec.ts
+  - e2e/templates.spec.ts
+  - e2e/toolbar.spec.ts
+  - e2e/workflow-components.spec.ts
+[e2e:gate] predicted browser test time: 29s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/canvas-flow.spec.ts e2e/canvas.spec.ts e2e/catalog-cards.spec.ts e2e/command-palette.spec.ts e2e/component-docs.spec.ts e2e/component-motion.spec.ts e2e/design-guide.spec.ts e2e/design-reference.spec.ts e2e/find-by-task.spec.ts e2e/focus-regressions.spec.ts e2e/gallery-shell-docs.spec.ts e2e/guided-examples.spec.ts e2e/home-stage.spec.ts e2e/layer-css.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/node.spec.ts e2e/nodes-builder.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts e2e/palette.spec.ts e2e/preview.spec.ts e2e/site-agent-tools.spec.ts e2e/templates.spec.ts e2e/toolbar.spec.ts e2e/workflow-components.spec.ts
+exit 0

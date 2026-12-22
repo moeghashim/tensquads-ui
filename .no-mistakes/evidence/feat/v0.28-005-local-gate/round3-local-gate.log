@@ -1,0 +1,313 @@
+=== none ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 1 commit from HEAD)
+[e2e:gate] mode: none
+[e2e:gate] env: (none)
+[e2e:gate] specs (0): none
+[e2e:gate] skipping Playwright (mode=none)
+exit 0
+=== selected ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 2 commits from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: (none)
+[e2e:gate] specs (1):
+  - e2e/badge.spec.ts
+[e2e:gate] port: 58813
+[WebServer] (node:76990) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+(node:77026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77027) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+····
+  4 passed (4.3s)
+exit 0
+=== nobase ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: none found (running the fixed set)
+[e2e:gate] e2e/durations.json missing or invalid, using default weights
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 4s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  every other spec and route that is not in this list
+[e2e:gate] port: 58741
+[WebServer] (node:76664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+(node:76703) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:76701) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:76702) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:76700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+····
+  4 passed (15.3s)
+exit 0
+=== noplan ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 7 commits from HEAD)
+[e2e:gate] plan: unavailable (running the fixed set)
+[e2e:gate] e2e/durations.json missing or invalid, using default weights
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 4s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/locale-theme-smoke-1.spec.ts
+exit 0
+=== mixed ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 3 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/templates/dashboard"]
+[e2e:gate] specs (6):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/status-components.spec.ts
+[e2e:gate] changed smoke slices without route filters: e2e/locale-theme-smoke-3.spec.ts
+[e2e:gate] predicted browser test time: 77s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): e2e/locale-theme-smoke-3.spec.ts, package.json
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/component-docs.spec.ts e2e/home-stage.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/page-width.spec.ts e2e/status-components.spec.ts
+[e2e:gate] dry-run: pnpm exec playwright test e2e/locale-theme-smoke-3.spec.ts --reporter=line --output=test-results/native-slices
+exit 0
+=== workflows ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 4 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"] E2E_ROUTES=["/","/components","/components/Canvas","/components/MiniMap","/components/Palette","/components/Timeline","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/workflows"] OPENUI_COMPONENTS=["WorkflowCard"]
+[e2e:gate] specs (26):
+  - e2e/agent-docs.spec.ts
+  - e2e/canvas-flow.spec.ts
+  - e2e/canvas.spec.ts
+  - e2e/catalog-cards.spec.ts
+  - e2e/command-palette.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/component-motion.spec.ts
+  - e2e/design-guide.spec.ts
+  - e2e/design-reference.spec.ts
+  - e2e/find-by-task.spec.ts
+  - e2e/focus-regressions.spec.ts
+  - e2e/gallery-shell-docs.spec.ts
+  - e2e/guided-examples.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/layer-css.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/node.spec.ts
+  - e2e/nodes-builder.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/palette.spec.ts
+  - e2e/site-agent-tools.spec.ts
+  - e2e/status-components.spec.ts
+  - e2e/templates.spec.ts
+  - e2e/toolbar.spec.ts
+  - e2e/workflow-components.spec.ts
+[e2e:gate] predicted browser test time: 111s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  smoke routes dropped for time (12): /components, /components/Canvas, /components/MiniMap, /components/Palette, /components/Timeline, /components/Toolbar, /components/WorkflowCard, /nodes, /nodes/onboarding, /nodes/orders, /nodes/support, /workflows
+  specs not run here (1): e2e/preview.spec.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/canvas-flow.spec.ts e2e/canvas.spec.ts e2e/catalog-cards.spec.ts e2e/command-palette.spec.ts e2e/component-docs.spec.ts e2e/component-motion.spec.ts e2e/design-guide.spec.ts e2e/design-reference.spec.ts e2e/find-by-task.spec.ts e2e/focus-regressions.spec.ts e2e/gallery-shell-docs.spec.ts e2e/guided-examples.spec.ts e2e/home-stage.spec.ts e2e/layer-css.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/node.spec.ts e2e/nodes-builder.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts e2e/palette.spec.ts e2e/site-agent-tools.spec.ts e2e/status-components.spec.ts e2e/templates.spec.ts e2e/toolbar.spec.ts e2e/workflow-components.spec.ts
+exit 0
+=== combined ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 5 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard"]
+[e2e:gate] specs (3):
+  - e2e/agent-run.spec.ts
+  - e2e/badge.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 93s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  changed files whose plan together is the full suite (5): e2e/agent-run.spec.ts, e2e/badge.spec.ts, packages/ui/src/react/Timeline/Timeline.md, packages/ui/src/react/workflow/geometry.ts, templates/workflow-builder/WorkflowBuilder.tsx
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-run.spec.ts e2e/badge.spec.ts e2e/locale-theme-smoke-1.spec.ts
+exit 0
+=== oversized ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 6 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/badge.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 174s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  every other spec and route that is not in this list
+[e2e:gate] plan rejected: the changed specs and the fixed set exceed the time limit
+ ELIFECYCLE  Command failed with exit code 1.
+exit 1
+=== rejected ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 6 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/badge.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 174s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  every other spec and route that is not in this list
+[e2e:gate] plan rejected: the changed specs and the fixed set exceed the time limit
+ ELIFECYCLE  Command failed with exit code 1.
+exit 1
+=== native ===
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 8 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] changed smoke slices without route filters: e2e/locale-theme-smoke-3.spec.ts
+[e2e:gate] predicted browser test time: 36s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): e2e/locale-theme-smoke-3.spec.ts, package.json
+  every other spec and route that is not in this list
+[e2e:gate] port: 58904
+[WebServer] (node:78057) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 19 tests using 5 workers
+(node:78105) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:78104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:78107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:78103) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:78106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+···················
+  19 passed (18.9s)
+[WebServer] (node:78201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 19 tests using 5 workers
+
+(node:78249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:78246) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:78250) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:78248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:78247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[2/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Autocomplete renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[3/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/CodeBlock renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[4/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /dashboards/admin renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[5/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Input renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[6/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Slider renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[7/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Dialog renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[8/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Skeleton renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[9/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/ScatterPlot renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[10/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/VideoPlayer renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[11/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/BulkGeneration renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[12/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/OwnerMessageView renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[13/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/LiveRuns renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[14/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Pagination renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[15/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Palette renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[16/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /foundations/shadow renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[17/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /templates/list-detail renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[18/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[19/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /reference/screens/agents renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  19 passed (19.2s)
+exit 0
+First invocation Playwright report {'startTime': '2026-12-22T21:56:35.784Z', 'duration': 18922.964, 'expected': 19, 'skipped': 0, 'unexpected': 0, 'flaky': 0}
+home-stage.spec.ts the three controls change the screen and not the site ['expected']
+home-stage.spec.ts focus stays on the menu item, and the controls of the screen work ['expected']
+home-stage.spec.ts the phone chart shows all days without a scroll; the 44 px rule covers controls, not chart columns ['expected']
+home-stage.spec.ts the phone exposes Petra’s status before the first refund and menu replies ['expected']
+home-stage.spec.ts Approve shows its result and Petra answers ['expected']
+home-stage.spec.ts a message to Petra opens the chat with one demo answer ['expected']
+home-stage.spec.ts a price decision reveals Petra’s reply above later messages ['expected']
+home-stage.spec.ts the tour plays once, returns to the start and rests ['expected']
+home-stage.spec.ts a press and the button stop the tour ['expected']
+home-stage.spec.ts reduced motion has no tour and no crossing ['expected']
+home-stage.spec.ts the Dashboard screen passes axe ['expected']
+home-stage.spec.ts the Chat screen passes axe ['expected']
+home-stage.spec.ts the Website screen passes axe ['expected']
+home-stage.spec.ts the Menu screen passes axe ['expected']
+home-stage.spec.ts Arabic in an English page is a mirror ['expected']
+locale-theme-smoke-1.spec.ts every parameterized file route has matching smoke URLs ['expected']
+locale and theme smoke (1/8) smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+locale and theme smoke (1/8) smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+locale and theme smoke (1/8) smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']

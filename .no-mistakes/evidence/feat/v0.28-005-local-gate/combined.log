@@ -1,0 +1,19 @@
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 5 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard"]
+[e2e:gate] specs (3):
+  - e2e/agent-run.spec.ts
+  - e2e/badge.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 93s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  changed files whose plan together is the full suite (5): e2e/agent-run.spec.ts, e2e/badge.spec.ts, packages/ui/src/react/Timeline/Timeline.md, packages/ui/src/react/workflow/geometry.ts, templates/workflow-builder/WorkflowBuilder.tsx
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-run.spec.ts e2e/badge.spec.ts e2e/locale-theme-smoke-1.spec.ts
+exit 0

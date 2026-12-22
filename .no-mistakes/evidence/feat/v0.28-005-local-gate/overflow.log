@@ -1,0 +1,20 @@
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 174s (limit 120s)
+[e2e:gate] over the limit: the changed specs and the fixed set are never dropped
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  smoke routes dropped for time (1): /components/Timeline
+  specs not run here (4): e2e/agent-docs.spec.ts, e2e/component-docs.spec.ts, e2e/page-width.spec.ts, e2e/status-components.spec.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/home-stage.spec.ts e2e/locale-theme-smoke-1.spec.ts
+exit 0

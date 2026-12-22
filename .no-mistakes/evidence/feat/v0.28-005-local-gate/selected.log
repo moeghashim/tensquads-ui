@@ -1,0 +1,25 @@
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 2 commits from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: (none)
+[e2e:gate] specs (1):
+  - e2e/badge.spec.ts
+[e2e:gate] port: 58813
+[WebServer] (node:76990) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+(node:77026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77027) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+····
+  4 passed (4.3s)
+exit 0

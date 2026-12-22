@@ -1,0 +1,971 @@
+===== none =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] mode: none
+[e2e:gate] env: (none)
+[e2e:gate] specs (0): none
+[e2e:gate] skipping Playwright (mode=none)
+exit 0
+===== selected =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: SMOKE_ROUTES=["/components/Timeline"] E2E_ROUTES=["/components/Timeline"]
+[e2e:gate] specs (5):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/status-components.spec.ts
+[e2e:gate] port: 54862
+[WebServer] (node:36917) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 140 tests using 5 workers
+(node:36958) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36959) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+·······°°°°°°°°°°··°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°·
+°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°°·················°·°°········
+  104 skipped
+  36 passed (13.1s)
+exit 0
+agent-docs.spec.ts the sitemap lists every page and the full document follows one order passed
+agent-docs.spec.ts Markdown twins preserve source content and the HTML locale passed
+agent-docs.spec.ts shadow Markdown retains both source theme values in each locale and the full document passed
+agent-docs.spec.ts Markdown endpoints support HEAD and report unknown paths passed
+agent-docs.spec.ts the home page leads to the start page passed
+agent-docs.spec.ts the start text answers at each start address passed
+agent-docs.spec.ts an unknown path that asks for text gets the closest pages with status 404 passed
+agent-docs.spec.ts start files have no HTML routes and unknown responses vary by Accept passed
+agent-docs.spec.ts a known page answers with Markdown only when the client asks for it passed
+component-docs.spec.ts component index lists every documented component passed
+component-docs.spec.ts Accordion docs load with fixtures and navigation skipped
+component-docs.spec.ts ActivityFeed docs load with fixtures and navigation skipped
+component-docs.spec.ts AlertBanner docs load with fixtures and navigation skipped
+component-docs.spec.ts AlertDialog docs load with fixtures and navigation skipped
+component-docs.spec.ts ApprovalCard docs load with fixtures and navigation skipped
+component-docs.spec.ts Autocomplete docs load with fixtures and navigation skipped
+component-docs.spec.ts Badge docs load with fixtures and navigation skipped
+component-docs.spec.ts BarChart docs load with fixtures and navigation skipped
+component-docs.spec.ts Bars docs load with fixtures and navigation skipped
+component-docs.spec.ts Breadcrumbs docs load with fixtures and navigation skipped
+component-docs.spec.ts BuildStatus docs load with fixtures and navigation skipped
+component-docs.spec.ts Button docs load with fixtures and navigation skipped
+component-docs.spec.ts Card docs load with fixtures and navigation skipped
+component-docs.spec.ts BulkGeneration docs load with fixtures and navigation skipped
+component-docs.spec.ts ChatLauncher docs load with fixtures and navigation skipped
+component-docs.spec.ts Checkbox docs load with fixtures and navigation skipped
+component-docs.spec.ts Chip docs load with fixtures and navigation skipped
+component-docs.spec.ts Citation docs load with fixtures and navigation skipped
+component-docs.spec.ts CodeBlock docs load with fixtures and navigation skipped
+component-docs.spec.ts Combobox docs load with fixtures and navigation skipped
+component-docs.spec.ts CompetitorMap docs load with fixtures and navigation skipped
+component-docs.spec.ts CopyButton docs load with fixtures and navigation skipped
+component-docs.spec.ts CopyField docs load with fixtures and navigation skipped
+component-docs.spec.ts CurrencyInput docs load with fixtures and navigation skipped
+component-docs.spec.ts DataTable docs load with fixtures and navigation skipped
+component-docs.spec.ts DateRangePicker docs load with fixtures and navigation skipped
+component-docs.spec.ts Dialog docs load with fixtures and navigation skipped
+component-docs.spec.ts Distribution docs load with fixtures and navigation skipped
+component-docs.spec.ts Drawer docs load with fixtures and navigation skipped
+component-docs.spec.ts EmptyState docs load with fixtures and navigation skipped
+component-docs.spec.ts Field docs load with fixtures and navigation skipped
+component-docs.spec.ts FileInput docs load with fixtures and navigation skipped
+component-docs.spec.ts Form docs load with fixtures and navigation skipped
+component-docs.spec.ts HoverCard docs load with fixtures and navigation skipped
+component-docs.spec.ts HoursGrid docs load with fixtures and navigation skipped
+component-docs.spec.ts Input docs load with fixtures and navigation skipped
+component-docs.spec.ts InsightCard docs load with fixtures and navigation skipped
+component-docs.spec.ts Kbd docs load with fixtures and navigation skipped
+component-docs.spec.ts Menu docs load with fixtures and navigation skipped
+component-docs.spec.ts Meter docs load with fixtures and navigation skipped
+component-docs.spec.ts NumberInput docs load with fixtures and navigation skipped
+component-docs.spec.ts PageHeader docs load with fixtures and navigation skipped
+component-docs.spec.ts Pagination docs load with fixtures and navigation skipped
+component-docs.spec.ts PhoneInput docs load with fixtures and navigation skipped
+component-docs.spec.ts Popover docs load with fixtures and navigation skipped
+component-docs.spec.ts Radio docs load with fixtures and navigation skipped
+component-docs.spec.ts Rating docs load with fixtures and navigation skipped
+component-docs.spec.ts RecordTable docs load with fixtures and navigation skipped
+component-docs.spec.ts RollingNumber docs load with fixtures and navigation skipped
+component-docs.spec.ts ScatterPlot docs load with fixtures and navigation skipped
+component-docs.spec.ts SearchActivity docs load with fixtures and navigation skipped
+component-docs.spec.ts SegmentedControl docs load with fixtures and navigation skipped
+component-docs.spec.ts Select docs load with fixtures and navigation skipped
+component-docs.spec.ts SiteBuildMap docs load with fixtures and navigation skipped
+component-docs.spec.ts Skeleton docs load with fixtures and navigation skipped
+component-docs.spec.ts Slider docs load with fixtures and navigation skipped
+component-docs.spec.ts SplitButton docs load with fixtures and navigation skipped
+component-docs.spec.ts Squadmate docs load with fixtures and navigation skipped
+component-docs.spec.ts StageTrack docs load with fixtures and navigation skipped
+component-docs.spec.ts StarterCards docs load with fixtures and navigation skipped
+component-docs.spec.ts StatTile docs load with fixtures and navigation skipped
+component-docs.spec.ts StatusIcon docs load with fixtures and navigation skipped
+component-docs.spec.ts Suggestions docs load with fixtures and navigation skipped
+component-docs.spec.ts Switch docs load with fixtures and navigation skipped
+component-docs.spec.ts Tabs docs load with fixtures and navigation skipped
+component-docs.spec.ts Textarea docs load with fixtures and navigation skipped
+component-docs.spec.ts TimeInput docs load with fixtures and navigation skipped
+component-docs.spec.ts TokenInput docs load with fixtures and navigation skipped
+component-docs.spec.ts Tooltip docs load with fixtures and navigation skipped
+component-docs.spec.ts GenerationQueue docs load with fixtures and navigation skipped
+component-docs.spec.ts Tree docs load with fixtures and navigation skipped
+component-docs.spec.ts VideoPlayer docs load with fixtures and navigation skipped
+component-docs.spec.ts WorkflowCard docs load with fixtures and navigation skipped
+component-docs.spec.ts Avatar docs load with fixtures and navigation skipped
+component-docs.spec.ts AvatarStack docs load with fixtures and navigation skipped
+component-docs.spec.ts Progress docs load with fixtures and navigation skipped
+component-docs.spec.ts RunWaterfall docs load with fixtures and navigation skipped
+component-docs.spec.ts Timeline docs load with fixtures and navigation passed
+component-docs.spec.ts AgentRun docs load with fixtures and navigation skipped
+component-docs.spec.ts GoalCard docs load with fixtures and navigation skipped
+component-docs.spec.ts LiveRuns docs load with fixtures and navigation skipped
+component-docs.spec.ts TaskQueue docs load with fixtures and navigation skipped
+component-docs.spec.ts WebsiteBuildFrame docs load with fixtures and navigation skipped
+component-docs.spec.ts AccessBar docs load with fixtures and navigation skipped
+component-docs.spec.ts OtpInput docs load with fixtures and navigation skipped
+component-docs.spec.ts PasswordInput docs load with fixtures and navigation skipped
+component-docs.spec.ts OwnerMessageView docs load with fixtures and navigation skipped
+component-docs.spec.ts Chat docs load with fixtures and navigation skipped
+component-docs.spec.ts ChatReply docs load with fixtures and navigation skipped
+component-docs.spec.ts Feedback docs load with fixtures and navigation skipped
+component-docs.spec.ts BranchSwitcher docs load with fixtures and navigation skipped
+component-docs.spec.ts InlineEdit docs load with fixtures and navigation skipped
+component-docs.spec.ts Sidebar docs load with fixtures and navigation skipped
+component-docs.spec.ts ThemeToggle docs load with fixtures and navigation skipped
+component-docs.spec.ts Toolbar docs load with fixtures and navigation skipped
+component-docs.spec.ts CommandPalette docs load with fixtures and navigation skipped
+component-docs.spec.ts Node docs load with fixtures and navigation skipped
+component-docs.spec.ts Canvas docs load with fixtures and navigation skipped
+component-docs.spec.ts Palette docs load with fixtures and navigation skipped
+component-docs.spec.ts Inspector docs load with fixtures and navigation skipped
+component-docs.spec.ts MiniMap docs load with fixtures and navigation skipped
+component-docs.spec.ts Toast docs load with fixtures and navigation skipped
+component-docs.spec.ts component code examples copy and show confirmation passed
+component-docs.spec.ts copied confirmation is also the accessible button name passed
+component-docs.spec.ts component page uses three-column DocsLayout with stage controls, rail and expand dialog passed
+component-docs.spec.ts Checkbox stage expanded labels activate their visible controls passed
+component-docs.spec.ts Radio stage expanded labels activate their visible controls passed
+component-docs.spec.ts Sidebar stage phone mode creates a mobile viewport inline and expanded passed
+component-docs.spec.ts DataTable stage phone mode creates a mobile viewport inline and expanded passed
+component-docs.spec.ts ThemeToggle stage changes only its effective preview theme passed
+component-docs.spec.ts DateRangePicker phone stage uses its own viewport, portals and focus passed
+component-docs.spec.ts Drawer phone stage uses its own viewport, portals and focus passed
+component-docs.spec.ts CommandPalette phone stage uses its own viewport, portals and focus passed
+component-docs.spec.ts phone stage relays unhandled Escape and restores Expand focus passed
+component-docs.spec.ts Sidebar phone stage hash links stay inside the preview passed
+component-docs.spec.ts Breadcrumbs phone stage hash links stay inside the preview passed
+component-docs.spec.ts HoverCard phone stage hash links stay inside the preview passed
+component-docs.spec.ts design guide repository links resolve in both representations passed
+component-docs.spec.ts workflow Markdown shell link resolves to the rendered guide section passed
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs passed
+helpers/locale-theme-smoke.ts smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+page-width.spec.ts /components/Timeline uses the shared inline edges in ltr passed
+page-width.spec.ts header is 64px full width at every width and Menu opens site navigation below 1024px skipped
+page-width.spec.ts foundations article pages follow D50 edges at 1440, 1024 and 390px skipped
+page-width.spec.ts dashboards, chat and home span the full-width gutters without a site sidebar skipped
+status-components.spec.ts Avatar and AvatarStack render presence and overflow count passed
+status-components.spec.ts Progress advances determinate value and renders indeterminate state passed
+status-components.spec.ts Timeline keyboard navigation and mobile sheet passed
+status-components.spec.ts Toast action, keyboard and dismissal passed
+status-components.spec.ts status component prop tables keep union types in one cell on mobile passed
+{
+  startTime: '2026-12-22T21:46:10.196Z',
+  duration: 13058.5,
+  expected: 36,
+  skipped: 104,
+  unexpected: 0,
+  flaky: 0
+}
+===== no-base =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: none found (running the fixed set)
+[e2e:gate] e2e/durations.json missing or invalid, using default weights
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 4s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  every other spec and route that is not in this list
+[e2e:gate] port: 52482
+[WebServer] (node:33866) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:33936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+(node:33990) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33991) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+····
+  4 passed (22.8s)
+exit 0
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs passed
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+{
+  startTime: '2026-12-22T21:43:38.703Z',
+  duration: 22799.949,
+  expected: 4,
+  skipped: 0,
+  unexpected: 0,
+  flaky: 0
+}
+===== unavailable =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: unavailable (running the fixed set)
+[e2e:gate] e2e/durations.json missing or invalid, using default weights
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 4s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  every other spec and route that is not in this list
+[e2e:gate] port: 55115
+[WebServer] (node:37306) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+(node:37342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37341) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+····
+  4 passed (17.7s)
+exit 0
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs passed
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+{
+  startTime: '2026-12-22T21:46:24.024Z',
+  duration: 17741.738,
+  expected: 4,
+  skipped: 0,
+  unexpected: 0,
+  flaky: 0
+}
+===== mixed =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/templates/dashboard"]
+[e2e:gate] specs (6):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/status-components.spec.ts
+[e2e:gate] predicted browser test time: 47s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  every other spec and route that is not in this list
+[e2e:gate] port: 52583
+[WebServer] (node:34465) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 308 tests using 5 workers
+(node:34511) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34510) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34513) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+················································································
+················································································
+················································································
+····································································
+  308 passed (56.7s)
+exit 0
+agent-docs.spec.ts the sitemap lists every page and the full document follows one order passed
+agent-docs.spec.ts Markdown twins preserve source content and the HTML locale passed
+agent-docs.spec.ts shadow Markdown retains both source theme values in each locale and the full document passed
+agent-docs.spec.ts Markdown endpoints support HEAD and report unknown paths passed
+agent-docs.spec.ts the home page leads to the start page passed
+agent-docs.spec.ts the start text answers at each start address passed
+agent-docs.spec.ts an unknown path that asks for text gets the closest pages with status 404 passed
+agent-docs.spec.ts start files have no HTML routes and unknown responses vary by Accept passed
+agent-docs.spec.ts a known page answers with Markdown only when the client asks for it passed
+component-docs.spec.ts component index lists every documented component passed
+component-docs.spec.ts Accordion docs load with fixtures and navigation passed
+component-docs.spec.ts ActivityFeed docs load with fixtures and navigation passed
+component-docs.spec.ts AlertBanner docs load with fixtures and navigation passed
+component-docs.spec.ts AlertDialog docs load with fixtures and navigation passed
+component-docs.spec.ts ApprovalCard docs load with fixtures and navigation passed
+component-docs.spec.ts Autocomplete docs load with fixtures and navigation passed
+component-docs.spec.ts Badge docs load with fixtures and navigation passed
+component-docs.spec.ts BarChart docs load with fixtures and navigation passed
+component-docs.spec.ts Bars docs load with fixtures and navigation passed
+component-docs.spec.ts Breadcrumbs docs load with fixtures and navigation passed
+component-docs.spec.ts BuildStatus docs load with fixtures and navigation passed
+component-docs.spec.ts Button docs load with fixtures and navigation passed
+component-docs.spec.ts Card docs load with fixtures and navigation passed
+component-docs.spec.ts BulkGeneration docs load with fixtures and navigation passed
+component-docs.spec.ts ChatLauncher docs load with fixtures and navigation passed
+component-docs.spec.ts Checkbox docs load with fixtures and navigation passed
+component-docs.spec.ts Chip docs load with fixtures and navigation passed
+component-docs.spec.ts Citation docs load with fixtures and navigation passed
+component-docs.spec.ts CodeBlock docs load with fixtures and navigation passed
+component-docs.spec.ts Combobox docs load with fixtures and navigation passed
+component-docs.spec.ts CompetitorMap docs load with fixtures and navigation passed
+component-docs.spec.ts CopyButton docs load with fixtures and navigation passed
+component-docs.spec.ts CopyField docs load with fixtures and navigation passed
+component-docs.spec.ts CurrencyInput docs load with fixtures and navigation passed
+component-docs.spec.ts DataTable docs load with fixtures and navigation passed
+component-docs.spec.ts DateRangePicker docs load with fixtures and navigation passed
+component-docs.spec.ts Dialog docs load with fixtures and navigation passed
+component-docs.spec.ts Distribution docs load with fixtures and navigation passed
+component-docs.spec.ts Drawer docs load with fixtures and navigation passed
+component-docs.spec.ts EmptyState docs load with fixtures and navigation passed
+component-docs.spec.ts Field docs load with fixtures and navigation passed
+component-docs.spec.ts FileInput docs load with fixtures and navigation passed
+component-docs.spec.ts Form docs load with fixtures and navigation passed
+component-docs.spec.ts HoverCard docs load with fixtures and navigation passed
+component-docs.spec.ts HoursGrid docs load with fixtures and navigation passed
+component-docs.spec.ts Input docs load with fixtures and navigation passed
+component-docs.spec.ts InsightCard docs load with fixtures and navigation passed
+component-docs.spec.ts Kbd docs load with fixtures and navigation passed
+component-docs.spec.ts Menu docs load with fixtures and navigation passed
+component-docs.spec.ts Meter docs load with fixtures and navigation passed
+component-docs.spec.ts NumberInput docs load with fixtures and navigation passed
+component-docs.spec.ts PageHeader docs load with fixtures and navigation passed
+component-docs.spec.ts Pagination docs load with fixtures and navigation passed
+component-docs.spec.ts PhoneInput docs load with fixtures and navigation passed
+component-docs.spec.ts Popover docs load with fixtures and navigation passed
+component-docs.spec.ts Radio docs load with fixtures and navigation passed
+component-docs.spec.ts Rating docs load with fixtures and navigation passed
+component-docs.spec.ts RecordTable docs load with fixtures and navigation passed
+component-docs.spec.ts RollingNumber docs load with fixtures and navigation passed
+component-docs.spec.ts ScatterPlot docs load with fixtures and navigation passed
+component-docs.spec.ts SearchActivity docs load with fixtures and navigation passed
+component-docs.spec.ts SegmentedControl docs load with fixtures and navigation passed
+component-docs.spec.ts Select docs load with fixtures and navigation passed
+component-docs.spec.ts SiteBuildMap docs load with fixtures and navigation passed
+component-docs.spec.ts Skeleton docs load with fixtures and navigation passed
+component-docs.spec.ts Slider docs load with fixtures and navigation passed
+component-docs.spec.ts SplitButton docs load with fixtures and navigation passed
+component-docs.spec.ts Squadmate docs load with fixtures and navigation passed
+component-docs.spec.ts StageTrack docs load with fixtures and navigation passed
+component-docs.spec.ts StarterCards docs load with fixtures and navigation passed
+component-docs.spec.ts StatTile docs load with fixtures and navigation passed
+component-docs.spec.ts StatusIcon docs load with fixtures and navigation passed
+component-docs.spec.ts Suggestions docs load with fixtures and navigation passed
+component-docs.spec.ts Switch docs load with fixtures and navigation passed
+component-docs.spec.ts Tabs docs load with fixtures and navigation passed
+component-docs.spec.ts Textarea docs load with fixtures and navigation passed
+component-docs.spec.ts TimeInput docs load with fixtures and navigation passed
+component-docs.spec.ts TokenInput docs load with fixtures and navigation passed
+component-docs.spec.ts Tooltip docs load with fixtures and navigation passed
+component-docs.spec.ts GenerationQueue docs load with fixtures and navigation passed
+component-docs.spec.ts Tree docs load with fixtures and navigation passed
+component-docs.spec.ts VideoPlayer docs load with fixtures and navigation passed
+component-docs.spec.ts WorkflowCard docs load with fixtures and navigation passed
+component-docs.spec.ts Avatar docs load with fixtures and navigation passed
+component-docs.spec.ts AvatarStack docs load with fixtures and navigation passed
+component-docs.spec.ts Progress docs load with fixtures and navigation passed
+component-docs.spec.ts RunWaterfall docs load with fixtures and navigation passed
+component-docs.spec.ts Timeline docs load with fixtures and navigation passed
+component-docs.spec.ts AgentRun docs load with fixtures and navigation passed
+component-docs.spec.ts GoalCard docs load with fixtures and navigation passed
+component-docs.spec.ts LiveRuns docs load with fixtures and navigation passed
+component-docs.spec.ts TaskQueue docs load with fixtures and navigation passed
+component-docs.spec.ts WebsiteBuildFrame docs load with fixtures and navigation passed
+component-docs.spec.ts AccessBar docs load with fixtures and navigation passed
+component-docs.spec.ts OtpInput docs load with fixtures and navigation passed
+component-docs.spec.ts PasswordInput docs load with fixtures and navigation passed
+component-docs.spec.ts OwnerMessageView docs load with fixtures and navigation passed
+component-docs.spec.ts Chat docs load with fixtures and navigation passed
+component-docs.spec.ts ChatReply docs load with fixtures and navigation passed
+component-docs.spec.ts Feedback docs load with fixtures and navigation passed
+component-docs.spec.ts BranchSwitcher docs load with fixtures and navigation passed
+component-docs.spec.ts InlineEdit docs load with fixtures and navigation passed
+component-docs.spec.ts Sidebar docs load with fixtures and navigation passed
+component-docs.spec.ts ThemeToggle docs load with fixtures and navigation passed
+component-docs.spec.ts Toolbar docs load with fixtures and navigation passed
+component-docs.spec.ts CommandPalette docs load with fixtures and navigation passed
+component-docs.spec.ts Node docs load with fixtures and navigation passed
+component-docs.spec.ts Canvas docs load with fixtures and navigation passed
+component-docs.spec.ts Palette docs load with fixtures and navigation passed
+component-docs.spec.ts Inspector docs load with fixtures and navigation passed
+component-docs.spec.ts MiniMap docs load with fixtures and navigation passed
+component-docs.spec.ts Toast docs load with fixtures and navigation passed
+component-docs.spec.ts component code examples copy and show confirmation passed
+component-docs.spec.ts copied confirmation is also the accessible button name passed
+component-docs.spec.ts component page uses three-column DocsLayout with stage controls, rail and expand dialog passed
+component-docs.spec.ts Checkbox stage expanded labels activate their visible controls passed
+component-docs.spec.ts Radio stage expanded labels activate their visible controls passed
+component-docs.spec.ts Sidebar stage phone mode creates a mobile viewport inline and expanded passed
+component-docs.spec.ts DataTable stage phone mode creates a mobile viewport inline and expanded passed
+component-docs.spec.ts ThemeToggle stage changes only its effective preview theme passed
+component-docs.spec.ts DateRangePicker phone stage uses its own viewport, portals and focus passed
+component-docs.spec.ts Drawer phone stage uses its own viewport, portals and focus passed
+component-docs.spec.ts CommandPalette phone stage uses its own viewport, portals and focus passed
+component-docs.spec.ts phone stage relays unhandled Escape and restores Expand focus passed
+component-docs.spec.ts Sidebar phone stage hash links stay inside the preview passed
+component-docs.spec.ts Breadcrumbs phone stage hash links stay inside the preview passed
+component-docs.spec.ts HoverCard phone stage hash links stay inside the preview passed
+component-docs.spec.ts design guide repository links resolve in both representations passed
+component-docs.spec.ts workflow Markdown shell link resolves to the rendered guide section passed
+home-stage.spec.ts the three controls change the screen and not the site passed
+home-stage.spec.ts focus stays on the menu item, and the controls of the screen work passed
+home-stage.spec.ts the phone chart shows all days without a scroll; the 44 px rule covers controls, not chart columns passed
+home-stage.spec.ts the phone exposes Petra’s status before the first refund and menu replies passed
+home-stage.spec.ts Approve shows its result and Petra answers passed
+home-stage.spec.ts a message to Petra opens the chat with one demo answer passed
+home-stage.spec.ts a price decision reveals Petra’s reply above later messages passed
+home-stage.spec.ts the tour plays once, returns to the start and rests passed
+home-stage.spec.ts a press and the button stop the tour passed
+home-stage.spec.ts reduced motion has no tour and no crossing passed
+home-stage.spec.ts the Dashboard screen passes axe passed
+home-stage.spec.ts the Chat screen passes axe passed
+home-stage.spec.ts the Website screen passes axe passed
+home-stage.spec.ts the Menu screen passes axe passed
+home-stage.spec.ts Arabic in an English page is a mirror passed
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs passed
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+page-width.spec.ts /foundations/guide uses the shared inline edges in ltr passed
+page-width.spec.ts /get-started uses the shared inline edges in ltr passed
+page-width.spec.ts / uses the shared inline edges in ltr passed
+page-width.spec.ts /components uses the shared inline edges in ltr passed
+page-width.spec.ts /components/AccessBar uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Accordion uses the shared inline edges in ltr passed
+page-width.spec.ts /components/ActivityFeed uses the shared inline edges in ltr passed
+page-width.spec.ts /components/AgentRun uses the shared inline edges in ltr passed
+page-width.spec.ts /components/AlertBanner uses the shared inline edges in ltr passed
+page-width.spec.ts /components/AlertDialog uses the shared inline edges in ltr passed
+page-width.spec.ts /components/ApprovalCard uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Autocomplete uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Avatar uses the shared inline edges in ltr passed
+page-width.spec.ts /components/AvatarStack uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Badge uses the shared inline edges in ltr passed
+page-width.spec.ts /components/BarChart uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Bars uses the shared inline edges in ltr passed
+page-width.spec.ts /components/BranchSwitcher uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Breadcrumbs uses the shared inline edges in ltr passed
+page-width.spec.ts /components/BuildStatus uses the shared inline edges in ltr passed
+page-width.spec.ts /components/BulkGeneration uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Button uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Canvas uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Card uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Chat uses the shared inline edges in ltr passed
+page-width.spec.ts /components/ChatLauncher uses the shared inline edges in ltr passed
+page-width.spec.ts /components/ChatReply uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Checkbox uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Chip uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Citation uses the shared inline edges in ltr passed
+page-width.spec.ts /components/CodeBlock uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Combobox uses the shared inline edges in ltr passed
+page-width.spec.ts /components/CommandPalette uses the shared inline edges in ltr passed
+page-width.spec.ts /components/CompetitorMap uses the shared inline edges in ltr passed
+page-width.spec.ts /components/CopyButton uses the shared inline edges in ltr passed
+page-width.spec.ts /components/CopyField uses the shared inline edges in ltr passed
+page-width.spec.ts /components/CurrencyInput uses the shared inline edges in ltr passed
+page-width.spec.ts /components/DataTable uses the shared inline edges in ltr passed
+page-width.spec.ts /components/DateRangePicker uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Dialog uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Distribution uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Drawer uses the shared inline edges in ltr passed
+page-width.spec.ts /components/EmptyState uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Feedback uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Field uses the shared inline edges in ltr passed
+page-width.spec.ts /components/FileInput uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Form uses the shared inline edges in ltr passed
+page-width.spec.ts /components/GenerationQueue uses the shared inline edges in ltr passed
+page-width.spec.ts /components/GoalCard uses the shared inline edges in ltr passed
+page-width.spec.ts /components/HoursGrid uses the shared inline edges in ltr passed
+page-width.spec.ts /components/HoverCard uses the shared inline edges in ltr passed
+page-width.spec.ts /components/InlineEdit uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Input uses the shared inline edges in ltr passed
+page-width.spec.ts /components/InsightCard uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Inspector uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Kbd uses the shared inline edges in ltr passed
+page-width.spec.ts /components/LiveRuns uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Menu uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Meter uses the shared inline edges in ltr passed
+page-width.spec.ts /components/MiniMap uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Node uses the shared inline edges in ltr passed
+page-width.spec.ts /components/NumberInput uses the shared inline edges in ltr passed
+page-width.spec.ts /components/OtpInput uses the shared inline edges in ltr passed
+page-width.spec.ts /components/OwnerMessageView uses the shared inline edges in ltr passed
+page-width.spec.ts /components/PageHeader uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Pagination uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Palette uses the shared inline edges in ltr passed
+page-width.spec.ts /components/PasswordInput uses the shared inline edges in ltr passed
+page-width.spec.ts /components/PhoneInput uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Popover uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Progress uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Radio uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Rating uses the shared inline edges in ltr passed
+page-width.spec.ts /components/RecordTable uses the shared inline edges in ltr passed
+page-width.spec.ts /components/RollingNumber uses the shared inline edges in ltr passed
+page-width.spec.ts /components/RunWaterfall uses the shared inline edges in ltr passed
+page-width.spec.ts /components/ScatterPlot uses the shared inline edges in ltr passed
+page-width.spec.ts /components/SearchActivity uses the shared inline edges in ltr passed
+page-width.spec.ts /components/SegmentedControl uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Select uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Sidebar uses the shared inline edges in ltr passed
+page-width.spec.ts /components/SiteBuildMap uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Skeleton uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Slider uses the shared inline edges in ltr passed
+page-width.spec.ts /components/SplitButton uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Squadmate uses the shared inline edges in ltr passed
+page-width.spec.ts /components/StageTrack uses the shared inline edges in ltr passed
+page-width.spec.ts /components/StarterCards uses the shared inline edges in ltr passed
+page-width.spec.ts /components/StatTile uses the shared inline edges in ltr passed
+page-width.spec.ts /components/StatusIcon uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Suggestions uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Switch uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Tabs uses the shared inline edges in ltr passed
+page-width.spec.ts /components/TaskQueue uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Textarea uses the shared inline edges in ltr passed
+page-width.spec.ts /components/ThemeToggle uses the shared inline edges in ltr passed
+page-width.spec.ts /components/TimeInput uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Timeline uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Toast uses the shared inline edges in ltr passed
+page-width.spec.ts /components/TokenInput uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Toolbar uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Tooltip uses the shared inline edges in ltr passed
+page-width.spec.ts /components/Tree uses the shared inline edges in ltr passed
+page-width.spec.ts /components/VideoPlayer uses the shared inline edges in ltr passed
+page-width.spec.ts /components/WebsiteBuildFrame uses the shared inline edges in ltr passed
+page-width.spec.ts /components/WorkflowCard uses the shared inline edges in ltr passed
+page-width.spec.ts /templates uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/owner-home uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/app-shell uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/chat uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/dashboard uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/list-detail uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/list uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/onboarding uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/products uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/settings uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/super-admin uses the shared inline edges in ltr passed
+page-width.spec.ts /templates/team-board uses the shared inline edges in ltr passed
+page-width.spec.ts /nodes uses the shared inline edges in ltr passed
+page-width.spec.ts /workflows uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/colour uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/typography uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/spacing uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/radius uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/shadow uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/motion uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/logo uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/mascots uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/mascots/motion uses the shared inline edges in ltr passed
+page-width.spec.ts /foundations/principles uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/pages uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/mascot-states uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/pages/squadmates-sidebar uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/onboarding uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/sign-in uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/accounts uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/agent-images uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/main uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/chat uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/agents uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/agent-detail uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/traffic uses the shared inline edges in ltr passed
+page-width.spec.ts /reference/screens/rules uses the shared inline edges in ltr passed
+page-width.spec.ts /chat uses the shared inline edges in ltr passed
+page-width.spec.ts /dashboards/home uses the shared inline edges in ltr passed
+page-width.spec.ts /dashboards/admin uses the shared inline edges in ltr passed
+page-width.spec.ts /nodes/support uses the shared inline edges in ltr passed
+page-width.spec.ts /nodes/orders uses the shared inline edges in ltr passed
+page-width.spec.ts /nodes/onboarding uses the shared inline edges in ltr passed
+page-width.spec.ts header is 64px full width at every width and Menu opens site navigation below 1024px passed
+page-width.spec.ts foundations article pages follow D50 edges at 1440, 1024 and 390px passed
+page-width.spec.ts dashboards, chat and home span the full-width gutters without a site sidebar passed
+status-components.spec.ts Avatar and AvatarStack render presence and overflow count passed
+status-components.spec.ts Progress advances determinate value and renders indeterminate state passed
+status-components.spec.ts Timeline keyboard navigation and mobile sheet passed
+status-components.spec.ts Toast action, keyboard and dismissal passed
+status-components.spec.ts status component prop tables keep union types in one cell on mobile passed
+{
+  startTime: '2026-12-22T21:44:08.895Z',
+  duration: 56662.452,
+  expected: 308,
+  skipped: 0,
+  unexpected: 0,
+  flaky: 0
+}
+===== slice-plan =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 4s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): e2e/locale-theme-smoke-3.spec.ts
+  specs not run here (1): e2e/locale-theme-smoke-3.spec.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/locale-theme-smoke-1.spec.ts
+exit 0
+===== slice =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] changed smoke slices without route filters: e2e/locale-theme-smoke-3.spec.ts
+[e2e:gate] predicted browser test time: 35s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): e2e/locale-theme-smoke-3.spec.ts
+  every other spec and route that is not in this list
+[e2e:gate] port: 54581
+[WebServer] (node:35988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+(node:36036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36034) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36033) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+····
+  4 passed (15.7s)
+[WebServer] (node:36495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+
+Running 19 tests using 5 workers
+
+(node:36538) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:36542) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:36539) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:36541) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:36540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/CodeBlock renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[2/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /dashboards/admin renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[3/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[4/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Input renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[5/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Autocomplete renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[6/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Slider renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[7/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Dialog renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[8/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Skeleton renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[9/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/ScatterPlot renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[10/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/VideoPlayer renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[11/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/BulkGeneration renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[12/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/OwnerMessageView renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[13/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/LiveRuns renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[14/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Pagination renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[15/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /components/Palette renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[16/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /foundations/shadow renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[17/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /templates/list-detail renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[18/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+[19/19] e2e/helpers/locale-theme-smoke.ts:119:4 › locale and theme smoke (3/8) › smoke /reference/screens/agents renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots
+  19 passed (19.4s)
+exit 0
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs passed
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+{
+  startTime: '2026-12-22T21:45:26.650Z',
+  duration: 15717.035999999998,
+  expected: 4,
+  skipped: 0,
+  unexpected: 0,
+  flaky: 0
+}
+===== helper-before =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components","/components/Button","/components/Canvas","/components/MiniMap","/components/Palette","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard","/workflows"] E2E_ROUTES=["/","/components","/components/Canvas","/components/MiniMap","/components/Palette","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/workflows"] OPENUI_COMPONENTS=["WorkflowCard"]
+[e2e:gate] specs (26):
+  - e2e/agent-docs.spec.ts
+  - e2e/canvas-flow.spec.ts
+  - e2e/canvas.spec.ts
+  - e2e/catalog-cards.spec.ts
+  - e2e/command-palette.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/component-motion.spec.ts
+  - e2e/design-guide.spec.ts
+  - e2e/design-reference.spec.ts
+  - e2e/find-by-task.spec.ts
+  - e2e/focus-regressions.spec.ts
+  - e2e/gallery-shell-docs.spec.ts
+  - e2e/guided-examples.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/layer-css.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/node.spec.ts
+  - e2e/nodes-builder.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/palette.spec.ts
+  - e2e/preview.spec.ts
+  - e2e/site-agent-tools.spec.ts
+  - e2e/templates.spec.ts
+  - e2e/toolbar.spec.ts
+  - e2e/workflow-components.spec.ts
+[e2e:gate] predicted browser test time: 29s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/canvas-flow.spec.ts e2e/canvas.spec.ts e2e/catalog-cards.spec.ts e2e/command-palette.spec.ts e2e/component-docs.spec.ts e2e/component-motion.spec.ts e2e/design-guide.spec.ts e2e/design-reference.spec.ts e2e/find-by-task.spec.ts e2e/focus-regressions.spec.ts e2e/gallery-shell-docs.spec.ts e2e/guided-examples.spec.ts e2e/home-stage.spec.ts e2e/layer-css.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/node.spec.ts e2e/nodes-builder.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts e2e/palette.spec.ts e2e/preview.spec.ts e2e/site-agent-tools.spec.ts e2e/templates.spec.ts e2e/toolbar.spec.ts e2e/workflow-components.spec.ts
+exit 0
+===== helper =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components","/components/Button","/components/Canvas","/components/MiniMap","/components/Palette","/components/Toolbar","/components/WorkflowCard","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard","/workflows"] E2E_ROUTES=["/","/components","/components/Canvas","/components/MiniMap","/components/Palette","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/workflows"] OPENUI_COMPONENTS=["WorkflowCard"]
+[e2e:gate] specs (26):
+  - e2e/agent-docs.spec.ts
+  - e2e/canvas-flow.spec.ts
+  - e2e/canvas.spec.ts
+  - e2e/catalog-cards.spec.ts
+  - e2e/command-palette.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/component-motion.spec.ts
+  - e2e/design-guide.spec.ts
+  - e2e/design-reference.spec.ts
+  - e2e/find-by-task.spec.ts
+  - e2e/focus-regressions.spec.ts
+  - e2e/gallery-shell-docs.spec.ts
+  - e2e/guided-examples.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/layer-css.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/node.spec.ts
+  - e2e/nodes-builder.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/palette.spec.ts
+  - e2e/preview.spec.ts
+  - e2e/site-agent-tools.spec.ts
+  - e2e/templates.spec.ts
+  - e2e/toolbar.spec.ts
+  - e2e/workflow-components.spec.ts
+[e2e:gate] predicted browser test time: 28s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/canvas-flow.spec.ts e2e/canvas.spec.ts e2e/catalog-cards.spec.ts e2e/command-palette.spec.ts e2e/component-docs.spec.ts e2e/component-motion.spec.ts e2e/design-guide.spec.ts e2e/design-reference.spec.ts e2e/find-by-task.spec.ts e2e/focus-regressions.spec.ts e2e/gallery-shell-docs.spec.ts e2e/guided-examples.spec.ts e2e/home-stage.spec.ts e2e/layer-css.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/node.spec.ts e2e/nodes-builder.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts e2e/palette.spec.ts e2e/preview.spec.ts e2e/site-agent-tools.spec.ts e2e/templates.spec.ts e2e/toolbar.spec.ts e2e/workflow-components.spec.ts
+exit 0
+===== pruning =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"] E2E_ROUTES=["/","/components","/components/Canvas","/components/MiniMap","/components/Palette","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/workflows"] OPENUI_COMPONENTS=["WorkflowCard"]
+[e2e:gate] specs (25):
+  - e2e/agent-docs.spec.ts
+  - e2e/canvas-flow.spec.ts
+  - e2e/canvas.spec.ts
+  - e2e/catalog-cards.spec.ts
+  - e2e/command-palette.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/component-motion.spec.ts
+  - e2e/design-guide.spec.ts
+  - e2e/design-reference.spec.ts
+  - e2e/find-by-task.spec.ts
+  - e2e/focus-regressions.spec.ts
+  - e2e/gallery-shell-docs.spec.ts
+  - e2e/guided-examples.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/layer-css.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/node.spec.ts
+  - e2e/nodes-builder.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/palette.spec.ts
+  - e2e/site-agent-tools.spec.ts
+  - e2e/templates.spec.ts
+  - e2e/toolbar.spec.ts
+  - e2e/workflow-components.spec.ts
+[e2e:gate] predicted browser test time: 109s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  smoke routes dropped for time (11): /components, /components/Canvas, /components/MiniMap, /components/Palette, /components/Toolbar, /components/WorkflowCard, /nodes, /nodes/onboarding, /nodes/orders, /nodes/support, /workflows
+  specs not run here (1): e2e/preview.spec.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/canvas-flow.spec.ts e2e/canvas.spec.ts e2e/catalog-cards.spec.ts e2e/command-palette.spec.ts e2e/component-docs.spec.ts e2e/component-motion.spec.ts e2e/design-guide.spec.ts e2e/design-reference.spec.ts e2e/find-by-task.spec.ts e2e/focus-regressions.spec.ts e2e/gallery-shell-docs.spec.ts e2e/guided-examples.spec.ts e2e/home-stage.spec.ts e2e/layer-css.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/node.spec.ts e2e/nodes-builder.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts e2e/palette.spec.ts e2e/site-agent-tools.spec.ts e2e/templates.spec.ts e2e/toolbar.spec.ts e2e/workflow-components.spec.ts
+exit 0
+===== combined-live =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 45s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  changed files whose plan together is the full suite (2): e2e/home-stage.spec.ts, packages/ui/src/react/Timeline/Timeline.md
+  every other spec and route that is not in this list
+[e2e:gate] port: 55197
+[WebServer] (node:37591) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 5 workers
+(node:37628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37627) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37626) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37630) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37629) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+························
+  24 passed (19.1s)
+exit 0
+home-stage.spec.ts the three controls change the screen and not the site passed
+home-stage.spec.ts focus stays on the menu item, and the controls of the screen work passed
+home-stage.spec.ts the phone chart shows all days without a scroll; the 44 px rule covers controls, not chart columns passed
+home-stage.spec.ts the phone exposes Petra’s status before the first refund and menu replies passed
+home-stage.spec.ts Approve shows its result and Petra answers passed
+home-stage.spec.ts a message to Petra opens the chat with one demo answer passed
+home-stage.spec.ts a price decision reveals Petra’s reply above later messages passed
+home-stage.spec.ts the tour plays once, returns to the start and rests passed
+home-stage.spec.ts a press and the button stop the tour passed
+home-stage.spec.ts reduced motion has no tour and no crossing passed
+home-stage.spec.ts the Dashboard screen passes axe passed
+home-stage.spec.ts the Chat screen passes axe passed
+home-stage.spec.ts the Website screen passes axe passed
+home-stage.spec.ts the Menu screen passes axe passed
+home-stage.spec.ts Arabic in an English page is a mirror passed
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs passed
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /nodes/support renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /nodes/onboarding renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+{
+  startTime: '2026-12-22T21:46:49.702Z',
+  duration: 19117.998,
+  expected: 24,
+  skipped: 0,
+  unexpected: 0,
+  flaky: 0
+}
+===== overflow-final =====
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 174s (limit 120s)
+[e2e:gate] over the limit: the changed specs and the fixed set are never dropped
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (1): package.json
+  smoke routes dropped for time (1): /components/Timeline
+  specs not run here (4): e2e/agent-docs.spec.ts, e2e/component-docs.spec.ts, e2e/page-width.spec.ts, e2e/status-components.spec.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/home-stage.spec.ts e2e/locale-theme-smoke-1.spec.ts
+exit 0

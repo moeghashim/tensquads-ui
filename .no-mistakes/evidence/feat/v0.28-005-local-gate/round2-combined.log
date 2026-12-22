@@ -1,0 +1,59 @@
+Changed paths: ['package.json', 'packages/ui/src/react/Timeline/Timeline.md', 'e2e/home-stage.spec.ts', 'templates/workflow-builder/demo-workflows.ts'] Weights: {'e2e/agent-docs.spec.ts': 0.1, 'e2e/agent-run.spec.ts': 0.1, 'e2e/approval-sizing.spec.ts': 0.1, 'e2e/badge.spec.ts': 130, 'e2e/bar-chart-layout.spec.ts': 0.1, 'e2e/bulk-generation.spec.ts': 0.1, 'e2e/button.spec.ts': 0.1, 'e2e/canvas-flow.spec.ts': 0.1, 'e2e/canvas.spec.ts': 0.1, 'e2e/chat-arrow.spec.ts': 0.1, 'e2e/chat-composer.spec.ts': 0.1, 'e2e/chat-demo.spec.ts': 0.1, 'e2e/chat-reply.spec.ts': 0.1, 'e2e/chat-set.spec.ts': 0.1, 'e2e/chat.spec.ts': 0.1, 'e2e/chip.spec.ts': 0.1, 'e2e/choice.spec.ts': 0.1, 'e2e/code-and-copy.spec.ts': 0.1, 'e2e/command-palette.spec.ts': 0.1, 'e2e/component-docs.spec.ts': 100, 'e2e/component-motion.spec.ts': 0.1, 'e2e/copy-code.spec.ts': 0.1, 'e2e/dashboard-components.spec.ts': 0.1, 'e2e/dashboard-demos.spec.ts': 0.1, 'e2e/data-table-empty-state.spec.ts': 0.1, 'e2e/date-range-picker.spec.ts': 0.1, 'e2e/design-guide.spec.ts': 0.1, 'e2e/design-reference.spec.ts': 0.1, 'e2e/dialog.spec.ts': 0.1, 'e2e/focus-regressions.spec.ts': 0.1, 'e2e/form.spec.ts': 0.1, 'e2e/generation-queue.spec.ts': 0.1, 'e2e/get-started.spec.ts': 0.1, 'e2e/goal-card.spec.ts': 0.1, 'e2e/input-field.spec.ts': 0.1, 'e2e/inspector.spec.ts': 0.1, 'e2e/live-runs.spec.ts': 0.1, 'e2e/locale-theme-smoke-1.spec.ts': 0.1, 'e2e/locale-theme-smoke-2.spec.ts': 0.1, 'e2e/locale-theme-smoke-3.spec.ts': 0.1, 'e2e/locale-theme-smoke-4.spec.ts': 0.1, 'e2e/locale-theme-smoke-5.spec.ts': 0.1, 'e2e/locale-theme-smoke-6.spec.ts': 0.1, 'e2e/locale-theme-smoke-7.spec.ts': 0.1, 'e2e/locale-theme-smoke-8.spec.ts': 0.1, 'e2e/mascot-motion.spec.ts': 0.1, 'e2e/menu.spec.ts': 0.1, 'e2e/motion-recipes.spec.ts': 0.1, 'e2e/navigation.spec.ts': 0.1, 'e2e/node.spec.ts': 0.1, 'e2e/nodes-builder.spec.ts': 0.1, 'e2e/numbers-and-inputs.spec.ts': 0.1, 'e2e/openui/fixtures.spec.ts': 0.1, 'e2e/overlays.spec.ts': 0.1, 'e2e/page-width.spec.ts': 0.1, 'e2e/palette.spec.ts': 0.1, 'e2e/platform-messages.spec.ts': 0.1, 'e2e/preview.spec.ts': 0.1, 'e2e/run-waterfall.spec.ts': 0.1, 'e2e/sidebar.spec.ts': 0.1, 'e2e/squadmate.spec.ts': 0.1, 'e2e/stat-tile-layout.spec.ts': 0.1, 'e2e/status-and-feedback.spec.ts': 0.1, 'e2e/status-components.spec.ts': 0.1, 'e2e/switch-segmented-control.spec.ts': 0.1, 'e2e/task-queue.spec.ts': 0.1, 'e2e/templates.spec.ts': 0.1, 'e2e/text-entry.spec.ts': 0.1, 'e2e/theme-toggle.spec.ts': 0.1, 'e2e/toolbar.spec.ts': 0.1, 'e2e/tooltip.spec.ts': 0.1, 'e2e/workflow-components.spec.ts': 0.1, 'e2e/home-stage.spec.ts': 110}
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.trial
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (7c067c099efe1f306b5e442fa0353be5e3ddf3ed, 7 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 49s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  changed files whose plan together is the full suite (2): e2e/home-stage.spec.ts, packages/ui/src/react/Timeline/Timeline.md
+  every other spec and route that is not in this list
+[e2e:gate] port: 55734
+[WebServer] (node:41096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 5 workers
+(node:41132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41135) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41133) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41131) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41134) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+························
+  24 passed (19.4s)
+exit 0
+home-stage.spec.ts the three controls change the screen and not the site ['expected']
+home-stage.spec.ts focus stays on the menu item, and the controls of the screen work ['expected']
+home-stage.spec.ts the phone chart shows all days without a scroll; the 44 px rule covers controls, not chart columns ['expected']
+home-stage.spec.ts the phone exposes Petra’s status before the first refund and menu replies ['expected']
+home-stage.spec.ts Approve shows its result and Petra answers ['expected']
+home-stage.spec.ts a message to Petra opens the chat with one demo answer ['expected']
+home-stage.spec.ts a price decision reveals Petra’s reply above later messages ['expected']
+home-stage.spec.ts the tour plays once, returns to the start and rests ['expected']
+home-stage.spec.ts a press and the button stop the tour ['expected']
+home-stage.spec.ts reduced motion has no tour and no crossing ['expected']
+home-stage.spec.ts the Dashboard screen passes axe ['expected']
+home-stage.spec.ts the Chat screen passes axe ['expected']
+home-stage.spec.ts the Website screen passes axe ['expected']
+home-stage.spec.ts the Menu screen passes axe ['expected']
+home-stage.spec.ts Arabic in an English page is a mirror ['expected']
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs ['expected']
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /nodes/support renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']
+helpers/locale-theme-smoke.ts smoke /nodes/onboarding renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots ['expected']

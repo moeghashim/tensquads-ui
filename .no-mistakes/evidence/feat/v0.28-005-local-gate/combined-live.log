@@ -1,0 +1,66 @@
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (9e5d2923c80d0e84c6d8cda8393c4db2e4171c20, 1 commit from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard"]
+[e2e:gate] specs (2):
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 45s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  changed files whose plan together is the full suite (2): e2e/home-stage.spec.ts, packages/ui/src/react/Timeline/Timeline.md
+  every other spec and route that is not in this list
+[e2e:gate] port: 55197
+[WebServer] (node:37591) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 5 workers
+(node:37628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37627) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37626) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37630) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37629) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+························
+  24 passed (19.1s)
+exit 0
+home-stage.spec.ts the three controls change the screen and not the site passed
+home-stage.spec.ts focus stays on the menu item, and the controls of the screen work passed
+home-stage.spec.ts the phone chart shows all days without a scroll; the 44 px rule covers controls, not chart columns passed
+home-stage.spec.ts the phone exposes Petra’s status before the first refund and menu replies passed
+home-stage.spec.ts Approve shows its result and Petra answers passed
+home-stage.spec.ts a message to Petra opens the chat with one demo answer passed
+home-stage.spec.ts a price decision reveals Petra’s reply above later messages passed
+home-stage.spec.ts the tour plays once, returns to the start and rests passed
+home-stage.spec.ts a press and the button stop the tour passed
+home-stage.spec.ts reduced motion has no tour and no crossing passed
+home-stage.spec.ts the Dashboard screen passes axe passed
+home-stage.spec.ts the Chat screen passes axe passed
+home-stage.spec.ts the Website screen passes axe passed
+home-stage.spec.ts the Menu screen passes axe passed
+home-stage.spec.ts Arabic in an English page is a mirror passed
+helpers/locale-theme-smoke.ts every parameterized file route has matching smoke URLs passed
+helpers/locale-theme-smoke.ts smoke / renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /nodes renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Button renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /components/Timeline renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /templates/dashboard renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /nodes/support renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /nodes/orders renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+helpers/locale-theme-smoke.ts smoke /nodes/onboarding renders in en/ar × light/dark with RTL, a11y, 390px fit and D20 screenshots passed
+{
+  startTime: '2026-12-22T21:46:49.702Z',
+  duration: 19117.998,
+  expected: 24,
+  skipped: 0,
+  unexpected: 0,
+  flaky: 0
+}

@@ -1,0 +1,26 @@
+home-stage.spec.ts [
+  'the three controls change the screen and not the site',
+  'focus stays on the menu item, and the controls of the screen work',
+  'the phone chart shows all days without a scroll; the 44 px rule covers controls, not chart columns',
+  'the phone exposes Petra’s status before the first refund and menu replies',
+  'Approve shows its result and Petra answers',
+  'a message to Petra opens the chat with one demo answer',
+  'a price decision reveals Petra’s reply above later messages',
+  'the tour plays once, returns to the start and rests',
+  'a press and the button stop the tour',
+  'reduced motion has no tour and no crossing',
+  'the Dashboard screen passes axe',
+  'the Chat screen passes axe',
+  'the Website screen passes axe',
+  'the Menu screen passes axe',
+  'Arabic in an English page is a mirror'
+] undefined
+locale-theme-smoke-1.spec.ts [ 'every parameterized file route has matching smoke URLs' ] [ 'locale and theme smoke (1/8)' ]
+{
+  startTime: '2026-12-22T22:01:09.162Z',
+  duration: 23824.974,
+  expected: 19,
+  skipped: 0,
+  unexpected: 0,
+  flaky: 0
+}

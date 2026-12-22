@@ -1,0 +1,17 @@
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 7 commits from HEAD)
+[e2e:gate] plan: unavailable (running the fixed set)
+[e2e:gate] e2e/durations.json missing or invalid, using default weights
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"]
+[e2e:gate] specs (1):
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 4s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/locale-theme-smoke-1.spec.ts
+exit 0

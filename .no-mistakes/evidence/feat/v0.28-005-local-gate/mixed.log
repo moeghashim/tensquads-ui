@@ -1,0 +1,23 @@
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (b8c2989e50cad50f9596c9b29db2fcfac9cf683c, 3 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/templates/dashboard"]
+[e2e:gate] specs (6):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/status-components.spec.ts
+[e2e:gate] changed smoke slices without route filters: e2e/locale-theme-smoke-3.spec.ts
+[e2e:gate] predicted browser test time: 77s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): e2e/locale-theme-smoke-3.spec.ts, package.json
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/component-docs.spec.ts e2e/home-stage.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/page-width.spec.ts e2e/status-components.spec.ts
+[e2e:gate] dry-run: pnpm exec playwright test e2e/locale-theme-smoke-3.spec.ts --reporter=line --output=test-results/native-slices
+exit 0

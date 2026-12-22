@@ -1,0 +1,84 @@
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs
+
+[e2e:gate] base: main (7d6dbb9e5015541ee48bbc00515c7352715f2f1c, 1 commit from HEAD)
+[e2e:gate] mode: none
+[e2e:gate] env: (none)
+[e2e:gate] specs (0): none
+[e2e:gate] skipping Playwright (mode=none)
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (7d6dbb9e5015541ee48bbc00515c7352715f2f1c, 2 commits from HEAD)
+[e2e:gate] mode: selected
+[e2e:gate] env: SMOKE_ROUTES=["/components/Timeline"] E2E_ROUTES=["/components/Timeline"] OPENUI_COMPONENTS=["Timeline"]
+[e2e:gate] specs (6):
+  - e2e/agent-docs.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/status-components.spec.ts
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/component-docs.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts e2e/status-components.spec.ts
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (7d6dbb9e5015541ee48bbc00515c7352715f2f1c, 3 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/templates/dashboard"] E2E_ROUTES=["/","/components","/components/Canvas","/components/MiniMap","/components/Palette","/components/Timeline","/components/Toolbar","/components/WorkflowCard","/components/workflow","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/workflows"] OPENUI_COMPONENTS=["Timeline","WorkflowCard"]
+[e2e:gate] specs (26):
+  - e2e/agent-docs.spec.ts
+  - e2e/canvas-flow.spec.ts
+  - e2e/canvas.spec.ts
+  - e2e/catalog-cards.spec.ts
+  - e2e/command-palette.spec.ts
+  - e2e/component-docs.spec.ts
+  - e2e/component-motion.spec.ts
+  - e2e/design-guide.spec.ts
+  - e2e/design-reference.spec.ts
+  - e2e/find-by-task.spec.ts
+  - e2e/focus-regressions.spec.ts
+  - e2e/gallery-shell-docs.spec.ts
+  - e2e/guided-examples.spec.ts
+  - e2e/home-stage.spec.ts
+  - e2e/layer-css.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+  - e2e/node.spec.ts
+  - e2e/nodes-builder.spec.ts
+  - e2e/openui/fixtures.spec.ts
+  - e2e/page-width.spec.ts
+  - e2e/palette.spec.ts
+  - e2e/site-agent-tools.spec.ts
+  - e2e/status-components.spec.ts
+  - e2e/templates.spec.ts
+  - e2e/toolbar.spec.ts
+  - e2e/workflow-components.spec.ts
+[e2e:gate] predicted browser test time: 111s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (2): package.json, templates/workflow-builder/demo-workflows.ts
+  smoke routes dropped for time (12): /components, /components/Canvas, /components/MiniMap, /components/Palette, /components/Timeline, /components/Toolbar, /components/WorkflowCard, /nodes, /nodes/onboarding, /nodes/orders, /nodes/support, /workflows
+  specs not run here (1): e2e/preview.spec.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/agent-docs.spec.ts e2e/canvas-flow.spec.ts e2e/canvas.spec.ts e2e/catalog-cards.spec.ts e2e/command-palette.spec.ts e2e/component-docs.spec.ts e2e/component-motion.spec.ts e2e/design-guide.spec.ts e2e/design-reference.spec.ts e2e/find-by-task.spec.ts e2e/focus-regressions.spec.ts e2e/gallery-shell-docs.spec.ts e2e/guided-examples.spec.ts e2e/home-stage.spec.ts e2e/layer-css.spec.ts e2e/locale-theme-smoke-1.spec.ts e2e/node.spec.ts e2e/nodes-builder.spec.ts e2e/openui/fixtures.spec.ts e2e/page-width.spec.ts e2e/palette.spec.ts e2e/site-agent-tools.spec.ts e2e/status-components.spec.ts e2e/templates.spec.ts e2e/toolbar.spec.ts e2e/workflow-components.spec.ts
+
+> @tensquads/ui@0.27.0 e2e:gate {run-worktree}/.gate-live
+> node scripts/gate-e2e.mjs --dry-run
+
+[e2e:gate] base: main (7d6dbb9e5015541ee48bbc00515c7352715f2f1c, 4 commits from HEAD)
+[e2e:gate] plan: full. The full browser suite runs in CI. The gate runs a part of it.
+[e2e:gate] mode: full (reduced)
+[e2e:gate] env: SMOKE_ROUTES=["/","/components/Button","/components/Timeline","/nodes","/nodes/onboarding","/nodes/orders","/nodes/support","/templates/dashboard"]
+[e2e:gate] specs (3):
+  - e2e/badge.spec.ts
+  - e2e/button.spec.ts
+  - e2e/locale-theme-smoke-1.spec.ts
+[e2e:gate] predicted browser test time: 66s (limit 120s)
+[e2e:gate] CI still has to run the full suite, which includes:
+  changed files the gate cannot map (3): e2e/durations.json, package.json, templates/workflow-builder/demo-workflows.ts
+  changed files whose plan together is the full suite (5): e2e/badge.spec.ts, e2e/button.spec.ts, packages/ui/src/react/Timeline/Timeline.fixture.en.txt, packages/ui/src/react/Timeline/Timeline.md, packages/ui/src/react/workflow/geometry.ts
+  every other spec and route that is not in this list
+[e2e:gate] dry-run: pnpm exec playwright test e2e/badge.spec.ts e2e/button.spec.ts e2e/locale-theme-smoke-1.spec.ts
