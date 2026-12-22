@@ -138,7 +138,7 @@ Motion recipe: Reorder (`--ts-duration-enter`, `--ts-ease-move`) via the interna
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
 | `label` | `string` | Yes | — | Status word. |
-| `tone` | `BadgeTone` | No | `"default"` | See [Badge tones](../Badge/Badge.md#props). |
+| `tone` | `"default" \| "success" \| "warning" \| "danger" \| "info" \| "caution"` | No | `"default"` | See [Badge tones](../Badge/Badge.md#props). |
 
 ### DataTableColumn
 
