@@ -35,10 +35,14 @@ test("AgentRun and Chat attribution render states and handle actions", async ({ 
 test("AgentRun prop table keeps union types in one cell on mobile", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openPreview(page, enLight, "/components/AgentRun");
-	const table = page.locator(".markdown-document table");
-	await expect(table.getByRole("columnheader")).toHaveCount(3);
-	for (const row of await table.locator("tbody tr").all()) {
-		await expect(row.getByRole("cell")).toHaveCount(3);
+	const tables = page.locator(".markdown-document table");
+	await expect(tables.first()).toBeVisible();
+	// A union type written with "|" must not split its row into more cells.
+	for (const table of await tables.all()) {
+		const columns = await table.getByRole("columnheader").count();
+		for (const row of await table.locator("tbody tr").all()) {
+			await expect(row.getByRole("cell")).toHaveCount(columns);
+		}
 	}
 	await expectNoHorizontalScroll(page);
 });

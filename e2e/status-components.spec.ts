@@ -69,13 +69,17 @@ test("status component prop tables keep union types in one cell on mobile", asyn
 	await page.setViewportSize({ width: 390, height: 844 });
 	for (const component of ["Avatar", "AvatarStack", "Progress", "Timeline", "Toast"]) {
 		await openPreview(page, enLight, `/components/${component}`);
-		const table = page.locator(".markdown-document table");
-		await expect(table.getByRole("columnheader")).toHaveCount(3);
-		for (const row of await table.locator("tbody tr").all()) {
-			await expect(row.getByRole("cell")).toHaveCount(3);
+		const tables = page.locator(".markdown-document table");
+		await expect(tables.first()).toBeVisible();
+		// A union type written with "|" must not split its row into more cells.
+		for (const table of await tables.all()) {
+			const columns = await table.getByRole("columnheader").count();
+			for (const row of await table.locator("tbody tr").all()) {
+				await expect(row.getByRole("cell")).toHaveCount(columns);
+			}
 		}
 		if (component === "AvatarStack") {
-			await expect(table.getByRole("cell", { name: '"sm" | "md" | "lg"', exact: true })).toBeVisible();
+			await expect(tables.getByRole("cell", { name: '"sm" | "md" | "lg"', exact: true }).first()).toBeVisible();
 		}
 		await expectNoHorizontalScroll(page);
 	}
