@@ -4,11 +4,6 @@ Import `Kbd`, `KbdGroup`, and their prop types from `@tensquads/ui/react`. Kbd r
 
 Kbd uses plain semantic elements because it is presentational and has no interaction behavior for UI SDK to provide.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `children` | `ReactNode` | Key label, such as `Esc`, `⌘`, or `K`. |
-| `dir` | `string` | Defaults to `"ltr"` so shortcuts keep their physical key order in RTL layouts. |
-
 Use `KbdGroup` to group a multi-key shortcut such as `⌘` + `K` in left-to-right order.
 
 ```tsx
@@ -25,6 +20,15 @@ export function ShortcutHint() {
 ```
 
 Kbd is a static indicator and uses no motion.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `children` | `ReactNode` | No | — | Key label, such as `Esc`, `⌘` or `K`. |
+| `dir` | `string` | No | `"ltr"` | Keeps the physical key order in RTL layouts. |
+
+`Kbd` renders a `<kbd>` and `KbdGroup` a `<span>`. Both forward native HTML props. `KbdGroup` takes the same `children` and `dir`.
 
 ## OpenUI
 

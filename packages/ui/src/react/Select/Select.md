@@ -6,34 +6,38 @@ The trigger matches `Input` height and soft fill, and the popup matches `Menu`. 
 
 ```tsx
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectItemIndicator,
-  SelectLabel,
-  SelectList,
-  SelectTrigger,
-  SelectValue,
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectItemIndicator,
+	SelectLabel,
+	SelectList,
+	SelectTrigger,
+	SelectValue,
 } from "@tensquads/ui/react";
 
-<Select defaultValue="pisa" placeholder="Choose squadmate">
-  <SelectLabel>Assigned squadmate</SelectLabel>
-  <SelectTrigger>
-    <SelectValue />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectList>
-      <SelectItem value="petra">
-        Petra · Squad lead
-        <SelectItemIndicator />
-      </SelectItem>
-      <SelectItem value="pisa">
-        Pisa · Orders
-        <SelectItemIndicator />
-      </SelectItem>
-    </SelectList>
-  </SelectContent>
-</Select>;
+export function AssigneeSelect() {
+	return (
+		<Select defaultValue="pisa" placeholder="Choose squadmate">
+			<SelectLabel>Assigned squadmate</SelectLabel>
+			<SelectTrigger>
+				<SelectValue />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectList>
+					<SelectItem value="petra">
+						Petra · Squad lead
+						<SelectItemIndicator />
+					</SelectItem>
+					<SelectItem value="pisa">
+						Pisa · Orders
+						<SelectItemIndicator />
+					</SelectItem>
+				</SelectList>
+			</SelectContent>
+		</Select>
+	);
+}
 ```
 
 Wrap an item icon in `SelectItemIcon` before the label. Add `mirror` to flip the icon in RTL. Use `mirror` only for directional icons (such as `send`, `back`, `redo`, `undo`, or `external`).
@@ -52,24 +56,54 @@ import {
   SelectValue,
 } from "@tensquads/ui/react";
 
-<Select defaultValue="send" placeholder="Choose action">
-  <SelectLabel>Delivery action</SelectLabel>
-  <SelectTrigger>
-    <SelectValue />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectList>
-      <SelectItem value="send">
-        <SelectItemIcon mirror>
-          <Icon name="send" size={16} />
-        </SelectItemIcon>
-        Send now
-        <SelectItemIndicator />
-      </SelectItem>
-    </SelectList>
-  </SelectContent>
-</Select>;
+export function ActionSelect() {
+	return (
+		<Select defaultValue="send" placeholder="Choose action">
+			<SelectLabel>Delivery action</SelectLabel>
+			<SelectTrigger>
+				<SelectValue />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectList>
+					<SelectItem value="send">
+						<SelectItemIcon mirror>
+							<Icon name="send" size={16} />
+						</SelectItemIcon>
+						Send now
+						<SelectItemIndicator />
+					</SelectItem>
+				</SelectList>
+			</SelectContent>
+		</Select>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `open` | `boolean` | No | — | Controlled open state of the popup. |
+| `defaultOpen` | `boolean` | No | `false` | Initial open state. |
+| `onOpenChange` | `(open: boolean, details: ChangeDetails<SelectOpenChangeReason>) => void` | No | — | Called when the popup asks to open or close. |
+| `value` | `T \| T[] \| ItemsOf<T> \| null` | No | — | Controlled selection; an array with `multiple`. |
+| `defaultValue` | `T \| T[] \| ItemsOf<T> \| null` | No | — | Initial selection when uncontrolled. |
+| `onValueChange` | `((value: T \| null, details: ChangeDetails<SelectValueChangeReason>) => void) \| ((value: T[], details: ChangeDetails<SelectValueChangeReason>) => void)` | No | — | Called on change; `T[]` with `multiple`. |
+| `multiple` | `boolean` | No | `false` | Allows several choices. |
+| `items` | `ListData<T>` | No | — | Choices as data, used by `SelectValue`. |
+| `placeholder` | `string` | No | — | Shown without a selection. |
+| `disabled` | `boolean` | No | `false` | Disables the select. |
+
+`ItemsOf`, `ListData` and the reason types are UI SDK types. The other UI SDK root props are also forwarded.
+
+### SelectItem
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `T` | Yes | — | Value of the choice. |
+| `disabled` | `boolean` | No | `false` | Disables the choice. |
+
+`SelectTrigger` takes `disabled`. `SelectItemIndicator` draws a check without `children`. The other parts forward their UI SDK part props and native HTML props.
 
 ## Motion
 

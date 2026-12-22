@@ -29,6 +29,51 @@ export function CatalogTabs() {
 
 Use `Tabs(label, items, defaultValue?)`. The OpenUI definition accepts serializable `label`, `items` (`value`, `label`, `content`, and optional `disabled`), and optional `defaultValue` props.
 
+## Props
+
+Every part also forwards the other UI SDK and native HTML props of its element, including `render` and `className`.
+
+### Tabs
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `T \| null` | No | — | Controlled selected tab. |
+| `defaultValue` | `T \| null` | No | — | Initial tab when uncontrolled. |
+| `onValueChange` | `(value: T \| null, details: ChangeDetails<TabsValueChangeReason>) => void` | No | — | Called when the tab changes. |
+| `orientation` | `"horizontal" \| "vertical"` | No | — | Layout and arrow key direction. |
+| `activation` | `"automatic" \| "manual"` | No | — | Whether focus selects a tab. |
+| `loop` | `boolean` | No | — | Arrow keys wrap at the ends. |
+| `hiddenUntilFound` | `boolean` | No | — | Lets find-in-page open hidden panels. |
+
+`T` is the string type of the tab values. `TabsList` has no own props; give it an `aria-label`.
+
+### TabsTab
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | Yes | — | Value of the tab, matching its panel. |
+| `disabled` | `boolean` | No | — | Prevents selection. |
+
+### TabsPanel
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | Yes | — | Value of the tab that shows this panel. |
+| `keepMounted` | `boolean` | No | — | Keeps the panel in the DOM while hidden. |
+| `hiddenUntilFound` | `boolean` | No | — | Lets find-in-page open this panel. |
+
+### TabsIndicator
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `followHover` | `boolean` | No | — | Lets the indicator follow the hovered tab. |
+
+### TabsTabIcon
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `mirror` | `boolean` | No | — | Mirrors a directional icon in RTL. |
+
 ## Motion
 
 The underline follows the selected tab across wrapped rows. The indicator changes size and position with `--ts-spring-snappy`. Vertical tabs move the indicator along the block axis at inline end. Panels fade. Reduced motion switches the indicator immediately or fades it into place.

@@ -2,12 +2,51 @@
 
 Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates` or `@tensquads/ui/react`. The component renders an accessible v2 portrait image of a tensquads agent in an Agent loop state with optional CSS motion or a lazy-loaded 3D rig at 64 px and above. It accepts an `agent` slug, an `AgentState`, a square pixel `size` (default `64`), a `locale` for the accessible name (default `en`), and `animated` (default `false`). The image stays out of the tab order. Provide buttons for any essential stage actions.
 
+```tsx
+import { Squadmate } from "@tensquads/ui/react";
+
+export function LeadPortrait() {
+	return <Squadmate agent="petra" state="planning" size={96} locale="en" />;
+}
+```
+
 `Squadmate` renders an `<img>` with `width`, `height`, and a 1× and 2× `srcSet` from the synced WebP portrait crops shipped in `@tensquads/ui`:
 
 - Below 64 px: the bust crop (`64` and `128` px WebP), clipped to a round tile in `--ts-surface-secondary` with a subtle hairline ring.
 - At 64 px and up: the full mascot cut-out (`160` and `320` px WebP) with no tile.
 
 The state badge sits on the portrait for states that carry one (`planning`, `done`, `blocked`, `escalated`, and `dropped`), using the library's status tokens and the same shapes at every size.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | Yes | — | Which squadmate. |
+| `state` | `"blocked" \| "checking" \| "done" \| "dropped" \| "escalated" \| "idle" \| "planning" \| "running" \| "sentback" \| "waiting"` | Yes | — | Loop state; sets the badge and accessible name. |
+| `size` | `number` | No | `64` | Square size in pixels. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the accessible name. |
+| `animated` | `boolean` | No | `false` | Turns on CSS motion or the 3D rig at 64 px and above. |
+| `action` | `"walk" \| "run" \| "jump" \| "wave"` | No | — | `"walk" \| "run" \| "jump" \| "wave"` on the 3D stage. |
+| `interactive` | `boolean` | No | `false` | Cursor tracking and click-to-walk. |
+| `showSkeleton` | `boolean` | No | `false` | Shows the rig. |
+| `speed` | `number` | No | `1` | Playback speed; `0` pauses. |
+| `blendDuration` | `number` | No | `0.24` | Crossfade between rig animations, in seconds. |
+
+`AgentSlug` is `"alexandria" | "angkor" | "delphi" | "giza" | "greenwich" | "kyoto" | "machu" | "petra" | "pisa" | "rio" | "sydney" | "venice" | "zurich"`. `AgentState` is `"blocked" | "checking" | "done" | "dropped" | "escalated" | "idle" | "planning" | "running" | "sentback" | "waiting"`.
+
+### SquadmateModels
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `children` | `ReactNode` | Yes | — | Scene that uses the models. |
+| `baseUrl` | `string` | No | — | Folder of `<slug>.glb` files. Without it the built-in rigs are used. |
+
+### SquadmatePortraits
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `baseUrl` | `string` | Yes | — | Public folder of the portrait crops. |
+| `children` | `ReactNode` | Yes | — | App that uses them. |
 
 ## Motion
 
@@ -34,14 +73,6 @@ These optional React props affect the 3D scene. The accessible name and badge st
 
 Wrap the scene in `SquadmateModels` and serve a binary glTF file at `<baseUrl>/<slug>.glb` for each mascot you want to replace. This example requests `/squadmates/models/petra.glb`.
 
-```tsx
-import { Squadmate, SquadmateModels } from "@tensquads/ui/react";
-
-<SquadmateModels baseUrl="/squadmates/models">
-  <Squadmate agent="petra" state="idle" size={200} animated interactive action="wave" />
-</SquadmateModels>
-```
-
 Each of the 13 mascots has a built-in procedural clay rig. It appears while the file loads and stays in use if the file is missing or invalid. Omit the provider to use the built-in rigs without requesting model files. Configure WebP URLs separately with `SquadmatePortraits`.
 
 ## Names and OpenUI
@@ -64,8 +95,8 @@ Use `squadmateCharacterName(agent, locale?)` from `@tensquads/ui/react` to get t
 ```tsx
 import { squadmateCharacterName } from "@tensquads/ui/react";
 
-const labelEn = squadmateCharacterName("machu", "en"); // "Machu"
-const labelAr = squadmateCharacterName("machu", "ar"); // "ماتشو"
+export const labelEn = squadmateCharacterName("machu", "en"); // "Machu"
+export const labelAr = squadmateCharacterName("machu", "ar"); // "ماتشو"
 ```
 
 Arabic names follow the website copy in `tensquads-website/src/components/home/copy.ar.ts`. English names follow its `copy.en.ts` entries and match the roster. Arabic state labels follow PLAN.md D18.

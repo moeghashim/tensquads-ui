@@ -40,85 +40,8 @@ for (const name of registryOrder) {
 		const docs = page.locator(".markdown-document");
 		await expect(docs.getByRole("heading", { name: "Description" })).toBeVisible();
 		await expect(docs.getByRole("heading", { name: "Props" })).toBeVisible();
-		// Usage shows only when the component doc has code samples.
-		const usage = docs.getByRole("heading", { name: "Usage" });
-		if (
-			[
-				"Accordion",
-				"ActivityFeed",
-				"AlertBanner",
-				"AlertDialog",
-				"Autocomplete",
-				"Bars",
-				"BranchSwitcher",
-				"Breadcrumbs",
-				"BuildStatus",
-				"BulkGeneration",
-				"Chat",
-				"ChatReply",
-				"Checkbox",
-				"Citation",
-				"CodeBlock",
-				"Combobox",
-				"CompetitorMap",
-				"CopyButton",
-				"CopyField",
-				"CurrencyInput",
-				"DataTable",
-				"DateRangePicker",
-				"Drawer",
-				"Feedback",
-				"Field",
-				"FileInput",
-				"GenerationQueue",
-				"GoalCard",
-				"HoverCard",
-				"HoursGrid",
-				"InlineEdit",
-				"Input",
-				"InsightCard",
-				"Kbd",
-				"LiveRuns",
-				"Menu",
-				"Meter",
-				"Node",
-				"NumberInput",
-				"OtpInput",
-				"Pagination",
-				"PasswordInput",
-				"PhoneInput",
-				"Popover",
-				"Radio",
-				"Rating",
-				"RecordTable",
-				"RollingNumber",
-				"RunWaterfall",
-				"ScatterPlot",
-				"SearchActivity",
-				"Select",
-				"SiteBuildMap",
-				"Skeleton",
-				"Slider",
-				"SplitButton",
-				"Squadmate",
-				"StageTrack",
-				"StarterCards",
-				"StatusIcon",
-				"Suggestions",
-				"Tabs",
-				"TaskQueue",
-				"Textarea",
-				"ThemeToggle",
-				"TimeInput",
-				"TokenInput",
-				"Toolbar",
-				"Tree",
-				"VideoPlayer",
-				"WebsiteBuildFrame",
-			].includes(name)
-		)
-			await expect(usage).toBeVisible();
-		else await expect(usage).toHaveCount(0);
+		// Every component page has a complete code example, so every page shows Usage.
+		await expect(docs.getByRole("heading", { name: "Usage" })).toBeVisible();
 		// English doc text stays left-to-right on component pages.
 		await expect(docs.locator("p[lang='en'][dir='ltr']").first()).toBeVisible();
 		const relativeHrefs = await docs
@@ -254,6 +177,16 @@ test("component page uses three-column DocsLayout with stage controls, rail and 
 
 	await expect(page.locator(".doc-head .idx-card__pill")).toHaveText("OpenUI");
 	await expect(rail.getByRole("button", { name: "Copy prompt" })).toBeVisible();
+	await page.evaluate(() =>
+		Object.defineProperty(navigator, "clipboard", {
+			configurable: true,
+			value: { writeText: async (text: string) => sessionStorage.setItem("copy", text) },
+		}),
+	);
+	await rail.getByRole("button", { name: "Copy prompt" }).click();
+	await expect
+		.poll(() => page.evaluate(() => sessionStorage.getItem("copy")))
+		.toContain("npx tensquads-ui docs Timeline");
 	await expect(page.locator(".doc-actions").getByRole("button", { name: "Copy code" })).toBeVisible();
 	await expect(page.locator(".doc-actions").getByRole("button", { name: "Copy page" })).toBeVisible();
 	await expect(rail.getByRole("navigation", { name: "On this page" })).toBeVisible();

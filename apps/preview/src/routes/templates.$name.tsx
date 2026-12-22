@@ -24,6 +24,8 @@ import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo"
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
+import { agentPrompt } from "../agent-prompt";
+import { TemplateAddCommand } from "../components/agent-handoff";
 import { MarkdownProse } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../components/docs-rail";
@@ -517,10 +519,7 @@ function TemplatePage() {
 			: pages[name];
 	const clipboard = siteCopy[locale].getStartedPage;
 
-	const agentPrompt =
-		locale === "ar"
-			? `انسخ قالب ${localized.title} من ${file} و${styleFile} في مستودع tensquads-ui، واستبدل البيانات التجريبية ببيانات تطبيقي مع الحفاظ على رموز --ts-* ودعم RTL.`
-			: `Copy the ${localized.title} template from ${file} and ${styleFile} in tensquads-ui, replace the sample data with my app's live data, and keep all --ts-* tokens and RTL support.`;
+	const promptText = agentPrompt({ kind: "template", name, title: localized.title }, locale);
 
 	const sidebarGroups: DocsSidebarGroup[] = templateGroupOrder.map((groupId) => {
 		const items = templatesByGroup(groupId);
@@ -806,8 +805,8 @@ function TemplatePage() {
 					<DocsOnThisPage title={copy.onPage} items={tocItems} />
 					<DocsAskAgentCard
 						title={copy.askTitle}
-						lead={copy.askLead(entry.file)}
-						prompt={agentPrompt}
+						lead={copy.askLead(localized.title)}
+						prompt={promptText}
 						labels={{ copy: copy.copyPrompt, copied: clipboard.copied, failed: copy.copyFailed }}
 					/>
 				</>
@@ -833,6 +832,15 @@ function TemplatePage() {
 					</div>
 					<p className="doc-head__lead">{localized.description}</p>
 					{!current && actions}
+					<div className="doc-actions rail-prompt">
+						<CopyButton
+							value={promptText}
+							variant="soft"
+							size="sm"
+							pill
+							labels={{ copy: copy.copyPrompt, copied: clipboard.copied, failed: copy.copyFailed }}
+						/>
+					</div>
 				</section>
 
 				<DocsTocDisclosure title={copy.onPage} items={tocItems} />
@@ -988,6 +996,7 @@ function TemplatePage() {
 				<div className="sl-prose">
 					<h2 id="code-heading">{copy.codeTitle}</h2>
 				</div>
+				<TemplateAddCommand name={name} locale={locale} />
 				<TemplateCodeCard
 					files={codeFiles}
 					activeFile={selection.file}

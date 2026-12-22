@@ -2,52 +2,45 @@
 
 `ActivityFeed` displays a host-driven list of live work steps (`queued`, `running`, `done`) with visible markers and state text, optional rolling counts, optional detail lines, and an optional `Squadmate` in the matching state. The host owns all state transitions and counts; the component has no internal timers. The feed is built on a `@ui-sdk/core` primitive.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `heading` | `string` | Required section heading shown at the inline start of the header row. Also used as the default `aria-label` of the `<section>`. |
-| `steps` | `readonly ActivityFeedStep[]` | Ordered list of steps with `id`, `label`, `state` (`"queued" \| "running" \| "done"`), optional `count` (`number`), optional `countLabel` (`string`), and optional `detail` (`string`). |
-| `squadmate` | `AgentSlug` | Optional agent slug shown beside the heading with `Squadmate` in the matching state: `"running"` while any step is running, `"done"` when the list is nonempty and every step is done, and `"waiting"` otherwise. |
-| `subtitle` | `string` | Optional secondary line rendered under `heading` (for example `"Machu · Market researcher"`). |
-| `animated` | `boolean` | Defaults to `true`. The squadmate moves while a step runs and plays an animation once on entry to done. With `false`, the portrait stays still while the squadmate's state and accessible name continue to reflect the feed. Without `squadmate` this prop has no effect. |
-| `locale` | `"en" \| "ar"` | Locale for state labels, `Squadmate` accessible name, live-region announcements, and `Intl` count formatting (`en-US` or `ar-EG-u-nu-arab`). Defaults to `"en"`. |
-
 Keep each step's `id` unique and stable across updates. IDs track completion transitions as well as React list items. React accepts an empty `steps` list, which shows the queued overall state. Counts appear only for finite numbers. Standard section props, including `className` and an overriding `aria-label`, are forwarded.
 
 ```tsx
-import { ActivityFeed } from "@tensquads/ui/react";
+import { ActivityFeed, type ActivityFeedStep } from "@tensquads/ui/react";
 
-<ActivityFeed
-	heading="Live research feed"
-	subtitle="Machu · Market researcher"
-	squadmate="machu"
-	steps={[
-		{
-			id: "map",
-			label: "Mapping nearby competitors",
-			state: "done",
-			count: 6,
-			countLabel: "places",
-			detail: "Olaya · 2 km radius",
-		},
-		{
-			id: "reviews",
-			label: "Reading customer reviews",
-			state: "running",
-			count: 840,
-			countLabel: "reviews",
-			detail: "Delivery apps & maps",
-		},
-		{
-			id: "hours",
-			label: "Checking opening hours",
-			state: "queued",
-			count: 96,
-			countLabel: "windows",
-			detail: "Late-night gap check",
-		},
-	]}
-/>;
+const steps: ActivityFeedStep[] = [
+	{ id: "map", label: "Mapping nearby competitors", state: "done", count: 6, countLabel: "places", detail: "Olaya · 2 km radius" },
+	{ id: "reviews", label: "Reading customer reviews", state: "running", count: 840, countLabel: "reviews", detail: "Delivery apps & maps" },
+	{ id: "hours", label: "Checking opening hours", state: "queued", count: 96, countLabel: "windows", detail: "Late-night gap check" },
+];
+
+export function ResearchFeed() {
+	return <ActivityFeed heading="Live research feed" subtitle="Machu · Market researcher" squadmate="machu" steps={steps} />;
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `heading` | `string` | Yes | — | Section heading at the inline start of the header. Also the default `aria-label` of the `<section>`. |
+| `steps` | `readonly ActivityFeedStep[]` | Yes | — | Ordered list of steps. |
+| `squadmate` | `AgentSlug` | No | — | Squadmate beside the heading, in the matching state: `running` while a step runs, `done` when the list is nonempty and every step is done, else `waiting`. |
+| `subtitle` | `string` | No | — | Secondary line under `heading`. |
+| `animated` | `boolean` | No | `true` | The squadmate moves while a step runs and plays once on entry to done. With `false` the portrait stays still but its state and name still follow the feed. No effect without `squadmate`. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | State labels, squadmate name, announcements and count format (`en-US` or `ar-EG-u-nu-arab`). |
+
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`. Other `<section>` props, such as `className` and an overriding `aria-label`, are forwarded.
+
+### ActivityFeedStep
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique and stable ID. It tracks completion across updates. |
+| `label` | `string` | Yes | Step text. |
+| `state` | `"queued" \| "running" \| "done"` | Yes | Step state. |
+| `count` | `number` | No | Rolling count. It shows only for finite numbers. |
+| `countLabel` | `string` | No | Unit after the count. |
+| `detail` | `string` | No | Second line under the label. |
 
 ## When to use
 
@@ -58,16 +51,6 @@ import { ActivityFeed } from "@tensquads/ui/react";
 ### A still squadmate
 
 Set `animated={false}` when another squadmate on the same screen is the performer. Only one squadmate moves at a time (D33). For example, the onboarding template shows Machu in the research feed, still, while Machu in the Build status "Now" card does the moving.
-
-```tsx
-<ActivityFeed
-	heading="Live research feed"
-	subtitle="Machu · Market researcher"
-	squadmate="machu"
-	animated={false}
-	steps={[{ id: "reviews", label: "Reading customer reviews", state: "running", count: 840, countLabel: "reviews" }]}
-/>;
-```
 
 The step markers, the rolling counts and the live region do not change with `animated`.
 

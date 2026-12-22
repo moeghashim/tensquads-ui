@@ -1,8 +1,10 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
+import { registerHooks } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { taskDescription } from "../apps/preview/src/task-index.ts";
-import { documentationIndex, indexLink, site } from "./documentation-index.mjs";
+import { documentationIndex, pageExample, pageProps, site } from "./documentation-index.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const iconSourcePath = join(root, "packages/ui/src/icons/icons.ts");
@@ -23,6 +25,156 @@ export const README_COMPONENT_DESCRIPTIONS = {
 	Suggestions:
 		"A row of follow-up prompt pills shown above a chat composer that call onSelect with the chosen prompt (sends a chat action turn in OpenUI).",
 };
+
+const skillPath = join(root, ".agents/skills/tensquads-ui/SKILL.md");
+const skillStart = "<!-- start:start -->";
+const skillEnd = "<!-- start:end -->";
+
+// The preview source imports TypeScript files without an extension. Node needs help to find them.
+async function loadIndex() {
+	const hooks = registerHooks({
+		resolve(specifier, context, next) {
+			try {
+				return next(specifier, context);
+			} catch (error) {
+				if (!specifier.startsWith(".")) throw error;
+				return next(`${specifier}.ts`, context);
+			}
+		},
+	});
+	try {
+		return await import("../apps/preview/scripts/llms-index.ts");
+	} finally {
+		hooks.deregister();
+	}
+}
+
+const isComplete = (code) => /^import /m.test(code) && /^export (?:default )?function /m.test(code);
+
+function usesComponent(code, name) {
+	const imports = new Set();
+	const tags = new Set();
+	const tokens =
+		/\/\/[^\n]*|\/\*[\s\S]*?\*\/|^import\s*\{([^}]*)\}\s*from\s*["']@tensquads\/ui\/(?:react|squadmates)["']|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`|<(\w+)(?=[\s/>])/gm;
+	for (const [, names, tag] of code.matchAll(tokens)) {
+		if (names) {
+			for (const part of names.split(",")) imports.add(part.trim());
+		}
+		if (tag) tags.add(tag);
+	}
+	const parent = name === "Toast" ? "ToastRegion" : name === "MiniMap" ? "Canvas" : undefined;
+	return imports.has(name) && tags.has(name) && (!parent || (imports.has(parent) && tags.has(parent)));
+}
+
+/** True when the type cell or one line of the page gives each value of the union. */
+function givesValues(markdown, cell, values) {
+	const holds = (text) => values.every((value) => text.includes(`"${value}"`) || text.includes(`\`${value}\``));
+	return holds(cell) || markdown.split("\n").some(holds);
+}
+
+/**
+ * The faults of one component page: no complete example, a public prop that is not there, a cut type,
+ * or a named string union with no values.
+ */
+export function pageProblems(markdown, parts, unions = new Map()) {
+	const problems = [];
+	const rootName = markdown.match(/^# (\w+)\s*$/m)?.[1];
+	const example = pageExample(markdown);
+	if (!example) problems.push("has no tsx example");
+	else if (!isComplete(example)) {
+		problems.push("has a first tsx block that is not a complete example");
+	} else if (!rootName || !usesComponent(example, rootName)) {
+		problems.push("has a first tsx block that does not import and render the documented component");
+	}
+	const tables = pageProps(markdown);
+	for (const part of parts) {
+		const names = new Set();
+		for (const table of tables) {
+			if (table.kind === "props" && (table.name ?? rootName) === part.name) {
+				for (const row of table.rows) names.add(row.name);
+			}
+		}
+		for (const prop of part.props) {
+			if (!names.has(prop)) problems.push(`does not list the prop ${part.name}.${prop}`);
+		}
+	}
+	for (const table of tables) {
+		for (const row of table.rows) {
+			if (!row.type.trim()) problems.push(`gives no type for ${row.name}`);
+			for (const name of new Set(row.type.match(/\b[A-Z]\w*/g))) {
+				const values = unions.get(name);
+				if (values && !givesValues(markdown, row.type, values)) {
+					problems.push(`gives no values for ${name}, the type of ${row.name}`);
+				}
+			}
+			// A rest parameter is a full type. A cut type has no name after the dots.
+			if (/\.\.\.(?![A-Za-z_$])|…/.test(row.type)) problems.push(`cuts the type of ${row.name} short`);
+		}
+	}
+	return problems;
+}
+
+/** Type checks each example against the library source, with the strict settings of this repository. */
+export function compileExamples(examples) {
+	if (!examples.length) return "";
+	const cache = join(root, "node_modules/.cache");
+	mkdirSync(cache, { recursive: true });
+	const directory = mkdtempSync(join(cache, "doc-examples-"));
+	try {
+		const source = (path) => join(root, "packages/ui/src", path);
+		const { exports } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+		const paths = {};
+		for (const [name, target] of Object.entries(exports)) {
+			const built = target.types;
+			if (!built) continue;
+			const path = built.replace("./packages/ui/dist/", "").replace(/\.d\.ts$/, "");
+			const found = [`${path}.ts`, `${path}.tsx`].find((file) => existsSync(source(file)));
+			paths[`@tensquads/ui${name.slice(1)}`] = [source(found)];
+		}
+		examples.forEach(({ name, code }) => {
+			writeFileSync(join(directory, `${name}.tsx`), `${code}\n`);
+		});
+		writeFileSync(
+			join(directory, "tsconfig.json"),
+			JSON.stringify({
+				extends: join(root, "tsconfig.json"),
+				compilerOptions: { paths, types: [], noUnusedLocals: false },
+				include: ["*.tsx"],
+			}),
+		);
+		execFileSync(join(root, "node_modules/.bin/tsc"), ["--noEmit", "-p", join(directory, "tsconfig.json")], {
+			cwd: directory,
+			encoding: "utf8",
+			stdio: "pipe",
+		});
+		return "";
+	} catch (error) {
+		return error.stdout || error.message;
+	} finally {
+		rmSync(directory, { recursive: true, force: true });
+	}
+}
+
+/** Checks every component page against the public props of its component. */
+export async function checkPages() {
+	const { componentTypes } = await import("./build-llms.props.mjs");
+	const { pages, unions } = componentTypes();
+	const { startText } = await loadIndex();
+	const examples = [{ name: "start", code: pageExample(startText()) }];
+	const problems = [];
+	for (const entry of documentationIndex().components) {
+		const markdown = readFileSync(join(root, entry.path), "utf8");
+		const directory = entry.path.split("/").at(-2);
+		const found = pageProblems(markdown, pages.get(directory) ?? [], unions);
+		problems.push(...found.map((problem) => `${entry.name} ${problem}`));
+		const code = pageExample(markdown);
+		// A fragment is reported above. To compile it would only repeat that.
+		if (code && isComplete(code)) examples.push({ name: entry.name, code });
+	}
+	const errors = compileExamples(examples);
+	if (errors) problems.push(`Examples do not compile:\n${errors}`);
+	return problems;
+}
 
 const brief = (name, summary) => {
 	const sentences = summary.split(/(?<=\.)\s+/);
@@ -75,19 +227,14 @@ export async function buildDocs({ checkOnly = false } = {}) {
 	);
 	if (unknown.length) throw new Error(`DESIGN.md refers to unknown tokens: ${unknown.join(", ")}`);
 
-	const { components: entries, sections } = documentationIndex();
-	const generated = [
-		"# tensquads UI component index",
-		"",
-		`@tensquads/ui is a React component library with ${entries.length} documented components. Live gallery: ${site}/components. Live index: ${site}/llms.txt.`,
-		"",
-		...sections.flatMap(({ title, entries }) => [
-			`## ${title}`,
-			"",
-			...entries.map((entry) => `- [${entry.title}](${indexLink(entry, site)}): ${taskDescription(entry)}`),
-			"",
-		]),
-	].join("\n");
+	const { components: entries } = documentationIndex();
+	const { llmsIndex, startText } = await loadIndex();
+	const generated = llmsIndex();
+	const skill = await readFile(skillPath, "utf8");
+	const skillFrom = skill.indexOf(skillStart);
+	const skillTo = skill.indexOf(skillEnd);
+	if (skillFrom < 0 || skillTo < skillFrom) throw new Error("SKILL.md has no start markers.");
+	const nextSkill = `${skill.slice(0, skillFrom + skillStart.length)}\n\n${startText()}\n\n${skill.slice(skillTo)}`;
 
 	// The README carries the same list as a table, so a reader finds the components on the first screen.
 	const readmePath = join(root, "README.md");
@@ -121,6 +268,7 @@ export async function buildDocs({ checkOnly = false } = {}) {
 		if (current !== generated) throw new Error("llms.txt is stale. Run pnpm run docs.");
 		if (readme !== nextReadme) throw new Error("README.md component table is stale. Run pnpm run docs.");
 		if (iconDoc !== nextIconDoc) throw new Error("packages/ui/src/icons/Icon.md is stale. Run pnpm run docs.");
+		if (skill !== nextSkill) throw new Error("The start text of SKILL.md is stale. Run pnpm run docs.");
 		console.log(
 			`llms.txt, README.md, and Icon.md are current (${entries.length} component docs, ${iconNames.length} icons).`,
 		);
@@ -128,6 +276,7 @@ export async function buildDocs({ checkOnly = false } = {}) {
 		await writeFile(outputPath, generated);
 		await writeFile(readmePath, nextReadme);
 		await writeFile(iconDocPath, nextIconDoc);
+		await writeFile(skillPath, nextSkill);
 		console.log(
 			`Wrote llms.txt, README.md, and Icon.md (${entries.length} component docs, ${iconNames.length} icons).`,
 		);
@@ -135,5 +284,11 @@ export async function buildDocs({ checkOnly = false } = {}) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-	await buildDocs({ checkOnly: process.argv.includes("--check") });
+	const checkOnly = process.argv.includes("--check");
+	await buildDocs({ checkOnly });
+	if (checkOnly) {
+		const problems = await checkPages();
+		if (problems.length) throw new Error(`Component pages are not complete:\n${problems.join("\n")}`);
+		console.log("Every component page has a complete example and lists its public props.");
+	}
 }
