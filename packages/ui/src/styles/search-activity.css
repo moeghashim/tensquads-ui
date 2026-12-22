@@ -79,7 +79,9 @@
 		block-size: var(--ts-text-xs-line-height);
 		background: var(--ts-info-solid);
 		opacity: 0;
-		animation: ts-search-activity-caret 1s steps(1, end);
+		animation:
+			ts-search-activity-caret 1s steps(1, end),
+			ts-search-activity-caret-run 750ms steps(var(--search-activity-letters, 1), end) both;
 	}
 
 	.ts-search-activity__count {
@@ -97,7 +99,7 @@
 		--search-activity-scale: min(1, calc(sin(var(--search-activity-angle)) / cos(var(--search-activity-angle))));
 		position: relative;
 		block-size: calc(clamp(129.5px, 46.25cqi, 166.5px) * var(--search-activity-scale));
-		overflow: hidden;
+		overflow: clip;
 		background: var(--ts-surface);
 	}
 
@@ -127,14 +129,18 @@
 		transform: scaleX(-1);
 	}
 
+	/* An HTML ring, not an SVG circle: scaling a circle lays the drawing out again in every frame. */
 	.ts-search-activity__ring {
-		fill: none;
-		stroke: var(--ts-info-solid);
-		stroke-width: 1.5;
-		vector-effect: non-scaling-stroke;
-		transform-box: fill-box;
-		transform-origin: center;
+		position: absolute;
+		box-sizing: border-box;
+		inset-block-start: calc(50% - 175px);
+		inset-inline-start: calc(50% - 175px);
+		inline-size: 350px;
+		block-size: 350px;
+		border: 2.5px solid var(--ts-info-solid);
+		border-radius: var(--ts-radius-full);
 		opacity: 0;
+		pointer-events: none;
 		animation: ts-search-activity-ring 1.1s var(--ts-ease-enter) 750ms;
 	}
 
@@ -161,14 +167,31 @@
 		animation: ts-search-activity-draw 350ms var(--ts-ease-enter) both;
 	}
 
+	/*
+	 * A returning dot: a layer as large as the stage with the dot at the hub. The layer moves from the
+	 * source to the hub, so the path is a share of the stage and needs no layout.
+	 */
 	.ts-search-activity__packet {
-		fill: none;
-		stroke: var(--ts-info-solid);
-		stroke-width: 5.2;
-		stroke-linecap: round;
-		stroke-dasharray: 0 2;
-		stroke-dashoffset: -1;
+		--search-activity-sign: 1;
+		position: absolute;
+		inset: 0;
 		opacity: 0;
+		pointer-events: none;
+	}
+
+	.ts-search-activity__packet:dir(rtl) {
+		--search-activity-sign: -1;
+	}
+
+	.ts-search-activity__packet::before {
+		content: "";
+		position: absolute;
+		inset-block-start: calc(50% - 2.6px);
+		inset-inline-start: calc(50% - 2.6px);
+		inline-size: 5.2px;
+		block-size: 5.2px;
+		border-radius: var(--ts-radius-full);
+		background: var(--ts-info-solid);
 	}
 
 	.ts-search-activity__packet,
@@ -455,8 +478,22 @@
 	}
 
 	@keyframes ts-search-activity-type {
-		from { max-inline-size: 0; }
-		to { max-inline-size: var(--search-activity-query-width, 100%); }
+		from { clip-path: inset(0 100% 0 0); }
+		to { clip-path: inset(0); }
+	}
+
+	@keyframes ts-search-activity-type-rtl {
+		from { clip-path: inset(0 0 0 100%); }
+		to { clip-path: inset(0); }
+	}
+
+	.ts-search-activity__query-text[data-typing]:dir(rtl) {
+		animation-name: ts-search-activity-type-rtl;
+	}
+
+	@keyframes ts-search-activity-caret-run {
+		from { translate: var(--search-activity-caret-from, 0) 0; }
+		to { translate: 0 0; }
 	}
 
 	@keyframes ts-search-activity-caret {
@@ -465,8 +502,8 @@
 	}
 
 	@keyframes ts-search-activity-ring {
-		from { opacity: 0.3; scale: 1; }
-		to { opacity: 0; scale: 10.3; }
+		from { opacity: 0.45; scale: 0.097; }
+		to { opacity: 0; scale: 1; }
 	}
 
 	@keyframes ts-search-activity-draw {
@@ -475,11 +512,14 @@
 	}
 
 	@keyframes ts-search-activity-packet {
-		0% { stroke-dashoffset: -1; opacity: 0; }
+		0% {
+			translate: calc((var(--search-activity-x) - 50%) * var(--search-activity-sign)) calc(var(--search-activity-y) - 50%);
+			opacity: 0;
+		}
 		10% { opacity: 1; }
 		36% { opacity: 1; }
-		45% { stroke-dashoffset: 0; opacity: 0; }
-		100% { stroke-dashoffset: 0; opacity: 0; }
+		45% { translate: 0 0; opacity: 0; }
+		100% { translate: 0 0; opacity: 0; }
 	}
 
 	@keyframes ts-search-activity-flash {

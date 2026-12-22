@@ -3,9 +3,16 @@
 import { Icon } from "@tensquads/ui/icons";
 import { Button, Input, squadmateCharacterName } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type FormEvent, type KeyboardEvent, type ReactNode, type RefObject, useId, useRef } from "react";
+import { type FormEvent, type KeyboardEvent, memo, type ReactNode, type RefObject, useId, useRef } from "react";
 import { COMMON_COPY, PETRA_BAR_COPY } from "./data/onboarding-data";
-import { appendTurn, conversationTurn, InterviewLog, type InterviewState, type Turn } from "./InterviewStage";
+import {
+	appendTurn,
+	conversationTurn,
+	InterviewLog,
+	type InterviewState,
+	SendButton,
+	type Turn,
+} from "./InterviewStage";
 
 export type PetraBarStage = "market" | "website" | "menu" | "launch";
 
@@ -21,6 +28,8 @@ export interface PetraBarProps {
 	readonly onOpenChange: (open: boolean) => void;
 	readonly nextLabel?: string;
 	readonly onNext?: () => void;
+	/** The work of this stage is done, so the next step is the main action. */
+	readonly nextReady: boolean;
 	/** Petra's name button that opens the squad popover. */
 	readonly squad: ReactNode;
 	readonly inputRef: RefObject<HTMLInputElement | null>;
@@ -31,7 +40,7 @@ export interface PetraBarProps {
  * The one place to talk to Petra from Market on (PLAN.md D70). It docks at the block end of the
  * work view and continues the conversation of the Idea stage.
  */
-export function PetraBar({
+export const PetraBar = memo(function PetraBar({
 	draft,
 	onDraftChange,
 	locale,
@@ -42,6 +51,7 @@ export function PetraBar({
 	onOpenChange,
 	nextLabel,
 	onNext,
+	nextReady,
 	squad,
 	inputRef,
 	hidden,
@@ -59,9 +69,11 @@ export function PetraBar({
 		onOpenChange(true);
 	};
 
+	const text = draft.trim();
+	const nextPrimary = Boolean(nextLabel && onNext && nextReady);
+
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const text = draft.trim();
 		if (!text) return;
 		onDraftChange("");
 		send({ text });
@@ -104,7 +116,14 @@ export function PetraBar({
 						{ask.label}
 					</Button>
 					{nextLabel && onNext ? (
-						<Button type="button" size="sm" pill variant="outline" onClick={onNext}>
+						<Button
+							type="button"
+							size="sm"
+							pill
+							variant={nextReady ? "solid" : "outline"}
+							data-next={nextReady ? "ready" : "waiting"}
+							onClick={onNext}
+						>
 							{copy.next(nextLabel)}
 						</Button>
 					) : null}
@@ -130,10 +149,8 @@ export function PetraBar({
 					aria-label={copy.inputLabel}
 					className="ob-composer__input"
 				/>
-				<Button type="submit" variant="solid" size="sm" pill aria-label={common.send} className="ob-composer__send">
-					<Icon name="send" size={16} />
-				</Button>
+				<SendButton ready={Boolean(text)} label={common.send} secondary={nextPrimary} />
 			</form>
 		</section>
 	);
-}
+});

@@ -417,6 +417,17 @@
         "003-travelling-finding",
         "004-accept"
       ]
+    },
+    {
+      "id": "v0.25-one-continuous-flow",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-status-panel",
+        "003-stage-choreography",
+        "004-design-details",
+        "005-accept"
+      ]
     }
   ]
 }

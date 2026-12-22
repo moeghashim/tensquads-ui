@@ -8,6 +8,11 @@
 		min-inline-size: 0;
 		font-family: var(--ts-font-sans);
 		color: var(--ts-text);
+		--ts-build-status-sign: 1;
+	}
+
+	[data-slot="build-status"].ts-build-status:dir(rtl) {
+		--ts-build-status-sign: -1;
 	}
 
 	.ts-build-status__head {
@@ -58,23 +63,37 @@
 		overflow: hidden;
 	}
 
-	.ts-build-status__segment[data-state="done"] {
+	/*
+	 * Each segment holds a full-width fill that moves into view from the inline start. The track clips
+	 * it, so the end of the fill stays round and a change of the value needs no layout.
+	 */
+	.ts-build-status__segment::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: var(--ts-radius-full);
 		background: var(--ts-primary-solid);
+		translate: calc(var(--ts-build-status-sign) * -100%) 0;
+	}
+
+	.ts-build-status__segment[data-state="done"]::after {
+		translate: 0 0;
+		transition: translate var(--ts-duration-spring-smooth) var(--ts-ease-move);
 	}
 
 	.ts-build-status__segment[data-state="running"]::after {
-		content: "";
-		position: absolute;
-		inset-block: 0;
-		inset-inline-start: 0;
-		inline-size: var(--ts-build-status-fill, 0%);
-		border-radius: var(--ts-radius-full);
-		background: var(--ts-primary-solid);
-		transition: inline-size var(--ts-duration-spring-smooth) var(--ts-ease-move);
+		translate: calc(var(--ts-build-status-sign) * (var(--ts-build-status-fill, 0%) - 100%)) 0;
+		transition: translate var(--ts-duration-spring-smooth) var(--ts-ease-move);
+	}
+
+	.ts-build-status__segment[data-state="running"][data-fresh]:not([data-indeterminate])::after {
+		animation: ts-build-status-fill var(--ts-duration-spring-smooth) var(--ts-ease-move);
 	}
 
 	.ts-build-status__segment[data-state="running"][data-indeterminate]::after {
+		inset-inline-end: auto;
 		inline-size: 36%;
+		translate: 0 0;
 		transition: none;
 		animation: ts-build-status-slide 1.6s var(--ts-ease-move) infinite;
 	}
@@ -97,6 +116,7 @@
 	}
 
 	.ts-build-status__now {
+		position: relative;
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
@@ -157,16 +177,25 @@
 		animation: ts-build-status-rise var(--ts-duration-enter) var(--ts-ease-enter) both;
 	}
 
-	.ts-build-status__bar [data-slot="progress-indicator"] {
-		transition:
-			width var(--ts-duration-spring-smooth) var(--ts-ease-move),
-			inline-size var(--ts-duration-spring-smooth) var(--ts-ease-move);
+	/*
+	 * The bar of this panel only: the indicator keeps the full width of the track and moves into view.
+	 * Progress writes the width inline, so these two declarations must be important.
+	 */
+	.ts-build-status__bar [data-slot="progress-indicator"].ts-progress__indicator:not([data-indeterminate]) {
+		position: relative;
+		inline-size: 100% !important;
+		width: 100% !important;
+		overflow: hidden;
+		translate: calc(var(--ts-build-status-sign) * (var(--ts-build-status-bar, 0%) - 100%)) 0;
+		transition: translate var(--ts-duration-spring-smooth) var(--ts-ease-move);
 	}
 
-	:where([data-slot="build-status"][data-state="running"]:not([data-complete]) .ts-build-status__bar)
-		[data-slot="progress-indicator"]:not([data-indeterminate]) {
-		position: relative;
-		overflow: hidden;
+	.ts-build-status__bar[data-fresh] [data-slot="progress-indicator"].ts-progress__indicator:not([data-indeterminate]) {
+		animation: ts-build-status-fill var(--ts-duration-spring-smooth) var(--ts-ease-move);
+	}
+
+	.ts-build-status__bar [data-slot="progress-indicator"].ts-progress__indicator[data-indeterminate] {
+		animation: ts-build-status-slide 1.6s var(--ts-ease-move) infinite;
 	}
 
 	:where([data-slot="build-status"][data-state="running"]:not([data-complete]) .ts-build-status__bar)
@@ -174,10 +203,12 @@
 		content: "";
 		position: absolute;
 		inset-block: 0;
-		inset-inline-start: -40%;
-		inline-size: 40%;
+		inset-inline-end: 0;
+		inline-size: 100%;
+		transform-origin: calc(50% + var(--ts-build-status-sign) * 50%) center;
+		scale: calc(var(--ts-build-status-bar, 0%) * 0.4) 1;
 		background: linear-gradient(90deg, transparent, var(--ts-primary-solid-hover), transparent);
-		animation: ts-build-status-slide 1.6s var(--ts-ease-move) infinite;
+		animation: ts-build-status-sheen 1.6s var(--ts-ease-move) infinite;
 	}
 
 	.ts-build-status__scene,
@@ -252,23 +283,87 @@
 	[data-handoff] .ts-build-status__now-mate,
 	[data-handoff] .ts-build-status__row-mate {
 		position: relative;
-		z-index: 1;
+		z-index: 2;
 	}
 
-	[data-handoff] .ts-build-status__scene,
-	[data-handoff] .ts-build-status__footer {
+	/* The old contents of the card: a picture that fades where it was. */
+	.ts-build-status__ghost {
+		position: absolute;
+		inset-block-start: -1px;
+		inset-inline-start: -1px;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: var(--ts-space-2-5);
+		padding: var(--ts-space-3);
+		border: 1px solid transparent;
+		overflow: clip;
+		pointer-events: none;
+		animation: ts-build-status-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
+	}
+
+	/* While the edge of the card moves, the background and border are two pictures behind the contents. */
+	.ts-build-status__now[data-handoff-shell] {
+		z-index: 1;
+		border-color: transparent;
+		background: transparent;
+	}
+
+	.ts-build-status__shell,
+	.ts-build-status__cap {
+		position: absolute;
+		inset-inline: -1px;
+		z-index: -1;
+		box-sizing: border-box;
+		border: 1px solid var(--ts-border-subtle);
+		pointer-events: none;
+	}
+
+	.ts-build-status__shell {
+		inset-block-start: -1px;
+		border-block-end: 0;
+		border-start-start-radius: var(--ts-radius-2xl);
+		border-start-end-radius: var(--ts-radius-2xl);
+		background: var(--ts-surface-secondary);
+	}
+
+	.ts-build-status__cap {
+		block-size: var(--ts-radius-2xl);
+		border-block-start: 0;
+		border-end-start-radius: var(--ts-radius-2xl);
+		border-end-end-radius: var(--ts-radius-2xl);
+	}
+
+	/* A new list label waits, so that the rows and labels that move pass its place before it shows. */
+	.ts-build-status__label[data-handoff-enter] {
+		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic)
+			calc(var(--ts-duration-spring-smooth) * 0.6) both;
+	}
+
+	/* The new contents start to rise while the old picture fades, so the card is never empty. */
+	[data-handoff] .ts-build-status__now > .ts-build-status__now-head > .ts-build-status__now-text > [data-handoff-enter],
+	[data-handoff] .ts-build-status__now > .ts-build-status__bar,
+	[data-handoff] .ts-build-status__now > .ts-build-status__scene,
+	[data-handoff] .ts-build-status__now > .ts-build-status__footer {
+		animation: ts-build-status-handoff-rise var(--ts-duration-enter) var(--ts-ease-enter)
+			calc(var(--ts-duration-exit) / 2) both;
+	}
+
+	/* A new row has no box until its portrait arrives; then its box, text and tint appear. */
+	.ts-build-status__row[data-handoff-enter] .ts-build-status__row-text {
 		animation: ts-build-status-rise var(--ts-duration-enter) var(--ts-ease-enter)
 			calc(var(--ts-duration-spring-smooth) * 0.6) both;
 	}
 
-	.ts-build-status__row[data-handoff-enter] .ts-build-status__row-text {
-		animation: ts-build-status-rise var(--ts-duration-enter) var(--ts-ease-enter)
-			calc(var(--ts-duration-spring-smooth) / 2) both;
+	.ts-build-status__row[data-handoff-enter] {
+		animation: ts-build-status-vacant calc(var(--ts-duration-spring-smooth) * 0.6) linear;
 	}
 
 	.ts-build-status__row[data-handoff-enter][data-state="done"] {
-		animation: ts-build-status-tint var(--ts-duration-spring-gentle) var(--ts-ease-basic)
-			calc(var(--ts-duration-spring-smooth) / 2) both;
+		animation:
+			ts-build-status-vacant calc(var(--ts-duration-spring-smooth) * 0.6) linear,
+			ts-build-status-tint calc(var(--ts-duration-spring-smooth) * 0.65) var(--ts-ease-basic)
+			calc(var(--ts-duration-spring-smooth) * 0.6);
 	}
 
 	.ts-build-status__now-mate[data-handoff-enter],
@@ -292,6 +387,19 @@
 		}
 	}
 
+	@keyframes ts-build-status-handoff-rise {
+		from {
+			opacity: 0;
+			transform: translateY(var(--ts-space-1-5));
+		}
+	}
+
+	@keyframes ts-build-status-handoff-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
 	@keyframes ts-build-status-tint {
 		from {
 			border-color: var(--ts-success-surface);
@@ -299,12 +407,46 @@
 		}
 	}
 
-	@keyframes ts-build-status-slide {
+	@keyframes ts-build-status-vacant {
+		from,
+		to {
+			border-color: transparent;
+			background-color: transparent;
+		}
+	}
+
+	@keyframes ts-build-status-leave {
 		from {
-			inset-inline-start: -40%;
+			opacity: var(--ts-build-status-ghost-from, 1);
 		}
 		to {
-			inset-inline-start: 100%;
+			opacity: 0;
+		}
+	}
+
+	@keyframes ts-build-status-fill {
+		from {
+			translate: calc(var(--ts-build-status-sign) * -100%) 0;
+		}
+	}
+
+	/* Percentages of the segment's own width: from 40% of the track before it to the far end. */
+	@keyframes ts-build-status-slide {
+		from {
+			translate: calc(var(--ts-build-status-sign) * -111.1%) 0;
+		}
+		to {
+			translate: calc(var(--ts-build-status-sign) * 277.8%) 0;
+		}
+	}
+
+	/* The light starts just before the visible part of the fill and leaves past its end. */
+	@keyframes ts-build-status-sheen {
+		from {
+			transform: translateX(calc(var(--ts-build-status-sign) * -250%));
+		}
+		to {
+			transform: translateX(calc(var(--ts-build-status-sign) * 100%));
 		}
 	}
 
@@ -313,9 +455,12 @@
 		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic);
 	}
 
-	[data-ts-motion-reduced] .ts-build-status__segment[data-state="running"]::after,
+	[data-ts-motion-reduced] .ts-build-status__segment:is([data-state="done"], [data-state="running"])::after,
+	[data-ts-motion-reduced] .ts-build-status__segment[data-state="running"][data-fresh]::after,
 	[data-ts-motion-reduced] .ts-build-status__segment[data-state="running"][data-indeterminate]::after,
-	[data-ts-motion-reduced] .ts-build-status__bar [data-slot="progress-indicator"] {
+	[data-ts-motion-reduced] .ts-build-status__bar.ts-build-status__bar [data-slot="progress-indicator"].ts-progress__indicator,
+	[data-ts-motion-reduced] .ts-build-status__segment.ts-build-status__segment[data-state="running"][data-fresh]::after,
+	[data-ts-motion-reduced] .ts-build-status__bar.ts-build-status__bar[data-fresh] [data-slot="progress-indicator"].ts-progress__indicator {
 		transition: none;
 		animation: none;
 	}
@@ -324,12 +469,16 @@
 		content: none;
 	}
 
-	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__scene,
-	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__footer,
+	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__now-head > .ts-build-status__now-text > [data-handoff-enter],
+	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__bar,
+	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__scene,
+	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__footer,
+	.ts-build-status__label[data-handoff-enter]:is([data-ts-motion-reduced] *),
 	.ts-build-status__row[data-handoff-enter]:is([data-ts-motion-reduced] *) .ts-build-status__row-text {
-		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
+		animation: ts-build-status-handoff-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
 	}
 
+	.ts-build-status__row[data-handoff-enter]:is([data-ts-motion-reduced] *),
 	.ts-build-status__row[data-handoff-enter][data-state="done"]:is([data-ts-motion-reduced] *) {
 		animation: none;
 	}
@@ -340,9 +489,12 @@
 			animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic);
 		}
 
-		.ts-build-status__segment[data-state="running"]::after,
+		.ts-build-status__segment:is([data-state="done"], [data-state="running"])::after,
+		.ts-build-status__segment[data-state="running"][data-fresh]::after,
 		.ts-build-status__segment[data-state="running"][data-indeterminate]::after,
-		.ts-build-status__bar [data-slot="progress-indicator"] {
+		.ts-build-status__bar.ts-build-status__bar [data-slot="progress-indicator"].ts-progress__indicator,
+		.ts-build-status__segment.ts-build-status__segment[data-state="running"][data-fresh]::after,
+		.ts-build-status__bar.ts-build-status__bar[data-fresh] [data-slot="progress-indicator"].ts-progress__indicator {
 			transition: none;
 			animation: none;
 		}
@@ -351,12 +503,16 @@
 			content: none;
 		}
 
-		[data-handoff] .ts-build-status__scene,
-		[data-handoff] .ts-build-status__footer,
+		[data-handoff] .ts-build-status__now > .ts-build-status__now-head > .ts-build-status__now-text > [data-handoff-enter],
+		[data-handoff] .ts-build-status__now > .ts-build-status__bar,
+		[data-handoff] .ts-build-status__now > .ts-build-status__scene,
+		[data-handoff] .ts-build-status__now > .ts-build-status__footer,
+		.ts-build-status__label[data-handoff-enter],
 		.ts-build-status__row[data-handoff-enter] .ts-build-status__row-text {
-			animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
+			animation: ts-build-status-handoff-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
 		}
 
+		.ts-build-status__row[data-handoff-enter],
 		.ts-build-status__row[data-handoff-enter][data-state="done"] {
 			animation: none;
 		}
