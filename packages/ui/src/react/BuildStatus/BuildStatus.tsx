@@ -247,8 +247,6 @@ const HANDOFF_TARGETS = [
 	"[data-ts-layout-key]",
 	`[${ENTER}]`,
 	`[${ENTER}] .ts-build-status__row-text`,
-	".ts-build-status__title",
-	".ts-build-status__status",
 	".ts-build-status__bar",
 	".ts-build-status__scene",
 	".ts-build-status__footer",
@@ -322,7 +320,12 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 		for (const element of fresh) element.setAttribute("data-fresh", "");
 		const first = snapshot.boxes;
 		const now = measureLayout(scope);
-		const entering: HTMLElement[] = [];
+		const entering = Array.from(
+			scope.querySelectorAll<HTMLElement>(
+				".ts-build-status__now > .ts-build-status__now-head > .ts-build-status__now-text > *",
+			),
+		);
+		for (const text of entering) text.removeAttribute("data-rise");
 		for (const element of scope.querySelectorAll<HTMLElement>("[data-ts-layout-key]")) {
 			const key = element.dataset.tsLayoutKey ?? "";
 			if (first.has(key) && !pending.has(element)) continue;
@@ -395,9 +398,6 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 			removePictures();
 			for (const element of fresh) element.removeAttribute("data-fresh");
 			for (const element of entering) element.removeAttribute(ENTER);
-			for (const text of scope.querySelectorAll(".ts-build-status__now > .ts-build-status__now-head [data-rise]")) {
-				text.removeAttribute("data-rise");
-			}
 			scope.removeAttribute(HANDOFF);
 			this.settled = undefined;
 		};

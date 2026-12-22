@@ -370,7 +370,7 @@ describe("BuildStatus", () => {
 		expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "20");
 	});
 
-	it("rises the title and status only after their text changes", () => {
+	it("rises the title and status only after their text changes", async () => {
 		const { container, rerender } = render(
 			<BuildStatus heading="Build status" stages={at(1)} title="Searching" status="Search 1 of 4" />,
 		);
@@ -381,6 +381,19 @@ describe("BuildStatus", () => {
 		expect(slot(container, "build-status-title")[0]).not.toHaveAttribute("data-rise");
 		expect(slot(container, "build-status-status")[0]).toHaveAttribute("data-rise", "");
 		expect(slot(container, "build-status-status")[0]).toHaveTextContent("Search 2 of 4");
+
+		rerender(<BuildStatus heading="Build status" stages={at(2)} title="Building" status="Task 1 of 4" />);
+		const texts = () =>
+			container.querySelectorAll('[data-slot="build-status-title"], [data-slot="build-status-status"]');
+		expect(texts()).toHaveLength(2);
+		for (const text of texts()) expect(text).toHaveAttribute("data-handoff-enter");
+
+		rerender(<BuildStatus heading="Build status" stages={at(2)} title="Designing" status="Task 2 of 4" />);
+		const panel = screen.getByRole("region", { name: "Build status" });
+		expect(panel).toHaveAttribute("data-handoff");
+		for (const text of texts()) expect(text).not.toHaveAttribute("data-handoff-enter");
+		await waitFor(() => expect(panel).not.toHaveAttribute("data-handoff"));
+		for (const text of texts()) expect(text).toHaveAttribute("data-rise");
 	});
 
 	it("keeps every state readable under reduced motion", () => {
