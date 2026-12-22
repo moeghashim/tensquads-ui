@@ -319,6 +319,52 @@ describe("CI workflow coverage", () => {
 		}
 	});
 
+	it.each([true, false])("reports UI SDK verification after apt filtering (Ubuntu available: %s)", (available) => {
+		const steps = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ui-sdk-update.yml"), "utf8")).update!.steps;
+		const verify = steps.find((step) => step.id === "verify")!;
+		expect(verify["continue-on-error"]).toBe("true");
+		const dir = mkdtempSync(resolve(".ci-update-test-"));
+		try {
+			symlinkSync(resolve("scripts"), join(dir, "scripts"), "dir");
+			const vendor = "deb https://packages.microsoft.com/ubuntu noble main\n";
+			mkdirSync(join(dir, "sources.list.d"));
+			writeFileSync(join(dir, "sources.list.d/vendor.list"), vendor);
+			if (available) writeFileSync(join(dir, "sources.list"), "deb http://archive.ubuntu.com/ubuntu noble main\n");
+			const result = spawnSync("bash", ["-ec", `
+				sudo() { "$@" "$PWD"; }
+				pnpm() {
+					if [ "$*" = "exec playwright install --with-deps chromium" ]; then
+						: > playwright-called
+						test ! -f sources.list.d/vendor.list
+					fi
+				}
+				${verify.run}
+			`], { cwd: dir, encoding: "utf8" });
+			expect(result.status, result.stderr).toBe(available ? 0 : 1);
+			expect(existsSync(join(dir, "playwright-called"))).toBe(available);
+			if (!available) {
+				expect(readFileSync(join(dir, "verify.log"), "utf8")).toContain("No Ubuntu apt source");
+			}
+			const compose = steps.find((step) => step.name === "Compose PR body")!;
+			const push = steps.find((step) => step.name === "Push the update branch")!;
+			const fail = steps.find((step) => step.run === "exit 1")!;
+			expect(steps.indexOf(verify)).toBeLessThan(steps.indexOf(compose));
+			expect(steps.indexOf(compose)).toBeLessThan(steps.indexOf(push));
+			expect(steps.indexOf(push)).toBeLessThan(steps.indexOf(fail));
+			for (const changed of [true, false]) {
+				const context = {
+					steps: { diff: { outputs: { changed: String(changed) } }, verify: { outcome: result.status === 0 ? "success" : "failure" } },
+				};
+				for (const step of [verify, compose, push]) {
+					expect(evaluateCondition(step.if!, context)).toBe(changed);
+				}
+				expect(evaluateCondition(fail.if!, context)).toBe(changed && !available);
+			}
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
 	it("names the image, the Chromium pin and the Playwright version for the cache keys", () => {
 		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
 		const identify = jobs.e2e!.steps.find((step) => step.id === "chromium")!;
