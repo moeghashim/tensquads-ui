@@ -187,8 +187,11 @@
 		overflow: hidden;
 	}
 
-	/* A preview out of view is not laid out or painted. The stage keeps its size. */
-	[data-play-card] .component-card__stage {
+	/*
+	 * Once a preview is measured, it is not laid out or painted again while it is out of view.
+	 * It must not apply before that: a specimen that is never laid out is never measured.
+	 */
+	[data-play-card] .component-card__stage:has(> [data-scaled="true"]) {
 		content-visibility: auto;
 	}
 
