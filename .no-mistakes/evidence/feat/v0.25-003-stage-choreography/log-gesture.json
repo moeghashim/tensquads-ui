@@ -1,0 +1,151 @@
+[
+  {
+    "label": "drag off publish",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "menu",
+        "dir": "ltr",
+        "pill": 790.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe"
+      },
+      {
+        "stage": "menu",
+        "dir": "ltr",
+        "pill": 790.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "press": [
+          846.2000122070312,
+          601
+        ]
+      },
+      {
+        "stage": "launch",
+        "motion": "forward",
+        "dir": "ltr",
+        "pill": 790.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "names": [
+          "ob-work",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-wipe",
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-words"
+        ]
+      },
+      {
+        "stage": "launch",
+        "motion": "forward",
+        "dir": "ltr",
+        "pill": 790.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "press": [
+          404.9375,
+          551
+        ]
+      }
+    ],
+    "end": {
+      "stage": "launch",
+      "dir": "ltr",
+      "pill": 808.4192504882812,
+      "overflow": 0,
+      "focus": "tensquads\nIdea\nMarket\nWe"
+    }
+  },
+  {
+    "label": "published",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "launch",
+        "dir": "ltr",
+        "pill": 885.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "press": [
+          404.92999267578125,
+          551
+        ]
+      },
+      {
+        "stage": "launch",
+        "motion": "forward",
+        "dir": "ltr",
+        "pill": 885.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "names": [
+          "ob-work",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-words"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "launch",
+      "dir": "ltr",
+      "pill": 885.734375,
+      "overflow": 0,
+      "focus": "tensquads\nIdea\nMarket\nWe"
+    }
+  },
+  {
+    "label": "reset",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "launch",
+        "dir": "ltr",
+        "pill": 885.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "press": [
+          306.3699951171875,
+          229
+        ]
+      },
+      {
+        "stage": "idea",
+        "motion": "back",
+        "dir": "ltr",
+        "pill": 885.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "names": [
+          "ob-work",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-leave",
+          "ob-words"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "idea",
+      "dir": "ltr",
+      "pill": 486.734375,
+      "overflow": 0,
+      "focus": "tensquads\nIdea\nMarket\nWe"
+    }
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "scripts": [
+      {
+        "t": 556,
+        "ms": 94.30000019073486,
+        "layout": 82.3,
+        "fn": "MessagePort.onmessage",
+        "source": "ie"
+      }
+    ],
+    "stage": "market",
+    "active": false,
+    "longTasksMs": [
+      94,
+      195,
+      196,
+      69,
+      190,
+      132
+    ]
+  },
+  {
+    "scripts": [],
+    "stage": "website",
+    "active": true,
+    "longTasksMs": [
+      99,
+      55,
+      90,
+      466,
+      1227,
+      176,
+      258,
+      293,
+      63
+    ]
+  },
+  {
+    "scripts": [
+      {
+        "t": 8204.700000047684,
+        "ms": 58.40000009536743,
+        "layout": 29.9,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      }
+    ],
+    "stage": "menu",
+    "active": false,
+    "longTasksMs": [
+      90,
+      135,
+      58
+    ]
+  },
+  {
+    "scripts": [],
+    "stage": "website",
+    "active": false,
+    "longTasksMs": []
+  },
+  {
+    "scripts": [
+      {
+        "t": 12632.300000190735,
+        "ms": 50.69999980926514,
+        "layout": 20.1,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      }
+    ],
+    "stage": "market",
+    "active": false,
+    "longTasksMs": [
+      50,
+      198
+    ]
+  },
+  {
+    "scripts": [
+      {
+        "t": 16194.200000047684,
+        "ms": 251.79999995231628,
+        "layout": 38.5,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      },
+      {
+        "t": 16626.5,
+        "ms": 106.5,
+        "layout": 106.3,
+        "fn": "ResizeObserverCallback",
+        "source": "r"
+      },
+      {
+        "t": 16761.5,
+        "ms": 83.70000004768372,
+        "layout": 0,
+        "fn": "MessagePort.onmessage",
+        "source": "ie"
+      }
+    ],
+    "stage": "idea",
+    "active": false,
+    "longTasksMs": [
+      285,
+      201,
+      251,
+      174,
+      140,
+      83,
+      351,
+      62,
+      83,
+      83
+    ]
+  }
+]

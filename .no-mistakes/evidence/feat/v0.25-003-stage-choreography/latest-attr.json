@@ -1,0 +1,61 @@
+{
+  "events": [
+    [
+      null,
+      "fade",
+      "market",
+      [],
+      "Market"
+    ],
+    [
+      null,
+      null,
+      "market",
+      [],
+      "Market"
+    ],
+    [
+      null,
+      "fade",
+      "idea",
+      [],
+      "Idea"
+    ],
+    [
+      null,
+      null,
+      "idea",
+      [],
+      "Idea"
+    ]
+  ],
+  "animations": [
+    [
+      "ob-arrive-fade",
+      "ob-research",
+      0
+    ],
+    [
+      "ob-arrive-fade",
+      "ob-idea",
+      0
+    ]
+  ],
+  "overflow": 0,
+  "pill": [
+    486.734375,
+    575.734375,
+    486.734375
+  ],
+  "duplicates": [],
+  "clicks": [
+    [
+      "Market",
+      null
+    ],
+    [
+      "Idea",
+      null
+    ]
+  ]
+}

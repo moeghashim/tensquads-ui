@@ -1,0 +1,48 @@
+[
+  {
+    "x": 782.65625,
+    "mid": 909.609375,
+    "end": 909.609375
+  },
+  {
+    "box": {
+      "x": 258.59375,
+      "y": 533,
+      "width": 292.6875,
+      "height": 36
+    },
+    "active": "forward"
+  },
+  {
+    "label": "Publish store with Petra",
+    "stage": "launch",
+    "transition": "forward",
+    "names": [
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [],
+    "focus": "tensquads\nIdea\nMarket\nWe"
+  },
+  {
+    "label": "Start over",
+    "stage": "idea",
+    "transition": "back",
+    "names": [
+      "ob-work",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "tensquads\nIdea\nMarket\nWe"
+  }
+]

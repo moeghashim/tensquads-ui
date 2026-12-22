@@ -1,0 +1,92 @@
+{
+  "events": [
+    [
+      "forward",
+      null,
+      "idea",
+      [
+        "ob-work",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "السوق"
+    ],
+    [
+      "forward",
+      null,
+      "market",
+      [
+        "ob-work",
+        "ob-bar",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "السوق"
+    ],
+    [
+      null,
+      null,
+      "market",
+      [],
+      "السوق"
+    ],
+    [
+      "back",
+      null,
+      "market",
+      [
+        "ob-work",
+        "ob-bar",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "الفكرة"
+    ],
+    [
+      "back",
+      null,
+      "idea",
+      [
+        "ob-work",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "الفكرة"
+    ],
+    [
+      null,
+      null,
+      "idea",
+      [],
+      "الفكرة"
+    ]
+  ],
+  "animations": [],
+  "overflow": 0,
+  "pill": [
+    307,
+    302.4798278808594,
+    293.0603942871094,
+    250.81326293945312,
+    243.93455505371094,
+    230.771484375,
+    231.6807403564453,
+    232,
+    300.1325378417969,
+    303.68243408203125,
+    307.9152526855469,
+    306.9786682128906,
+    307
+  ],
+  "duplicates": [],
+  "clicks": [
+    [
+      "السوق",
+      null
+    ],
+    [
+      "الفكرة",
+      null
+    ]
+  ]
+}

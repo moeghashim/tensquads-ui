@@ -1,0 +1,272 @@
+[
+  {
+    "label": "market",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "idea",
+        "dir": "rtl",
+        "pill": 307,
+        "overflow": 0,
+        "focus": "بنّاء\nالفكرة\nالسوق\nالموق"
+      },
+      {
+        "stage": "market",
+        "motion": "forward",
+        "dir": "rtl",
+        "pill": 307,
+        "overflow": 0,
+        "focus": "السوق",
+        "names": [
+          "ob-work",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-words",
+          "ob-rise"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "market",
+      "dir": "rtl",
+      "pill": 232,
+      "overflow": 0,
+      "focus": "السوق"
+    }
+  },
+  {
+    "label": "idea",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "idea",
+        "motion": "back",
+        "dir": "rtl",
+        "pill": 232,
+        "overflow": 0,
+        "focus": "الفكرة",
+        "names": [
+          "ob-work",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-leave",
+          "ob-words"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "idea",
+      "dir": "rtl",
+      "pill": 307,
+      "overflow": 0,
+      "focus": "الفكرة"
+    }
+  },
+  {
+    "label": "market",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "idea",
+        "dir": "ltr",
+        "pill": 8,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe"
+      },
+      {
+        "stage": "market",
+        "motion": "forward",
+        "dir": "ltr",
+        "pill": 8,
+        "overflow": 0,
+        "focus": "Market",
+        "names": [
+          "ob-work",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-words",
+          "ob-rise"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "market",
+      "dir": "ltr",
+      "pill": 83,
+      "overflow": 0,
+      "focus": "Market"
+    }
+  },
+  {
+    "label": "idea",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "idea",
+        "motion": "back",
+        "dir": "ltr",
+        "pill": 83,
+        "overflow": 0,
+        "focus": "Idea",
+        "names": [
+          "ob-work",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-leave",
+          "ob-words"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "idea",
+      "dir": "ltr",
+      "pill": 8,
+      "overflow": 0,
+      "focus": "Idea"
+    }
+  },
+  {
+    "label": "website",
+    "mode": "attribute",
+    "events": [
+      {
+        "stage": "idea",
+        "dir": "ltr",
+        "pill": 8,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe"
+      },
+      {
+        "stage": "website",
+        "arrival": "fade",
+        "dir": "ltr",
+        "pill": 8,
+        "overflow": 0,
+        "focus": "Website",
+        "css": [
+          [
+            "ob-arrive-fade",
+            "ob-website",
+            0
+          ]
+        ]
+      }
+    ],
+    "end": {
+      "stage": "website",
+      "dir": "ltr",
+      "pill": 158,
+      "overflow": 0,
+      "focus": "Website"
+    }
+  },
+  {
+    "label": "idea",
+    "mode": "attribute",
+    "events": [
+      {
+        "stage": "idea",
+        "arrival": "fade",
+        "dir": "ltr",
+        "pill": 158,
+        "overflow": 0,
+        "focus": "Idea",
+        "css": [
+          [
+            "ob-arrive-fade",
+            "ob-idea",
+            0
+          ]
+        ]
+      }
+    ],
+    "end": {
+      "stage": "idea",
+      "dir": "ltr",
+      "pill": 8,
+      "overflow": 0,
+      "focus": "Idea"
+    }
+  },
+  {
+    "label": "website",
+    "mode": "media",
+    "events": [
+      {
+        "stage": "idea",
+        "dir": "ltr",
+        "pill": 8,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe"
+      },
+      {
+        "stage": "website",
+        "arrival": "fade",
+        "dir": "ltr",
+        "pill": 8,
+        "overflow": 0,
+        "focus": "Website",
+        "css": [
+          [
+            "ob-arrive-fade",
+            "ob-website",
+            0
+          ]
+        ]
+      }
+    ],
+    "end": {
+      "stage": "website",
+      "dir": "ltr",
+      "pill": 158,
+      "overflow": 0,
+      "focus": "Website"
+    }
+  },
+  {
+    "label": "idea",
+    "mode": "media",
+    "events": [
+      {
+        "stage": "idea",
+        "arrival": "fade",
+        "dir": "ltr",
+        "pill": 158,
+        "overflow": 0,
+        "focus": "Idea",
+        "css": [
+          [
+            "ob-arrive-fade",
+            "ob-idea",
+            0
+          ]
+        ]
+      }
+    ],
+    "end": {
+      "stage": "idea",
+      "dir": "ltr",
+      "pill": 8,
+      "overflow": 0,
+      "focus": "Idea"
+    }
+  }
+]

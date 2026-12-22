@@ -1,0 +1,165 @@
+[
+  {
+    "click": 1190.4000000953674,
+    "cleanup": 2083.5,
+    "scripts": [
+      {
+        "t": 1273.5,
+        "ms": 67.5,
+        "layout": 0.3,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      },
+      {
+        "t": 1747.5,
+        "ms": 91.40000009536743,
+        "layout": 47.2,
+        "fn": "MessagePort.onmessage",
+        "source": "ie"
+      }
+    ],
+    "stage": "market",
+    "active": false,
+    "longTasksMs": [
+      67,
+      91
+    ]
+  },
+  {
+    "click": 3551,
+    "cleanup": 4803.200000047684,
+    "scripts": [
+      {
+        "t": 3614,
+        "ms": 324.40000009536743,
+        "layout": 113.8,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      }
+    ],
+    "stage": "website",
+    "active": false,
+    "longTasksMs": [
+      326
+    ]
+  },
+  {
+    "click": 5422.700000047684,
+    "cleanup": 6283.400000095367,
+    "scripts": [
+      {
+        "t": 5526.400000095367,
+        "ms": 87,
+        "layout": 26,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      }
+    ],
+    "stage": "menu",
+    "active": false,
+    "longTasksMs": [
+      87
+    ]
+  },
+  {
+    "click": 6784.600000143051,
+    "cleanup": 7662.700000047684,
+    "scripts": [
+      {
+        "t": 6917.600000143051,
+        "ms": 52.09999990463257,
+        "layout": 14,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      }
+    ],
+    "stage": "website",
+    "active": false,
+    "longTasksMs": [
+      52
+    ]
+  },
+  {
+    "click": 8318.900000095367,
+    "cleanup": 12610.200000047684,
+    "scripts": [
+      {
+        "t": 8490,
+        "ms": 968.6000001430511,
+        "layout": 517.1,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      },
+      {
+        "t": 9765.600000143051,
+        "ms": 88.39999985694885,
+        "layout": 0,
+        "fn": "MessagePort.onmessage",
+        "source": "ie"
+      },
+      {
+        "t": 10558.600000143051,
+        "ms": 84.5,
+        "layout": 0,
+        "fn": "MessagePort.onmessage",
+        "source": "ie"
+      },
+      {
+        "t": 10763,
+        "ms": 40.700000047683716,
+        "layout": 0,
+        "fn": "MessagePort.onmessage",
+        "source": "ie"
+      },
+      {
+        "t": 10839.600000143051,
+        "ms": 306.2999999523163,
+        "layout": 302.6,
+        "fn": "MessagePort.onmessage",
+        "source": "ie"
+      },
+      {
+        "t": 11465.700000047684,
+        "ms": 62.40000009536743,
+        "layout": 0,
+        "fn": "#document.ontransitionend",
+        "source": "up"
+      }
+    ],
+    "stage": "market",
+    "active": false,
+    "longTasksMs": [
+      53,
+      117,
+      968,
+      208,
+      98,
+      88,
+      683,
+      84,
+      306,
+      620,
+      568
+    ]
+  },
+  {
+    "click": 13704.799999952316,
+    "cleanup": 15850.200000047684,
+    "scripts": [
+      {
+        "t": 13809.799999952316,
+        "ms": 758.2000000476837,
+        "layout": 595.3,
+        "fn": "ViewTransitionCallback",
+        "source": "m"
+      }
+    ],
+    "stage": "idea",
+    "active": false,
+    "longTasksMs": [
+      758,
+      149,
+      169
+    ]
+  }
+]

@@ -1,0 +1,268 @@
+[
+  [
+    {
+      "stage": "idea",
+      "names": [],
+      "overflow": 0,
+      "pill": 487,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 487,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-wbf"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 582,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-wbf"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 671,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-wbf"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 677,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-wbf"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "names": [],
+      "overflow": 0,
+      "pill": 682,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "names": [],
+      "overflow": 0,
+      "pill": 680,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "expand",
+      "names": [],
+      "overflow": 0,
+      "pill": 0,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-stage-content ob-work-content"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "names": [],
+      "overflow": 0,
+      "pill": 0,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "collapse",
+      "names": [],
+      "overflow": 0,
+      "pill": 680,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-stage-content ob-work-content"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "names": [],
+      "overflow": 0,
+      "pill": 680,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "a": "back",
+      "names": [],
+      "overflow": 0,
+      "pill": 680,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-title"
+        ],
+        [
+          "ob-arrive",
+          "ts-popover__trigger ob-agent-pill"
+        ],
+        [
+          "ob-arrive",
+          "ob-chat-log"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "a": "back",
+      "names": [],
+      "overflow": 0,
+      "pill": 557,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-title"
+        ],
+        [
+          "ob-arrive",
+          "ts-popover__trigger ob-agent-pill"
+        ],
+        [
+          "ob-arrive",
+          "ob-chat-log"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "a": "back",
+      "names": [],
+      "overflow": 0,
+      "pill": 489,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-title"
+        ],
+        [
+          "ob-arrive",
+          "ts-popover__trigger ob-agent-pill"
+        ],
+        [
+          "ob-arrive",
+          "ob-chat-log"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "a": "back",
+      "names": [],
+      "overflow": 0,
+      "pill": 486,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-title"
+        ],
+        [
+          "ob-arrive",
+          "ts-popover__trigger ob-agent-pill"
+        ],
+        [
+          "ob-arrive",
+          "ob-chat-log"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "names": [],
+      "overflow": 0,
+      "pill": 485,
+      "pins": [],
+      "parts": [],
+      "native": false
+    }
+  ],
+  [
+    "motions",
+    [
+      null,
+      "forward",
+      "expand",
+      "collapse",
+      "back"
+    ],
+    null,
+    0
+  ]
+]

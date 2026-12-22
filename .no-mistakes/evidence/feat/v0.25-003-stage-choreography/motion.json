@@ -1,0 +1,25 @@
+[
+  {
+    "mode": "media",
+    "r": {
+      "calls": 0,
+      "fx": [
+        "ob-arrive-fade"
+      ],
+      "pill": 0
+    }
+  },
+  {
+    "mode": "attribute",
+    "r": {
+      "calls": 0,
+      "fx": [
+        "ob-arrive-fade"
+      ],
+      "pill": 0
+    }
+  },
+  {
+    "keyboard": "website"
+  }
+]

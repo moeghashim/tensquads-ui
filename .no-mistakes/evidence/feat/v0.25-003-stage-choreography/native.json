@@ -1,0 +1,160 @@
+[
+  {
+    "label": "Market",
+    "stage": "market",
+    "transition": "forward",
+    "names": [
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "Market"
+  },
+  {
+    "label": "View completed research",
+    "stage": "market",
+    "transition": "report",
+    "arrival": "report",
+    "names": [
+      "ob-work",
+      "ob-head",
+      "ob-stat-0",
+      "ob-stat-1",
+      "ob-stat-2",
+      "ob-stat-3",
+      "ob-map",
+      "ob-feed",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [
+      "ob-arrive ob-filter-bar",
+      "ob-arrive-pin ts-competitor-map__pin",
+      "ob-arrive ob-grid-2",
+      "ob-arrive ts-card ob-section-card",
+      "ob-arrive ob-gaps-head",
+      "ob-arrive ob-grid-3"
+    ],
+    "pins": [
+      326.40000000000003,
+      366.4,
+      406.40000000000003,
+      446.40000000000003,
+      486.40000000000003,
+      526.4
+    ],
+    "pill": [],
+    "focus": "Build website with these"
+  },
+  {
+    "label": "Website",
+    "stage": "website",
+    "transition": "forward",
+    "names": [
+      "ob-tools",
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "Website"
+  },
+  {
+    "label": "Menu",
+    "stage": "menu",
+    "transition": "forward",
+    "arrival": "forward",
+    "names": [
+      "ob-tools",
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [
+      "ob-arrive ob-kiosk"
+    ],
+    "pins": [],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "Menu"
+  },
+  {
+    "label": "Full page",
+    "stage": "menu",
+    "transition": "expand",
+    "names": [
+      "ob-surface"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [],
+    "focus": "Back to split"
+  },
+  {
+    "label": "Back to split",
+    "stage": "menu",
+    "transition": "collapse",
+    "names": [
+      "ob-top",
+      "ob-surface",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [],
+    "focus": "Full page\n↗"
+  },
+  {
+    "label": "Website",
+    "stage": "website",
+    "transition": "back",
+    "names": [
+      "ob-tools",
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "Website"
+  },
+  {
+    "label": "Idea",
+    "stage": "idea",
+    "transition": "back",
+    "names": [
+      "ob-work",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "Idea"
+  }
+]

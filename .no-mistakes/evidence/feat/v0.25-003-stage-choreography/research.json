@@ -1,0 +1,102 @@
+[
+  {
+    "mode": "automatic",
+    "res": {
+      "initial": 0,
+      "now": 1,
+      "stableHostProps": [
+        [
+          ".ob-topbar",
+          true
+        ],
+        [
+          ".ob-petra-bar",
+          true
+        ],
+        [
+          ".ob-petra-bar__panel",
+          true
+        ],
+        [
+          ".ob-petra-bar__row button",
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "motion": "report",
+    "names": [
+      "ob-work",
+      "ob-head",
+      "ob-stat-0",
+      "ob-stat-1",
+      "ob-stat-2",
+      "ob-stat-3",
+      "ob-map",
+      "ob-feed",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "stage": "market",
+    "delays": [
+      326.40000000000003,
+      366.4,
+      406.40000000000003,
+      446.40000000000003,
+      486.40000000000003,
+      526.4
+    ]
+  },
+  {
+    "motion": "report",
+    "names": [
+      "ob-work",
+      "ob-head",
+      "ob-stat-0",
+      "ob-stat-1",
+      "ob-stat-2",
+      "ob-stat-3",
+      "ob-map",
+      "ob-feed",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "stage": "market",
+    "delays": [
+      326.40000000000003,
+      366.4,
+      406.40000000000003,
+      446.40000000000003,
+      486.40000000000003,
+      526.4
+    ]
+  },
+  {
+    "mode": "build",
+    "res": {
+      "initial": 0,
+      "now": 1,
+      "stableHostProps": [
+        [
+          ".ob-topbar",
+          true
+        ],
+        [
+          ".ob-petra-bar",
+          true
+        ],
+        [
+          ".ob-petra-bar__panel",
+          true
+        ],
+        [
+          ".ob-petra-bar__row button",
+          true
+        ]
+      ]
+    }
+  }
+]

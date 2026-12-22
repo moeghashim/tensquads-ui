@@ -1,0 +1,52 @@
+[
+  {
+    "stage": "market",
+    "active": false,
+    "longTasksMs": [
+      53
+    ]
+  },
+  {
+    "stage": "website",
+    "active": false,
+    "longTasksMs": [
+      79
+    ]
+  },
+  {
+    "stage": "menu",
+    "active": false,
+    "longTasksMs": [
+      219,
+      76,
+      52
+    ]
+  },
+  {
+    "stage": "website",
+    "active": false,
+    "longTasksMs": [
+      145,
+      57,
+      96
+    ]
+  },
+  {
+    "stage": "market",
+    "active": true,
+    "longTasksMs": [
+      465,
+      123,
+      99,
+      76
+    ]
+  },
+  {
+    "stage": "idea",
+    "active": false,
+    "longTasksMs": [
+      382,
+      66
+    ]
+  }
+]

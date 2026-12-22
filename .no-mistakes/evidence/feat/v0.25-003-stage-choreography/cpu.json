@@ -1,0 +1,62 @@
+{
+  "load": "{ 3.98 5.55 8.21 }",
+  "slowdown": 4,
+  "profile": [
+    {
+      "label": "Market",
+      "kind": "forward",
+      "stage": "market",
+      "elapsed": 819,
+      "longTasksMs": []
+    },
+    {
+      "label": "Website",
+      "kind": "forward",
+      "stage": "website",
+      "elapsed": 956,
+      "longTasksMs": []
+    },
+    {
+      "label": "Menu",
+      "kind": "forward",
+      "stage": "menu",
+      "elapsed": 805,
+      "longTasksMs": []
+    },
+    {
+      "label": "Full page",
+      "kind": "expand",
+      "stage": "menu",
+      "elapsed": 673,
+      "longTasksMs": []
+    },
+    {
+      "label": "Back to split",
+      "kind": "collapse",
+      "stage": "menu",
+      "elapsed": 746,
+      "longTasksMs": []
+    },
+    {
+      "label": "Website",
+      "kind": "back",
+      "stage": "website",
+      "elapsed": 705,
+      "longTasksMs": []
+    },
+    {
+      "label": "Market",
+      "kind": "back",
+      "stage": "market",
+      "elapsed": 735,
+      "longTasksMs": []
+    },
+    {
+      "label": "Idea",
+      "kind": "back",
+      "stage": "idea",
+      "elapsed": 702,
+      "longTasksMs": []
+    }
+  ]
+}

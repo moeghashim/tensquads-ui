@@ -1,0 +1,424 @@
+[
+  {
+    "label": "live",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "idea",
+        "dir": "ltr",
+        "pill": 486.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe"
+      },
+      {
+        "stage": "market",
+        "motion": "forward",
+        "dir": "ltr",
+        "pill": 486.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "names": [
+          "ob-work",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-words",
+          "ob-rise"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "market",
+      "dir": "ltr",
+      "pill": 575.734375,
+      "overflow": 0,
+      "focus": "tensquads\nIdea\nMarket\nWe"
+    }
+  },
+  {
+    "label": "report",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "market",
+        "motion": "report",
+        "arrival": "report",
+        "dir": "ltr",
+        "pill": 575.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "css": [
+          [
+            "ob-arrive",
+            "ob-filter-bar",
+            160
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            326.40000000000003
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            366.4
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            406.40000000000003
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            446.40000000000003
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            486.40000000000003
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            526.4
+          ]
+        ]
+      },
+      {
+        "stage": "market",
+        "motion": "report",
+        "arrival": "report",
+        "dir": "ltr",
+        "pill": 575.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "names": [
+          "ob-work",
+          "ob-head",
+          "ob-stat-0",
+          "ob-stat-1",
+          "ob-stat-2",
+          "ob-stat-3",
+          "ob-map",
+          "ob-feed",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-arrive",
+          "ob-arrive-pin",
+          "ob-words"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "market",
+      "dir": "ltr",
+      "pill": 575.734375,
+      "overflow": 0,
+      "focus": "tensquads\nIdea\nMarket\nWe"
+    }
+  },
+  {
+    "label": "website",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "website",
+        "motion": "forward",
+        "dir": "ltr",
+        "pill": 575.734375,
+        "overflow": 0,
+        "focus": "Website",
+        "names": [
+          "ob-tools",
+          "ob-work",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-words",
+          "ob-wipe"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "website",
+      "dir": "ltr",
+      "pill": 679.734375,
+      "overflow": 0,
+      "focus": "Website"
+    }
+  },
+  {
+    "label": "Full page",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "website",
+        "motion": "expand",
+        "dir": "ltr",
+        "pill": 0,
+        "overflow": 0,
+        "focus": "Back to split",
+        "names": [
+          "ob-surface"
+        ],
+        "animations": [
+          "ob-leave"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "website",
+      "dir": "ltr",
+      "pill": 0,
+      "overflow": 0,
+      "focus": "Back to split"
+    }
+  },
+  {
+    "label": "Back to split",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "website",
+        "motion": "collapse",
+        "dir": "ltr",
+        "pill": 679.734375,
+        "overflow": 0,
+        "focus": "Full page\n↗",
+        "names": [
+          "ob-top",
+          "ob-surface",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-leave"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "website",
+      "dir": "ltr",
+      "pill": 679.734375,
+      "overflow": 0,
+      "focus": "Full page\n↗"
+    }
+  },
+  {
+    "label": "menu",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "menu",
+        "motion": "forward",
+        "arrival": "forward",
+        "dir": "ltr",
+        "pill": 679.734375,
+        "overflow": 0,
+        "focus": "Menu",
+        "css": [
+          [
+            "ob-arrive",
+            "ob-kiosk",
+            40
+          ]
+        ]
+      },
+      {
+        "stage": "menu",
+        "motion": "forward",
+        "arrival": "forward",
+        "dir": "ltr",
+        "pill": 679.734375,
+        "overflow": 0,
+        "focus": "Menu",
+        "names": [
+          "ob-tools",
+          "ob-work",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-arrive",
+          "ob-fade-work",
+          "ob-show",
+          "ob-leave",
+          "ob-words"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "menu",
+      "dir": "ltr",
+      "pill": 790.734375,
+      "overflow": 0,
+      "focus": "Menu"
+    }
+  },
+  {
+    "label": "idea",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "idea",
+        "motion": "back",
+        "dir": "ltr",
+        "pill": 790.734375,
+        "overflow": 0,
+        "focus": "Idea",
+        "names": [
+          "ob-work",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-pulse-soft",
+          "ob-wipe",
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-leave",
+          "ob-words"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "idea",
+      "dir": "ltr",
+      "pill": 486.734375,
+      "overflow": 0,
+      "focus": "Idea"
+    }
+  },
+  {
+    "label": "live",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "market",
+        "motion": "forward",
+        "dir": "ltr",
+        "pill": 486.734375,
+        "overflow": 0,
+        "focus": "tensquads\nIdea\nMarket\nWe",
+        "names": [
+          "ob-work",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "ob-enter-work",
+          "ob-leave-work",
+          "ob-words",
+          "ob-rise"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "market",
+      "dir": "ltr",
+      "pill": 575.734375,
+      "overflow": 0,
+      "focus": "tensquads\nIdea\nMarket\nWe"
+    }
+  },
+  {
+    "label": "report",
+    "mode": "native",
+    "events": [
+      {
+        "stage": "market",
+        "motion": "report",
+        "arrival": "report",
+        "dir": "ltr",
+        "pill": 575.734375,
+        "overflow": 0,
+        "focus": "Build website with these",
+        "css": [
+          [
+            "ob-arrive",
+            "ob-filter-bar",
+            160
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            326.40000000000003
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            366.4
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            406.40000000000003
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            446.40000000000003
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            486.40000000000003
+          ],
+          [
+            "ob-arrive-pin",
+            "ts-competitor-map__pin",
+            526.4
+          ]
+        ]
+      },
+      {
+        "stage": "market",
+        "motion": "report",
+        "arrival": "report",
+        "dir": "ltr",
+        "pill": 575.734375,
+        "overflow": 0,
+        "focus": "Build website with these",
+        "names": [
+          "ob-work",
+          "ob-head",
+          "ob-stat-0",
+          "ob-stat-1",
+          "ob-stat-2",
+          "ob-stat-3",
+          "ob-map",
+          "ob-feed",
+          "ob-bar",
+          "ob-composer",
+          "ob-rail"
+        ],
+        "animations": [
+          "translate",
+          "ob-arrive",
+          "ob-arrive-pin",
+          "ob-words"
+        ]
+      }
+    ],
+    "end": {
+      "stage": "market",
+      "dir": "ltr",
+      "pill": 575.734375,
+      "overflow": 0,
+      "focus": "Build website with these"
+    }
+  }
+]

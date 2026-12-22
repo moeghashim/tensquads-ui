@@ -1,0 +1,107 @@
+{
+  "events": [
+    [
+      "forward",
+      null,
+      "menu",
+      [
+        "ob-tools",
+        "ob-work",
+        "ob-bar",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "Place order"
+    ],
+    [
+      "forward",
+      null,
+      "launch",
+      [
+        "ob-work",
+        "ob-bar",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "tensquads\nIdea\nMarket\nWeb"
+    ],
+    [
+      null,
+      null,
+      "launch",
+      [],
+      "tensquads\nIdea\nMarket\nWeb"
+    ],
+    [
+      "forward",
+      null,
+      "launch",
+      [
+        "ob-work",
+        "ob-bar",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "Publish store with Petra"
+    ],
+    [
+      null,
+      null,
+      "launch",
+      [],
+      "tensquads\nIdea\nMarket\nWeb"
+    ],
+    [
+      "back",
+      null,
+      "launch",
+      [
+        "ob-work",
+        "ob-bar",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "Start over"
+    ],
+    [
+      "back",
+      null,
+      "idea",
+      [
+        "ob-work",
+        "ob-composer",
+        "ob-rail"
+      ],
+      "tensquads\nIdea\nMarket\nWeb"
+    ],
+    [
+      null,
+      null,
+      "idea",
+      [],
+      "tensquads\nIdea\nMarket\nWeb"
+    ]
+  ],
+  "animations": [],
+  "overflow": 0,
+  "pill": [],
+  "duplicates": [],
+  "clicks": [
+    [
+      "Place order",
+      null
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "Publish store with Petra",
+      null
+    ],
+    [
+      "Start over",
+      null
+    ]
+  ]
+}

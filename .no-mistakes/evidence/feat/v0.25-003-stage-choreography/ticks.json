@@ -1,0 +1,119 @@
+[
+  {
+    "label": "Market",
+    "stage": "market",
+    "transition": "forward",
+    "names": [
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "Market"
+  },
+  {
+    "label": "Market",
+    "start": 0,
+    "end": 1,
+    "stable": [
+      [
+        "ob-topbar",
+        true
+      ],
+      [
+        "ob-petra-bar",
+        true
+      ],
+      [
+        "ob-chat-log",
+        true
+      ],
+      [
+        "ts-popover__trigger ob-agent-pill",
+        true
+      ]
+    ]
+  },
+  {
+    "label": null,
+    "stage": "market",
+    "transition": "report",
+    "arrival": "report",
+    "names": [
+      "ob-work",
+      "ob-head",
+      "ob-stat-0",
+      "ob-stat-1",
+      "ob-stat-2",
+      "ob-stat-3",
+      "ob-map",
+      "ob-feed",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [
+      "ob-arrive ob-filter-bar",
+      "ob-arrive-pin ts-competitor-map__pin",
+      "ob-arrive ob-grid-2",
+      "ob-arrive ts-card ob-section-card",
+      "ob-arrive ob-gaps-head",
+      "ob-arrive ob-grid-3"
+    ],
+    "pins": [
+      326.40000000000003,
+      366.4,
+      406.40000000000003,
+      446.40000000000003,
+      486.40000000000003,
+      526.4
+    ],
+    "pill": [],
+    "focus": ""
+  },
+  {
+    "label": "Website",
+    "stage": "website",
+    "transition": "forward",
+    "names": [
+      "ob-tools",
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "animations": [],
+    "pins": [],
+    "pill": [],
+    "focus": "Website"
+  },
+  {
+    "label": "Website",
+    "start": 0,
+    "end": 1,
+    "stable": [
+      [
+        "ob-topbar",
+        true
+      ],
+      [
+        "ob-petra-bar",
+        true
+      ],
+      [
+        "ob-chat-log",
+        true
+      ],
+      [
+        "ts-popover__trigger ob-agent-pill",
+        true
+      ]
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "motion": "forward",
+    "names": [
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "stage": "launch"
+  },
+  "cancelled, receipt still open",
+  {
+    "motion": "back",
+    "names": [
+      "ob-tools",
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "stage": "menu"
+  },
+  {
+    "motion": "forward",
+    "names": [
+      "ob-work",
+      "ob-bar",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "stage": "launch"
+  },
+  "Launch\nYour store is live\n\nRio published your demo store. Start over to try another path.\n\nStart over",
+  {
+    "motion": "back",
+    "names": [
+      "ob-work",
+      "ob-composer",
+      "ob-rail"
+    ],
+    "stage": "idea"
+  }
+]

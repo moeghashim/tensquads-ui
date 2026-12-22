@@ -1,0 +1,295 @@
+[
+  {
+    "mode": "missing"
+  },
+  {
+    "label": "Market",
+    "stage": "market",
+    "arrival": "forward",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-stat-grid ob-research-stats",
+      "ob-arrive ob-grid-2",
+      "ob-arrive ob-grid-3"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Market"
+  },
+  {
+    "label": "View completed research",
+    "stage": "market",
+    "arrival": "report-fallback",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-stat-grid ob-research-stats",
+      "ob-arrive ob-filter-bar",
+      "ob-arrive ob-grid-2",
+      "ob-arrive-pin ts-competitor-map__pin"
+    ],
+    "pins": [
+      326.40000000000003,
+      366.4,
+      406.40000000000003,
+      446.40000000000003,
+      486.40000000000003,
+      526.4
+    ],
+    "pill": [],
+    "focus": "Build website with these"
+  },
+  {
+    "label": "Website",
+    "stage": "website",
+    "arrival": "forward",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-wbf"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Website"
+  },
+  {
+    "label": "Full page",
+    "stage": "website",
+    "arrival": "expand",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-stage-content ob-work-content"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Back to split"
+  },
+  {
+    "label": "Back to split",
+    "stage": "website",
+    "arrival": "collapse",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-stage-content ob-work-content"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Full page\n↗"
+  },
+  {
+    "label": "Idea",
+    "stage": "idea",
+    "arrival": "back",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-title",
+      "ob-arrive ts-popover__trigger ob-agent-pill",
+      "ob-arrive ob-chat-log"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Idea"
+  },
+  {
+    "mode": "throw"
+  },
+  {
+    "label": "Market",
+    "stage": "market",
+    "arrival": "forward",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-stat-grid ob-research-stats",
+      "ob-arrive ob-grid-2",
+      "ob-arrive ob-grid-3"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Market"
+  },
+  {
+    "label": "View completed research",
+    "stage": "market",
+    "arrival": "report-fallback",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-stat-grid ob-research-stats",
+      "ob-arrive ob-filter-bar",
+      "ob-arrive ob-grid-2",
+      "ob-arrive-pin ts-competitor-map__pin"
+    ],
+    "pins": [
+      326.40000000000003,
+      366.4,
+      406.40000000000003,
+      446.40000000000003,
+      486.40000000000003,
+      526.4
+    ],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "Build website with these"
+  },
+  {
+    "label": "Website",
+    "stage": "website",
+    "arrival": "forward",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-wbf"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Website"
+  },
+  {
+    "label": "Full page",
+    "stage": "website",
+    "arrival": "expand",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-stage-content ob-work-content"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Back to split"
+  },
+  {
+    "label": "Back to split",
+    "stage": "website",
+    "arrival": "collapse",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-stage-content ob-work-content"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Full page\n↗"
+  },
+  {
+    "label": "Idea",
+    "stage": "idea",
+    "arrival": "back",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-title",
+      "ob-arrive ts-popover__trigger ob-agent-pill",
+      "ob-arrive ob-chat-log"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Idea"
+  },
+  {
+    "mode": "capture"
+  },
+  {
+    "label": "Market",
+    "stage": "market",
+    "arrival": "forward",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-stat-grid ob-research-stats",
+      "ob-arrive ob-grid-2",
+      "ob-arrive ob-grid-3"
+    ],
+    "pins": [],
+    "pill": [
+      "translate",
+      "width"
+    ],
+    "focus": "Market"
+  },
+  {
+    "label": "View completed research",
+    "stage": "market",
+    "arrival": "report-fallback",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-stat-grid ob-research-stats",
+      "ob-arrive ob-filter-bar",
+      "ob-arrive ob-grid-2",
+      "ob-arrive-pin ts-competitor-map__pin",
+      "ob-arrive ts-card ob-section-card",
+      "ob-arrive ob-gaps-head",
+      "ob-arrive ob-grid-3"
+    ],
+    "pins": [
+      326.40000000000003,
+      366.4,
+      406.40000000000003,
+      446.40000000000003,
+      486.40000000000003,
+      526.4
+    ],
+    "pill": [],
+    "focus": "Build website with these"
+  },
+  {
+    "label": "Website",
+    "stage": "website",
+    "arrival": "forward",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-head",
+      "ob-arrive ts-wbf"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Website"
+  },
+  {
+    "label": "Full page",
+    "stage": "website",
+    "arrival": "expand",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-stage-content ob-work-content"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Back to split"
+  },
+  {
+    "label": "Back to split",
+    "stage": "website",
+    "arrival": "collapse",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-stage-content ob-work-content"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Full page\n↗"
+  },
+  {
+    "label": "Idea",
+    "stage": "idea",
+    "arrival": "back",
+    "names": [],
+    "animations": [
+      "ob-arrive ob-page-title",
+      "ob-arrive ts-popover__trigger ob-agent-pill",
+      "ob-arrive ob-chat-log"
+    ],
+    "pins": [],
+    "pill": [],
+    "focus": "Idea"
+  },
+  [
+    "AbortError",
+    "AbortError",
+    "AbortError",
+    "AbortError",
+    "AbortError",
+    "AbortError"
+  ]
+]

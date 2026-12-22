@@ -1,0 +1,401 @@
+[
+  [
+    {
+      "stage": "idea",
+      "names": [],
+      "overflow": 0,
+      "pill": 487,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "market",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 487,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-stat-grid ob-research-stats"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-2"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-3"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "market",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 543,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-stat-grid ob-research-stats"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-2"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-3"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "market",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 577,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-stat-grid ob-research-stats"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-2"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-3"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "market",
+      "names": [],
+      "overflow": 0,
+      "pill": 576,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "market",
+      "a": "report-fallback",
+      "names": [],
+      "overflow": 0,
+      "pill": 576,
+      "pins": [
+        326,
+        366,
+        406,
+        446,
+        486,
+        526
+      ],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-stat-grid ob-research-stats"
+        ],
+        [
+          "ob-arrive",
+          "ob-filter-bar"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-2"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-2"
+        ],
+        [
+          "ob-arrive",
+          "ts-card ob-section-card"
+        ],
+        [
+          "ob-arrive",
+          "ts-card ob-section-card"
+        ],
+        [
+          "ob-arrive",
+          "ob-gaps-head"
+        ],
+        [
+          "ob-arrive",
+          "ob-grid-3"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "market",
+      "names": [],
+      "overflow": 0,
+      "pill": 576,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 576,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-wbf"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 663,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-wbf"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "forward",
+      "names": [],
+      "overflow": 0,
+      "pill": 682,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-head"
+        ],
+        [
+          "ob-arrive",
+          "ts-wbf"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "names": [],
+      "overflow": 0,
+      "pill": 680,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "expand",
+      "names": [],
+      "overflow": 0,
+      "pill": 0,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-stage-content ob-work-content"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "names": [],
+      "overflow": 0,
+      "pill": 0,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "a": "collapse",
+      "names": [],
+      "overflow": 0,
+      "pill": 680,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-stage-content ob-work-content"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "website",
+      "names": [],
+      "overflow": 0,
+      "pill": 680,
+      "pins": [],
+      "parts": [],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "a": "back",
+      "names": [],
+      "overflow": 0,
+      "pill": 680,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-title"
+        ],
+        [
+          "ob-arrive",
+          "ts-popover__trigger ob-agent-pill"
+        ],
+        [
+          "ob-arrive",
+          "ob-chat-log"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "a": "back",
+      "names": [],
+      "overflow": 0,
+      "pill": 535,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-title"
+        ],
+        [
+          "ob-arrive",
+          "ts-popover__trigger ob-agent-pill"
+        ],
+        [
+          "ob-arrive",
+          "ob-chat-log"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "a": "back",
+      "names": [],
+      "overflow": 0,
+      "pill": 486,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-title"
+        ],
+        [
+          "ob-arrive",
+          "ts-popover__trigger ob-agent-pill"
+        ],
+        [
+          "ob-arrive",
+          "ob-chat-log"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "a": "back",
+      "names": [],
+      "overflow": 0,
+      "pill": 484,
+      "pins": [],
+      "parts": [
+        [
+          "ob-arrive",
+          "ob-page-title"
+        ],
+        [
+          "ob-arrive",
+          "ts-popover__trigger ob-agent-pill"
+        ],
+        [
+          "ob-arrive",
+          "ob-chat-log"
+        ]
+      ],
+      "native": false
+    },
+    {
+      "stage": "idea",
+      "names": [],
+      "overflow": 0,
+      "pill": 485,
+      "pins": [],
+      "parts": [],
+      "native": false
+    }
+  ],
+  [
+    "motions",
+    [
+      null,
+      "forward",
+      "report-fallback",
+      "expand",
+      "collapse",
+      "back"
+    ],
+    [
+      326,
+      366,
+      406,
+      446,
+      486,
+      526
+    ],
+    0
+  ]
+]
