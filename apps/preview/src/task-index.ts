@@ -144,6 +144,10 @@ const components = {
 	CommandPalette: phrases("search commands", "open quick actions", "البحث عن الأوامر", "فتح الإجراءات السريعة"),
 	PageHeader: phrases("title a page", "add page actions", "تسمية صفحة", "إضافة إجراءات الصفحة"),
 	Pagination: phrases("go to next page", "browse results", "الانتقال إلى الصفحة التالية", "تصفح النتائج"),
+	AccessBar: {
+		en: ["view as owner", "show who is signed in as another user"],
+		ar: ["استعرض كمالك", "إظهار من يستخدم حساب غيره", "عرض كمالك"],
+	},
 	Sidebar: phrases("navigate the app", "switch sections", "التنقل في التطبيق", "تبديل الأقسام"),
 	Tabs: phrases("organize panels", "switch tabs", "تنظيم اللوحات", "تبديل علامات التبويب"),
 	ThemeToggle: phrases("enable dark mode", "switch theme", "تفعيل الوضع الداكن", "تبديل السمة"),
@@ -158,6 +162,7 @@ const components = {
 } satisfies Record<ComponentName, Phrases>;
 
 const templates = {
+	"super-admin": phrases("watch every store", "view a store as its owner", "متابعة كل المتاجر", "استعراض متجر كمالك"),
 	"owner-home": phrases("decide as an owner", "see today at a glance", "اتخاذ قرار المالك", "نظرة على يومك"),
 	"team-board": phrases("follow a team thread", "track live work", "متابعة نقاش الفريق", "تتبع العمل المباشر"),
 	"app-shell": phrases("build app navigation", "set up a workspace", "بناء تنقل التطبيق", "إعداد مساحة عمل"),

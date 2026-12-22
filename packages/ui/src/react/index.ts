@@ -1,4 +1,6 @@
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
+export type { AccessBarMode, AccessBarProps } from "./AccessBar/AccessBar.js";
+export { AccessBar } from "./AccessBar/AccessBar.js";
 export type {
 	AccordionHeaderProps,
 	AccordionItemProps,
@@ -296,7 +298,7 @@ export type { CopyFieldProps } from "./CopyField/CopyField.js";
 export { CopyField } from "./CopyField/CopyField.js";
 export type { CurrencyInputProps } from "./CurrencyInput/CurrencyInput.js";
 export { CurrencyInput } from "./CurrencyInput/CurrencyInput.js";
-export type { DataTableColumn, DataTableProps, DataTableRow } from "./DataTable/DataTable.js";
+export type { DataTableColumn, DataTableProps, DataTableRow, DataTableSort } from "./DataTable/DataTable.js";
 export { DataTable, EntityCell, PersonCell, StackCell, StatusCell } from "./DataTable/DataTable.js";
 export type { DateRange, DateRangePickerProps, DateRangePreset } from "./DateRangePicker/DateRangePicker.js";
 export { DateRangePicker } from "./DateRangePicker/DateRangePicker.js";

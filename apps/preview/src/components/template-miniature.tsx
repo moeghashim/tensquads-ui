@@ -43,6 +43,36 @@ export function TemplateMiniature({ id, locale }: { id: TemplateName; locale: Lo
 				</div>
 			);
 
+		case "super-admin":
+			return (
+				<div className="mini-dash" aria-hidden="true">
+					<div className="mini-dash__stats">
+						<div className="mini-stat">
+							<b>{ar ? "١٬٢٩٤ $" : "$1,294"}</b>
+							<i className="is-pos" />
+						</div>
+						<div className="mini-stat">
+							<b>{formatTemplateNumber(47, locale)}</b>
+							<i />
+						</div>
+						<div className="mini-stat">
+							<b>{ar ? "٢٣ من ٢٤" : "23 of 24"}</b>
+							<i />
+						</div>
+					</div>
+					<div className="mini-tbl">
+						{["is-warn", "is-warn", "is-ok", "is-ok"].map((tone, index) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: fixed decorative rows
+							<div className="mini-tbl__row" key={index}>
+								<span className="is-strong" />
+								<i className={`mini-b ${tone}`} />
+								<span className="is-num" />
+							</div>
+						))}
+					</div>
+				</div>
+			);
+
 		case "owner-home":
 			return (
 				<div className="mini-dash" aria-hidden="true">

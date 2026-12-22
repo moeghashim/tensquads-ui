@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { addEveryTemplate } from "./add-templates.mjs";
+import { checkPackageContent } from "./package-content.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const fixture = await mkdtemp(join(tmpdir(), "tensquads-ui-pack-"));
@@ -252,6 +253,17 @@ export const count = () => Object.keys(createTensquadsLibrary("en").components).
 	console.log(`Tree shaking proof passed (${expected} OpenUI components, none in a simple screen).`);
 }
 
+// pnpm installs the same file, with no build and no build approval.
+async function provePnpm() {
+	const app = join(fixture, "pnpm-app");
+	await mkdir(app, { recursive: true });
+	await writeFile(join(app, "package.json"), '{ "private": true }\n');
+	execFileSync("pnpm", ["add", tarball, "react@19.2.3", "react-dom@19.2.3"], { cwd: app, stdio: "inherit" });
+	const list = execFileSync(join(app, "node_modules/.bin/tensquads-ui"), ["list"], { cwd: app, encoding: "utf8" });
+	if (!list.includes("owner-home")) throw new Error("The pnpm install of the packed file lists no templates.");
+	await stat(join(app, "node_modules/@tensquads/ui/packages/ui/dist/react/index.js"));
+}
+
 // A Vite app that holds every template, added and wired with what the command prints.
 async function proveTemplates() {
 	const app = join(fixture, "vite-app");
@@ -335,11 +347,10 @@ try {
 		encoding: "utf8",
 	});
 	const [{ filename, files }] = JSON.parse(output);
-	const testFilePattern = /(?:^|\/)(?:__tests__|tests?)(?:\/|$)|(?:\.test|\.spec|test-setup)\.[cm]?[jt]sx?$/i;
-	const testFiles = files.map(({ path }) => path).filter((path) => testFilePattern.test(path));
-	if (testFiles.length > 0) {
-		throw new Error(`Package tarball includes test files: ${testFiles.join(", ")}`);
-	}
+	await checkPackageContent(
+		root,
+		files.map(({ path }) => path),
+	);
 	tarball = join(fixture, filename);
 	await readFile(tarball);
 	execFileSync("npm", ["init", "-y"], { cwd: fixture, stdio: "ignore" });
@@ -457,6 +468,7 @@ try {
 	await proveBundlers(fixture);
 	await proveTreeShaking(fixture);
 	await proveTemplates();
+	await provePnpm();
 } finally {
 	await rm(fixture, { recursive: true, force: true });
 }

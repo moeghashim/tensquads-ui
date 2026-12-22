@@ -27,10 +27,10 @@ Use `PageHeader(title, subtitle?, meta?, actions?, headingLevel?)`. The OpenUI d
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `title` | `string` | Yes | — | Page title. It also sets the native `title` attribute type, so only text type-checks. |
+| `title` | `ReactNode` | Yes | — | Content of the page heading. |
 | `subtitle` | `ReactNode` | No | — | One line under the title. |
 | `actions` | `ReactNode` | No | — | Controls at the inline end. |
 | `meta` | `ReactNode` | No | — | Metadata row under the header. |
 | `headingLevel` | `1 \| 2` | No | `1` | Use `2` inside a nested preview or section. |
 
-Native `header` props are also forwarded.
+All other native `header` props are forwarded.

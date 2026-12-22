@@ -431,7 +431,7 @@
     },
     {
       "id": "v0.26-agents-and-delight",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-add-a-screen",
@@ -447,6 +447,19 @@
         "012-settled-pages",
         "013-last-gaps",
         "014-always-loads"
+      ]
+    },
+    {
+      "id": "v0.27-super-admin",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-library-pieces",
+        "003-template",
+        "004-gallery-page",
+        "005-accept",
+        "006-clean-ups",
+        "007-fast-install"
       ]
     }
   ]

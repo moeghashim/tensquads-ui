@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import pkg from "../package.json" with { type: "json" };
-import { pinnedCommand } from "./helpers/install-command";
+import { releaseCommand } from "./helpers/install-command";
 import { expectAccessible, openPreview, type PreviewState } from "./helpers/preview";
 
 const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
@@ -97,9 +97,7 @@ test("getting started code blocks copy their content", async ({ page }) => {
 	const codeBlock = page.locator("section[aria-labelledby=install-heading] .get-started-code");
 	await codeBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(codeBlock.getByRole("status")).toHaveText("Copied");
-	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toContain(
-		"github:moeghashim/tensquads-ui#",
-	);
+	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toContain(releaseCommand);
 	const workerBlock = page.locator(".get-started-code").filter({ hasText: "createAnthropicProvider(apiKey" });
 	await workerBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(workerBlock.getByRole("status")).toHaveText("Copied");
@@ -134,21 +132,21 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 	});
 }
 
-test("both setup paths show the build pin and matching agent instructions", async ({ page }) => {
+test("both setup paths show the release address and matching agent instructions", async ({ page }) => {
 	await openPreview(page, enLight, "/get-started");
 	const app = page.getByRole("radio", { name: "New app" });
 	await expect(app).toBeChecked();
 	const project = page.locator("[aria-labelledby=project-heading]");
 	await expect(project).toContainText("npm create vite");
 	const install = page.locator("[aria-labelledby=install-heading]");
-	await expect(install.locator("code")).toHaveText(pinnedCommand);
+	await expect(install.locator("code")).toHaveText(releaseCommand);
 	const details = page.locator(".setup-agent");
 	const instructions = details.locator("code");
 	await expect(instructions).toBeHidden();
 	await details.locator("summary").press("Enter");
 	await expect(instructions).toBeVisible();
 	await expect(instructions).toContainText("npm create vite");
-	await expect(instructions).toContainText(pinnedCommand);
+	await expect(instructions).toContainText(releaseCommand);
 	for (const requirement of ["React and React DOM 19.2 or newer", "Next.js 16 or newer"]) {
 		await expect(project).toContainText(requirement);
 		await expect(instructions).toContainText(requirement);
@@ -199,5 +197,5 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	await proof.press("Enter");
 	await expect(page.locator(".setup-proof").getByRole("status")).toHaveText("Button activated");
 	const twin = await page.request.get("/get-started.md");
-	expect(await twin.text()).toContain(pinnedCommand);
+	expect(await twin.text()).toContain(releaseCommand);
 });

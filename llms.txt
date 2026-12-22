@@ -7,7 +7,7 @@
 React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
-npm install github:moeghashim/tensquads-ui#<commit-sha>
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
 ```
 
 ## Styles
@@ -221,6 +221,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 
 ### App shell
 
+- AccessBar: Show whose account is open, the mode and the time left.
 - Accordion: Expand and collapse sections from their headings.
 - Breadcrumbs: Show the current page inside its hierarchy.
 - CommandPalette: Find and run commands by keyboard.
@@ -252,6 +253,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 - [Onboarding demo](https://tensquads-ui-preview.moe-678.workers.dev/templates/onboarding.md): Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a menu with tap and simulated voice ordering in English and Arabic.
 - [Products](https://tensquads-ui-preview.moe-678.workers.dev/templates/products.md): Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.
 - [Settings](https://tensquads-ui-preview.moe-678.workers.dev/templates/settings.md): Show existing workspace rules, an edit form and operating limits.
+- [Super admin](https://tensquads-ui-preview.moe-678.workers.dev/templates/super-admin.md): The admin of a platform: every store, what it costs and what needs you.
 - [Team board](https://tensquads-ui-preview.moe-678.workers.dev/templates/team-board.md): People and squadmates in one live thread, with presence in the header, inline `AgentRun` cards, an `@mention` composer and a live work pane showing `RunWaterfall` jobs and run timelines.
 - [Workflow builder](https://tensquads-ui-preview.moe-678.workers.dev/nodes.md): Interactive workflow canvas with floating palette, step inspector, how-to guide, minimap, command palette, undo history, and phone step list.
 - [Workflows](https://tensquads-ui-preview.moe-678.workers.dev/workflows.md): Card grid of workflows with fitted graph thumbnails, status badges, and localized 7-day metrics.

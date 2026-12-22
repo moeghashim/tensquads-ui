@@ -15,10 +15,32 @@ const templates = [
 	["settings", "Settings.tsx", "Rules", "القواعد"],
 	["chat", "ChatPage.tsx", "Petra", "بترا"],
 	["team-board", "TeamBoard.tsx", "Team board", "لوحة الفريق"],
+	["super-admin", "SuperAdmin.tsx", "Stores", "المتاجر"],
 	["onboarding", "OnboardingDemo.tsx", "Getting to know your idea", "التعرّف على فكرة مشروعك"],
 ] as const;
 
 const templateDocs = {
+	"super-admin": {
+		en: "Super admin",
+		ar: "الإشراف العام",
+		components: [
+			"Sidebar",
+			"PageHeader",
+			"StatTile",
+			"Card",
+			"Bars",
+			"AlertBanner",
+			"BarChart",
+			"DataTable",
+			"SegmentedControl",
+			"Input",
+			"Badge",
+			"Button",
+			"AccessBar",
+			"Dialog",
+			"ApprovalCard",
+		],
+	},
 	"owner-home": {
 		en: "Owner home",
 		ar: "الصفحة الرئيسية للمالك",
@@ -250,7 +272,7 @@ test("dashboard copy instructions support keyboard scrolling", async ({ page }) 
 	await expect.poll(() => code.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
 });
 
-test("templates index renders featured card and 3x2 grid", async ({ page }) => {
+test("templates index renders featured card and three-column grid", async ({ page }) => {
 	test.skip(!isRoutePrefixSelected("/templates"), "No /templates route in E2E_ROUTES");
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates");
@@ -264,7 +286,7 @@ test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 	await expect(featured).toHaveAttribute("href", /^\/templates\/team-board(?:\?|$)/);
 
 	const cards = main.locator(".tpl-grid .tpl-card");
-	await expect(cards).toHaveCount(9);
+	await expect(cards).toHaveCount(10);
 	await expect
 		.poll(() =>
 			cards.evaluateAll((items) => items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort()),
@@ -279,6 +301,7 @@ test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 			"/templates/owner-home",
 			"/templates/products",
 			"/templates/settings",
+			"/templates/super-admin",
 		]);
 
 	const boxes = await cards.evaluateAll((elements) =>
@@ -293,7 +316,7 @@ test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 		}),
 	);
 	expect(new Set(boxes.map((box) => box.x)).size).toBe(3);
-	expect(new Set(boxes.map((box) => box.y)).size).toBe(3);
+	expect(new Set(boxes.map((box) => box.y)).size).toBe(4);
 	const firstWidth = boxes[0]?.width ?? 0;
 	const firstHeight = boxes[0]?.height ?? 0;
 	expect(firstWidth).toBeGreaterThan(200);
@@ -313,10 +336,10 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	const sidebar = page.locator(".sl-sidebar");
 	const allLink = sidebar.getByRole("link", { name: /^All templates/ });
 	await expect(allLink).toHaveAttribute("aria-current", "page");
-	await expect(allLink).toContainText("10");
+	await expect(allLink).toContainText("11");
 
 	for (const [groupId, label, members] of [
-		["workspace", "Workspace", ["app-shell", "owner-home", "settings"]],
+		["workspace", "Workspace", ["app-shell", "owner-home", "settings", "super-admin"]],
 		["data", "Data", ["dashboard", "list", "list-detail", "products"]],
 		["conversation", "Conversation", ["team-board", "chat", "onboarding"]],
 	] as const) {
@@ -346,7 +369,7 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	await expect(allLink).toHaveAttribute("aria-current", "page");
 	expect(new URL(page.url()).searchParams.has("group")).toBe(false);
 	await expect(page.locator(".tpl-featured")).toBeVisible();
-	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(9);
+	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(10);
 });
 
 for (const [name, file, english] of templates) {
@@ -691,7 +714,7 @@ test("templates are discoverable from the site navigation and the agent index", 
 	const index = page.getByRole("main");
 	await expect(index.getByRole("heading", { name: "Templates" })).toBeVisible();
 	await expect(index.locator(".tpl-featured")).toBeVisible();
-	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(9);
+	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(10);
 	await index.getByRole("link", { name: /Dashboard/ }).click();
 	await expect(page.locator(".doc-head h1")).toHaveText("Dashboard");
 	await expect(

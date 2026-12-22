@@ -13,6 +13,7 @@ export default defineConfig({
 		],
 	},
 	test: {
+		setupFiles: [`${uiSource}test-setup.ts`],
 		include: ["src/**/*.test.{ts,tsx}", "../../templates/onboarding/**/*.test.{ts,tsx}"],
 	},
 });

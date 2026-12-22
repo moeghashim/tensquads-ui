@@ -31,6 +31,7 @@ The library ships these components today. Each row links to its reference and it
 
 | Component | What it is | Live |
 |---|---|---|
+| [AccessBar](packages/ui/src/react/AccessBar/AccessBar.md) | It is a bar for a person who uses another person's account. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AccessBar) |
 | [Accordion](packages/ui/src/react/Accordion/Accordion.md) | Expandable rows with hairline borders and rotating chevrons for policies or answers. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Accordion) |
 | [ActivityFeed](packages/ui/src/react/ActivityFeed/ActivityFeed.md) | A host-driven live activity feed of queued, running, and done steps with rolling counts, state labels, and an optional squadmate. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ActivityFeed) |
 | [AgentRun](packages/ui/src/react/AgentRun/AgentRun.md) | A live run card showing a squadmate's steps, elapsed time, state, and optional action. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AgentRun) |
@@ -147,7 +148,7 @@ The footer's Credits link opens the home page's Credits section in the selected 
 
 Coding agents can start at [start.md](https://tensquads-ui-preview.moe-678.workers.dev/start.md). The same page is available at `/AGENTS.md`, `/agents.md` and `/skill.md`. The short index in the [repository](llms.txt) and on the [site](https://tensquads-ui-preview.moe-678.workers.dev/llms.txt) opens with this page and lists each component on one line. Use `/components.json` for the component catalog, props and OpenUI signatures. The sitemap at `/sitemap.xml` lists the HTML pages. [llms-full.txt](https://tensquads-ui-preview.moe-678.workers.dev/llms-full.txt) contains the full text of the site pages.
 
-Send `Accept: text/markdown` or `Accept: text/plain` to a page URL to get Markdown without adding `.md`. If the page is missing, the site returns a plain-text 404 that lists the closest page paths. Unknown `.md` paths get the same response. For pinned APIs, read the component docs in the installed commit. The Get started twin covers the README's consumer setup (install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens); the README also covers custom providers, detailed component contracts, and repository development.
+Send `Accept: text/markdown` or `Accept: text/plain` to a page URL to get Markdown without adding `.md`. If the page is missing, the site returns a plain-text 404 that lists the closest page paths. Unknown `.md` paths get the same response. For the API of your installed version, run `npx tensquads-ui docs <Name>` in your app. The Get started twin covers the README's consumer setup (install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens); the README also covers custom providers, detailed component contracts, and repository development.
 
 Every site page has a Markdown twin at its path plus `.md`, served as `text/markdown; charset=utf-8`. The home page uses `/index.md`. Use the footer's View as Markdown link where available, or the HTML discovery link (`rel="alternate"`, `type="text/markdown"`). The builder has no site footer. These discovery links preserve the selected language through `?locale=ar` where translated copy is available. For example, `/foundations/colour.md?locale=ar` has Arabic headings. The preview build generates these documents from the same sources as the HTML pages and fails if a route has no Markdown twin. Generated foundation tables include both light and dark values where the tokens differ by theme.
 
@@ -202,23 +203,30 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 
 ## Install
 
-Copy the install command from Home or Get started to use the preview build’s Git commit. If the build cannot read its revision, replace `<commit-sha>` with the full SHA of a commit on `main` before running the command. If clipboard access fails on Home, select and copy the command manually.
+Install the released package. The file is already built, so the install builds nothing:
+
+```sh
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+```
+
+With pnpm:
+
+```sh
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+```
+
+The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
+
+### Install from the Git address
+
+Use this second way for a commit that has no release. Replace `<commit-sha>` with the full SHA of a commit on `main`:
 
 ```sh
 npm install github:moeghashim/tensquads-ui#<commit-sha>
-```
-
-The root package builds `packages/ui/dist` during installation. See [Requirements](#requirements) for supported peer versions.
-
-With pnpm 10, install the pinned commit:
-
-```sh
 pnpm add github:moeghashim/tensquads-ui#<commit-sha>
 ```
 
-If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add the entry that the error suggests (for example, `@tensquads/ui`) to `onlyBuiltDependencies` in your app’s `pnpm-workspace.yaml`. Then retry the install.
-
-The npm 11 warning about unreviewed install scripts and `allowScripts` is expected. The warning itself is informational.
+The root package then builds `packages/ui/dist` during installation, which takes much longer. If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add the entry that the error suggests (for example, `@tensquads/ui`) to `onlyBuiltDependencies` in your app’s `pnpm-workspace.yaml`. Then retry the install. The npm 11 warning about unreviewed install scripts and `allowScripts` is informational.
 
 ## Styles, locale, and theme
 
@@ -260,13 +268,7 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
 
 Check the [consumer requirements](#requirements) before setting up an App Router project.
 
-1. **Install from a pinned commit:**
-
-   ```sh
-   npm install github:moeghashim/tensquads-ui#<commit-sha>
-   ```
-
-   Or with pnpm 10: `pnpm add github:moeghashim/tensquads-ui#<commit-sha>` (see [Install](#install) for `onlyBuiltDependencies`).
+1. **[Install the released package](#install)** with npm or pnpm.
 
 2. **Import styles in `app/globals.css` in this exact order:**
 
@@ -311,7 +313,7 @@ Check the [consumer requirements](#requirements) before setting up an App Router
    Use `lang="ar" dir="rtl"` for Arabic. `themeInitScript` sets `data-theme` from the stored choice or the system preference. For a fixed theme, set `data-theme="light"` or `data-theme="dark"` on `<html>` and omit `themeInitScript` and `ThemeToggle`.
 
 5. **Client vs. server-safe imports:**
-   - Every built module in `@tensquads/ui/react`, `@tensquads/ui/squadmates`, and `@tensquads/ui/openui` that uses React state, effects, refs, context, browser APIs, or UI SDK client parts starts with `"use client"`. Server Components can import and render those components directly, as long as every prop passed from the server is serializable. Define event handlers and function-valued props such as `render` in a `"use client"` wrapper.
+   - `@tensquads/ui/react`, `@tensquads/ui/squadmates`, and `@tensquads/ui/openui` have `"use client"` boundaries for Server Components. They are in `dist/react-server/`, which only the `react-server` export condition resolves. Next.js selects that condition automatically for Server Components. The default ESM imports omit the directive, so Vite builds avoid warnings about it. Server Components can import and render the components directly, as long as every prop passed from the server is serializable. Define event handlers and function-valued props such as `render` in a `"use client"` wrapper.
    - Server-safe exports (no `"use client"`): `themeInitScript`, `squadmateCharacterName`, `squadmateStateLabel`, `squadmateAccessibleName`, and workflow geometry helpers (`tidyLayout`, `nodeHeight`, `graphBounds`, `edgePath`, `portPosition`, `DEFAULT_NODE_WIDTH`, `NODE_METRICS`) from `@tensquads/ui/react`; `SQUADMATES`, `AGENT_LOOP_STATES`, `characterName`, and `shownRoleTag` from `@tensquads/ui/squadmates`; `@tensquads/ui/tokens`, `@tensquads/ui/schemas`, `@tensquads/ui/icons`, `@tensquads/ui/openui/server`, and `@tensquads/ui/openui/server/anthropic`.
    - Call helpers exported from client modules (such as `createInitialProducts` and `createTeamBoardSampleData`) inside client code.
 
@@ -580,7 +582,7 @@ Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/
 pnpm add -E @ui-sdk/react@0.1.0-beta.26
 ```
 
-After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` (or the pinned commit's `package.json`) and match that exact version.
+After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` and match that exact version.
 
 Create the bridge once in a client-only module (start with `"use client"` in Next.js or import it only from client code), and register WebMCP tools with `allow: (step) => !step.confirm`:
 
@@ -626,7 +628,7 @@ Every interactive control a host renders must have a readable accessible name (`
 
 Open the [store owner dashboard](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/home) or [platform admin dashboard](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/admin) in the preview site. Both pages use the full-width site gutters. A compact intro row sits above the dashboard frame, which keeps its own sidebar. The pages use fictional demo data and include English and Arabic, light and dark views.
 
-The admin sidebar switches between Companies and Squad images with `view=companies|images` in the URL. Search and subscription filters narrow the company table. Image filters narrow the registry table; selecting an image updates its details, bugs, and feature requests. Roll out and View changelog are display-only demo controls.
+At `/dashboards/admin`, use Stores to review sales, costs, servers and errors. Access log lists owner visits. Open Squad images with `?view=images`. Image filters narrow the registry table; selecting an image updates its details, bugs, and feature requests. Roll out and View changelog are display-only demo controls.
 
 On the store owner dashboard, the first four metric tiles show weekly comparisons. Tasks done and Hours saved use footnotes without comparison lines; Hours saved is an estimate for this week. Approval cards show the task from each demo request, with refund and discount rule labels in the selected language. One request demonstrates the [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) state without an agent because its bot has no demo squadmate mapping. Approving or declining a request removes it from the list and lowers both the approval count and the Ask Petra waiting count. Expand Sent commands inside the approval panel to inspect the latest command body locally. Changing the site language translates pending requests and preserves those decisions. Ask Petra opens `/chat` with the current URL settings. The page reserves space so the launcher clears the approval controls. See the [dashboard template guide](templates/dashboard/README.md#copy-it) for the implementation notes and the limits on assistant approvals. These dashboards do not send commands to a backend.
 
@@ -642,6 +644,19 @@ For a review version, run the same build and render command as CI, then upload t
 mise exec -- pnpm run render:preview
 (cd apps/preview && mise exec -- pnpm exec wrangler versions upload --preview-alias <alias>)
 ```
+
+## Release
+
+The orchestrator publishes each version as a GitHub release that carries the built package. Raise `version` in `package.json` first. The tag and the install address come from it, and `pnpm run test` fails when a text has another address.
+
+After the version is on `main`, run these commands on a clean checkout of `main`:
+
+```sh
+mise exec -- pnpm run release:pack
+gh release create v0.27.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.27.0 --notes "tensquads UI 0.27.0"
+```
+
+`release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.
 
 ## Browser verification
 
@@ -681,7 +696,7 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 - `mise exec -- pnpm run check:static` runs the static and package checks in parallel, then checks client boundaries. The Next.js consumer proof runs separately in `check:next`. The parallel runner waits for every check to finish and exits non-zero if any check fails.
 - `mise exec -- pnpm run check:all` runs `check:static`, then root unit tests, then preview unit tests. Each stage requires the previous stage to pass. See the [CI workflow](.github/workflows/ci.yml) for job dependencies and test sharding.
 - `mise exec -- pnpm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that the final consumer `node_modules` contains no preview-only package.
-- `mise exec -- pnpm run check:use-client` checks every built module in `packages/ui/dist` and fails if any module uses React client hooks or context without `"use client"`.
+- `mise exec -- pnpm run check:use-client` checks the built modules that a Server Component loads. It fails if a module uses React client hooks or context without a `"use client"` boundary. It also fails if a directive is left outside `dist/react-server/`, because a Vite build would warn about it.
 - `mise exec -- pnpm run check:next` builds and runs `fixtures/consumer-next/` against the packed `@tensquads/ui` tarball. It adds every template with `tensquads-ui add` and builds the printed pages. It also checks Arabic RTL dark SSR of the Dashboard and onboarding menu, direct server-page rendering of Distribution, StatTile and WorkflowCard, copied portraits, `themeInitScript`, and an OpenUI `/api/chat` route handler with component names matching the client registry.
 - `mise exec -- pnpm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `pnpm run icons:check` checks for drift and runs as part of `pnpm run check`.
 - `mise exec -- pnpm run verify` runs `check:all`, then browser tests if all checks pass.

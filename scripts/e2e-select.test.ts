@@ -32,6 +32,7 @@ const templateRoutes = [
 	"/templates/owner-home",
 	"/templates/products",
 	"/templates/settings",
+	"/templates/super-admin",
 	"/templates/team-board",
 ];
 
@@ -148,6 +149,7 @@ describe("e2e-select script", () => {
 			"e2e/page-width.spec.ts",
 			"e2e/preview.spec.ts",
 			"e2e/status-components.spec.ts",
+			"e2e/super-admin.spec.ts",
 			"e2e/templates.spec.ts",
 		]);
 		expect(plan.smokeRoutes).toEqual(["/", "/components", "/components/Timeline", ...templateRoutes]);
@@ -274,7 +276,8 @@ describe("e2e-select script", () => {
 			const plan = selectForFiles([file]);
 
 			expect(plan.mode).toBe("selected");
-			expect(plan.smokeRoutes).toEqual(templateRoutes);
+			// The admin demo renders the shell too: the owner view of the super admin template uses it.
+			expect(plan.smokeRoutes).toEqual(["/dashboards/admin", ...templateRoutes]);
 			expect(plan.specs).toContain("e2e/templates.spec.ts");
 		},
 	);

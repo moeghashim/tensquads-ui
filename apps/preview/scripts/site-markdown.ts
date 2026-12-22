@@ -5,7 +5,6 @@ import { squadmateCharacterName } from "../../../packages/ui/src/react/Squadmate
 import { AgentSlugSchema } from "../../../packages/ui/src/schemas";
 import { builderCopy } from "../../../templates/workflow-builder/copy";
 import { demoWorkflow, workflowIds } from "../../../templates/workflow-builder/demo-workflows";
-import { buildCommit } from "../src/build-commit";
 import { catalogGroups, componentDocumentName } from "../src/catalog-groups";
 import { openUIComponents } from "../src/catalog";
 import { partPages } from "../src/chat-parts";
@@ -13,6 +12,7 @@ import { siteCopy } from "../src/copy";
 import { formatNumber, homeCopy } from "../src/copy/home";
 import { type StageView, stageCopy, stageViews } from "../src/copy/home-stage";
 import { credits, creditsTitles } from "../src/credits";
+import { superAdminCopy } from "../../../templates/super-admin/copy";
 import { demoCopy, storeHeader } from "../src/dashboard-copy";
 import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
 import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
@@ -21,7 +21,7 @@ import {
 	agentInstallExample,
 	checkExample,
 	createExample,
-	installCommand,
+	installExample,
 	localeExample,
 	nextLayoutExample,
 	nextRouteExample,
@@ -143,12 +143,10 @@ function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { 
 	);
 }
 
-function routePages(locale: Locale, commit: string): RoutePages {
+function routePages(locale: Locale): RoutePages {
 	const copy = siteCopy[locale];
 	const design = copy.designSystem;
 	const gettingStarted = copy.getStartedPage;
-	const installExample = installCommand(commit);
-	const fallback = gettingStarted.fallback.replace("<commit-sha>", "`<commit-sha>`");
 	const reference = copy.reference;
 	const mascotHero = getMascotHeroCopy(locale);
 	const guide = design.foundationsIndex.guide;
@@ -238,7 +236,7 @@ function routePages(locale: Locale, commit: string): RoutePages {
 	};
 	const admin = demoCopy[locale];
 	const store = storeHeader[locale];
-	const stats = (key: "admin" | "home") =>
+	const stats = (key: "home") =>
 		dashboardData[locale].stats[key]
 			.map(({ label, value, foot }) => `- **${label}** — ${value}${foot ? ` (${foot})` : ""}`)
 			.join("\n");
@@ -278,7 +276,6 @@ function routePages(locale: Locale, commit: string): RoutePages {
 					home.pillVersion(pkgVersion, totalComponents),
 					heading(2, design.install),
 					fence("sh", installExample),
-					commit ? "" : fallback,
 					heading(2, home.wall.approvalAction),
 					home.wall.approvalContent,
 					home.wall.sample,
@@ -428,7 +425,7 @@ function routePages(locale: Locale, commit: string): RoutePages {
 					gettingStarted.existingLead,
 					fence("sh", checkExample),
 					heading(2, gettingStarted.installTitle),
-					commit ? gettingStarted.installLead : fallback,
+					gettingStarted.installLead,
 					fence("sh", installExample),
 					gettingStarted.installNote,
 					gettingStarted.pnpmNote,
@@ -620,16 +617,18 @@ function routePages(locale: Locale, commit: string): RoutePages {
 			page(
 				"/dashboards/admin",
 				design.admin,
-				admin.companiesSubtitle,
+				admin.adminSummary,
 				blocks(
 					store.demo,
 					heading(2, admin.howItWorks),
 					admin.adminLede,
-					heading(2, admin.companies),
-					stats("admin"),
-					[item(admin.imagesTitle, "/dashboards/admin?view=images", admin.imagesSubtitle)].join("\n"),
+					[
+						item(superAdminCopy[locale].nav.stores, "/templates/super-admin", admin.adminSummary),
+						item(admin.imagesTitle, "/dashboards/admin?view=images", admin.imagesSubtitle),
+					].join("\n"),
 					componentItem("DataTable"),
 					componentItem("BarChart"),
+					componentItem("AccessBar"),
 				),
 			),
 		],
@@ -663,9 +662,9 @@ function sitemap(paths: string[]) {
 	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
-export function buildMarkdown(commit = buildCommit) {
+export function buildMarkdown() {
 	const index = documentationIndex();
-	const routes = { en: routePages("en", commit), ar: routePages("ar", commit) };
+	const routes = { en: routePages("en"), ar: routePages("ar") };
 	const routePatterns = groups.flatMap(({ routes }) => routes);
 	for (const [pattern, pages] of Object.entries(routes.en)) {
 		if (!routePatterns.includes(pattern as keyof RoutePages) || !pages.length) {
@@ -683,8 +682,8 @@ export function buildMarkdown(commit = buildCommit) {
 			}
 		}
 	}
-	files["/llms.txt"] = llmsIndex(commit);
-	const start = `${startText(commit)}\n`;
+	files["/llms.txt"] = llmsIndex();
+	const start = `${startText()}\n`;
 	for (const path of ["/start.md", "/AGENTS.md", "/agents.md", "/skill.md"]) files[path] = start;
 	files["/components.json"] = componentsJson();
 	const htmlPaths = pages.map(({ path }) => path.replace(/\/$/, "") || "/");

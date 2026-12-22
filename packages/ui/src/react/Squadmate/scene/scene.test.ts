@@ -161,6 +161,7 @@ it("keeps the poster when WebGL is unavailable", () => {
 });
 
 it("blits 13 scenes from one context, pauses when hidden and releases on loss", () => {
+	vi.spyOn(performance, "now").mockReturnValue(0);
 	const blit = vi.fn();
 	const gl = { isContextLost: vi.fn(() => false) };
 	vi.stubGlobal("WebGL2RenderingContext", class {});

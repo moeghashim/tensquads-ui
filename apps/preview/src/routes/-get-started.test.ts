@@ -6,6 +6,7 @@ import { createAgent, registerTools } from "@ui-sdk/react/agent";
 import { transformWithOxc } from "vite";
 import { describe, expect, it } from "vitest";
 import pkg from "../../../../package.json";
+import { releaseAddress } from "../../../../packages/ui/src/cli/release-address.mjs";
 import { createTensquadsLibrary, TensquadsRenderer } from "../../../../packages/ui/src/openui/index";
 import { createAnthropicProvider } from "../../../../packages/ui/src/openui/server/anthropic";
 import {
@@ -29,7 +30,6 @@ import { siteCopy } from "../copy";
 import {
 	agentBridgeExample,
 	agentInstallExample,
-	installCommand,
 	localeExample,
 	nextLayoutExample,
 	nextRouteExample,
@@ -65,21 +65,15 @@ describe("getting started example exports", () => {
 		}
 	});
 
-	it("formats the missing commit as inline code in both install guides", () => {
-		const { files } = buildMarkdown("");
+	it("gives the release address in both install guides", () => {
+		const { files } = buildMarkdown();
 		for (const locale of ["en", "ar"] as const) {
 			for (const path of ["/", "/get-started"]) {
 				const twin = files[markdownPath(path, locale)];
-				expect(twin).toContain("`<commit-sha>`");
-				expect(twin).toContain("tensquads-ui#<commit-sha>");
+				expect(twin).toContain(`npm install ${releaseAddress(pkg.version)}`);
+				expect(twin).not.toContain("github:moeghashim");
 			}
 		}
-	});
-
-	it("uses an explicit placeholder only when there is no build revision", () => {
-		expect(installCommand("")).toBe("npm install github:moeghashim/tensquads-ui#<commit-sha>");
-		const sha = "a".repeat(40);
-		expect(installCommand(sha)).toBe(`npm install github:moeghashim/tensquads-ui#${sha}`);
 	});
 
 	it("exports each React, OpenUI, Next.js, Worker, and agent API shown in the examples", () => {

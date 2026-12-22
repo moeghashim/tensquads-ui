@@ -98,6 +98,8 @@ export type AppShellProps = {
 	current?: Destination;
 	squad?: readonly Omit<SidebarAgentProps, "locale">[];
 	showLauncher?: boolean;
+	/** Use when the page around the shell has the main landmark. */
+	embedded?: boolean;
 	children?: CardProps["children"];
 };
 
@@ -108,11 +110,14 @@ export function AppShell({
 	current = "overview",
 	squad,
 	showLauncher = true,
+	embedded = false,
 	children,
 }: AppShellProps) {
+	const Rail = embedded ? "div" : "aside";
+	const Panel = embedded ? "div" : "main";
 	return (
 		<div className="template-shell">
-			<aside className="template-shell__sidebar" aria-label={copy.workspace}>
+			<Rail className="template-shell__sidebar" aria-label={embedded ? undefined : copy.workspace}>
 				<Sidebar className="template-shell__navigation" label={copy.nav} mobileLabel={copy.open}>
 					<SidebarBrand
 						icon={copy.brandMark ?? Array.from(copy.brand)[0]}
@@ -164,8 +169,8 @@ export function AppShell({
 					</SidebarSection>
 					<SidebarUser initials={copy.initials} name={copy.owner} userRole={copy.ownerRole} />
 				</Sidebar>
-			</aside>
-			<main id="main" className="template-shell__panel">
+			</Rail>
+			<Panel id={embedded ? undefined : "main"} className="template-shell__panel">
 				{children ?? (
 					<>
 						<PageHeader title={copy.title} subtitle={copy.subtitle} />
@@ -177,7 +182,7 @@ export function AppShell({
 						<ChatLauncher locale={locale} render={<a href={links.chat} />} />
 					</div>
 				)}
-			</main>
+			</Panel>
 		</div>
 	);
 }
