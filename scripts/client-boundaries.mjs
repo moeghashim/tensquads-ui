@@ -1,6 +1,5 @@
-// A "use client" directive matters only to a bundler for server components, which resolves the package with the
-// "react-server" condition. Any other bundler warns about each one. This step moves the directives out of the built
-// modules into `dist/react-server`, which only that condition reaches:
+// Vite warns about "use client" in ordinary imports. Keep the boundaries in the separate graph
+// selected by the "react-server" export condition:
 // - each client module gets a stub there that has the directive and re-exports the one real module;
 // - each module on the way to a client module gets a copy there that points at the stubs;
 // - everything else stays one file for both.
