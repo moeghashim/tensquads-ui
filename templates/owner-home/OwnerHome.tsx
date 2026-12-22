@@ -153,6 +153,7 @@ function Home({
 						key={stat.label}
 						label={stat.label}
 						value={format[stat.format](stat.value)}
+						unit={stat.unit}
 						delta={{
 							text: change.format(stat.change),
 							tone: stat.change < 0 ? "negative" : stat.change > 0 ? "positive" : "neutral",
