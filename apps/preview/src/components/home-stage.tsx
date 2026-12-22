@@ -38,6 +38,7 @@ export function HomeStage({
 	const region = useRef<HTMLElement>(null);
 	const screen = useRef<HTMLElement>(null);
 	const [systemTheme, setSystemTheme] = useState<StageTheme>();
+	const refocus = useRef(false);
 
 	const locale = state.locale ?? pageLocale;
 	const shownTheme = state.theme ?? (pageTheme === "system" ? systemTheme : pageTheme);
@@ -52,7 +53,13 @@ export function HomeStage({
 	};
 	/** A change of the starting point, the language or the theme crosses the screen. */
 	const cross = (patch: Partial<StageState>) => {
-		latest.current = { ...latest.current, ...patch };
+		const before = latest.current;
+		latest.current = { ...before, ...patch };
+		const { view, locale: nextLocale, theme } = latest.current;
+		if (view === before.view && nextLocale === before.locale && theme === before.theme) {
+			setState(latest.current);
+			return;
+		}
 		const direction = (latest.current.locale ?? pageLocale) === "ar" ? "rtl" : "ltr";
 		crossing(screen.current, direction, () => setState(latest.current));
 	};
@@ -85,10 +92,21 @@ export function HomeStage({
 		},
 		send: (message) => {
 			const sent = [...latest.current.sent, message];
-			if (latest.current.view === "chat") update({ sent });
-			else set({ view: "chat", sent });
+			if (latest.current.view === "chat") {
+				update({ sent });
+				return;
+			}
+			// The chat has its own panel: the field that the visitor wrote in gets the focus again.
+			refocus.current = true;
+			set({ view: "chat", sent });
 		},
 	};
+
+	useEffect(() => {
+		if (!refocus.current || state.view !== "chat") return;
+		refocus.current = false;
+		screen.current?.querySelector("textarea")?.focus({ preventScroll: true });
+	}, [state.view]);
 
 	useEffect(() => {
 		const query = window.matchMedia("(prefers-color-scheme: dark)");
@@ -199,7 +217,8 @@ export function HomeStage({
 					data-theme={state.theme ?? undefined}
 					data-view={state.view}
 				>
-					<div className="hx-rail">
+					{/* A part that changes its side gets a new node, so that no node is seen to jump. */}
+					<div className="hx-rail" key={`rail-${locale}`}>
 						<SidebarBrand icon={<Glyph d={cupIcon} />} title={copy.brand} subtitle={copy.brandSub} />
 						<nav aria-label={copy.nav} className="hx-nav">
 							{stageViews.map((id) => (
@@ -238,7 +257,12 @@ export function HomeStage({
 							{state.view === "menu" && <MenuView locale={locale} state={state} actions={actions} />}
 						</div>
 					)}
-					<PetraPanel locale={locale} state={state} actions={actions} />
+					<PetraPanel
+						key={`${locale}-${state.view === "chat" ? "chat" : "side"}`}
+						locale={locale}
+						state={state}
+						actions={actions}
+					/>
 					{state.view === "chat" && <ChatEvidence locale={locale} />}
 				</div>
 			</section>

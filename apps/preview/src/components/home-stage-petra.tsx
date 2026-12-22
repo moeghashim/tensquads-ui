@@ -38,7 +38,7 @@ function Thread({ locale, state, actions }: PetraProps) {
 	return (
 		// biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users scroll the thread.
 		<div className="hx-thread" ref={scroller} tabIndex={0}>
-			<div className="hx-thread__list">
+			<div className="hx-thread__list" role="log">
 				<ChatUserMessage className="hx-earlier">{copy.earlier.ask}</ChatUserMessage>
 				<ChatAssistantMessage className="hx-earlier">{copy.earlier.reply}</ChatAssistantMessage>
 				<ChatUserMessage>{copy.ask}</ChatUserMessage>
@@ -57,13 +57,13 @@ function Thread({ locale, state, actions }: PetraProps) {
 					/>
 				</div>
 				{(state.answer === "priceApproved" || state.answer === "priceDeclined") && (
-					<ChatAssistantMessage role="status">{copy.answers[state.answer]}</ChatAssistantMessage>
+					<ChatAssistantMessage>{copy.answers[state.answer]}</ChatAssistantMessage>
 				)}
 				{state.sent.map((message, index) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: The list only grows at its end.
 					<div className="hx-turn" key={index}>
 						<ChatUserMessage>{message}</ChatUserMessage>
-						<ChatAssistantMessage role="status">{copy.demoReply}</ChatAssistantMessage>
+						<ChatAssistantMessage>{copy.demoReply}</ChatAssistantMessage>
 					</div>
 				))}
 			</div>
@@ -89,17 +89,20 @@ export function PetraPanel({ locale, state, actions }: PetraProps) {
 				{now ? (
 					<>
 						<div className="hx-now">
-							<Squadmate agent={now.agent} state="running" size={64} locale={locale} animated />
+							{/* Under 64 px the portrait moves by CSS alone: no model loads and nothing swaps after it. */}
+							<Squadmate agent={now.agent} state="running" size={56} locale={locale} animated />
 							<div>
 								<strong>{`${squadmateCharacterName(now.agent, locale)}: ${now.title}`}</strong>
 								<span>{now.sub}</span>
 							</div>
 						</div>
 						<div className="hx-say" data-answered={answer ? "" : undefined}>
-							<div role="status">
-								<ChatAssistantMessage>
-									{answer ? copy.answers[answer] : copy.petra[view as keyof typeof copy.petra]}
-								</ChatAssistantMessage>
+							{!answer && (
+								<ChatAssistantMessage>{copy.petra[view as keyof typeof copy.petra]}</ChatAssistantMessage>
+							)}
+							{/* Only an answer to a press is announced, never a line that the tour brings. */}
+							<div className="hx-answer" role="status">
+								{answer && <ChatAssistantMessage>{copy.answers[answer]}</ChatAssistantMessage>}
 							</div>
 							{stageSquad.map((agent) => (
 								<Step key={agent} locale={locale} agent={agent} text={copy.log[agent]} />
@@ -114,7 +117,7 @@ export function PetraPanel({ locale, state, actions }: PetraProps) {
 				<ChatComposer
 					locale={locale}
 					placeholder={copy.composer}
-					textareaProps={{ "aria-label": copy.composer }}
+					textareaProps={{ "aria-label": copy.composer, rows: 1 }}
 					onSend={actions.send}
 				/>
 			</div>

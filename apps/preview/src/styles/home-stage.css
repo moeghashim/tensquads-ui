@@ -373,6 +373,9 @@
 		min-block-size: 0;
 		font-size: var(--ts-text-sm-font-size);
 	}
+	.hx-answer:empty {
+		position: absolute;
+	}
 	.hx-thread {
 		flex: 1;
 		min-block-size: 0;
@@ -673,6 +676,11 @@
 		.hx-screen:not([data-view="chat"]) .hx-petra__body:has(.hx-say[data-answered]) .hx-now,
 		.hx-say:not([data-answered]) {
 			display: none;
+		}
+		/* The answer takes the height of the card that it replaces, so the screen does not move. */
+		.hx-say[data-answered] {
+			justify-content: center;
+			min-block-size: 4.75rem;
 		}
 		.hx-dash {
 			gap: var(--ts-space-2);

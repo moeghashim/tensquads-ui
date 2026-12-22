@@ -1,6 +1,7 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { isRouteSelected } from "./helpers/e2e-filters";
-import { openPreview, type PreviewState } from "./helpers/preview";
+import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 
@@ -68,6 +69,7 @@ test("a message to Petra opens the chat with one demo answer", async ({ page }) 
 	await composer.press("Enter");
 	await expect(screen(page)).toHaveAttribute("data-view", "chat");
 	await expect(control(page, "Start from", "Chat")).toBeChecked();
+	await expect(composer).toBeFocused();
 	await expect(workspace(page).getByText("Order more cups")).toBeInViewport();
 	await expect(workspace(page).getByText(/This is a demo/)).toBeInViewport();
 });
@@ -115,6 +117,18 @@ test("reduced motion has no tour and no crossing", async ({ page }) => {
 	await control(page, "Start from", "Website").click();
 	await expect(screen(page)).toHaveAttribute("data-view", "website");
 	await expect(page.locator("html")).not.toHaveAttribute("data-hx-cross");
+});
+
+test("every screen passes axe", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await openPreview(page, enLight);
+	for (const view of ["Dashboard", "Chat", "Website", "Menu"]) {
+		await control(page, "Start from", view).click();
+		await expect(screen(page)).toHaveAttribute("data-view", view.toLowerCase());
+		await waitForAnimationsToSettle(page);
+		const results = await new AxeBuilder({ page }).include(".hx").analyze();
+		expect(results.violations, view).toEqual([]);
+	}
 });
 
 test("Arabic in an English page is a mirror", async ({ page }) => {
