@@ -42,6 +42,7 @@ test("the document and tasks follow the initial language and button", () => {
 	render(<OwnerHome locale="ar" />);
 	expect(document.documentElement.lang).toBe("ar");
 	expect(document.documentElement.dir).toBe("rtl");
+	expect(document.querySelector(".owner-home__chart .ts-card__subtitle")?.textContent).toContain("\u2066US$\u2069");
 	fireEvent.click(screen.getByRole("button", { name: "English" }));
 	expect(document.documentElement.lang).toBe("en");
 	expect(document.documentElement.dir).toBe("ltr");
