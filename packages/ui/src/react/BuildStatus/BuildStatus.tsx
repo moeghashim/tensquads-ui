@@ -346,11 +346,12 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 		scope.setAttribute(HANDOFF, "");
 		for (const element of entering) element.setAttribute(ENTER, "");
 		animateLayoutChanges(scope, first);
+		const reduced = prefersReducedMotion(scope);
 		const removePictures = playPictures(
 			scope,
 			snapshot.now,
 			{ leaving: `mate:${previous.running}`, arriving: `mate:${this.props.running}` },
-			prefersReducedMotion(scope),
+			reduced,
 		);
 
 		// Wait for the handoff's own animations only. A scene may start animations of its own.
@@ -362,12 +363,15 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 		};
 		const finite =
 			typeof scope.getAnimations === "function" ? scope.getAnimations({ subtree: true }).filter(own) : [];
-		const observer = new MutationObserver(() => {
-			if (!scope.closest("[data-ts-motion-reduced]")) return;
+		const preference = scope.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)");
+		const stopIfReduced = () => {
+			if (!prefersReducedMotion(scope)) return;
 			stopLayoutMotion(scope);
 			this.settled?.();
-		});
-		if (!scope.closest("[data-ts-motion-reduced]")) {
+		};
+		const observer = new MutationObserver(stopIfReduced);
+		if (!reduced) {
+			preference?.addEventListener("change", stopIfReduced);
 			for (let node: HTMLElement | null = scope; node; node = node.parentElement) {
 				observer.observe(node, { attributeFilter: ["data-ts-motion-reduced"] });
 			}
@@ -375,6 +379,7 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 		const settle = () => {
 			if (this.settled !== settle) return;
 			observer.disconnect();
+			preference?.removeEventListener("change", stopIfReduced);
 			removePictures();
 			for (const element of entering) element.removeAttribute(ENTER);
 			scope.removeAttribute(HANDOFF);

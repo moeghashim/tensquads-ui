@@ -70,6 +70,7 @@ test("BuildStatus keeps the old card as an inert picture and settles a second ch
 
 	const next = page.getByRole("button", { name: "Next stage", exact: true });
 	// Read the panel right after React commits each click, while the handoff plays.
+	await expect(panel.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "75");
 	const seen = await next.evaluate(async (button) => {
 		const root = document.querySelector('[data-testid="build-status-handoff"]');
 		if (!root || !(button instanceof HTMLElement)) throw new Error("Missing handoff preview");
@@ -86,18 +87,29 @@ test("BuildStatus keeps the old card as an inert picture and settles a second ch
 			const picture = root.querySelector<HTMLElement>(".ts-build-status__ghost");
 			const ids = Array.from(root.querySelectorAll("[id]"), (element) => element.id);
 			const bar = root.querySelector('[role="progressbar"]');
+			const track = bar?.querySelector('[data-slot="progress-track"]')?.getBoundingClientRect();
+			const fill = bar?.querySelector('[data-slot="progress-indicator"]');
+			const animation = fill
+				?.getAnimations()
+				.find((item) => (item as CSSAnimation).animationName === "ts-build-status-fill");
+			if (!track || !fill || !animation?.effect || !picture) throw new Error("Missing handoff picture or fill");
+			const start = animation.currentTime;
+			const duration = Number(animation.effect.getComputedTiming().duration);
+			const positions = [0, 0.25, 0.5, 0.75, 1].map((fraction) => {
+				animation.currentTime = duration * fraction;
+				return (fill.getBoundingClientRect().right - track.left) / track.width;
+			});
+			animation.currentTime = start;
 			return {
+				positions,
+				opacity: Number(getComputedStyle(picture).opacity),
+				title: picture.querySelector(".ts-build-status__title")?.textContent,
 				pictures: root.querySelectorAll(".ts-build-status__ghost").length,
 				inert: picture?.inert ?? false,
 				hidden: picture?.getAttribute("aria-hidden"),
 				duplicateIds: ids.length - new Set(ids).size,
 				dupes: ids.filter((id, i) => ids.indexOf(id) !== i),
 				value: bar?.getAttribute("aria-valuenow"),
-				// The indicator starts outside the track, so no value of the old stage shows.
-				fromEmpty: bar
-					?.querySelector('[data-slot="progress-indicator"]')
-					?.getAnimations()
-					.map((animation) => (animation as CSSAnimation).animationName),
 			};
 		};
 		await commit();
@@ -105,9 +117,14 @@ test("BuildStatus keeps the old card as an inert picture and settles a second ch
 		await commit();
 		return [first, read()];
 	});
-	for (const state of seen) {
-		expect(state).toMatchObject({ pictures: 1, inert: true, hidden: "true", duplicateIds: 0, value: "25" });
-		expect(state.fromEmpty).toContain("ts-build-status-fill");
+	for (const [index, state] of seen.entries()) {
+		const value = index === 0 ? 25 : 60;
+		expect(state).toMatchObject({ pictures: 1, inert: true, hidden: "true", duplicateIds: 0, value: String(value) });
+		expect(state.title).toBe("Machu is searching the web");
+		expect(state.opacity).toBeGreaterThan(0);
+		expect(state.positions[0]).toBeCloseTo(0);
+		expect(state.positions.at(-1)).toBeCloseTo(value / 100);
+		expect(state.positions).toEqual([...state.positions].sort((a, b) => a - b));
 	}
 
 	await expect(panel.getByRole("img", { name: "Step 4 of 5, Menu" })).toBeVisible();

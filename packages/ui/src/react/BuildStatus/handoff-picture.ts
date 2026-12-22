@@ -27,19 +27,32 @@ function visibleHeight(card: HTMLElement): number {
 
 /** Copies the card before React changes it. The copy is inert, hidden from assistive technology and has no ids of its own. */
 export function snapshotNow(card: HTMLElement): NowSnapshot {
-	const elements = Array.from(card.querySelectorAll("*"));
+	const height = visibleHeight(card);
+	const incoming =
+		card.querySelector<HTMLElement>(":scope > .ts-build-status__scene") ??
+		card.querySelector<HTMLElement>(":scope > .ts-build-status__bar");
+	const opacity = incoming ? getComputedStyle(incoming).opacity : "";
+	const previous = card.querySelector<HTMLElement>(":scope > .ts-build-status__ghost");
+	const previousOpacity = previous ? getComputedStyle(previous).opacity : "";
+	const carry = previous && opacity && Number(opacity) <= 0.5 && Number(previousOpacity) > 0;
+	const source = carry ? previous : card;
+	const elements = Array.from(source.querySelectorAll("*"));
 	const times: FrozenTime[] = [];
-	for (const animation of card.getAnimations?.({ subtree: true }) ?? []) {
+	for (const animation of source.getAnimations?.({ subtree: true }) ?? []) {
 		const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
 		const name = animationName(animation);
 		if (!target || !name || typeof animation.currentTime !== "number") continue;
 		times.push({ index: elements.indexOf(target), name, time: animation.currentTime });
 	}
 
-	const ghost = card.cloneNode(true) as HTMLElement;
+	const ghost = source.cloneNode(true) as HTMLElement;
 	// Marked by index before anything is removed, so that the frozen times find their elements.
 	for (const [index, element] of Array.from(ghost.querySelectorAll("*")).entries()) {
 		element.setAttribute("data-handoff-index", String(index));
+	}
+	if (carry) {
+		ghost.style.setProperty("--ts-build-status-ghost-from", previousOpacity);
+		return { ghost, height, times };
 	}
 	for (const element of ghost.querySelectorAll(`[${PICTURE}], iframe, video, audio, script`)) element.remove();
 
@@ -74,10 +87,7 @@ export function snapshotNow(card: HTMLElement): NowSnapshot {
 	ghost.inert = true;
 	ghost.style.inlineSize = `${card.offsetWidth}px`;
 	// Mid-handoff the card shows less than its height; the copy must not reach past that edge.
-	const height = visibleHeight(card);
 	ghost.style.blockSize = `${height}px`;
-	const scene = card.querySelector<HTMLElement>(":scope > .ts-build-status__scene");
-	const opacity = scene ? getComputedStyle(scene).opacity : "";
 	if (opacity && opacity !== "1") ghost.style.setProperty("--ts-build-status-ghost-from", opacity);
 
 	return { ghost, height, times };
@@ -187,6 +197,8 @@ export function playPictures(
 			if (event.target === ghost) ghost.remove();
 		});
 		parts.push(ghost);
+		const overflow = ghost.offsetHeight - card.offsetHeight;
+		ghost.style.clipPath = overflow > 0 ? `inset(0 0 ${overflow}px)` : "";
 		if (!reduced) {
 			const edge = moveEdge(card, height, springMotion(scope));
 			parts.push(...edge.parts);

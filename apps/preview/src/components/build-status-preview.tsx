@@ -319,7 +319,7 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 						stages={stagesAt(copy, handoff)}
 						title={handoffStage ? (copy.titles[handoffStage.id]?.running ?? "") : ""}
 						status={copy.status(1, TASKS_PER_STAGE)}
-						progress={0.25}
+						progress={[0.5, 0.75, 0.25, 0.6, 0.4][handoff]}
 						footer={handoffStage?.nextDetail}
 						locale={locale}
 						aria-label={`${copy.heading} · ${copy.examples.handoff}`}
