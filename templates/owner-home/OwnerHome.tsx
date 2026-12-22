@@ -87,7 +87,7 @@ export function OwnerHome({
 	};
 
 	return (
-		<div className="owner-home">
+		<section className="owner-home">
 			<div className="owner-home__head">
 				<Squadmate agent="petra" state={decision ? "running" : "waiting"} size={56} animated locale={shown} />
 				<PageHeader
@@ -182,6 +182,6 @@ export function OwnerHome({
 					onTasksChange={setTasks}
 				/>
 			</div>
-		</div>
+		</section>
 	);
 }
