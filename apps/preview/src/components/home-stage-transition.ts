@@ -26,23 +26,25 @@ function forwardPresses(screen: HTMLElement, settle: () => void) {
 		settle();
 		const controlAt = (point: MouseEvent) =>
 			document.elementFromPoint(point.clientX, point.clientY)?.closest<HTMLElement>(CONTROL);
-		window.addEventListener(
-			"pointerup",
-			(up) => {
-				const control = controlAt(up);
-				if (!control || !screen.contains(control)) return;
-				// When the browser delivers the click to the control, there is nothing to do.
-				const click = (next: MouseEvent) => {
-					const target = next.target as Node;
-					if (control.contains(target) || !target.contains(control)) return;
-					next.stopPropagation();
-					control.focus();
-					control.click();
-				};
-				window.addEventListener("click", click, { capture: true, once: true });
-			},
-			{ capture: true, once: true },
-		);
+		const finish = (up: PointerEvent) => {
+			if (up.pointerId !== event.pointerId) return;
+			window.removeEventListener("pointerup", finish, true);
+			window.removeEventListener("pointercancel", finish, true);
+			if (up.type === "pointercancel") return;
+			const control = controlAt(event);
+			if (!control || !screen.contains(control) || control !== controlAt(up)) return;
+			const click = (next: MouseEvent) => {
+				if (!(next instanceof PointerEvent) || next.pointerId !== event.pointerId) return;
+				const target = next.target as Node;
+				if (control.contains(target) || !target.contains(control)) return;
+				next.stopPropagation();
+				control.focus();
+				control.click();
+			};
+			window.addEventListener("click", click, { capture: true, once: true });
+		};
+		window.addEventListener("pointerup", finish, true);
+		window.addEventListener("pointercancel", finish, true);
 	};
 	window.addEventListener("pointerdown", press, true);
 	return () => window.removeEventListener("pointerdown", press, true);
