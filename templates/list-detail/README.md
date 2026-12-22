@@ -20,6 +20,16 @@ Copy `templates/list-detail/` and its sibling folder `templates/app-shell/` into
 @import "./list-detail.css";
 ```
 
+The page:
+
+```tsx
+import { ListDetail } from "./ListDetail";
+
+export default function Page() {
+	return <ListDetail locale="en" />;
+}
+```
+
 ## Data
 
 Sample orders and localized strings live in `templates/list-detail/ListDetail.tsx`. Pass `ListDetailProps` to connect live orders:

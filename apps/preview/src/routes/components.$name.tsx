@@ -97,6 +97,8 @@ import {
 import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src/schemas";
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
+import { galleryOrigin } from "../../../../scripts/gallery-origin";
+import { agentPrompt } from "../agent-prompt";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { componentDocumentName } from "../catalog-groups";
 import { ActivityFeedPreview } from "../components/activity-feed-preview";
@@ -136,6 +138,7 @@ import { useClearDocsFilter } from "../components/docs-drawer-context";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, type DocsTocItem } from "../components/docs-rail";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
+import { GalleryLink } from "../components/gallery-link";
 import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
 import { HoursGridPreview } from "../components/hours-grid-preview";
@@ -186,7 +189,7 @@ import { siteCopy } from "../copy";
 import { GuidedExample, selectedExample } from "../examples/guided-example";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath } from "../markdown-path";
-import { getPreviewState, type Locale } from "../state";
+import { getPreviewState, type Locale, readerSearch } from "../state";
 import { taskPhrase } from "../task-index";
 import { rankedComponents } from "../task-search";
 import "../styles/components-index.css";
@@ -245,7 +248,11 @@ export const Route = createFileRoute("/components/$name")({
 	loaderDeps: ({ search }) => ({ locale: getPreviewState(search).locale }),
 	loader: async ({ params, location, deps }) => {
 		if (params.name === "OwnerMessage") {
-			throw redirect({ to: "/components/$name", params: { name: "OwnerMessageView" }, search: location.search });
+			throw redirect({
+				to: "/components/$name",
+				params: { name: "OwnerMessageView" },
+				search: readerSearch(location.search),
+			});
 		}
 		const sourceName = componentDocumentName(params.name);
 		const markdown = documents[`../../../../packages/ui/src/react/${sourceName}/${sourceName}.md`];
@@ -483,7 +490,7 @@ function ComponentPage() {
 		stageWidth === "phone" ? (
 			<PhonePreview
 				title={name}
-				siteSearch={guide ? guideSiteSearch(search) : undefined}
+				siteSearch={guide ? readerSearch(search) : undefined}
 				locale={previewLocale}
 				direction={previewDirection}
 				theme={previewThemeValue}
@@ -499,18 +506,17 @@ function ComponentPage() {
 	const { hasUsage, firstCode } = extractMarkdownCode(markdown);
 	const copyCodeValue = guide?.code ?? firstCode ?? `import { ${name} } from "@tensquads/ui/react";`;
 	const copyPageValue = pageMarkdown ?? markdown;
-	const basePrompt = dsCopy.componentAgentPrompt(name, sourceName);
-	const agentPrompt = guide
+	const basePrompt = agentPrompt({ kind: "component", name, page: sourceName }, locale);
+	const promptText = guide
 		? [
 				basePrompt,
 				taskPhrase(guide.task, locale),
 				guide.instruction[locale],
-				`${markdownPath(guide.task.route, locale)}#${guide.task.example}`,
-				guide.code,
+				`${galleryOrigin}${markdownPath(guide.task.route, locale)}#${guide.task.example}`,
 			].join("\n\n")
 		: basePrompt;
 	const [moreOpen, setMoreOpen] = useState(false);
-	const { example: _example, ...pageSearch } = search;
+	const pageSearch = readerSearch(search);
 
 	const formatCount = new Intl.NumberFormat(siteCopy[locale].numberLocale);
 
@@ -520,7 +526,7 @@ function ComponentPage() {
 		label: item,
 		to: "/components/$name",
 		params: { name: item },
-		search: pageSearch,
+		search: item === name ? search : pageSearch,
 		active: item === name,
 		dir: "ltr" as const,
 	});
@@ -580,7 +586,7 @@ function ComponentPage() {
 					{searching && !sidebarMatches.length && (
 						<SearchRecovery
 							query={sidebarQuery}
-							search={search}
+							search={pageSearch}
 							locale={locale}
 							onClear={clearFilter}
 							onFollow={() => setSidebarQuery("")}
@@ -594,7 +600,7 @@ function ComponentPage() {
 					<DocsAskAgentCard
 						title={stageCopy.askTitle}
 						lead={guide?.task.phrases[locale][1] ?? stageCopy.askLead(name)}
-						prompt={agentPrompt}
+						prompt={promptText}
 						labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
 					/>
 				</>
@@ -652,7 +658,7 @@ function ComponentPage() {
 							</PopoverTrigger>
 							<PopoverContent className="comp-more-panel" align="end">
 								<CopyButton
-									value={agentPrompt}
+									value={promptText}
 									variant="soft"
 									size="sm"
 									labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
@@ -1217,10 +1223,6 @@ function CompaniesPreview({ locale, stream, empty }: { locale: "en" | "ar"; stre
 	);
 }
 
-function guideSiteSearch({ locale, dir, theme }: Record<string, unknown>) {
-	return { locale, dir, theme };
-}
-
 function PhonePreview({
 	title,
 	siteSearch,
@@ -1228,14 +1230,14 @@ function PhonePreview({
 	direction,
 	theme,
 	onThemeChange,
-}: ComponentExampleProps & { title: string; siteSearch?: ReturnType<typeof guideSiteSearch> }) {
+}: ComponentExampleProps & { title: string; siteSearch?: ReturnType<typeof readerSearch> }) {
 	const router = useRouter();
 	const frameRef = useRef<HTMLIFrameElement>(null);
 	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
 	const src = router.buildLocation({
 		to: "/components/$name",
 		params: { name: title },
-		search: { ...search, siteSearch, frame: true, locale, dir: direction, theme },
+		search: { example: search.example, siteSearch, frame: true, locale, dir: direction, theme },
 	}).href;
 	useEffect(() => {
 		const receiveMessage = (event: MessageEvent) => {
@@ -1283,20 +1285,13 @@ function PreviewGuide({ locale, direction }: Pick<ComponentExampleProps, "locale
 			locale={locale}
 			direction={direction}
 			frame={frame}
-			siteSearch={guideSiteSearch(frame ? (search.siteSearch ?? {}) : search)}
+			siteSearch={readerSearch(frame ? (search.siteSearch ?? {}) : search)}
 		/>
 	) : null;
 }
 
 function ComponentExample({ locale, direction, theme, onThemeChange }: ComponentExampleProps) {
 	const { name } = Route.useParams();
-	const {
-		example: _example,
-		siteSearch: _siteSearch,
-		...search
-	} = useRouterState({
-		select: (state) => state.location.search as Record<string, unknown>,
-	});
 	const stream = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`];
 	if (name === "Node") return <NodePreview locale={locale} />;
 	if (name === "AgentRun")
@@ -1523,15 +1518,15 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 			</div>
 		);
 	}
-	if (name === "Accordion") return <AccordionPreview locale={locale} search={search} stream={stream} />;
-	if (name === "AlertDialog") return <AlertDialogPreview locale={locale} search={search} stream={stream} />;
-	if (name === "Breadcrumbs") return <BreadcrumbsPreview locale={locale} search={search} stream={stream} />;
-	if (name === "Drawer") return <DrawerPreview locale={locale} search={search} stream={stream} />;
-	if (name === "HoverCard") return <HoverCardPreview locale={locale} search={search} stream={stream} />;
-	if (name === "Pagination") return <PaginationPreview locale={locale} search={search} stream={stream} />;
-	if (name === "Popover") return <PopoverPreview locale={locale} search={search} stream={stream} />;
-	if (name === "Tabs") return <TabsPreview locale={locale} search={search} stream={stream} />;
-	if (name === "Tree") return <TreePreview locale={locale} search={search} stream={stream} />;
+	if (name === "Accordion") return <AccordionPreview locale={locale} stream={stream} />;
+	if (name === "AlertDialog") return <AlertDialogPreview locale={locale} stream={stream} />;
+	if (name === "Breadcrumbs") return <BreadcrumbsPreview locale={locale} stream={stream} />;
+	if (name === "Drawer") return <DrawerPreview locale={locale} stream={stream} />;
+	if (name === "HoverCard") return <HoverCardPreview locale={locale} stream={stream} />;
+	if (name === "Pagination") return <PaginationPreview locale={locale} stream={stream} />;
+	if (name === "Popover") return <PopoverPreview locale={locale} stream={stream} />;
+	if (name === "Tabs") return <TabsPreview locale={locale} stream={stream} />;
+	if (name === "Tree") return <TreePreview locale={locale} stream={stream} />;
 	if (name === "Dialog") {
 		const ar = locale === "ar";
 		const copy = ar
@@ -1585,9 +1580,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 				};
 		return (
 			<div className="gallery dialog-preview">
-				<Link className="route-example" to="/components" search={search as never}>
-					{copy.back}
-				</Link>
+				<GalleryLink className="route-example">{copy.back}</GalleryLink>
 				<p className="eyebrow">{copy.eyebrow}</p>
 				<section className="dialog-preview__grid" aria-label={ar ? "أمثلة الحوار" : "Dialog examples"}>
 					<div className="dialog-preview__item">
@@ -1718,9 +1711,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 		const states: AgentState[] = ["idle", ...AGENT_LOOP_STATES.map(({ id }) => id)];
 		return (
 			<div className="gallery">
-				<Link className="route-example" to="/components" search={search as never}>
+				<GalleryLink className="route-example">
 					{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
+				</GalleryLink>
 				<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
 				<section
 					className="squadmate-gallery"
@@ -1792,9 +1785,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 		];
 		return (
 			<div className="gallery input-preview">
-				<Link className="route-example" to="/components" search={search as never}>
-					{ar ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
+				<GalleryLink className="route-example">{ar ? "العودة إلى المعرض" : "Back to gallery"}</GalleryLink>
 				<p className="eyebrow">{ar ? "معاينة المكوّن" : "Component preview"}</p>
 				<section className="input-preview__grid" aria-label={labels.title}>
 					{examples.map(({ label, props }) => (
@@ -1862,9 +1853,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 		const label = locale === "ar" ? "تحديثات المنتج" : "Product updates";
 		return (
 			<div className="gallery component-preview">
-				<Link className="route-example" to="/components" search={search as never}>
+				<GalleryLink className="route-example">
 					{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
+				</GalleryLink>
 				<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
 				<section
 					className="component-list switch-preview"
@@ -1930,9 +1921,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 		const iconOptions = locale === "ar" ? ["تحرير", "معاينة"] : ["Edit", "Preview"];
 		return (
 			<div className="gallery component-preview">
-				<Link className="route-example" to="/components" search={search as never}>
+				<GalleryLink className="route-example">
 					{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
+				</GalleryLink>
 				<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
 				<section
 					className="component-list segmented-preview"
@@ -1986,9 +1977,9 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 			<>
 				<PreviewGuide locale={locale} direction={direction} />
 				<div className="gallery button-preview">
-					<Link className="route-example" to="/components" search={search as never}>
+					<GalleryLink className="route-example">
 						{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
-					</Link>
+					</GalleryLink>
 					<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
 					<section
 						className="button-preview__grid"
@@ -2040,9 +2031,9 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 				: { default: "Draft", success: "Complete", warning: "Pending", danger: "Failed", info: "Information" };
 		return (
 			<div className="gallery badge-preview">
-				<Link className="route-example" to="/components" search={search as never}>
+				<GalleryLink className="route-example">
 					{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
+				</GalleryLink>
 				<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
 				<section className="badge-preview__grid" aria-label={locale === "ar" ? "نغمات الشارة" : "Badge tones"}>
 					{tones.map((tone) => (
@@ -2061,9 +2052,9 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 	if (name === "Chip") {
 		return (
 			<div className="gallery chip-preview">
-				<Link className="route-example" to="/components" search={search as never}>
+				<GalleryLink className="route-example">
 					{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
+				</GalleryLink>
 				<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
 				<section className="chip-preview__grid" aria-label={locale === "ar" ? "حالات الرقاقة" : "Chip states"}>
 					<h2>{locale === "ar" ? "مع أيقونة" : "With icon"}</h2>
@@ -2112,9 +2103,7 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 			: { title: "Tooltip placements", action: "Add item", hint: "Create a new item" };
 		return (
 			<div className="gallery tooltip-preview">
-				<Link className="route-example" to="/components" search={search as never}>
-					{ar ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
+				<GalleryLink className="route-example">{ar ? "العودة إلى المعرض" : "Back to gallery"}</GalleryLink>
 				<p className="eyebrow">{ar ? "معاينة المكوّن" : "Component preview"}</p>
 				<section className="tooltip-preview__grid" aria-label={labels.title}>
 					{sides.map(({ label, side }) => (
@@ -2241,9 +2230,9 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 		);
 		return (
 			<div className="gallery menu-preview">
-				<Link className="route-example" to="/components" search={search as never}>
+				<GalleryLink className="route-example">
 					{locale === "ar" ? "العودة إلى المعرض" : "Back to gallery"}
-				</Link>
+				</GalleryLink>
 				<p className="eyebrow">{locale === "ar" ? "معاينة المكوّن" : "Component preview"}</p>
 				<section className="menu-preview__examples" aria-label={locale === "ar" ? "حالات القائمة" : "Menu states"}>
 					<div>
@@ -2317,9 +2306,7 @@ ${menuContentsCode}
 	return (
 		<div className="gallery">
 			{!(["BarChart", "Bars", "Distribution"] as string[]).includes(name) && (
-				<Link to="/components" search={search as never}>
-					Back to gallery
-				</Link>
+				<GalleryLink>Back to gallery</GalleryLink>
 			)}
 			<p className="eyebrow">Component preview</p>
 			<section className="component-list" aria-label={locale === "ar" ? "عينة OpenUI" : "OpenUI fixture"}>

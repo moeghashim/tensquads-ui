@@ -1,9 +1,10 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtemp, readdir, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { addEveryTemplate } from "./add-templates.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const fixture = await mkdtemp(join(tmpdir(), "tensquads-ui-pack-"));
@@ -184,6 +185,150 @@ export function renderAll() {
 	await verifyBundledCss("webpack 5", webpackOut);
 }
 
+// A simple screen must not pay for OpenUI or three.js, and tree shaking must keep the OpenUI registry.
+async function proveTreeShaking(fixtureDir) {
+	const previewRequire = createRequire(join(root, "apps/preview/package.json"));
+	const { build } = await import(pathToFileURL(previewRequire.resolve("vite")).href);
+	const bundle = async (name, code, external) => {
+		const entry = join(fixtureDir, `${name}.jsx`);
+		await writeFile(entry, code);
+		const { output } = await build({
+			root: fixtureDir,
+			configFile: false,
+			logLevel: "silent",
+			build: {
+				outDir: join(fixtureDir, `dist-${name}`),
+				rollupOptions: {
+					input: entry,
+					external,
+					preserveEntrySignatures: "exports-only",
+					output: { entryFileNames: "[name].mjs", chunkFileNames: "[name]-[hash].mjs" },
+				},
+			},
+		});
+		return output.filter((item) => item.type === "chunk");
+	};
+
+	const screen = await bundle(
+		"screen",
+		`import { ApprovalCard, BarChart, Button, Card, PageHeader, StatTile, TaskQueue } from "@tensquads/ui/react";
+import { createRoot } from "react-dom/client";
+createRoot(document.body).render(
+	<Card>{[ApprovalCard, BarChart, Button, PageHeader, StatTile, TaskQueue].map((Part) => Part.name)}</Card>,
+);
+`,
+	);
+	// The entry script is the entry chunk and every chunk that it imports without a delay.
+	const byName = new Map(screen.map((chunk) => [chunk.fileName, chunk]));
+	const loaded = new Set(screen.filter((chunk) => chunk.isEntry).map((chunk) => chunk.fileName));
+	for (const name of loaded) for (const next of byName.get(name).imports) if (byName.has(next)) loaded.add(next);
+	const entryChunks = screen.filter((chunk) => loaded.has(chunk.fileName));
+
+	const openui = await bundle(
+		"openui",
+		`import { createTensquadsLibrary, TensquadsRenderer } from "@tensquads/ui/openui";
+import { renderToStaticMarkup } from "react-dom/server";
+export const render = () => renderToStaticMarkup(<TensquadsRenderer stream='root = Button("Continue")' />);
+export const count = () => Object.keys(createTensquadsLibrary("en").components).length;
+`,
+		[/^react($|[-/])/],
+	);
+	for (const [name, dependency, control] of [
+		["OpenUI", /\/node_modules\/@openuidev\//, openui],
+		["three.js", /\/node_modules\/three\//, screen],
+	]) {
+		const contributes = (chunk) =>
+			chunk.moduleIds.some((id) => dependency.test(id) && chunk.modules[id].renderedLength > 0);
+		if (entryChunks.some(contributes)) throw new Error(`The entry script of a simple screen contains ${name}.`);
+		if (!control.some(contributes)) throw new Error(`The control bundle contains no rendered ${name} modules.`);
+	}
+
+	const installed = join(fixtureDir, "node_modules/@tensquads/ui/packages/ui/dist/react");
+	const expected = (await listFiles(installed)).filter((file) => file.endsWith(".openui.js")).length;
+	const built = await import(pathToFileURL(join(fixtureDir, "dist-openui/openui.mjs")).href);
+	if (built.count() !== expected || !built.render().includes("Continue")) {
+		throw new Error(`A bundled OpenUI app has ${built.count()} of ${expected} components or renders no stream.`);
+	}
+	console.log(`Tree shaking proof passed (${expected} OpenUI components, none in a simple screen).`);
+}
+
+// A Vite app that holds every template, added and wired with what the command prints.
+async function proveTemplates() {
+	const app = join(fixture, "vite-app");
+	await mkdir(join(app, "src"), { recursive: true });
+	const json = async (path) => JSON.parse(await readFile(join(root, path), "utf8"));
+	const { devDependencies } = await json("package.json");
+	const preview = await json("apps/preview/package.json");
+	const pinned = (name) => `${name}@${devDependencies[name] ?? preview.devDependencies[name]}`;
+	await writeFile(join(app, "package.json"), '{ "private": true, "type": "module" }\n');
+	execFileSync(
+		"npm",
+		[
+			"install",
+			"--ignore-scripts",
+			"--no-audit",
+			"--no-fund",
+			tarball,
+			...["react", "react-dom", "@types/react", "@types/react-dom", "typescript", "vite"].map(pinned),
+		],
+		{ cwd: app, stdio: "inherit" },
+	);
+
+	const docs = (...args) =>
+		execFileSync(join(app, "node_modules/.bin/tensquads-ui"), ["docs", ...args], { cwd: app, encoding: "utf8" });
+	if (!docs().includes("StatTile") || !docs("StatTile").startsWith("# StatTile")) {
+		throw new Error("The packed tensquads-ui docs command does not print its index and pages.");
+	}
+
+	const screens = [];
+	for (const { name, styles, pages } of addEveryTemplate(app)) {
+		for (const [index, page] of pages.entries()) {
+			const screen = `${name}-${index}.page`;
+			screens.push(screen);
+			await writeFile(join(app, "src", `${screen}.tsx`), `${styles.join("\n")}\n${page}\n`);
+		}
+	}
+	await writeFile(
+		join(app, "src/main.tsx"),
+		`${screens.map((screen, index) => `import Page${index} from "./${screen}";`).join("\n")}
+import { createRoot } from "react-dom/client";
+
+const pages = [${screens.map((_, index) => `Page${index}`).join(", ")}];
+const Page = pages[Number(location.hash.slice(1))] ?? Page0;
+createRoot(document.body).render(<Page />);
+`,
+	);
+	await writeFile(
+		join(app, "index.html"),
+		'<!doctype html><body><script type="module" src="/src/main.tsx"></script>\n',
+	);
+	await writeFile(
+		join(app, "tsconfig.json"),
+		JSON.stringify({
+			compilerOptions: {
+				target: "ES2022",
+				lib: ["ES2022", "DOM", "DOM.Iterable"],
+				module: "ESNext",
+				moduleResolution: "Bundler",
+				jsx: "react-jsx",
+				strict: true,
+				noEmit: true,
+				noUnusedLocals: true,
+				noUnusedParameters: true,
+				verbatimModuleSyntax: true,
+				skipLibCheck: true,
+				types: ["vite/client"],
+			},
+			include: ["src"],
+		}),
+	);
+	execFileSync(join(app, "node_modules/.bin/tsc"), ["-p", "tsconfig.json"], { cwd: app, stdio: "inherit" });
+	execFileSync(join(app, "node_modules/.bin/vite"), ["build", "--logLevel", "warn"], { cwd: app, stdio: "inherit" });
+	console.log(`Vite consumer proof passed (${screens.length} pages from tensquads-ui add).`);
+}
+
+let tarball;
+
 try {
 	const output = execFileSync("npm", ["pack", "--json", "--pack-destination", fixture], {
 		cwd: root,
@@ -195,7 +340,7 @@ try {
 	if (testFiles.length > 0) {
 		throw new Error(`Package tarball includes test files: ${testFiles.join(", ")}`);
 	}
-	const tarball = join(fixture, filename);
+	tarball = join(fixture, filename);
 	await readFile(tarball);
 	execFileSync("npm", ["init", "-y"], { cwd: fixture, stdio: "ignore" });
 	execFileSync("npm", ["install", "--ignore-scripts", tarball], { cwd: fixture, stdio: "inherit" });
@@ -310,6 +455,8 @@ try {
 		stdio: "inherit",
 	});
 	await proveBundlers(fixture);
+	await proveTreeShaking(fixture);
+	await proveTemplates();
 } finally {
 	await rm(fixture, { recursive: true, force: true });
 }

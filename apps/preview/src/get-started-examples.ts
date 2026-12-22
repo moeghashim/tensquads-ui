@@ -1,21 +1,14 @@
 import pkg from "../../../package.json";
 
+export { createExample, installCommand, installExample, revision } from "./install-commands";
+
 export const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
-declare const __BUILD_COMMIT__: string;
-
-export function installCommand(commit: string) {
-	return `npm install github:moeghashim/tensquads-ui#${commit || "<commit-sha>"}`;
-}
-
-export const revision = typeof __BUILD_COMMIT__ === "string" ? __BUILD_COMMIT__ : "";
-export const installExample = installCommand(revision);
-export const createExample = `npm create vite@latest my-app -- --template react-ts
-cd my-app
-npm install`;
 export const checkExample = "node --version\nnpm ls react react-dom";
 export const localeExample = `<html lang="en" dir="ltr">
 <html lang="ar" dir="rtl" data-theme="dark">`;
 export const styleExample = `@import "@tensquads/ui/layer.css";\n@import "@tensquads/ui/fonts.css";\n@import "@tensquads/ui/tokens.css";\n@import "@tensquads/ui/styles.css";\n@import "@tensquads/ui/base.css";`;
+// A new Vite app takes the same files as JavaScript imports, in place of its index.css import.
+export const viteStyleExample = styleExample.replaceAll("@import", "import");
 export const skillInstallExample = `npx skills@latest add moeghashim/tensquads-ui --skill tensquads-ui\nnpx skills@latest add vercel-labs/ui --skill ui-sdk`;
 export const runExample = "npm run dev";
 export const reactExample = `import { useState } from "react";
@@ -45,3 +38,46 @@ export const nextLayoutExample = `import { themeInitScript } from "@tensquads/ui
 export const nextRouteExample = `import {\n  buildSystemPrompt,\n  OpenUIServerError,\n  readOpenUIRequest,\n  streamOpenUIResponse,\n} from "@tensquads/ui/openui/server";\nimport { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";\n\nexport async function POST(request: Request): Promise<Response> {\n  const apiKey = process.env.ANTHROPIC_API_KEY;\n  if (!apiKey) {\n    return Response.json({ error: "missing_api_key" }, { status: 500 });\n  }\n  try {\n    const { turns, locale } = await readOpenUIRequest(request);\n    if (turns.length === 0 || turns.at(-1)?.role !== "user") {\n      return Response.json({ error: "missing_user_turn" }, { status: 400 });\n    }\n    const system = buildSystemPrompt({\n      locale,\n      mode: "chat",\n      persona: "You are Petra, the lead squadmate for an online store.",\n      extra: "Prefer StatTile and BarChart for sales metrics, and ApprovalCard when a decision is needed.",\n    });\n    const provider = createAnthropicProvider(apiKey, "claude-haiku-5-5", { maxTokens: 2048 });\n    return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });\n  } catch (error) {\n    if (error instanceof OpenUIServerError) {\n      return Response.json({ error: error.code }, { status: error.status });\n    }\n    throw error;\n  }\n}`;
 export const agentInstallExample = `pnpm add -E @ui-sdk/react@${uiSdkVersion}`;
 export const agentBridgeExample = `"use client";\n\nimport { createAgent, registerTools } from "@ui-sdk/react/agent";\n\nexport const agent = createAgent({\n  allow: (step) => !step.confirm,\n});\n\nexport const unregisterAgentTools = registerTools(agent, {\n  allow: (step) => !step.confirm,\n});`;
+
+export const viteRecipeCopy = {
+	en: {
+		title: "Vite: change language and theme while the app runs",
+		lead: "Today is the small screen from /start.md. Keep the language in state. Set lang and dir on the html element when it changes, and pass locale to the components. ThemeToggle sets data-theme and saves the choice. Without it, leave data-theme unset and the page follows the system theme.",
+		label: "src/App.tsx",
+	},
+	ar: {
+		title: "Vite: تغيير اللغة والمظهر أثناء تشغيل التطبيق",
+		lead: "Today هي الشاشة الصغيرة في /start.md. احفظ اللغة في الحالة. اضبط lang وdir على عنصر html عند تغيرها، ومرّر locale إلى المكوّنات. يضبط ThemeToggle السمة data-theme ويحفظ الاختيار. وبدونه اترك data-theme غير مضبوطة فتتبع الصفحة مظهر النظام.",
+		label: "src/App.tsx",
+	},
+};
+export const viteRuntimeExample = `import { useLayoutEffect, useState } from "react";
+import { Button, ThemeToggle } from "@tensquads/ui/react";
+import { Today } from "./Today";
+
+type Locale = "en" | "ar";
+const names = { en: "English", ar: "العربية" };
+
+export default function App() {
+  const [locale, setLocale] = useState<Locale>("en");
+  const next = locale === "en" ? "ar" : "en";
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  }, [locale]);
+
+  return (
+    <Today
+      locale={locale}
+      actions={
+        <>
+          <Button variant="ghost" size="sm" lang={next} onClick={() => setLocale(next)}>
+            {names[next]}
+          </Button>
+          <ThemeToggle locale={locale} />
+        </>
+      }
+    />
+  );
+}`;

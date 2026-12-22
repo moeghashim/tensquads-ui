@@ -7,10 +7,29 @@ Stars use neutral Agent-UI ink tokens (`--ts-text-emphasis` when filled and `--t
 ```tsx
 import { Rating, RatingItem } from "@tensquads/ui/react";
 
-<Rating aria-label="Delivery experience" defaultValue={4}>
-  <RatingItem />
-</Rating>;
+export function DeliveryRating() {
+	return (
+		<Rating aria-label="Delivery experience" defaultValue={4}>
+			<RatingItem />
+		</Rating>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `number \| null` | No | — | Controlled score. |
+| `defaultValue` | `number \| null` | No | — | Initial score when uncontrolled. |
+| `onValueChange` | `(value: number \| null, details: ChangeDetails<RatingValueChangeReason>) => void` | No | — | Called when the score changes. |
+| `max` | `number` | No | — | Number of stars. |
+| `readOnly` | `boolean` | No | `false` | Shows a score such as an average. |
+| `deselectable` | `boolean` | No | `false` | Lets a press on the chosen star clear the score. |
+| `getValueLabel` | `(value: number, max: number) => string` | No | — | Full score that screen readers hear. |
+| `disabled` | `boolean` | No | `false` | Disables the rating. |
+
+The other UI SDK root props and native HTML props are also forwarded. Without `children`, `Rating` renders one `RatingItem` and `RatingItem` draws stars.
 
 ## Motion
 

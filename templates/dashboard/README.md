@@ -4,11 +4,11 @@ Show store metrics, a revenue trend, work by squad and recent activity.
 
 ## What it shows
 
-An overview dashboard with six headline `StatTile` metrics, a 14-day `BarChart` revenue trend, a ranked `Bars` breakdown of tasks completed by squad and a recent-activity `DataTable` with an `EmptyState` fallback. Follows [Overview](../../design/screens/Main.dc.html) and the [dashboard layout](../../DESIGN.md#41-dashboard).
+An overview dashboard with six headline `StatTile` metrics, a daily revenue chart, a ranked `Bars` breakdown of tasks completed by squad and a recent-activity `DataTable` with an `EmptyState` fallback. Follows [Overview](../../design/screens/Main.dc.html) and the [dashboard layout](../../DESIGN.md#41-dashboard).
 
 ## Files
 
-- `Dashboard.tsx` — Renders `Dashboard`, sample metrics and `DashboardProps`; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
+- `Dashboard.tsx` — Renders `Dashboard`, sample data and `DashboardProps`; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
 - `agent.ts` — client file (`"use client"`). Creates one browser UI SDK agent bridge (`getDashboardAgent`) and registers WebMCP tools with `registerTools(agent, { allow: (step) => !step.confirm })` via `registerDashboardAgentTools` and `useDashboardAgentTools`.
 - `dashboard.css` — 3:2 chart and breakdown grid and responsive stacking; stylesheet, not a client file.
 
@@ -27,23 +27,50 @@ The store and admin demos put implementation notes in a closed **How it works** 
 
 Follow the [agent bridge dependency setup](../../README.md#agent-ready-screens). Call `useDashboardAgentTools()` from `./agent` in your dashboard page to register WebMCP tools on mount and remove them on unmount. `Dashboard` does not call this hook itself. Browsers without `document.modelContext` see no change. Steps marked with `data-agent-confirm` (such as money approvals) are refused by `allow: (step) => !step.confirm`.
 
+The page:
+
+```tsx
+import { Dashboard } from "./Dashboard";
+
+export default function Page() {
+	return <Dashboard locale="en" />;
+}
+```
+
+With the side navigation, run `npx tensquads-ui add app-shell` for its files and style line, then use this page:
+
+```tsx
+import { AppShell } from "../app-shell/AppShell";
+import { Dashboard } from "./Dashboard";
+
+export default function Page() {
+	return (
+		<AppShell locale="en" current="overview">
+			<Dashboard locale="en" />
+		</AppShell>
+	);
+}
+```
+
 ## Data
 
-Sample data lives in `templates/dashboard/Dashboard.tsx`. Numeric metric values, comparison deltas, 14-day revenue points and squad breakdown values are hardcoded in `Dashboard`, not supplied by `copy`. `DashboardProps` accepts:
+Sample data lives in `templates/dashboard/Dashboard.tsx`. `DashboardProps` accepts:
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
-- `copy`: localized headings, labels and default task titles. It does not supply numeric metrics or chart series.
+- `copy`: localized headings, labels and default task titles.
+- `numbers`: `DashboardNumbers`, the headline figures (`revenue`, `revenueChange`, `orders`, `averageOrder`, `margin`, `tasksDone`, `hoursSaved`). Money is in US dollars; changes and margin are fractions.
+- `points`: `DashboardPoint[]` with one entry per day, oldest first. Use an ISO date (`YYYY-MM-DD`) for `date` and US dollars for `value`. The sample spans 14 days. For custom points, the heading and accessible label default to “Revenue” in the selected language. Set `copy.trend` to name the period. The chart highlights the second half and the revenue sparkline uses the last seven points.
 - `tasks`: `Task[]` in newest-first order (`{ id, title, squad }`). Pass an empty array `[]` to display the `EmptyState`.
 
-Every task renders with the completed status label ("Done" in English). To show live metrics, chart series or task statuses, change the copied `Dashboard.tsx` to accept those values and use them in the metric, chart and table mappings. Passing `copy` or `tasks` alone leaves the hardcoded sample figures in place.
+Every task renders with the completed status label ("Done" in English). To show other statuses, change the copied `Dashboard.tsx`.
 
 ## Components used
 
 - `PageHeader` — overview title, subtitle and sample-data badge.
 - `Badge` — marks sample figures in the header.
-- `StatTile` — six headline metrics with comparison deltas and trend sparklines.
+- `StatTile` — six headline metrics. Revenue includes a comparison and a sparkline.
 - `Card` — raised containers for the revenue chart, squad breakdown and recent activity table.
-- `BarChart` — 14-day daily revenue trend.
+- `BarChart` — daily revenue trend.
 - `Bars` — ranked horizontal bars of tasks completed by squad.
 - `DataTable` — recent squad activity with status cells.
 - `EmptyState` — quiet placeholder when `tasks` is empty.

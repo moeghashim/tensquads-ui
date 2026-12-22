@@ -14,15 +14,10 @@ export function formatSar(value: number, locale: Locale) {
 export const homeCopy = {
 	en: {
 		pillVersion: (version: string, total: number) => `v${version} · ${formatNumber(total, "en")} components`,
-		pillLink: "Explore all",
-		title: "UI components for people and agents",
-		leadBeforeBrand: "Token-based React components and OpenUI streams for tensquads and ",
-		leadBrand: "بنّاء",
-		leadAfterBrand: ". Built in English and Arabic, light and dark.",
-		leadPlain:
-			"Token-based React components and OpenUI streams for tensquads and بنّاء. Built in English and Arabic, light and dark.",
-		ctaPrimary: "Browse components",
-		ctaSecondary: "Explore foundations",
+		title: "Your whole team, on one screen",
+		lead: "Real components, both languages, both themes. Change it and watch it move.",
+		ctaPrimary: "Explore components",
+		ctaSecondary: "Give it to your agent",
 		wallLabel: "Live library components showcase",
 		wall: {
 			chatTitle: "Store workspace",
@@ -95,15 +90,10 @@ export const homeCopy = {
 	},
 	ar: {
 		pillVersion: (version: string, total: number) => `v${version} — ${formatNumber(total, "ar")} مكوّنًا`,
-		pillLink: "تصفّح الكل",
-		title: "مكوّنات واجهة للأشخاص والوكلاء",
-		leadBeforeBrand: "مكوّنات React مبنية على الرموز وبث OpenUI لمنصّتَي ",
-		leadBrand: "بنّاء",
-		leadAfterBrand: " وtensquads، بالعربية والإنجليزية وبالمظهر الفاتح والداكن.",
-		leadPlain:
-			"مكوّنات React مبنية على الرموز وبث OpenUI لمنصّتَي بنّاء وtensquads، بالعربية والإنجليزية وبالمظهر الفاتح والداكن.",
+		title: "فريقك كله على شاشة واحدة",
+		lead: "مكوّنات حقيقية بلغتين ومظهرين. غيّرها وشاهدها تتحرك.",
 		ctaPrimary: "تصفّح المكوّنات",
-		ctaSecondary: "استكشف الأسس",
+		ctaSecondary: "أعطها لوكيلك",
 		wallLabel: "عرض حي لمكوّنات المكتبة",
 		wall: {
 			chatTitle: "مساحة المتجر",

@@ -1,3 +1,4 @@
+import { galleryOrigin } from "../../../../scripts/gallery-origin";
 import { motionCopy } from "../motion-copy";
 
 const ar = {
@@ -16,7 +17,7 @@ const ar = {
 		deployed: "منشورة",
 		bugs: "الأخطاء",
 		images: "الصور",
-		imagesFoot: "{stable} مستقرة · {preview} تجريبية أو مسودة",
+		imagesFoot: "{stable} مستقرة، {preview} تجريبية أو مسودة",
 		deployments: "عمليات النشر",
 		deploymentsFoot: "{count} متأخرة عن أحدث إصدار",
 		openBugs: "الأخطاء المفتوحة",
@@ -31,7 +32,7 @@ const ar = {
 		companyUnit: "شركات",
 		squadUnit: "فرق",
 		companyDelta: "+١ خلال الأسبوعين الماضيين",
-		trialPaused: "٢ تجريبية · ١ متوقفة",
+		trialPaused: "٢ تجريبية، ١ متوقفة",
 		onlineNow: "٥٣ متصلة الآن",
 		tasksDelta: "+٩٪ مقارنة بالأسبوع الماضي",
 		payingCompanies: "٦ شركات تدفع",
@@ -41,7 +42,7 @@ const ar = {
 		requestsCount: "{count} طلبات",
 		planned: "مخططة",
 		backlog: "قائمة الانتظار",
-		bugMeta: "{id} · مفتوح منذ {age} · أبلغت عنه {accounts} حسابات",
+		bugMeta: "{id}، مفتوح منذ {age}، أبلغت عنه {accounts} حسابات",
 		emptyBugs: "لا توجد أخطاء مفتوحة",
 		emptyFeatures: "لا توجد ميزات مطلوبة",
 	},
@@ -85,8 +86,6 @@ const ar = {
 		},
 	},
 	designSystem: {
-		componentAgentPrompt: (name: string, sourceName: string) =>
-			`استخدم مكوّن ${name} من @tensquads/ui/react وفق عقد packages/ui/src/react/${sourceName}/${sourceName}.md مع الحفاظ على رموز --ts-* ودعم RTL.`,
 		brand: "نظام التصميم",
 		primaryNav: "التنقل الرئيسي",
 		skip: "انتقل إلى المحتوى",
@@ -100,7 +99,7 @@ const ar = {
 		docsAreasNav: "أقسام التوثيق",
 		breadcrumb: "مسار التنقل",
 		askAgent: "اطلب من وكيلك",
-		copyPrompt: "نسخ الأمر",
+		copyPrompt: "نسخ التوجيه",
 		copyPromptFailed: "تعذّر النسخ",
 		resources: "موارد المشروع",
 		title: "نظام تصميم\nبنّاء",
@@ -429,8 +428,9 @@ const ar = {
 		pnpmNote:
 			"إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.",
 		stylesTitle: "تحميل الأنماط",
-		stylesLead: "يأتي استيراد layer.css أولًا في ملف الأنماط العام، قبل Tailwind عند استخدامه.",
-		starterStyles: "تحل هذه الاستيرادات محل الأنماط الأولية في src/index.css، ويُحذف استيراد App.css من src/App.tsx.",
+		stylesLead: "يأتي استيراد layer.css أولًا، قبل Tailwind عند استخدامه.",
+		starterStyles:
+			'توضع هذه الأسطر في src/main.tsx مكان السطر import "./index.css";‎. ويحل مثال App.tsx أدناه محل الملف الأولي واستيراد App.css فيه.',
 		migration:
 			"يحل استيراد layer.css محل السطر القديم @layer ui-sdk, tensquads;‎. يمكن الاستغناء عن base.css فقط إذا كان التطبيق يحدّد أنماط المستند الافتراضية.",
 		stylesCodeLabel: "ملف الأنماط العام",
@@ -447,9 +447,8 @@ const ar = {
 		proofButton: "تجربة الزر",
 		proofResult: "تم تفعيل الزر",
 		agentSetup: "تعليمات الإعداد لوكيل البرمجة",
-		agentLeadIn: "نسخ خطوات إعداد التطبيق المحدّد، بما فيها الأنماط ومهارات الوكيل.",
-		agentTask:
-			"تبدأ المراجعة بملف DESIGN.md ثم القوالب ثم llms.txt ومهارة tensquads-ui. يُستورد Button من ‎@tensquads/ui/react ويُختبر إطار التركيز بمفتاح Tab.",
+		agentLeadIn: "انسخ توجيه التطبيق المحدد.",
+		agentTask: `اقرأ ${galleryOrigin}/start.md أولًا. لخاصية غامضة راجع صفحة المكوّن. دليل التصميم وقائمة القوالب لأكثر من شاشة فقط.`,
 		skillsTitle: "تثبيت مهارات الوكيل",
 		skillsLead: "توجد المهارتان في المستودع ضمن .agents/skills. وتبني مهارة tensquads-ui على مهارة UI SDK.",
 		tensquadsSkill: "إرشادات استخدام المكتبة واختيار المكوّنات وOpenUI.",
@@ -481,7 +480,7 @@ const ar = {
 			"تقبل buildSystemPrompt الخيارات locale وmode (ui أو chat) وlibrary وpersona وextra (استخدم extra لتوجيه النموذج نحو مكوّنات مسمّاة). يُخزّن ANTHROPIC_API_KEY كسرّ في Worker وتبقى بيانات الاعتماد خارج شيفرة المتصفح.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"ثبّت الإصدار المحدد، واستورد ملفات الأنماط الخمسة الواردة في «تحميل الأنماط» في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
+			"ثبّت الإصدار المحدد، وضع أسطر ‎@import الخمسة التالية في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:

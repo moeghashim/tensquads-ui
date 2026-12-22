@@ -174,7 +174,7 @@ describe("CompetitorMap", () => {
 			</div>,
 		);
 
-		expect(screen.getByRole("region", { name: "حي العليا · ٢ كم" })).toBeInTheDocument();
+		expect(screen.getByRole("region", { name: "حي العليا، ٢ كم" })).toBeInTheDocument();
 		const pin1 = screen.getByRole("button", { name: "١، غريدل آند كو" });
 		const pin2 = screen.getByRole("button", { name: "٢، بيت سماش العليا" });
 		const pin3 = screen.getByRole("button", { name: "٣، ستاك آند بن" });
@@ -379,6 +379,6 @@ describe("CompetitorMap", () => {
 		rerender(<TensquadsRenderer stream={arFixture} locale="ar" onError={onError} />);
 		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
 		expect(screen.getByRole("button", { name: "١، غريدل آند كو" })).toHaveAttribute("aria-pressed", "true");
-		expect(screen.getByText("حي العليا · ٢ كم")).toBeInTheDocument();
+		expect(screen.getByText("حي العليا، ٢ كم")).toBeInTheDocument();
 	});
 });

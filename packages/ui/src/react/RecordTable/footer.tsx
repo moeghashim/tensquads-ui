@@ -5,6 +5,7 @@
 import { type ReactElement, useState } from "react";
 import { ICON_PATHS } from "../../icons/icons.js";
 import type { Locale } from "../../schemas/index.js";
+import { isolateCurrency } from "../internal/currency.js";
 import {
 	Menu,
 	MenuContent,
@@ -103,7 +104,7 @@ function AggregateCell<T>({
 				val ? (
 					<div className="ts-rt-total">
 						<span className="ts-rt-total__label">{shortLabels[kind]}</span>
-						<span className="ts-rt-total__val">{val}</span>
+						<span className="ts-rt-total__val">{isolateCurrency(val)}</span>
 					</div>
 				) : null
 			) : (
@@ -123,7 +124,7 @@ function AggregateCell<T>({
 								{val ? (
 									<>
 										<span className="ts-rt-total__label">{shortLabels[kind]}</span>{" "}
-										<span className="ts-rt-total__val">{val}</span>
+										<span className="ts-rt-total__val">{isolateCurrency(val)}</span>
 										<span className="ts-rt-sr">{` (${col.header})`}</span>
 									</>
 								) : (
@@ -138,7 +139,7 @@ function AggregateCell<T>({
 					<MenuContent side="top" align="start" sideOffset={4}>
 						<MenuRadioGroup value={kind} onValueChange={(next) => onChange(col.id, next as Aggregate)}>
 							<MenuGroupLabel>
-								{calculateLabel} · {col.header}
+								{`${calculateLabel}${locale === "ar" ? "، " : " · "}${col.header}`}
 							</MenuGroupLabel>
 							{opts.map((opt) => (
 								<MenuRadioItem key={opt} value={opt}>

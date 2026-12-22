@@ -47,14 +47,40 @@ export function findRawColors(css) {
 	return violations;
 }
 
-export async function checkDirectory(directory) {
+function hasDirectionAncestor(selector) {
+	const direction = /:dir\b/i;
+	const checksAncestor = (list) =>
+		list.split(",").some((branch) => {
+			const compounds = branch.trim().split(/[\s>+~]+/);
+			return compounds.slice(0, -1).some((part) => direction.test(part));
+		});
+
+	let list = selector.replace(/\[[^\]]*\]/g, "[]");
+	while (direction.test(list)) {
+		const group = /\(([^()]*)\)/.exec(list);
+		if (!group) return checksAncestor(list);
+		if (checksAncestor(group[1])) return true;
+		list = list.replace(group[0], direction.test(group[1]) ? ":dir" : "");
+	}
+	return false;
+}
+
+export function findDirectionSelectors(css) {
+	const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
+	const attribute = /\[\s*dir\s*(?:\]|[~|^$*]?=)/i;
+	return Array.from(source.matchAll(/(?:^|[{};])([^{};]+)(?=\{)/g), ([, selector]) =>
+		selector.trim().replace(/\s+/g, " "),
+	).filter((selector) => attribute.test(selector) || hasDirectionAncestor(selector));
+}
+
+export async function checkDirectory(directory, find = findRawColors) {
 	const entries = await readdir(directory, { withFileTypes: true });
 	const failures = [];
 	for (const entry of entries) {
 		const path = join(directory, entry.name);
-		if (entry.isDirectory()) failures.push(...(await checkDirectory(path)));
+		if (entry.isDirectory()) failures.push(...(await checkDirectory(path, find)));
 		else if (entry.isFile() && entry.name.endsWith(".css")) {
-			const violations = findRawColors(await readFile(path, "utf8"));
+			const violations = find(await readFile(path, "utf8"));
 			for (const violation of violations) failures.push(`${path}: ${violation}`);
 		}
 	}
@@ -63,6 +89,8 @@ export async function checkDirectory(directory) {
 
 async function run() {
 	const stylesDirectory = fileURLToPath(new URL("../packages/ui/src/styles/", import.meta.url));
+	const templatesDirectory = fileURLToPath(new URL("../templates/", import.meta.url));
+	const galleryDirectory = fileURLToPath(new URL("../apps/preview/src/styles/", import.meta.url));
 	const failures = await checkDirectory(stylesDirectory);
 	if (failures.length) {
 		console.error("Raw color literals found in UI styles. Use Agent-UI color tokens instead:");
@@ -70,6 +98,18 @@ async function run() {
 		process.exitCode = 1;
 	} else {
 		console.log("UI styles use no raw color literals.");
+	}
+	const directionFailures = [
+		...(await checkDirectory(stylesDirectory, findDirectionSelectors)),
+		...(await checkDirectory(templatesDirectory, findDirectionSelectors)),
+		...(await checkDirectory(galleryDirectory, findDirectionSelectors)),
+	];
+	if (directionFailures.length) {
+		console.error("Ancestor direction selectors found. Use :dir(rtl) on the element or a logical property:");
+		for (const failure of directionFailures) console.error(`- ${failure}`);
+		process.exitCode = 1;
+	} else {
+		console.log("Styles use no ancestor direction selectors.");
 	}
 }
 

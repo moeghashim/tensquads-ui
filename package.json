@@ -4,13 +4,28 @@
 	"description": "Shared UI components for tensquads and بنّاء",
 	"license": "MIT",
 	"type": "module",
+	"sideEffects": [
+		"**/*.css",
+		"**/*.openui.js"
+	],
 	"files": [
 		"packages/ui/dist/**",
+		"llms.txt",
+		"templates/**",
+		"!templates/**/*.test.*",
+		"packages/ui/src/react/*/*.md",
+		"packages/ui/src/icons/Icon.md",
 		"THIRD_PARTY_NOTICES.md"
 	],
 	"engines": {
-		"node": "26.x",
-		"pnpm": "10.x"
+		"node": ">=20.20"
+	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "26.x",
+			"onFail": "warn"
+		}
 	},
 	"packageManager": "pnpm@10.34.9",
 	"bin": {
@@ -60,6 +75,7 @@
 		"dev": "pnpm --filter @tensquads/preview run dev",
 		"build:preview": "pnpm --filter @tensquads/preview run build",
 		"deploy:preview": "pnpm --filter @tensquads/preview run deploy",
+		"render:preview": "pnpm --filter @tensquads/preview run build && pnpm --filter @tensquads/preview run pages",
 		"check:preview": "pnpm --filter @tensquads/preview run check",
 		"typecheck:preview": "pnpm --filter @tensquads/preview run typecheck",
 		"test:preview": "pnpm --filter @tensquads/preview run test",

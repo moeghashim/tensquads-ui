@@ -11,6 +11,7 @@ import {
 import { createParts } from "@ui-sdk/react/primitive";
 import { type CSSProperties, type HTMLAttributes, useId, useMemo, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
+import { isolateCurrency } from "../internal/currency.js";
 
 export interface ScatterPlotPoint {
 	id: string;
@@ -379,7 +380,7 @@ export function ScatterPlot({
 							className="ts-scatter-plot__y-tick"
 							style={{ "--ts-scatter-y": `${yPct(tick).toFixed(3)}%` } as CSSProperties}
 						>
-							{resolvedFormatY(tick)}
+							{isolateCurrency(resolvedFormatY(tick))}
 						</span>
 					))}
 				</div>
@@ -453,7 +454,7 @@ export function ScatterPlot({
 							className="ts-scatter-plot__x-tick"
 							style={{ "--ts-scatter-x": `${xPct(tick).toFixed(3)}%` } as CSSProperties}
 						>
-							{resolvedFormatX(tick)}
+							{isolateCurrency(resolvedFormatX(tick))}
 						</span>
 					))}
 				</div>
@@ -467,7 +468,9 @@ export function ScatterPlot({
 				<Parts.Detail className="ts-scatter-plot__detail">
 					<span className="ts-scatter-plot__detail-name">{selectedPoint.label}</span>
 					<span className="ts-scatter-plot__detail-values">
-						{resolvedFormatX(selectedPoint.x)} · {resolvedFormatY(selectedPoint.y)}
+						{isolateCurrency(resolvedFormatX(selectedPoint.x))}
+						{locale === "ar" ? "، " : " · "}
+						{isolateCurrency(resolvedFormatY(selectedPoint.y))}
 					</span>
 					{selectedPoint.detail ? (
 						<span className="ts-scatter-plot__detail-note">{selectedPoint.detail}</span>

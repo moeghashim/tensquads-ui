@@ -40,6 +40,16 @@ Copy `templates/team-board/` and its sibling folder `templates/app-shell/` into 
 @import "./team-board.css";
 ```
 
+The page:
+
+```tsx
+import { TeamBoard } from "./TeamBoard";
+
+export default function Page() {
+	return <TeamBoard locale="en" />;
+}
+```
+
 ## Data
 
 Sample English and Arabic board data lives in `templates/team-board/TeamBoard.tsx` (`createTeamBoardSampleData`). `TeamBoard` is transport-agnostic and accepts plain data via `TeamBoardProps`:

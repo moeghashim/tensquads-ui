@@ -2,29 +2,37 @@
 
 A tabular number that rolls changed digits vertically when its value updates, formatted for English or Arabic.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `value` | `number` | Numeric value to format and display. |
-| `locale` | `"en" \| "ar"` | Selects English (`en-US`) or Arabic-Indic (`ar-EG-u-nu-arab`) formatting. Defaults to `"en"`. |
-| `format` | `Intl.NumberFormatOptions` | Optional `Intl.NumberFormat` options such as currency, percent, or fraction digits. |
-| `label` | `string` | Optional screen-reader context label read before the formatted value. |
+```tsx
+import { RollingNumber } from "@tensquads/ui/react";
+
+export function TodaysRevenue() {
+	return (
+		<RollingNumber
+			value={14820.5}
+			locale="en"
+			format={{ style: "currency", currency: "SAR" }}
+			label="Today's revenue"
+		/>
+	);
+}
+```
 
 `RollingNumber` makes the internal D36 rolling-digits primitive public with a stable React API. Only digits that change roll vertically, staggered from the last digit. Screen readers announce the full formatted value once through a polite live region.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `number` | Yes | — | Number to format and show. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | `en-US` or Arabic-Indic (`ar-EG-u-nu-arab`) formatting. |
+| `format` | `Intl.NumberFormatOptions` | No | — | Formatting options such as currency, percent or fraction digits. |
+| `label` | `string` | No | — | Screen-reader context read before the value. |
+
+Native `span` props (except `children`) are also forwarded.
 
 ## Motion
 
 Changed digits travel vertically through a clipped `1lh` reel using `--ts-ease-move` and `--ts-stagger`. Reduced motion replaces the reel travel with a fade over `--ts-duration-basic`.
-
-```tsx
-import { RollingNumber } from "@tensquads/ui/react";
-
-<RollingNumber
-  value={14820.5}
-  locale="en"
-  format={{ style: "currency", currency: "SAR" }}
-  label="Today's revenue"
-/>
-```
 
 ## OpenUI
 

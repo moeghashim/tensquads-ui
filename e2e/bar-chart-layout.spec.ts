@@ -1,9 +1,73 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BarChart } from "../packages/ui/src/react/BarChart/BarChart";
 import { expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+
+// Each label is centred under its column, and no label passes the edge of the plot.
+async function expectCentredLabels(chart: Locator) {
+	await expect
+		.poll(() =>
+			chart.evaluate((element) => {
+				const canvas = element.querySelector(".ts-bar-chart__canvas")!.getBoundingClientRect();
+				const columns = Array.from(element.querySelectorAll(".ts-bar-chart__column"), (item) =>
+					item.getBoundingClientRect(),
+				);
+				return Array.from(element.querySelectorAll(".ts-bar-chart__tick > span"), (label, index) => {
+					const box = label.getBoundingClientRect();
+					const column = columns[index]!;
+					const offCentre = Math.abs((box.left + box.right) / 2 - (column.left + column.right) / 2);
+					return offCentre > 1 || box.left < canvas.left - 0.5 || box.right > canvas.right + 0.5;
+				}).filter(Boolean).length;
+			}),
+		)
+		.toBe(0);
+}
+
+const scrollState = (region: Locator) =>
+	region.evaluate((element) => ({
+		at: element.scrollLeft,
+		hidden: element.scrollWidth - element.clientWidth,
+		page: window.scrollY,
+	}));
+
+// Narrow the chart until it must scroll, then read where the plot is.
+async function narrow(page: Page, chart: Locator, width: number) {
+	await chart.evaluate((element, width) => {
+		(element as HTMLElement).style.maxInlineSize = `${width}px`;
+	}, width);
+	await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+}
+
+for (const { locale, direction, region, sign } of [
+	{ locale: "en", direction: "ltr", region: "OpenUI fixture", sign: 1 },
+	{ locale: "ar", direction: "rtl", region: "عينة OpenUI", sign: -1 },
+] as const) {
+	test(`BarChart that scrolls starts at the newest point in ${direction}`, async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 900 });
+		await openPreview(page, { locale, direction, theme: "light" }, "/components/BarChart");
+		const chart = page.getByRole("region", { name: region }).locator(".ts-bar-chart");
+		const scrollRegion = chart.locator(".ts-bar-chart__scroll");
+		await expect(chart.locator(".ts-bar-chart__column")).toHaveCount(14);
+		const before = await page.evaluate(() => window.scrollY);
+		await narrow(page, chart, 220);
+		await expect
+			.poll(async () => {
+				const { at, hidden } = await scrollState(scrollRegion);
+				return hidden > 0 && Math.abs(at - sign * hidden) <= 1;
+			})
+			.toBe(true);
+		expect((await scrollState(scrollRegion)).page).toBe(before);
+		await expectCentredLabels(chart);
+		// A reader who scrolls away keeps that place when the chart changes size.
+		await scrollRegion.evaluate((element) => {
+			element.scrollLeft = 0;
+		});
+		await narrow(page, chart, 200);
+		expect((await scrollState(scrollRegion)).at).toBe(0);
+	});
+}
 
 for (const direction of ["ltr", "rtl"] as const) {
 	test(`BarChart reserves formatted axis space in ${direction}`, async ({ page }) => {
@@ -78,6 +142,7 @@ test("BarChart fixture keeps date labels readable and sticky axis in en", async 
 				}),
 			)
 			.toBe(true);
+		await expectCentredLabels(chart);
 		if (width === 390) await expectNoHorizontalScroll(page);
 	}
 	const first = chart.getByRole("button").first();
@@ -142,6 +207,7 @@ test("BarChart fixture keeps Arabic date labels readable and sticky axis in rtl"
 				}),
 			)
 			.toBe(true);
+		await expectCentredLabels(chart);
 		if (width === 390) await expectNoHorizontalScroll(page);
 	}
 	// Narrow the chart card so compact Arabic labels require horizontal scrolling inside the plot viewport.

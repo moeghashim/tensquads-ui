@@ -24,6 +24,7 @@ import {
 	ChatReply,
 	ChatUserMessage,
 	Chip,
+	Citation,
 	CompetitorMap,
 	DataTable,
 	Distribution,
@@ -79,6 +80,7 @@ import type { ComponentName } from "../catalog";
 import { siteCopy } from "../copy";
 import type { Direction, Locale } from "../state";
 
+import { useCardPlay } from "./catalog-play";
 import { MiniMapExample } from "./workflow-examples";
 
 const fixtures = import.meta.glob<string>("../../../../packages/ui/src/react/*/*.fixture.*.txt", {
@@ -88,6 +90,89 @@ const fixtures = import.meta.glob<string>("../../../../packages/ui/src/react/*/*
 });
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/** The width a specimen is laid out at before it is scaled to the stage. The default is 14rem. */
+const specimenWidths: Partial<Record<ComponentName, string>> = {
+	ActivityFeed: "24rem",
+	ApprovalCard: "22rem",
+	BarChart: "18rem",
+	Breadcrumbs: "max-content",
+	BulkGeneration: "24rem",
+	Citation: "max-content",
+	CodeBlock: "20rem",
+	CopyField: "22rem",
+	GenerationQueue: "22rem",
+	GoalCard: "24rem",
+	HoursGrid: "18rem",
+	LiveRuns: "24rem",
+	MiniMap: "24rem",
+	OtpInput: "max-content",
+	Pagination: "max-content",
+	Progress: "14rem",
+	RecordTable: "22rem",
+	ScatterPlot: "22rem",
+	SearchActivity: "22.5rem",
+	SiteBuildMap: "24rem",
+	StageTrack: "24rem",
+	StarterCards: "18rem",
+	Tabs: "max-content",
+	TaskQueue: "22rem",
+	TimeInput: "18rem",
+	VideoPlayer: "18rem",
+	WebsiteBuildFrame: "24rem",
+	WorkflowCard: "24rem",
+};
+
+/** A small specimen in a catalog card grows up to this much. Elsewhere it stays at its real size. */
+const CARD_MAX_SCALE = 1.35;
+
+/** A specimen of one or two small marks grows more, so it does not sit in an empty box. */
+const cardMaxScales: Partial<Record<ComponentName, number>> = {
+	Citation: 2,
+	CopyButton: 2.4,
+	Kbd: 3.2,
+	RollingNumber: 1.7,
+	StatusIcon: 1.7,
+	ThemeToggle: 2.8,
+};
+
+/** A streamed preview shows less than its fixture, so it can be read, and names no real person. */
+const cardSamples: Partial<Record<ComponentName, (stream: string) => string>> = {
+	CodeBlock: (stream) =>
+		stream
+			.replace("verifyWebhook(body, header, secret)", "verify(body, sig)")
+			.replace("verify-webhook.ts", "verify.ts"),
+	CopyField: (stream) => stream.replace("/v1/webhooks/orders", "/v1"),
+	GoalCard: (stream) =>
+		stream
+			.replace(/\{"id": "s1"[^}]*\}, /, "")
+			.replace("for Moe", "for the owner")
+			.replace("on Moe to", "on the owner to")
+			.replace("لمو", "للمالك")
+			.replace("موافقة مو ", "موافقة المالك "),
+};
+
+// Both localized fixtures start on the first or second option.
+const selectThirdOption = (stream: string) =>
+	stream.replace(/(\["[^"]*", "[^"]*", )("[^"]*")(.*\], )"[^"]*"/, "$1$2$3$2");
+
+/** What a streamed preview does when its card is active: the same stream with a new value. */
+const playedStreams: Partial<Record<ComponentName, (stream: string) => string>> = {
+	Accordion: (stream) => stream.replace('["delivery"]', '["refunds"]'),
+	Checkbox: (stream) => stream.replace(", true, false", ", false, false"),
+	Combobox: selectThirdOption,
+	Pagination: (stream) => stream.replace(", 12, 3, ", ", 12, 4, "),
+	Radio: (stream) => stream.replace(/(\["[^"]*", )("[^"]*")(.*\], )"[^"]*"/, "$1$2$3$2"),
+	Rating: (stream) => stream.replace(", 4, 5, ", ", 5, 5, "),
+	RollingNumber: (stream) => stream.replace("14820.5", "15096.75"),
+	SegmentedControl: (stream) => stream.replace(/(\[("[^"]*").*\], )"[^"]*"\)/, "$1$2)"),
+	Select: selectThirdOption,
+	Slider: (stream) => stream.replace(", 500, ", ", 800, "),
+	StageTrack: (stream) => stream.replace(/\)\s*$/, ', "running")'),
+	Switch: (stream) => stream.replace(", true, false", ", false, false"),
+	Tabs: (stream) => stream.replace('], "overview")', '], "fulfillment")'),
+	Tree: (stream) => stream.replace('], "mugs")', '], "boards")'),
+};
 
 export function CatalogPreview({
 	name,
@@ -100,6 +185,7 @@ export function CatalogPreview({
 }) {
 	const stage = useRef<HTMLDivElement>(null);
 	const specimen = useRef<HTMLDivElement>(null);
+	const playing = useCardPlay(stage);
 
 	useIsomorphicLayoutEffect(() => {
 		const frame = stage.current;
@@ -111,7 +197,8 @@ export function CatalogPreview({
 			const availableWidth = frame.clientWidth - 24;
 			const availableHeight = frame.clientHeight - 24;
 			if (availableWidth <= 0 || availableHeight <= 0 || !content.offsetWidth || !content.offsetHeight) return;
-			const scale = Math.min(1, availableWidth / content.offsetWidth, availableHeight / content.offsetHeight);
+			const maxScale = frame.closest("[data-play-card]") ? (cardMaxScales[name] ?? CARD_MAX_SCALE) : 1;
+			const scale = Math.min(maxScale, availableWidth / content.offsetWidth, availableHeight / content.offsetHeight);
 			content.style.setProperty("--specimen-scale", String(Math.max(0, scale)));
 			content.dataset.scaled = "true";
 		};
@@ -126,32 +213,39 @@ export function CatalogPreview({
 		};
 	}, [name, locale, direction]);
 
-	const specimenWidth =
-		name === "SearchActivity"
-			? "22.5rem"
-			: name === "LiveRuns" ||
-					name === "TaskQueue" ||
-					name === "GenerationQueue" ||
-					name === "BulkGeneration" ||
-					name === "SiteBuildMap" ||
-					name === "WebsiteBuildFrame"
-				? "26rem"
-				: undefined;
+	const specimenWidth = specimenWidths[name];
 
 	return (
-		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
+		<div
+			className="component-card__stage"
+			data-component={name}
+			data-play={playing || undefined}
+			inert
+			aria-hidden="true"
+			ref={stage}
+		>
 			<div
 				className="component-card__specimen"
 				ref={specimen}
 				style={{ inlineSize: specimenWidth, maxInlineSize: specimenWidth }}
 			>
-				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
+				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} playing={playing} />
 			</div>
 		</div>
 	);
 }
 
-function Specimen({ name, locale, direction }: { name: ComponentName; locale: Locale; direction: Direction }) {
+function Specimen({
+	name,
+	locale,
+	direction,
+	playing,
+}: {
+	name: ComponentName;
+	locale: Locale;
+	direction: Direction;
+	playing: boolean;
+}) {
 	const copy = siteCopy[locale].designSystem;
 	const fixture = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`] ?? null;
 	switch (name) {
@@ -182,7 +276,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 		case "Avatar":
 			return (
 				<div className="catalog-sample-row">
-					<Avatar initials={locale === "ar" ? "مو" : "MG"} presence="online" locale={locale} />
+					<Avatar initials={locale === "ar" ? "سك" : "SK"} presence="online" locale={locale} />
 					<Avatar squadmate="petra" state="running" presence="online" locale={locale} />
 				</div>
 			);
@@ -193,7 +287,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					locale={locale}
 					overflow={2}
 					items={[
-						{ id: "moe", initials: locale === "ar" ? "مو" : "MG", presence: "online" },
+						{ id: "sara", initials: locale === "ar" ? "سك" : "SK", presence: "online" },
 						{ id: "petra", squadmate: "petra", state: "idle", presence: "online" },
 						{ id: "pisa", squadmate: "pisa", state: "running", presence: "away" },
 					]}
@@ -214,15 +308,24 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						</BreadcrumbsItem>
 						<BreadcrumbsSeparator />
 						<BreadcrumbsItem>
-							<BreadcrumbsPage>#1044</BreadcrumbsPage>
+							<BreadcrumbsPage>{locale === "ar" ? "#١٠٤٤" : "#1044"}</BreadcrumbsPage>
 						</BreadcrumbsItem>
 					</BreadcrumbsList>
 				</Breadcrumbs>
 			);
 		case "Chip":
 			return <Chip name="response_schema" icon="◇" render={<span />} />;
+		case "Citation":
+			return (
+				<p className="catalog-citation">
+					{locale === "ar" ? "وصل كوبان مكسورين. " : "Two mugs arrived broken. "}
+					<Citation index={1} title={locale === "ar" ? "ملاحظة الإرجاع" : "Return note"} locale={locale} />
+				</p>
+			);
 		case "Progress":
-			return <Progress value={60} locale={locale} label={locale === "ar" ? "تجهيز الشحن" : "Dispatch"} />;
+			return (
+				<Progress value={playing ? 100 : 60} locale={locale} label={locale === "ar" ? "تجهيز الشحن" : "Dispatch"} />
+			);
 		case "Skeleton":
 			return (
 				<div style={{ display: "grid", gap: "var(--ts-space-2)", inlineSize: "14rem" }}>
@@ -290,7 +393,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							{locale === "ar" ? "تم إرسال التأكيد" : "Confirmation shipped"}
 						</strong>
 						<p data-slot="toast-description" className="ts-toast__description">
-							{locale === "ar" ? "أُرسل للطلب #1044." : "Sent for order #1044."}
+							{locale === "ar" ? "أُرسل للطلب #١٠٤٤." : "Sent for order #1044."}
 						</p>
 					</div>
 				</div>
@@ -327,15 +430,15 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 				<Bars
 					caption={copy.orders}
 					rows={[
-						{ label: copy.store, display: "74%", value: 74 },
-						{ label: copy.direct, display: "42%", value: 42 },
+						{ label: copy.store, display: locale === "ar" ? "٧٤٪" : "74%", value: 74 },
+						{ label: copy.direct, display: locale === "ar" ? "٤٢٪" : "42%", value: 42 },
 					]}
 				/>
 			);
 		case "Card":
 			return (
-				<Card title={copy.revenue} subtitle={copy.thisWeek} count="2">
-					<strong dir="ltr">$1,284</strong>
+				<Card title={copy.revenue} subtitle={copy.thisWeek} count={locale === "ar" ? "٢" : "2"}>
+					<strong>{locale === "ar" ? "١٬٢٨٤ ر.س." : "$1,284"}</strong>
 				</Card>
 			);
 		case "Chat":
@@ -444,18 +547,18 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 			return (
 				<HoursGrid
 					caption={locale === "ar" ? "ساعات العمل" : "Opening hours"}
-					startHour={20}
+					startHour={22}
 					endHour={3}
 					rows={[
 						{
 							id: "griddle",
 							label: locale === "ar" ? "غريدل آند كو" : "Griddle & Co.",
-							spans: [{ start: 20, end: 1 }],
+							spans: [{ start: 22, end: 1 }],
 						},
 						{
 							id: "your-spot",
 							label: locale === "ar" ? "موقعك المقترح" : "Your spot",
-							spans: [{ start: 20, end: 3 }],
+							spans: [{ start: 22, end: 3 }],
 						},
 					]}
 					highlightedRowId="your-spot"
@@ -544,9 +647,9 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 				/>
 			);
 		case "BranchSwitcher":
-			return <BranchSwitcher defaultValue={2} total={3} locale={locale} />;
+			return <BranchSwitcher value={playing ? 3 : 2} total={3} locale={locale} />;
 		case "Feedback":
-			return <Feedback defaultValue="up" locale={locale} />;
+			return <Feedback value={playing ? "down" : "up"} locale={locale} />;
 		case "Field":
 			return (
 				<Field name="workspace">
@@ -698,26 +801,28 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 		case "Sidebar":
 			return (
 				<Sidebar label={copy.overview}>
-					<SidebarItem icon="▦" active>
+					<SidebarItem icon="▦" active={!playing}>
 						{copy.overview}
 					</SidebarItem>
-					<SidebarItem icon="◈">{copy.settings}</SidebarItem>
+					<SidebarItem icon="◈" active={playing}>
+						{copy.settings}
+					</SidebarItem>
 				</Sidebar>
 			);
 		case "StatTile":
 			return (
 				<StatTile
 					label={copy.orders}
-					value="1,284"
-					delta={{ text: "+12%", tone: "positive" }}
+					value={locale === "ar" ? (playing ? "١٬٣٠٢" : "١٬٢٨٤") : playing ? "1,302" : "1,284"}
+					delta={{ text: locale === "ar" ? "+١٢٪" : "+12%", tone: "positive" }}
 					series={[3, 5, 4, 8, 6, 9, 7]}
 				/>
 			);
 		case "ThemeToggle":
 			return (
 				<div className="catalog-sample-row">
-					<ThemeToggle value="light" locale={locale} />
-					<ThemeToggle value="dark" locale={locale} />
+					<ThemeToggle value={playing ? "dark" : "light"} locale={locale} />
+					<ThemeToggle value={playing ? "light" : "dark"} locale={locale} />
 				</div>
 			);
 		case "Toolbar":
@@ -730,7 +835,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							id: "select",
 							label: copy.select,
 							icon: <span>↖</span>,
-							pressed: true,
+							pressed: !playing,
 							onPressedChange: () => undefined,
 						},
 						{
@@ -738,7 +843,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 							id: "pan",
 							label: copy.pan,
 							icon: <span>✥</span>,
-							pressed: false,
+							pressed: playing,
 							onPressedChange: () => undefined,
 						},
 					]}
@@ -764,7 +869,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{
 							id: "r1",
 							agent: "zurich",
-							title: locale === "ar" ? "مطابقة تسويات مدى" : "Reconcile Mada settlements",
+							title: locale === "ar" ? "تسويات مدى" : "Mada settlements",
 							state: "needs",
 							mine: true,
 						},
@@ -788,21 +893,14 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 						{
 							id: "g1",
 							type: "image",
-							prompt: locale === "ar" ? "إبريق خزفي لقطة استوديو" : "Ceramic kettle studio angle",
+							prompt: locale === "ar" ? "إبريق خزفي" : "Kettle photo",
 							status: "running",
 							progress: 64,
 						},
 						{
-							id: "g2",
-							type: "video",
-							prompt: locale === "ar" ? "مقطع قصير لصبّ القهوة" : "Pour-over steam reel",
-							status: "queued",
-							position: 2,
-						},
-						{
 							id: "g3",
 							type: "audio",
-							prompt: locale === "ar" ? "تعليق صوتي عربي للمنتج" : "Product intro voiceover",
+							prompt: locale === "ar" ? "تعليق صوتي" : "Voiceover",
 							status: "done",
 							seconds: 14,
 						},
@@ -854,7 +952,6 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					locale={locale}
 					sections={[
 						{ id: "hero", label: locale === "ar" ? "الواجهة" : "Hero", state: "done" },
-						{ id: "menu", label: locale === "ar" ? "القائمة" : "Menu", state: "done", kind: "grid" },
 						{
 							id: "orders",
 							label: locale === "ar" ? "الطلب والدفع" : "Order & checkout",
@@ -889,13 +986,6 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 								locale === "ar" ? "شريحتا لحم على خبز بريوش محمّص." : "Double-seared beef on toasted brioche.",
 							why: locale === "ar" ? "لا منافس بعد ١ فجراً." : "No competitor open after 01:00.",
 							state: "done",
-						},
-						{
-							id: "location",
-							tag: locale === "ar" ? "العليا · ١٨:٠٠ – ٠٣:٠٠" : "Olaya · 18:00 – 03:00",
-							title: locale === "ar" ? "الموقع وساعات العمل" : "Location & hours",
-							why: locale === "ar" ? "ساعات واضحة للاستلام." : "Clear late-night hours.",
-							state: "queued",
 						},
 					]}
 				/>
@@ -944,7 +1034,29 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					]}
 				/>
 			);
-		default:
-			return <TensquadsRenderer stream={fixture} locale={locale} />;
+		case "Squadmate":
+			// Portraits under 64 px move with CSS only, so no card loads the 3D scene.
+			return (
+				<div className="catalog-squad">
+					{(["petra", "machu", "angkor"] as const).map((agent) => (
+						<Squadmate
+							key={agent}
+							agent={agent}
+							state={playing ? "running" : "idle"}
+							size={56}
+							locale={locale}
+							animated={playing}
+						/>
+					))}
+				</div>
+			);
+		default: {
+			const sample = cardSamples[name];
+			const played = playing ? playedStreams[name] : undefined;
+			let stream = sample && fixture ? sample(fixture) : fixture;
+			if (played) stream = played(stream ?? "");
+			const key = ["Accordion", "Pagination", "Tabs", "Tree"].includes(name) ? stream : undefined;
+			return <TensquadsRenderer key={key} stream={stream} locale={locale} />;
+		}
 	}
 }

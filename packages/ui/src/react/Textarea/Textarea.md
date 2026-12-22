@@ -7,11 +7,30 @@ Import `Textarea` and `createInputController` from `@tensquads/ui/react`. They w
 ```tsx
 import { Field, FieldLabel, Textarea } from "@tensquads/ui/react";
 
-<Field name="packingNote">
-  <FieldLabel>Packing note</FieldLabel>
-  <Textarea placeholder="Add handling instructions for Giza" rows={3} />
-</Field>;
+export function PackingNote() {
+	return (
+		<Field name="packingNote">
+			<FieldLabel>Packing note</FieldLabel>
+			<Textarea placeholder="Add handling instructions for Giza" rows={3} />
+		</Field>
+	);
+}
 ```
+
+## Props
+
+Every part also forwards the other UI SDK and native HTML props of its element, including `render` and `className`.
+
+### Textarea
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | No | — | Controlled text. |
+| `defaultValue` | `string` | No | — | Initial text when uncontrolled. |
+| `onValueChange` | `(value: string, details: ChangeDetails<InputValueChangeReason>) => void` | No | — | Called when the text changes. |
+| `autoResize` | `boolean` | No | — | Grows the field with its content. |
+| `submitShortcut` | `"enter" \| "mod+enter"` | No | — | Keys that submit the form. |
+| `disabled` | `boolean` | No | — | Disables the field. |
 
 ## Motion
 

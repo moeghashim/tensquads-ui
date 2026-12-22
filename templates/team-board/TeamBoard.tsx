@@ -230,8 +230,8 @@ const boardCopy = {
 	en: {
 		workspace: "Store workspace",
 		brandMark: "S",
-		owner: "Moe",
-		ownerInitials: "M",
+		owner: "Sam",
+		ownerInitials: "S",
 		ownerRole: "Store owner",
 		lead: "Squad lead",
 		roles: { pisa: "Orders", kyoto: "Support", rio: "Marketing", zurich: "Finance", giza: "Inventory" },
@@ -265,7 +265,7 @@ const boardCopy = {
 		resumedTitle: "Run resumed",
 		retriedTitle: "Run retried",
 		rulesTitle: "Board rules active",
-		rulesBody: "Squadmates ask Moe before confirming payouts or refunds.",
+		rulesBody: "Squadmates ask Sam before confirming payouts or refunds.",
 		jobPaused: "Background job paused",
 		jobResumed: "Background job resumed",
 		jobRetried: "Background job retried",
@@ -275,8 +275,8 @@ const boardCopy = {
 	ar: {
 		workspace: "مساحة عمل المتجر",
 		brandMark: "م",
-		owner: "مو",
-		ownerInitials: "م",
+		owner: "سام",
+		ownerInitials: "س",
 		ownerRole: "صاحب المتجر",
 		lead: "قائدة الفريق",
 		roles: { pisa: "الطلبات", kyoto: "الدعم", rio: "التسويق", zurich: "المالية", giza: "المخزون" },
@@ -310,7 +310,7 @@ const boardCopy = {
 		resumedTitle: "استؤنفت المهمة",
 		retriedTitle: "أُعيد تشغيل المهمة",
 		rulesTitle: "قواعد اللوحة مفعّلة",
-		rulesBody: "يطلب الفريق موافقة مو قبل تأكيد الصرف أو الاسترداد.",
+		rulesBody: "يطلب الفريق موافقة سام قبل تأكيد الصرف أو الاسترداد.",
 		jobPaused: "تم إيقاف مهمة الخلفية مؤقتًا",
 		jobResumed: "استؤنفت مهمة الخلفية",
 		jobRetried: "أُعيد تشغيل مهمة الخلفية",
@@ -334,7 +334,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 	const giza = squadmateCharacterName("giza", locale);
 
 	const members: TeamBoardMember[] = [
-		{ id: "moe", kind: "person", name: t.owner, role: t.ownerRole, initials: t.ownerInitials, presence: "online" },
+		{ id: "owner", kind: "person", name: t.owner, role: t.ownerRole, initials: t.ownerInitials, presence: "online" },
 		{
 			id: "petra",
 			kind: "squadmate",
@@ -413,7 +413,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 					{
 						id: "e1",
 						title: "بدء المهمة",
-						description: "بيزا عبر مو",
+						description: "بيزا عبر سام",
 						time: "٠٩:٤٢:٠١",
 						tone: "default",
 						status: "complete",
@@ -469,7 +469,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 					{
 						id: "ke1",
 						title: "بدء المهمة",
-						description: "كيوتو عبر مو",
+						description: "كيوتو عبر سام",
 						time: "٠٩:٤٥:٠٢",
 						tone: "default",
 						status: "complete",
@@ -498,7 +498,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 				title: "مطابقة دفعة تسوية مدى",
 				state: "paused",
 				elapsed: "٠١:٢٤",
-				note: `بانتظار تأكيد مو لصرف مبلغ ${formatSar(14280, "ar")}.`,
+				note: `بانتظار تأكيد سام لصرف مبلغ ${formatSar(14280, "ar")}.`,
 				steps: [
 					{ id: "z1", status: "done", label: "مطابقة ٣٨ طلبًا محصّلًا" },
 					{ id: "z2", status: "paused", label: "تأكيد حد صرف التسوية" },
@@ -508,7 +508,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 					{
 						id: "ze1",
 						title: "بدء المطابقة",
-						description: "زيورخ عبر مو",
+						description: "زيورخ عبر سام",
 						time: "٠٩:٣٠:٠٠",
 						tone: "default",
 						status: "complete",
@@ -516,7 +516,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 					{
 						id: "ze2",
 						title: "تجاوز حد الصرف",
-						description: `المبلغ ${formatSar(14280, "ar")} يحتاج موافقة مو`,
+						description: `المبلغ ${formatSar(14280, "ar")} يحتاج موافقة سام`,
 						time: "٠٩:٣١:٢٤",
 						tone: "warning",
 						status: "current",
@@ -539,7 +539,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 					{
 						id: "ge1",
 						title: "بدء المزامنة",
-						description: "الجيزة عبر مو",
+						description: "الجيزة عبر سام",
 						time: "٠٩:٣٨:١٠",
 						tone: "default",
 						status: "complete",
@@ -623,8 +623,8 @@ export function createTeamBoardSampleData(locale: Locale): {
 						duration: 2.5,
 						status: "done",
 						detail: {
-							input: "ملخّص مو: مقارنة شرائح الأسعار ومواعيد التوصيل للمستلزمات المنزلية في الرياض.",
-							outputs: [{ kind: "draft", label: "نطاق البحث", meta: "٤ فئات · ٣ شرائح سعر" }],
+							input: "ملخّص سام: مقارنة شرائح الأسعار ومواعيد التوصيل للمستلزمات المنزلية في الرياض.",
+							outputs: [{ kind: "draft", label: "نطاق البحث", meta: "٤ فئات، ٣ شرائح سعر" }],
 						},
 					},
 					{
@@ -701,7 +701,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 				{
 					id: "e1",
 					title: "Run invoked",
-					description: "Pisa via Moe",
+					description: "Pisa via Sam",
 					time: "09:42:01",
 					tone: "default",
 					status: "complete",
@@ -757,7 +757,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 				{
 					id: "ke1",
 					title: "Run invoked",
-					description: "Kyoto via Moe",
+					description: "Kyoto via Sam",
 					time: "09:45:02",
 					tone: "default",
 					status: "complete",
@@ -786,7 +786,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 			title: "Reconcile Mada settlement batch",
 			state: "paused",
 			elapsed: "01:24",
-			note: `Waiting for Moe to confirm ${formatSar(14280, "en")} payout.`,
+			note: `Waiting for Sam to confirm ${formatSar(14280, "en")} payout.`,
 			steps: [
 				{ id: "z1", status: "done", label: "Match 38 captured orders" },
 				{ id: "z2", status: "paused", label: "Confirm settlement payout threshold" },
@@ -796,7 +796,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 				{
 					id: "ze1",
 					title: "Batch started",
-					description: "Zurich via Moe",
+					description: "Zurich via Sam",
 					time: "09:30:00",
 					tone: "default",
 					status: "complete",
@@ -804,7 +804,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 				{
 					id: "ze2",
 					title: "Payout threshold reached",
-					description: `${formatSar(14280, "en")} waiting for Moe`,
+					description: `${formatSar(14280, "en")} waiting for Sam`,
 					time: "09:31:24",
 					tone: "warning",
 					status: "current",
@@ -827,7 +827,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 				{
 					id: "ge1",
 					title: "Sync started",
-					description: "Giza via Moe",
+					description: "Giza via Sam",
 					time: "09:38:10",
 					tone: "default",
 					status: "complete",
@@ -911,7 +911,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 					duration: 2.5,
 					status: "done",
 					detail: {
-						input: "Brief from Moe: compare delivery promises, price bands and launch messaging in Riyadh.",
+						input: "Brief from Sam: compare delivery promises, price bands and launch messaging in Riyadh.",
 						outputs: [{ kind: "draft", label: "Research brief", meta: "4 categories · 3 price bands" }],
 					},
 				},
@@ -1392,7 +1392,9 @@ export function TeamBoard({
 											onClick={() => handleReact(message.id, t.ackLabel)}
 										>
 											{t.ackLabel}
-											{ack && ack.count > 0 ? ` · ${formatNumber(ack.count, locale)}` : ""}
+											{ack && ack.count > 0
+												? `${locale === "ar" ? "، " : " · "}${formatNumber(ack.count, locale)}`
+												: ""}
 										</Button>
 										<Button variant="ghost" size="sm" onClick={() => setReplyTarget(message)}>
 											<span className="template-board__ico" aria-hidden="true">

@@ -646,8 +646,6 @@ export function createInitialProducts(): Product[] {
 
 const copy = {
 	en: {
-		brand: "Moe's store",
-		brandMark: "M",
 		workspace: "Store workspace",
 		ownerRole: "Owner",
 		roles: {
@@ -717,8 +715,6 @@ const copy = {
 		newProductDesc: "وصف عربي مقترح للمنتج الجديد جاهز للمراجعة والنشر.",
 	},
 	ar: {
-		brand: "متجر مهند",
-		brandMark: "م",
 		workspace: "مساحة المتجر",
 		ownerRole: "المالك",
 		roles: {
@@ -1088,7 +1084,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 					if (r.stock < 5) {
 						return (
 							<span className="ts-rt-num ts-rt-tag-text" data-tone="warning">
-								{`${formatted} · ${t.lowStock}`}
+								{`${formatted}${locale === "ar" ? "، " : " · "}${t.lowStock}`}
 							</span>
 						);
 					}
@@ -1295,12 +1291,10 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	const shellCopy = useMemo(
 		() => ({
 			...appShellCopy[locale],
-			brand: t.brand,
-			brandMark: t.brandMark,
 			workspace: t.workspace,
 			ownerRole: t.ownerRole,
 		}),
-		[locale, t.brand, t.brandMark, t.workspace, t.ownerRole],
+		[locale, t.workspace, t.ownerRole],
 	);
 
 	return (

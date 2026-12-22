@@ -10,6 +10,12 @@ export type PreviewAttributesInput = {
 
 export type PreviewSearch = Record<string, unknown>;
 
+export function readerSearch(search: PreviewSearch) {
+	return Object.fromEntries(
+		Object.entries(search).filter(([key]) => key === "locale" || key === "dir" || key === "theme"),
+	);
+}
+
 export function getPreviewState(search: PreviewSearch): PreviewAttributesInput & { direction: Direction } {
 	const locale: Locale = search.locale === "ar" ? "ar" : "en";
 	const theme: Theme = search.theme === "dark" || search.theme === "light" ? search.theme : "system";

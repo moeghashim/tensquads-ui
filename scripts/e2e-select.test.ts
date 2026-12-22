@@ -29,6 +29,7 @@ const templateRoutes = [
 	"/templates/list",
 	"/templates/list-detail",
 	"/templates/onboarding",
+	"/templates/owner-home",
 	"/templates/products",
 	"/templates/settings",
 	"/templates/team-board",
@@ -132,12 +133,14 @@ describe("e2e-select script", () => {
 		expect(plan.mode).toBe("selected");
 		expect(plan.specs).toEqual([
 			"e2e/agent-docs.spec.ts",
+			"e2e/catalog-cards.spec.ts",
 			"e2e/command-palette.spec.ts",
 			"e2e/component-docs.spec.ts",
 			"e2e/dashboard-demos.spec.ts",
 			"e2e/design-reference.spec.ts",
 			"e2e/find-by-task.spec.ts",
 			"e2e/guided-examples.spec.ts",
+			"e2e/home-stage.spec.ts",
 			"e2e/layer-css.spec.ts",
 			"e2e/locale-theme-smoke-1.spec.ts",
 			"e2e/nodes-builder.spec.ts",

@@ -11,7 +11,7 @@ import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { SearchRecovery } from "../components/search-recovery";
 import { TaskJumps } from "../components/task-jumps";
 import { siteCopy } from "../copy";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 import { rankedComponents } from "../task-search";
 import "../styles/components-index.css";
 
@@ -42,7 +42,8 @@ function ComponentsPage() {
 	const { query, setQuery, filter, setFilter, includes, paletteOpen } = useContext(CatalogFilters)!;
 	const clearFilter = useClearDocsFilter(setQuery);
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
-	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...componentSearch } = search;
+	const selectedItem = search.item;
+	const componentSearch = readerSearch(search);
 
 	const formatCount = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
 	const matches = rankedComponents(query, includes);
@@ -78,6 +79,7 @@ function ComponentsPage() {
 				return (
 					<Link
 						className="idx-card component-card"
+						data-play-card=""
 						to="/components/$name"
 						params={{ name }}
 						search={componentSearch}

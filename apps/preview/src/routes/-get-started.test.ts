@@ -120,6 +120,8 @@ describe("getting started example exports", () => {
 				{ language: "sh", code: "node --version\nnpm ls react react-dom" },
 			]);
 			expect(sectionBlocks(twin, copy.stylesTitle)).toEqual([
+				// A new Vite app takes the same files in src/main.tsx.
+				{ language: "ts", code: readmeStyles?.code?.replaceAll("@import", "import") },
 				readmeStyles,
 				{ language: "html", code: localeExample },
 			]);
@@ -129,9 +131,10 @@ describe("getting started example exports", () => {
 			]);
 			expect(twin).toContain(copy.prerequisites);
 			expect(twin).toContain(copy.pnpmNote);
-			expect(twin).toContain(locale === "en" ? "the five stylesheets" : "ملفات الأنماط الخمسة");
+			expect(sectionBlocks(twin, copy.nextjsTitle)[0]).toEqual(readmeStyles);
 			expect(twin).toContain(copy.proof);
-			expect(twin).toContain(copy.agentTask);
+			const instructions = twin.split(`**${copy.agentSetup}**`)[1]?.split(/^## /m)[0];
+			expect(instructions).toContain("https://tensquads-ui-preview.moe-678.workers.dev/start.md");
 			expect(twin).toContain(`## ${copy.openuiClientTitle}`);
 			expect(twin).toContain(`## ${copy.agentTitle}`);
 			expect(twin).toContain(copy.agentLead(uiSdkVersion));

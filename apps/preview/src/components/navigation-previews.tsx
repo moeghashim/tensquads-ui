@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import { useState } from "react";
 import {
@@ -36,14 +35,14 @@ import {
 	visibleTreeRows,
 } from "../../../../packages/ui/src/react/Tree/Tree";
 import type { Locale } from "../state";
+import { GalleryLink } from "./gallery-link";
 
 interface NavigationPreviewProps {
 	locale: Locale;
-	search: Record<string, unknown>;
 	stream: string | undefined;
 }
 
-export function TabsPreview({ locale, search, stream }: NavigationPreviewProps) {
+export function TabsPreview({ locale, stream }: NavigationPreviewProps) {
 	const ar = locale === "ar";
 	const copy = ar
 		? {
@@ -86,9 +85,7 @@ export function TabsPreview({ locale, search, stream }: NavigationPreviewProps) 
 
 	return (
 		<div className="gallery">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="component-list" aria-label={ar ? "أمثلة التبويبات" : "Tabs examples"}>
 				<h2>{copy.heading}</h2>
@@ -115,7 +112,7 @@ export function TabsPreview({ locale, search, stream }: NavigationPreviewProps) 
 	);
 }
 
-export function AccordionPreview({ locale, search, stream }: NavigationPreviewProps) {
+export function AccordionPreview({ locale, stream }: NavigationPreviewProps) {
 	const ar = locale === "ar";
 	const copy = ar
 		? {
@@ -177,9 +174,7 @@ export function AccordionPreview({ locale, search, stream }: NavigationPreviewPr
 
 	return (
 		<div className="gallery">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="component-list" aria-label={ar ? "أمثلة القائمة المطوية" : "Accordion examples"}>
 				<h2>{copy.heading}</h2>
@@ -201,7 +196,7 @@ export function AccordionPreview({ locale, search, stream }: NavigationPreviewPr
 	);
 }
 
-export function PaginationPreview({ locale, search, stream }: NavigationPreviewProps) {
+export function PaginationPreview({ locale, stream }: NavigationPreviewProps) {
 	const ar = locale === "ar";
 	const [page, setPage] = useState(3);
 	const copy = ar
@@ -228,9 +223,7 @@ export function PaginationPreview({ locale, search, stream }: NavigationPreviewP
 
 	return (
 		<div className="gallery">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="component-list" aria-label={ar ? "أمثلة ترقيم الصفحات" : "Pagination examples"}>
 				<h2>{copy.middle}</h2>
@@ -281,7 +274,7 @@ export function PaginationPreview({ locale, search, stream }: NavigationPreviewP
 	);
 }
 
-export function TreePreview({ locale, search, stream }: NavigationPreviewProps) {
+export function TreePreview({ locale, stream }: NavigationPreviewProps) {
 	const ar = locale === "ar";
 	const [expanded, setExpanded] = useState<string[]>(["catalog", "tableware"]);
 	const copy = ar
@@ -344,9 +337,7 @@ export function TreePreview({ locale, search, stream }: NavigationPreviewProps) 
 
 	return (
 		<div className="gallery">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="component-list" aria-label={ar ? "أمثلة الشجرة" : "Tree examples"}>
 				<h2>{copy.heading}</h2>
@@ -377,7 +368,7 @@ export function TreePreview({ locale, search, stream }: NavigationPreviewProps) 
 	);
 }
 
-export function BreadcrumbsPreview({ locale, search, stream }: NavigationPreviewProps) {
+export function BreadcrumbsPreview({ locale, stream }: NavigationPreviewProps) {
 	const ar = locale === "ar";
 	const copy = ar
 		? {
@@ -403,9 +394,7 @@ export function BreadcrumbsPreview({ locale, search, stream }: NavigationPreview
 
 	return (
 		<div className="gallery">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="component-list" aria-label={ar ? "أمثلة مسار التنقّل" : "Breadcrumbs examples"}>
 				<h2>{copy.standard}</h2>

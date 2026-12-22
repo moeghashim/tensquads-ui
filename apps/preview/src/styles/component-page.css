@@ -130,13 +130,65 @@
 	.comp-doc-page .markdown-document .doc-table-wrap {
 		inline-size: 100%;
 		min-inline-size: 0;
+		overflow-x: auto;
+	}
+
+	.comp-doc-page .markdown-document .doc-table-wrap:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
 	}
 
 	.comp-doc-page .markdown-document .foundation-table {
 		inline-size: 100%;
+		/* Below this width the columns cut words apart. */
+		min-inline-size: 48rem;
+		/* The shared table style is fixed; these columns follow their content. */
+		table-layout: auto;
 		margin: 0;
 		border: 0;
 		border-collapse: collapse;
+	}
+
+	/* Words and identifiers stay whole. A type breaks at a space, "|" or a <wbr>. */
+	.comp-doc-page .markdown-document .foundation-table :is(th, td) {
+		overflow-wrap: break-word;
+	}
+
+	.comp-doc-page .markdown-document .foundation-table :is([data-column="type"], [data-column="default"]),
+	.comp-doc-page .markdown-document .foundation-table :is([data-column="type"], [data-column="default"]) code {
+		overflow-wrap: normal;
+	}
+
+	.comp-doc-page .markdown-document .foundation-table thead th:is([data-column="prop"], [data-column="field"]) {
+		inline-size: 1%;
+		white-space: nowrap;
+	}
+
+	.comp-doc-page .markdown-document .foundation-table :is([data-column="prop"], [data-column="field"]) code {
+		white-space: nowrap;
+	}
+
+	.comp-doc-page .markdown-document .foundation-table thead th[data-column="type"] {
+		inline-size: 34%;
+	}
+
+	.comp-doc-page .markdown-document .foundation-table thead th:is([data-column="required"], [data-column="default"]) {
+		inline-size: 1%;
+		white-space: nowrap;
+	}
+
+	.comp-doc-page .markdown-document .foundation-table thead th[data-column="meaning"] {
+		inline-size: auto;
+	}
+
+	@media (max-width: 40rem) {
+		.comp-doc-page .markdown-document .foundation-table thead th[data-column="type"] {
+			inline-size: 14rem;
+		}
+
+		.comp-doc-page .markdown-document .foundation-table thead th[data-column="meaning"] {
+			inline-size: 14rem;
+		}
 	}
 
 	.comp-doc-page .markdown-document .copyable-code {

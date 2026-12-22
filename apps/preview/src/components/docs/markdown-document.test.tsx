@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { catalogGroups, componentDocumentName } from "../../catalog-groups";
-import { REPO_BLOB_BASE, rewriteRepoLink } from "../../markdown-links";
+import { formatSiteHref, REPO_BLOB_BASE, rewriteRepoLink } from "../../markdown-links";
 import { extractMarkdownToc, MarkdownDocument, MarkdownProse } from "./markdown-document";
 
 const repoRoot = resolve(process.cwd(), "../..");
@@ -68,6 +68,63 @@ test("rewriteRepoLink maps component docs, site pages and GitHub fallbacks", () 
 	);
 	expect(rewriteRepoLink("../../../../../DESIGN.md#46-builder", dir, { mode: "markdown" })).toBe(
 		"/foundations/guide.md#46-builder",
+	);
+});
+
+test("gallery Markdown links inherit reader settings without replacing destination choices", () => {
+	const search = { locale: "ar", dir: "rtl", theme: "dark", stage: "thread" };
+	const options = {
+		mode: "html" as const,
+		siteHref: (path: string, hash: string) => formatSiteHref(path, hash, search),
+	};
+	const live = "https://tensquads-ui-preview.moe-678.workers.dev";
+	for (const origin of ["", live]) {
+		const images = `${origin}/dashboards/admin?view=images#registry`;
+		const dashboard = new URL(rewriteRepoLink(images, "", options), "https://preview.invalid");
+		expect(dashboard.origin).toBe("https://preview.invalid");
+		expect(dashboard.pathname).toBe("/dashboards/admin");
+		expect(dashboard.hash).toBe("#registry");
+		expect(Object.fromEntries(dashboard.searchParams)).toEqual({
+			view: "images",
+			locale: "ar",
+			dir: "rtl",
+			theme: "dark",
+		});
+		expect(rewriteRepoLink(images, "", { mode: "markdown", locale: "ar" })).toBe(images);
+		expect(rewriteRepoLink(`${origin}/foundations/mascots/motion`, "", options)).toBe(
+			"/foundations/mascots/motion?locale=ar&dir=rtl&theme=dark",
+		);
+		expect(rewriteRepoLink(`${origin}/templates?theme=light&group=data`, "", options)).toBe(
+			"/templates?theme=light&group=data&locale=ar&dir=rtl",
+		);
+		for (const file of [
+			"/start.md?locale=en",
+			"/llms.txt",
+			"/components.json",
+			"/logo.svg",
+			"/design/Main.dc.html",
+		]) {
+			expect(rewriteRepoLink(origin + file, "", options)).toBe(origin + file);
+		}
+	}
+	for (const href of [
+		"#props",
+		"https://example.org/components",
+		"https://[invalid",
+		"//example.org/templates",
+		"mailto:info@example.org",
+	]) {
+		expect(rewriteRepoLink(href, "", options)).toBe(href);
+	}
+});
+
+test("a Markdown destination with its own locale controls its direction", () => {
+	const english = { locale: "en", dir: "ltr", theme: "dark" };
+	const arabic = { locale: "ar", dir: "rtl", theme: "dark" };
+	expect(formatSiteHref("/dashboards/home?locale=ar", "", english)).toBe("/dashboards/home?locale=ar&theme=dark");
+	expect(formatSiteHref("/dashboards/home?locale=en", "", arabic)).toBe("/dashboards/home?locale=en&theme=dark");
+	expect(formatSiteHref("/dashboards/home?locale=ar&dir=rtl", "", english)).toBe(
+		"/dashboards/home?locale=ar&dir=rtl&theme=dark",
 	);
 });
 

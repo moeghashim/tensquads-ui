@@ -12,7 +12,8 @@ export function useAutoHeight(preset: SpringPreset = "smooth") {
 		const inner = innerRef.current;
 		if (!outer || !inner || typeof ResizeObserver !== "function") return;
 
-		let height = inner.offsetHeight;
+		// The first observation supplies the baseline without forcing layout during mount.
+		let height: number | undefined;
 		let flight: ReturnType<typeof animateSpring> | undefined;
 		const { blockSize, overflow } = outer.style;
 		const reset = () => {
@@ -20,9 +21,9 @@ export function useAutoHeight(preset: SpringPreset = "smooth") {
 		};
 		const observer = new ResizeObserver(() => {
 			const next = inner.offsetHeight;
-			if (height === next) return;
 			const from = height;
 			height = next;
+			if (from === undefined || from === next) return;
 			if (flight?.running) {
 				flight.setTarget(next);
 				return;

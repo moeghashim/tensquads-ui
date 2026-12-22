@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { initialsFor } from "../internal/initials.js";
 import { animateReorderedItems, measureOffsets, stopLayoutMotion } from "../internal/motion/layout.js";
 
@@ -32,7 +33,7 @@ export function EntityCell({
 			</span>
 			<span className="ts-data-table__entity-copy">
 				<strong>{name}</strong>
-				<span title={detail}>{detail}</span>
+				<span title={detail}>{isolateCurrency(detail)}</span>
 			</span>
 		</span>
 	);
@@ -50,8 +51,8 @@ export function PersonCell({ name, email }: { name: string; email: string }) {
 export function StackCell({ primary, secondary }: { primary: string; secondary: string }) {
 	return (
 		<span className="ts-data-table__stack">
-			<strong>{primary}</strong>
-			<span title={secondary}>{secondary}</span>
+			<strong>{isolateCurrency(primary)}</strong>
+			<span title={secondary}>{isolateCurrency(secondary)}</span>
 		</span>
 	);
 }
@@ -147,7 +148,7 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect }: D
 										.filter(Boolean)
 										.join(" ")}
 								>
-									{row.cells[column.key] ?? ""}
+									{isolateCurrency(row.cells[column.key] ?? "")}
 								</td>
 							))}
 						</tr>

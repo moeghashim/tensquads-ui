@@ -179,7 +179,8 @@ export function Settings({
 						].map(([label, amount]) => (
 							<div key={label}>
 								<dt>{label}</dt>
-								<dd>{money.format(Number(amount))}</dd>
+								{/* Keeps "US$" in that order in a right-to-left line. */}
+								<dd>{money.format(Number(amount)).replace("US$", "\u2066US$\u2069")}</dd>
 							</div>
 						))}
 					</dl>

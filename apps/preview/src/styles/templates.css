@@ -130,13 +130,15 @@
 		stroke-linejoin: round;
 	}
 
-	[dir="rtl"] .tpl-flip-rtl {
+	.tpl-flip-rtl:dir(rtl) {
 		transform: scaleX(-1);
 	}
 
 	.tpl-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+		/* Every row takes the height of the tallest card, so whole descriptions keep the cards equal (D45). */
+		grid-auto-rows: 1fr;
 		gap: var(--ts-space-4);
 		min-inline-size: 0;
 	}
@@ -223,10 +225,6 @@
 		color: var(--ts-text-secondary);
 		font-size: var(--ts-text-xs-font-size);
 		line-height: var(--ts-text-xs-line-height);
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
 		min-block-size: calc(2 * var(--ts-text-xs-line-height));
 	}
 
@@ -242,10 +240,13 @@
 
 	.tpl-card__chips {
 		display: flex;
-		flex-wrap: nowrap;
+		flex: 1;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--ts-space-1);
 		min-inline-size: 0;
+		/* One row. A chip that does not fit leaves the row whole, never cut in a word. */
+		block-size: calc(var(--ts-text-2xs-font-size) * 1.4 + 2 * var(--ts-space-0-5));
 		overflow: hidden;
 	}
 
@@ -478,7 +479,7 @@
 		background: var(--ts-primary-solid);
 	}
 
-	.mini-launcher span {
+	.mini-launcher > span:not(.ts-squadmate) {
 		inline-size: 1.8rem;
 		block-size: var(--ts-space-1);
 		border-radius: var(--ts-radius-full);
@@ -864,6 +865,7 @@
 		block-size: 0.6rem;
 		border-radius: var(--ts-radius-full);
 		background: var(--ts-surface);
+		transition: inset-inline-start var(--ts-duration-enter) var(--ts-ease-enter);
 	}
 
 	.mini-sw.is-on {
@@ -1025,7 +1027,7 @@
 		gap: var(--ts-space-1);
 	}
 
-	.mini-handoff span {
+	.mini-handoff > span:not(.ts-squadmate) {
 		flex: 1;
 		block-size: var(--ts-space-1);
 		border-radius: var(--ts-radius-full);
@@ -1797,6 +1799,10 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		[data-play-card] .mini-sw::after {
+			transition: none;
+		}
+
 		.tpl-featured,
 		.tpl-card {
 			transition:
@@ -2171,4 +2177,38 @@
 			flex-basis: 100%;
 		}
 	}
+
+	/* The one response of a template card. Nothing here moves until the card is active. */
+	[data-play] .mini-chart__bar {
+		transform-origin: bottom;
+		animation: catalog-grow-block var(--ts-duration-enter) var(--ts-ease-enter) both;
+	}
+
+	[data-play] :is(.mini-hbar, .mini-prog__fill, .mini-wf__bar, .mini-ob__track .is-active) {
+		animation: catalog-wipe var(--ts-duration-spring-smooth) var(--ts-ease-enter) both;
+	}
+
+	[data-play] :is(.mini-hbar, .mini-prog__fill, .mini-wf__bar, .mini-ob__track .is-active):dir(rtl) {
+		animation-name: catalog-wipe-rtl;
+	}
+
+	[data-play] :is(.mini-card-block, .mini-tbl__row, .mini-ld__pane, .mini-sheet__row, .mini-bubble, .mini-turn) {
+		animation: mini-rise var(--ts-duration-enter) var(--ts-ease-enter) both;
+	}
+
+	[data-play] .mini-sw:not(.is-on) {
+		background: var(--ts-primary-solid);
+	}
+
+	[data-play] .mini-sw:not(.is-on)::after {
+		inset-inline-start: calc(100% - 0.6rem - 2px);
+	}
+
+	@keyframes mini-rise {
+		from {
+			opacity: 0;
+			transform: translateY(var(--ts-space-1));
+		}
+	}
+
 }

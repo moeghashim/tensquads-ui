@@ -8,38 +8,73 @@ Use `Combobox` when the value must be chosen from a list of options and users be
 
 ```tsx
 import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxTrigger,
+	Combobox,
+	ComboboxContent,
+	ComboboxEmpty,
+	ComboboxInput,
+	ComboboxItem,
+	ComboboxItemIndicator,
+	ComboboxLabel,
+	ComboboxList,
+	ComboboxTrigger,
 } from "@tensquads/ui/react";
 
-<Combobox defaultValue="riyadh">
-  <ComboboxLabel>Destination city</ComboboxLabel>
-  <div className="ts-combobox-control">
-    <ComboboxInput placeholder="Search cities" />
-    <ComboboxTrigger aria-label="Show cities" />
-  </div>
-  <ComboboxContent>
-    <ComboboxEmpty>No cities match.</ComboboxEmpty>
-    <ComboboxList>
-      <ComboboxItem value="riyadh" label="Riyadh">
-        Riyadh
-        <ComboboxItemIndicator />
-      </ComboboxItem>
-      <ComboboxItem value="jeddah" label="Jeddah">
-        Jeddah
-        <ComboboxItemIndicator />
-      </ComboboxItem>
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>;
+const cities = [
+	{ value: "riyadh", label: "Riyadh" },
+	{ value: "jeddah", label: "Jeddah" },
+];
+
+export function DestinationCity() {
+	return (
+		<Combobox defaultValue="riyadh">
+			<ComboboxLabel>Destination city</ComboboxLabel>
+			<div className="ts-combobox-control">
+				<ComboboxInput placeholder="Search cities" />
+				<ComboboxTrigger aria-label="Show cities" />
+			</div>
+			<ComboboxContent>
+				<ComboboxEmpty>No cities match.</ComboboxEmpty>
+				<ComboboxList>
+					{cities.map((city) => (
+						<ComboboxItem key={city.value} value={city.value} label={city.label}>
+							{city.label}
+							<ComboboxItemIndicator />
+						</ComboboxItem>
+					))}
+				</ComboboxList>
+			</ComboboxContent>
+		</Combobox>
+	);
+}
 ```
+
+## Props
+
+### Combobox
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `T \| T[] \| null` | No | — | Selected value (controlled). An array with `multiple`. |
+| `defaultValue` | `T \| T[] \| null` | No | — | Selected value at first render. |
+| `onValueChange` | `(value: T \| T[] \| null, details: ChangeDetails<ComboboxValueChangeReason>) => void` | No | — | Called when the selection changes. |
+| `multiple` | `boolean` | No | `false` | Allows several selections. |
+| `open` | `boolean` | No | — | Popup state (controlled). |
+| `defaultOpen` | `boolean` | No | `false` | Popup state at first render. |
+| `onOpenChange` | `(open: boolean, details: ChangeDetails<ComboboxOpenChangeReason>) => void` | No | — | Called when the popup opens or closes. |
+| `disabled` | `boolean` | No | `false` | Disables the control. |
+
+The root also forwards other UI SDK props, such as `items`, `filter`, `name` and `required`.
+
+### ComboboxItem
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `T` | Yes | — | Value of the option. |
+| `label` | `string` | No | — | Text used to filter and show the option. |
+| `keywords` | `string[]` | No | — | Extra search words. |
+| `disabled` | `boolean` | No | `false` | Disables the option. |
+
+The other parts need no props. Other props of each part (`className`, `style`, `render`, `children` and native HTML props) are forwarded to UI SDK and the DOM element.
 
 ## Motion
 

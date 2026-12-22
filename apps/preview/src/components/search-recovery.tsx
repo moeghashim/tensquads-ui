@@ -37,13 +37,7 @@ export function SearchRecovery({
 						render={
 							<Link
 								to="/components"
-								search={{
-									...search,
-									group,
-									item: undefined,
-									stage: undefined,
-									example: undefined,
-								}}
+								search={{ ...search, group }}
 								onClick={(event) => {
 									if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
 										return;

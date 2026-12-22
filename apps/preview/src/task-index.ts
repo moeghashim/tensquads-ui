@@ -158,6 +158,7 @@ const components = {
 } satisfies Record<ComponentName, Phrases>;
 
 const templates = {
+	"owner-home": phrases("decide as an owner", "see today at a glance", "اتخاذ قرار المالك", "نظرة على يومك"),
 	"team-board": phrases("follow a team thread", "track live work", "متابعة نقاش الفريق", "تتبع العمل المباشر"),
 	"app-shell": phrases("build app navigation", "set up a workspace", "بناء تنقل التطبيق", "إعداد مساحة عمل"),
 	dashboard: phrases("review store performance", "monitor sales", "مراجعة أداء المتجر", "مراقبة المبيعات"),
@@ -305,11 +306,6 @@ export function taskParams(task: GalleryTask) {
 export function taskText(route: string) {
 	const phrases = taskIndex.flatMap((task) => (task.route === route ? [...task.phrases.en, ...task.phrases.ar] : []));
 	return [...new Set(phrases)].join(" • ");
-}
-
-export function taskDescription(entry: { route: string | null; description: string }) {
-	const tasks = entry.route && taskText(entry.route);
-	return tasks ? `${entry.description} Tasks: ${tasks}.` : entry.description;
 }
 
 export function taskPhrase(task: GalleryTask, locale: Locale) {

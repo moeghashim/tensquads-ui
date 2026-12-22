@@ -6,23 +6,112 @@ The title inherits [Card](../Card/Card.md) typography (`text-sm`, weight 600). C
 
 When `risk`, `expiresAt`, and `allowAlways` are all omitted, the card keeps its default Approve and Decline layout. When any of those props is defined, including `expiresAt={null}` or `allowAlways={false}`, the card switches to Allow once, optional Always allow, and Deny, keeping one primary solid button.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `request` | `Pick<PlatformApprovalRequest, ...>` | Platform approval request identifiers, action, content, rule, limit, amount, bot, and task id. `amount` and `limit` are integer millionths of a US dollar (for example `20000000` renders as `$20.00`). |
-| `locale` | `"en" \| "ar"` | Sets default labels and number formatting. Defaults to `"en"`. |
-| `actionLabels` | `Record<string, string>` | Maps action ids to display titles. |
-| `ruleLabels` | `Record<string, string>` | Maps rule ids to display labels. Unmapped rule ids stay hidden. |
-| `labels` | `Partial<ApprovalCardLabels>` | Overrides default copy for buttons, outcomes, risk badges, expiry text, amount, limit, and task. |
-| `disabled` | `boolean` | Disables all decision buttons. |
-| `squadmates` | `Readonly<Record<string, AgentSlug>>` | Maps bot ids to squadmates using the [OwnerMessageView mapping rules](../OwnerMessage/OwnerMessage.md). |
-| `decision` | `"approve" \| "reject"` | Restores a locked decided state from saved host state. |
-| `decisionScope` | `"once" \| "always"` | Restores the approval scope label when `decision="approve"` in upgraded mode. Defaults to `"once"`. |
-| `risk` | `"low" \| "medium" \| "high"` | Shows a risk badge in the card header. `"high"` adds an inline-start danger border line and hides Always allow automatically. |
-| `expiresAt` | `string \| number \| Date \| null` | Expiry as a date string, epoch milliseconds, or `Date`. Shows a tabular countdown, with warning colour below two minutes. Blocks decisions at or after expiry. Null or invalid dates disable expiry. |
-| `now` | `string \| number \| Date` | Optional host clock in the same date formats. A valid value governs both countdown rendering and decision-time expiry checks; the host must advance it. Otherwise, a client effect updates the display once per second and each decision checks the current wall clock. |
-| `allowAlways` | `boolean` | Shows the secondary Always allow button only when `true` and `risk` is not `"high"`. |
-| `alwaysAllowHint` | `string` | Optional helper note shown below the actions while Always allow is visible and unlocked. |
-| `onDecision` | `(command, details?) => void \| boolean \| Promise<void \| boolean>` | Receives the unchanged `ApprovalDecision` command body. Approvals include `{ scope: "once" \| "always" }`, including `"once"` in the default layout. Rejections have no details argument. Buttons stay disabled while the handler is pending. Returning `false`, throwing, or rejecting prevents the local decision from being saved. |
+```tsx
+import { ApprovalCard } from "@tensquads/ui/react";
+
+export function RefundApproval() {
+	return (
+		<ApprovalCard
+			request={{
+				approvalId: "apr-1044",
+				action: "refund_order",
+				content: "Refund order #1044. Two mugs arrived cracked.",
+				contentHash: "sha256-4f2a9c",
+				rule: "refund_limit",
+				limit: 100_000_000,
+				amount: 42_000_000,
+				bot: "bot-support",
+				taskId: "task-311",
+			}}
+			actionLabels={{ refund_order: "Refund order" }}
+			ruleLabels={{ refund_limit: "Refund limit" }}
+			squadmates={{ "bot-support": "kyoto" }}
+			risk="medium"
+			allowAlways
+			onDecision={(command, details) => console.log(command.decision, details?.scope)}
+		/>
+	);
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `request` | `Pick<PlatformApprovalRequest, "approvalId" \| "action" \| "content" \| "contentHash" \| "rule" \| "limit" \| "amount" \| "bot" \| "taskId">` | Yes | — | The platform approval request. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Default labels and number format. |
+| `actionLabels` | `Record<string, string>` | No | `{}` | Maps action IDs to titles. |
+| `ruleLabels` | `Record<string, string>` | No | `{}` | Maps rule IDs to labels. An unmapped rule ID stays hidden. |
+| `labels` | `Partial<ApprovalCardLabels>` | No | — | Overrides default copy. |
+| `disabled` | `boolean` | No | `false` | Disables all decision buttons. |
+| `squadmates` | `Readonly<Record<string, AgentSlug>>` | No | — | Maps bot IDs to squadmates using the [OwnerMessageView mapping rules](../OwnerMessage/OwnerMessage.md). The squadmate waits while the request is open, shows a green check only after approval, and returns to idle after rejection or expiry. |
+| `decision` | `"approve" \| "reject"` | No | — | Restores a locked decided state from saved host state. |
+| `decisionScope` | `"once" \| "always"` | No | `"once"` | Restores the scope label when `decision` is `approve` in the upgraded layout. |
+| `risk` | `"low" \| "medium" \| "high"` | No | — | Risk badge in the header. `high` adds a danger line and hides Always allow. |
+| `expiresAt` | `string \| number \| Date \| null` | No | — | Expiry as a date string, epoch milliseconds or `Date`. Shows a countdown (warning colour below two minutes) and blocks decisions at expiry. `null` or an invalid date disables expiry. |
+| `now` | `string \| number \| Date` | No | — | Host clock. It governs the countdown and expiry checks; the host must advance it. Without it the card updates once per second. |
+| `allowAlways` | `boolean` | No | — | Shows Always allow only when `true` and `risk` is not `high`. |
+| `alwaysAllowHint` | `string` | No | — | Note under the actions while Always allow is visible and unlocked. |
+| `onDecision` | `(command: ApprovalDecisionCommandBody, details?: ApprovalCardDecisionDetails) => void \| boolean \| Promise<void \| boolean>` | No | — | Receives the command. Approvals also get `details.scope`; rejections get no `details`. Buttons stay disabled while it is pending. `false`, a throw or a rejection stops the local decision. |
+
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`.
+
+### PlatformApprovalRequest
+
+The card reads these fields of the request.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `approvalId` | `string` | Yes | Approval ID. |
+| `action` | `string` | Yes | Action ID. It is the title when `actionLabels` has no entry. |
+| `content` | `string` | Yes | What the person approves. |
+| `contentHash` | `string` | Yes | Hash that the decision returns. |
+| `rule` | `string \| null` | Yes | Rule ID, or `null`. |
+| `limit` | `number \| null` | Yes | Limit in millionths of a US dollar, or `null`. |
+| `amount` | `number \| null` | Yes | Amount in millionths of a US dollar, or `null`. |
+| `bot` | `string` | Yes | Bot ID. |
+| `taskId` | `string` | Yes | Task ID. |
+
+### ApprovalDecisionCommandBody
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `type` | `"ApprovalDecision"` | Yes | Command type. |
+| `approvalId` | `string` | Yes | From the request. |
+| `contentHash` | `string` | Yes | From the request. |
+| `decision` | `"approve" \| "reject"` | Yes | The decision. |
+
+### ApprovalCardDecisionDetails
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `scope` | `"once" \| "always"` | No | Scope of an approval. |
+
+### ApprovalCardLabels
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `approve` | `string` | Yes | Approve button (default layout). |
+| `decline` | `string` | Yes | Decline button. |
+| `approved` | `string` | Yes | Outcome after Approve. |
+| `declined` | `string` | Yes | Outcome after Decline. |
+| `limit` | `string` | Yes | Word before the limit. |
+| `amount` | `string` | Yes | Word before the amount. |
+| `task` | `string` | Yes | Word before the task ID. |
+| `allowOnce` | `string` | Yes | Allow once button. |
+| `alwaysAllow` | `string` | Yes | Always allow button. |
+| `deny` | `string` | Yes | Deny button. |
+| `allowedOnce` | `string` | Yes | Outcome after Allow once. |
+| `allowedAlways` | `string` | Yes | Outcome after Always allow. |
+| `denied` | `string` | Yes | Outcome after Deny. |
+| `riskLow` | `string` | Yes | Low risk badge. |
+| `riskMedium` | `string` | Yes | Medium risk badge. |
+| `riskHigh` | `string` | Yes | High risk badge. |
+| `expiresIn` | `string` | Yes | Text before the countdown. |
+| `expired` | `string` | Yes | Countdown text after expiry. |
+| `expiredOutcome` | `string` | Yes | Outcome after expiry. |
+
+In `labels`, each field is optional.
 
 ## Platform contract
 

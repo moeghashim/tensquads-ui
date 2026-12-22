@@ -2,30 +2,62 @@
 
 `SiteBuildMap` shows a whole website in small and fills it section by section as the host reports progress. It has a browser bar with the site address, a page map (a navigation row and one slot for each section), a status line with a live dot, and one state chip for each section. It is the Website work scene of the onboarding Build status panel (PLAN.md D70). The host owns every state change; the component starts no timer.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `sections` | `readonly SiteBuildMapSection[]` | Required. Ordered page sections with `id`, `label` (for example `"Order & checkout"`), optional `shortLabel` (chip text, for example `"Order"`; defaults to `label`), `state` (`"queued" \| "building" \| "done"`) and optional `kind` (`"hero" \| "grid" \| "row" \| "map"`). The first section defaults to `"hero"`, the others to `"row"`. |
-| `address` | `string` | Optional site address in the browser bar, for example `"sara-cafe.tensquads.site"`. It always reads left to right, also in Arabic. |
-| `status` | `string` | Optional status line, for example `"Placing the headline"`. Without it the line says `All sections ready` when every section is done, `Building · <section>` while a section builds, `Next · <section>` between sections, and `Waiting to start` before work begins. `Next` uses the full label of the first queued section in page order. |
-| `locale` | `"en" \| "ar"` | Locale of the state words, the list name, the default status lines and the live announcement. Defaults to `"en"`. |
-| `labels` | `Partial<SiteBuildMapLabels>` | Optional overrides for `queued`, `building`, `done` (state words), `sections` (name of the chip list), `waiting`, `next` and `allDone` (default status lines). |
-
-Keep each section `id` unique and stable. The map uses it to find a section that changes to done. Other `div` props, such as `className`, go to the root.
-
 ```tsx
 import { SiteBuildMap } from "@tensquads/ui/react";
 
-<SiteBuildMap
-	address="sara-cafe.tensquads.site"
-	status="Adding 14 menu items"
-	sections={[
-		{ id: "hero", label: "Hero", state: "done" },
-		{ id: "menu", label: "Menu", state: "building", kind: "grid" },
-		{ id: "orders", label: "Order & checkout", shortLabel: "Order", state: "queued" },
-		{ id: "hours", label: "Hours & location", shortLabel: "Hours", state: "queued", kind: "map" },
-	]}
-/>;
+export function CafeSiteBuild() {
+	return (
+		<SiteBuildMap
+			address="corner-cafe.tensquads.site"
+			status="Adding 14 menu items"
+			sections={[
+				{ id: "hero", label: "Hero", state: "done" },
+				{ id: "menu", label: "Menu", state: "building", kind: "grid" },
+				{ id: "orders", label: "Order & checkout", shortLabel: "Order", state: "queued" },
+				{ id: "hours", label: "Hours & location", shortLabel: "Hours", state: "queued", kind: "map" },
+			]}
+		/>
+	);
+}
 ```
+
+Keep each section `id` unique and stable. The map uses it to find a section that changes to done. Other `div` props, such as `className`, go to the root.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `sections` | `readonly SiteBuildMapSection[]` | Yes | — | Ordered page sections; only the first six are drawn. |
+| `address` | `string` | No | — | Site address in the browser bar; always left to right. |
+| `status` | `string` | No | — | Status line. Default is `All sections ready`, `Building · <section>`, `Next · <section>` or `Waiting to start`. In Arabic, the separator is `، ` in place of `·`. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | State words, list name, default status lines and announcement. |
+| `labels` | `Partial<SiteBuildMapLabels>` | No | — | Overrides for the built-in words. |
+
+Keep each section `id` unique and stable. Native `div` props (except `children`) go to the root.
+
+### SiteBuildMapSection
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique id. |
+| `label` | `string` | Yes | Section name. |
+| `shortLabel` | `string` | No | Chip text; default is `label`. |
+| `state` | `"queued" \| "building" \| "done"` | Yes | `"queued" \| "building" \| "done"`. |
+| `kind` | `"hero" \| "grid" \| "row" \| "map"` | No | `"hero" \| "grid" \| "row" \| "map"`. The first section defaults to `"hero"`, the others to `"row"`. |
+
+### SiteBuildMapLabels
+
+Pass any subset.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `queued` | `string` | Yes | Queued state word. |
+| `building` | `string` | Yes | Building state word. |
+| `done` | `string` | Yes | Done state word. |
+| `sections` | `string` | Yes | Name of the chip list. |
+| `next` | `string` | Yes | Status prefix for the next section. |
+| `waiting` | `string` | Yes | Status before work starts. |
+| `allDone` | `string` | Yes | Status when all are done. |
 
 ## When to use
 

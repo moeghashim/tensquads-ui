@@ -66,6 +66,14 @@ describe("Sidebar", () => {
 		expect(button).toHaveClass("ts-sidebar-item", "custom");
 	});
 
+	it.each([
+		["the brand title", <SidebarBrand key="brand" icon="C" title="Corner Coffee" subtitle="Shop" />, "Corner Coffee"],
+		["the label without a brand", null, "Main navigation"],
+	])("names the phone bar with %s", (_case, brand, expected) => {
+		const { container } = render(<Sidebar label="Main navigation">{brand}</Sidebar>);
+		expect(container.querySelector(".ts-sidebar-mobile-bar span")).toHaveTextContent(expected);
+	});
+
 	it("renders named navigation, active links, attention counts and unavailable items", () => {
 		const { getByRole, getByText, queryByRole } = render(
 			<Sidebar label="Main navigation">

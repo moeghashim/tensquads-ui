@@ -81,6 +81,16 @@ test.each([
 	expect(onAction).toHaveBeenCalledExactlyOnceWith(action);
 });
 
+test("Open calls the host action without a workflow link", async () => {
+	const onAction = vi.fn();
+	const { getByRole, findByRole, queryByRole } = render(<WorkflowCard {...props} onAction={onAction} />);
+	fireEvent.keyDown(getByRole("button", { name: "Actions for Order review" }), { key: "ArrowDown" });
+	const open = await findByRole("menuitem", { name: "Open" });
+	expect(queryByRole("link")).toBeNull();
+	fireEvent.click(open);
+	expect(onAction).toHaveBeenCalledExactlyOnceWith("open");
+});
+
 test("renders the empty graph as a draft summary without any controls", () => {
 	const { container, getByText, queryByRole } = render(
 		<WorkflowCard {...props} status="draft" graph={{ nodes: [], edges: [] }} />,

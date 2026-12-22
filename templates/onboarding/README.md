@@ -159,7 +159,15 @@ Copy the complete `templates/onboarding/` folder, including `data/`, `menu/` and
 @import "./onboarding.css";
 ```
 
-Then mount `<OnboardingDemo locale="en" />` from `./OnboardingDemo`.
+The page:
+
+```tsx
+import { OnboardingDemo } from "./OnboardingDemo";
+
+export default function Page() {
+	return <OnboardingDemo locale="en" />;
+}
+```
 
 ## Data
 

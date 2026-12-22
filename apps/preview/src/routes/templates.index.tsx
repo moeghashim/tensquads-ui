@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
+import { CatalogTemplateStage } from "../components/catalog-template-stage";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { TaskJumps } from "../components/task-jumps";
-import { TemplateMiniature } from "../components/template-miniature";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 import {
 	featuredTemplateName,
 	formatComponentCount,
@@ -68,7 +68,8 @@ function TemplateIndex() {
 	const copy = templateCopy[locale];
 	const groupLabels = templateGroupCopy[locale];
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
-	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...templateSearch } = search;
+	const selectedItem = search.item;
+	const templateSearch = readerSearch(search);
 
 	const sidebarGroups: DocsSidebarGroup[] = templateGroupOrder.map((groupId) => {
 		const items = templatesByGroup(groupId);
@@ -97,10 +98,15 @@ function TemplateIndex() {
 		const shownComponents = entry.highlightComponents.slice(0, 3);
 		const Heading = headingLevel === 2 ? "h2" : "h3";
 		return (
-			<Link className="tpl-card" key={name} to="/templates/$name" params={{ name }} search={templateSearch}>
-				<div className="tpl-card__stage">
-					<TemplateMiniature id={name} locale={locale} />
-				</div>
+			<Link
+				className="tpl-card"
+				data-play-card=""
+				key={name}
+				to="/templates/$name"
+				params={{ name }}
+				search={templateSearch}
+			>
+				<CatalogTemplateStage className="tpl-card__stage" id={name} locale={locale} />
 				<div className="tpl-card__body">
 					<div className="tpl-card__title-row">
 						<Heading>{localized.title}</Heading>
@@ -137,7 +143,7 @@ function TemplateIndex() {
 						label: copy.allTemplates,
 						count: formatTemplateNumber(templateNames.length, locale),
 						to: "/templates",
-						search: { ...templateSearch, group: undefined },
+						search: templateSearch,
 						active: activeGroup === "all",
 					}}
 					groups={sidebarGroups}
@@ -165,13 +171,12 @@ function TemplateIndex() {
 				<div className="tpl-catalog">
 					<Link
 						className="tpl-featured"
+						data-play-card=""
 						to="/templates/$name"
 						params={{ name: featuredTemplateName }}
 						search={templateSearch}
 					>
-						<div className="tpl-featured__stage">
-							<TemplateMiniature id={featuredTemplateName} locale={locale} />
-						</div>
+						<CatalogTemplateStage className="tpl-featured__stage" id={featuredTemplateName} locale={locale} />
 						<div className="tpl-featured__body">
 							<div className="tpl-featured__tags">
 								<span className="tpl-tag is-accent">{copy.featured}</span>

@@ -22,6 +22,31 @@ Copy `templates/settings/` into your app. For a complete workspace page inside `
 
 Omit `../app-shell/app-shell.css` if you mount `Settings` inside your own shell.
 
+The page:
+
+```tsx
+import { Settings } from "./Settings";
+
+export default function Page() {
+	return <Settings locale="en" />;
+}
+```
+
+With the side navigation, run `npx tensquads-ui add app-shell` for its files and style line, then use this page:
+
+```tsx
+import { AppShell } from "../app-shell/AppShell";
+import { Settings } from "./Settings";
+
+export default function Page() {
+	return (
+		<AppShell locale="en" current="rules">
+			<Settings locale="en" />
+		</AppShell>
+	);
+}
+```
+
 ## Data
 
 Sample rules and localized labels live in `templates/settings/Settings.tsx` (`settingsCopy`). Operating limit amounts are defined in `Settings` in the same file. Pass `SettingsProps` to wire persistence:

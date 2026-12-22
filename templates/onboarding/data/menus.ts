@@ -525,7 +525,7 @@ const BURGERS_MENUS: Record<Locale, MenuDefinition> = {
 	ar: {
 		kind: "burgers",
 		brand: "نايت غريدل",
-		subtitle: "العليا، الرياض · مفتوح حتى ٠٣:٠٠ · اضغط للتخصيص",
+		subtitle: "العليا، الرياض، مفتوح حتى ٠٣:٠٠، اضغط للتخصيص",
 		defaultCategory: "burgers",
 		categories: [
 			{ id: "burgers", label: "البرجر" },

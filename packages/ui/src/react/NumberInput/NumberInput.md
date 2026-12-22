@@ -6,26 +6,45 @@ The group matches `Input` height and soft fill, uses tabular numerals, and place
 
 ```tsx
 import {
-  Field,
-  FieldLabel,
-  NumberInput,
-  NumberInputControl,
-  NumberInputDecrement,
-  NumberInputGroup,
-  NumberInputIncrement,
+	Field,
+	FieldLabel,
+	NumberInput,
+	NumberInputControl,
+	NumberInputDecrement,
+	NumberInputGroup,
+	NumberInputIncrement,
 } from "@tensquads/ui/react";
 
-<Field name="refundCap">
-  <FieldLabel>Daily auto-refund cap (SAR)</FieldLabel>
-  <NumberInput defaultValue={500} min={50} max={5000} step={50}>
-    <NumberInputGroup>
-      <NumberInputControl />
-      <NumberInputDecrement aria-label="Decrease" />
-      <NumberInputIncrement aria-label="Increase" />
-    </NumberInputGroup>
-  </NumberInput>
-</Field>;
+export function RefundCap() {
+	return (
+		<Field name="refundCap">
+			<FieldLabel>Daily auto-refund cap (SAR)</FieldLabel>
+			<NumberInput defaultValue={500} min={50} max={5000} step={50}>
+				<NumberInputGroup>
+					<NumberInputControl />
+					<NumberInputDecrement aria-label="Decrease" />
+					<NumberInputIncrement aria-label="Increase" />
+				</NumberInputGroup>
+			</NumberInput>
+		</Field>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `number \| null` | No | — | Controlled value. |
+| `defaultValue` | `number \| null` | No | — | Initial value when uncontrolled. |
+| `onValueChange` | `(value: number \| null, details: ChangeDetails<NumberInputValueChangeReason>) => void` | No | — | Called when the value changes. |
+| `min` | `number` | No | — | Lower bound. |
+| `max` | `number` | No | — | Upper bound. |
+| `step` | `number` | No | `1` | Arrow-key and stepper increment. |
+| `largeStep` | `number` | No | — | Shift and PageUp/PageDown increment (ten steps by default). |
+| `disabled` | `boolean` | No | `false` | Disables the field. |
+
+The other UI SDK root props and native HTML props are also forwarded. `NumberInputDecrement` and `NumberInputIncrement` take `disabled` and draw minus and plus icons without `children`. The other parts forward their UI SDK part props.
 
 ## Motion
 

@@ -54,6 +54,38 @@ test("getting started covers agent setup", async ({ page }) => {
 	await expect(tocDisclosure.getByRole("link", { name: "Install the agent skills" })).toBeVisible();
 });
 
+test("getting started opens with the agent prompt for a new app", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await openPreview(page, enLight, "/get-started");
+	const handoff = page.getByRole("region", { name: "Give it to your agent" });
+	const prompt = handoff.locator("code");
+	await expect(prompt).toContainText("/start.md");
+	await expect(prompt).toContainText("npx tensquads-ui add owner-home");
+	await handoff.getByRole("button", { name: "Copy prompt" }).click();
+	await expect(handoff.getByRole("status")).toHaveText("Copied");
+	const copied = await page.evaluate(() => navigator.clipboard.readText());
+	expect(copied).toBe(await prompt.textContent());
+	const twin = await page.request.get("/get-started.md");
+	expect(await twin.text()).toContain(copied);
+	await page.evaluate(() => navigator.clipboard.writeText("before rail copy"));
+	await page.locator(".sl-rail").getByRole("button", { name: "Copy prompt" }).click();
+	await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(copied);
+});
+
+test("the Arabic prompt gives text and commands their own direction", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/get-started");
+	const handoff = page.getByRole("region", { name: "سلّم المهمة لوكيلك" });
+	const lines = handoff.locator("[data-line]");
+	await expect(lines.first()).toHaveCSS("direction", "rtl");
+	for (const command of await lines.filter({ hasText: /^(?:npm|npx|cd) / }).all()) {
+		await expect(command).toHaveCSS("direction", "ltr");
+	}
+	await handoff.getByRole("button", { name: "نسخ التوجيه" }).click();
+	await expect(handoff.getByRole("status")).toHaveText("تم النسخ");
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await handoff.locator("code").textContent());
+});
+
 test("getting started code blocks copy their content", async ({ page }) => {
 	await openPreview(page, enLight, "/get-started");
 	await page.evaluate(() => {
@@ -131,19 +163,23 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 		await expect(install).toContainText(rule);
 		await expect(instructions).toContainText(rule);
 	}
-	await expect(page.locator("[aria-labelledby=nextjs-heading]")).toContainText("the five stylesheets");
 	const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 	const stylesSection = readme.split("## Styles, locale, and theme\n")[1].split("\n## ")[0];
 	const cssBlock = stylesSection.match(/```css\n([\s\S]*?)\n```/);
 	expect(cssBlock).toBeTruthy();
 	const expectedImports = cssBlock![1].trim().split("\n");
-	const stylesheet = page.getByRole("region", { name: "Global stylesheet", exact: true }).locator("code");
-	async function expectStyles() {
-		await expect(stylesheet).toHaveText(expectedImports.join("\n"), { useInnerText: true });
-		const imports = (await instructions.innerText()).split("\n").filter((line) => line.startsWith("@import "));
-		expect(imports).toEqual(expectedImports);
+	const globals = page.getByRole("region", { name: "app/globals.css", exact: true }).locator("code");
+	await expect(globals).toHaveText(expectedImports.join("\n"), { useInnerText: true });
+	async function expectStyles(label: string, lines: string[]) {
+		await expect(instructions).toContainText("https://tensquads-ui-preview.moe-678.workers.dev/start.md");
+		const stylesheet = page.getByRole("region", { name: label, exact: true }).locator("code");
+		await expect(stylesheet).toHaveText(lines.join("\n"), { useInnerText: true });
+		const imports = (await instructions.innerText()).split("\n").filter((line) => /^@?import "@tensquads/.test(line));
+		expect(imports).toEqual(lines);
 	}
-	await expectStyles();
+	// A new Vite app takes the same files in src/main.tsx.
+	const viteImports = expectedImports.map((line) => line.replace("@import", "import"));
+	await expectStyles("src/main.tsx", viteImports);
 	await expect(instructions).toContainText("npm run dev");
 	await expect(page.locator("[aria-labelledby=react-heading]")).toContainText("npm run dev");
 	await app.press("ArrowRight");
@@ -152,7 +188,7 @@ test("both setup paths show the build pin and matching agent instructions", asyn
 	await expect(instructions).toContainText("npm ls react react-dom");
 	await expect(instructions).not.toContainText("npm create vite");
 	await expect(instructions).toContainText("@layer ui-sdk, tensquads");
-	await expectStyles();
+	await expectStyles("Global stylesheet", expectedImports);
 	await expectAccessible(page);
 	await details.locator("summary").press("Space");
 	await expect(instructions).toBeHidden();

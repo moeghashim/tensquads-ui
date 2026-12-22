@@ -22,6 +22,31 @@ Copy `templates/list/` into your app. For a complete workspace page inside `AppS
 
 Omit `../app-shell/app-shell.css` if you mount `List` inside your own shell.
 
+The page:
+
+```tsx
+import { List } from "./List";
+
+export default function Page() {
+	return <List locale="en" />;
+}
+```
+
+With the side navigation, run `npx tensquads-ui add app-shell` for its files and style line, then use this page:
+
+```tsx
+import { AppShell } from "../app-shell/AppShell";
+import { List } from "./List";
+
+export default function Page() {
+	return (
+		<AppShell locale="en" current="accounts">
+			<List locale="en" />
+		</AppShell>
+	);
+}
+```
+
 ## Data
 
 Sample company records and localized strings live in `templates/list/List.tsx` (`defaults`). Pass `ListProps` to wire your data and URL or page state:
