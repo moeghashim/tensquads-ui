@@ -11,13 +11,13 @@ files: ["PLAN.md", "dev/**"]
 - [x] Frame by frame check of every stage change, the report and the full page: English light, Arabic dark, reduced motion, 390 px. No cut, no empty card, no overlap.
 - [x] Public API unchanged. CI green and Codex completed on the milestone PR head.
 - [x] Merged to `main`, deployed and checked live.
-- [ ] Moe has seen it; his answer is recorded here.
+- [x] Moe has seen it. On 2026-12-22 the orchestrator sent the live link with videos before and after, and asked "are you happy with it? If yes, I'll close this milestone and the squadmate motion one before it". Moe: "Yes".
 
 ## Outcome (recorded by Claude Opus 5.6 on 2026-12-22)
 - Task PRs merged into `v0.25-one-continuous-flow`: #343 (002), #344 (003) and #346 (004). Each passed the `no-mistakes` gate and the GitHub checks, and Codex completed on each head.
 - Milestone PR #347 merged to `main` as f8542e5a, with 22 of 22 checks and a clean Codex review.
 - The gallery was deployed from `main` f8542e5a (Cloudflare version 21b08b31).
-- The milestone stays active until Moe has seen it.
+- Closed on 2026-12-22, together with v0.24-status-motion.
 
 ## Measured result
 Production build, 1440 px, 4x CPU slowdown, the script of the audit. "After" is three runs with a machine load of 4 to 8.
