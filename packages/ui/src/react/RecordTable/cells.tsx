@@ -8,6 +8,7 @@ import type { Locale } from "../../schemas/index.js";
 import { Avatar } from "../Avatar/Avatar.js";
 import { Badge } from "../Badge/Badge.js";
 import { Checkbox, CheckboxIndicator } from "../Checkbox/Checkbox.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { Skeleton } from "../Skeleton/Skeleton.js";
 import {
 	firstLetterFor,
@@ -268,7 +269,7 @@ export function DefaultCell<T>({
 		}
 		case "number": {
 			const text = typeof value === "number" ? (col.format ? col.format(value) : formatNumber(value, locale)) : raw;
-			return <span className="ts-rt-trunc ts-rt-num">{text}</span>;
+			return <span className="ts-rt-trunc ts-rt-num">{isolateCurrency(text)}</span>;
 		}
 		case "currency": {
 			const text =
@@ -279,7 +280,7 @@ export function DefaultCell<T>({
 							? formatCurrencyAmount(value, locale)
 							: formatCurrency(value, locale, col.currency)
 					: raw;
-			return <span className="ts-rt-trunc ts-rt-num">{text}</span>;
+			return <span className="ts-rt-trunc ts-rt-num">{isolateCurrency(text)}</span>;
 		}
 		case "date": {
 			const text = typeof value === "string" || typeof value === "number" ? formatDate(value, locale) : raw;
@@ -288,7 +289,7 @@ export function DefaultCell<T>({
 		default:
 			return wrapThumb(
 				<span className="ts-rt-trunc" title={raw}>
-					{raw}
+					{isolateCurrency(raw)}
 				</span>,
 			);
 	}

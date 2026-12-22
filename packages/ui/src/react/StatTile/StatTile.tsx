@@ -1,6 +1,7 @@
 "use client";
 
 import type { ComponentProps, CSSProperties } from "react";
+import { isolateCurrency } from "../internal/currency.js";
 import { RollingDigits } from "../internal/motion/RollingDigits.js";
 import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 
@@ -82,21 +83,25 @@ export function StatTile({
 						{glyph}
 					</span>
 				)}
-				<span className="ts-stat-tile__label">{label}</span>
+				<span className="ts-stat-tile__label">{isolateCurrency(label)}</span>
 			</div>
 			<div className="ts-stat-tile__main">
 				<div className="ts-stat-tile__measure">
 					<span className="ts-stat-tile__value">
 						<RollingDigits value={value} live={rollingLive} />
 					</span>
-					{unit && <span className="ts-stat-tile__unit">{unit}</span>}
+					{unit && <span className="ts-stat-tile__unit">{isolateCurrency(unit)}</span>}
 				</div>
 				{series && series.length > 1 && <Sparkline series={series} label={label} />}
 			</div>
 			{(delta || foot) && (
 				<div className="ts-stat-tile__footer">
-					{delta && <span className={`ts-stat-tile__delta ts-stat-tile__delta--${delta.tone}`}>{delta.text}</span>}
-					{foot && <span className="ts-stat-tile__foot">{foot}</span>}
+					{delta && (
+						<span className={`ts-stat-tile__delta ts-stat-tile__delta--${delta.tone}`}>
+							{isolateCurrency(delta.text)}
+						</span>
+					)}
+					{foot && <span className="ts-stat-tile__foot">{isolateCurrency(foot)}</span>}
 				</div>
 			)}
 		</article>

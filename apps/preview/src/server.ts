@@ -8,6 +8,25 @@ const types: Record<string, string> = {
 	".xml": "application/xml; charset=utf-8",
 };
 
+// The Workers runtime gives this class. React puts its styles above each tag of the route, so the server adds this one.
+declare const HTMLRewriter: new () => {
+	on(
+		selector: string,
+		handlers: { element(element: { prepend(content: string, options: { html: boolean }): void }): void },
+	): { transform(response: Response): Response };
+};
+
+const startLink =
+	'<link rel="help" type="text/markdown" href="/start.md" title="Start here: instructions for coding agents">';
+
+/** An agent that reads only the HTML finds the start page before any style or script. */
+function leadToStart(response: Response) {
+	if (!response.headers.get("Content-Type")?.startsWith("text/html")) return response;
+	return new HTMLRewriter()
+		.on("head", { element: (head) => head.prepend(startLink, { html: true }) })
+		.transform(response);
+}
+
 const words = (path: string) =>
 	path
 		.toLowerCase()
@@ -114,6 +133,8 @@ export default createServerEntry({
 		const response = await start.fetch(htmlRequest, ...args);
 		const headers = new Headers(response.headers);
 		headers.append("Vary", "Accept");
-		return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+		return leadToStart(
+			new Response(response.body, { status: response.status, statusText: response.statusText, headers }),
+		);
 	},
 });

@@ -258,6 +258,7 @@ function routePages(locale: Locale, commit: string): RoutePages {
 				home.title,
 				home.leadPlain,
 				blocks(
+					[link("start.md", "/start.md"), link("llms.txt", "/llms.txt")].join(" / "),
 					home.pillVersion(pkgVersion, totalComponents),
 					heading(2, design.install),
 					fence("sh", installExample),

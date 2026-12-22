@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Icon } from "../../icons/index.js";
 import type { AgentSlug, Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
 export type InsightCardMetric = {
@@ -83,7 +84,7 @@ export function InsightCard({
 		<article className={classes} data-slot="insight-card" data-applied={isApplied ? "true" : "false"}>
 			{metric && (
 				<div className="ts-insight-card__metric" data-slot="insight-card-metric">
-					<span className="ts-insight-card__metric-value">{metric.value}</span>
+					<span className="ts-insight-card__metric-value">{isolateCurrency(metric.value)}</span>
 					<span className="ts-insight-card__metric-label">{metric.label}</span>
 				</div>
 			)}
@@ -91,7 +92,7 @@ export function InsightCard({
 				{title}
 			</h3>
 			<p className="ts-insight-card__finding" data-slot="insight-card-finding">
-				{finding}
+				{isolateCurrency(finding)}
 			</p>
 			{hasFooter && (
 				<div className="ts-insight-card__foot" data-slot="insight-card-foot">
