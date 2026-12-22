@@ -2,65 +2,113 @@
 
 `WebsiteBuildFrame` renders a browser frame that assembles a generated site section by section, with research-finding tags, expandable "why" notes attributed to the builder squadmate, controlled or uncontrolled device and frame-locale switches, and an optional side list of build steps.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `address` | `string` | Site address shown in the browser bar, isolated left to right. |
-| `sections` | `readonly WebsiteBuildSection[]` | Ordered sections with `id`, `tag`, optional `tagTone`, `title`, optional `stepLabel`, optional `body` or `children`, `why`, `state` (`"queued" \| "building" \| "done"`), and optional `variant` (`"hero" \| "default"`). |
-| `status` | `"building" \| "ready"` | Sets the browser chrome status badge tone and default label. Defaults to `"building"`. |
-| `statusLabel` | `string` | Optional override for the status badge text. |
-| `agent` | `AgentSlug` | Builder squadmate shown in the step rail and inside open "why" notes. Defaults to `"angkor"`. |
-| `device` / `defaultDevice` | `"desktop" \| "mobile"` | Controls or initializes the frame width (`"desktop"` fills the stage; `"mobile"` constrains to `25.5rem`). Defaults to `"desktop"`. |
-| `onDeviceChange` | `(device: WebsiteBuildDevice) => void` | Fires when the user switches device preview. |
-| `frameLocale` / `defaultFrameLocale` | `"en" \| "ar"` | Controls or initializes the `lang` and `dir` of the framed site content. Defaults to `locale`. |
-| `onFrameLocaleChange` | `(locale: Locale) => void` | Fires when the user switches the framed site language. |
-| `selectedSectionId` / `defaultSelectedSectionId` | `string \| null` | Controls or initializes which section's "why" note is open. Only one note opens at a time. |
-| `onSelectedSectionChange` | `(sectionId: string \| null) => void` | Fires when a section's "why" note opens or closes. |
-| `showSteps` | `boolean` | Shows or hides the side card of build steps mirroring `sections`. Defaults to `true`. |
-| `showControls` | `boolean` | Shows or hides the built-in device and site-language `SegmentedControl` switches. Defaults to `true`. |
-| `followBuild` | `boolean` | When a section changes to `building`, scrolls the frame's nearest scroll container so that the section starts near the top. Defaults to `false`. See "Follow the build". |
-| `locale` | `"en" \| "ar"` | Locale for the outer chrome, step rail, and default labels. Defaults to `"en"`. |
-| `labels` | `Partial<WebsiteBuildFrameLabels>` | Overrides for default control and status labels. |
-
 ```tsx
 import { Button, WebsiteBuildFrame } from "@tensquads/ui/react";
 
-<WebsiteBuildFrame
-	address="nightgriddle.sa"
-	status="building"
-	sections={[
-		{
-			id: "hero",
-			tag: "Open till 3 am — no one else is",
-			tagTone: "discovery",
-			title: "Crisp smash burgers in Olaya, hot until 3 am",
-			stepLabel: "Hero & late-night promise",
-			body: "Double-seared beef on toasted brioche, packed in vented boxes.",
-			why: "Research found 0 of 6 Olaya competitors open after 01:00.",
-			state: "done",
-			variant: "hero",
-			children: <Button>Order from interactive menu</Button>,
-		},
-		{
-			id: "menu",
-			tag: "Priced under the area average",
-			tagTone: "success",
-			title: "Four focused burgers, made to order",
-			stepLabel: "Menu preview",
-			why: "Classic Smash at SAR 34 sits under the SAR 38 area average.",
-			state: "building",
-		},
-		{
-			id: "location",
-			tag: "Olaya · 18:00 – 03:00 daily",
-			title: "Location & hours",
-			why: "Highlights late-night hours and 12-minute counter pickup.",
-			state: "queued",
-		},
-	]}
-/>;
+export function SitePreview() {
+	return (
+		<WebsiteBuildFrame
+			address="nightgriddle.sa"
+			status="building"
+			sections={[
+				{
+					id: "hero",
+					tag: "Open till 3 am — no one else is",
+					tagTone: "discovery",
+					title: "Crisp smash burgers in Olaya, hot until 3 am",
+					stepLabel: "Hero & late-night promise",
+					body: "Double-seared beef on toasted brioche, packed in vented boxes.",
+					why: "Research found 0 of 6 Olaya competitors open after 01:00.",
+					state: "done",
+					variant: "hero",
+					children: <Button>Order from interactive menu</Button>,
+				},
+				{
+					id: "menu",
+					tag: "Priced under the area average",
+					tagTone: "success",
+					title: "Four focused burgers, made to order",
+					stepLabel: "Menu preview",
+					why: "Classic Smash at SAR 34 sits under the SAR 38 area average.",
+					state: "building",
+				},
+				{
+					id: "location",
+					tag: "Olaya · 18:00 – 03:00 daily",
+					title: "Location & hours",
+					why: "Highlights late-night hours and 12-minute counter pickup.",
+					state: "queued",
+				},
+			]}
+		/>
+	);
+}
 ```
 
 The host supplies each section's build state. Changing `status` updates the overall badge and builder portrait state; update `sections` separately to advance the build.
+
+## Props
+
+`WebsiteBuildFrame` also forwards native `<div>` attributes and `className`, except `children`.
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `address` | `string` | Yes | — | Site address in the browser bar, isolated left to right. |
+| `sections` | `readonly WebsiteBuildSection[]` | Yes | — | Ordered sections of the site. |
+| `status` | `WebsiteBuildStatus` | No | `"building"` | `"building"` or `"ready"`: tone and label of the status badge. |
+| `statusLabel` | `string` | No | — | Replaces the badge text. |
+| `agent` | `AgentSlug` | No | `"angkor"` | Builder squadmate in the step rail and "why" notes. |
+| `device` | `WebsiteBuildDevice` | No | — | Controlled frame width, `"desktop"` or `"mobile"`. |
+| `defaultDevice` | `WebsiteBuildDevice` | No | `"desktop"` | Initial frame width; mobile is `25.5rem`. |
+| `onDeviceChange` | `(device: WebsiteBuildDevice) => void` | No | — | Called when the user switches device. |
+| `frameLocale` | `Locale` | No | — | Controlled `lang` and `dir` of the framed site. |
+| `defaultFrameLocale` | `Locale` | No | — | Initial site language; default is `locale`. |
+| `onFrameLocaleChange` | `(locale: Locale) => void` | No | — | Called when the user switches the site language. |
+| `selectedSectionId` | `string \| null` | No | — | Controlled section whose "why" note is open. |
+| `defaultSelectedSectionId` | `string \| null` | No | `null` | Initially open note. |
+| `onSelectedSectionChange` | `(sectionId: string \| null) => void` | No | — | Called when a note opens or closes. |
+| `showSteps` | `boolean` | No | `true` | Shows the list of build steps. |
+| `showControls` | `boolean` | No | `true` | Shows the device and site language switches. |
+| `followBuild` | `boolean` | No | `false` | Scrolls to a section when it starts building; see "Follow the build". |
+| `locale` | `Locale` | No | `"en"` | Language of the chrome, step list and default labels. |
+| `labels` | `Partial<WebsiteBuildFrameLabels>` | No | — | Replaces default labels. |
+
+### WebsiteBuildSection
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique id. |
+| `tag` | `string` | Yes | Short research finding. |
+| `tagTone` | `"default" \| "discovery" \| "info" \| "success" \| "warning"` | No | Colour of the tag. |
+| `title` | `string` | Yes | Heading inside the site. |
+| `stepLabel` | `string` | No | Short name in the step list. |
+| `body` | `ReactNode` | No | Text of the section. |
+| `children` | `ReactNode` | No | Content block of the section. |
+| `why` | `string` | Yes | Note that explains the choice. |
+| `state` | `"queued" \| "building" \| "done"` | Yes | Build state. |
+| `variant` | `"hero" \| "default"` | No | Section layout. |
+
+### WebsiteBuildFrameLabels
+
+`labels` takes any part of these fields.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `addressLabel` | `string` | Yes | Name of the address bar. |
+| `deviceLabel` | `string` | Yes | Name of the device switch. |
+| `desktop` | `string` | Yes | Desktop option. |
+| `mobile` | `string` | Yes | Mobile option. |
+| `localeLabel` | `string` | Yes | Name of the language switch. |
+| `english` | `string` | Yes | English option. |
+| `arabic` | `string` | Yes | Arabic option. |
+| `building` | `string` | Yes | Building badge. |
+| `ready` | `string` | Yes | Ready badge. |
+| `buildStepsTitle` | `string` | Yes | Heading of the step card. |
+| `buildStepsListLabel` | `string` | Yes | Name of the step list. |
+| `whyTitle` | `(builderName: string) => string` | Yes | Heading of a "why" note. |
+| `sectionStateQueued` | `string` | Yes | Queued state name. |
+| `sectionStateBuilding` | `string` | Yes | Building state name. |
+| `sectionStateDone` | `string` | Yes | Done state name. |
 
 ## Section states
 

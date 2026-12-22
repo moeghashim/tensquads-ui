@@ -12,20 +12,62 @@ Use GenerationQueue to follow several jobs. Use a Card for a static image with a
 
 ## Props
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `src` | `string \| readonly VideoSource[]` | A URL or ordered sources with `src` and optional MIME `type`. |
-| `poster` | `string` | Image shown before playback. |
-| `title`, `caption` | `string` | The title names the player and video. The caption sits below the controls. |
-| `aspectRatio` | `VideoAspectRatio` | Defaults to `16/9`. Also accepts `4/3`, `1/1` and `9/16`. |
-| `autoPlay`, `loop`, `muted`, `playsInline` | `boolean` | Native playback options. Only inline playback defaults to true. Browsers can block autoplay with sound. |
-| `previewOnHover` | `boolean` | Start a muted preview on hover. Leaving stops the preview and rewinds it. |
-| `crossOrigin` | `"anonymous" \| "use-credentials"` | Override automatic CORS handling. See [Cross-origin captions](#cross-origin-captions). |
-| `tracks` | `readonly VideoTrack[]` | Supply WebVTT files with `src`, `srcLang`, `label`, optional `kind` (captions or subtitles) and `default`. The toggle skips failed tracks and prefers the default track over the first available track. |
-| `playbackRates` | `readonly number[]` | Cycle through speeds. Defaults to 0.5, 1, 1.5 and 2. |
-| `locale` | `"en" \| "ar"` | English by default. Arabic uses Arabic-Indic timecodes and RTL. |
-| `labels` | `Partial<VideoPlayerLabels>` | Override control names and the unavailable message. |
-| `onPlay`, `onPause`, `onEnded` | `() => void` | Receive playback events outside hover previews. |
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `src` | `string \| readonly VideoSource[]` | Yes | — | A URL or ordered sources. |
+| `poster` | `string` | No | — | Image shown before playback. |
+| `title` | `string` | No | — | Names the player and video. |
+| `caption` | `string` | No | — | Line below the controls. |
+| `aspectRatio` | `VideoAspectRatio` | No | `"16/9"` | Also `"4/3"`, `"1/1"` and `"9/16"`. |
+| `autoPlay` | `boolean` | No | `false` | Starts playback; browsers can block it with sound. |
+| `loop` | `boolean` | No | `false` | Repeats the clip. |
+| `muted` | `boolean` | No | `false` | Starts without sound. |
+| `playsInline` | `boolean` | No | `true` | Plays in the page on phones. |
+| `previewOnHover` | `boolean` | No | `false` | Muted preview on hover; leaving stops and rewinds it. |
+| `crossOrigin` | `"anonymous" \| "use-credentials"` | No | — | Overrides automatic CORS handling; see [Cross-origin captions](#cross-origin-captions). |
+| `tracks` | `readonly VideoTrack[]` | No | — | WebVTT caption or subtitle files; the toggle skips failed tracks and prefers the default. |
+| `playbackRates` | `readonly number[]` | No | — | Speeds to cycle through; default 0.5, 1, 1.5 and 2. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Arabic uses Arabic-Indic timecodes and RTL. |
+| `labels` | `Partial<VideoPlayerLabels>` | No | — | Overrides control names and the unavailable message. |
+| `onPlay` | `() => void` | No | — | Called on playback start, not for hover previews. |
+| `onPause` | `() => void` | No | — | Called on pause, not for hover previews. |
+| `onEnded` | `() => void` | No | — | Called at the end, not for hover previews. |
+
+### VideoSource
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `src` | `string` | Yes | URL of the source. |
+| `type` | `string` | No | MIME type. |
+
+### VideoTrack
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `src` | `string` | Yes | URL of the WebVTT file. |
+| `srcLang` | `string` | Yes | Language code. |
+| `label` | `string` | Yes | Name in the track list. |
+| `kind` | `"captions" \| "subtitles"` | No | Track kind. |
+| `default` | `boolean` | No | Preferred track. |
+
+### VideoPlayerLabels
+
+`labels` takes any part of these fields.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `video` | `string` | Yes | Player name without a title. |
+| `play` | `string` | Yes | Play button. |
+| `pause` | `string` | Yes | Pause button. |
+| `seek` | `string` | Yes | Seek slider. |
+| `mute` | `string` | Yes | Mute button. |
+| `unmute` | `string` | Yes | Unmute button. |
+| `speed` | `string` | Yes | Speed button. |
+| `captions` | `string` | Yes | Captions button. |
+| `pip` | `string` | Yes | Picture-in-picture button. |
+| `fullscreen` | `string` | Yes | Fullscreen button. |
+| `exit` | `string` | Yes | Exit fullscreen button. |
+| `unavailable` | `string` | Yes | Failure message. |
 
 Other HTML attributes pass to the section. Media, poster and track URLs must start with HTTP, HTTPS or a single slash. Invalid input shows an unavailable message.
 
