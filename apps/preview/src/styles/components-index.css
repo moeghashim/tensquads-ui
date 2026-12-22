@@ -178,7 +178,7 @@
 		flex: 1;
 		align-self: stretch;
 		aspect-ratio: auto;
-		min-block-size: 13.5rem;
+		min-block-size: 14.5rem;
 		margin: 0 var(--ts-space-3) var(--ts-space-3);
 		padding: var(--ts-space-4);
 		border: 0;
@@ -196,6 +196,40 @@
 		display: flex;
 		align-items: center;
 		gap: var(--ts-space-3);
+	}
+
+	/*
+	 * Dense specimens show their first part in a card, at a size that can be read.
+	 * The component page shows all of it.
+	 */
+	[data-play-card] :is(
+		.ts-goal-card__next,
+		.ts-goal-card__blockers,
+		.ts-wf-stats,
+		.ts-wf-legend,
+		.ts-task-queue__hint,
+		.ts-bulk-generation__legend,
+		.ts-bulk-generation__foot
+	) {
+		display: none;
+	}
+
+	[data-play-card] .ts-hours-grid__table {
+		min-inline-size: 0;
+	}
+
+	[data-play-card] .ts-generation-queue__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	[data-play-card] .ts-scatter-plot__plot[data-slot="scatter-plot-plot"] {
+		min-block-size: 8rem;
+		block-size: 8rem;
+	}
+
+	[data-play-card] .ts-time-input__segment {
+		inline-size: auto;
+		min-inline-size: 3ch;
 	}
 
 	/* Nothing in a card moves until the card is active. */
