@@ -609,3 +609,30 @@ test("quick stage changes end at the last stage, stay usable and leave no transi
 	await expect(page.locator("html")).not.toHaveAttribute("data-ob-transition");
 	await expect(shell).not.toHaveAttribute("data-ob-arrive");
 });
+
+test("the end of the work is confirmed, Next becomes the main action and the table shows every column", async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/templates/onboarding?locale=en&theme=light&frame=true&stage=market");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const work = page.locator(".ob-work-content");
+	await expect(work.getByText("Research complete")).toBeVisible();
+	await expect(page.getByRole("button", { name: "Next · Website" })).toHaveAttribute("data-next", "ready");
+	const table = page.locator(".ob-table-scroll");
+	await expect(table.getByRole("columnheader")).toHaveCount(5);
+	expect(
+		await table.evaluate((root) =>
+			[root, ...root.querySelectorAll("*")].every(
+				(node) =>
+					node.scrollWidth <= node.clientWidth + 1 ||
+					node.clientWidth === 0 ||
+					getComputedStyle(node).overflowX === "visible",
+			),
+		),
+	).toBe(true);
+	await page.getByRole("button", { name: "Next · Website" }).click();
+	await expect(page.locator(".ob-tools").getByText("Website ready")).toBeVisible();
+	await expect(page.getByRole("button", { name: "Next · Menu" })).toHaveAttribute("data-next", "ready");
+});
