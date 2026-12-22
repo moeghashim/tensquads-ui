@@ -95,6 +95,10 @@ export function AccessBar({
 	useEffect(() => {
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		let previous: number | null = null;
+		// A longer visit must announce its warnings again, so the live region cannot keep the old text.
+		setAnnouncement((text) =>
+			text === copyRef.current.fiveMinutes || text === copyRef.current.oneMinute ? "" : text,
+		);
 		const tick = () => {
 			const milliseconds = Math.max(0, end - Date.now());
 			const next = Math.ceil(milliseconds / 1000);
