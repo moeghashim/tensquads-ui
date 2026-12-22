@@ -387,17 +387,26 @@ describe("planFullGate", () => {
 		expect(result.openuiComponents).toEqual([]);
 	});
 
-	it("leaves a changed smoke slice to CI", () => {
+	it("budgets a changed smoke slice separately from the filtered fixed set", () => {
 		const slice = "e2e/locale-theme-smoke-3.spec.ts";
-		const result = planFullGate({ changedFiles: [slice], select: fakeSelect({}), workers: 5 });
+		const result = planFullGate({ changedFiles: [slice], select: fakeSelect({}), workers: 5, durations: { [slice]: 100 } });
 		expect(result.specs).toEqual([SMOKE_RUNNER_SPEC]);
-		expect(result.leftForCI.specs).toEqual([slice]);
+		expect(result.nativeSlices).toEqual([slice]);
+		expect(result.predictedSeconds).toBe(38);
+		expect(result.leftForCI.specs).toEqual([]);
 	});
 
 	it("uses routes in the smoke catalog for the fixed set and every template", () => {
 		expect(FIXED_SMOKE_ROUTES).toEqual(["/", "/components/Button", "/templates/dashboard"]);
 		const catalog = smokeRoutes.map(({ route }) => route);
 		expect(catalog).toEqual(expect.arrayContaining(FIXED_SMOKE_ROUTES));
+		const helper = "packages/ui/src/react/workflow/geometry.ts";
+		const select = fakeSelect({
+			[helper]: plan("selected", { specs: [SMOKE_RUNNER_SPEC], smokeRoutes: ["/components/workflow", "/nodes"] }),
+		});
+		const result = planFullGate({ changedFiles: [helper], select });
+		expect(result.smokeRoutes).toContain("/nodes");
+		expect(catalog).toEqual(expect.arrayContaining(result.smokeRoutes));
 		for (const folder of readdirSync("templates", { withFileTypes: true })) {
 			if (!folder.isDirectory()) continue;
 			const routes = changedSmokeRoutes([`templates/${folder.name}/x.tsx`]);
@@ -551,6 +560,24 @@ describe("runGateE2E", () => {
 			changedFiles,
 		});
 
+	it("runs changed slices without the fixed route filter and propagates their failure", async () => {
+		const slice = "e2e/locale-theme-smoke-3.spec.ts";
+		const runCommand = vi.fn().mockReturnValueOnce(0).mockReturnValueOnce(3);
+		const exitCode = await runGateE2E({
+			git: oneBase([SMOKE_RUNNER_SPEC, slice]),
+			runSelector: () => JSON.stringify(plan("full")),
+			select: fakeSelect({}),
+			runCommand,
+			baseEnv: { SMOKE_ROUTES: '["/"]' },
+			log: () => {},
+		});
+
+		expect(exitCode).toBe(3);
+		expect(runCommand.mock.calls[0]?.[2].env.SMOKE_ROUTES).toBe(fixedEnv);
+		expect(runCommand.mock.calls[1]?.[1]).toEqual(expect.arrayContaining([SMOKE_RUNNER_SPEC, slice]));
+		expect(runCommand.mock.calls[1]?.[2].env.SMOKE_ROUTES).toBeUndefined();
+	});
+
 	it("runs a part of a full plan and names what CI still runs", async () => {
 		const logs: string[] = [];
 		const runCommand = vi.fn().mockReturnValue(3);
@@ -649,6 +676,35 @@ describe("runGateE2E", () => {
 	});
 
 	const noBaseGit = createFakeGit({ currentBranch: "feat/no-base", refs: [], mergeBases: {}, distances: {} });
+
+	it.each([true, false])("rejects mandatory coverage above two minutes (dryRun=%s)", async (dryRun) => {
+		const cwd = mkdtempSync(join(process.cwd(), ".gate-e2e-"));
+		try {
+			const spec = "e2e/home-stage.spec.ts";
+			mkdirSync(join(cwd, "e2e"));
+			writeFileSync(join(cwd, spec), "");
+			writeFileSync(join(cwd, "e2e/durations.json"), JSON.stringify({ durations: { [spec]: 500 } }));
+			const runCommand = vi.fn().mockReturnValue(0);
+			const logs: string[] = [];
+			const exitCode = await runGateE2E({
+				cwd,
+				dryRun,
+				git: oneBase(["package.json", spec]),
+				runSelector: () => JSON.stringify(plan("full")),
+				select: fakeSelect({}),
+				workers: 5,
+				baseEnv: { PREVIEW_PORT: "5180" },
+				runCommand,
+				log: (line) => logs.push(line),
+			});
+			expect(exitCode).toBe(1);
+			expect(runCommand).not.toHaveBeenCalled();
+			expect(logs.join("\n")).toContain(spec);
+			expect(logs.join("\n")).toContain("limit 120s");
+		} finally {
+			rmSync(cwd, { recursive: true, force: true });
+		}
+	});
 
 	it("runs the fixed set without a base when durations are malformed", async () => {
 		const cwd = mkdtempSync(join(process.cwd(), ".gate-e2e-"));

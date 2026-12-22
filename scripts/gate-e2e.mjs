@@ -149,11 +149,10 @@ export function defaultWorkers(cpuCount = cpus().length) {
 	return Math.max(1, Math.floor(cpuCount / 2));
 }
 
-export function predictSeconds({ specs, smokeRoutes }, durations, workers) {
+export function predictSeconds({ specs, smokeRoutes, nativeSlices = [] }, durations, workers) {
 	const fallback = computeMedian(Object.values(durations ?? {}));
 	let total = smokeRoutes.length * MAC_SECONDS_PER_SMOKE_ROUTE;
-	for (const spec of specs) {
-		if (spec === SMOKE_RUNNER_SPEC) continue;
+	for (const spec of [...specs.filter((file) => file !== SMOKE_RUNNER_SPEC), ...nativeSlices]) {
 		total += (durations?.[spec] ?? fallback) * MAC_SECONDS_PER_CI_SECOND;
 	}
 	return Math.round(total / workers);
@@ -203,10 +202,15 @@ export function planFullGate({
 	const selected = combined?.mode === "selected" ? combined : null;
 
 	const changedSpecs = changedFiles.filter((file) => SPEC_RE.test(file) && specExists(file));
+	// A route filter suppresses every native slice, including the usual routes of slice one.
+	const nativeSlices = changedSpecs.filter((file) => SMOKE_SLICE_RE.test(file));
 	const runnableChangedSpecs = changedSpecs.filter((file) => !SMOKE_SLICE_RE.test(file));
 	const specs = new Set([...(selected?.specs ?? []), ...runnableChangedSpecs, SMOKE_RUNNER_SPEC]);
 	const changedRoutes = changedSmokeRoutes(changedFiles);
 	const smokeRoutes = new Set([...FIXED_SMOKE_ROUTES, ...changedRoutes, ...(selected?.smokeRoutes ?? [])]);
+
+	// The selector also discovers the shared workflow helpers as a component directory.
+	smokeRoutes.delete("/components/workflow");
 
 	// Drop order: routes that other files reach, then routes of changed components and templates,
 	// then specs that did not change (longest first). Changed specs and the fixed set stay.
@@ -222,7 +226,7 @@ export function planFullGate({
 		.filter((spec) => !protectedSpecs.has(spec))
 		.sort((a, b) => (durations[b] ?? 0) - (durations[a] ?? 0) || compareStrings(a, b));
 
-	const predict = () => predictSeconds({ specs: [...specs], smokeRoutes: [...smokeRoutes] }, durations, workers);
+	const predict = () => predictSeconds({ specs: [...specs], smokeRoutes: [...smokeRoutes], nativeSlices }, durations, workers);
 	const droppedRoutes = [];
 	const droppedSpecs = [];
 	for (const route of routeOrder) {
@@ -243,15 +247,13 @@ export function planFullGate({
 		smokeRoutes: [...smokeRoutes].sort(compareStrings),
 		crawlRoutes: filters?.crawlRoutes ?? [],
 		openuiComponents: filters?.openuiComponents ?? [],
+		nativeSlices,
 		predictedSeconds: predict(),
 		leftForCI: {
 			unmappedFiles: unmapped,
 			mappedFiles: selected ? [] : kept,
 			smokeRoutes: droppedRoutes.sort(compareStrings),
-			specs: [
-				...droppedSpecs,
-				...changedSpecs.filter((file) => SMOKE_SLICE_RE.test(file) && file !== SMOKE_RUNNER_SPEC),
-			].sort(compareStrings),
+			specs: droppedSpecs.sort(compareStrings),
 		},
 	};
 }
@@ -419,11 +421,16 @@ export async function runGateE2E({
 		log(`  - ${spec}`);
 	}
 
+	const native = reduced?.nativeSlices.length
+		? buildPlaywrightInvocation({ mode: "selected", specs: reduced.nativeSlices }, baseEnv)
+		: null;
+	if (native) {
+		log(`[e2e:gate] changed smoke slices without route filters: ${native.specs.join(", ")}`);
+		// Preserve the first run's reports and attachments.
+		native.args.push("--reporter=line", "--output=test-results/native-slices");
+	}
 	if (reduced) {
 		log(`[e2e:gate] predicted browser test time: ${reduced.predictedSeconds}s (limit ${BUDGET_SECONDS}s)`);
-		if (reduced.predictedSeconds > BUDGET_SECONDS) {
-			log("[e2e:gate] over the limit: the changed specs and the fixed set are never dropped");
-		}
 		log("[e2e:gate] CI still has to run the full suite, which includes:");
 		for (const [label, items] of [
 			["changed files the gate cannot map", reduced.leftForCI.unmappedFiles],
@@ -434,10 +441,15 @@ export async function runGateE2E({
 			if (items.length > 0) log(`  ${label} (${items.length}): ${items.join(", ")}`);
 		}
 		log("  every other spec and route that is not in this list");
+		if (reduced.predictedSeconds > BUDGET_SECONDS) {
+			log("[e2e:gate] plan rejected: the changed specs and the fixed set exceed the time limit");
+			return 1;
+		}
 	}
 
 	if (dryRun) {
 		log(`[e2e:gate] dry-run: ${invocation.command} ${invocation.args.join(" ")}`);
+		if (native) log(`[e2e:gate] dry-run: ${native.command} ${native.args.join(" ")}`);
 		return 0;
 	}
 
@@ -445,9 +457,14 @@ export async function runGateE2E({
 	const port = invocation.env.PREVIEW_PORT || String(await choosePort());
 	log(`[e2e:gate] port: ${port}`);
 
-	return runCommand(invocation.command, invocation.args, {
+	const status = await runCommand(invocation.command, invocation.args, {
 		cwd,
 		env: { ...invocation.env, PREVIEW_PORT: port },
+	});
+	if (status !== 0 || !native) return status;
+	return runCommand(native.command, native.args, {
+		cwd,
+		env: { ...native.env, PREVIEW_PORT: port, PREVIEW_PREBUILT: "1" },
 	});
 }
 
