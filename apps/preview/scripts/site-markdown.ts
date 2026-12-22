@@ -34,6 +34,7 @@ import {
 	uiSdkVersion,
 	viteRecipeCopy,
 	viteRuntimeExample,
+	viteStyleExample,
 	workerExample,
 } from "../src/get-started-examples";
 import { agentPrompt, handoffCopy } from "../src/agent-prompt";
@@ -434,6 +435,7 @@ function routePages(locale: Locale, commit: string): RoutePages {
 					heading(2, gettingStarted.stylesTitle),
 					gettingStarted.stylesLead,
 					`**${gettingStarted.newApp}** — ${gettingStarted.starterStyles}`,
+					fence("ts", viteStyleExample),
 					`**${gettingStarted.existingApp}** — ${gettingStarted.migration}`,
 					fence("css", styleExample),
 					gettingStarted.stylesNote,
@@ -477,6 +479,7 @@ function routePages(locale: Locale, commit: string): RoutePages {
 					gettingStarted.serverNote,
 					heading(2, gettingStarted.nextjsTitle),
 					gettingStarted.nextjsLead,
+					fence("css", styleExample),
 					fence("tsx", nextLayoutExample),
 					fence("ts", nextRouteExample),
 					gettingStarted.nextjsBoundariesNote,

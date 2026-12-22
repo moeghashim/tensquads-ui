@@ -190,7 +190,8 @@ function Home({
 				<Card
 					className="owner-home__chart"
 					title={copy.chart.title}
-					subtitle={`${money(total)} ${copy.chart.total}`}
+					// Keeps "US$" in that order inside an Arabic sentence.
+					subtitle={`${money(total).replace("US$", "\u2066US$\u2069")} ${copy.chart.total}`}
 				>
 					<BarChart
 						label={copy.chart.title}

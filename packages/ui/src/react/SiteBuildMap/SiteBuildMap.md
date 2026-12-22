@@ -29,7 +29,7 @@ Keep each section `id` unique and stable. The map uses it to find a section that
 | --- | --- | --- | --- | --- |
 | `sections` | `readonly SiteBuildMapSection[]` | Yes | — | Ordered page sections; only the first six are drawn. |
 | `address` | `string` | No | — | Site address in the browser bar; always left to right. |
-| `status` | `string` | No | — | Status line. Default is `All sections ready`, `Building · <section>`, `Next · <section>` or `Waiting to start`. |
+| `status` | `string` | No | — | Status line. Default is `All sections ready`, `Building · <section>`, `Next · <section>` or `Waiting to start`. In Arabic, the separator is `، ` in place of `·`. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | State words, list name, default status lines and announcement. |
 | `labels` | `Partial<SiteBuildMapLabels>` | No | — | Overrides for the built-in words. |
 

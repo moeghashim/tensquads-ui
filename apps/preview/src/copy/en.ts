@@ -1,3 +1,4 @@
+import { galleryOrigin } from "../../../../scripts/gallery-origin";
 import { motionCopy } from "../motion-copy";
 
 const en = {
@@ -416,9 +417,9 @@ const en = {
 		pnpmNote:
 			"If pnpm 10 reports ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED, add the entry that the error suggests (for example, @tensquads/ui) to onlyBuiltDependencies in your app’s pnpm-workspace.yaml. Then retry the install.",
 		stylesTitle: "Load the styles",
-		stylesLead: "Import layer.css first in your global stylesheet, above Tailwind if you use it.",
+		stylesLead: "Import layer.css first, above Tailwind if you use it.",
 		starterStyles:
-			"Replace the starter styles in src/index.css with these imports. Remove the App.css import from src/App.tsx.",
+			'Put these lines in src/main.tsx in place of import "./index.css";. The App.tsx example below replaces the starter file and its App.css import.',
 		migration:
 			"Replace the old @layer ui-sdk, tensquads; line with the layer.css import. Keep base.css unless your app supplies its own document defaults.",
 		stylesCodeLabel: "Global stylesheet",
@@ -436,8 +437,7 @@ const en = {
 		proofResult: "Button activated",
 		agentSetup: "Setup instructions for your agent",
 		agentLeadIn: "Copy the prompt for the selected app.",
-		agentTask:
-			"Read DESIGN.md, browse templates, then read llms.txt and the tensquads-ui skill. Import Button from @tensquads/ui/react. Verify its focus ring with Tab.",
+		agentTask: `Read ${galleryOrigin}/start.md first. Prop unclear? See its component page. Design guide and template list only for 2+ screens.`,
 		skillsTitle: "Install the agent skills",
 		skillsLead:
 			"The repository keeps both skills under .agents/skills. The tensquads-ui skill builds on the UI SDK skill.",
@@ -470,7 +470,7 @@ const en = {
 			"buildSystemPrompt accepts locale, mode (ui or chat), library, persona, and extra (use extra to steer the model toward named components). Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"Install the pinned commit, import the five stylesheets from “Load the styles” in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
+			"Install the pinned commit, put the five CSS @import lines below in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:

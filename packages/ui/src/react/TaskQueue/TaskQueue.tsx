@@ -126,7 +126,7 @@ function TaskQueueContent({
 		? {
 				title: title ?? "مهام الفريق",
 				summary: (r: number, q: number, d: number) =>
-					`${formatNumber(r, "ar")} قيد العمل · ${formatNumber(q, "ar")} في الانتظار · ${formatNumber(d, "ar")} مكتملة`,
+					`${formatNumber(r, "ar")} قيد العمل، ${formatNumber(q, "ar")} في الانتظار، ${formatNumber(d, "ar")} مكتملة`,
 				running: "قيد التنفيذ",
 				queued: "في الانتظار",
 				finished: "المنتهية",

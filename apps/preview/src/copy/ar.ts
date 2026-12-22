@@ -1,3 +1,4 @@
+import { galleryOrigin } from "../../../../scripts/gallery-origin";
 import { motionCopy } from "../motion-copy";
 
 const ar = {
@@ -427,8 +428,9 @@ const ar = {
 		pnpmNote:
 			"إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.",
 		stylesTitle: "تحميل الأنماط",
-		stylesLead: "يأتي استيراد layer.css أولًا في ملف الأنماط العام، قبل Tailwind عند استخدامه.",
-		starterStyles: "تحل هذه الاستيرادات محل الأنماط الأولية في src/index.css، ويُحذف استيراد App.css من src/App.tsx.",
+		stylesLead: "يأتي استيراد layer.css أولًا، قبل Tailwind عند استخدامه.",
+		starterStyles:
+			'توضع هذه الأسطر في src/main.tsx مكان السطر import "./index.css";‎. ويحل مثال App.tsx أدناه محل الملف الأولي واستيراد App.css فيه.',
 		migration:
 			"يحل استيراد layer.css محل السطر القديم @layer ui-sdk, tensquads;‎. يمكن الاستغناء عن base.css فقط إذا كان التطبيق يحدّد أنماط المستند الافتراضية.",
 		stylesCodeLabel: "ملف الأنماط العام",
@@ -446,8 +448,7 @@ const ar = {
 		proofResult: "تم تفعيل الزر",
 		agentSetup: "تعليمات الإعداد لوكيل البرمجة",
 		agentLeadIn: "انسخ توجيه التطبيق المحدد.",
-		agentTask:
-			"تبدأ المراجعة بملف DESIGN.md ثم القوالب ثم llms.txt ومهارة tensquads-ui. يُستورد Button من ‎@tensquads/ui/react ويُختبر إطار التركيز بمفتاح Tab.",
+		agentTask: `اقرأ ${galleryOrigin}/start.md أولًا. لخاصية غامضة راجع صفحة المكوّن. دليل التصميم وقائمة القوالب لأكثر من شاشة فقط.`,
 		skillsTitle: "تثبيت مهارات الوكيل",
 		skillsLead: "توجد المهارتان في المستودع ضمن .agents/skills. وتبني مهارة tensquads-ui على مهارة UI SDK.",
 		tensquadsSkill: "إرشادات استخدام المكتبة واختيار المكوّنات وOpenUI.",
@@ -479,7 +480,7 @@ const ar = {
 			"تقبل buildSystemPrompt الخيارات locale وmode (ui أو chat) وlibrary وpersona وextra (استخدم extra لتوجيه النموذج نحو مكوّنات مسمّاة). يُخزّن ANTHROPIC_API_KEY كسرّ في Worker وتبقى بيانات الاعتماد خارج شيفرة المتصفح.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"ثبّت الإصدار المحدد، واستورد ملفات الأنماط الخمسة الواردة في «تحميل الأنماط» في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
+			"ثبّت الإصدار المحدد، وضع أسطر ‎@import الخمسة التالية في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:

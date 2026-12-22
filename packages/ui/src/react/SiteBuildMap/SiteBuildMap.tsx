@@ -141,12 +141,14 @@ function defaultStatus(
 	sections: readonly SiteBuildMapSection[],
 	mapState: SiteBuildMapSectionState,
 	labels: SiteBuildMapLabels,
+	locale: Locale,
 ): string {
+	const separator = locale === "ar" ? "، " : " · ";
 	if (mapState === "done") return labels.allDone;
 	const building = sections.find((section) => section.state === "building");
-	if (building) return `${labels.building} · ${building.label}`;
+	if (building) return `${labels.building}${separator}${building.label}`;
 	const next = sections.find((section) => section.state === "queued");
-	if (next && sections.some((section) => section.state === "done")) return `${labels.next} · ${next.label}`;
+	if (next && sections.some((section) => section.state === "done")) return `${labels.next}${separator}${next.label}`;
 	return labels.waiting;
 }
 
@@ -284,7 +286,7 @@ export function SiteBuildMap({
 
 	const first = visible[0];
 	const firstKind = first ? siteBuildMapSectionKind(first, 0) : "hero";
-	const statusText = status ?? defaultStatus(visible, mapState, labels);
+	const statusText = status ?? defaultStatus(visible, mapState, labels, locale);
 	// The status line rises in only when its text changes, never on mount.
 	const [initialStatus, setInitialStatus] = useState<string | null>(statusText);
 	if (initialStatus !== null && statusText !== initialStatus) setInitialStatus(null);

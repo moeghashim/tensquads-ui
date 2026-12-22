@@ -18,7 +18,7 @@ test("Arabic orders show the localized workspace owner and brand", () => {
 	const nav = screen.getByRole("navigation", { name: "تنقّل مساحة العمل" });
 	expect(nav.querySelector(".ts-sidebar-user strong")?.textContent).toBe("سام");
 	expect(nav.querySelector(".ts-sidebar-avatar")?.textContent).toBe("س");
-	expect(nav.querySelector(".ts-sidebar-brand-icon")?.textContent).toBe("ن");
+	expect(nav.querySelector(".ts-sidebar-brand-icon")?.textContent).toBe("م");
 });
 
 test("agents can find named order tools and need approval to request a refund", async () => {

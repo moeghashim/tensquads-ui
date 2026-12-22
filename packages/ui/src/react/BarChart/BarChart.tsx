@@ -278,8 +278,8 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 												{parts.length > 1 &&
 													parts.map((part) => (
 														<span key={part.key}>
-															{" "}
-															· {keys.find((item) => item.key === part.key)?.label ?? part.key}:{" "}
+															{locale === "ar" ? "، " : " · "}
+															{keys.find((item) => item.key === part.key)?.label ?? part.key}:{" "}
 															{isolateCurrency(format(part.value))}
 														</span>
 													))}

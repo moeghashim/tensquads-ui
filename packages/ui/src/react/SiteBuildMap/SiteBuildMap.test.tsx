@@ -201,7 +201,7 @@ describe("SiteBuildMap", () => {
 			{ id: "menu", label: "القائمة", state: "queued" },
 		];
 		const { rerender } = render(<SiteBuildMap sections={sections} locale="ar" />);
-		expect(screen.getByText("التالي · القائمة")).toBeInTheDocument();
+		expect(screen.getByText("التالي، القائمة")).toBeInTheDocument();
 		rerender(<SiteBuildMap sections={sections} locale="ar" status="اكتملت الواجهة" />);
 		expect(screen.getByText("اكتملت الواجهة")).toBeInTheDocument();
 	});

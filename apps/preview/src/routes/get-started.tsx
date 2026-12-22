@@ -32,6 +32,7 @@ import {
 	uiSdkVersion,
 	viteRecipeCopy,
 	viteRuntimeExample,
+	viteStyleExample,
 	workerExample,
 } from "../get-started-examples";
 import { getPreviewState } from "../state";
@@ -62,6 +63,7 @@ function GetStartedPage() {
 		{ id: "agent-heading", label: copy.agentTitle },
 	];
 	const prompt = [
+		copy.agentTask,
 		copy.prerequisites,
 		pathLead,
 		pathCode,
@@ -71,14 +73,12 @@ function GetStartedPage() {
 		copy.pnpmNote,
 		copy.stylesLead,
 		existing ? copy.migration : copy.starterStyles,
-		styleExample,
+		existing ? styleExample : viteStyleExample,
 		copy.localeLead,
 		localeExample,
-		skillInstallExample,
 		reactLead,
 		reactExample,
 		...(existing ? [] : [copy.runLabel, runExample]),
-		copy.agentTask,
 	]
 		.filter(Boolean)
 		.join("\n\n");
@@ -131,7 +131,11 @@ function GetStartedPage() {
 				<p className="get-started-note">{existing ? copy.migration : copy.starterStyles}</p>
 				<div className="setup-grid">
 					<div className="setup-rules">
-						<CopyableCode code={styleExample} label={copy.stylesCodeLabel} copy={copy} />
+						<CopyableCode
+							code={existing ? styleExample : viteStyleExample}
+							label={existing ? copy.stylesCodeLabel : "src/main.tsx"}
+							copy={copy}
+						/>
 						<p className="get-started-note">
 							{copy.stylesNote}{" "}
 							<Link to="/foundations/$name" params={{ name: "typography" }} search={search}>
@@ -215,6 +219,7 @@ function GetStartedPage() {
 
 			<section className="get-started-section" aria-labelledby="nextjs-heading">
 				<StepHeading step={8} id="nextjs-heading" title={copy.nextjsTitle} lead={copy.nextjsLead} />
+				<CopyableCode code={styleExample} label="app/globals.css" copy={copy} language="css" />
 				<CopyableCode code={nextLayoutExample} label={copy.nextLayoutLabel} copy={copy} language="tsx" />
 				<CopyableCode code={nextRouteExample} label={copy.nextRouteLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.nextjsBoundariesNote}</p>

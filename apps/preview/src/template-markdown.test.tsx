@@ -187,6 +187,7 @@ describe("documentation indexes", () => {
 		const built = buildMarkdown("a".repeat(40)).files;
 		for (const path of ["/AGENTS.md", "/agents.md", "/skill.md"]) expect(built[path]).toBe(built["/start.md"]);
 		expect(built["/start.md"]).toContain(`tensquads-ui#${"a".repeat(40)}`);
+		expect(Buffer.byteLength(built["/start.md"] ?? "")).toBeLessThanOrEqual(5 * 1024);
 		expect(built["/llms.txt"]?.startsWith(built["/start.md"]?.trim() ?? "-")).toBe(true);
 	});
 

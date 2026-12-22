@@ -2743,7 +2743,7 @@ describe("RecordTable Calm look (D54)", () => {
 			/>,
 		);
 		const arGrid = screen.getByRole("grid", { name: "الأسعار" });
-		expect(arGrid.querySelector('th[data-th="price"]')).toHaveTextContent("السعر · ر.س.");
+		expect(arGrid.querySelector('th[data-th="price"]')).toHaveTextContent("السعر، ر.س.");
 		expect(arGrid.querySelector('[data-row-id="c1"] [data-col="price"]')).toHaveTextContent("٨٩٠٫٠٠");
 	});
 

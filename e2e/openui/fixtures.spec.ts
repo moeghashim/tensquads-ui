@@ -301,7 +301,7 @@ for (const locale of ["en", "ar"] as const) {
 			} else if (component.name === "CompetitorMap") {
 				await expect(
 					fixtureRegion.getByRole("region", {
-						name: locale === "en" ? "Olaya District · 2 km" : "حي العليا · ٢ كم",
+						name: locale === "en" ? "Olaya District · 2 km" : "حي العليا، ٢ كم",
 					}),
 				).toBeVisible();
 				await expect(

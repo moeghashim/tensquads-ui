@@ -619,7 +619,9 @@ function DetailBody({ step, unit, locale, now, inSheet, disabled, onClose, onAct
 					<div className="ts-wf-detail__titles">
 						<strong className="ts-wf-detail__title">{step.title}</strong>
 						<span className="ts-wf-detail__meta">
-							{mateName} · {copy.startAt(startText)} · {copy.duration(durationText)}
+							{[mateName, copy.startAt(startText), copy.duration(durationText)].join(
+								locale === "ar" ? "، " : " · ",
+							)}
 						</span>
 					</div>
 				</div>
@@ -979,7 +981,11 @@ export function RunWaterfall({
 					<div className="ts-wf-row__copy">
 						<span className="ts-wf-row__title">{step.title}</span>
 						<span className="ts-wf-row__sub">
-							{isChild ? (step.kind ?? mateName) : step.kind ? `${mateName} · ${step.kind}` : mateName}
+							{isChild
+								? (step.kind ?? mateName)
+								: step.kind
+									? `${mateName}${locale === "ar" ? "، " : " · "}${step.kind}`
+									: mateName}
 						</span>
 					</div>
 

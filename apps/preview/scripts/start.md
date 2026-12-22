@@ -12,17 +12,19 @@ npm install github:moeghashim/tensquads-ui#<commit-sha>
 
 ## Styles
 
-In the global stylesheet, in order:
+In a new Vite app, put these lines in `src/main.tsx` in place of `import "./index.css";`:
 
-```css
-@import "@tensquads/ui/layer.css";
-@import "@tensquads/ui/fonts.css";
-@import "@tensquads/ui/tokens.css";
-@import "@tensquads/ui/styles.css";
-@import "@tensquads/ui/base.css";
+```ts
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
 ```
 
-Set `lang` and `dir` on `<html>`. Without `data-theme`, the page follows the system theme. The styles hide the OpenUI Inspect button. To see it in development, add `[data-openui-devtools-root] { display: block; }`.
+Other apps: `@import` them, in order, in the global stylesheet.
+
+Set `lang` and `dir` on `<html>`. Without `data-theme`, the system theme applies. To show the OpenUI Inspect button, add `[data-openui-devtools-root] { display: block; }`.
 
 ## A small screen: `src/Today.tsx`
 
@@ -74,7 +76,7 @@ export function Today({ locale = "en", actions }: { locale?: "en" | "ar"; action
 }
 ```
 
-Start each page like this: one `main` with these styles and one `PageHeader`. One screen needs no app shell. An app with more than one page does: `npx tensquads-ui add app-shell`. `amount` is in millionths of a US dollar. Pass `locale` to each component that takes it.
+Give each page one `main` with these styles and one `PageHeader`. Only a multi-page app needs the app shell: `npx tensquads-ui add app-shell`. `amount` is in millionths of a US dollar. Pass `locale` to each component that takes it.
 
 ## Choose a component
 
@@ -87,7 +89,7 @@ Start each page like this: one `main` with these styles and one `PageHeader`. On
 | Trend, breakdown | `BarChart`; `Bars`, `Distribution` |
 | A decision for the owner | `ApprovalCard` |
 | Tasks with progress | `TaskQueue` |
-| Live list of squad runs | `LiveRuns` |
+| Live squad runs | `LiveRuns` |
 | Steps of one run, stages | `AgentRun`, `ActivityFeed`, `BuildStatus` |
 | Chat | `Chat`, `ChatReply` |
 | Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
@@ -101,7 +103,7 @@ npx tensquads-ui add dashboard src/tensquads
 npx tensquads-ui docs ApprovalCard
 ```
 
-`add` writes a working screen and prints how to use it. `docs` prints one component page.
+`add` writes a working screen with a README and prints how to use it. One screen in Vite needs no template page and no Get started. `docs` prints one component page.
 
 ## Five rules
 
@@ -109,12 +111,12 @@ npx tensquads-ui docs ApprovalCard
 2. Use logical CSS properties (`margin-inline-start`, not `margin-left`).
 3. One solid button for each card, dialog or page header. Blue is only for links and focus.
 4. Give every control a visible label or an accessible name.
-5. Check English and Arabic, light and dark, at 1440 and 390 px. No horizontal scroll.
+5. Check English and Arabic, light and dark, at 1440 and 390 px. No horizontal scroll. A chart draws when in view: scroll to it before a full-page screenshot.
 
 ## More
 
 - Component pages: <site>/components/<Name>.md, list: <site>/llms.txt, data: <site>/components.json
-- Setup, Next.js, Vite, OpenUI: <site>/get-started.md
+- Setup, Next.js, OpenUI: <site>/get-started.md
 - Templates: <site>/templates.md
 
-One screen needs no more than this page and the component pages. These two are long: the design guide, <site>/foundations/guide.md, and all text in one file, <site>/llms-full.txt.
+Long, skip for one screen: the design guide, <site>/foundations/guide.md, all text, <site>/llms-full.txt.
