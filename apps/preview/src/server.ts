@@ -1,5 +1,7 @@
+import { env } from "cloudflare:workers";
 import files, { htmlPaths as pages } from "virtual:agent-docs";
 import start, { createServerEntry } from "@tanstack/react-start/server-entry";
+import { prerenderedPage } from "./prerendered";
 
 const types: Record<string, string> = {
 	".md": "text/markdown; charset=utf-8",
@@ -123,6 +125,13 @@ export default createServerEntry({
 			const twin = page === "/" ? "/index.md" : `${page}.md`;
 			const body = files[arabic ? `${twin}?locale=ar` : twin] ?? files[twin];
 			if (body !== undefined) return textResponse(request, body, "text/markdown; charset=utf-8", { Vary: "Accept" });
+		}
+		// The deploy renders each page one time: the free plan gives a request too little CPU time to render.
+		// The second test is the one that TanStack Start makes before it answers 406.
+		const wantsHtml = format === "html" || /(^|,)\s*(\*\/\*|text\/html)/.test(request.headers.get("Accept") || "*/*");
+		if (reading && format !== "markdown" && wantsHtml) {
+			const file = await prerenderedPage(request, pages, env.ASSETS);
+			if (file) return file;
 		}
 		let htmlRequest = request;
 		if (format === "html") {
