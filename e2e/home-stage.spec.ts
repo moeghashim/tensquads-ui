@@ -68,10 +68,15 @@ test("the phone chart shows all days without a scroll; the 44 px rule covers con
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await openPreview(page, enLight);
-	const viewport = workspace(page).locator(".ts-bar-chart__viewport");
-	await viewport.scrollIntoViewIfNeeded();
-	expect(await viewport.evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
-	await expect(workspace(page).locator(".ts-bar-chart__column").last()).toBeInViewport({ ratio: 1 });
+	const scroller = workspace(page).locator(".ts-bar-chart__scroll");
+	await scroller.scrollIntoViewIfNeeded();
+	expect(await scroller.evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
+	const columns = scroller.locator(".ts-bar-chart__column");
+	await expect(columns).toHaveCount(7);
+	for (const column of await columns.all()) {
+		await expect(column).toBeVisible();
+		await expect(column).toBeInViewport({ ratio: 1 });
+	}
 });
 
 test("the phone exposes Petra’s status before the first refund and menu replies", async ({ page }) => {
