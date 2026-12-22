@@ -90,6 +90,10 @@ export function HomeStage({
 			const soldOut = latest.current.soldOut.filter((item) => item !== index);
 			update({ soldOut: onSale ? soldOut : [...soldOut, index] });
 		},
+		setDraft: (draft) => {
+			latest.current = { ...latest.current, draft };
+			setState((current) => ({ ...current, draft }));
+		},
 		send: (message) => {
 			const sent = [...latest.current.sent, message];
 			if (latest.current.view === "chat") {

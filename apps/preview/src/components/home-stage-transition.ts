@@ -18,21 +18,28 @@ export function motionPreference() {
  * A browser does not hit test an element while its picture plays, so a press there reaches its
  * container. The press ends the crossing, and the click goes on to the control under the pointer.
  */
-function forwardPresses(screen: HTMLElement, settle: () => void) {
+function forwardPresses(screen: HTMLElement, transition: ViewTransition) {
 	const press = (event: PointerEvent) => {
 		const box = screen.getBoundingClientRect();
 		const { clientX: x, clientY: y } = event;
 		if (event.button !== 0 || x < box.left || x > box.right || y < box.top || y > box.bottom) return;
-		settle();
+		transition.skipTransition();
 		const controlAt = (point: MouseEvent) =>
 			document.elementFromPoint(point.clientX, point.clientY)?.closest<HTMLElement>(CONTROL);
+		let pressed: HTMLElement | null | undefined;
+		transition.finished.then(
+			() => {
+				pressed = controlAt(event);
+			},
+			() => undefined,
+		);
 		const finish = (up: PointerEvent) => {
 			if (up.pointerId !== event.pointerId) return;
 			window.removeEventListener("pointerup", finish, true);
 			window.removeEventListener("pointercancel", finish, true);
 			if (up.type === "pointercancel") return;
-			const control = controlAt(event);
-			if (!control || !screen.contains(control) || control !== controlAt(up)) return;
+			const control = controlAt(up);
+			if (!control || control !== pressed || !screen.contains(control)) return;
 			const click = (next: MouseEvent) => {
 				if (!(next instanceof PointerEvent) || next.pointerId !== event.pointerId) return;
 				const target = next.target as Node;
@@ -66,7 +73,7 @@ export function crossing(screen: HTMLElement | null, direction: "ltr" | "rtl", u
 	const transition = document.startViewTransition(() => flushSync(update));
 	active = transition;
 	const settle = () => transition.skipTransition();
-	const release = forwardPresses(screen, settle);
+	const release = forwardPresses(screen, transition);
 	motion.addEventListener("change", settle);
 	const done = () => {
 		motion.removeEventListener("change", settle);

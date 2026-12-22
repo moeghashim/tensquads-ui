@@ -131,6 +131,8 @@ export function PetraPanel({ locale, state, actions }: PetraProps) {
 					locale={locale}
 					placeholder={copy.composer}
 					textareaProps={{ "aria-label": copy.composer, rows: 1 }}
+					value={state.draft}
+					onValueChange={actions.setDraft}
 					onSend={actions.send}
 				/>
 			</div>

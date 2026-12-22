@@ -14,6 +14,7 @@ export type StageState = {
 	price?: Decision;
 	published?: boolean;
 	soldOut: readonly number[];
+	draft: string;
 	/** Messages that the visitor sent to Petra. */
 	sent: readonly string[];
 };
@@ -23,6 +24,7 @@ export const startState: StageState = {
 	locale: null,
 	theme: null,
 	soldOut: [],
+	draft: "",
 	sent: [],
 };
 
@@ -31,6 +33,7 @@ export type StageActions = {
 	decidePrice: (decision: Decision) => void;
 	publish: (published: boolean) => void;
 	sell: (index: number, onSale: boolean) => void;
+	setDraft: (draft: string) => void;
 	send: (message: string) => void;
 };
 
