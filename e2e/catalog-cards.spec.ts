@@ -99,6 +99,7 @@ test.describe("component cards", () => {
 		await page.keyboard.press("Tab");
 		for (const [name, selector, initial, active] of [
 			["Accordion", '[aria-expanded="true"]', "Same-day Riyadh delivery rules", "Refund approval threshold"],
+			["Select", '[data-slot="select-trigger"]', "Pisa · Orders", "Kyoto · Support"],
 			["Sidebar", '[aria-current="page"]', "Overview", "Settings"],
 			["Tree", '[aria-selected="true"]', "Stoneware mugs", "Olive wood boards"],
 		] as const) {
@@ -109,6 +110,13 @@ test.describe("component cards", () => {
 			await card(page, name).blur();
 			await expect(selected).toContainText(initial);
 		}
+		const city = stage(page, "Combobox").locator("input");
+		await expect(city).toHaveValue("Riyadh");
+		await card(page, "Combobox").focus();
+		await expect(city).toHaveValue("Dammam");
+		await card(page, "Combobox").blur();
+		await expect(city).toHaveValue("Riyadh");
+
 		for (const [name, initial, active] of [
 			["Feedback", "Helpful", "Not helpful"],
 			["Toolbar", "Select", "Pan"],

@@ -152,15 +152,21 @@ const cardSamples: Partial<Record<ComponentName, (stream: string) => string>> = 
 			.replace("موافقة مو ", "موافقة المالك "),
 };
 
+// Both localized fixtures start on the first or second option.
+const selectThirdOption = (stream: string) =>
+	stream.replace(/(\["[^"]*", "[^"]*", )("[^"]*")(.*\], )"[^"]*"/, "$1$2$3$2");
+
 /** What a streamed preview does when its card is active: the same stream with a new value. */
 const playedStreams: Partial<Record<ComponentName, (stream: string) => string>> = {
 	Accordion: (stream) => stream.replace('["delivery"]', '["refunds"]'),
 	Checkbox: (stream) => stream.replace(", true, false", ", false, false"),
+	Combobox: selectThirdOption,
 	Pagination: (stream) => stream.replace(", 12, 3, ", ", 12, 4, "),
 	Radio: (stream) => stream.replace(/(\["[^"]*", )("[^"]*")(.*\], )"[^"]*"/, "$1$2$3$2"),
 	Rating: (stream) => stream.replace(", 4, 5, ", ", 5, 5, "),
 	RollingNumber: (stream) => stream.replace("14820.5", "15096.75"),
 	SegmentedControl: (stream) => stream.replace(/(\[("[^"]*").*\], )"[^"]*"\)/, "$1$2)"),
+	Select: selectThirdOption,
 	Slider: (stream) => stream.replace(", 500, ", ", 800, "),
 	StageTrack: (stream) => stream.replace(/\)\s*$/, ', "running")'),
 	Switch: (stream) => stream.replace(", true, false", ", false, false"),

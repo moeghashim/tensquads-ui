@@ -376,6 +376,15 @@
 			line-height: var(--ts-heading-2xl-line-height);
 		}
 
+		.idx-page .idx-hero p {
+			/* Reserve the second line before the Arabic font loads. */
+			min-block-size: 2lh;
+		}
+
+		.idx-section__head p {
+			flex-basis: 100%;
+		}
+
 		.idx-hero__controls {
 			inline-size: 100%;
 		}
