@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { CopyButton } from "@tensquads/ui/react";
-import { addCommand, agentPrompt } from "../agent-prompt";
+import { addCommand, agentPrompt, handoffCopy } from "../agent-prompt";
 import { siteCopy } from "../copy";
 import type { Locale } from "../state";
 
@@ -8,12 +8,8 @@ export function NewAppPrompt({ locale }: { locale: Locale }) {
 	const ar = locale === "ar";
 	return (
 		<section className="agent-handoff" aria-labelledby="handoff-heading">
-			<h2 id="handoff-heading">{ar ? "سلّم المهمة لوكيلك" : "Give it to your agent"}</h2>
-			<p>
-				{ar
-					? "الصق هذا التوجيه في وكيل البرمجة لإنشاء تطبيق جديد. الخطوات اليدوية في الأسفل."
-					: "Paste this prompt into your coding agent to make a new app. The manual steps are below."}
-			</p>
+			<h2 id="handoff-heading">{handoffCopy[locale].title}</h2>
+			<p>{handoffCopy[locale].lead}</p>
 			<HandoffCode
 				locale={locale}
 				code={agentPrompt({ kind: "app" }, locale)}
@@ -100,7 +96,7 @@ function PromptLines({ code, locale }: { code: string; locale: Locale }) {
 // Keeps addresses, commands and attributes in order inside right-to-left text.
 function isolateLatin(line: string) {
 	let offset = 0;
-	return line.split(/([A-Za-z@](?:[ -~]*[A-Za-z0-9"/])?)/).map((part, position) => {
+	return line.split(/((?:\.\/)?[A-Za-z@](?:[ -~]*[A-Za-z0-9"/])?)/).map((part, position) => {
 		const start = offset;
 		offset += part.length;
 		return position % 2 ? (

@@ -5,6 +5,7 @@ import { templateNames } from "./template-catalog";
 
 const targets: [AgentPromptTarget, string][] = [
 	[{ kind: "app" }, "npx tensquads-ui add dashboard"],
+	[{ kind: "app" }, "npx tensquads-ui add app-shell"],
 	[{ kind: "component", name: "OwnerMessageView", page: "OwnerMessage" }, "npx tensquads-ui docs OwnerMessage"],
 	[{ kind: "template", name: "list-detail", title: "List and detail" }, "npx tensquads-ui add list-detail"],
 ];
@@ -18,7 +19,7 @@ describe("agent prompt", () => {
 			expect(prompt.split("\n")).toContain(command);
 			expect(prompt).toContain("npm run build");
 			expect(prompt).not.toContain("·");
-			expect(prompt.length).toBeLessThan(900);
+			expect(prompt.length).toBeLessThan(800);
 		}
 	});
 

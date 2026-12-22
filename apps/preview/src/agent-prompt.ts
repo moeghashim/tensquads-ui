@@ -13,52 +13,54 @@ export type AgentPromptTarget =
 	| { kind: "component"; name: string; page: string }
 	| { kind: "template"; name: string; title: string };
 
-export function agentPrompt(target: AgentPromptTarget, locale: Locale) {
+export const handoffCopy = {
+	en: {
+		title: "Give it to your agent",
+		lead: "Paste this prompt into your coding agent to make a new app. The manual steps are below.",
+	},
+	ar: {
+		title: "سلّم المهمة لوكيلك",
+		lead: "الصق هذا التوجيه في وكيل البرمجة لإنشاء تطبيق جديد. الخطوات اليدوية في الأسفل.",
+	},
+};
+
+// The start page says what the library is and how it works. The prompt only says what that page cannot know.
+export function agentPrompt(target: AgentPromptTarget, locale: Locale, install = installExample) {
 	const ar = locale === "ar";
-	const goal = {
-		app: ar
-			? "الهدف: إنشاء تطبيق React جديد يعرض شاشة واحدة جاهزة من @tensquads/ui."
-			: "Goal: make a new React app that shows one working screen from @tensquads/ui.",
-		component:
-			target.kind === "component"
-				? ar
-					? `الهدف: إضافة مكوّن ${target.name} من @tensquads/ui إلى تطبيق React الحالي.`
-					: `Goal: add the ${target.name} component from @tensquads/ui to my React app.`
-				: "",
-		template:
-			target.kind === "template"
-				? ar
-					? `الهدف: إضافة شاشة «${target.title}» من @tensquads/ui إلى تطبيق React الحالي.`
-					: `Goal: add the ${target.title} screen from @tensquads/ui to my React app.`
-				: "",
-	}[target.kind];
 	const read = ar ? `اقرأ هذه الصفحة أولًا: ${startUrl}` : `Read this page first: ${startUrl}`;
-	const run =
-		target.kind === "app"
-			? ar
-				? "نفّذ هذه الأوامر:"
-				: "Run these commands:"
-			: ar
-				? "نفّذ في مجلد التطبيق:"
-				: "Run in the app folder:";
-	const commands = [
-		...(target.kind === "app" ? [createExample] : []),
-		installExample,
-		target.kind === "component"
-			? `npx tensquads-ui docs ${target.page}`
-			: addCommand(target.kind === "app" ? "dashboard" : target.name),
-	].join("\n");
-	const next =
-		target.kind === "component"
-			? ar
-				? "استخدم المثال والخصائص من الصفحة التي يطبعها الأمر الأخير."
-				: "Use the example and the props from the page that the last command prints."
-			: ar
-				? "بعدها نفّذ ما يطبعه الأمر الأخير: استيراد الأنماط، وصور الشخصيات، ومثال العرض. ثم ضع بيانات التطبيق مكان البيانات التجريبية."
-				: "Then do what the last command prints: style imports, portraits and the render example. Then replace the sample data with my data.";
-	const subject = target.kind === "component" ? (ar ? "المكوّن" : "the component") : ar ? "الشاشة" : "the screen";
+	const data = ar ? "ضع بيانات التطبيق مكان البيانات التجريبية." : "Replace the sample data with my data.";
+	let goal: string;
+	let run = ar ? "نفّذ في مجلد التطبيق:" : "Run in the app folder:";
+	let commands: string[];
+	let next: string;
+	if (target.kind === "app") {
+		goal = ar
+			? "الهدف: إنشاء تطبيق React جديد يعرض شاشة واحدة جاهزة من @tensquads/ui."
+			: "Goal: make a new React app that shows one working screen from @tensquads/ui.";
+		run = ar ? "نفّذ هذه الأوامر:" : "Run these commands:";
+		commands = [createExample, install, addCommand("app-shell"), addCommand("dashboard")];
+		next = ar
+			? `بعدها نفّذ ما يطبعه أمرا add. ضع أسطر الأنماط في src/main.tsx مكان استيراد ./index.css. ثم ضع في src/App.tsx الصفحة ذات التنقّل الجانبي بدل محتواه. ${data}`
+			: `Then do what both add commands print. Put the style lines in src/main.tsx in place of the import of ./index.css. Replace src/App.tsx with the page that has the side navigation. ${data}`;
+	} else if (target.kind === "component") {
+		goal = ar
+			? `الهدف: إضافة مكوّن ${target.name} من @tensquads/ui إلى تطبيق React الحالي.`
+			: `Goal: add the ${target.name} component from @tensquads/ui to my React app.`;
+		commands = [install, `npx tensquads-ui docs ${target.page}`];
+		next = ar
+			? "اعرض مثال تلك الصفحة على إحدى شاشات التطبيق ببيانات التطبيق، بالإنجليزية والعربية. وإذا لم يحمّل التطبيق أنماط المكتبة بعد، فأضفها كما في صفحة البداية."
+			: "Show the example from that page on a screen of my app, with my data in English and Arabic. If the app does not load the library styles yet, add them as the start page says.";
+	} else {
+		goal = ar
+			? `الهدف: إضافة شاشة «${target.title}» من @tensquads/ui إلى تطبيق React الحالي.`
+			: `Goal: add the ${target.title} screen from @tensquads/ui to my React app.`;
+		commands = [install, addCommand(target.name)];
+		next = ar
+			? `بعدها نفّذ ما يطبعه الأمر الأخير. وإذا عرض أيضًا صفحة بتنقّل جانبي، فاستخدمها ما لم يكن للتطبيق تنقّله الخاص. ${data}`
+			: `Then do what the last command prints. If it also shows a page with side navigation, use that page, unless my app has its own navigation. ${data}`;
+	}
 	const check = ar
-		? `للتحقق: ينجح الأمر npm run build، ويظهر ${subject} بشكل صحيح بالإنجليزية، وبالعربية مع lang="ar" dir="rtl".`
-		: `To check: npm run build passes, and ${subject} shows correctly in English and, with lang="ar" dir="rtl", in Arabic.`;
-	return [goal, read, `${run}\n${commands}`, next, check].join("\n\n");
+		? "للتحقق: ينجح الأمر npm run build، ثم طبّق القاعدة ٥ في صفحة البداية."
+		: "To check: npm run build passes. Then do rule 5 of the start page.";
+	return [goal, read, `${run}\n${commands.join("\n")}`, next, check].join("\n\n");
 }
