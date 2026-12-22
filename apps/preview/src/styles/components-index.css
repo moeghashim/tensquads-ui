@@ -239,10 +239,6 @@
 		aspect-ratio: 2;
 	}
 
-	[data-play-card] .component-card__specimen:has(.ts-goal-card) {
-		max-inline-size: 24rem;
-	}
-
 	[data-play-card] .component-card__specimen .ts-goal-card {
 		box-sizing: border-box;
 		inline-size: 24rem;
