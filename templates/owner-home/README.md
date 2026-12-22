@@ -26,11 +26,13 @@ The page:
 import { OwnerHome } from "./OwnerHome";
 
 export default function Page() {
-	return <OwnerHome locale="en" />;
+	return (
+		<main>
+			<OwnerHome locale="en" />
+		</main>
+	);
 }
 ```
-
-Optional shell: `npx tensquads-ui add app-shell`, then `<AppShell><OwnerHome /></AppShell>`.
 
 ## Data
 

@@ -92,7 +92,7 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 		},
 		tasksTitle: "The squad today",
 		tasks: [
-			pack("Pack the morning orders", "Pisa, orders: 9 of 14 packed"),
+			pack("Pack the morning orders", "Pisa, order packing"),
 			task("offer", "rio", "Write the weekend offer", "Rio, marketing"),
 			task("reviews", "kyoto", "Answer 3 new reviews", "Kyoto, support"),
 			task("prices", "machu", "Compare flour prices", "Machu, market research", "done"),
@@ -131,7 +131,7 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 		},
 		tasksTitle: "الفريق اليوم",
 		tasks: [
-			pack("تجهيز طلبات الصباح", "بيزا، الطلبات: جُهّز ٩ من ١٤"),
+			pack("تجهيز طلبات الصباح", "بيزا، تغليف الطلبات"),
 			task("offer", "rio", "كتابة عرض نهاية الأسبوع", "ريو، التسويق"),
 			task("reviews", "kyoto", "الرد على ٣ تقييمات", "كيوتو، الدعم"),
 			task("prices", "machu", "مقارنة أسعار الدقيق", "ماتشو، أبحاث السوق", "done"),
