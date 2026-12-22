@@ -84,7 +84,7 @@
 		block-size: var(--ts-icon-sm);
 	}
 
-	[dir="rtl"] .ts-pagination__icon {
+	.ts-pagination__icon:dir(rtl) {
 		transform: scaleX(-1);
 	}
 

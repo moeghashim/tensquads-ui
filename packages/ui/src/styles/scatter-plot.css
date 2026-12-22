@@ -116,7 +116,7 @@
 		z-index: 2;
 	}
 
-	[dir="rtl"] [data-slot="scatter-plot-highlight"].ts-scatter-plot__highlight {
+	[data-slot="scatter-plot-highlight"].ts-scatter-plot__highlight:dir(rtl) {
 		transform: translate(50%, -50%);
 	}
 
@@ -151,7 +151,7 @@
 		white-space: nowrap;
 	}
 
-	[dir="rtl"] .ts-scatter-plot__highlight-label {
+	.ts-scatter-plot__highlight-label:dir(rtl) {
 		transform: translateX(50%);
 	}
 
@@ -174,7 +174,7 @@
 		z-index: 3;
 	}
 
-	[dir="rtl"] [data-slot="scatter-plot-point"].ts-scatter-plot__point {
+	[data-slot="scatter-plot-point"].ts-scatter-plot__point:dir(rtl) {
 		transform: translate(50%, -50%);
 	}
 
@@ -239,7 +239,7 @@
 		white-space: nowrap;
 	}
 
-	[dir="rtl"] .ts-scatter-plot__x-tick {
+	.ts-scatter-plot__x-tick:dir(rtl) {
 		transform: translateX(50%);
 	}
 

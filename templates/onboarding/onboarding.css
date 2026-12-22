@@ -42,7 +42,7 @@
 	vertical-align: middle;
 }
 
-[dir="rtl"] .ob-icon--mirror {
+.ob-icon--mirror:dir(rtl) {
 	transform: scaleX(-1);
 }
 
@@ -50,7 +50,7 @@
 	transform: scaleX(-1);
 }
 
-[dir="rtl"] .ob-icon--fwd {
+.ob-icon--fwd:dir(rtl) {
 	transform: none;
 }
 
@@ -1946,11 +1946,11 @@
 }
 
 .ob-shell[data-ob-arrive="back"],
-.ob-shell[dir="rtl"][data-ob-arrive="forward"] {
+.ob-shell[data-ob-arrive="forward"]:dir(rtl) {
 	--ob-arrive-x: calc(-1 * var(--ts-space-6));
 }
 
-.ob-shell[dir="rtl"][data-ob-arrive="back"] {
+.ob-shell[data-ob-arrive="back"]:dir(rtl) {
 	--ob-arrive-x: var(--ts-space-6);
 }
 

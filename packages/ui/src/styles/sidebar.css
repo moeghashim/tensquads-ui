@@ -64,7 +64,7 @@
 		transition: opacity var(--ts-duration-enter) var(--ts-ease-enter),
 			var(--motion-sheet-property, transform) var(--ts-duration-spring-smooth) var(--ts-spring-smooth);
 	}
-	:dir(rtl) .ts-sidebar-dialog.ts-dialog__content {
+	.ts-sidebar-dialog.ts-dialog__content:dir(rtl) {
 		--motion-sheet-sign: 1;
 		border-radius: var(--ts-radius-2xl) 0 0 var(--ts-radius-2xl);
 	}

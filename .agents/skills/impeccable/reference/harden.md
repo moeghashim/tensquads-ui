@@ -104,10 +104,9 @@ Systematically improve resilience:
 margin-inline-start: 1rem; /* Not margin-left */
 padding-inline: 1rem; /* Not padding-left/right */
 border-inline-end: 1px solid; /* Not border-right */
-
-/* Or use dir attribute */
-[dir="rtl"] .arrow { transform: scaleX(-1); }
 ```
+
+For directional icons and mixed-direction blocks, follow [DESIGN.md §8](../../../../DESIGN.md#8-right-to-left).
 
 **Arabic-script specifics** (Arabic, Persian, Urdu, Pashto, Kurdish):
 - Preserve Zero-Width Non-Joiner (U+200C). Persian and Kurdish use ZWNJ between compound-word parts to break cursive joining while keeping the word together. A filter or sanitizer that strips it changes meaning. Never normalize it away.
