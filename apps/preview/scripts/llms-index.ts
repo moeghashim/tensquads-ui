@@ -2,15 +2,18 @@ import { readFileSync } from "node:fs";
 import { documentationIndex, indexLink, site } from "../../../scripts/documentation-index.mjs";
 import { catalogGroups } from "../src/catalog-groups";
 import en from "../src/copy/en";
+import { installExample } from "../src/install-commands";
 
 /** The one start text. `/start.md`, `llms.txt` and the agent skill open with it. */
-export function startText(commit = "") {
-	const text = readFileSync(new URL("./start.md", import.meta.url), "utf8").trim().replaceAll("<site>", site);
-	return commit ? text.replaceAll("<commit-sha>", commit) : text;
+export function startText() {
+	return readFileSync(new URL("./start.md", import.meta.url), "utf8")
+		.trim()
+		.replaceAll("<site>", site)
+		.replaceAll("<install>", installExample);
 }
 
 /** The short index: the start text and one line for each component and template. */
-export function llmsIndex(commit = "") {
+export function llmsIndex() {
 	const { sections } = documentationIndex();
 	const { componentLeads, groups } = en.designSystem;
 	const section = (title: string) => sections.find((entry) => entry.title === title)?.entries ?? [];
@@ -32,7 +35,7 @@ export function llmsIndex(commit = "") {
 		...section("Demos").filter((entry) => entry.title !== "Templates index"),
 	];
 	return `${[
-		startText(commit),
+		startText(),
 		"## Components",
 		`The page of a component is \`${site}/components/<Name>.md\`. Its props as data are in \`${site}/components.json\`.`,
 		...components,

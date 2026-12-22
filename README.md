@@ -202,23 +202,30 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 
 ## Install
 
-Copy the install command from Home or Get started to use the preview build’s Git commit. If the build cannot read its revision, replace `<commit-sha>` with the full SHA of a commit on `main` before running the command. If clipboard access fails on Home, select and copy the command manually.
+Install the released package. The file is already built, so the install builds nothing:
+
+```sh
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+```
+
+With pnpm:
+
+```sh
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+```
+
+The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
+
+### Install from the Git address
+
+Use this second way for a commit that has no release. Replace `<commit-sha>` with the full SHA of a commit on `main`:
 
 ```sh
 npm install github:moeghashim/tensquads-ui#<commit-sha>
-```
-
-The root package builds `packages/ui/dist` during installation. See [Requirements](#requirements) for supported peer versions.
-
-With pnpm 10, install the pinned commit:
-
-```sh
 pnpm add github:moeghashim/tensquads-ui#<commit-sha>
 ```
 
-If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add the entry that the error suggests (for example, `@tensquads/ui`) to `onlyBuiltDependencies` in your app’s `pnpm-workspace.yaml`. Then retry the install.
-
-The npm 11 warning about unreviewed install scripts and `allowScripts` is expected. The warning itself is informational.
+The root package then builds `packages/ui/dist` during installation, which takes much longer. If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add the entry that the error suggests (for example, `@tensquads/ui`) to `onlyBuiltDependencies` in your app’s `pnpm-workspace.yaml`. Then retry the install. The npm 11 warning about unreviewed install scripts and `allowScripts` is informational.
 
 ## Styles, locale, and theme
 
@@ -260,13 +267,13 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
 
 Check the [consumer requirements](#requirements) before setting up an App Router project.
 
-1. **Install from a pinned commit:**
+1. **Install the released package:**
 
    ```sh
-   npm install github:moeghashim/tensquads-ui#<commit-sha>
+   npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
    ```
 
-   Or with pnpm 10: `pnpm add github:moeghashim/tensquads-ui#<commit-sha>` (see [Install](#install) for `onlyBuiltDependencies`).
+   Or with pnpm: `pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz` (see [Install](#install)).
 
 2. **Import styles in `app/globals.css` in this exact order:**
 
@@ -642,6 +649,19 @@ For a review version, run the same build and render command as CI, then upload t
 mise exec -- pnpm run render:preview
 (cd apps/preview && mise exec -- pnpm exec wrangler versions upload --preview-alias <alias>)
 ```
+
+## Release
+
+The orchestrator publishes each version as a GitHub release that carries the built package. Raise `version` in `package.json` first. The tag and the install address come from it, and `pnpm run test` fails when a text has another address.
+
+After the version is on `main`, run these commands on a clean checkout of `main`:
+
+```sh
+mise exec -- pnpm run release:pack
+gh release create v0.27.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.27.0 --notes "tensquads UI 0.27.0"
+```
+
+`release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.
 
 ## Browser verification
 

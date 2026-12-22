@@ -238,7 +238,7 @@ describe("tensquads-ui add", () => {
 	it("prints styles, portraits and the page from CRLF package and template READMEs", async () => {
 		const cwd = await makeTempDir();
 		const cli = "packages/ui/src/cli/tensquads-ui.mjs";
-		for (const path of [cli, "package.json", "templates/dashboard"]) {
+		for (const path of [cli, "packages/ui/src/cli/release-address.mjs", "package.json", "templates/dashboard"]) {
 			await cp(join(root, path), join(cwd, path), { recursive: true });
 		}
 		for (const path of ["README.md", "templates/dashboard/README.md"]) {

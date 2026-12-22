@@ -25,7 +25,6 @@ import {
 	openuiClientExample,
 	openuiProgramExample,
 	reactExample,
-	revision,
 	runExample,
 	skillInstallExample,
 	styleExample,
@@ -49,7 +48,6 @@ function GetStartedPage() {
 	const pathLead = existing ? copy.existingLead : copy.newLead;
 	const pathCode = existing ? checkExample : createExample;
 	const reactLead = existing ? copy.reactLead : copy.newReactLead;
-	const installLead = revision ? copy.installLead : copy.fallback;
 	const toc = [
 		{ id: "project-heading", label: pathTitle, active: true },
 		{ id: "install-heading", label: copy.installTitle },
@@ -67,7 +65,7 @@ function GetStartedPage() {
 		copy.prerequisites,
 		pathLead,
 		pathCode,
-		installLead,
+		copy.installLead,
 		installExample,
 		copy.installNote,
 		copy.pnpmNote,
@@ -127,7 +125,7 @@ function GetStartedPage() {
 				<CopyableCode code={pathCode} label={existing ? copy.checkLabel : copy.createLabel} copy={copy} />
 			</section>
 			<section className="get-started-section" aria-labelledby="install-heading">
-				<StepHeading step={2} id="install-heading" title={copy.installTitle} lead={installLead} />
+				<StepHeading step={2} id="install-heading" title={copy.installTitle} lead={copy.installLead} />
 				<CopyableCode code={installExample} label={copy.installCodeLabel} copy={copy} wrap />
 				<p className="get-started-note">{copy.installNote}</p>
 				<p className="get-started-note">{copy.pnpmNote}</p>

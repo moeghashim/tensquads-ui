@@ -14,7 +14,7 @@ describe("agent prompt", () => {
 		for (const locale of ["en", "ar"] as const) {
 			const prompt = agentPrompt(target, locale);
 			expect(prompt).toContain("https://tensquads-ui-preview.moe-678.workers.dev/start.md");
-			expect(prompt).toContain("npm install github:moeghashim/tensquads-ui#");
+			expect(prompt).toContain("npm install https://github.com/moeghashim/tensquads-ui/releases/download/v");
 			expect(prompt.split("\n")).toContain(command);
 			expect(prompt).toContain("npm run build");
 			expect(prompt).not.toContain("·");

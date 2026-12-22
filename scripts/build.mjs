@@ -19,6 +19,10 @@ await cp(new URL("../packages/ui/src/fonts/", import.meta.url), new URL("fonts/"
 const cliDist = new URL("cli/tensquads-ui.mjs", dist);
 await cp(new URL("../packages/ui/src/cli/tensquads-ui.mjs", import.meta.url), cliDist);
 await chmod(cliDist, 0o755);
+await cp(
+	new URL("../packages/ui/src/cli/release-address.mjs", import.meta.url),
+	new URL("cli/release-address.mjs", dist),
+);
 const avatarPortraits = new URL("../design/mascots/portraits/avatar/", import.meta.url);
 const srcPortraits = new URL("../packages/ui/src/squadmates/portraits/", import.meta.url);
 await rm(srcPortraits, { recursive: true, force: true });
