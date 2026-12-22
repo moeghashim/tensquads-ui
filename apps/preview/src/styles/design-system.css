@@ -496,9 +496,8 @@
 	.catalog-tooltip__bubble { white-space: nowrap; }
 	.catalog-command { display: grid; gap: var(--ts-space-1); padding: var(--ts-space-2); border: var(--site-rule); border-radius: var(--ts-radius-md); background: var(--ts-surface-elevated); box-shadow: var(--ts-shadow-overlay); font-size: var(--ts-text-sm-font-size); }
 	.catalog-command span { padding-inline: var(--ts-space-2); }
-	.catalog-chart { display: grid; inline-size: 14rem; gap: var(--ts-space-1); }
+	.catalog-chart { display: grid; inline-size: 18rem; gap: var(--ts-space-1); }
 	.catalog-chart .ts-bar-chart__viewport { overflow: visible; padding-block: 0; }
-	.catalog-chart .ts-bar-chart__canvas { grid-template-columns: max-content minmax(0, 1fr) !important; }
 	.catalog-chart .ts-bar-chart__plot { block-size: var(--ts-space-16); padding-block-start: var(--ts-space-2); }
 	.catalog-chart .ts-bar-chart__column, .catalog-chart .ts-bar-chart__tick { min-inline-size: 0; margin-inline: var(--ts-space-0-5); text-align: center; }
 	.component-card__meta { min-inline-size: 0; }

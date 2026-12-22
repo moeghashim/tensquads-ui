@@ -178,13 +178,97 @@
 		flex: 1;
 		align-self: stretch;
 		aspect-ratio: auto;
-		min-block-size: 10.5rem;
+		min-block-size: 13.5rem;
 		margin: 0 var(--ts-space-3) var(--ts-space-3);
 		padding: var(--ts-space-4);
 		border: 0;
 		border-radius: var(--ts-radius-xl);
 		background: var(--ts-surface-secondary);
 		overflow: hidden;
+	}
+
+	.idx-card.component-card:focus-visible {
+		outline: 2px solid var(--ts-ring);
+		outline-offset: 2px;
+	}
+
+	.catalog-squad {
+		display: flex;
+		align-items: center;
+		gap: var(--ts-space-3);
+	}
+
+	/* Nothing in a card moves until the card is active. */
+	[data-play-card] .component-card__stage:not([data-play]) *,
+	[data-play-card] .component-card__stage:not([data-play]) *::before,
+	[data-play-card] .component-card__stage:not([data-play]) *::after {
+		animation: none !important;
+	}
+
+	/* A chart that the reader has not reached yet shows at once, not with a reveal. */
+	[data-play-card] .component-card__stage:not([data-play]) .ts-motion-reveal {
+		transition: none !important;
+	}
+
+	/* One response for components that have no motion of their own here. */
+	[data-play-card] [data-play] .ts-bar-chart__stack {
+		transform-origin: bottom;
+		animation: catalog-grow-block var(--ts-duration-enter) var(--ts-ease-enter) both;
+	}
+
+	[data-play-card] [data-play] :is(.ts-bars__fill, .ts-distribution__bar, .ts-meter__indicator) {
+		animation: catalog-wipe var(--ts-duration-spring-smooth) var(--ts-ease-enter) both;
+	}
+
+	[data-play-card] [data-play] :is(.ts-bars__fill, .ts-distribution__bar, .ts-meter__indicator):dir(rtl) {
+		animation-name: catalog-wipe-rtl;
+	}
+
+	[data-play-card] [data-play] :is(.ts-toast, .catalog-dialog, .catalog-tooltip__bubble, .catalog-chat__turn) {
+		animation: catalog-rise var(--ts-duration-enter) var(--ts-ease-enter) both;
+	}
+
+	[data-play-card] [data-play] :is(.ts-approval-card [data-slot="button"]:first-of-type) {
+		animation: catalog-press calc(2 * var(--ts-duration-press)) var(--ts-ease-pop) var(--ts-duration-enter);
+	}
+
+	@keyframes catalog-grow-block {
+		from {
+			transform: scaleY(0.2);
+		}
+	}
+
+	@keyframes catalog-wipe {
+		from {
+			clip-path: inset(0 100% 0 0);
+		}
+
+		to {
+			clip-path: inset(0);
+		}
+	}
+
+	@keyframes catalog-wipe-rtl {
+		from {
+			clip-path: inset(0 0 0 100%);
+		}
+
+		to {
+			clip-path: inset(0);
+		}
+	}
+
+	@keyframes catalog-rise {
+		from {
+			opacity: 0;
+			transform: translateY(var(--ts-space-2));
+		}
+	}
+
+	@keyframes catalog-press {
+		50% {
+			transform: scale(0.97);
+		}
 	}
 
 	@media (max-width: 40rem) {

@@ -79,6 +79,7 @@ import type { ComponentName } from "../catalog";
 import { siteCopy } from "../copy";
 import type { Direction, Locale } from "../state";
 
+import { useCardPlay } from "./catalog-play";
 import { MiniMapExample } from "./workflow-examples";
 
 const fixtures = import.meta.glob<string>("../../../../packages/ui/src/react/*/*.fixture.*.txt", {
@@ -88,6 +89,49 @@ const fixtures = import.meta.glob<string>("../../../../packages/ui/src/react/*/*
 });
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/** The width a specimen is laid out at before it is scaled to the stage. The default is 14rem. */
+const specimenWidths: Partial<Record<ComponentName, string>> = {
+	ActivityFeed: "22rem",
+	ApprovalCard: "22rem",
+	BarChart: "18rem",
+	Breadcrumbs: "max-content",
+	BulkGeneration: "26rem",
+	CodeBlock: "24rem",
+	CopyField: "22rem",
+	GenerationQueue: "32rem",
+	HoursGrid: "26rem",
+	LiveRuns: "26rem",
+	OtpInput: "max-content",
+	Pagination: "max-content",
+	RecordTable: "22rem",
+	ScatterPlot: "22rem",
+	SearchActivity: "22.5rem",
+	SiteBuildMap: "26rem",
+	StageTrack: "26rem",
+	StarterCards: "26rem",
+	Tabs: "max-content",
+	TaskQueue: "26rem",
+	TimeInput: "18rem",
+	VideoPlayer: "20rem",
+	WebsiteBuildFrame: "26rem",
+	WorkflowCard: "20rem",
+};
+
+/** A small specimen in a catalog card grows up to this much. Elsewhere it stays at its real size. */
+const CARD_MAX_SCALE = 1.35;
+
+/** What a streamed preview does when its card is active: the same stream with a new value. */
+const playedStreams: Partial<Record<ComponentName, (stream: string) => string>> = {
+	Checkbox: (stream) => stream.replace(", true, false", ", false, false"),
+	Radio: (stream) => stream.replace(/(\["[^"]*", )("[^"]*")(.*\], )"[^"]*"/, "$1$2$3$2"),
+	Rating: (stream) => stream.replace(", 4, 5, ", ", 5, 5, "),
+	RollingNumber: (stream) => stream.replace("14820.5", "15096.75"),
+	SegmentedControl: (stream) => stream.replace(/(\[("[^"]*").*\], )"[^"]*"\)/, "$1$2)"),
+	Slider: (stream) => stream.replace(", 500, ", ", 800, "),
+	StageTrack: (stream) => stream.replace('], "market",', '], "website",'),
+	Switch: (stream) => stream.replace(", true, false", ", false, false"),
+};
 
 export function CatalogPreview({
 	name,
@@ -100,6 +144,7 @@ export function CatalogPreview({
 }) {
 	const stage = useRef<HTMLDivElement>(null);
 	const specimen = useRef<HTMLDivElement>(null);
+	const playing = useCardPlay(stage);
 
 	useIsomorphicLayoutEffect(() => {
 		const frame = stage.current;
@@ -111,7 +156,8 @@ export function CatalogPreview({
 			const availableWidth = frame.clientWidth - 24;
 			const availableHeight = frame.clientHeight - 24;
 			if (availableWidth <= 0 || availableHeight <= 0 || !content.offsetWidth || !content.offsetHeight) return;
-			const scale = Math.min(1, availableWidth / content.offsetWidth, availableHeight / content.offsetHeight);
+			const maxScale = frame.closest("[data-play-card]") ? CARD_MAX_SCALE : 1;
+			const scale = Math.min(maxScale, availableWidth / content.offsetWidth, availableHeight / content.offsetHeight);
 			content.style.setProperty("--specimen-scale", String(Math.max(0, scale)));
 			content.dataset.scaled = "true";
 		};
@@ -126,32 +172,39 @@ export function CatalogPreview({
 		};
 	}, [name, locale, direction]);
 
-	const specimenWidth =
-		name === "SearchActivity"
-			? "22.5rem"
-			: name === "LiveRuns" ||
-					name === "TaskQueue" ||
-					name === "GenerationQueue" ||
-					name === "BulkGeneration" ||
-					name === "SiteBuildMap" ||
-					name === "WebsiteBuildFrame"
-				? "26rem"
-				: undefined;
+	const specimenWidth = specimenWidths[name];
 
 	return (
-		<div className="component-card__stage" data-component={name} inert aria-hidden="true" ref={stage}>
+		<div
+			className="component-card__stage"
+			data-component={name}
+			data-play={playing || undefined}
+			inert
+			aria-hidden="true"
+			ref={stage}
+		>
 			<div
 				className="component-card__specimen"
 				ref={specimen}
 				style={{ inlineSize: specimenWidth, maxInlineSize: specimenWidth }}
 			>
-				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} />
+				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} playing={playing} />
 			</div>
 		</div>
 	);
 }
 
-function Specimen({ name, locale, direction }: { name: ComponentName; locale: Locale; direction: Direction }) {
+function Specimen({
+	name,
+	locale,
+	direction,
+	playing,
+}: {
+	name: ComponentName;
+	locale: Locale;
+	direction: Direction;
+	playing: boolean;
+}) {
 	const copy = siteCopy[locale].designSystem;
 	const fixture = fixtures[`../../../../packages/ui/src/react/${name}/${name}.fixture.${locale}.txt`] ?? null;
 	switch (name) {
@@ -222,7 +275,9 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 		case "Chip":
 			return <Chip name="response_schema" icon="◇" render={<span />} />;
 		case "Progress":
-			return <Progress value={60} locale={locale} label={locale === "ar" ? "تجهيز الشحن" : "Dispatch"} />;
+			return (
+				<Progress value={playing ? 100 : 60} locale={locale} label={locale === "ar" ? "تجهيز الشحن" : "Dispatch"} />
+			);
 		case "Skeleton":
 			return (
 				<div style={{ display: "grid", gap: "var(--ts-space-2)", inlineSize: "14rem" }}>
@@ -544,7 +599,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 				/>
 			);
 		case "BranchSwitcher":
-			return <BranchSwitcher defaultValue={2} total={3} locale={locale} />;
+			return <BranchSwitcher value={playing ? 3 : 2} total={3} locale={locale} />;
 		case "Feedback":
 			return <Feedback defaultValue="up" locale={locale} />;
 		case "Field":
@@ -708,7 +763,7 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 			return (
 				<StatTile
 					label={copy.orders}
-					value="1,284"
+					value={playing ? "1,302" : "1,284"}
 					delta={{ text: "+12%", tone: "positive" }}
 					series={[3, 5, 4, 8, 6, 9, 7]}
 				/>
@@ -944,7 +999,25 @@ function Specimen({ name, locale, direction }: { name: ComponentName; locale: Lo
 					]}
 				/>
 			);
-		default:
-			return <TensquadsRenderer stream={fixture} locale={locale} />;
+		case "Squadmate":
+			// Portraits under 64 px move with CSS only, so no card loads the 3D scene.
+			return (
+				<div className="catalog-squad">
+					{(["petra", "machu", "angkor"] as const).map((agent) => (
+						<Squadmate
+							key={agent}
+							agent={agent}
+							state={playing ? "running" : "idle"}
+							size={56}
+							locale={locale}
+							animated={playing}
+						/>
+					))}
+				</div>
+			);
+		default: {
+			const played = playing ? playedStreams[name] : undefined;
+			return <TensquadsRenderer stream={played ? played(fixture ?? "") : fixture} locale={locale} />;
+		}
 	}
 }
