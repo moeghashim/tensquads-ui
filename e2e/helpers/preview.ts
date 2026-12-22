@@ -141,6 +141,63 @@ export async function expectNoHorizontalScroll(page: Page) {
 	);
 }
 
+type PendingAnimation = { animation: Animation; settled: boolean };
+
+function snapshotFiniteAnimations(): PendingAnimation[] {
+	return document
+		.getAnimations()
+		.filter((animation) => {
+			if (animation.playState !== "running" || animation.playbackRate === 0) return false;
+			const timing = animation.effect?.getTiming();
+			return timing !== undefined && Number.isFinite(timing.iterations);
+		})
+		.map((animation) => {
+			const pending = { animation, settled: false };
+			const settle = () => {
+				pending.settled = true;
+			};
+			animation.finished.then(settle, settle);
+			return pending;
+		});
+}
+
+// The browser holds the animations in content that it skips (`content-visibility`), so their
+// `finished` promise can stay unresolved without end. The state can change at any time, so this
+// reads it again on each call.
+function hasRenderedAnimationPending(pending: PendingAnimation[]) {
+	// An element with `display: contents` has no box, so ask its nearest ancestor that has one.
+	const isSkipped = (element: Element): boolean => {
+		if (getComputedStyle(element).display !== "contents") {
+			return !element.checkVisibility({ contentVisibilityAuto: true });
+		}
+		const parent = element.parentElement;
+		return parent !== null && skipsContent(parent);
+	};
+	// An element that skips its content is visible itself. A temporary child shows whether the
+	// content is visible, which also covers its pseudo-elements.
+	const skipsContent = (element: Element) => {
+		if (isSkipped(element)) return true;
+		if (getComputedStyle(element).contentVisibility === "visible") return false;
+		const probe = document.createElement("span");
+		probe.style.setProperty("display", "block", "important");
+		element.append(probe);
+		const skipped = !probe.checkVisibility({ contentVisibilityAuto: true });
+		probe.remove();
+		return skipped;
+	};
+
+	return pending.some(({ animation, settled }) => {
+		if (settled) return false;
+		const { effect } = animation;
+		if (!(effect instanceof KeyframeEffect) || effect.target === null) return true;
+		return !(effect.pseudoElement ? skipsContent(effect.target) : isSkipped(effect.target));
+	});
+}
+
+/**
+ * Waits for the finite animations in rendered content, not for those in content that the page does
+ * not render. It polls from the test runner, so it also works with `page.clock` installed.
+ */
 export async function waitForAnimationsToSettle(page: Page) {
 	await expect(page.locator('.stream-reveal[data-shown="false"]')).toHaveCount(0);
 	await Promise.all(
@@ -152,19 +209,18 @@ export async function waitForAnimationsToSettle(page: Page) {
 				}
 			}
 			await expect(frame.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
-			await frame.evaluate(async () => {
-				const isFiniteRunningAnimation = (animation: Animation) => {
-					if (animation.playState !== "running" || animation.playbackRate === 0) return false;
-					const timing = animation.effect?.getTiming();
-					return timing !== undefined && Number.isFinite(timing.iterations);
-				};
-
-				for (let pass = 0; pass < 3; pass++) {
-					const pending = document.getAnimations().filter(isFiniteRunningAnimation);
-					if (pending.length === 0) return;
-					await Promise.allSettled(pending.map((animation) => animation.finished));
+			for (let pass = 0; pass < 3; pass++) {
+				const pending = await frame.evaluateHandle(snapshotFiniteAnimations);
+				const count = await pending.evaluate((animations) => animations.length);
+				if (count > 0) {
+					// No time limit of its own: the test timeout applies, as before.
+					await expect
+						.poll(() => pending.evaluate(hasRenderedAnimationPending), { intervals: [20, 50, 100], timeout: 0 })
+						.toBe(false);
 				}
-			});
+				await pending.dispose();
+				if (count === 0) return;
+			}
 		}),
 	);
 }
