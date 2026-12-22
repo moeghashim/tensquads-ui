@@ -664,7 +664,12 @@
 		}
 		.hx-screen[data-view="chat"] .hx-petra {
 			grid-column: 1;
-			padding: var(--ts-space-3);
+			gap: var(--ts-space-2);
+			padding: var(--ts-space-2) var(--ts-space-3);
+		}
+		/* The two lines of the team fit above the decision without a scroll. */
+		.hx-screen .hx-thread__list {
+			gap: var(--ts-space-2);
 		}
 		.hx-screen:not([data-view="chat"]) .hx-petra {
 			gap: var(--ts-space-2);
@@ -754,9 +759,6 @@
 		}
 		.hx-dish__sale {
 			padding-block-start: var(--ts-space-1);
-		}
-		.hx-thread__list > .ts-chat__step {
-			display: none;
 		}
 	}
 }

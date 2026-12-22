@@ -29,8 +29,8 @@ function Step({ locale, agent, text }: { locale: Locale; agent: (typeof stageSqu
 function Thread({ locale, state, actions }: PetraProps) {
 	const copy = stageCopy[locale];
 	const scroller = useRef<HTMLDivElement>(null);
-	const length = state.sent.length;
-	// A new message and its answer come into view.
+	const length = state.sent.length + (state.price ? 1 : 0);
+	// A new message or decision, and Petra's answer to it, come into view.
 	useLayoutEffect(() => {
 		const node = scroller.current;
 		if (node && length) node.scrollTop = node.scrollHeight;
