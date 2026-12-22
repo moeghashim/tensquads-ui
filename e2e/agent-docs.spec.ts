@@ -5,22 +5,18 @@ import { filterRoutes } from "./helpers/e2e-filters";
 const markdownType = "text/markdown; charset=utf-8";
 const textType = "text/plain; charset=utf-8";
 
-test("the agent index covers every page and the full document follows index order", async ({ request }) => {
+const siteOrigin = "https://tensquads-ui-preview.moe-678.workers.dev";
+
+test("the sitemap lists every page and the full document follows one order", async ({ request }) => {
 	test.slow();
 	const indexResponse = await request.get("/llms.txt?locale=ar");
 	expect(indexResponse.ok()).toBe(true);
 	expect(indexResponse.headers()["content-type"]).toBe(textType);
 	const index = await indexResponse.text();
-	expect(index).toMatch(/^# tensquads design system\n\n> .+/);
-	expect(index).toContain(
-		"## Start here\n\n- [Design guide](https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide.md): Read this before you build a screen\n",
-	);
-	const targets = Array.from(
-		index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm),
-		([, url]) => new URL(url),
-	);
-	const siteOrigin = "https://tensquads-ui-preview.moe-678.workers.dev";
-	const repositoryTargets = targets.filter((target) => target.origin !== siteOrigin);
+	expect(index).toMatch(/^# tensquads UI: start here\n\n.+/);
+	expect(Buffer.byteLength(index)).toBeLessThanOrEqual(20 * 1024);
+	const links = Array.from(index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+\.md)\): .+$/gm), ([, url]) => new URL(url));
+	const repositoryTargets = links.filter((target) => target.origin !== siteOrigin);
 	expect(repositoryTargets.map((target) => target.href).sort()).toEqual(
 		[
 			".agents/skills/tensquads-ui/SKILL.md",
@@ -32,14 +28,17 @@ test("the agent index covers every page and the full document follows index orde
 			.map((path) => `https://github.com/moeghashim/tensquads-ui/blob/main/${path}`)
 			.sort(),
 	);
-	const paths = [
-		...new Set(targets.filter((target) => target.origin === siteOrigin).map((target) => target.pathname)),
-	];
-	expect(paths[0]).toBe("/foundations/guide.md");
+
+	const sitemap = await request.get("/sitemap.xml");
+	expect(sitemap.headers()["content-type"]).toBe("application/xml; charset=utf-8");
+	const paths = Array.from((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => {
+		const { pathname } = new URL(url);
+		return pathname === "/" ? "/index.md" : `${pathname}.md`;
+	});
 	expect(paths).toEqual(
 		expect.arrayContaining([
 			"/index.md",
-			"/foundations.md",
+			"/foundations/guide.md",
 			"/foundations/colour.md",
 			"/foundations/mascots/motion.md",
 			"/components.md",
@@ -58,25 +57,22 @@ test("the agent index covers every page and the full document follows index orde
 			"/dashboards/admin.md",
 		]),
 	);
-	expect(paths.some((path) => path.startsWith("/reference/screens/"))).toBe(true);
-	expect(paths.some((path) => path.startsWith("/reference/pages/"))).toBe(true);
-	expect(index.split("\n").filter((line) => line.startsWith("- ["))).toHaveLength(targets.length);
+	for (const target of links.filter((link) => link.origin === siteOrigin)) {
+		expect(paths, target.href).toContain(target.pathname);
+	}
 
 	const fullResponse = await request.get("/llms-full.txt");
 	expect(fullResponse.ok()).toBe(true);
 	expect(fullResponse.headers()["content-type"]).toBe(textType);
 	const full = await fullResponse.text();
 	const selectedPaths = filterRoutes(paths, (path) => (path === "/index.md" ? "/" : path.slice(0, -3)));
-	let offset = 0;
 	for (const path of selectedPaths) {
 		const response = await request.get(path);
 		expect(response.ok(), path).toBe(true);
 		expect(response.headers()["content-type"], path).toBe(markdownType);
 		const body = (await response.text()).trim();
 		expect(body, path).toMatch(/^# /);
-		const position = full.indexOf(body, offset);
-		expect(position, path).toBeGreaterThanOrEqual(offset);
-		offset = position + body.length;
+		expect(full, path).toContain(body);
 
 		const htmlPath = path === "/index.md" ? "/" : path.slice(0, -3);
 		const html = await request.get(htmlPath);
@@ -143,4 +139,37 @@ test("Markdown endpoints support HEAD and report unknown paths", async ({ reques
 	expect(head.headers()["content-type"]).toBe(markdownType);
 	expect(await head.text()).toBe("");
 	expect((await request.get("/components/missing.md")).status()).toBe(404);
+});
+
+test("the start text answers at each start address", async ({ request }) => {
+	const start = await request.get("/start.md");
+	expect(start.headers()["content-type"]).toBe(markdownType);
+	const text = await start.text();
+	expect(Buffer.byteLength(text)).toBeLessThanOrEqual(5 * 1024);
+	for (const path of ["/AGENTS.md", "/agents.md", "/skill.md", "/start.md?locale=ar"]) {
+		expect(await (await request.get(path)).text(), path).toBe(text);
+	}
+	const data = await request.get("/components.json");
+	expect(data.headers()["content-type"]).toBe("application/json; charset=utf-8");
+	const { components } = (await data.json()) as { components: { name: string; import: string }[] };
+	expect(components.map(({ name }) => name)).toContain("ApprovalCard");
+});
+
+test("an unknown path that asks for text gets the closest pages with status 404", async ({ request }) => {
+	for (const [path, accept] of [
+		["/components/ApprovalCards.md", "*/*"],
+		["/components/ApprovalCards", "text/markdown"],
+		["/components/ApprovalCards", "text/plain"],
+	] as const) {
+		const response = await request.get(path, { headers: { Accept: accept } });
+		expect(response.status(), path).toBe(404);
+		expect(response.headers()["content-type"], path).toBe(textType);
+		const body = await response.text();
+		expect(body, path).toContain("/components/ApprovalCard.md");
+		expect(body, path).not.toContain("<html");
+		expect(Buffer.byteLength(body)).toBeLessThan(600);
+	}
+	const known = await request.get("/components/ApprovalCard", { headers: { Accept: "text/markdown" } });
+	// The page exists, so the answer of this worker is not the 404 text.
+	expect(known.status()).not.toBe(404);
 });

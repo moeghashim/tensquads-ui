@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { API, SignatureKind, SymbolFlags } from "typescript/unstable/sync";
+import { API, SignatureKind, SymbolFlags, TypeFlags } from "typescript/unstable/sync";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const sourceRoot = "packages/ui/src/";
@@ -43,8 +43,33 @@ function componentDirectories() {
 	return directories;
 }
 
-/** Returns a map from a component folder to its parts, each with the names of its public props. */
-export function publicProps() {
+/** Maps the name of each exported string union of the library to its values. */
+function stringUnions({ checker, program }) {
+	const unions = new Map();
+	const files = program.getSourceFileNames().filter((path) => isOwn(path) && !/\.test\.tsx?$/.test(path));
+	for (const path of files) {
+		const module = checker.getSymbolAtLocation(program.getSourceFile(path));
+		if (!module) continue;
+		for (const exported of checker.getExportsOfModule(module)) {
+			const symbol = exported.flags & SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
+			if (!(symbol.flags & SymbolFlags.TypeAlias)) continue;
+			const type = checker.getDeclaredTypeOfSymbol(symbol);
+			const members = type.isUnionType?.() ? type.getTypes() : [];
+			if (!members.length || !members.every((member) => member.flags & TypeFlags.StringLiteral)) continue;
+			unions.set(
+				exported.name,
+				members.map((member) => member.value),
+			);
+		}
+	}
+	return unions;
+}
+
+/**
+ * Returns `pages`, a map from a component folder to its parts, each with the names of its public props,
+ * and `unions`, the values of each named string union.
+ */
+export function componentTypes() {
 	const api = new API({ cwd: root });
 	try {
 		const project = api.updateSnapshot({ openProject: join(root, "tsconfig.json") }).getProjects()[0];
@@ -81,7 +106,7 @@ export function publicProps() {
 				pages.set(directory, parts);
 			}
 		}
-		return pages;
+		return { pages, unions: stringUnions(project) };
 	} finally {
 		api.close();
 	}

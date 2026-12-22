@@ -7,7 +7,7 @@ import {
 	pageProblems,
 	README_COMPONENT_DESCRIPTIONS,
 } from "./build-llms.mjs";
-import { publicProps } from "./build-llms.props.mjs";
+import { componentTypes } from "./build-llms.props.mjs";
 import { documentationIndex, pageExample, pageProps } from "./documentation-index.mjs";
 
 const example = `import { Button } from "@tensquads/ui/react";
@@ -81,18 +81,30 @@ describe("component page check", () => {
 		expect(pageProblems(compound, [{ name: "Thing", props: ["id"] }])).toEqual(["does not list the prop Thing.id"]);
 	});
 
+	it("reports a named string union with no values on the page", () => {
+		const unions = new Map([["Tone", ["up", "down"]]]);
+		const named = page.replace("`Item[]`", "`Tone`");
+		expect(pageProblems(named, parts, unions)).toEqual(["gives no values for Tone, the type of items"]);
+		expect(pageProblems(named.replace("`Tone`", '`"up" \\| "down"`'), parts, unions)).toEqual([]);
+		expect(pageProblems(`${named}\n\`Tone\` is \`up\` or \`down\`.\n`, parts, unions)).toEqual([]);
+	});
+
 	it("compiles examples against the library source and returns the type errors", () => {
 		expect(compileExamples([{ name: "Good", code: example }])).toBe("");
 		expect(compileExamples([{ name: "Bad", code: example.replace('type="submit"', "nothing") }])).toContain("Bad.tsx");
 	});
 
 	it("takes the public props from the types of the library", () => {
-		const props = publicProps();
+		const { pages: props, unions } = componentTypes();
+		expect(unions.get("ButtonVariant")).toContain("ghost");
 		const part = (directory: string, name: string) => props.get(directory)?.find((entry) => entry.name === name)?.props;
 		expect(part("ApprovalCard", "ApprovalCard")).toContain("onDecision");
 		expect(part("Button", "Button")).toEqual(expect.arrayContaining(["variant", "size", "pill", "iconOnly"]));
 		expect(part("Switch", "Switch")).toEqual(expect.arrayContaining(["checked", "onCheckedChange"]));
-		expect(part("AgentRun", "AgentRun")).not.toContain("defaultChecked");
+		for (const name of ["AgentRun", "ActivityFeed"]) {
+			// These names come from React's DOM types only. The component gives them no meaning.
+			for (const prop of ["defaultChecked", "defaultValue", "value"]) expect(part(name, name)).not.toContain(prop);
+		}
 		expect(part("Sidebar", "SidebarAgent")).toContain("featured");
 	}, 60_000);
 });

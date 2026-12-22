@@ -51,8 +51,17 @@ async function loadIndex() {
 
 const isComplete = (code) => /^import /m.test(code) && /^export (?:default )?function /m.test(code);
 
-/** The faults of one component page: no complete example, a public prop that is not there, or a cut type. */
-export function pageProblems(markdown, parts) {
+/** True when the type cell or one line of the page gives each value of the union. */
+function givesValues(markdown, cell, values) {
+	const holds = (text) => values.every((value) => text.includes(`"${value}"`) || text.includes(`\`${value}\``));
+	return holds(cell) || markdown.split("\n").some(holds);
+}
+
+/**
+ * The faults of one component page: no complete example, a public prop that is not there, a cut type,
+ * or a named string union with no values.
+ */
+export function pageProblems(markdown, parts, unions = new Map()) {
 	const problems = [];
 	const example = pageExample(markdown);
 	if (!example) problems.push("has no tsx example");
@@ -70,6 +79,12 @@ export function pageProblems(markdown, parts) {
 	}
 	for (const table of pageProps(markdown)) {
 		for (const row of table.rows) {
+			for (const name of new Set(row.type.match(/\b[A-Z]\w*/g))) {
+				const values = unions.get(name);
+				if (values && !givesValues(markdown, row.type, values)) {
+					problems.push(`gives no values for ${name}, the type of ${row.name}`);
+				}
+			}
 			// A rest parameter is a full type. A cut type has no name after the dots.
 			if (/\.\.\.(?![A-Za-z_$])|…/.test(row.type)) problems.push(`cuts the type of ${row.name} short`);
 		}
@@ -119,16 +134,16 @@ export function compileExamples(examples) {
 }
 
 /** Checks every component page against the public props of its component. */
-export async function checkPages() {
-	const { publicProps } = await import("./build-llms.props.mjs");
-	const props = publicProps();
+export async function checkPages({ pageRoot = root } = {}) {
+	const { componentTypes } = await import("./build-llms.props.mjs");
+	const { pages, unions } = componentTypes();
 	const { startText } = await loadIndex();
 	const examples = [{ name: "start", code: pageExample(startText()) }];
 	const problems = [];
 	for (const entry of documentationIndex().components) {
-		const markdown = readFileSync(join(root, entry.path), "utf8");
+		const markdown = readFileSync(join(pageRoot, entry.path), "utf8");
 		const directory = entry.path.split("/").at(-2);
-		const found = pageProblems(markdown, props.get(directory) ?? []);
+		const found = pageProblems(markdown, pages.get(directory) ?? [], unions);
 		problems.push(...found.map((problem) => `${entry.name} ${problem}`));
 		const code = pageExample(markdown);
 		// A fragment is reported above. To compile it would only repeat that.
