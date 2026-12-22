@@ -114,7 +114,7 @@ export function PetraPanel({ locale, state, actions }: PetraProps) {
 								<ChatAssistantMessage>{copy.petra[view as keyof typeof copy.petra]}</ChatAssistantMessage>
 							)}
 							{/* Only an answer to a press is announced, never a line that the tour brings. */}
-							<div className="hx-answer" role="status">
+							<div key={view} className="hx-answer" role="status">
 								{answer && <ChatAssistantMessage>{answer}</ChatAssistantMessage>}
 							</div>
 							{stageSquad.map((agent) => (

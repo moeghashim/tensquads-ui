@@ -85,6 +85,13 @@ test("Approve shows its result and Petra answers", async ({ page }) => {
 	await expect(screen(page)).toHaveAttribute("data-view", "website");
 	await control(page, "Start from", "Dashboard").click();
 	await expect(status).toHaveText("Done. SAR 34 goes back for order 1042 today.");
+	await control(page, "Start from", "Website").click();
+	await expect(screen(page)).toHaveAttribute("data-view", "website");
+	const websiteStatus = await status.evaluateHandle((node) => node);
+	await page.getByRole("button", { name: "Play the tour" }).click();
+	await expect(screen(page)).toHaveAttribute("data-view", "dashboard");
+	await expect(status).toHaveText("Done. SAR 34 goes back for order 1042 today.");
+	expect(await websiteStatus.evaluate((node) => node.textContent)).toBe("");
 });
 
 test("a message to Petra opens the chat with one demo answer", async ({ page }) => {
