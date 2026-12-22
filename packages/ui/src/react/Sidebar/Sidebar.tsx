@@ -2,8 +2,10 @@
 
 import { Button as UiButton } from "@ui-sdk/react/button";
 import {
+	Children,
 	type ComponentProps,
 	createContext,
+	isValidElement,
 	type ReactNode,
 	type RefObject,
 	useContext,
@@ -43,6 +45,13 @@ function ActiveIndicator() {
 	return <span aria-hidden="true" className="ts-sidebar-indicator" ref={ref} />;
 }
 
+// The phone bar names the product: the title of a direct `SidebarBrand` child, else the navigation label.
+function brandTitle(children: ReactNode): string | undefined {
+	for (const child of Children.toArray(children)) {
+		if (isValidElement<SidebarBrandProps>(child) && child.type === SidebarBrand) return child.props.title;
+	}
+}
+
 export function Sidebar({ children, label, mobileLabel = "Open navigation", className }: SidebarProps) {
 	const [open, setOpen] = useState(false);
 	const desktopRect = useRef<DOMRect | null>(null);
@@ -78,7 +87,7 @@ export function Sidebar({ children, label, mobileLabel = "Open navigation", clas
 						<path d="M4 6h16M4 12h16M4 18h16" />
 					</svg>
 				</button>
-				<span>{label}</span>
+				<span>{brandTitle(children) ?? label}</span>
 			</div>
 			{nav()}
 			<Dialog open={open} onOpenChange={setOpen}>

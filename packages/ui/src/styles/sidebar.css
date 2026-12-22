@@ -83,7 +83,7 @@
 		transition: none;
 	}
 	.ts-sidebar-dialog-title { display: none; }
-	.ts-sidebar--sheet { min-block-size: 100%; }
+	.ts-sidebar.ts-sidebar--sheet { inline-size: 100%; min-block-size: 100%; }
 	.ts-sidebar-backdrop { z-index: 10; }
 	.ts-sidebar-dialog.ts-dialog__content { z-index: 11; }
 	@media (max-width: 959px) {
