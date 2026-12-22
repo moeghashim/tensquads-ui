@@ -262,6 +262,8 @@ async function answerInterview(page: Page) {
  * and the Now card has one.
  */
 async function expectOnePerformer(page: Page) {
+	// The deferred rail can still show the completed stage after the work view changes.
+	await expect(page.locator('[data-slot="build-status-now"] .ts-squadmate[data-animated]')).toHaveCount(1);
 	const loops = await page.evaluate(() =>
 		document
 			.getAnimations()
@@ -357,7 +359,6 @@ test.describe("onboarding build status rail (D70)", () => {
 		// Only the squadmate in the Now card moves while the stage runs (D33).
 		await expectOnePerformer(page);
 		await expect(page.locator(".ts-squadmate[data-animated]")).toHaveCount(1);
-		await expect(now(page).locator(".ts-squadmate[data-animated]")).toHaveCount(1);
 		// The feed shows Machu's portrait, still (task 008).
 		const feedMate = page.locator('.ob-research [data-slot="activity-feed-squadmate"] .ts-squadmate');
 		const expectStillMachu = async (state: "waiting" | "running" | "done") => {
