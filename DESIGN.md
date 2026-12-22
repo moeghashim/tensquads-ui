@@ -1,6 +1,6 @@
 # DESIGN.md: how a tensquads screen looks
 
-Read this before you build a screen. It tells you how a tensquads screen is put together. The component API is in `llms.txt`, in `packages/ui/src/react/*/X.md` and in `.agents/skills/tensquads-ui/SKILL.md`.
+Read this before you build a screen. It tells you how a tensquads screen is put together. Each component page documents its API in `packages/ui/src/react/*/X.md`. Both `llms.txt` and `.agents/skills/tensquads-ui/SKILL.md` point to the component pages.
 
 This guide is written from what is built. The sources are:
 
