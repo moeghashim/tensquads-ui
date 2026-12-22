@@ -97,6 +97,7 @@ import {
 import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src/schemas";
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
+import { agentPrompt, galleryOrigin } from "../agent-prompt";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { componentDocumentName } from "../catalog-groups";
 import { ActivityFeedPreview } from "../components/activity-feed-preview";
@@ -499,13 +500,13 @@ function ComponentPage() {
 	const { hasUsage, firstCode } = extractMarkdownCode(markdown);
 	const copyCodeValue = guide?.code ?? firstCode ?? `import { ${name} } from "@tensquads/ui/react";`;
 	const copyPageValue = pageMarkdown ?? markdown;
-	const basePrompt = dsCopy.componentAgentPrompt(name, sourceName);
-	const agentPrompt = guide
+	const basePrompt = agentPrompt({ kind: "component", name, page: sourceName }, locale);
+	const promptText = guide
 		? [
 				basePrompt,
 				taskPhrase(guide.task, locale),
 				guide.instruction[locale],
-				`${markdownPath(guide.task.route, locale)}#${guide.task.example}`,
+				`${galleryOrigin}${markdownPath(guide.task.route, locale)}#${guide.task.example}`,
 				guide.code,
 			].join("\n\n")
 		: basePrompt;
@@ -594,7 +595,7 @@ function ComponentPage() {
 					<DocsAskAgentCard
 						title={stageCopy.askTitle}
 						lead={guide?.task.phrases[locale][1] ?? stageCopy.askLead(name)}
-						prompt={agentPrompt}
+						prompt={promptText}
 						labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
 					/>
 				</>
@@ -652,7 +653,7 @@ function ComponentPage() {
 							</PopoverTrigger>
 							<PopoverContent className="comp-more-panel" align="end">
 								<CopyButton
-									value={agentPrompt}
+									value={promptText}
 									variant="soft"
 									size="sm"
 									labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}

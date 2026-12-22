@@ -7,6 +7,8 @@ import {
 	SegmentedControlItem,
 } from "@tensquads/ui/react";
 import { useState } from "react";
+import { agentPrompt } from "../agent-prompt";
+import { NewAppPrompt } from "../components/agent-handoff";
 import { DocsLayout } from "../components/docs-layout";
 import {
 	DocsArticleRail,
@@ -89,9 +91,18 @@ function GetStartedPage() {
 			railLabel={docsRailLabel(locale)}
 			mainClassName="docs-main get-started-page"
 			sidebar={<SiblingAreasSidebar locale={locale} search={search} active="get-started" />}
-			rail={<DocsArticleRail locale={locale} toc={toc} askLead={copy.agentLeadIn} prompt={prompt} />}
+			rail={
+				<DocsArticleRail
+					locale={locale}
+					toc={toc}
+					askLead={copy.agentLeadIn}
+					prompt={existing ? prompt : agentPrompt({ kind: "app" }, locale)}
+				/>
+			}
 		>
 			<DocsPageHeader locale={locale} eyebrow={copy.eyebrow} title={copy.title} lead={copy.intro} toc={toc} />
+
+			<NewAppPrompt locale={locale} />
 
 			<SegmentedControl
 				className="setup-path"

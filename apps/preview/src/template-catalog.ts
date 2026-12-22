@@ -1570,7 +1570,8 @@ export const templateCopy = {
 			motion: "Motion",
 		},
 		askTitle: "Ask your agent",
-		askLead: (name: string) => `Paste the prompt into your coding agent to copy ${name} and wire your live data.`,
+		askLead: (name: string) =>
+			`Paste the prompt into your coding agent to add the ${name} screen and wire your live data.`,
 		copyPrompt: "Copy prompt",
 		copyCode: "Copy",
 		whenTitle: "When to use",
@@ -1635,7 +1636,7 @@ export const templateCopy = {
 			motion: "الحركة",
 		},
 		askTitle: "اطلب من وكيلك",
-		askLead: (name: string) => `الصق التوجيه في وكيل البرمجة لنسخ ${name} وربطه ببياناتك الحية.`,
+		askLead: (name: string) => `الصق التوجيه في وكيل البرمجة لإضافة شاشة «${name}» وربطها ببياناتك الحية.`,
 		copyPrompt: "نسخ التوجيه",
 		copyCode: "نسخ",
 		whenTitle: "متى تستخدمه",

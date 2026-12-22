@@ -85,8 +85,6 @@ const ar = {
 		},
 	},
 	designSystem: {
-		componentAgentPrompt: (name: string, sourceName: string) =>
-			`استخدم مكوّن ${name} من @tensquads/ui/react وفق عقد packages/ui/src/react/${sourceName}/${sourceName}.md مع الحفاظ على رموز --ts-* ودعم RTL.`,
 		brand: "نظام التصميم",
 		primaryNav: "التنقل الرئيسي",
 		skip: "انتقل إلى المحتوى",
@@ -447,7 +445,7 @@ const ar = {
 		proofButton: "تجربة الزر",
 		proofResult: "تم تفعيل الزر",
 		agentSetup: "تعليمات الإعداد لوكيل البرمجة",
-		agentLeadIn: "نسخ خطوات إعداد التطبيق المحدّد، بما فيها الأنماط ومهارات الوكيل.",
+		agentLeadIn: "انسخ توجيه التطبيق المحدد.",
 		agentTask:
 			"تبدأ المراجعة بملف DESIGN.md ثم القوالب ثم llms.txt ومهارة tensquads-ui. يُستورد Button من ‎@tensquads/ui/react ويُختبر إطار التركيز بمفتاح Tab.",
 		skillsTitle: "تثبيت مهارات الوكيل",
