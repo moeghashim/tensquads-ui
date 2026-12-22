@@ -95,23 +95,11 @@ function Document({ children }: { readonly children: ReactNode }) {
 			data-isolated-stage={templateFrame && search.isolated === true ? "" : undefined}
 		>
 			<head>
-				{/* An agent that reads only the HTML finds the start page before any style or script. */}
-				<link rel="help" type="text/markdown" href="/start.md" title="Start here: instructions for coding agents" />
 				<HeadContent />
 				{templateFrame && <base target="_top" />}
 				{markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
 			</head>
 			<body>
-				{!templateFrame && (
-					<nav
-						aria-label={attributes.lang === "ar" ? "لوكلاء البرمجة" : "For coding agents"}
-						className="ts-visually-hidden"
-					>
-						<a href="/start.md" tabIndex={-1}>
-							{attributes.lang === "ar" ? "ابدأ من هنا: start.md" : "Start here: start.md"}
-						</a>
-					</nav>
-				)}
 				<SquadmatePortraits baseUrl="/squadmates/portraits">{children}</SquadmatePortraits>
 				<Scripts />
 			</body>
