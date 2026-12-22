@@ -664,11 +664,38 @@ gh release create v0.27.0 release/tensquads-ui.tgz --target "$(git rev-parse HEA
 
 Browser runs write an HTML report to `playwright-report/` and a JSON report to `test-results/playwright-report.json`. The HTML report never opens automatically, including after a failure.
 
-Each of the 14 CI `e2e` jobs runs [the selector](scripts/e2e-select.mjs) before installation. Shard 1 summarizes the plan. Pushes, manual runs, shared code changes, unmapped paths and selections estimated above half the full suite run the full plan. Each full job lists the tests on its checkout, assigns the longest tests first to the least loaded shard and checks its filter with a second listing. Each job summary shows whether the shard uses individual tests or whole files, any fallback reason, the inventory digest and planning time. The shard manifest lists its assigned test IDs.
+Unless it [reuses evidence](#one-result-for-each-git-tree), the CI `check` job runs `pnpm run ci:check`. It builds the preview first, because `check:pack` rebuilds the package that the build reads. Then `check:static` and the page rendering run at the same time.
+
+When planning is needed, each of the 14 CI `e2e` jobs runs [the selector](scripts/e2e-select.mjs) before installation. Shard 1 summarizes the plan. Without reusable evidence, pushes run the full plan. On pull requests, shared code changes, unmapped paths and selections estimated above half the full suite trigger the full plan. Each full job lists the tests on its checkout, assigns the longest tests first to the least loaded shard and checks its filter with a second listing. Each job summary shows whether the shard uses individual tests or whole files, any fallback reason, the inventory digest and planning time. The shard manifest lists its assigned test IDs.
 
 Selected plans keep one to four file shards. The selector targets 45 seconds per shard and caps the count at the number of selected specs. Jobs above that count skip setup and Playwright. All jobs skip setup and Playwright for `none`. The selector still reports four shards for full plans. CI expands only those plans to 14.
 
-The aggregate `verify` job requires `check`, `unit`, `git-install`, `next-consumer` and every `e2e` job to pass. For full plans it downloads each `playwright-json-shard-*` artifact and compares its manifest and results. All 14 manifests must name the same commit. The verifier runs from that commit and requires matching inventory and plan digests. Every test must appear exactly once with its expected result.
+The aggregate `verify` job requires `check`, `unit`, `git-install`, `next-consumer` and every `e2e` job to pass. It is the one required check. For full plans where no `e2e` shard reused evidence, it downloads each `playwright-json-shard-*` artifact and compares its manifest and results. All 14 manifests must name the same commit. The verifier runs from that commit and requires matching inventory and plan digests. Every test must appear exactly once with its expected result.
+
+### One result for each Git tree
+
+CI can reuse a passed full run for another commit with the same Git tree. [ci-evidence.mjs](scripts/ci-evidence.mjs) writes and reads the evidence.
+
+`verify` writes the artifact `ci-evidence-<tree SHA>` after all its checks pass. GitHub keeps it for 90 days. The artifact names the tree, the commit, the run and whether `git-install` and `check:next` ran. A `selected` or `none` plan writes nothing. A run that reused evidence writes nothing. A manual run of another branch writes nothing, because its jobs can test different commits.
+
+Each test job checks for evidence independently before setup. The evidence is valid only when all of this is true:
+
+- The unexpired artifact and its content name the tree under consideration. The recorded run ID matches the source run.
+- The run is from `ci.yml` of this repository. It does not come from a fork.
+- The run completed with success.
+- The tree of its head commit is the same tree.
+
+With valid evidence, `check`, `unit` and `e2e` end at once. `git-install` and `check:next` end at once only when the evidence says that they ran. Otherwise they run.
+
+A push to `main` can have no evidence for its tree. CI then looks at up to ten first parents. It takes the nearest one with evidence. It asks the selector for the changes since that commit. If the answer is `none`, no browser test runs. All other checks run. Any other answer runs the full suite.
+
+`verify` looks for the evidence again. If it finds none, a run that reused evidence in any job fails. Run it again.
+
+An API error or a 15-second lookup timeout ends that job’s search. The job follows its usual rules without reuse, including pull request path filters. When CI finds evidence, the log and the `verify` job summary name the run that proved the tree.
+
+A run each week on `main` and each manual run ignore evidence and run everything.
+
+Jobs that end at once fill no cache. On each push to `main` the `cache` job starts after `verify`. It makes sure that the caches for the packages, Chromium and the `.deb` files exist. Pull requests read these caches. A failure of this job does not fail the run.
 
 To inspect a plan locally, run `mise exec -- node scripts/e2e-select.mjs --base <base-sha>`. The JSON output includes the mode, specs, smoke routes, crawl routes (`crawlRoutes`), OpenUI components, shard count, reasons, and duration estimates.
 
@@ -680,7 +707,15 @@ The selector uses `e2e/durations.json` by default. Pass `--durations <path>` to 
 
 See [e2e/helpers/locale-theme-smoke.ts](e2e/helpers/locale-theme-smoke.ts) for route coverage and screenshot names. By default, all routes run across `e2e/locale-theme-smoke-1.spec.ts` through `e2e/locale-theme-smoke-8.spec.ts`. In selected mode, CI sets `SMOKE_ROUTES` to a JSON array of route paths and runs those routes through the first smoke spec. A changed dependency that reaches the shared templates route dispatcher selects every template route, because the dispatcher also supplies shared layout wrappers. An unset or blank value keeps full route coverage; `[]` selects no routes. See the [CI workflow](.github/workflows/ci.yml) for the native Ubuntu runner setup, the pinned Chromium cache, and each shard's screenshot artifact name.
 
-Before running `playwright install --with-deps chromium`, the e2e and UI SDK update workflows use [apt-ubuntu-sources.sh](scripts/apt-ubuntu-sources.sh) to disable non-Ubuntu apt sources so vendor outages cannot block installation. If filtering fails, both workflows skip the Playwright install. The UI SDK bot records a verification failure and still runs the PR body and branch publication steps before failing the job.
+After `pnpm install`, each active e2e job runs `pnpm run ci:e2e-setup`. It runs three tasks at the same time: the browser packages with any missing browser (`ci:browser`), the preview build and, for a full plan, the shard plan (`ci:full-plan`). A failure of one task fails the job, and the log shows its output.
+
+[ci-browser-packages.mjs](scripts/ci-browser-packages.mjs) installs the Ubuntu packages that `playwright install --with-deps chromium` installs. CI caches the `.deb` files for each runner image and version, architecture and Playwright version. The script checks the cached files against the manifest and installs them with `dpkg` without updating apt indexes or downloading packages.
+
+If the cache is missing, fails validation or does not install, apt tries each Ubuntu mirror in turn with signature checks enabled. Each mirror has a 90-second budget for the index update and package download. Installation runs offline outside that time limit. The job fails if all mirrors fail. After a failed installation, the script skips saving packages because a later download may omit packages already installed.
+
+The Chromium cache key holds the image, the architecture, the Node and pnpm versions, the Playwright version and the browser revision.
+
+The e2e and UI SDK update workflows use [apt-ubuntu-sources.sh](scripts/apt-ubuntu-sources.sh) to disable non-Ubuntu apt sources so vendor outages cannot block installation. The UI SDK update workflow still runs `playwright install --with-deps chromium`. If filtering fails, both workflows skip the install. The UI SDK bot records a verification failure and still runs the PR body and branch publication steps before failing the job.
 
 In selected mode, CI sets `OPENUI_COMPONENTS` when the plan lists affected OpenUI components. [e2e/openui/fixtures.spec.ts](e2e/openui/fixtures.spec.ts) accepts this JSON array of registered component names and checks only their English and Arabic fixtures. An unset or blank value checks all registered components; `[]` checks no component fixtures. Per-component `.openui.ts` and `.fixture.*.txt` changes select their component page and stream consumers rather than the entire OpenUI registry.
 
@@ -700,7 +735,13 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 - `mise exec -- pnpm run check:next` builds and runs `fixtures/consumer-next/` against the packed `@tensquads/ui` tarball. It adds every template with `tensquads-ui add` and builds the printed pages. It also checks Arabic RTL dark SSR of the Dashboard and onboarding menu, direct server-page rendering of Distribution, StatTile and WorkflowCard, copied portraits, `themeInitScript`, and an OpenUI `/api/chat` route handler with component names matching the client registry.
 - `mise exec -- pnpm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `pnpm run icons:check` checks for drift and runs as part of `pnpm run check`.
 - `mise exec -- pnpm run verify` runs `check:all`, then browser tests if all checks pass.
-- `mise exec -- pnpm run e2e:gate` finds the nearest milestone or `main` base among local and `origin/*` refs, asks `scripts/e2e-select.mjs` for the change plan, and runs only the selected Playwright specs with the matching route and OpenUI filters (skipping Playwright in `none` mode and running the full suite in `full` mode or when no base or valid plan is available). Pass `--dry-run` to print the chosen base, mode, environment variables, and spec list without running Playwright. When `PREVIEW_PORT` is not set, it gives the run a free port so that runs at the same time do not test each other's build.
+- `mise exec -- pnpm run e2e:gate` finds the nearest milestone or `main` base among local and `origin/*` refs and asks `scripts/e2e-select.mjs` for the change plan. In `none` mode it skips Playwright. In `selected` mode it runs the selected specs with the matching route and OpenUI filters.
+
+  In `full` mode, the local gate combines files that each produce a `selected` plan. It includes their combined plan only if that plan is also `selected`. Either way, it includes changed non-smoke specs without crawl or OpenUI filters. It uses the first smoke slice to check changed components and templates plus a fixed set of three pages (home, Button and the dashboard template). CI covers the other smoke slices even when they change. If the base, plan or changed files are unavailable, the gate runs only the fixed set.
+
+  The gate targets two minutes of predicted browser time for a reduced plan. It drops smoke routes first, then unchanged specs, longest first. It keeps the fixed set and changed non-smoke specs even if they exceed the target. The log shows the prediction and what remains for CI. Use `pnpm run verify` to run the full suite locally.
+
+  Pass `--dry-run` to print the chosen base, mode, environment variables, and spec list without running Playwright. When `PREVIEW_PORT` is not set, it gives the run a free port so that runs at the same time do not test each other's build.
 - `mise exec -- pnpm run e2e:durations -- <report-dir> --run-id <ci-run-id>` regenerates `e2e/durations.json` from downloaded Playwright JSON shard reports. Download all JSON artifacts from one complete full-suite CI run into separate subdirectories of `<report-dir>` so their report files do not overwrite each other. The command sums durations by spec and ignores the accompanying manifests. Selected plans use these file weights.
 - `mise exec -- pnpm run e2e:durations -- --tests <report-dir> --run-id <ci-run-id>` writes the per-test weights for full plans to `e2e/test-durations.json` from the same reports. Review and commit refreshed weights. CI uploads the reports without updating either map.
 - `mise exec -- pnpm run docs` regenerates `llms.txt`, the opening section of `.agents/skills/tensquads-ui/SKILL.md`, the component table above and the icon-name list in `Icon.md`. Edit the shared start page in `apps/preview/scripts/start.md`. The index uses `apps/preview/scripts/llms-index.ts` and the inventory in `scripts/documentation-index.mjs`. The table uses OpenUI descriptions and React-specific overrides in `scripts/build-llms.mjs`. The icon names come from `packages/ui/src/icons/icons.ts`. Edit the sources instead of the generated output. `pnpm run docs:check` checks all four outputs for drift. It also checks each component page for a complete example, missing props and missing or truncated types in prop and field tables. Both commands reject unknown token names and family prefixes in `DESIGN.md` against the generated token and chart CSS.

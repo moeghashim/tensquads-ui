@@ -1,12 +1,12 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { catalogGroups } from "../../apps/preview/src/catalog-groups";
 import { siteCopy } from "../../apps/preview/src/copy";
 import { foundationNames, pageDesigns, productScreens } from "../../apps/preview/src/reference";
 import { templates } from "../../apps/preview/src/template-catalog";
 import { workflowIds } from "../../templates/workflow-builder/demo-workflows";
+import { axeBuilder } from "./axe";
 import { filterSmokeSlice, parseSmokeRoutesEnv as parseSmokeRoutesValue } from "./e2e-filters";
 import {
 	capturePreviewScreenshots,
@@ -154,9 +154,7 @@ export function defineSmokeTests(slice: number, sliceCount: number): void {
 						);
 					}
 					await waitForAnimationsToSettle(page);
-					expect(
-						(await new AxeBuilder({ page }).exclude(".reference-viewer iframe").analyze()).violations,
-					).toEqual([]);
+					expect((await axeBuilder(page).exclude(".reference-viewer iframe").analyze()).violations).toEqual([]);
 					await capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));
 					await expectNoHorizontalScroll(page);
 					if (state.locale === "ar" && state.theme === "light") {

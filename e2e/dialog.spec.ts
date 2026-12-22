@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { axeBuilder } from "./helpers/axe";
 import { openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
@@ -31,7 +31,7 @@ test("Dialog covers closed and open states, axe, and viewport bounds", async ({ 
 			if (example.id === "form") {
 				await expect(dialog.getByRole("textbox", { name: "Project name" })).toBeVisible();
 			}
-			const axe = await new AxeBuilder({ page }).analyze();
+			const axe = await axeBuilder(page).analyze();
 			expect(axe.violations).toEqual([]);
 			const bounds = await dialog.boundingBox();
 			expect(bounds).not.toBeNull();

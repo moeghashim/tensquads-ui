@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { axeBuilder } from "./helpers/axe";
 import { expectThemeFocusRing, openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
@@ -39,7 +39,7 @@ test("danger button keeps WCAG AA contrast in system dark theme", async ({ page 
 	await page.goto("/components/Button?locale=en&dir=ltr&theme=system");
 	await expect(page.locator("html")).not.toHaveAttribute("data-theme");
 	await expect(page.locator('[data-slot="button"].ts-button--danger').first()).toBeVisible();
-	const results = await new AxeBuilder({ page })
+	const results = await axeBuilder(page)
 		.include('[data-slot="button"].ts-button--danger')
 		.withRules(["color-contrast"])
 		.analyze();

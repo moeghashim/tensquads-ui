@@ -6,6 +6,7 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 interface WorkflowStep {
+	env?: Record<string, string>;
 	"continue-on-error"?: string;
 	with?: Record<string, string>;
 	id?: string;
@@ -61,7 +62,7 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 		if (blockScalarIndent !== null && currentStep) {
 			const value = blockScalarLines.join("\n").trim();
 			if (blockKey === "run") currentStep.run = value;
-			else currentStep.with![blockKey] = value;
+			else mapping![blockKey] = value;
 		}
 		blockScalarIndent = null;
 		blockKey = "run";
@@ -117,7 +118,13 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 			continue;
 		}
 
-		if (inSteps && indent <= 8) mapping = trimmed === "with:" && currentStep ? (currentStep.with = {}) : undefined;
+		if (inSteps && indent <= 8) {
+			mapping = undefined;
+			if (currentStep && (trimmed === "with:" || trimmed === "env:")) {
+				mapping = {};
+				currentStep[trimmed === "with:" ? "with" : "env"] = mapping;
+			}
+		}
 		if (mapping && indent === (inSteps ? 10 : 6)) {
 			const split = trimmed.indexOf(":");
 			const key = trimmed.slice(0, split);
@@ -190,7 +197,7 @@ function resolveCommand(
 			.flatMap((part) => resolveCommand(part, cwd, rootScripts, previewScripts));
 	}
 
-	const parallelMatch = trimmed.match(/^node (?:\.\.\/\.\.\/)?scripts\/run-parallel\.mjs\s+(.+)$/);
+	const parallelMatch = trimmed.match(/^node (?:\.\.\/\.\.\/)?scripts\/run-parallel\.mjs(?: --logs)?\s+(.+)$/);
 	if (parallelMatch) {
 		const scripts = cwd === "apps/preview" ? previewScripts : rootScripts;
 		const tasks = parallelMatch[1]?.trim().split(/\s+/) ?? [];
@@ -238,6 +245,15 @@ function evaluateExpression(expression: string, context: Record<string, unknown>
 	return runInNewContext(normalized, { fromJSON: JSON.parse, ...context });
 }
 
+function setupEnv(job: WorkflowJob, mode: string, shard: number) {
+	const env = job.steps.find((step) => step.run === "pnpm run ci:e2e-setup")!.env!;
+	const steps = { plan: { outputs: { mode } } };
+	return {
+		PLAN_MODE: env.PLAN_MODE.replace(/\$\{\{(.*?)\}\}/g, (_, expr) => String(evaluateExpression(expr, { steps }))),
+		SHARD_INDEX: renderShard(env.SHARD_INDEX, shard),
+	};
+}
+
 function renderShard(template: string, shard: number): string {
 	return template.replace(/\$\{\{(.*?)\}\}/g, (_, expr) => String(evaluateExpression(expr, { matrix: { shard } })));
 }
@@ -272,6 +288,7 @@ function expandJobCommands(
 					matrix: { shard },
 					always: () => true,
 					steps: {
+						evidence: { outputs: {} },
 						plan: { outputs: { mode: "full", shard_count: "4" } },
 						"shard-files": { outputs: { has_files: "true" } },
 					},
@@ -289,30 +306,31 @@ function expandJobCommands(
 }
 
 describe("CI workflow coverage", () => {
-	it("sets up Chromium only for active shards, including on cache hits", () => {
+	it("sets up Chromium and the browser packages only for active shards, including on cache hits", () => {
 		const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
 		const steps = parseWorkflowJobs(yaml).e2e!.steps;
 		const identify = steps.find((step) => step.id === "chromium")!;
 		const cache = steps.find((step) => step.with?.path === "~/.cache/ms-playwright")!;
+		const debs = steps.find((step) => step.with?.path === "~/.cache/tensquads-debs")!;
 		const sources = steps.find((step) => step.run === "sudo sh scripts/apt-ubuntu-sources.sh")!;
-		const install = steps.find((step) => step.run === "pnpm exec playwright install --with-deps chromium")!;
+		const setup = steps.find((step) => step.run === "pnpm run ci:e2e-setup")!;
 		expect(sources["continue-on-error"] ?? "false").toBe("false");
-		expect(steps.indexOf(sources)).toBeLessThan(steps.indexOf(install));
-		expect(steps.indexOf(identify)).toBeLessThan(steps.indexOf(cache));
-		expect(steps.indexOf(cache)).toBeLessThan(steps.indexOf(install));
-		expect(cache.with?.["restore-keys"]).toBeUndefined();
-		for (const input of [
-			"steps.chromium.outputs.image",
-			"runner.arch",
-			"steps.chromium.outputs.tools",
-			"steps.chromium.outputs.pin",
-			"hashFiles('pnpm-lock.yaml')",
-		]) {
-			expect(cache.with?.key).toContain(input);
+		expect(setup["continue-on-error"] ?? "false").toBe("false");
+		expect(steps.indexOf(sources)).toBeLessThan(steps.indexOf(setup));
+		for (const step of [cache, debs]) {
+			expect(steps.indexOf(identify)).toBeLessThan(steps.indexOf(step));
+			expect(steps.indexOf(step)).toBeLessThan(steps.indexOf(setup));
+			expect(step.with?.["restore-keys"]).toBeUndefined();
+			expect(step.with?.key).not.toContain("hashFiles");
+			expect(step.with?.key).toContain("steps.chromium.outputs.image");
+			expect(step.with?.key).toContain("runner.arch");
 		}
+		expect(cache.with?.key).toContain("steps.chromium.outputs.tools");
+		expect(cache.with?.key).toContain("steps.chromium.outputs.pin");
+		expect(debs.with?.key).toContain("steps.chromium.outputs.playwright");
 		for (const active of [true, false]) {
 			const context = { steps: { "shard-files": { outputs: { has_files: String(active) } } } };
-			for (const step of [identify, cache, sources, install]) {
+			for (const step of [identify, cache, debs, sources, setup]) {
 				expect(evaluateCondition(step.if!, context)).toBe(active);
 			}
 		}
@@ -362,6 +380,72 @@ describe("CI workflow coverage", () => {
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
+	});
+
+	it("names the image, the Chromium pin and the Playwright version for the cache keys", () => {
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const identify = jobs.e2e!.steps.find((step) => step.id === "chromium")!;
+		const dir = mkdtempSync(join(tmpdir(), "ci-keys-"));
+		try {
+			const output = join(dir, "output");
+			// The path of Chromium has this shape on Linux only, so a fake `node -e` prints the pin.
+			const run = `node() { if [ "$1" = -e ]; then echo pin=fake; else "${process.execPath}" "$@"; fi; }\n${identify.run}`;
+			execFileSync("bash", ["-ec", run], {
+				env: { ...process.env, ImageOS: "ubuntu24", ImageVersion: "20261129.29.1", GITHUB_OUTPUT: output },
+			});
+			const version = JSON.parse(readFileSync("package.json", "utf8")).devDependencies;
+			expect(readFileSync(output, "utf8")).toContain("image=ubuntu24-20261129.29.1\n");
+			expect(readFileSync(output, "utf8")).toContain(`playwright=${version["@playwright/test"]}\n`);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("runs the browser packages, the preview build and the full plan at the same time", () => {
+		const scripts = readScripts("package.json");
+		expect(scripts["ci:e2e-setup"]).toBe(
+			"node scripts/run-parallel.mjs --logs ci:browser build:preview ci:full-plan",
+		);
+		expect(scripts["ci:browser"]).toBe("node scripts/ci-browser-packages.mjs && playwright install chromium");
+		expect(scripts["ci:full-plan"]).toBe("sh scripts/ci-full-plan.sh");
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const setup = jobs.e2e!.steps.find((step) => step.run === "pnpm run ci:e2e-setup")!;
+		const runner = jobs.e2e!.steps.find((step) => step.name?.startsWith("Run Playwright shard "))!;
+		expect(jobs.e2e!.steps.indexOf(setup)).toBeLessThan(jobs.e2e!.steps.indexOf(runner));
+		expect(setupEnv(jobs.e2e!, "full", 14)).toEqual({ PLAN_MODE: "full", SHARD_INDEX: "14" });
+	});
+
+	it("builds the preview before the static checks overlap the page rendering", () => {
+		const scripts = readScripts("package.json");
+		// check:pack rebuilds the package and its portraits, which the preview build reads.
+		expect(scripts["ci:check"]).toBe(
+			"pnpm run build:preview && node scripts/run-parallel.mjs --logs check:static pages:preview",
+		);
+		expect(scripts["render:preview"]).toBe("pnpm run build:preview && pnpm run pages:preview");
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		expect(jobs.check!.steps.flatMap((step) => (step.run ? [step.run] : []))).toEqual([
+			"node scripts/ci-evidence.mjs find",
+			"pnpm install --frozen-lockfile",
+			"pnpm run ci:check",
+		]);
+	});
+
+	it.each(["selected", "none"])("plans no full shard for a %s plan", (mode) => {
+		const { e2e } = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const env = setupEnv(e2e!, mode, 2);
+		expect(env).toEqual({ PLAN_MODE: mode, SHARD_INDEX: "2" });
+		const output = execFileSync("sh", [resolve("scripts/ci-full-plan.sh")], {
+			encoding: "utf8",
+			env: { ...process.env, ...env },
+		});
+		expect(output).toBe("");
+	});
+
+	it("starts at most 20 jobs at once, the limit of the account", () => {
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		// A job with `needs`, such as verify, starts after the others end.
+		const atStart = Object.values(jobs).filter((job) => !job.needs.length);
+		expect(atStart.reduce((sum, job) => sum + (job.shards?.length ?? 1), 0)).toBeLessThanOrEqual(20);
 	});
 
 	it("uses the Bash interpreter for Playwright shard execution", () => {
@@ -427,7 +511,6 @@ describe("CI workflow coverage", () => {
 		const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
 		const { e2e, verify } = parseWorkflowJobs(yaml);
 		const resolveShard = e2e?.steps.find((step) => step.id === "shard-files");
-		const plan = e2e?.steps.find((step) => step.name === "Plan full Playwright shard");
 		const download = verify?.steps.find((step) => step.uses?.startsWith("actions/download-artifact@"));
 		const union = verify?.steps.find((step) => step.name === "Verify full Playwright inventory");
 		const uploads = e2e!.steps.filter((step) => step.uses?.startsWith("actions/upload-artifact@"));
@@ -449,7 +532,7 @@ describe("CI workflow coverage", () => {
 		for (const mode of ["none", "selected", "full"]) {
 			const context = { steps: { plan: { outputs: { mode } } }, needs: { e2e: { outputs: { mode } } } };
 			expect(evaluateExpression(e2e!.outputs!.mode, context)).toBe(mode);
-			for (const step of [plan, download, union]) {
+			for (const step of [download, union]) {
 				expect(evaluateCondition(step?.if ?? "false", context)).toBe(mode === "full");
 			}
 			const dir = mkdtempSync(join(tmpdir(), "ci-width-"));
@@ -473,7 +556,6 @@ describe("CI workflow coverage", () => {
 
 	it("verifies the producer checkout and requires all 14 downloaded reports", () => {
 		const { e2e, verify } = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
-		const plan = e2e!.steps.find((step) => step.name === "Plan full Playwright shard")!;
 		const runner = e2e!.steps.find((step) => step.name?.startsWith("Run Playwright shard "))!;
 		const resolveCommit = verify!.steps.find((step) => step.id === "producer")!;
 		const checkout = verify!.steps.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!;
@@ -483,7 +565,7 @@ describe("CI workflow coverage", () => {
 		try {
 			const producer = join(fixture, checkout.path);
 			mkdirSync(join(producer, "scripts"), { recursive: true });
-			for (const file of ["e2e-shards.mjs", "e2e-durations.mjs"]) {
+			for (const file of ["e2e-shards.mjs", "e2e-durations.mjs", "ci-full-plan.sh"]) {
 				copyFileSync(resolve("scripts", file), join(producer, "scripts", file));
 			}
 			const report = {
@@ -503,11 +585,11 @@ describe("CI workflow coverage", () => {
 			const playwright = join(producer, "node_modules/@playwright/test");
 			mkdirSync(playwright, { recursive: true });
 			writeFileSync(join(playwright, "cli.js"), `console.log(${JSON.stringify(JSON.stringify(report))})`);
-			execFileSync("sh", ["-ec", plan.run!], {
+			execFileSync("sh", ["scripts/ci-full-plan.sh"], {
 				cwd: producer,
 				env: {
 					...process.env,
-					SHARD_INDEX: "1",
+					...setupEnv(e2e!, "full", 1),
 					GITHUB_STEP_SUMMARY: join(fixture, "summary"),
 				},
 			});
@@ -780,5 +862,190 @@ describe("CI workflow coverage", () => {
 			}
 			expect(vitestLeaves).toEqual(expectedVitestLeaves);
 		}
+	});
+});
+
+describe("CI evidence in the workflow", () => {
+	const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
+	const jobs = parseWorkflowJobs(yaml);
+	const proofJobs = ["check", "unit", "git-install", "next-consumer", "e2e"];
+	const lookFor = "node scripts/ci-evidence.mjs find";
+	const context = (outputs: Record<string, string>, over: Record<string, unknown> = {}) => ({
+		matrix: { shard: 3 },
+		always: () => true,
+		failure: () => true,
+		steps: { evidence: { outputs }, plan: { outputs: {} }, "shard-files": { outputs: {} }, scope: { outputs: {} } },
+		...over,
+	});
+
+	it("keeps minimal permissions and gives GitHub values to scripts through the environment only", () => {
+		expect(/^permissions:\n((?: {2}.*\n)+)/m.exec(yaml)![1]).toBe("  contents: read\n  actions: read\n");
+		for (const job of Object.values(jobs)) {
+			for (const step of job.steps) {
+				// The matrix values are numbers from this file.
+				expect((step.run ?? "").replaceAll("${{ matrix.shard }}", "")).not.toContain("${{");
+			}
+		}
+	});
+
+	it("tests one fixed commit in every job, also in a manual run of its own branch", () => {
+		const refs = [...yaml.matchAll(/^ {10}ref: (.*inputs\.branch.*)$/gm)].map((match) => match[1]!);
+		expect(refs).toHaveLength(6);
+		expect(new Set(refs).size).toBe(1);
+		const ref = (inputs: { branch?: string }, head?: string) =>
+			evaluateExpression(refs[0]!, {
+				inputs,
+				github: { ref_name: "main", sha: "fixed", event: { pull_request: { head: { sha: head } } } },
+			});
+		expect(ref({}, "head")).toBe("head");
+		expect(ref({})).toBe("fixed");
+		expect(ref({ branch: "main" })).toBe("fixed");
+		expect(ref({ branch: "other" })).toBe("other");
+	});
+
+	it.each(proofJobs)("looks for evidence in %s before any setup and never fails there", (name) => {
+		const steps = jobs[name]!.steps;
+		expect(steps[0]!.uses).toMatch(/^actions\/checkout@/);
+		// Only the browser tests use the parent rule.
+		const run = name === "e2e" ? `${lookFor} --parents` : lookFor;
+		expect(steps[1]).toMatchObject({ id: "evidence", run, "continue-on-error": "true" });
+		expect(steps[1]!.if).toBeUndefined();
+	});
+
+	it.each(["check", "unit", "e2e"])("ends %s at once with evidence", (name) => {
+		for (const step of jobs[name]!.steps.slice(2)) {
+			expect(evaluateCondition(step.if!, context({ found: "true" })), step.run ?? step.uses ?? step.name).toBe(false);
+		}
+		expect(evaluateExpression(jobs[name]!.outputs!.reused!, context({ found: "true" }))).toBe("true");
+		for (const step of jobs[name]!.steps.filter((row) => ["plan", "shard-files"].includes(row.id ?? ""))) {
+			expect(evaluateCondition(step.if!, context({}))).toBe(true);
+		}
+	});
+
+	it.each([
+		["git-install", "git_install", "pnpm run check:git-install"],
+		["next-consumer", "next", "pnpm run check:next"],
+	])("ends %s at once only when the evidence says that it ran", (name, key, command) => {
+		const steps = jobs[name]!.steps;
+		const scope = steps.find((step) => step.id === "scope")!;
+		const proof = steps.find((step) => step.run === command)!;
+		expect(proof.id).toBe("proof");
+		const dir = mkdtempSync(join(tmpdir(), "ci-scope-"));
+		try {
+			for (const [event, value, expected] of [
+				["push", "true", "reused=true"],
+				["push", "false", "run=true"],
+				["push", "", "run=true"],
+				["pull_request", "true", "reused=true"],
+				["pull_request", "false", "run=true"],
+			] as const) {
+				const output = join(dir, `output-${event}-${value}`);
+				const steps = { evidence: { outputs: { found: value ? "true" : "", [key]: value } } };
+				execFileSync("bash", ["-ec", scope.run!], {
+					cwd: dir,
+					env: {
+						...process.env,
+						EVENT_NAME: event,
+						EVIDENCE_FOUND: String(evaluateExpression(scope.env!.EVIDENCE_FOUND!, { steps })),
+						EVIDENCE_RAN: String(evaluateExpression(scope.env!.EVIDENCE_RAN!, { steps })),
+						GITHUB_OUTPUT: output,
+					},
+				});
+				expect(readFileSync(output, "utf8").trim()).toBe(expected);
+			}
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+		expect(yaml).toContain(`EVIDENCE_RAN: \${{ steps.evidence.outputs.${key} }}`);
+		for (const step of steps.slice(3)) {
+			const reused = context({}, { steps: { scope: { outputs: { reused: "true" } } } });
+			expect(evaluateCondition(step.if!, reused)).toBe(false);
+		}
+		for (const outcome of ["success", "skipped"]) {
+			const state = { steps: { proof: { outcome }, scope: { outputs: {} } } };
+			expect(evaluateExpression(jobs[name]!.outputs!.ran!, state)).toBe(outcome === "success");
+		}
+	});
+
+	it("plans from the tested parent on a push that the parent rule covers", () => {
+		const plan = jobs.e2e!.steps.find((step) => step.id === "plan")!;
+		const dir = mkdtempSync(join(tmpdir(), "ci-parent-"));
+		try {
+			const script = `node() { if [ "$1" = --version ]; then echo v; else echo "$@" > argv; echo '{}'; fi; }\n${plan.run}`;
+			execFileSync("sh", ["-ec", script], {
+				cwd: dir,
+				env: { ...process.env, EVENT_NAME: "push", PARENT_SHA: "abc", SHARD_INDEX: "2", GITHUB_OUTPUT: "out" },
+			});
+			expect(readFileSync(join(dir, "argv"), "utf8")).toBe("scripts/e2e-select.mjs --base abc --github-output out\n");
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("has verify look for itself and check the reports unless a shard reused evidence", () => {
+		const verify = jobs.verify!;
+		const gate = verify.steps.find((step) => step.run === "node scripts/ci-evidence.mjs verify")!;
+		expect(gate.if).toBeUndefined();
+		expect(gate["continue-on-error"]).toBeUndefined();
+		const upload = verify.steps.find((step) => step.uses?.startsWith("actions/upload-artifact@"))!;
+		expect(verify.steps.indexOf(upload)).toBe(verify.steps.length - 1);
+		expect(upload.with).toMatchObject({
+			name: "ci-evidence-${{ steps.evidence.outputs.tree }}",
+			path: "tree/ci-evidence.json",
+			"retention-days": "90",
+		});
+		for (const tree of ["", "abc"]) {
+			expect(evaluateCondition(upload.if!, { steps: { evidence: { outputs: { tree } } } })).toBe(tree !== "");
+		}
+		for (const [job, variable] of [
+			["check", "CHECK"],
+			["unit", "UNIT"],
+			["git-install", "GIT_INSTALL"],
+			["next-consumer", "NEXT"],
+			["e2e", "E2E"],
+		]) {
+			expect(yaml).toContain(`REUSED_${variable}: \${{ needs.${job}.outputs.reused }}`);
+		}
+		const inventory = verify.steps.find((step) => step.name === "Verify full Playwright inventory")!;
+		const needs = { e2e: { outputs: { mode: "full", reused: "true" } } };
+		expect(evaluateCondition(inventory.if!, { needs })).toBe(false);
+	});
+
+	it("runs the weekly run apart from pushes", () => {
+		expect(yaml).toMatch(/^ {2}schedule:\n {4}- cron: "\d+ \d+ \* \* \d"$/m);
+		const group = /^ {2}group: ci-(.*)$/m.exec(yaml)![1]!;
+		const of = (event_name: string) =>
+			evaluateExpression(group, { inputs: {}, github: { event_name, ref: "refs/heads/main", event: { pull_request: {} } } });
+		expect(of("schedule")).not.toBe(of("push"));
+	});
+
+	it("fills the caches that pull requests read on a push to main, after verify", () => {
+		const cache = jobs.cache!;
+		expect(cache.needs).toEqual(["verify"]);
+		expect(jobs.verify!.needs).not.toContain("cache");
+		expect(/^ {2}cache:\n(?: {4}.*\n)*? {4}continue-on-error: true$/m.test(yaml)).toBe(true);
+		for (const [event_name, ref] of [
+			["push", "refs/heads/main"],
+			["push", "refs/heads/feat/v0.1-foundation"],
+			["pull_request", "refs/pull/1/merge"],
+			["schedule", "refs/heads/main"],
+		]) {
+			const state = { cancelled: () => false, github: { event_name, ref } };
+			expect(evaluateCondition(cache.if!, state)).toBe(event_name === "push" && ref === "refs/heads/main");
+		}
+		const caches = (job: WorkflowJob) =>
+			job.steps
+				.filter((step) => step.uses?.startsWith("actions/cache@"))
+				.map(({ uses, with: input }) => {
+					const { "lookup-only": _, ...rest } = input!;
+					return { uses, ...rest };
+				});
+		expect(caches(cache)).toEqual(caches(jobs.e2e!));
+		const identify = (job: WorkflowJob) => job.steps.find((step) => step.id === "chromium")!.run;
+		expect(identify(cache)).toBe(identify(jobs.e2e!));
+		const node = (job: WorkflowJob) => job.steps.find((step) => step.uses?.startsWith("actions/setup-node@"))!.with;
+		for (const reader of ["check", "unit"]) expect(node(cache)).toEqual(node(jobs[reader]!));
+		expect(yaml).toContain("      npm_config_store_dir: /home/runner/.pnpm-store\n");
+		expect(yaml).toContain('echo "npm_config_store_dir=/home/runner/.pnpm-store" >> "$GITHUB_ENV"');
 	});
 });
