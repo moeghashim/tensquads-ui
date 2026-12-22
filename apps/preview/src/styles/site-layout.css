@@ -336,7 +336,7 @@
 		stroke-linejoin: round;
 	}
 
-	[dir="rtl"] .sl-flip-rtl {
+	.sl-flip-rtl:dir(rtl) {
 		transform: scaleX(-1);
 	}
 
@@ -528,7 +528,7 @@
 		transform-origin: top left;
 	}
 
-	[dir="rtl"] .sl-scale-inner {
+	.sl-scale-inner:dir(rtl) {
 		transform-origin: top right;
 	}
 

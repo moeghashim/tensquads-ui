@@ -37,7 +37,7 @@
 		transition-duration: var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-basic), var(--ts-duration-press), var(--ts-duration-exit), var(--ts-duration-exit);
 		transition-timing-function: var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-basic), var(--ts-ease-pop), var(--ts-ease-exit), var(--ts-ease-exit);
 	}
-	[dir="rtl"] .ts-chat-launcher { inset-inline-end: max(var(--ts-space-6), env(safe-area-inset-left)); }
+	.ts-chat-launcher:dir(rtl) { inset-inline-end: max(var(--ts-space-6), env(safe-area-inset-left)); }
 	.ts-chat-launcher:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; }
 	.ts-chat-launcher__avatar { display: grid; inline-size: 2rem; block-size: 2rem; flex: none; place-items: center; overflow: hidden; border-radius: var(--ts-radius-full); background: var(--ts-surface-primary); }
 	/* The count sits on the solid launcher, so it uses the solid danger pair, as the danger Button does. */
