@@ -7,3 +7,60 @@ Import `BarChart`, `BarChartProps`, `BarChartPoint`, `BarChartSegment`, and `Bar
 - `label` sets the chart's accessible name. `locale` selects generated English or Arabic copy.
 
 Motion recipe: Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`, `--ts-stagger`). Bars grow from their baseline the first time the chart enters view. Reduced motion replaces growth with a fade. Motion recipes adapt ideas from UI Stacks.
+
+```tsx
+import { BarChart, type BarChartKey, type BarChartPoint, Card } from "@tensquads/ui/react";
+
+const points: BarChartPoint[] = [
+	{ label: "Mar 1", segments: [{ key: "store", value: 18 }, { key: "online", value: 12 }] },
+	{ label: "Mar 2", segments: [{ key: "store", value: 21 }, { key: "online", value: 15 }] },
+	{ label: "Mar 3", segments: [{ key: "store", value: 24 }, { key: "online", value: 19 }] },
+];
+
+const keys: BarChartKey[] = [
+	{ key: "store", label: "Store", tone: "strong" },
+	{ key: "online", label: "Online", tone: "subtle" },
+];
+
+export function OrdersByDay() {
+	return (
+		<Card title="Orders" subtitle="Last three days">
+			<BarChart label="Orders by day" points={points} keys={keys} />
+		</Card>
+	);
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `points` | `BarChartPoint[]` | Yes | — | Ordered columns, oldest first for a time series. |
+| `keys` | `BarChartKey[]` | No | `[]` | Series names and tones. More than one key shows a legend. |
+| `highlight` | `[number, number] \| null` | No | — | Inclusive start and end index of the highlighted range. Without it the last column is highlighted. |
+| `label` | `string` | No | — | Accessible name. Defaults to `Chart` or `رسم بياني`. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Generated copy and digits. |
+| `formatValue` | `(value: number) => string` | No | — | Formats ticks, names, tooltips and the summary. React only. |
+
+### BarChartPoint
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | Yes | Date or category label. |
+| `value` | `number` | No | Column value. Give `value` or `segments`. |
+| `segments` | `BarChartSegment[]` | No | Stacked parts. |
+
+### BarChartSegment
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `key` | `string` | Yes | Series key. |
+| `value` | `number` | Yes | Value of the part. |
+
+### BarChartKey
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `key` | `string` | Yes | Series key. |
+| `label` | `string` | Yes | Legend and tooltip name. |
+| `tone` | `"muted" \| "subtle" \| "strong" \| "success" \| "danger"` | Yes | Colour role. |
