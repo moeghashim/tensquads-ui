@@ -691,8 +691,14 @@ test("the app shell supplies its text styles without the preview baseline", asyn
 	await expect(body).not.toHaveCSS("color", "rgb(0, 0, 0)");
 
 	await page.setViewportSize({ width: 390, height: 844 });
+	// The phone bar names the product, not the navigation.
+	await expect(preview.locator(".ts-sidebar-mobile-bar")).toContainText("Northstar Goods");
 	await preview.getByRole("button", { name: "Open workspace navigation" }).click();
 	const sheet = preview.getByRole("dialog").getByRole("navigation", { name: "Workspace navigation" });
+	// The navigation fills its sheet, so no strip of a second surface shows beside it.
+	await expect
+		.poll(() => sheet.evaluate((nav) => nav.closest("dialog, [role='dialog']")?.clientWidth === nav.clientWidth))
+		.toBe(true);
 	await expect(sheet.getByText("Accounts")).toHaveCSS("font-family", /IBM Plex Sans.*IBM Plex Sans Arabic/);
 });
 
@@ -764,7 +770,7 @@ test("team board supports keyboard @mentions, run actions with toast, and RunWat
 	await expect(page.locator(".template-board__presence [data-slot='avatar'] [data-presence]")).toHaveCount(4);
 
 	// Attribution pill in thread
-	await expect(page.locator("[data-slot='message-attribution']").first()).toHaveText("via Moe");
+	await expect(page.locator("[data-slot='message-attribution']").first()).toHaveText("via Sam");
 
 	// Keyboard @mention composer
 	const composer = page.getByRole("textbox", { name: "Message the team or @mention a squadmate" });

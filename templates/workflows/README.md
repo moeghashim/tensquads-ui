@@ -4,7 +4,7 @@ Card grid of workflows with fitted graph thumbnails, status badges, and localize
 
 ## What it shows
 
-The Workflows index page body: an auto-fill grid of `WorkflowCard` items for each workflow, linking each card to its builder route (`/nodes/<id>` by default) and displaying its graph thumbnail, `Live` or `Draft` status badge, one-line description, and three metrics (`Runs in 7 days`, `Grader pass rate`, `Last run`).
+The Workflows index page body: an auto-fill grid of `WorkflowCard` items for each workflow, displaying its graph thumbnail, `Live` or `Draft` status badge, one-line description, and three metrics (`Runs in 7 days`, `Grader pass rate`, `Last run`).
 
 ## Files
 
@@ -23,7 +23,6 @@ Import the library stylesheets in order, then your host shell stylesheet (such a
 @import "@tensquads/ui/tokens.css";
 @import "@tensquads/ui/styles.css";
 @import "@tensquads/ui/base.css";
-@import "./site-layout.css"; /* or your host shell stylesheet */
 @import "./workflows.css";
 ```
 
@@ -32,10 +31,12 @@ The gallery wraps `Workflows` in `DocsLayout` with `DocsPageHeader` and `Sibling
 ```tsx
 import { Workflows } from "./Workflows";
 
-export function WorkflowsPage() {
-	return <Workflows locale="en" getHref={(id) => `/nodes/${id}`} />;
+export default function Page() {
+	return <Workflows locale="en" />;
 }
 ```
+
+Pass `getHref` from a client component to link each workflow ID to its builder route.
 
 ## Data
 
@@ -70,4 +71,4 @@ All spacing uses logical CSS properties (`padding-block`, `margin-block`). In Ar
 
 ## Accessibility
 
-Each `WorkflowCard` renders an `<article>` with a primary link covering the card surface and a separate keyboard-accessible actions `Menu` button labeled `"Actions for <name>"` (`"إجراءات «<name>»"`). Graph thumbnails are marked `aria-hidden="true"`. Unpublish and Delete menu actions carry `data-agent-confirm` when enabled via `onAction`.
+Each `WorkflowCard` renders an `<article>`. Pass `getHref` to link the card surface. With `getHref` or `onAction`, the card shows a keyboard-accessible actions `Menu` button labeled `"Actions for <name>"` (`"إجراءات «<name>»"`). Graph thumbnails are marked `aria-hidden="true"`. Unpublish and Delete menu actions carry `data-agent-confirm` when enabled via `onAction`.

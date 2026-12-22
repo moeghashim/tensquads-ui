@@ -480,9 +480,6 @@ export function ListDetail({
 			copy={{
 				...shell,
 				workspace: t.workspace,
-				brandMark: "N",
-				owner: "Moe Ghashim",
-				initials: "MG",
 				ownerRole: t.ownerRole,
 			}}
 			squad={[
