@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { cp, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join, posix, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { releaseAddress } from "./release-address.mjs";
 
 // This file runs from packages/ui/src/cli and from packages/ui/dist/cli. Both are four folders below the package root.
 const PACKAGE_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -12,7 +13,10 @@ const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
 /** The screen that a person adds first. Every list of templates starts with it. */
 export const FIRST_TEMPLATE = "owner-home";
 
+const { version } = JSON.parse(readFileSync(join(PACKAGE_ROOT, "package.json"), "utf8"));
+
 const HELP = `tensquads-ui adds screens and prints component pages from @tensquads/ui. It needs no network.
+Install it in your app first: npm install ${releaseAddress(version)}
 
   list [--json]                                Show the templates.
     npx tensquads-ui list

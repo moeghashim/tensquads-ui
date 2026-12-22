@@ -411,7 +411,7 @@ await step("ar: every store and owner screen has no Latin text", async () => {
 });
 await step("ar: view as owner, with and without changes, log row", async () => {
 	const p = await open("store-harbor-grill-ar");
-	await p.getByRole("button", { name: "عرض كمالك", exact: true }).click();
+	await p.getByRole("button", { name: "استعرض كمالك", exact: true }).click();
 	assert.match(await p.locator("#countdown").innerText(), /^٥٩:٥[٠-٩]$/);
 	assert.equal(await p.locator("#countdown").getAttribute("dir"), "ltr");
 	assert.equal(await p.locator(".ts-approval-card button:disabled").count(), 4);
@@ -519,7 +519,7 @@ await step("the action column: no scroll from 728 up, pinned and visible at 390,
 			await action.focus();
 			const iconOnly = await action.locator(".action-short").isVisible();
 			assert.equal(await p.locator(".app-tip").isVisible(), iconOnly, `${width}: tooltip only with the icon`);
-			assert.match(await action.getAttribute("aria-label"), lang ? /^عرض كمالك: / : /^View as owner: /);
+			assert.match(await action.getAttribute("aria-label"), lang ? /^استعرض كمالك: / : /^View as owner: /);
 			await p.context().close();
 		}
 	}

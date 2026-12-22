@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-export type BadgeTone = "default" | "success" | "warning" | "danger" | "info";
+export type BadgeTone = "default" | "success" | "warning" | "danger" | "info" | "caution";
 
 export type BadgeProps = ComponentProps<"span"> & {
 	tone?: BadgeTone;

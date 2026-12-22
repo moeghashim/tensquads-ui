@@ -31,6 +31,7 @@ The library ships these components today. Each row links to its reference and it
 
 | Component | What it is | Live |
 |---|---|---|
+| [AccessBar](packages/ui/src/react/AccessBar/AccessBar.md) | It is a bar for a person who uses another person's account. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AccessBar) |
 | [Accordion](packages/ui/src/react/Accordion/Accordion.md) | Expandable rows with hairline borders and rotating chevrons for policies or answers. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Accordion) |
 | [ActivityFeed](packages/ui/src/react/ActivityFeed/ActivityFeed.md) | A host-driven live activity feed of queued, running, and done steps with rolling counts, state labels, and an optional squadmate. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ActivityFeed) |
 | [AgentRun](packages/ui/src/react/AgentRun/AgentRun.md) | A live run card showing a squadmate's steps, elapsed time, state, and optional action. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AgentRun) |
@@ -147,7 +148,7 @@ The footer's Credits link opens the home page's Credits section in the selected 
 
 Coding agents can start at [start.md](https://tensquads-ui-preview.moe-678.workers.dev/start.md). The same page is available at `/AGENTS.md`, `/agents.md` and `/skill.md`. The short index in the [repository](llms.txt) and on the [site](https://tensquads-ui-preview.moe-678.workers.dev/llms.txt) opens with this page and lists each component on one line. Use `/components.json` for the component catalog, props and OpenUI signatures. The sitemap at `/sitemap.xml` lists the HTML pages. [llms-full.txt](https://tensquads-ui-preview.moe-678.workers.dev/llms-full.txt) contains the full text of the site pages.
 
-Send `Accept: text/markdown` or `Accept: text/plain` to a page URL to get Markdown without adding `.md`. If the page is missing, the site returns a plain-text 404 that lists the closest page paths. Unknown `.md` paths get the same response. For pinned APIs, read the component docs in the installed commit. The Get started twin covers the README's consumer setup (install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens); the README also covers custom providers, detailed component contracts, and repository development.
+Send `Accept: text/markdown` or `Accept: text/plain` to a page URL to get Markdown without adding `.md`. If the page is missing, the site returns a plain-text 404 that lists the closest page paths. Unknown `.md` paths get the same response. For the API of your installed version, run `npx tensquads-ui docs <Name>` in your app. The Get started twin covers the README's consumer setup (install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens); the README also covers custom providers, detailed component contracts, and repository development.
 
 Every site page has a Markdown twin at its path plus `.md`, served as `text/markdown; charset=utf-8`. The home page uses `/index.md`. Use the footer's View as Markdown link where available, or the HTML discovery link (`rel="alternate"`, `type="text/markdown"`). The builder has no site footer. These discovery links preserve the selected language through `?locale=ar` where translated copy is available. For example, `/foundations/colour.md?locale=ar` has Arabic headings. The preview build generates these documents from the same sources as the HTML pages and fails if a route has no Markdown twin. Generated foundation tables include both light and dark values where the tokens differ by theme.
 
@@ -202,23 +203,30 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 
 ## Install
 
-Copy the install command from Home or Get started to use the preview build’s Git commit. If the build cannot read its revision, replace `<commit-sha>` with the full SHA of a commit on `main` before running the command. If clipboard access fails on Home, select and copy the command manually.
+Install the released package. The file is already built, so the install builds nothing:
+
+```sh
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+```
+
+With pnpm:
+
+```sh
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+```
+
+The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
+
+### Install from the Git address
+
+Use this second way for a commit that has no release. Replace `<commit-sha>` with the full SHA of a commit on `main`:
 
 ```sh
 npm install github:moeghashim/tensquads-ui#<commit-sha>
-```
-
-The root package builds `packages/ui/dist` during installation. See [Requirements](#requirements) for supported peer versions.
-
-With pnpm 10, install the pinned commit:
-
-```sh
 pnpm add github:moeghashim/tensquads-ui#<commit-sha>
 ```
 
-If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add the entry that the error suggests (for example, `@tensquads/ui`) to `onlyBuiltDependencies` in your app’s `pnpm-workspace.yaml`. Then retry the install.
-
-The npm 11 warning about unreviewed install scripts and `allowScripts` is expected. The warning itself is informational.
+The root package then builds `packages/ui/dist` during installation, which takes much longer. If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add the entry that the error suggests (for example, `@tensquads/ui`) to `onlyBuiltDependencies` in your app’s `pnpm-workspace.yaml`. Then retry the install. The npm 11 warning about unreviewed install scripts and `allowScripts` is informational.
 
 ## Styles, locale, and theme
 
@@ -260,13 +268,7 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
 
 Check the [consumer requirements](#requirements) before setting up an App Router project.
 
-1. **Install from a pinned commit:**
-
-   ```sh
-   npm install github:moeghashim/tensquads-ui#<commit-sha>
-   ```
-
-   Or with pnpm 10: `pnpm add github:moeghashim/tensquads-ui#<commit-sha>` (see [Install](#install) for `onlyBuiltDependencies`).
+1. **[Install the released package](#install)** with npm or pnpm.
 
 2. **Import styles in `app/globals.css` in this exact order:**
 
@@ -580,7 +582,7 @@ Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/
 pnpm add -E @ui-sdk/react@0.1.0-beta.26
 ```
 
-After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` (or the pinned commit's `package.json`) and match that exact version.
+After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` and match that exact version.
 
 Create the bridge once in a client-only module (start with `"use client"` in Next.js or import it only from client code), and register WebMCP tools with `allow: (step) => !step.confirm`:
 
@@ -642,6 +644,19 @@ For a review version, run the same build and render command as CI, then upload t
 mise exec -- pnpm run render:preview
 (cd apps/preview && mise exec -- pnpm exec wrangler versions upload --preview-alias <alias>)
 ```
+
+## Release
+
+The orchestrator publishes each version as a GitHub release that carries the built package. Raise `version` in `package.json` first. The tag and the install address come from it, and `pnpm run test` fails when a text has another address.
+
+After the version is on `main`, run these commands on a clean checkout of `main`:
+
+```sh
+mise exec -- pnpm run release:pack
+gh release create v0.27.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.27.0 --notes "tensquads UI 0.27.0"
+```
+
+`release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.
 
 ## Browser verification
 

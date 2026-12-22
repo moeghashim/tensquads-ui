@@ -1,6 +1,6 @@
 import pkg from "../../../package.json";
 
-export { createExample, installCommand, installExample, revision } from "./install-commands";
+export { createExample, installExample } from "./install-commands";
 
 export const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
 export const checkExample = "node --version\nnpm ls react react-dom";

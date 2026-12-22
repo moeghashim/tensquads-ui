@@ -6,8 +6,8 @@ const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" }
 test("Badge previews every tone", async ({ page }) => {
 	await openPreview(page, enLight, "/components/Badge");
 	await expect(page.getByRole("heading", { name: "Badge", level: 1, exact: true })).toBeVisible();
-	await expect(page.locator('[data-slot="badge"]')).toHaveCount(6);
-	for (const tone of ["default", "success", "warning", "danger", "info"]) {
+	await expect(page.locator('[data-slot="badge"]')).toHaveCount(7);
+	for (const tone of ["default", "success", "warning", "danger", "info", "caution"]) {
 		await expect(page.locator(`[data-slot="badge"].ts-badge--${tone}`)).toHaveCount(tone === "success" ? 2 : 1);
 	}
 });
@@ -15,7 +15,7 @@ test("Badge previews every tone", async ({ page }) => {
 test("Badge labels stay outside keyboard and click interactions", async ({ page }) => {
 	await openPreview(page, enLight, "/components/Badge");
 	const badges = page.locator('[data-slot="badge"]');
-	await expect(badges).toHaveCount(6);
+	await expect(badges).toHaveCount(7);
 	for (const badge of await badges.all()) {
 		await expect(badge).toHaveJSProperty("tagName", "SPAN");
 		await expect(badge).not.toHaveAttribute("role");
@@ -42,7 +42,7 @@ for (const theme of ["light", "dark"] as const) {
 		await openPreview(page, { locale: "en", direction: "ltr", theme }, "/components/DataTable");
 		const table = page.getByRole("table", { name: "Order statuses" });
 		const results: Record<string, number> = {};
-		for (const tone of ["default", "success", "warning", "danger", "info"]) {
+		for (const tone of ["default", "success", "warning", "danger", "info", "caution"]) {
 			const badgeSelector = `[data-slot="badge"].ts-badge--${tone}`;
 			const row = table.getByRole("row").filter({ has: page.locator(badgeSelector) });
 			await row.focus();

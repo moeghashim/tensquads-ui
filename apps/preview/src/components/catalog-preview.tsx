@@ -1,5 +1,6 @@
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import {
+	AccessBar,
 	ActivityFeed,
 	AgentRun,
 	Avatar,
@@ -75,7 +76,7 @@ import {
 	WebsiteBuildFrame,
 } from "@tensquads/ui/react";
 import type { WorkflowGraph } from "@tensquads/ui/schemas";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentName } from "../catalog";
 import { siteCopy } from "../copy";
 import type { Direction, Locale } from "../state";
@@ -232,6 +233,21 @@ export function CatalogPreview({
 				<Specimen key={`${name}-${locale}`} name={name} locale={locale} direction={direction} playing={playing} />
 			</div>
 		</div>
+	);
+}
+
+function AccessBarSpecimen({ locale, playing }: { locale: "en" | "ar"; playing: boolean }) {
+	const [endsAt] = useState(() => Date.now() + 3_600_000);
+	return (
+		<AccessBar
+			locale={locale}
+			store={locale === "ar" ? "مشوى المرفأ" : "Harbor Grill"}
+			owner={locale === "ar" ? "دانيال رييس" : "Daniel Reyes"}
+			mode={playing ? "edit" : "view"}
+			endsAt={endsAt}
+			onRequestChanges={() => {}}
+			onLeave={() => {}}
+		/>
 	);
 }
 
@@ -798,6 +814,8 @@ function Specimen({
 					sections={[{ id: "core", label: copy.agent, items: [{ kind: "agent", label: copy.agent }] }]}
 				/>
 			);
+		case "AccessBar":
+			return <AccessBarSpecimen locale={locale} playing={playing} />;
 		case "Sidebar":
 			return (
 				<Sidebar label={copy.overview}>
