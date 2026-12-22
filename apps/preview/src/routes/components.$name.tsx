@@ -507,7 +507,6 @@ function ComponentPage() {
 				taskPhrase(guide.task, locale),
 				guide.instruction[locale],
 				`${galleryOrigin}${markdownPath(guide.task.route, locale)}#${guide.task.example}`,
-				guide.code,
 			].join("\n\n")
 		: basePrompt;
 	const [moreOpen, setMoreOpen] = useState(false);
@@ -641,20 +640,11 @@ function ComponentPage() {
 							labels={{ copy: stageCopy.copyCode, copied: copy.copied, failed: copy.copyFailed }}
 						/>
 						<CopyButton
-							className="head-copy-page"
 							value={copyPageValue}
 							variant="outline"
 							size="sm"
 							pill
 							labels={{ copy: stageCopy.copyPage, copied: copy.copied, failed: copy.copyFailed }}
-						/>
-						<CopyButton
-							className="rail-prompt"
-							value={promptText}
-							variant="soft"
-							size="sm"
-							pill
-							labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
 						/>
 						<Popover open={moreOpen} onOpenChange={setMoreOpen}>
 							<PopoverTrigger render={<Button className="comp-more" size="sm" variant="ghost" pill />}>
@@ -662,11 +652,10 @@ function ComponentPage() {
 							</PopoverTrigger>
 							<PopoverContent className="comp-more-panel" align="end">
 								<CopyButton
-									className="more-copy-page"
-									value={copyPageValue}
+									value={promptText}
 									variant="soft"
 									size="sm"
-									labels={{ copy: stageCopy.copyPage, copied: copy.copied, failed: copy.copyFailed }}
+									labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
 								/>
 								<PopoverTitle>{dsCopy.onPage}</PopoverTitle>
 								<nav aria-label={dsCopy.onPage}>

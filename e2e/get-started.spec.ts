@@ -67,6 +67,7 @@ test("getting started opens with the agent prompt for a new app", async ({ page,
 	expect(copied).toBe(await prompt.textContent());
 	const twin = await page.request.get("/get-started.md");
 	expect(await twin.text()).toContain(copied);
+	await page.evaluate(() => navigator.clipboard.writeText("before rail copy"));
 	await page.locator(".sl-rail").getByRole("button", { name: "Copy prompt" }).click();
 	await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(copied);
 });
