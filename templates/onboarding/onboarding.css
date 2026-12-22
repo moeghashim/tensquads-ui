@@ -874,6 +874,8 @@
 	gap: var(--ts-space-1);
 	box-shadow: none;
 	border-color: transparent;
+}
+.ob-petra-bar .ob-agent-pill:not(:hover) {
 	background: transparent;
 }
 .ob-petra-bar .ob-agent-pill__name {
