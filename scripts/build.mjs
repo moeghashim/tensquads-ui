@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { chmod, cp, mkdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { addClientBoundaries } from "./client-boundaries.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = new URL("../packages/ui/dist/", import.meta.url);
@@ -25,3 +26,4 @@ await rm(srcPortraits, { recursive: true, force: true });
 await mkdir(srcPortraits, { recursive: true });
 await cp(avatarPortraits, srcPortraits, { recursive: true });
 await cp(avatarPortraits, new URL("squadmates/portraits/", dist), { recursive: true });
+await addClientBoundaries(fileURLToPath(dist));

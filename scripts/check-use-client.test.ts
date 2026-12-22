@@ -1,8 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkUseClient, formatUseClientFailure, hasUseClientDirective } from "./check-use-client.mjs";
+import { addClientBoundaries } from "./client-boundaries.mjs";
 
 describe("check-use-client", () => {
 	it("detects missing use client directives on modules using React client APIs", () => {
@@ -94,5 +95,38 @@ describe("check-use-client", () => {
 		expect(hasUseClientDirective('"use client";\nexport const x = 1;')).toBe(true);
 		expect(hasUseClientDirective("'use client'\nexport const x = 1;")).toBe(true);
 		expect(hasUseClientDirective('import { useState } from "react";\n"use client";')).toBe(false);
+	});
+
+	it("keeps the directive only where a server component resolves it", async () => {
+		const dir = mkdtempSync(join(tmpdir(), "ts-client-boundaries-"));
+		const read = (file: string) => readFileSync(join(dir, file), "utf8");
+		try {
+			writeFileSync(
+				join(dir, "button.js"),
+				'"use client";\nimport { useState } from "react";\nexport const size = 1;\nexport function Button() { return useState(0); }\n',
+			);
+			writeFileSync(join(dir, "labels.js"), "export const labels = [];\n");
+			writeFileSync(
+				join(dir, "index.js"),
+				'export { Button, size } from "./button.js";\nexport { labels } from "./labels.js";\n',
+			);
+			const entry = join(dir, "react-server/index.js");
+			await addClientBoundaries(dir);
+
+			expect(read("button.js")).not.toContain("use client");
+			expect(read("react-server/button.js")).toBe('"use client";\nexport { size, Button } from "../button.js";\n');
+			expect(read("react-server/index.js")).toContain('from "./button.js"');
+			expect(read("react-server/index.js")).toContain('from "../labels.js"');
+			expect(existsSync(join(dir, "react-server/labels.js"))).toBe(false);
+			expect(checkUseClient(dir, [entry])).toMatchObject({ violations: [], stray: [] });
+			// A server component that reaches the real module gets no boundary, and a directive left there warns again.
+			expect(checkUseClient(dir, [join(dir, "index.js")]).violations).toEqual([
+				{ file: "button.js", apis: ["useState"] },
+			]);
+			writeFileSync(join(dir, "labels.js"), '"use client";\nexport const labels = [];\n');
+			expect(checkUseClient(dir, [entry]).stray).toEqual(["labels.js"]);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
 	});
 });

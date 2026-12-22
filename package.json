@@ -47,15 +47,18 @@
 		},
 		"./react": {
 			"types": "./packages/ui/dist/react/index.d.ts",
+			"react-server": "./packages/ui/dist/react-server/react/index.js",
 			"import": "./packages/ui/dist/react/index.js"
 		},
 		"./squadmates": {
 			"types": "./packages/ui/dist/squadmates/index.d.ts",
+			"react-server": "./packages/ui/dist/react-server/squadmates/index.js",
 			"import": "./packages/ui/dist/squadmates/index.js"
 		},
 		"./squadmates/portraits/*": "./packages/ui/dist/squadmates/portraits/*",
 		"./openui": {
 			"types": "./packages/ui/dist/openui/index.d.ts",
+			"react-server": "./packages/ui/dist/react-server/openui/index.js",
 			"import": "./packages/ui/dist/openui/index.js"
 		},
 		"./openui/server": {
