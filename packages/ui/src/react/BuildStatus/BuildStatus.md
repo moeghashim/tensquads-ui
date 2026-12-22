@@ -2,37 +2,71 @@
 
 `BuildStatus` is a read-only panel that shows what the squad builds now and how far the build is. From the top it shows the heading with "Step n of m", a stage meter, a "Now" card with the working squadmate, a title, a status line, a progress bar and an optional work scene, then a "Done" list and a "Next" list. It has no text input and no button (PLAN.md D70).
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `heading` | `string` | Panel heading, for example `"Build status"`. It is also the accessible name of the section, unless you give `aria-label`. |
-| `stages` | `readonly BuildStatusStage[]` | Ordered stages. Give each stage a unique `id` that stays the same across updates. Each stage also has `label`, `state` (`"queued"`, `"running"` or `"done"`), an optional `agent` (`AgentSlug`) and an optional one-line `detail` for its Done or Next row. At most one stage is `"running"`. |
-| `title` | `string` | What the working squadmate does now, for example `"Machu is searching the web"`. |
-| `status` | `string` | Optional status line under the title, for example `"Search 2 of 4 · Reviews"`. |
-| `progress` | `number` | Progress of the running stage from 0 to 1. `1` means the running stage is **complete**: its work is finished, it is still the current stage, and nothing loops. Omit it for an indeterminate bar while a stage runs. Before any stage runs, the bar shows `progress` or 0 and never loops. When every stage is done, the bar is full. |
-| `children` | `ReactNode` | The work scene, for example `SearchActivity` or `SiteBuildMap`. It shows under the progress bar. |
-| `footer` | `ReactNode` | Optional row under the scene, for example finding chips. |
-| `locale` | `"en" \| "ar"` | Locale for the default labels, digits and squadmate names. Defaults to `"en"`. |
-| `labels` | `Partial<BuildStatusLabels>` | Overrides for `step` (`"Step {n} of {m}"`), `now`, `done`, `next`, `stageDone` (`"{label} is done"`) and `stageRunning` (`"Now: {label}"`). |
-
 Other `<section>` props go to the root.
 
 ```tsx
-import { BuildStatus } from "@tensquads/ui/react";
+import { BuildStatus, type BuildStatusStage } from "@tensquads/ui/react";
 
-<BuildStatus
-	heading="Build status"
-	stages={[
-		{ id: "idea", label: "Business brief", state: "done", agent: "petra", detail: "Specialty café · Midtown" },
-		{ id: "market", label: "Market", state: "running", agent: "machu" },
-		{ id: "website", label: "Website", state: "queued", agent: "angkor", detail: "Angkor builds your site" },
-	]}
-	title="Machu is searching the web"
-	status="Search 2 of 4 · Reviews"
-	progress={0.4}
->
-	{/* one work scene */}
-</BuildStatus>;
+const stages: BuildStatusStage[] = [
+	{ id: "idea", label: "Business brief", state: "done", agent: "petra", detail: "Specialty café · Midtown" },
+	{ id: "market", label: "Market", state: "running", agent: "machu" },
+	{ id: "website", label: "Website", state: "queued", agent: "angkor", detail: "Angkor builds your site" },
+];
+
+export function CafeBuild() {
+	return (
+		<BuildStatus
+			heading="Build status"
+			stages={stages}
+			title="Machu is searching the web"
+			status="Search 2 of 4 · Reviews"
+			progress={0.4}
+			footer={<p>6 places found</p>}
+		>
+			<p>Reading reviews of nearby cafés.</p>
+		</BuildStatus>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `heading` | `string` | Yes | — | Panel heading and default accessible name. |
+| `stages` | `readonly BuildStatusStage[]` | Yes | — | Ordered stages. At most one is `running`. |
+| `title` | `string` | Yes | — | What the working squadmate does now. |
+| `status` | `string` | No | — | Status line under the title. |
+| `progress` | `number` | No | — | Progress of the running stage from 0 to 1. `1` means the work is finished. Omit it for an indeterminate bar. |
+| `children` | `ReactNode` | No | — | Work scene under the bar, such as `SearchActivity` or `SiteBuildMap`. |
+| `footer` | `ReactNode` | No | — | Row under the scene, such as finding chips. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Default labels, digits and squadmate names. |
+| `labels` | `Partial<BuildStatusLabels>` | No | — | Overrides default copy. |
+
+Other `<section>` props go to the root.
+
+### BuildStatusStage
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique ID that stays the same across updates. |
+| `label` | `string` | Yes | Stage name. |
+| `state` | `"queued" \| "running" \| "done"` | Yes | Stage state. |
+| `agent` | `AgentSlug` | No | Squadmate of the stage. |
+| `detail` | `string` | No | One line for the Done or Next row. |
+
+### BuildStatusLabels
+
+In `labels`, each field is optional.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `step` | `string` | Yes | Step text. `{n}` is the place of the running stage and `{m}` the number of stages. |
+| `now` | `string` | Yes | Label of the Now card. |
+| `done` | `string` | Yes | Label of the Done list. |
+| `next` | `string` | Yes | Label of the Next list. |
+| `stageDone` | `string` | Yes | Announcement for a done stage. `{label}` is the stage label. |
+| `stageRunning` | `string` | Yes | Announcement for the new running stage. `{label}` is the stage label. |
 
 ## States
 

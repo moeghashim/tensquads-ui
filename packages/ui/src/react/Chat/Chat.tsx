@@ -241,7 +241,7 @@ export function ChatStep({
 					{status && <span className={`ts-chat__status ts-chat__status--${statusVariant}`}>{status}</span>}
 					{onRetry && (
 						<Button type="button" variant="ghost" size="sm" onClick={onRetry}>
-							{retryLabel ?? "Retry"}
+							{retryLabel ?? (locale === "ar" ? "إعادة المحاولة" : "Retry")}
 						</Button>
 					)}
 				</div>

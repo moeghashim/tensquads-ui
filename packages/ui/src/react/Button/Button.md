@@ -12,6 +12,36 @@ Use `Button(label, variant?, size?, pill?, disabled?, action?)`. The OpenUI defi
 
 Motion recipes: Press (`--ts-duration-press`, `--ts-ease-pop`) and Icon swap (`--ts-duration-enter`, `--ts-ease-pop`) while pending. By default, pending buttons swap to a loading indicator while keeping their width. Function children or a function `render` prop own their pending presentation. Children with `data-show="pending"` replace the default indicator; pair them with `data-show="idle"` for idle content. Reduced motion removes press scale and swaps the default indicator with a fade and a pulse. Motion recipes adapt ideas from UI Stacks.
 
+```tsx
+import { Button } from "@tensquads/ui/react";
+
+export function OrderActions() {
+	return (
+		<>
+			<Button onClick={() => console.log("save")}>Save order</Button>
+			<Button variant="soft" size="sm">
+				Print label
+			</Button>
+			<Button variant="ghost" iconOnly aria-label="Close panel">
+				<span aria-hidden="true">×</span>
+			</Button>
+		</>
+	);
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `variant` | `"solid" \| "soft" \| "outline" \| "ghost" \| "danger"` | No | `"solid"` | Visual style. |
+| `size` | `"sm" \| "md" \| "lg"` | No | `"md"` | Control height. |
+| `pill` | `boolean` | No | `false` | Fully rounded corners. |
+| `iconOnly` | `boolean` | No | `false` | Icon-only size. It requires `aria-label`, or the button throws. |
+| `disabled` | `boolean` | No | `false` | Disables the button. |
+
+The button also takes the UI SDK Button props (`render`, `onClick`, `focusableWhenDisabled`, `pendingAnnouncement`) and native `<button>` props.
+
 ## Submit once
 
 Open `/components/Button?example=submit-once`. Press Submit twice before the first request finishes. The count increases from zero to one. Reset restores zero, even during a request.
