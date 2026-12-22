@@ -5,6 +5,7 @@ export type OwnerHomeStat = {
 	label: string;
 	value: number;
 	format: "money" | "number" | "percent";
+	unit?: string;
 	change: number;
 	foot: string;
 };

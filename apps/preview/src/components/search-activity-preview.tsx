@@ -40,8 +40,8 @@ const COPY: Record<Locale, Copy> = {
 		findings: ["٩ مقاهٍ", "٦٥٧ تقييمًا", "١٤ صنفًا", "٤ قنوات"],
 		start: "بدء البحث",
 		searching: (query) => `البحث عن «${query}»`,
-		reading: (label) => `قيد القراءة · ${label}`,
-		found: (label) => `تم العثور · ${label}`,
+		reading: (label) => `قيد القراءة، ${label}`,
+		found: (label) => `تم العثور، ${label}`,
 		ready: "تقرير السوق جاهز",
 	},
 };

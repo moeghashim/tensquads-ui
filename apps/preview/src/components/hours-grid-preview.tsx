@@ -42,7 +42,7 @@ export function HoursGridPreview({ locale, stream }: { locale: Locale; stream: s
 				title={ar ? "ساعات عمل المنافسين" : "When they are open"}
 				subtitle={
 					ar
-						? "التغطية بالساعة من ١١:٠٠ حتى ٠٣:٠٠ · الفجوة المظللة بلا منافسين"
+						? "التغطية بالساعة من ١١:٠٠ حتى ٠٣:٠٠، الفجوة المظللة بلا منافسين"
 						: "Hourly coverage from 11:00 to 03:00 · highlighted window has zero local competitors"
 				}
 			>

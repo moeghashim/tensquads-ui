@@ -297,7 +297,12 @@ export function ApprovalCard({
 					<div className="ts-approval-card__meta">
 						{agent.success && (
 							<span className="ts-approval-card__agent">
-								<Squadmate agent={agent.data} state={locked ? "done" : "waiting"} size={20} locale={locale} />
+								<Squadmate
+									agent={agent.data}
+									state={selected === "approve" ? "done" : locked ? "idle" : "waiting"}
+									size={20}
+									locale={locale}
+								/>
 								{squadmateCharacterName(agent.data, locale)}
 							</span>
 						)}

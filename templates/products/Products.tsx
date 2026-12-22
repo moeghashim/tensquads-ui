@@ -1084,7 +1084,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 					if (r.stock < 5) {
 						return (
 							<span className="ts-rt-num ts-rt-tag-text" data-tone="warning">
-								{`${formatted} · ${t.lowStock}`}
+								{`${formatted}${locale === "ar" ? "، " : " · "}${t.lowStock}`}
 							</span>
 						);
 					}

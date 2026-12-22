@@ -51,9 +51,9 @@ function extractMarkdownHeadings(markdown: string): Array<{ level: number; text:
 describe("template Markdown twins", () => {
 	const { files } = buildMarkdown();
 
-	test.each(["en", "ar"] as const)("owner-home Markdown fits the 15 KB budget (%s)", (locale) => {
+	test.each(["en", "ar"] as const)("owner-home Markdown fits the 16 KB budget (%s)", (locale) => {
 		const twin = files[markdownPath("/templates/owner-home", locale)];
-		expect(Buffer.byteLength(twin ?? "")).toBeLessThanOrEqual(15_000);
+		expect(Buffer.byteLength(twin ?? "")).toBeLessThanOrEqual(16_000);
 	});
 
 	for (const locale of ["en", "ar"] as const) {

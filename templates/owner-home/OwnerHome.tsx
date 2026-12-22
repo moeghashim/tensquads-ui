@@ -72,7 +72,6 @@ function Home({
 	shown: Locale;
 	changeLocale: () => void;
 }) {
-	// Tasks initialize the local queue.
 	const [tasks, setTasks] = useState<TaskQueueItem[]>(copy.tasks);
 	const [decision, setDecision] = useState<"approve" | "reject">();
 	const [asking, setAsking] = useState(false);
@@ -153,6 +152,7 @@ function Home({
 						key={stat.label}
 						label={stat.label}
 						value={format[stat.format](stat.value)}
+						unit={stat.unit}
 						delta={{
 							text: change.format(stat.change),
 							tone: stat.change < 0 ? "negative" : stat.change > 0 ? "positive" : "neutral",
