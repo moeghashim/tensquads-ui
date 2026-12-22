@@ -8,6 +8,10 @@
 	margin-block-end: var(--ts-space-2);
 }
 
+.template-dashboard .ts-stat-tile__footer {
+	flex-wrap: wrap;
+}
+
 .template-dashboard__grid {
 	display: grid;
 	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

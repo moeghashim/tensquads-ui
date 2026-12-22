@@ -38,7 +38,7 @@ export function agentPrompt(target: AgentPromptTarget, locale: Locale, install =
 			? "الهدف: إنشاء تطبيق React جديد يعرض شاشة واحدة جاهزة من @tensquads/ui."
 			: "Goal: make a new React app that shows one working screen from @tensquads/ui.";
 		run = ar ? "نفّذ هذه الأوامر:" : "Run these commands:";
-		commands = [createExample, install, addCommand("dashboard")];
+		commands = [createExample, install, addCommand("owner-home")];
 		next = ar
 			? `بعدها نفّذ ما يطبعه الأمر الأخير. ضع أسطر الأنماط في src/main.tsx مكان السطر الذي يستورد index.css، وضع الصفحة في src/App.tsx. ${data} لا تستخدم هيكل التطبيق إلا إذا كان للتطبيق أكثر من صفحة: ${addCommand("app-shell")}.`
 			: `Then do what the last command prints. Put the style lines in src/main.tsx in place of the index.css import, and the page in src/App.tsx. ${data} Use the app shell only if my app has more than one page: ${addCommand("app-shell")}.`;

@@ -6,6 +6,7 @@ import { filterRoutes, isRoutePrefixSelected, isRouteSelected } from "./helpers/
 import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 const templates = [
+	["owner-home", "OwnerHome.tsx", "Dune Loaf Bakery", "مخبز رغيف الكثبان"],
 	["app-shell", "AppShell.tsx", "Workspace overview", "نظرة عامة على مساحة العمل"],
 	["dashboard", "Dashboard.tsx", "Store overview", "نظرة عامة على المتجر"],
 	["list", "List.tsx", "Accounts", "الحسابات"],
@@ -18,6 +19,24 @@ const templates = [
 ] as const;
 
 const templateDocs = {
+	"owner-home": {
+		en: "Owner home",
+		ar: "الصفحة الرئيسية للمالك",
+		components: [
+			"PageHeader",
+			"Squadmate",
+			"Badge",
+			"Button",
+			"ThemeToggle",
+			"Dialog",
+			"Input",
+			"StatTile",
+			"Card",
+			"ApprovalCard",
+			"BarChart",
+			"TaskQueue",
+		],
+	},
 	"app-shell": {
 		en: "App shell",
 		ar: "هيكل التطبيق",
@@ -138,6 +157,78 @@ const templateDocs = {
 	},
 } as const;
 
+test("owner home controls work", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/owner-home"), "Route /templates/owner-home not in E2E_ROUTES");
+	await page.goto("/templates/owner-home?locale=en&theme=light");
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+
+	await preview.getByRole("button", { name: "Pause: Pack the morning orders" }).click();
+	await preview.getByRole("button", { name: "Resume: Pack the morning orders" }).click();
+	await expect(preview.getByRole("button", { name: "Pause: Pack the morning orders" })).toBeVisible();
+
+	await preview.getByRole("button", { name: "Approve" }).click();
+	await expect(preview.getByText("Petra: approved. Giza sends the flour order.")).toBeVisible();
+	await expect(preview.getByText("Send the flour order", { exact: true })).toBeVisible();
+
+	await preview.getByRole("button", { name: "Ask Petra" }).click();
+	await preview.getByRole("textbox", { name: "Your request" }).fill("Plan a cake");
+	await preview.getByRole("button", { name: "Send to Petra" }).click();
+	await expect(preview.getByRole("dialog")).toBeHidden();
+	await expect(preview.getByText("Plan a cake", { exact: true })).toBeVisible();
+
+	await preview.getByRole("button", { name: "Switch to dark theme" }).click();
+	await expect(preview.locator("html")).toHaveAttribute("data-theme", "dark");
+
+	await preview.getByRole("button", { name: "العربية" }).click();
+	await expect(preview.locator("html")).toHaveAttribute("dir", "rtl");
+	await expect(preview.getByText("إرسال طلب الدقيق", { exact: true })).toBeVisible();
+	// The request keeps the owner's words. The line about Petra changes.
+	await expect(preview.getByText("Plan a cake", { exact: true })).toBeVisible();
+	await expect(preview.getByText("بترا، قائدة الفريق")).toBeVisible();
+});
+
+test("owner home respects an explicit preview direction across language changes", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/owner-home"), "Route /templates/owner-home not in E2E_ROUTES");
+	await openPreview(page, { locale: "en", direction: "rtl", theme: "light" }, "/templates/owner-home");
+	const preview = page.frameLocator(".stage-frame");
+	const root = preview.locator("html");
+	await expect(root).toHaveAttribute("data-hydrated", "true");
+	await expect(root).toHaveAttribute("dir", "rtl");
+	await preview.getByRole("button", { name: "العربية" }).click();
+	await expect(root).toHaveAttribute("lang", "ar");
+	await preview.getByRole("button", { name: "English" }).click();
+	await expect(root).toHaveAttribute("lang", "en");
+	await expect(root).toHaveAttribute("dir", "rtl");
+});
+
+test("owner home declines the decision", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/owner-home"), "Route /templates/owner-home not in E2E_ROUTES");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/owner-home");
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await preview.getByRole("button", { name: "Decline" }).click();
+	await expect(preview.getByText("Petra: declined. Nothing is ordered.")).toBeVisible();
+	await expect(preview.getByRole("button", { name: "Approve" })).toBeDisabled();
+});
+
+test("dashboard revenue tile shows its footnote whole at each width", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/dashboard"), "Route /templates/dashboard not in E2E_ROUTES");
+	for (const [locale, comparison] of [
+		["en", "vs last week"],
+		["ar", "مقارنة بالأسبوع الماضي"],
+	] as const) {
+		for (const width of [1440, 768, 390]) {
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto(`/templates/dashboard?locale=${locale}&theme=light&frame=true`);
+			const foot = page.locator(".ts-stat-tile").first().locator(".ts-stat-tile__foot");
+			await expect(foot).toHaveText(comparison);
+			await page.evaluate(() => document.fonts.ready);
+			await expect.poll(() => foot.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+		}
+	}
+});
+
 test("dashboard copy instructions support keyboard scrolling", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/dashboard"), "Route /templates/dashboard not in E2E_ROUTES");
 	await page.setViewportSize({ width: 320, height: 844 });
@@ -173,7 +264,7 @@ test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 	await expect(featured).toHaveAttribute("href", /^\/templates\/team-board(?:\?|$)/);
 
 	const cards = main.locator(".tpl-grid .tpl-card");
-	await expect(cards).toHaveCount(8);
+	await expect(cards).toHaveCount(9);
 	await expect
 		.poll(() =>
 			cards.evaluateAll((items) => items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort()),
@@ -185,6 +276,7 @@ test("templates index renders featured card and 3x2 grid", async ({ page }) => {
 			"/templates/list",
 			"/templates/list-detail",
 			"/templates/onboarding",
+			"/templates/owner-home",
 			"/templates/products",
 			"/templates/settings",
 		]);
@@ -221,10 +313,10 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	const sidebar = page.locator(".sl-sidebar");
 	const allLink = sidebar.getByRole("link", { name: /^All templates/ });
 	await expect(allLink).toHaveAttribute("aria-current", "page");
-	await expect(allLink).toContainText("9");
+	await expect(allLink).toContainText("10");
 
 	for (const [groupId, label, members] of [
-		["workspace", "Workspace", ["app-shell", "settings"]],
+		["workspace", "Workspace", ["app-shell", "owner-home", "settings"]],
 		["data", "Data", ["dashboard", "list", "list-detail", "products"]],
 		["conversation", "Conversation", ["team-board", "chat", "onboarding"]],
 	] as const) {
@@ -254,7 +346,7 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	await expect(allLink).toHaveAttribute("aria-current", "page");
 	expect(new URL(page.url()).searchParams.has("group")).toBe(false);
 	await expect(page.locator(".tpl-featured")).toBeVisible();
-	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(8);
+	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(9);
 });
 
 for (const [name, file, english] of templates) {
@@ -599,7 +691,7 @@ test("templates are discoverable from the site navigation and the agent index", 
 	const index = page.getByRole("main");
 	await expect(index.getByRole("heading", { name: "Templates" })).toBeVisible();
 	await expect(index.locator(".tpl-featured")).toBeVisible();
-	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(8);
+	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(9);
 	await index.getByRole("link", { name: /Dashboard/ }).click();
 	await expect(page.locator(".doc-head h1")).toHaveText("Dashboard");
 	await expect(

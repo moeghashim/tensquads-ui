@@ -158,6 +158,7 @@ const components = {
 } satisfies Record<ComponentName, Phrases>;
 
 const templates = {
+	"owner-home": phrases("decide as an owner", "see today at a glance", "اتخاذ قرار المالك", "نظرة على يومك"),
 	"team-board": phrases("follow a team thread", "track live work", "متابعة نقاش الفريق", "تتبع العمل المباشر"),
 	"app-shell": phrases("build app navigation", "set up a workspace", "بناء تنقل التطبيق", "إعداد مساحة عمل"),
 	dashboard: phrases("review store performance", "monitor sales", "مراجعة أداء المتجر", "مراقبة المبيعات"),
