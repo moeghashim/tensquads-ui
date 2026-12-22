@@ -4,7 +4,7 @@ Show store metrics, a revenue trend, work by squad and recent activity.
 
 ## What it shows
 
-An overview dashboard with six headline `StatTile` metrics, a 14-day `BarChart` revenue trend, a ranked `Bars` breakdown of tasks completed by squad and a recent-activity `DataTable` with an `EmptyState` fallback. Follows [Overview](../../design/screens/Main.dc.html) and the [dashboard layout](../../DESIGN.md#41-dashboard).
+An overview dashboard with six headline `StatTile` metrics, a daily revenue chart, a ranked `Bars` breakdown of tasks completed by squad and a recent-activity `DataTable` with an `EmptyState` fallback. Follows [Overview](../../design/screens/Main.dc.html) and the [dashboard layout](../../DESIGN.md#41-dashboard).
 
 ## Files
 
@@ -59,7 +59,7 @@ Sample data lives in `templates/dashboard/Dashboard.tsx`. `DashboardProps` accep
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
 - `copy`: localized headings, labels and default task titles.
 - `numbers`: `DashboardNumbers`, the headline figures (`revenue`, `revenueChange`, `orders`, `averageOrder`, `margin`, `tasksDone`, `hoursSaved`). Money is in US dollars; changes and margin are fractions.
-- `points`: `DashboardPoint[]` (`{ date, value }`, oldest first). The chart highlights the second half and the revenue sparkline uses the last seven points.
+- `points`: `DashboardPoint[]` with one entry per day, oldest first. Use an ISO date (`YYYY-MM-DD`) for `date` and US dollars for `value`. The sample spans 14 days. For custom points, the heading and accessible label default to “Revenue” in the selected language. Set `copy.trend` to name the period. The chart highlights the second half and the revenue sparkline uses the last seven points.
 - `tasks`: `Task[]` in newest-first order (`{ id, title, squad }`). Pass an empty array `[]` to display the `EmptyState`.
 
 Every task renders with the completed status label ("Done" in English). To show other statuses, change the copied `Dashboard.tsx`.
@@ -68,9 +68,9 @@ Every task renders with the completed status label ("Done" in English). To show 
 
 - `PageHeader` — overview title, subtitle and sample-data badge.
 - `Badge` — marks sample figures in the header.
-- `StatTile` — six headline metrics with comparison deltas and trend sparklines.
+- `StatTile` — six headline metrics. Revenue includes a comparison and a sparkline.
 - `Card` — raised containers for the revenue chart, squad breakdown and recent activity table.
-- `BarChart` — 14-day daily revenue trend.
+- `BarChart` — daily revenue trend.
 - `Bars` — ranked horizontal bars of tasks completed by squad.
 - `DataTable` — recent squad activity with status cells.
 - `EmptyState` — quiet placeholder when `tasks` is empty.
