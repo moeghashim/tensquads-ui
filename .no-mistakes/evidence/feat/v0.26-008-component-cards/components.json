@@ -1,0 +1,620 @@
+[
+  {
+    "link": "/components/Button",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Chip",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/CodeBlock",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/CopyButton",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/CopyField",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/InlineEdit",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Menu",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/SegmentedControl",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/SplitButton",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Tooltip",
+    "changed": false,
+    "animations": [
+      "catalog-rise"
+    ]
+  },
+  {
+    "link": "/components/Autocomplete",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Checkbox",
+    "changed": false,
+    "animations": [
+      "background-color",
+      "border-bottom-color",
+      "border-left-color",
+      "border-right-color",
+      "border-top-color",
+      "opacity",
+      "ts-motion-draw"
+    ]
+  },
+  {
+    "link": "/components/Combobox",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/CurrencyInput",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/DateRangePicker",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Field",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/FileInput",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Form",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Input",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/NumberInput",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/OtpInput",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/PasswordInput",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/PhoneInput",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Radio",
+    "changed": false,
+    "animations": [
+      "border-bottom-color",
+      "border-left-color",
+      "border-right-color",
+      "border-top-color",
+      "opacity",
+      "scale"
+    ]
+  },
+  {
+    "link": "/components/Rating",
+    "changed": false,
+    "animations": [
+      "color"
+    ]
+  },
+  {
+    "link": "/components/Select",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Slider",
+    "changed": true,
+    "animations": [
+      "width"
+    ]
+  },
+  {
+    "link": "/components/Switch",
+    "changed": false,
+    "animations": [
+      "translate"
+    ]
+  },
+  {
+    "link": "/components/Textarea",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/TimeInput",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/TokenInput",
+    "changed": false,
+    "animations": [
+      "ts-token-enter"
+    ]
+  },
+  {
+    "link": "/components/AlertBanner",
+    "changed": false,
+    "animations": [
+      "ts-alert-banner-enter"
+    ]
+  },
+  {
+    "link": "/components/AlertDialog",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Badge",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Dialog",
+    "changed": false,
+    "animations": [
+      "catalog-rise"
+    ]
+  },
+  {
+    "link": "/components/Drawer",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/EmptyState",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/HoverCard",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Kbd",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Meter",
+    "changed": false,
+    "animations": [
+      "catalog-wipe"
+    ]
+  },
+  {
+    "link": "/components/Popover",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Progress",
+    "changed": true,
+    "animations": [
+      "width"
+    ]
+  },
+  {
+    "link": "/components/Skeleton",
+    "changed": false,
+    "animations": [
+      "ts-skeleton-pulse"
+    ]
+  },
+  {
+    "link": "/components/Toast",
+    "changed": false,
+    "animations": [
+      "catalog-rise"
+    ]
+  },
+  {
+    "link": "/components/StatTile",
+    "changed": true,
+    "animations": [
+      "translate"
+    ]
+  },
+  {
+    "link": "/components/RollingNumber",
+    "changed": true,
+    "animations": [
+      "translate"
+    ]
+  },
+  {
+    "link": "/components/StatusIcon",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/BarChart",
+    "changed": false,
+    "animations": [
+      "catalog-grow-block"
+    ]
+  },
+  {
+    "link": "/components/Bars",
+    "changed": false,
+    "animations": [
+      "catalog-wipe"
+    ]
+  },
+  {
+    "link": "/components/Distribution",
+    "changed": false,
+    "animations": [
+      "catalog-wipe"
+    ]
+  },
+  {
+    "link": "/components/ScatterPlot",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/CompetitorMap",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/DataTable",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/HoursGrid",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/InsightCard",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/RecordTable",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Card",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Timeline",
+    "changed": false,
+    "animations": [
+      "ts-timeline-enter"
+    ]
+  },
+  {
+    "link": "/components/VideoPlayer",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/ActivityFeed",
+    "changed": false,
+    "animations": [
+      "ts-sm-running",
+      "ts-activity-feed-busy",
+      "ts-activity-feed-ring"
+    ]
+  },
+  {
+    "link": "/components/AgentRun",
+    "changed": false,
+    "animations": [
+      "ts-agent-run-badge-pop",
+      "ts-agent-run-check",
+      "ts-motion-draw"
+    ]
+  },
+  {
+    "link": "/components/ApprovalCard",
+    "changed": false,
+    "animations": [
+      "catalog-press"
+    ]
+  },
+  {
+    "link": "/components/Avatar",
+    "changed": false,
+    "animations": [
+      "ts-avatar-presence-pop"
+    ]
+  },
+  {
+    "link": "/components/AvatarStack",
+    "changed": false,
+    "animations": [
+      "ts-avatar-presence-pop"
+    ]
+  },
+  {
+    "link": "/components/BranchSwitcher",
+    "changed": true,
+    "animations": [
+      "color"
+    ]
+  },
+  {
+    "link": "/components/BuildStatus",
+    "changed": false,
+    "animations": [
+      "ts-sm-running",
+      "ts-build-status-sheen"
+    ]
+  },
+  {
+    "link": "/components/BulkGeneration",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Chat",
+    "changed": false,
+    "animations": [
+      "catalog-rise"
+    ]
+  },
+  {
+    "link": "/components/ChatLauncher",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/ChatReply",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Citation",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Feedback",
+    "changed": false,
+    "animations": [
+      "background-color",
+      "color",
+      "opacity",
+      "scale"
+    ]
+  },
+  {
+    "link": "/components/GoalCard",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/GenerationQueue",
+    "changed": false,
+    "animations": [
+      "ts-generation-enter",
+      "ts-motion-spin"
+    ]
+  },
+  {
+    "link": "/components/OwnerMessageView",
+    "changed": false,
+    "animations": [
+      "ts-chat-shimmer"
+    ]
+  },
+  {
+    "link": "/components/RunWaterfall",
+    "changed": false,
+    "animations": [
+      "ts-wf-pulse",
+      "ts-wf-finish",
+      "ts-wf-grow"
+    ]
+  },
+  {
+    "link": "/components/SearchActivity",
+    "changed": false,
+    "animations": [
+      "ts-search-activity-packet",
+      "ts-search-activity-beat",
+      "ts-search-activity-pulse",
+      "ts-search-activity-live"
+    ]
+  },
+  {
+    "link": "/components/SiteBuildMap",
+    "changed": false,
+    "animations": [
+      "ts-sbm-drop",
+      "ts-sbm-resolve",
+      "ts-sbm-light",
+      "ts-sbm-pulse",
+      "ts-sbm-dot"
+    ]
+  },
+  {
+    "link": "/components/Squadmate",
+    "changed": false,
+    "animations": [
+      "ts-sm-running",
+      "ts-sm-impulse"
+    ]
+  },
+  {
+    "link": "/components/StageTrack",
+    "changed": false,
+    "animations": [
+      "ts-stage-track-owner-enter",
+      "ts-sm-running",
+      "ts-sm-impulse"
+    ]
+  },
+  {
+    "link": "/components/StarterCards",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Suggestions",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/LiveRuns",
+    "changed": false,
+    "animations": [
+      "ts-motion-spin"
+    ]
+  },
+  {
+    "link": "/components/TaskQueue",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/WebsiteBuildFrame",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Accordion",
+    "changed": true,
+    "animations": []
+  },
+  {
+    "link": "/components/Breadcrumbs",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/CommandPalette",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/PageHeader",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Pagination",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Sidebar",
+    "changed": false,
+    "animations": [
+      "color",
+      null
+    ]
+  },
+  {
+    "link": "/components/Tabs",
+    "changed": true,
+    "animations": []
+  },
+  {
+    "link": "/components/ThemeToggle",
+    "changed": false,
+    "animations": [
+      "opacity",
+      "scale"
+    ]
+  },
+  {
+    "link": "/components/Toolbar",
+    "changed": false,
+    "animations": [
+      "background-color",
+      "color"
+    ]
+  },
+  {
+    "link": "/components/Tree",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Node",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Canvas",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Palette",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/Inspector",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/MiniMap",
+    "changed": false,
+    "animations": []
+  },
+  {
+    "link": "/components/WorkflowCard",
+    "changed": false,
+    "animations": []
+  }
+]

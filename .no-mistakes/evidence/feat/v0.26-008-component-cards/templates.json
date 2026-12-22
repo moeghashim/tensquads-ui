@@ -1,0 +1,67 @@
+[
+  {
+    "link": "/templates/team-board",
+    "changed": false,
+    "animations": [
+      "catalog-wipe"
+    ]
+  },
+  {
+    "link": "/templates/app-shell",
+    "changed": false,
+    "animations": [
+      "mini-rise"
+    ]
+  },
+  {
+    "link": "/templates/dashboard",
+    "changed": false,
+    "animations": [
+      "catalog-grow-block",
+      "catalog-wipe"
+    ]
+  },
+  {
+    "link": "/templates/list",
+    "changed": false,
+    "animations": [
+      "mini-rise"
+    ]
+  },
+  {
+    "link": "/templates/list-detail",
+    "changed": false,
+    "animations": [
+      "mini-rise"
+    ]
+  },
+  {
+    "link": "/templates/products",
+    "changed": false,
+    "animations": [
+      "mini-rise"
+    ]
+  },
+  {
+    "link": "/templates/settings",
+    "changed": false,
+    "animations": [
+      "left"
+    ]
+  },
+  {
+    "link": "/templates/chat",
+    "changed": false,
+    "animations": [
+      "mini-rise"
+    ]
+  },
+  {
+    "link": "/templates/onboarding",
+    "changed": false,
+    "animations": [
+      "catalog-wipe",
+      "mini-rise"
+    ]
+  }
+]
