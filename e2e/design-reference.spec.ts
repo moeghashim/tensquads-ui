@@ -1,6 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { pageDesigns, productScreens } from "../apps/preview/src/reference";
+import { axeBuilder } from "./helpers/axe";
 import { expectNoHorizontalScroll, openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
@@ -116,7 +116,7 @@ for (const [path, asset, innerText, name] of [
 		await expectNoHorizontalScroll(page);
 		await expect.poll(async () => (await frame.boundingBox())?.width).toBeLessThan(390);
 		// The design snapshots are preserved as supplied. Audit the documentation site and its viewer.
-		expect((await new AxeBuilder({ page }).exclude("iframe").analyze()).violations).toEqual([]);
+		expect((await axeBuilder(page).exclude("iframe").analyze()).violations).toEqual([]);
 	});
 }
 

@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { axeBuilder } from "./helpers/axe";
 import { expectNoHorizontalScroll, openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
@@ -15,7 +15,7 @@ test("CommandPalette opens, filters, selects and passes axe", async ({ page }) =
 	});
 	const paletteTop = await dialog.evaluate((element) => element.getBoundingClientRect().top);
 	expect(paletteTop).toBeLessThan(120);
-	const audit = await new AxeBuilder({ page }).include('[data-slot="dialog-content"]').analyze();
+	const audit = await axeBuilder(page).include('[data-slot="dialog-content"]').analyze();
 	expect(audit.violations).toEqual([]);
 	await expectNoHorizontalScroll(page);
 	await expect(dialog).toBeVisible();

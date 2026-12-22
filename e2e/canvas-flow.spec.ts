@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { axeBuilder } from "./helpers/axe";
 import { expectAccessible, expectNoHorizontalScroll, openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
@@ -79,7 +79,7 @@ for (const theme of ["light", "dark"] as const) {
 		await expect(selected).toHaveAttribute("data-path", "true");
 		await expect(dimmed).toHaveAttribute("data-dim", "true");
 
-		const results = await new AxeBuilder({ page })
+		const results = await axeBuilder(page)
 			.include('[data-slot="workflow-canvas"]')
 			.withRules(["color-contrast"])
 			.analyze();
