@@ -6,31 +6,56 @@ Import `OtpInput`, `OtpInputGroup`, `OtpInputSeparator`, `OtpInputSlot`, and `cr
 
 ```tsx
 import {
-  Field,
-  FieldLabel,
-  OtpInput,
-  OtpInputGroup,
-  OtpInputSeparator,
-  OtpInputSlot,
+	Field,
+	FieldLabel,
+	OtpInput,
+	OtpInputGroup,
+	OtpInputSeparator,
+	OtpInputSlot,
 } from "@tensquads/ui/react";
 
-<Field name="code">
-  <FieldLabel>Verification code</FieldLabel>
-  <OtpInput maxLength={6}>
-    <OtpInputGroup>
-      <OtpInputSlot index={0} />
-      <OtpInputSlot index={1} />
-      <OtpInputSlot index={2} />
-    </OtpInputGroup>
-    <OtpInputSeparator />
-    <OtpInputGroup>
-      <OtpInputSlot index={3} />
-      <OtpInputSlot index={4} />
-      <OtpInputSlot index={5} />
-    </OtpInputGroup>
-  </OtpInput>
-</Field>;
+export function VerificationCode() {
+	return (
+		<Field name="code">
+			<FieldLabel>Verification code</FieldLabel>
+			<OtpInput maxLength={6}>
+				<OtpInputGroup>
+					<OtpInputSlot index={0} />
+					<OtpInputSlot index={1} />
+					<OtpInputSlot index={2} />
+				</OtpInputGroup>
+				<OtpInputSeparator />
+				<OtpInputGroup>
+					<OtpInputSlot index={3} />
+					<OtpInputSlot index={4} />
+					<OtpInputSlot index={5} />
+				</OtpInputGroup>
+			</OtpInput>
+		</Field>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `maxLength` | `number` | Yes | — | Number of characters, one slot each. |
+| `value` | `string` | No | — | Controlled code. |
+| `defaultValue` | `string` | No | — | Initial code when uncontrolled. |
+| `onValueChange` | `(value: string, details: ChangeDetails<OTPInputValueChangeReason>) => void` | No | — | Called when the code changes. |
+| `onValueCommit` | `(value: string, details: ChangeDetails<OTPInputValueCommitReason>) => void` | No | — | Called when every slot is filled. |
+| `disabled` | `boolean` | No | `false` | Disables the input. |
+
+The other UI SDK root props and native HTML props are also forwarded. `dir` is `"ltr"` by default.
+
+### OtpInputSlot
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `index` | `number` | Yes | — | Position of the slot, from 0. |
+
+`OtpInputGroup` forwards its UI SDK part props. `OtpInputSeparator` shows `–` without `children`. `OTPInput*` are the same parts under the UI SDK casing.
 
 ## Motion
 
