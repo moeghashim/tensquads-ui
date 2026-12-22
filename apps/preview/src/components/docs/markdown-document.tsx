@@ -220,7 +220,16 @@ function ProseBlocks({
 				}
 				if (block.type === "table") {
 					return (
-						<div key={key} className="doc-table-wrap">
+						// A narrow screen scrolls the table, so the keyboard must reach the wrapper.
+						// biome-ignore lint/a11y/useSemanticElements: a fieldset is for form controls, and this is a table.
+						<div
+							key={key}
+							className="doc-table-wrap"
+							role="group"
+							aria-label={block.headers.join(", ")}
+							// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be reachable by keyboard.
+							tabIndex={0}
+						>
 							<table className="foundation-table">
 								<thead>
 									<tr>
@@ -302,7 +311,14 @@ export function MarkdownDocument({
 	const descriptionIndex = blocks.findIndex((block) => block.type === "paragraph");
 	const description = descriptionIndex >= 0 ? blocks[descriptionIndex] : undefined;
 	// The localized section already supplies the Props heading and its fragment.
-	const props = blocks.filter(
+	// So a subheading of "## Props" moves up one level, to sit directly under it.
+	let inProps = true;
+	const levelled = blocks.map((block) => {
+		if (block.type !== "heading") return block;
+		if (block.level === 2) inProps = block.id === "props";
+		return block.level > 2 && inProps ? { ...block, level: block.level - 1 } : block;
+	});
+	const props = levelled.filter(
 		(block, index) =>
 			index !== descriptionIndex &&
 			block.type !== "code" &&
