@@ -118,13 +118,19 @@ function forwardPresses(shell: HTMLElement, settle: () => void): () => void {
 
 const arrivals = new WeakMap<HTMLElement, symbol>();
 
-/** Plays the CSS arrival of the new view and removes its attributes at the end. */
-function arrive(shell: HTMLElement, motion: StageMotion | "fade", afterExit: boolean) {
+/**
+ * Sets the attributes of the CSS arrival. Call it after the change commits: before the commit, it
+ * makes the browser style the view that leaves. The returned function removes them when the arrival
+ * has played.
+ */
+function arrive(shell: HTMLElement, motion: StageMotion | "fade", afterExit: boolean): () => void {
 	const token = Symbol();
 	arrivals.set(shell, token);
-	shell.removeAttribute("data-ob-arrive");
 	// A second change restarts the arrival from its first frame.
-	void shell.offsetWidth;
+	if (shell.hasAttribute("data-ob-arrive")) {
+		shell.removeAttribute("data-ob-arrive");
+		void shell.offsetWidth;
+	}
 	shell.toggleAttribute("data-ob-after-exit", afterExit);
 	shell.setAttribute("data-ob-arrive", motion);
 	const clean = () => {
@@ -132,11 +138,13 @@ function arrive(shell: HTMLElement, motion: StageMotion | "fade", afterExit: boo
 		shell.removeAttribute("data-ob-arrive");
 		shell.removeAttribute("data-ob-after-exit");
 	};
-	const animations = (shell.querySelector(".ob-workspace")?.getAnimations?.({ subtree: true }) ?? []).filter(
-		(animation) => (animation as CSSAnimation).animationName?.startsWith("ob-arrive"),
-	);
-	if (!animations.length) clean();
-	else void Promise.allSettled(animations.map((animation) => animation.finished)).then(clean);
+	return () => {
+		const animations = (shell.querySelector(".ob-workspace")?.getAnimations?.({ subtree: true }) ?? []).filter(
+			(animation) => (animation as CSSAnimation).animationName?.startsWith("ob-arrive"),
+		);
+		if (!animations.length) clean();
+		else void Promise.allSettled(animations.map((animation) => animation.finished)).then(clean);
+	};
 }
 
 /** Applies a waiting change now. Call it before a handler reads state. */
@@ -168,7 +176,7 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 	const reduced = prefersReducedMotion() || Boolean(shell.closest("[data-ts-motion-reduced]"));
 	const applyNow = () => {
 		commit();
-		arrive(shell, reduced ? "fade" : motion, false);
+		arrive(shell, reduced ? "fade" : motion, false)();
 	};
 	if (reduced || typeof document.startViewTransition !== "function") {
 		applyNow();
@@ -178,13 +186,35 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 	const root = document.documentElement;
 	let unname = name(shell, NAMES[motion]);
 	let pending = true;
-	const apply = () => {
-		if (!pending) return;
+	// Set from the change until the arrival is under way.
+	let played: (() => void) | undefined;
+	const swap = () => {
+		if (!pending) return false;
 		pending = false;
 		commit();
-		unname();
-		unname = name(shell, NAMES[motion]);
-		arrive(shell, motion, true);
+		played = arrive(shell, motion, true);
+		return true;
+	};
+	const arrived = () => {
+		played?.();
+		played = undefined;
+	};
+	/*
+	 * The render and the naming are two tasks, so neither blocks input for long. The browser paints
+	 * nothing between them: it holds the old frame until this promise ends.
+	 */
+	const apply = () => {
+		if (!swap()) return;
+		return new Promise<void>((done) => {
+			setTimeout(() => {
+				if (runs.get(document) === run) {
+					unname();
+					unname = name(shell, NAMES[motion]);
+					arrived();
+				}
+				done();
+			});
+		});
 	};
 	let release = () => {};
 	const clean = () => {
@@ -192,13 +222,14 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 		runs.delete(document);
 		release();
 		unname();
+		arrived();
 		root.removeAttribute("data-ob-transition");
 		root.removeAttribute("data-ob-dir");
 	};
 	let transition: ViewTransition | undefined;
 	const run: Run = {
 		settle: () => {
-			apply();
+			swap();
 			transition?.skipTransition();
 			clean();
 		},

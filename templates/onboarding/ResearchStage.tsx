@@ -132,7 +132,8 @@ export function ResearchStage({
 					})}
 				</div>
 
-				<div className="ob-grid-2">
+				{/* The keys keep React from moving a live row into a row of the report. */}
+				<div key="live-row" className="ob-grid-2">
 					<ActivityFeed
 						data-ob-morph="feed"
 						heading={copy.liveFeedTitle}
@@ -158,7 +159,7 @@ export function ResearchStage({
 					</Card>
 				</div>
 
-				<div className="ob-grid-3">
+				<div key="live-gaps" className="ob-grid-3">
 					{[0, 1, 2].map((slot) => (
 						<Card key={slot} title={copy.gapsTitle}>
 							<div className="ob-live-skels">

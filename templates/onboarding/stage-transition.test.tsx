@@ -78,7 +78,7 @@ describe("transitionStage", () => {
 		expect(screen.getByText("one")).toBeInTheDocument();
 		expect(names(work)).toBe("ob-work");
 		expect(document.documentElement).toHaveAttribute("data-ob-transition", "forward");
-		act(() => runs[0]?.update());
+		await act(async () => runs[0]?.update());
 		expect(screen.getByText("two")).toBeInTheDocument();
 		await act(async () => runs[0]?.finish());
 		expect(names(work)).toBe("");
@@ -114,7 +114,7 @@ describe("transitionStage", () => {
 		expect(runs[0]?.skipTransition).toHaveBeenCalledOnce();
 		// The browser still calls the skipped update. It must not apply the old change again.
 		act(() => runs[0]?.update());
-		act(() => runs[1]?.update());
+		await act(async () => runs[1]?.update());
 		expect(screen.getByText("three")).toBeInTheDocument();
 		expect(document.documentElement).toHaveAttribute("data-ob-transition", "back");
 		await act(async () => runs[1]?.finish());

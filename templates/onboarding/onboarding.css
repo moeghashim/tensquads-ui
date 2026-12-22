@@ -994,6 +994,13 @@
 	margin-block-end: var(--ts-space-5);
 }
 
+/* The report's lower cards are far below the fold: they are styled and laid out when they near it. */
+.ob-research[data-research-phase="result"]
+	> :is(.ob-section-card, .ob-gaps-head ~ .ob-grid-3, .ob-grid-2 ~ .ob-grid-2) {
+	content-visibility: auto;
+	contain-intrinsic-block-size: auto 20rem;
+}
+
 .ob-section-card {
 	margin-block-end: var(--ts-space-4);
 }

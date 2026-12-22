@@ -45,7 +45,9 @@ function useStagePill(navRef: RefObject<HTMLElement | null>, stage: OnboardingSt
 			nav.style.setProperty("--ob-pill-block", `${current.offsetHeight}px`);
 			nav.setAttribute("data-pill", "");
 		};
-		place();
+		// Only the first place is measured at once. A later one waits for the observer, which runs
+		// after the layout of the new view, so a stage change does not force a second layout.
+		if (!nav.hasAttribute("data-pill") || typeof ResizeObserver !== "function") place();
 		if (typeof ResizeObserver !== "function") return;
 		const observer = new ResizeObserver(place);
 		observer.observe(nav);
