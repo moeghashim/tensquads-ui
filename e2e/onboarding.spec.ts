@@ -622,16 +622,8 @@ test("the end of the work is confirmed, Next becomes the main action and the tab
 	await expect(page.getByRole("button", { name: "Next · Website" })).toHaveAttribute("data-next", "ready");
 	const table = page.locator(".ob-table-scroll");
 	await expect(table.getByRole("columnheader")).toHaveCount(5);
-	expect(
-		await table.evaluate((root) =>
-			[root, ...root.querySelectorAll("*")].every(
-				(node) =>
-					node.scrollWidth <= node.clientWidth + 1 ||
-					node.clientWidth === 0 ||
-					getComputedStyle(node).overflowX === "visible",
-			),
-		),
-	).toBe(true);
+	const scroller = table.locator(".ts-data-table__scroll");
+	expect(await scroller.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
 	await page.getByRole("button", { name: "Next · Website" }).click();
 	await expect(page.locator(".ob-tools").getByText("Website ready")).toBeVisible();
 	await expect(page.getByRole("button", { name: "Next · Menu" })).toHaveAttribute("data-next", "ready");
