@@ -47,14 +47,30 @@ export function findRawColors(css) {
 	return violations;
 }
 
-// An attribute selector for `dir` also matches inside a block of the other direction.
+function hasDirectionAncestor(selector) {
+	const direction = /:dir\b/i;
+	const checksAncestor = (list) =>
+		list.split(",").some((branch) => {
+			const compounds = branch.trim().split(/[\s>+~]+/);
+			return compounds.slice(0, -1).some((part) => direction.test(part));
+		});
+
+	let list = selector.replace(/\[[^\]]*\]/g, "[]");
+	while (direction.test(list)) {
+		const group = /\(([^()]*)\)/.exec(list);
+		if (!group) return checksAncestor(list);
+		if (checksAncestor(group[1])) return true;
+		list = list.replace(group[0], direction.test(group[1]) ? ":dir" : "");
+	}
+	return false;
+}
+
 export function findDirectionSelectors(css) {
 	const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
 	const attribute = /\[\s*dir\s*(?:\]|[~|^$*]?=)/i;
-	const ancestor = /(?:^|[\s,>+~(]):dir\(\s*(?:rtl|ltr)\s*\)(?:\s*(?:,[^()]*)?\))*(?:[>+~]|\s+[^,)\s])/i;
 	return Array.from(source.matchAll(/(?:^|[{};])([^{};]+)(?=\{)/g), ([, selector]) =>
 		selector.trim().replace(/\s+/g, " "),
-	).filter((selector) => attribute.test(selector) || ancestor.test(selector));
+	).filter((selector) => attribute.test(selector) || hasDirectionAncestor(selector));
 }
 
 export async function checkDirectory(directory, find = findRawColors) {

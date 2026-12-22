@@ -39,6 +39,13 @@ describe("CSS direction selector check", () => {
 		".sample { [dir] &",
 		":dir(rtl) .sample",
 		":dir(ltr)>.sample",
+		"html:dir(rtl) .sample",
+		".parent:dir(ltr) .sample",
+		".parent:dir(rtl):hover > .sample::before",
+		".other, [data-slot]:dir(ltr)+.sample",
+		".parent:dir(rtl).active ~ .sample",
+		":where(.parent:dir(rtl), :is(.other, .third)) .sample",
+		":is(.parent:dir(ltr) .sample, .other)",
 		":is(:dir(rtl), .other) .sample",
 		":where(.other, :dir(ltr)) > .sample",
 		":is(:dir(rtl) .sample, .other)",
@@ -51,6 +58,8 @@ describe("CSS direction selector check", () => {
 			findDirectionSelectors(`
 				/* [dir="rtl"] .sample {} */
 				.sample:dir(rtl) { margin-inline-start: 0; }
+				html .sample:dir(rtl), .parent > .sample:dir(ltr)::after { translate: 0; }
+				.sample:dir(rtl):is(.parent .child, .other) { translate: 0; }
 				.parent .sample:dir(ltr)::before, .sample:is(:dir(rtl)) { translate: 0; }
 				:where(.sample:dir(rtl), .other:dir(ltr)) { translate: 0; }
 				[data-dir="rtl"] .sample, [data-activation-direction] .sample { translate: 0; }
