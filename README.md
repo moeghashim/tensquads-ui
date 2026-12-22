@@ -630,6 +630,20 @@ The admin sidebar switches between Companies and Squad images with `view=compani
 
 On the store owner dashboard, the first four metric tiles show weekly comparisons. Tasks done and Hours saved use footnotes without comparison lines; Hours saved is an estimate for this week. Approval cards show the task from each demo request, with refund and discount rule labels in the selected language. One request demonstrates the [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) state without an agent because its bot has no demo squadmate mapping. Approving or declining a request removes it from the list and lowers both the approval count and the Ask Petra waiting count. Expand Sent commands inside the approval panel to inspect the latest command body locally. Changing the site language translates pending requests and preserves those decisions. Ask Petra opens `/chat` with the current URL settings. The page reserves space so the launcher clears the approval controls. See the [dashboard template guide](templates/dashboard/README.md#copy-it) for the implementation notes and the limits on assistant approvals. These dashboards do not send commands to a backend.
 
+## Deploy
+
+The free plan of Cloudflare gives a request 10 ms of CPU time, and a rendered page needs more. So the deploy renders every page of the gallery one time, for each language and theme, and the Worker sends the file. An address without a file, such as one with a tracking parameter, renders as before.
+
+`mise exec -- pnpm run deploy:preview` builds, renders and deploys. To upload a review version, render between the build and the upload:
+
+```sh
+mise exec -- pnpm run build:preview
+mise exec -- pnpm --filter @tensquads/preview run pages
+(cd apps/preview && mise exec -- pnpm exec wrangler versions upload --preview-alias <alias>)
+```
+
+[`render-pages.ts`](apps/preview/scripts/render-pages.ts) starts the built Worker on your machine and follows the links and frames of each page. The files are under `/__pages`, and only the Worker reads them. The command stops when a page does not render. Wrangler refuses to deploy or upload a build that has no rendered pages. CI renders all pages with `pnpm run render:preview`.
+
 ## Browser verification
 
 `mise exec -- pnpm run e2e` builds the preview app before starting the preview server and browser tests. To use an existing build, first run `mise exec -- pnpm run build:preview`, then run `PREVIEW_PREBUILT=1 mise exec -- pnpm run e2e`. Only the value `1` skips the build; rebuild after source changes.

@@ -38,6 +38,8 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check:static
+      # The deploy renders every page to a file. This proves that all of them render.
+      - run: pnpm run render:preview
 
   unit:
     name: unit (${{ matrix.shard }}/3)
