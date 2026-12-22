@@ -110,20 +110,29 @@ function forwardPresses(shell: HTMLElement, settle: () => void): () => void {
 		);
 		if (!covered || event.button !== 0) return;
 		settle();
+		const controlAt = (point: MouseEvent) =>
+			shell.ownerDocument.elementFromPoint?.(point.clientX, point.clientY)?.closest<HTMLElement>(CONTROL);
+		const control = controlAt(event);
+		if (!control) return;
+		const gesture = new window.AbortController();
+		const options = { capture: true, once: true, signal: gesture.signal };
+		const cancel = () => gesture.abort();
 		const click = (next: MouseEvent) => {
-			const control = shell.ownerDocument.elementFromPoint?.(x, y)?.closest<HTMLElement>(CONTROL);
+			cancel();
 			const target = next.target as Node;
-			if (!control || control.contains(target) || !target.contains(control)) return;
+			if (control.contains(target) || !target.contains(control)) return;
 			next.stopPropagation();
 			control.focus();
 			control.click();
 		};
-		window.addEventListener("click", click, { capture: true, once: true });
+		const release = (up: PointerEvent) => {
+			if (up.pointerId !== event.pointerId || controlAt(up) !== control) return cancel();
+			window.addEventListener("click", click, options);
+		};
 		// A press that ends in no click must not catch a later one.
-		window.addEventListener("pointerdown", () => window.removeEventListener("click", click, true), {
-			capture: true,
-			once: true,
-		});
+		window.addEventListener("pointerdown", cancel, options);
+		window.addEventListener("pointercancel", cancel, options);
+		window.addEventListener("pointerup", release, options);
 	};
 	window.addEventListener("pointerdown", press, true);
 	return () => window.removeEventListener("pointerdown", press, true);

@@ -20,6 +20,7 @@ afterEach(() => {
 	cleanup();
 	vi.unstubAllGlobals();
 	Reflect.deleteProperty(document, "startViewTransition");
+	Reflect.deleteProperty(document, "elementFromPoint");
 });
 
 interface FakeTransition {
@@ -84,6 +85,33 @@ function setup() {
 const names = (work: HTMLElement) => work.style.getPropertyValue("view-transition-name");
 
 describe("transitionStage", () => {
+	test.each([
+		["release on the control", "pointerup", 15, 1],
+		["drag onto the card", "pointerup", 60, 0],
+		["cancel the press", "pointercancel", 10, 0],
+	] as const)("forwarded press: %s", async (_, end, x, clicks) => {
+		const runs = stubViewTransitions();
+		const { work, go } = setup();
+		go("two");
+		await act(async () => runs[0]?.update());
+		const button = document.createElement("button");
+		button.textContent = "Publish";
+		work.append(button);
+		const publish = vi.fn();
+		button.addEventListener("click", publish);
+		work.getBoundingClientRect = () => new DOMRect(0, 0, 100, 50);
+		Object.assign(document, { elementFromPoint: (left: number) => (left < 40 ? button : work) });
+		const send = (type: string, clientX: number) => {
+			work.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, clientX, clientY: 10 }));
+		};
+		send("pointerdown", 10);
+		send(end, x);
+		if (end === "pointercancel") send("pointerup", x);
+		send("click", x);
+		send("click", 10);
+		expect(publish).toHaveBeenCalledTimes(clicks);
+	});
+
 	test("with the API, names the parts for the change and removes every name and attribute at the end", async () => {
 		const runs = stubViewTransitions();
 		const { shell, work, go } = setup();
