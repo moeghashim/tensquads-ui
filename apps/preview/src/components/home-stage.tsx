@@ -39,6 +39,7 @@ export function HomeStage({
 	const screen = useRef<HTMLElement>(null);
 	const [systemTheme, setSystemTheme] = useState<StageTheme>();
 	const refocus = useRef(false);
+	const pressedAction = useRef<(() => void) | null>(null);
 
 	const locale = state.locale ?? pageLocale;
 	const shownTheme = state.theme ?? (pageTheme === "system" ? systemTheme : pageTheme);
@@ -76,6 +77,11 @@ export function HomeStage({
 			[8800, () => cross({ view: "dashboard", locale: null, theme: null })],
 		];
 	});
+
+	const toggle = tour.playing ? tour.stop : tour.play;
+	const clearPress = () => {
+		pressedAction.current = null;
+	};
 
 	const set = (patch: Partial<StageState>) => {
 		tour.stop();
@@ -145,7 +151,13 @@ export function HomeStage({
 			ref={region}
 			onKeyDownCapture={(event) => {
 				const onToggle = (event.target as Element).closest("[data-hx-tour]");
-				if (!onToggle || (event.key !== "Enter" && event.key !== " ")) tour.stop();
+				if (!onToggle || (event.key !== "Enter" && event.key !== " ")) {
+					tour.stop();
+				} else if (event.repeat) {
+					event.preventDefault();
+				} else {
+					pressedAction.current = toggle;
+				}
 			}}
 		>
 			<div className="hx-hero">
@@ -207,7 +219,16 @@ export function HomeStage({
 					size="sm"
 					pill
 					aria-label={tour.playing ? page.stop : page.play}
-					onClick={tour.playing ? tour.stop : tour.play}
+					onPointerDown={(event) => {
+						if (event.isPrimary && event.button === 0) pressedAction.current = toggle;
+					}}
+					onPointerCancel={clearPress}
+					onBlur={clearPress}
+					onClick={() => {
+						const action = pressedAction.current ?? toggle;
+						clearPress();
+						action();
+					}}
 				>
 					<Glyph d={tour.playing ? stopIcon : playIcon} />
 					<span className="hx-long">{tour.playing ? page.stop : page.play}</span>

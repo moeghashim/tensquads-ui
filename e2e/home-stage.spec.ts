@@ -13,10 +13,14 @@ const control = (page: Page, group: string, name: string) =>
 	page.locator(".hx-controls").getByRole("radiogroup", { name: group }).getByRole("radio", { name, exact: true });
 
 /** Opens the page with a stopped clock, so that the tour waits at the start while the test acts. */
-async function openAtRest(page: Page) {
+async function openWithPausedClock(page: Page) {
 	await page.clock.install({ time: 0 });
 	await page.clock.pauseAt(1000);
 	await openPreview(page, enLight);
+}
+
+async function openAtRest(page: Page) {
+	await openWithPausedClock(page);
 	await expect(page.getByRole("button", { name: "Stop the tour" })).toBeVisible();
 }
 
@@ -107,9 +111,7 @@ test("a price decision reveals Petra’s reply above later messages", async ({ p
 });
 
 test("the tour plays once, returns to the start and rests", async ({ page }) => {
-	await page.clock.install();
-	await openPreview(page, enLight);
-	await expect(page.getByRole("button", { name: "Stop the tour" })).toBeVisible();
+	await openAtRest(page);
 	await page.clock.runFor(1300);
 	await expect(screen(page)).toHaveAttribute("data-view", "chat");
 	await page.clock.runFor(8000);
@@ -120,11 +122,9 @@ test("the tour plays once, returns to the start and rests", async ({ page }) => 
 });
 
 test("a press and the button stop the tour", async ({ page }) => {
-	await page.clock.install();
-	await openPreview(page, enLight);
+	await openAtRest(page);
 	const stop = page.getByRole("button", { name: "Stop the tour" });
 	const play = page.getByRole("button", { name: "Play the tour" });
-	await expect(stop).toBeVisible();
 	await page.clock.runFor(1300);
 	await expect(screen(page)).toHaveAttribute("data-view", "chat");
 	await page.getByRole("heading", { level: 1 }).click();
@@ -141,8 +141,7 @@ test("a press and the button stop the tour", async ({ page }) => {
 
 test("reduced motion has no tour and no crossing", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.clock.install();
-	await openPreview(page, enLight);
+	await openWithPausedClock(page);
 	await expect(page.locator("[data-hx-tour]")).toBeHidden();
 	await page.clock.runFor(10_000);
 	await expect(screen(page)).toHaveAttribute("data-view", "dashboard");

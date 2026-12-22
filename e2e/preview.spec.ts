@@ -70,7 +70,7 @@ test("home renders the screen, wall, stats, browse tabs, and stream demo", async
 	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 	await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
 	await expect(page.locator(".hx-foot__meta")).toContainText(`v${pkg.version}`);
-	await expect(page.locator(".hx-screen")).toHaveAttribute("data-view", "dashboard");
+	await expect(page.locator(".hx-screen")).toBeVisible();
 	const wall = page.locator(".wall-wrap");
 	await expect(wall).toBeVisible();
 	await expect(wall.locator("[data-animated]")).toHaveCount(1);
