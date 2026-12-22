@@ -464,7 +464,7 @@
     },
     {
       "id": "v0.28-ci-once",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-fast-axe",
