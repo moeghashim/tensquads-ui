@@ -51,8 +51,8 @@ try {
 				}
 			}
 		};
-		for (const view of ["", "images"]) {
-			await page.goto(`${origin}/dashboards/admin?view=${view}&${search}`);
+		for (const view of ["", "view=images&"]) {
+			await page.goto(`${origin}/dashboards/admin?${view}${search}`);
 			await settings();
 			await checkLinks(["/dashboards/home", "/templates/super-admin", "/chat", "/components"]);
 		}
