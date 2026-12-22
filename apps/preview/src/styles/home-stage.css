@@ -404,6 +404,11 @@
 		margin: 0;
 		inline-size: 100%;
 	}
+	.hx-screen:not([data-view="chat"]) .ts-chat__textarea {
+		max-block-size: 3lh;
+		padding-block: 0;
+		overflow-y: auto;
+	}
 
 	.hx-screen > .hx-evidence {
 		display: flex;
@@ -687,11 +692,6 @@
 		}
 		.hx-screen:not([data-view="chat"]) .ts-chat__composer {
 			padding-block: var(--ts-space-1);
-		}
-		.hx-screen:not([data-view="chat"]) .ts-chat__textarea {
-			max-block-size: 3lh;
-			padding-block: 0;
-			overflow-y: auto;
 		}
 		.hx-screen:not([data-view="chat"]) .hx-petra__head,
 		.hx-say > .ts-chat__step {
