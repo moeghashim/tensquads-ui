@@ -1836,6 +1836,7 @@
 	animation: none;
 }
 
+:root:not([data-ob-transition]) .ob-shell:is([data-ob-arrive="expand"], [data-ob-arrive="collapse"]) .ob-work-content,
 .ob-shell[data-ob-arrive="report"]
 	.ob-research
 	> :not(.ob-page-head, .ob-research-stats, .ob-grid-2:has([data-ob-morph])) {
@@ -1874,8 +1875,12 @@
 	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 3 * var(--ts-stagger));
 }
 
-.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(n + 5) {
+.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(5) {
 	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 4 * var(--ts-stagger));
+}
+
+.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(6) {
+	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 5 * var(--ts-stagger));
 }
 
 .ob-shell[data-ob-arrive="fade"] .ob-work-content > * {
