@@ -464,6 +464,7 @@ function routePages(locale: Locale, commit: string): RoutePages {
 					gettingStarted.serverNote,
 					heading(2, gettingStarted.nextjsTitle),
 					gettingStarted.nextjsLead,
+					fence("css", styleExample),
 					fence("tsx", nextLayoutExample),
 					fence("ts", nextRouteExample),
 					gettingStarted.nextjsBoundariesNote,

@@ -248,13 +248,16 @@ describe("tensquads-ui add", () => {
 		expect(out).toContain(`npm install @ui-sdk/react@${manifest.dependencies["@ui-sdk/react"]}`);
 	});
 
-	it("writes into the folder that the caller gives", async () => {
+	it("prints imports relative to the Vite entry for a custom destination", async () => {
 		const cwd = await makeTempDir();
 		const { out } = await run(["add", "dashboard", "web/screens"], cwd);
 		expect(existsSync(join(cwd, "web/screens/dashboard/Dashboard.tsx"))).toBe(true);
-		expect(out).toContain('import { Dashboard } from "./screens/dashboard/Dashboard";');
+		expect(out).toContain("put these lines in src/main.tsx");
+		expect(out).toContain('import "../web/screens/dashboard/dashboard.css";');
+		expect(out).toContain("for src/App.tsx:");
+		expect(out).toContain('import { Dashboard } from "../web/screens/dashboard/Dashboard";');
 		expect(out).toContain("npx tensquads-ui add app-shell web/screens for its files");
-		expect(out).toContain('import { AppShell } from "./screens/app-shell/AppShell";');
+		expect(out).toContain('import { AppShell } from "../web/screens/app-shell/AppShell";');
 	});
 
 	it.each([
