@@ -2,9 +2,47 @@
 
 Import `OwnerMessageView`, `OwnerMessageViewProps`, `pendingQuestion`, and `approvalDecisions` from `@tensquads/ui/react`. Pass owner messages as `messages`. The view sorts valid messages by `seq`, keeps invalid messages out of the display, and reports invalid or unknown messages through `onUnknown`. Option questions emit an `OwnerAnswer` body through `onCommand`. The host adds `commandId` and `at` before posting it.
 
+```tsx
+import { OwnerMessageView } from "@tensquads/ui/react";
+
+export function OwnerInbox() {
+	return (
+		<OwnerMessageView
+			messages={[
+				{ seq: 1, type: "reply", text: "The stock sync is complete." },
+				{ seq: 2, type: "question", questionId: "q1", text: "Which warehouse ships first?", options: ["Riyadh", "Jeddah"] },
+			]}
+			onCommand={(body) => console.log(body)}
+		/>
+	);
+}
+```
+
 Replies, result summaries, and result evidence are plain text with linked URLs. Evidence follows the summary as a list. A free text question includes a note to use the host message box. Use `pendingQuestion(messages)` to find the newest valid unanswered free text question by `seq` and send the next composer value as an `OwnerAnswer`. Option questions lock after a selection and mark the chosen option. A matching `question_answered` message disables its options. It preserves a local selection but does not identify a chosen option after a reload.
 
 Approval requests use [ApprovalCard](../ApprovalCard/ApprovalCard.md), with `actionLabels` passed through. Pass `squadmates` as a map from bot ids to `AgentSlug` values. ApprovalCard and status messages show a Squadmate only when the bot id is an own property of this map and its value is a valid `AgentSlug`. Inherited properties, including prototype keys such as `constructor`, are ignored. Missing or invalid mappings show no agent. Status messages show an attempt label only above attempt 1. An `action_not_confirmed` message uses ChatError with `what` as its body. The view sets language and direction from `locale`, which defaults to English.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `messages` | `readonly unknown[]` | Yes | — | Owner messages. They are sorted by `seq`; invalid ones are not shown. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language and direction of the view. |
+| `actionLabels` | `Record<string, string>` | No | — | Passed to ApprovalCard. |
+| `approvalDecisions` | `Readonly<Record<string, "approve" \| "reject">>` | No | — | Decisions by approval id. Message decisions win. |
+| `labels` | `{ answerHint?: string; attempt?: string; errorTitle?: string }` | No | — | Overrides default texts. |
+| `approvalLabels` | `Partial<ApprovalCardLabels>` | No | — | Overrides ApprovalCard copy. See [ApprovalCard](../ApprovalCard/ApprovalCard.md). |
+| `squadmates` | `Readonly<Record<string, AgentSlug>>` | No | — | Maps bot ids to squadmates. See [Squadmate](../Squadmate/Squadmate.md). |
+| `onCommand` | `(body: PlatformOwnerCommandBody) => void` | No | — | Receives the command body from an answer or a decision. |
+| `onUnknown` | `(message: unknown) => void` | No | — | Receives invalid or unknown messages. |
+
+### labels
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `answerHint` | `string` | No | Note under a free text question. |
+| `attempt` | `string` | No | Word before the attempt number. |
+| `errorTitle` | `string` | No | Title of an action-not-confirmed message. |
 
 ## Platform contract
 

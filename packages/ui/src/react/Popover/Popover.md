@@ -28,3 +28,26 @@ Use `Popover(triggerLabel, title, description, closeLabel)`. The OpenUI definiti
 The panel uses `surface-elevated`, `border-subtle`, `radius-xl`, `shadow-overlay`, and `shadow-hairline`. Enter motion scales from `0.96` to `1` and fades in via `data-starting-style` over `--ts-duration-enter` and `--ts-ease-enter`. Exit motion uses `data-ending-style` over `--ts-duration-exit` and `--ts-ease-exit`. Reduced motion replaces scaling with a fade. Layout uses logical properties and stays within the viewport.
 
 Credits: motion recipe ideas from UI Stacks (MIT), rebuilt with Agent-UI tokens and UI SDK.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `open` | `boolean` | No | — | Controlled open state. |
+| `defaultOpen` | `boolean` | No | `false` | Initial open state when uncontrolled. |
+| `onOpenChange` | `(open: boolean, details: ChangeDetails<PopoverOpenChangeReason>) => void` | No | — | Called when the panel asks to open or close. |
+
+The other UI SDK root props are also forwarded.
+
+### PopoverContent
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `sideOffset` | `number` | No | `8` | Gap between trigger and panel, in pixels. |
+| `side` | `Side` | No | — | Side of the trigger on which the panel opens. |
+| `align` | `Align` | No | — | Alignment along that side. |
+| `initialFocus` | `PopoverInitialFocus` | No | — | What gets focus when the panel opens (UI SDK type). |
+| `finalFocus` | `PopupFocusTarget` | No | — | What gets focus when the panel closes. |
+| `keepMounted` | `boolean` | No | `false` | Keeps the panel in the page while closed. |
+
+`PopoverTrigger` takes `disabled`. The other parts forward their UI SDK part props and native HTML props.
