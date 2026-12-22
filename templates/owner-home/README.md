@@ -40,7 +40,7 @@ Use USD and share IDs across languages. A new business `id` or decision task ID 
 
 The screen owns the queue after loading `data[locale].tasks`. For live tasks, keep your own state and pass `tasks` and `onTasksChange` to `TaskQueue`.
 
-Props: `locale`, `onLocaleChange`, `theme` and `onThemeChange`. Language sets `lang` and `dir`.
+Props: `data`, `locale`, `onLocaleChange`, `theme` and `onThemeChange`. Pass `data` as `Record<Locale, OwnerHomeData>` with one full entry per language (see `data.ts`). Language sets `lang` and `dir`.
 
 ## Components used
 
@@ -48,7 +48,7 @@ Props: `locale`, `onLocaleChange`, `theme` and `onThemeChange`. Language sets `l
 
 ## Layout
 
-Decision first on phones. Queue alongside on desktop.
+At `60rem` or less, the decision, chart and queue stack in that order, with the queue alongside on wider screens.
 
 ## Motion and reduced motion
 
