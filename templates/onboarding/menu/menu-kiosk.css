@@ -76,6 +76,12 @@
 	font-weight: 500;
 }
 
+/* Paint the selected category without measuring the menu during stage capture. */
+.ob-kiosk__head .ob-kiosk__seg .ts-segmented-control__item[data-checked] {
+	background: var(--ts-segmented-thumb);
+	box-shadow: var(--ts-shadow-100);
+}
+
 .ob-kiosk__seg .ts-segmented-control__indicator {
 	border-radius: var(--ts-radius-md);
 }
