@@ -98,7 +98,7 @@ const ar = {
 		docsAreasNav: "أقسام التوثيق",
 		breadcrumb: "مسار التنقل",
 		askAgent: "اطلب من وكيلك",
-		copyPrompt: "نسخ الأمر",
+		copyPrompt: "نسخ التوجيه",
 		copyPromptFailed: "تعذّر النسخ",
 		resources: "موارد المشروع",
 		title: "نظام تصميم\nبنّاء",
