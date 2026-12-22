@@ -104,3 +104,10 @@
 		max-inline-size: 26rem;
 	}
 }
+
+/* OpenUI adds its Inspect button in development as soon as its renderer is imported. An app turns it on with one unlayered rule. */
+@layer tensquads {
+	[data-openui-devtools-root] {
+		display: none;
+	}
+}
