@@ -1,12 +1,25 @@
 "use client";
 
-import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
+import { Button as UiButton } from "@ui-sdk/react/button";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ICON_PATHS } from "../../icons/icons.js";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
 import { isolateCurrency } from "../internal/currency.js";
 import { initialsFor } from "../internal/initials.js";
 import { animateReorderedItems, measureOffsets, stopLayoutMotion } from "../internal/motion/layout.js";
 
-export type DataTableColumn = { key: string; label: string; align?: "start" | "end"; width?: string; mono?: boolean };
+export type DataTableSort = { key: string; direction: "asc" | "desc" };
+export type DataTableColumn = {
+	key: string;
+	label: string;
+	align?: "start" | "end";
+	width?: string;
+	mono?: boolean;
+	/** The header is a button that asks the host to sort. */
+	sortable?: boolean;
+	/** Keeps the column at the inline end while the table scrolls. Use it on the last column. */
+	pinned?: "end";
+};
 export type DataTableRow = { id: string; cells: Record<string, string | ReactNode> };
 export type DataTableProps = {
 	caption: string;
@@ -14,7 +27,35 @@ export type DataTableProps = {
 	rows: DataTableRow[];
 	selectedId?: string;
 	onRowSelect?: (id: string) => void;
+	/** The current sort. The host sorts the rows. */
+	sort?: DataTableSort | null;
+	onSortChange?: (sort: DataTableSort) => void;
 };
+
+const INTERACTIVE =
+	"a[href],button,input,select,textarea,label,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=menuitem]";
+
+/** True when the event comes from a control in the row, or from a popup that a control opened. */
+function fromControl(event: { target: EventTarget; currentTarget: Element }) {
+	const { target, currentTarget } = event;
+	if (!(target instanceof Element)) return false;
+	if (!currentTarget.contains(target)) return true;
+	const control = target.closest(INTERACTIVE);
+	return control !== null && currentTarget.contains(control);
+}
+
+function SortArrow({ direction }: { direction?: DataTableSort["direction"] }) {
+	const paths = direction
+		? [direction === "asc" ? ICON_PATHS.arrowup : ICON_PATHS.arrowdown]
+		: ["M5 6l3-3 3 3M5 10l3 3 3-3"];
+	return (
+		<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+			{paths.map((path) => (
+				<path key={path} d={path} strokeLinecap="round" strokeLinejoin="round" />
+			))}
+		</svg>
+	);
+}
 
 export function EntityCell({
 	name,
@@ -73,7 +114,10 @@ function orderChanged(previous: readonly string[], next: readonly string[]) {
 	return false;
 }
 
-export function DataTable({ caption, columns, rows, selectedId, onRowSelect }: DataTableProps) {
+export function DataTable({ caption, columns, rows, selectedId, onRowSelect, sort, onSortChange }: DataTableProps) {
+	const scrollRef = useRef<HTMLDivElement>(null);
+	const [overflows, setOverflows] = useState(false);
+	const hasPinned = columns.some((column) => column.pinned === "end");
 	const bodyRef = useRef<HTMLTableSectionElement>(null);
 	const previousIds = useRef<string[]>([]);
 	const previousOffsets = useRef<Map<string, number>>(new Map());
@@ -99,23 +143,70 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect }: D
 		};
 	}, []);
 
+	// A pinned column gets its divider only while the table is wider than its container.
+	useEffect(() => {
+		const scroll = scrollRef.current;
+		if (!hasPinned || !scroll || typeof ResizeObserver === "undefined") return;
+		const measure = () => setOverflows(scroll.scrollWidth > scroll.clientWidth);
+		const observer = new ResizeObserver(measure);
+		observer.observe(scroll);
+		if (scroll.firstElementChild) observer.observe(scroll.firstElementChild);
+		measure();
+		return () => observer.disconnect();
+	}, [hasPinned]);
+
+	const cellClass = (column: DataTableColumn, mono: boolean) =>
+		[column.align === "end" && "is-end", mono && column.mono && "is-mono", column.pinned === "end" && "is-pinned"]
+			.filter(Boolean)
+			.join(" ");
+
 	return (
-		// biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus lets Safari users scroll the wide table.
-		<div className="ts-data-table__scroll" tabIndex={0} title={caption}>
+		<div
+			className="ts-data-table__scroll"
+			// biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus lets Safari users scroll the wide table.
+			tabIndex={0}
+			title={caption}
+			ref={scrollRef}
+			data-overflow={hasPinned && overflows ? "" : undefined}
+		>
 			<table className="ts-data-table">
 				<caption>{caption}</caption>
 				<thead>
 					<tr>
-						{columns.map((column) => (
-							<th
-								key={column.key}
-								scope="col"
-								className={column.align === "end" ? "is-end" : undefined}
-								style={column.width ? { inlineSize: column.width } : undefined}
-							>
-								{column.label}
-							</th>
-						))}
+						{columns.map((column) => {
+							const direction = sort?.key === column.key ? sort.direction : undefined;
+							return (
+								<th
+									key={column.key}
+									scope="col"
+									className={cellClass(column, false) || undefined}
+									style={column.width ? { inlineSize: column.width } : undefined}
+									aria-sort={
+										column.sortable
+											? direction
+												? direction === "asc"
+													? "ascending"
+													: "descending"
+												: "none"
+											: undefined
+									}
+								>
+									{column.sortable ? (
+										<UiButton
+											className="ts-data-table__sort"
+											onClick={() =>
+												onSortChange?.({ key: column.key, direction: direction === "asc" ? "desc" : "asc" })
+											}
+										>
+											{column.label}
+											<SortArrow direction={direction} />
+										</UiButton>
+									) : (
+										column.label
+									)}
+								</th>
+							);
+						})}
 					</tr>
 				</thead>
 				<tbody ref={bodyRef}>
@@ -126,7 +217,13 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect }: D
 							tabIndex={onRowSelect ? 0 : undefined}
 							aria-selected={onRowSelect ? row.id === selectedId : undefined}
 							className={row.id === selectedId ? "is-selected" : undefined}
-							onClick={onRowSelect ? () => onRowSelect(row.id) : undefined}
+							onClick={
+								onRowSelect
+									? (event) => {
+											if (!fromControl(event)) onRowSelect(row.id);
+										}
+									: undefined
+							}
 							onKeyDown={
 								onRowSelect
 									? (event) => {
@@ -142,12 +239,7 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect }: D
 							}
 						>
 							{columns.map((column) => (
-								<td
-									key={column.key}
-									className={[column.align === "end" && "is-end", column.mono && "is-mono"]
-										.filter(Boolean)
-										.join(" ")}
-								>
+								<td key={column.key} className={cellClass(column, true)}>
 									{isolateCurrency(row.cells[column.key] ?? "")}
 								</td>
 							))}

@@ -1,0 +1,38 @@
+@layer tensquads {
+	.ts-access-bar {
+		--ts-access-bar-bg: var(--ts-primary-solid);
+		--ts-access-bar-ink: var(--ts-text-inverse);
+		border: 2px solid var(--ts-access-bar-bg);
+		border-radius: var(--ts-radius-xl);
+		/* `clip` keeps the rounded corners without a scroll container, so the bar can still stick. */
+		overflow: clip;
+	}
+	.ts-access-bar[data-mode="edit"] { --ts-access-bar-bg: var(--ts-warning-solid); --ts-access-bar-ink: var(--ts-gray-1000); }
+	/* The dark gray ramp is reversed: gray-0 is the near-black ink there. */
+	[data-theme="dark"] .ts-access-bar[data-mode="edit"] { --ts-access-bar-ink: var(--ts-gray-0); }
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) .ts-access-bar[data-mode="edit"] { --ts-access-bar-ink: var(--ts-gray-0); }
+	}
+	.ts-access-bar__bar {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 9;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--ts-space-2) var(--ts-space-4);
+		padding: var(--ts-space-3) var(--ts-space-4);
+		background: var(--ts-access-bar-bg);
+		color: var(--ts-access-bar-ink);
+		font-size: var(--ts-text-sm-font-size);
+		line-height: var(--ts-text-sm-line-height);
+	}
+	.ts-access-bar__who { display: flex; min-inline-size: 0; align-items: center; gap: var(--ts-space-2); margin: 0; margin-inline-end: auto; font-weight: 600; overflow-wrap: anywhere; }
+	.ts-access-bar__who svg { inline-size: 18px; block-size: 18px; flex: none; }
+	.ts-access-bar__who:focus-visible { outline: 2px solid var(--ts-access-bar-ink); outline-offset: 4px; border-radius: var(--ts-radius-xs); }
+	.ts-access-bar__status { display: flex; flex-wrap: wrap; gap: var(--ts-space-1) var(--ts-space-4); margin: 0; font-variant-numeric: tabular-nums; }
+	.ts-access-bar__actions { display: flex; flex-wrap: wrap; gap: var(--ts-space-2); }
+	.ts-access-bar__actions [data-slot="button"].ts-button { border-color: currentColor; background: transparent; color: var(--ts-access-bar-ink); }
+	.ts-access-bar__actions [data-slot="button"].ts-button:hover { background: color-mix(in srgb, var(--ts-access-bar-ink) 14%, transparent); }
+	.ts-access-bar__actions [data-slot="button"].ts-button:focus-visible { outline: 2px solid var(--ts-access-bar-ink); outline-offset: 2px; }
+}
