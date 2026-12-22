@@ -205,9 +205,11 @@ test("a known page answers with Markdown only when the client asks for it", asyn
 		"text/html, text/markdown;q=0.5",
 		"text/plain, */*",
 		"text/plain;q=0",
+		"text/markdown;q=0, text/plain;q=0",
 		"text/plain;q=0.5, text/html",
 	]) {
 		const response = await request.get("/components/ApprovalCard", { headers: { Accept: accept } });
+		expect(response.status(), accept).toBe(200);
 		expect(response.headers()["content-type"], accept).toContain("text/html");
 		expect(response.headers().vary, accept).toContain("Accept");
 	}

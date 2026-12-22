@@ -49,7 +49,7 @@ function closestPages(path: string) {
 /**
  * Browsers and `*\/*` get HTML. A client that asks for Markdown, at least as much as for HTML, gets text.
  */
-function wantsText(request: Request) {
+function pageFormat(request: Request) {
 	const ranges = new Map(
 		(request.headers.get("Accept") ?? "").split(",").map((range) => {
 			const [type = "", ...parameters] = range.split(";").map((part) => part.trim().toLowerCase());
@@ -60,7 +60,12 @@ function wantsText(request: Request) {
 	const markdown = ranges.get("text/markdown") ?? 0;
 	const html = ranges.get("text/html") ?? 0;
 	const plain = ranges.get("text/plain") ?? 0;
-	return (markdown > 0 && markdown >= html) || (plain > 0 && plain >= html && plain > (ranges.get("*/*") ?? 0));
+	if ((markdown > 0 && markdown >= html) || (plain > 0 && plain >= html && plain > (ranges.get("*/*") ?? 0))) {
+		return "markdown";
+	}
+	// Start rejects requests that mention only the excluded text formats with a JSON 406.
+	if ([...ranges.keys()].every((type) => type === "text/plain" || type === "text/markdown")) return "html";
+	return "default";
 }
 
 function notFound(request: Request, path: string) {
@@ -91,13 +96,20 @@ export default createServerEntry({
 		}
 		const page = path.replace(/(?<=.)\/$/, "");
 		// One address, two forms: a cache must keep them apart.
-		if (reading && wantsText(request)) {
+		const format = reading ? pageFormat(request) : "default";
+		if (format === "markdown") {
 			if (!pages.includes(page)) return notFound(request, path);
 			const twin = page === "/" ? "/index.md" : `${page}.md`;
 			const body = files[arabic ? `${twin}?locale=ar` : twin] ?? files[twin];
 			if (body !== undefined) return textResponse(request, body, "text/markdown; charset=utf-8", { Vary: "Accept" });
 		}
-		const response = await start.fetch(request, ...args);
+		let htmlRequest = request;
+		if (format === "html") {
+			const headers = new Headers(request.headers);
+			headers.set("Accept", "text/html");
+			htmlRequest = new Request(request, { headers });
+		}
+		const response = await start.fetch(htmlRequest, ...args);
 		const headers = new Headers(response.headers);
 		headers.append("Vary", "Accept");
 		return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
