@@ -134,6 +134,7 @@ describe("e2e-select script", () => {
 		expect(plan.mode).toBe("selected");
 		expect(plan.specs).toEqual([
 			"e2e/agent-docs.spec.ts",
+			"e2e/axe.spec.ts",
 			"e2e/catalog-cards.spec.ts",
 			"e2e/command-palette.spec.ts",
 			"e2e/component-docs.spec.ts",

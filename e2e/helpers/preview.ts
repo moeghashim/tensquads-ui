@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, type TestInfo } from "@playwright/test";
+import { axeBuilder } from "./axe";
 
 export type InlineEdges = { start: number; end: number };
 
@@ -227,7 +227,7 @@ export async function waitForAnimationsToSettle(page: Page) {
 
 export async function expectAccessible(page: Page) {
 	await waitForAnimationsToSettle(page);
-	const results = await new AxeBuilder({ page }).analyze();
+	const results = await axeBuilder(page).analyze();
 	expect(results.violations).toEqual([]);
 }
 

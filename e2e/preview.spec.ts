@@ -1,8 +1,8 @@
 import { existsSync, readdirSync } from "node:fs";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
 import pkg from "../package.json" with { type: "json" };
+import { axeBuilder } from "./helpers/axe";
 import { isAnyRouteSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { releaseCommand } from "./helpers/install-command";
 import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
@@ -225,7 +225,7 @@ test("stream code syntax tokens meet color-contrast on every current line in lig
 			}
 		});
 		await waitForAnimationsToSettle(page);
-		const results = await new AxeBuilder({ page }).include(".stream-code").withRules(["color-contrast"]).analyze();
+		const results = await axeBuilder(page).include(".stream-code").withRules(["color-contrast"]).analyze();
 		expect(results.violations, `${state.locale}/${state.theme}`).toEqual([]);
 	}
 });

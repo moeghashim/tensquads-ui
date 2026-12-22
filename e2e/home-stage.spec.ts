@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { axeBuilder } from "./helpers/axe";
 import { isRouteSelected } from "./helpers/e2e-filters";
 import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
 
@@ -195,7 +195,7 @@ for (const view of ["Dashboard", "Chat", "Website", "Menu"]) {
 		await control(page, "Start from", view).click();
 		await expect(screen(page)).toHaveAttribute("data-view", view.toLowerCase());
 		await waitForAnimationsToSettle(page);
-		const results = await new AxeBuilder({ page }).include(".hx").analyze();
+		const results = await axeBuilder(page).include(".hx").analyze();
 		expect(results.violations, view).toEqual([]);
 	});
 }
