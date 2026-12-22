@@ -107,7 +107,7 @@ export function Dashboard({
 	const money = new Intl.NumberFormat(numberLocale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 	const cents = new Intl.NumberFormat(numberLocale, { style: "currency", currency: "USD" });
 	const percent = new Intl.NumberFormat(numberLocale, { style: "percent" });
-	const delta = new Intl.NumberFormat(numberLocale, { style: "percent", signDisplay: "always" });
+	const delta = new Intl.NumberFormat(numberLocale, { style: "percent", signDisplay: "exceptZero" });
 	const spansMonths = new Set(points.map(({ date }) => date.slice(0, 7))).size > 1;
 	const day = new Intl.DateTimeFormat(numberLocale, {
 		day: "numeric",
@@ -120,8 +120,8 @@ export function Dashboard({
 			value: money.format(numbers.revenue),
 			delta: {
 				text: delta.format(numbers.revenueChange),
-				tone: numbers.revenueChange < 0 ? ("negative" as const) : ("positive" as const),
-			},
+				tone: numbers.revenueChange < 0 ? "negative" : numbers.revenueChange > 0 ? "positive" : "neutral",
+			} as const,
 			series: points.slice(-7).map((point) => point.value),
 		},
 		{ id: "orders", value: number.format(numbers.orders) },

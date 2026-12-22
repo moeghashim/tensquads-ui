@@ -22,6 +22,7 @@ test("a new business starts with its own queue and pending decision", async () =
 	data.en.decision.amount = 130.02;
 	data.en.decision.limit = 65.01;
 	data.en.title = "North Kettle";
+	data.en.stats[0] = { label: "Sales", value: 900, format: "money", change: 0, foot: "vs yesterday" };
 	data.en.stats[1] = { label: "Cups", value: 512, format: "number", change: -0.04, foot: "vs yesterday" };
 	data.en.tasks[1] = { id: "tea", agent: "rio", title: "Print the tea list", state: "queued" };
 	rerender(<OwnerHome data={data} />);
@@ -33,6 +34,7 @@ test("a new business starts with its own queue and pending decision", async () =
 	expect(screen.getByRole("button", { name: "Approve" }).hasAttribute("disabled")).toBe(false);
 	expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("North Kettle");
 	expect(screen.getByText("Print the tea list")).toBeTruthy();
+	expect(screen.getByText("0%").classList.contains("ts-stat-tile__delta--neutral")).toBe(true);
 	expect(screen.getByText("-4%")).toBeTruthy();
 });
 

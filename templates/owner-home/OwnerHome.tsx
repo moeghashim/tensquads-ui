@@ -85,7 +85,7 @@ function Home({
 			minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
 		}).format(value);
 	const percent = new Intl.NumberFormat(tag, { style: "percent" });
-	const change = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" });
+	const change = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "exceptZero" });
 	const format = { money, number: new Intl.NumberFormat(tag).format, percent: percent.format };
 	const end = Date.parse(copy.today);
 	const date = (time: number, options: Intl.DateTimeFormatOptions) =>
@@ -153,7 +153,10 @@ function Home({
 						key={stat.label}
 						label={stat.label}
 						value={format[stat.format](stat.value)}
-						delta={{ text: change.format(stat.change), tone: stat.change < 0 ? "negative" : "positive" }}
+						delta={{
+							text: change.format(stat.change),
+							tone: stat.change < 0 ? "negative" : stat.change > 0 ? "positive" : "neutral",
+						}}
 						foot={stat.foot}
 					/>
 				))}
