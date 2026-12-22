@@ -27,20 +27,29 @@ export function LateNightGap() {
 }
 ```
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `title` | `string` | Short heading for the insight. |
-| `finding` | `string` | Supporting evidence sentence shown in neutral secondary text. |
-| `metric` | `InsightCardMetric` | Optional `{ value, label }` fact displayed in neutral text with tabular numerals. Green is never used for static facts. |
-| `squadmate` | `AgentSlug` | Optional squadmate who produced the finding, rendered with its portrait and localized name. |
-| `actionLabel` | `string` | Optional label for the toggle action button. Its visible text is always its accessible name. |
-| `appliedLabel` | `string` | Optional status badge label shown in the card foot when applied. Defaults to `"Used"` (`"مُعتمد"` in Arabic). |
-| `applied` | `boolean` | Controlled pressed state for the toggle action. The host must update this prop to commit a change. |
-| `defaultApplied` | `boolean` | Initial pressed state when uncontrolled. Defaults to `false`. |
-| `onAppliedChange` | `(applied: boolean) => void \| boolean \| Promise<void \| boolean>` | Called with the next state when the toggle button is pressed. Returning `false` or rejecting prevents an uncontrolled toggle from committing. The button is disabled while the returned promise is pending. |
-| `disabled` | `boolean` | Disables the toggle action button. |
-| `locale` | `"en" \| "ar"` | Sets the language for squadmate attribution and the default `appliedLabel`. Defaults to `"en"`. |
-| `className` | `string` | Optional class name appended to the root `<article>`. |
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `title` | `string` | Yes | — | Short heading of the insight. |
+| `finding` | `string` | Yes | — | Evidence sentence in neutral secondary text. |
+| `metric` | `InsightCardMetric` | No | — | Neutral fact with tabular numerals. |
+| `squadmate` | `AgentSlug` | No | — | Squadmate who produced the finding. See [Squadmate](../Squadmate/Squadmate.md). |
+| `actionLabel` | `string` | No | — | Label of the toggle button. It is also its accessible name. |
+| `appliedLabel` | `string` | No | `"Used"` | Badge text when applied ("مُعتمد" in Arabic). |
+| `applied` | `boolean` | No | — | Controlled pressed state. The host updates it to commit a change. |
+| `defaultApplied` | `boolean` | No | `false` | Initial pressed state when uncontrolled. |
+| `onAppliedChange` | `(applied: boolean) => void \| boolean \| Promise<void \| boolean>` | No | — | Called on press. `false` or a rejection stops an uncontrolled toggle; the button is disabled while pending. |
+| `disabled` | `boolean` | No | `false` | Disables the toggle button. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of squadmate attribution and default `appliedLabel`. |
+| `className` | `string` | No | — | Class name on the root `<article>`. |
+
+### InsightCardMetric
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `value` | `string` | Yes | Fact value. |
+| `label` | `string` | Yes | Fact label. |
 
 ## Keyboard and accessibility
 

@@ -8,18 +8,26 @@ For completed video jobs, pass `videoSrc` as a string or a readonly array of `Vi
 
 The host owns job updates. Callbacks request an action; they do not remove jobs, retry generation, or open media automatically. Update `jobs` after Cancel or Retry, and handle image opening in `onOpen`.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `jobs` | `readonly GenerationJob[]` | Generation jobs in newest-first order. |
-| `title` | `string` | Optional heading text. Defaults to `"Generation queue"` in English and `"طابور التوليد"` in Arabic. |
-| `filter`, `defaultFilter` | `GenerationFilter` | Controlled or initial media filter (`"all"`, `"image"`, `"video"`, `"audio"`). |
-| `onFilterChange` | `(filter: GenerationFilter) => void` | Called when the active media filter changes. |
-| `onCancel` | `(job: GenerationJob) => void` | Called when Cancel is pressed on a queued or running tile. |
-| `onRetry` | `(job: GenerationJob) => void` | Called when Retry is pressed on a failed tile. |
-| `onOpen` | `(job: GenerationJob) => void` | Called when Open is pressed on a completed image or playable video tile. Overrides the video dialog. |
-| `locale` | `"en" \| "ar"` | Formats counts, percentages, durations, and default labels for the locale. |
-| `disabled` | `boolean` | Disables interactive tile actions. |
-| `labels` | `Partial<GenerationQueueLabels>` | Optional overrides for default UI strings. |
+```tsx
+import { GenerationQueue } from "@tensquads/ui/react";
+
+export function StudioQueue() {
+	return (
+		<GenerationQueue
+			title="Catalog studio queue"
+			jobs={[
+				{ id: "g1", type: "image", prompt: "Ceramic kettle studio angle", status: "done", meta: "SKU-1042" },
+				{ id: "g2", type: "image", prompt: "Linen runner daylight flatlay", status: "running", progress: 64, eta: 12 },
+				{ id: "g3", type: "video", prompt: "Espresso cup turntable", status: "queued", position: 2 },
+				{ id: "g4", type: "image", prompt: "Brass grinder macro detail", status: "failed", error: "Model timed out" },
+			]}
+			onCancel={(job) => console.log("cancel", job.id)}
+			onRetry={(job) => console.log("retry", job.id)}
+			onOpen={(job) => console.log("open", job.id)}
+		/>
+	);
+}
+```
 
 Queued tiles show their place in line and a Cancel button. Running tiles use the info colour (`--ts-info-solid`, `--ts-info-surface`) for progress, percentage, time left, and a Cancel button; running images and videos resolve with the content-resolve recipe when they finish, video shows a four-frame filmstrip, and audio shows a calm waveform. Done tiles show the completed image thumbnail with an Open button, a video poster with duration, or a static audio waveform. Failed tiles show the error message on a danger surface with a Retry button and a Failed badge.
 
@@ -27,26 +35,65 @@ The type filter uses `SegmentedControl` (`role="radiogroup"` with `role="radio"`
 
 Under `prefers-reduced-motion: reduce`, progress bars update without transitions, spinning indicators pulse calmly, and completed images and videos fade in without blur. New tiles enter while existing tiles reorder in both grid axes. Retry swaps the failed tile icon back to its media icon. Reduced motion replaces tile movement and icon scaling with fades.
 
-```tsx
-import { GenerationQueue } from "@tensquads/ui/react";
+## Props
 
-export function StudioQueue() {
-  return (
-    <GenerationQueue
-      title="Catalog studio queue"
-      jobs={[
-        { id: "g1", type: "image", prompt: "Ceramic kettle studio angle", status: "done", meta: "SKU-1042" },
-        { id: "g2", type: "image", prompt: "Linen runner daylight flatlay", status: "running", progress: 64, eta: 12 },
-        { id: "g3", type: "video", prompt: "Espresso cup turntable", status: "queued", position: 2 },
-        { id: "g4", type: "image", prompt: "Brass grinder macro detail", status: "failed", error: "Model timed out" },
-      ]}
-      onCancel={(job) => console.log("cancel", job.id)}
-      onRetry={(job) => console.log("retry", job.id)}
-      onOpen={(job) => console.log("open", job.id)}
-    />
-  );
-}
-```
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `jobs` | `readonly GenerationJob[]` | Yes | — | Generation jobs in newest-first order. |
+| `title` | `string` | No | — | Heading text. It is "Generation queue" in English and "طابور التوليد" in Arabic. |
+| `filter` | `GenerationFilter` | No | — | Controlled media filter (`"all" \| "image" \| "video" \| "audio"`). |
+| `defaultFilter` | `GenerationFilter` | No | `"all"` | Initial media filter. |
+| `onFilterChange` | `(filter: GenerationFilter) => void` | No | — | Called when the active media filter changes. |
+| `onCancel` | `(job: GenerationJob) => void` | No | — | Called when Cancel is pressed on a queued or running tile. |
+| `onRetry` | `(job: GenerationJob) => void` | No | — | Called when Retry is pressed on a failed tile. |
+| `onOpen` | `(job: GenerationJob) => void` | No | — | Called when Open is pressed on a completed image or playable video tile. Overrides the video dialog. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Formats counts, percentages, durations and default labels. |
+| `disabled` | `boolean` | No | `false` | Disables the tile actions. |
+| `labels` | `Partial<GenerationQueueLabels>` | No | — | Overrides default UI strings. |
+
+`GenerationFilter` is `"all" | GenerationJobType`. `GenerationJobType` is `"image" | "video" | "audio"`. `GenerationJobStatus` is `"queued" | "running" | "done" | "failed"`. Native `div` props (except `title`) are also forwarded.
+
+### GenerationJob
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique id of the job. |
+| `type` | `GenerationJobType` | Yes | Media kind. |
+| `prompt` | `string` | Yes | Prompt text of the job. |
+| `status` | `GenerationJobStatus` | Yes | Live state of the job. |
+| `position` | `number` | No | Place in line of a queued job. |
+| `progress` | `number` | No | Progress of a running job, 0 to 100. |
+| `eta` | `number \| string` | No | Time left of a running job, in seconds or as display text. |
+| `src` | `string` | No | Completed image, or poster image of a completed video. |
+| `videoSrc` | `string \| readonly VideoSource[]` | No | Playback source of a completed video. See [VideoPlayer](../VideoPlayer/VideoPlayer.md). |
+| `seconds` | `number` | No | Duration of video or audio. |
+| `error` | `string` | No | Error message of a failed job. |
+| `meta` | `string` | No | Identifier such as a SKU. |
+
+### GenerationQueueLabels
+
+Pass any subset of these strings.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `title` | `string` | Yes | Heading. |
+| `filterLabel` | `string` | Yes | Name of the type filter. |
+| `all` | `string` | Yes | All filter. |
+| `images` | `string` | Yes | Images filter. |
+| `video` | `string` | Yes | Video filter. |
+| `audio` | `string` | Yes | Audio filter. |
+| `typeImage` | `string` | Yes | Image type name. |
+| `typeVideo` | `string` | Yes | Video type name. |
+| `typeAudio` | `string` | Yes | Audio type name. |
+| `ready` | `string` | Yes | Done status. |
+| `failed` | `string` | Yes | Failed status. |
+| `failedDefault` | `string` | Yes | Error text when a job has no `error`. |
+| `queued` | `string` | Yes | Queued status. |
+| `cancel` | `string` | Yes | Cancel button. |
+| `retry` | `string` | Yes | Retry button. |
+| `open` | `string` | Yes | Open button. |
+| `emptyTitle` | `string` | Yes | Empty state heading. |
+| `emptyBody` | `string` | Yes | Empty state text. |
 
 ## OpenUI
 
