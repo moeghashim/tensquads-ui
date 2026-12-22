@@ -1,0 +1,93 @@
+empty pull_request verify evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10']
+empty pull_request verify evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10']
+empty pull_request verify evidence exit 0 {'tree': 'dd02862cbd8d1f13810b8e79dd80c9d3bb75129a'} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10']
+Produced {'tree': 'dd02862cbd8d1f13810b8e79dd80c9d3bb75129a', 'commit': 'a25b8900e45d789768e1c2aaba55f7c7c9a41c6a', 'runId': 42, 'gitInstall': False, 'next': True}
+Different HEAD faccde3edf4b7ddc756bdda00fc902997661e6ba
+valid pull_request check evidence exit 0 {'found': 'true', 'git_install': 'false', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request unit evidence exit 0 {'found': 'true', 'git_install': 'false', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request git-install evidence exit 0 {'found': 'true', 'git_install': 'false', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request next-consumer evidence exit 0 {'found': 'true', 'git_install': 'false', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request e2e evidence exit 0 {'found': 'true', 'git_install': 'false', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request git-install evidence exit 0 {'found': 'true', 'git_install': 'false', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request git-install scope exit 0 {'run': 'true'} Event is pull_request; running check:git-install. []
+valid pull_request git-install evidence exit 0 {'found': 'true', 'git_install': 'true', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request git-install scope exit 0 {'reused': 'true'} check:git-install passed on this tree; reusing the result. []
+valid pull_request next-consumer evidence exit 0 {'found': 'true', 'git_install': 'true', 'next': 'false'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request next-consumer scope exit 0 {'run': 'true'} Event is pull_request; running check:next. []
+valid pull_request next-consumer evidence exit 0 {'found': 'true', 'git_install': 'true', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid pull_request next-consumer scope exit 0 {'reused': 'true'} check:next passed on this tree; reusing the result. []
+valid push e2e evidence exit 0 {'found': 'true', 'git_install': 'true', 'next': 'true'} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid push verify evidence exit 0 {} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid push verify evidence exit 1 {} [run 42](https://github.com/demo/ui/actions/runs/42) passed every check on this tree.
+::error::The evidence does not include check:next. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+empty push verify evidence exit 1 {} No evidence applies to this tree.
+::error::A job reused evidence that verify cannot confirm. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-834213acc646f1b1565e5a4e7703825b1d59e947&per_page=10']
+expired push e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-834213acc646f1b1565e5a4e7703825b1d59e947&per_page=10']
+fork push e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/artifacts?name=ci-evidence-834213acc646f1b1565e5a4e7703825b1d59e947&per_page=10']
+workflow push e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/artifacts?name=ci-evidence-834213acc646f1b1565e5a4e7703825b1d59e947&per_page=10']
+failed push e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/artifacts?name=ci-evidence-834213acc646f1b1565e5a4e7703825b1d59e947&per_page=10']
+wrong-tree push e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/artifacts?name=ci-evidence-834213acc646f1b1565e5a4e7703825b1d59e947&per_page=10']
+bad-content push e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip', '/repos/demo/ui/actions/artifacts?name=ci-evidence-834213acc646f1b1565e5a4e7703825b1d59e947&per_page=10']
+list-error push e2e evidence exit 0 {} No evidence: Command failed: gh api repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10
+curl: (22) The requested URL returned error: 503
+
+No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10']
+run-error push e2e evidence exit 0 {} No evidence: Command failed: gh api repos/demo/ui/actions/runs/42
+curl: (22) The requested URL returned error: 503
+
+No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42']
+download-error push e2e evidence exit 0 {} No evidence: Command failed: gh run download 42 --repo demo/ui --name ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a --dir {run-worktree}/.local-ci/ci-evidence-leSlHV
+curl: (22) The requested URL returned error: 503
+
+No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+fork-first push check evidence exit 0 {'found': 'true', 'git_install': 'true', 'next': 'false'} [run 43](https://github.com/demo/ui/actions/runs/43) passed every check on this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/43', '/repos/demo/ui/actions/runs/43/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid push e2e evidence exit 0 {} No evidence: The time limit for evidence passed.
+No evidence applies to this tree. []
+valid workflow_dispatch e2e evidence exit 0 {} No evidence applies to this tree. []
+valid workflow_dispatch e2e plan exit 0 full  []
+valid workflow_dispatch git-install scope exit 0 {'run': 'true'} Event is workflow_dispatch; running check:git-install. []
+valid workflow_dispatch next-consumer scope exit 0 {'run': 'true'} Event is workflow_dispatch; running check:next. []
+valid workflow_dispatch verify evidence exit 0 {} No evidence applies to this tree. []
+valid schedule e2e evidence exit 0 {} No evidence applies to this tree. []
+valid schedule e2e plan exit 0 full  []
+valid schedule git-install scope exit 0 {'run': 'true'} Event is schedule; running check:git-install. []
+valid schedule next-consumer scope exit 0 {'run': 'true'} Event is schedule; running check:next. []
+valid schedule verify evidence exit 0 {'tree': 'dd02862cbd8d1f13810b8e79dd80c9d3bb75129a'} No evidence applies to this tree. []
+valid push check evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-748c51d94f0c10dd8dbfa89edc4ffc7f10e6e4df&per_page=10']
+valid pull_request e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-748c51d94f0c10dd8dbfa89edc4ffc7f10e6e4df&per_page=10']
+valid push e2e evidence exit 0 {'base': 'faccde3edf4b7ddc756bdda00fc902997661e6ba'} [run 42](https://github.com/demo/ui/actions/runs/42) passed on faccde3edf4b7ddc756bdda00fc902997661e6ba. No browser test can see the changes since then. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-748c51d94f0c10dd8dbfa89edc4ffc7f10e6e4df&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid push e2e plan exit 0 none  []
+valid push verify evidence exit 0 {} [run 42](https://github.com/demo/ui/actions/runs/42) passed on faccde3edf4b7ddc756bdda00fc902997661e6ba. No browser test can see the changes since then. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-748c51d94f0c10dd8dbfa89edc4ffc7f10e6e4df&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+Changed e2e/example.spec.ts {
+  "mode": "selected",
+  "specs": [
+    "e2e/example.spec.ts"
+  ],
+  "smokeRoutes": [],
+  "crawlRoutes": [],
+  "openuiComponents": [],
+  "shards": [
+    1
+  ],
+  "shardCount": 1,
+
+valid push e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-599508f476eb1a49d7006eb97bbe7bafb78f9266&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-748c51d94f0c10dd8dbfa89edc4ffc7f10e6e4df&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid push e2e plan exit 0 full  []
+valid push verify evidence exit 1 {} No evidence applies to this tree.
+::error::No browser test ran, and verify finds no tested parent tree that permits this. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-599508f476eb1a49d7006eb97bbe7bafb78f9266&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-748c51d94f0c10dd8dbfa89edc4ffc7f10e6e4df&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+Changed package.json {
+  "mode": "full",
+  "specs": [
+    "e2e/example.spec.ts",
+    "e2e/other0.spec.ts",
+    "e2e/other1.spec.ts",
+    "e2e/other2.spec.ts",
+    "e2e/other3.spec.ts",
+    "e2e/other4.
+valid push e2e evidence exit 0 {} No evidence applies to this tree. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-445339e2df20b3e0810b12dad56192e5fbb80ea2&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-599508f476eb1a49d7006eb97bbe7bafb78f9266&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-748c51d94f0c10dd8dbfa89edc4ffc7f10e6e4df&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+valid push e2e plan exit 0 full  []
+valid push verify evidence exit 1 {} No evidence applies to this tree.
+::error::No browser test ran, and verify finds no tested parent tree that permits this. ['/repos/demo/ui/actions/artifacts?name=ci-evidence-445339e2df20b3e0810b12dad56192e5fbb80ea2&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-599508f476eb1a49d7006eb97bbe7bafb78f9266&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-748c51d94f0c10dd8dbfa89edc4ffc7f10e6e4df&per_page=10', '/repos/demo/ui/actions/artifacts?name=ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a&per_page=10', '/repos/demo/ui/actions/runs/42', '/repos/demo/ui/actions/runs/42/ci-evidence-dd02862cbd8d1f13810b8e79dd80c9d3bb75129a.zip']
+cache needs ['verify'] verify needs ['check', 'unit', 'git-install', 'next-consumer', 'e2e']
+valid push cache chromium exit 0 {'pin': '1.64.1-1248', 'image': 'ubuntu24-demo', 'tools': 'v26.13.1-10.34.9', 'playwright': '1.64.1'}  []
+valid push e2e chromium exit 0 {'pin': '1.64.1-1248', 'image': 'ubuntu24-demo', 'tools': 'v26.13.1-10.34.9', 'playwright': '1.64.1'}  []
