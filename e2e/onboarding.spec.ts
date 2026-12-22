@@ -540,6 +540,7 @@ test.describe("onboarding build status rail (D70)", () => {
 		const sheet = page.getByRole("dialog", { name: "Build status" });
 		await expect(sheet.getByRole("region", { name: "Build status" })).toBeVisible();
 		await expect(sheet.getByRole("textbox")).toHaveCount(0);
+		await expect(sheet.and(page.locator(":focus-within"))).toBeVisible();
 		await page.keyboard.press("Escape");
 		await expect(sheet).toBeHidden();
 		await expect(strip).toBeFocused();
