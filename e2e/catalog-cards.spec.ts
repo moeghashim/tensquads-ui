@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
-import { openPreview, type PreviewState } from "./helpers/preview";
 import { isRouteSelected } from "./helpers/e2e-filters";
+import { openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 

@@ -98,14 +98,15 @@ const specimenWidths: Partial<Record<ComponentName, string>> = {
 	Breadcrumbs: "max-content",
 	BulkGeneration: "26rem",
 	CodeBlock: "27rem",
-	CopyField: "30rem",
+	CopyField: "27rem",
 	GenerationQueue: "30rem",
 	GoalCard: "28rem",
-	HoursGrid: "30rem",
+	HoursGrid: "22rem",
 	LiveRuns: "26rem",
 	MiniMap: "24rem",
 	OtpInput: "max-content",
 	Pagination: "max-content",
+	Progress: "14rem",
 	RecordTable: "22rem",
 	ScatterPlot: "24rem",
 	SearchActivity: "22.5rem",
@@ -122,6 +123,15 @@ const specimenWidths: Partial<Record<ComponentName, string>> = {
 
 /** A small specimen in a catalog card grows up to this much. Elsewhere it stays at its real size. */
 const CARD_MAX_SCALE = 1.35;
+
+/** A specimen of one or two small marks grows more, so it does not sit in an empty box. */
+const cardMaxScales: Partial<Record<ComponentName, number>> = {
+	Citation: 2.4,
+	Kbd: 2.4,
+	RollingNumber: 1.7,
+	StatusIcon: 1.7,
+	ThemeToggle: 2,
+};
 
 /** What a streamed preview does when its card is active: the same stream with a new value. */
 const playedStreams: Partial<Record<ComponentName, (stream: string) => string>> = {
@@ -158,7 +168,7 @@ export function CatalogPreview({
 			const availableWidth = frame.clientWidth - 24;
 			const availableHeight = frame.clientHeight - 24;
 			if (availableWidth <= 0 || availableHeight <= 0 || !content.offsetWidth || !content.offsetHeight) return;
-			const maxScale = frame.closest("[data-play-card]") ? CARD_MAX_SCALE : 1;
+			const maxScale = frame.closest("[data-play-card]") ? (cardMaxScales[name] ?? CARD_MAX_SCALE) : 1;
 			const scale = Math.min(maxScale, availableWidth / content.offsetWidth, availableHeight / content.offsetHeight);
 			content.style.setProperty("--specimen-scale", String(Math.max(0, scale)));
 			content.dataset.scaled = "true";

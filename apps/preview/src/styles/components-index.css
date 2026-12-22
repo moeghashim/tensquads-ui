@@ -187,6 +187,11 @@
 		overflow: hidden;
 	}
 
+	/* A preview out of view is not laid out or painted. The stage keeps its size. */
+	[data-play-card] .component-card__stage {
+		content-visibility: auto;
+	}
+
 	.idx-card.component-card:focus-visible {
 		outline: 2px solid var(--ts-ring);
 		outline-offset: 2px;
@@ -227,9 +232,25 @@
 		block-size: 8rem;
 	}
 
-	[data-play-card] .ts-time-input__segment {
-		inline-size: auto;
-		min-inline-size: 3ch;
+	[data-play-card] input[data-slot="time-input-segment"].ts-time-input__segment {
+		inline-size: calc(3ch + var(--ts-space-2));
+	}
+
+	/* The card shows the map itself. The graph behind it would show half a node at each edge. */
+	[data-play-card] .component-card__specimen .minimap-preview--specimen .ts-canvas {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	[data-play-card] .minimap-preview--specimen .ts-canvas__world {
+		visibility: hidden;
+	}
+
+	[data-play-card] .minimap-preview--specimen .ts-minimap {
+		inset: 0;
+		margin: auto;
+		inline-size: 18rem;
+		block-size: 11rem;
 	}
 
 	/* Nothing in a card moves until the card is active. */
