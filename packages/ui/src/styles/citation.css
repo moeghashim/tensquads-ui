@@ -134,7 +134,7 @@
 		block-size: 100%;
 	}
 
-	:dir(rtl) .ts-citation-popover__link-icon > svg {
+	.ts-citation-popover__link-icon > svg:dir(rtl) {
 		transform: scaleX(-1);
 	}
 

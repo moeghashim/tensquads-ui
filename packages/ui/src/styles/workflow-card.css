@@ -19,7 +19,7 @@
 		overflow: clip;
 	}
 	.ts-workflow-card__thumbnail svg { display: block; inline-size: 100%; block-size: 100%; }
-	.ts-workflow-card:dir(rtl) .ts-workflow-card__thumbnail svg { transform: scaleX(-1); }
+	.ts-workflow-card .ts-workflow-card__thumbnail svg:dir(rtl) { transform: scaleX(-1); }
 	.ts-workflow-card__edge { fill: none; stroke: var(--ts-edge); stroke-width: 0.5px; vector-effect: non-scaling-stroke; }
 	.ts-workflow-card__node { fill: var(--ts-node-surface); rx: var(--ts-radius-xl); stroke: var(--ts-panel-border); vector-effect: non-scaling-stroke; }
 	.ts-workflow-card__tile { fill: var(--ts-node-tint); rx: var(--ts-radius-md); }

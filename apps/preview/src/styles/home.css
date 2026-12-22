@@ -68,7 +68,7 @@
 		inline-size: var(--ts-icon-xs);
 		block-size: var(--ts-icon-xs);
 	}
-	[dir="rtl"] .home-pill__arrow svg {
+	.home-pill__arrow svg:dir(rtl) {
 		transform: scaleX(-1);
 	}
 	.home-hero h1 {
@@ -80,7 +80,7 @@
 		font-weight: var(--ts-heading-4xl-font-weight);
 		letter-spacing: var(--ts-heading-4xl-letter-spacing);
 	}
-	[dir="rtl"] .home-hero h1 {
+	.home-hero h1:dir(rtl) {
 		line-height: 1.18;
 	}
 	.home-hero__lead {

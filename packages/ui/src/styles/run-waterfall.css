@@ -201,12 +201,12 @@
 		line-height: var(--ts-text-xs-line-height);
 	}
 
-	:dir(rtl) .ts-wf-tick {
+	.ts-wf-tick:dir(rtl) {
 		transform: translateY(-50%) translateX(50%);
 	}
 
 	.ts-wf-tick.is-first,
-	:dir(rtl) .ts-wf-tick.is-first {
+	.ts-wf-tick.is-first:dir(rtl) {
 		transform: translateY(-50%);
 	}
 
@@ -214,7 +214,7 @@
 		transform: translateY(-50%) translateX(-100%);
 	}
 
-	:dir(rtl) .ts-wf-tick.is-last {
+	.ts-wf-tick.is-last:dir(rtl) {
 		transform: translateY(-50%) translateX(100%);
 	}
 
@@ -224,12 +224,12 @@
 		transform: translateX(-50%);
 	}
 
-	:dir(rtl) .ts-wf-axis.has-now .ts-wf-tick {
+	.ts-wf-axis.has-now .ts-wf-tick:dir(rtl) {
 		transform: translateX(50%);
 	}
 
 	.ts-wf-axis.has-now .ts-wf-tick.is-first,
-	:dir(rtl) .ts-wf-axis.has-now .ts-wf-tick.is-first {
+	.ts-wf-axis.has-now .ts-wf-tick.is-first:dir(rtl) {
 		transform: none;
 	}
 
@@ -237,7 +237,7 @@
 		transform: translateX(-100%);
 	}
 
-	:dir(rtl) .ts-wf-axis.has-now .ts-wf-tick.is-last {
+	.ts-wf-axis.has-now .ts-wf-tick.is-last:dir(rtl) {
 		transform: translateX(100%);
 	}
 
@@ -257,7 +257,7 @@
 		z-index: 2;
 	}
 
-	:dir(rtl) .ts-wf-now-tag {
+	.ts-wf-now-tag:dir(rtl) {
 		transform: translateX(50%);
 	}
 
@@ -308,7 +308,7 @@
 		background: var(--ts-info-solid);
 	}
 
-	:dir(rtl) .ts-wf-playhead__dot {
+	.ts-wf-playhead__dot:dir(rtl) {
 		transform: translateX(50%);
 	}
 
@@ -414,7 +414,7 @@
 		rotate: -90deg;
 	}
 
-	:dir(rtl) .ts-wf-fold[data-expanded="false"] .ts-wf-fold__ico {
+	.ts-wf-fold[data-expanded="false"] .ts-wf-fold__ico:dir(rtl) {
 		rotate: 90deg;
 	}
 
@@ -591,7 +591,7 @@
 		transform: translateX(-100%);
 	}
 
-	:dir(rtl) .ts-wf-dur--before {
+	.ts-wf-dur--before:dir(rtl) {
 		transform: translateX(100%);
 	}
 
@@ -916,7 +916,7 @@
 		translate: var(--ts-space-4) 0;
 	}
 
-	:dir(rtl) [data-slot="dialog-content"].ts-wf-sheet--side:is([data-starting-style], [data-ending-style]) {
+	[data-slot="dialog-content"].ts-wf-sheet--side:is([data-starting-style], [data-ending-style]):dir(rtl) {
 		translate: calc(-1 * var(--ts-space-4)) 0;
 	}
 
