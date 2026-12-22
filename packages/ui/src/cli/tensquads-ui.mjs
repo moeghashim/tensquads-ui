@@ -209,6 +209,24 @@ function entryPoint(cwd, target) {
 	return { base, styles: `${file} (for example ${posix.join(folder, "main.tsx")})`, page: file };
 }
 
+// The styles of a new create-next-app or create-vite app are not in a layer, so they win over the library styles.
+const STARTER_STYLES = [
+	{ path: "app/globals.css", mark: "--background", from: "app/layout" },
+	{ path: "src/app/globals.css", mark: "--background", from: "src/app/layout" },
+	{ path: "src/index.css", mark: "#root", from: "src/main" },
+];
+
+async function starterNote(cwd) {
+	for (const { path, mark, from } of STARTER_STYLES) {
+		const file = ["tsx", "jsx", "js"].map((ext) => `${from}.${ext}`).find((name) => existsSync(join(cwd, name)));
+		const sheet = `./${posix.basename(path)}`;
+		if (!file || !existsSync(join(cwd, path))) continue;
+		if (!(await readFile(join(cwd, path), "utf8")).includes(mark)) continue;
+		if (!(await readFile(join(cwd, file), "utf8")).includes(sheet)) continue;
+		return `Delete the line that imports ${sheet} from ${file}: the starter styles override the library styles.`;
+	}
+}
+
 async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	const entry = entryPoint(cwd, target);
 	// `path` is relative to the templates folder, as in "dashboard/Dashboard".
@@ -229,6 +247,8 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	].map((path) => `import "${path}";`);
 
 	const lines = ["", `1. Styles. Add these lines to ${entry.styles}, in this order:`, "", ...imports];
+	const starter = await starterNote(cwd);
+	if (starter) lines.push("", starter);
 	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
 	const pages = fences(copyIt, "tsx");
 	for (const [index, { code, lead }] of pages.entries()) {
