@@ -1,0 +1,30 @@
+
+> @tensquads/ui@0.27.0 release:pack {run-worktree}/.local007
+> node scripts/release-pack.mjs
+
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @tensquads/ui@0.27.0 prepare
+> node scripts/build.mjs
+
+npm warn Unknown env config "npm-globalconfig". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "verify-deps-before-run". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "_jsr-registry". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+file://{run-worktree}/.local007/scripts/package-content.mjs:40
+	if (problems.length > 0) throw new Error(`The packed file is wrong:\n${problems.join("\n")}`);
+	                               ^
+
+Error: The packed file is wrong:
+missing THIRD_PARTY_NOTICES.md
+fixture: packages/ui/dist/styles/probe.fixture.d.ts
+fixture: packages/ui/dist/styles/probe.fixture.js
+fixture: packages/ui/dist/styles/probe.fixture.ts
+test: packages/ui/dist/styles/probe.test.ts
+secret text: templates/owner-home/unsafe.md
+    at checkPackageContent (file://{run-worktree}/.local007/scripts/package-content.mjs:40:33)
+    at async file://{run-worktree}/.local007/scripts/release-pack.mjs:33:1
+
+Node.js v26.13.1
+ ELIFECYCLE  Command failed with exit code 1.

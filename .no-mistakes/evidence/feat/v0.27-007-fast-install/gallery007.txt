@@ -1,0 +1,43 @@
+en
+Goal: make a new React app that shows one working screen from @tensquads/ui.
+
+Read this page first: https://tensquads-ui-preview.moe-678.workers.dev/start.md
+
+Run these commands:
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+npx tensquads-ui add owner-home
+
+Then do what the last command prints. Put the style lines in src/main.tsx in place of the index.css import, and the page in src/App.tsx. Replace the sample data with my data. Use the app shell only if my app has more than one page: npx tensquads-ui add app-shell.
+
+To check: npm run build passes. Then do rule 5 of the start page.
+ar
+الهدف: إنشاء تطبيق React جديد يعرض شاشة واحدة جاهزة من @tensquads/ui.
+
+اقرأ هذه الصفحة أولًا: https://tensquads-ui-preview.moe-678.workers.dev/start.md
+
+نفّذ هذه الأوامر:
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+npx tensquads-ui add owner-home
+
+بعدها نفّذ ما يطبعه الأمر الأخير. ضع أسطر الأنماط في src/main.tsx مكان السطر الذي يستورد index.css، وضع الصفحة في src/App.tsx. ضع بيانات التطبيق مكان البيانات التجريبية. لا تستخدم هيكل التطبيق إلا إذا كان للتطبيق أكثر من صفحة: npx tensquads-ui add app-shell.
+
+للتحقق: ينجح الأمر npm run build، ثم طبّق القاعدة ٥ في صفحة البداية.
+/start.md
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+/llms.txt
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+/AGENTS.md
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+/skill.md
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+/get-started.md
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+/index.md
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz

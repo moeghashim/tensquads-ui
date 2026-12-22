@@ -1,0 +1,13 @@
+README.md
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+npm install github:moeghashim/tensquads-ui#<commit-sha>
+pnpm add github:moeghashim/tensquads-ui#<commit-sha>
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+Or with pnpm: `pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz` (see [Install](#install)).
+DESIGN.md
+1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
+llms.txt
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+.agents/skills/tensquads-ui/SKILL.md
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz

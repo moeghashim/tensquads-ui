@@ -1,0 +1,73 @@
+[WebServer] (node:86233) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 2 workers
+
+(node:86289) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:86290) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+# Owner home
+
+Show the owner today's numbers, one decision and the squad's work.
+
+## Tasks
+
+decide as an owner • see today at a glance • اتخاذ قرار المالك • نظرة على يومك
+
+## When to use
+
+What Owner home is built for, and when another template fits better.
+
+### Use it when
+
+- The first screen: what happened and what needs a decision.
+
+### When not to use
+
+- For many metrics and a records table, use Dashboard instead.
+
+## Code
+
+- [View on GitHub](https://github.com/moeghashim/tensquads-ui/tree/main/templates/owner-home)
+
+### OwnerHome.tsx
+
+```tsx
+"use client";
+
+import {
+	ApprovalCard,
+	Badge,
+	BarChart,
+	Button,
+	Card,
+	Dialog,
+	DialogBackdrop,
+	DialogContent,
+	DialogTitle,
+	DialogTrigger,
+	Input,
+	PageHeader,
+	Squadmate,
+	StatTile,
+	TaskQueue,
+	type TaskQueueItem,
+	ThemeToggle,
+} from "@tensquads/ui/react";
+import type { Locale } from "@tensquads/ui/schemas";
+import { type FormEvent, useEffect, useState } from "react";
+import { type Own
+  ✓   1 e2e/fast-local.spec.ts:3:1 › release instructions (718ms)
+  ✓   2 e2e/component-motion.spec.ts:43:2 › existing components under reduced motion › press and icon swap controls avoid scale under reduced motion (738ms)
+  ✓   3 e2e/get-started.spec.ts:11:1 › getting started covers agent setup (418ms)
+  ✓   4 e2e/get-started.spec.ts:57:1 › getting started opens with the agent prompt for a new app (942ms)
+  ✓   5 e2e/get-started.spec.ts:75:1 › the Arabic prompt gives text and commands their own direction (539ms)
+  ✓   7 e2e/get-started.spec.ts:89:1 › getting started code blocks copy their content (461ms)
+  ✓   6 e2e/get-started.spec.ts:135:1 › both setup paths show the release address and matching agent instructions (894ms)
+  ✓   8 e2e/preview.spec.ts:23:2 › install copy handles denied clipboard in en light (2.5s)
+  ✓   9 e2e/preview.spec.ts:23:2 › install copy handles unavailable clipboard in en light (2.5s)
+  ✓  10 e2e/preview.spec.ts:66:1 › home renders the screen, wall, stats, browse tabs, and stream demo (2.8s)
+  ✓  11 e2e/preview.spec.ts:181:1 › homepage aligns the install bar and stream panes and switches browse groups (2.5s)
+
+  11 passed (9.6s)

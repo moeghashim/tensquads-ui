@@ -1,0 +1,13 @@
+
+> @tensquads/ui@0.27.0 release:pack {run-worktree}/.local007
+> node scripts/release-pack.mjs
+
+file://{run-worktree}/.local007/scripts/release-pack.mjs:19
+	throw new Error(`The tag ${tag} is on another commit. Raise the version in package.json.`);
+	      ^
+
+Error: The tag v0.27.0 is on another commit. Raise the version in package.json.
+    at file://{run-worktree}/.local007/scripts/release-pack.mjs:19:8
+
+Node.js v26.13.1
+ ELIFECYCLE  Command failed with exit code 1.

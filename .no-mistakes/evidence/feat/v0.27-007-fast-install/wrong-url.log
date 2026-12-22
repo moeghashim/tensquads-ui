@@ -1,0 +1,27 @@
+
+ RUN  v5.1.0 {run-worktree}/.local007
+
+ ❯ scripts/release.test.ts (2 tests | 1 failed | 1 skipped) 4ms
+   ❯ release address (2)
+     × matches D79 in the release URL and generated start command 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/release.test.ts > release address > matches D79 in the release URL and generated start command
+AssertionError: expected [ Array(116) ] to include 'npm install https://github.com/moegha…'
+ ❯ scripts/release.test.ts:35:35
+     33|   expect(tag).toBe(`v${version}`);
+     34|   expect(releaseAddress(version)).toBe(address);
+     35|   expect(startText().split("\n")).toContain(`npm install ${address}`);
+       |                                   ^
+     36|  });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  12:49:35
+   Duration  271ms (transform 46%, setup 34%, import 17%, tests 2%, worker 1%)
+

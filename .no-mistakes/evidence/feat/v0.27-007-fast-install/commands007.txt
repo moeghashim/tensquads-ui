@@ -1,0 +1,11 @@
+README.md npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+README.md pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+README.md npm install github:moeghashim/tensquads-ui#<commit-sha>
+README.md pnpm add github:moeghashim/tensquads-ui#<commit-sha>
+README.md npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+README.md pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+DESIGN.md npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+llms.txt npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+.agents/skills/tensquads-ui/SKILL.md npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+Adversarial generated start npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.26.0/wrong.tgz
+Current generated start npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
