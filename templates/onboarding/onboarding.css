@@ -1946,11 +1946,11 @@
 }
 
 .ob-shell[data-ob-arrive="back"],
-.ob-shell[dir="rtl"][data-ob-arrive="forward"] {
+.ob-shell[data-ob-arrive="forward"]:dir(rtl) {
 	--ob-arrive-x: calc(-1 * var(--ts-space-6));
 }
 
-.ob-shell[dir="rtl"][data-ob-arrive="back"] {
+.ob-shell[data-ob-arrive="back"]:dir(rtl) {
 	--ob-arrive-x: var(--ts-space-6);
 }
 

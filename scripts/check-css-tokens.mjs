@@ -72,6 +72,7 @@ export async function checkDirectory(directory, find = findRawColors) {
 async function run() {
 	const stylesDirectory = fileURLToPath(new URL("../packages/ui/src/styles/", import.meta.url));
 	const templatesDirectory = fileURLToPath(new URL("../templates/", import.meta.url));
+	const galleryDirectory = fileURLToPath(new URL("../apps/preview/src/styles/", import.meta.url));
 	const failures = await checkDirectory(stylesDirectory);
 	if (failures.length) {
 		console.error("Raw color literals found in UI styles. Use Agent-UI color tokens instead:");
@@ -83,6 +84,7 @@ async function run() {
 	const directionFailures = [
 		...(await checkDirectory(stylesDirectory, findDirectionSelectors)),
 		...(await checkDirectory(templatesDirectory, findDirectionSelectors)),
+		...(await checkDirectory(galleryDirectory, findDirectionSelectors)),
 	];
 	if (directionFailures.length) {
 		console.error("Ancestor direction selectors found. Use :dir(rtl) on the element or a logical property:");
