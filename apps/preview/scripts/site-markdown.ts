@@ -13,6 +13,7 @@ import { siteCopy } from "../src/copy";
 import { formatNumber, homeCopy } from "../src/copy/home";
 import { type StageView, stageCopy, stageViews } from "../src/copy/home-stage";
 import { credits, creditsTitles } from "../src/credits";
+import { superAdminCopy } from "../../../templates/super-admin/copy";
 import { demoCopy, storeHeader } from "../src/dashboard-copy";
 import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
 import enDashboard from "../src/fixtures/dashboard-data.fixture.en.json";
@@ -238,7 +239,7 @@ function routePages(locale: Locale, commit: string): RoutePages {
 	};
 	const admin = demoCopy[locale];
 	const store = storeHeader[locale];
-	const stats = (key: "admin" | "home") =>
+	const stats = (key: "home") =>
 		dashboardData[locale].stats[key]
 			.map(({ label, value, foot }) => `- **${label}** — ${value}${foot ? ` (${foot})` : ""}`)
 			.join("\n");
@@ -620,16 +621,18 @@ function routePages(locale: Locale, commit: string): RoutePages {
 			page(
 				"/dashboards/admin",
 				design.admin,
-				admin.companiesSubtitle,
+				admin.adminSummary,
 				blocks(
 					store.demo,
 					heading(2, admin.howItWorks),
 					admin.adminLede,
-					heading(2, admin.companies),
-					stats("admin"),
-					[item(admin.imagesTitle, "/dashboards/admin?view=images", admin.imagesSubtitle)].join("\n"),
+					[
+						item(superAdminCopy[locale].nav.stores, "/templates/super-admin", admin.adminSummary),
+						item(admin.imagesTitle, "/dashboards/admin?view=images", admin.imagesSubtitle),
+					].join("\n"),
 					componentItem("DataTable"),
 					componentItem("BarChart"),
+					componentItem("AccessBar"),
 				),
 			),
 		],

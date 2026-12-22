@@ -82,3 +82,7 @@ Amounts and times keep their order in Arabic.
 ## Accessibility
 
 One table with sortable headers. Each icon button has its full name.
+
+## Your own views
+
+`views` adds items to the sidebar, below "Access log". Each view has an `id`, a `label`, an `icon`, a `count` and its `content`. You hold which view is open in `view`. `onViewChange` gives the new id, or `undefined` when a person goes back to the stores or the access log.

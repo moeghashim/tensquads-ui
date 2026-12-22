@@ -93,38 +93,6 @@
         ]
       }
     ],
-    "admin": [
-      {
-        "label": "Companies",
-        "value": "9",
-        "foot": "Across all plans"
-      },
-      {
-        "label": "Active companies",
-        "value": "6",
-        "foot": "Currently subscribed"
-      },
-      {
-        "label": "Squads",
-        "value": "66",
-        "foot": "Across all companies"
-      },
-      {
-        "label": "Tasks done 7d",
-        "value": "4,765",
-        "foot": "In the last 7 days"
-      },
-      {
-        "label": "Monthly recurring",
-        "value": "$1,294",
-        "foot": "Current monthly value"
-      },
-      {
-        "label": "All-time value",
-        "value": "$14,568",
-        "foot": "Since launch"
-      }
-    ],
     "images": [
       {
         "label": "Images",
@@ -153,40 +121,6 @@
       }
     ]
   },
-  "companiesChart": [
-    {
-      "label": "W1",
-      "value": 4
-    },
-    {
-      "label": "W2",
-      "value": 5
-    },
-    {
-      "label": "W3",
-      "value": 4
-    },
-    {
-      "label": "W4",
-      "value": 7
-    },
-    {
-      "label": "W5",
-      "value": 6
-    },
-    {
-      "label": "W6",
-      "value": 8
-    },
-    {
-      "label": "W7",
-      "value": 9
-    },
-    {
-      "label": "W8",
-      "value": 11
-    }
-  ],
   "revenueChart": [
     {
       "label": "1",
@@ -444,7 +378,6 @@
     }
   ],
   "imagesAttention": "2 images need attention",
-  "squadsOnline": "53 squads online now",
   "ownerSquadsOnline": "4 of 5 squads online",
   "attentionCount": 2
 }

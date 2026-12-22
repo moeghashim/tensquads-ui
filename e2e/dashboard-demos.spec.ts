@@ -1,28 +1,18 @@
 import { expect, test } from "@playwright/test";
 import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
-test("admin dashboard filters companies and selects image details", async ({ page }) => {
+test("admin dashboard shows the stores and keeps Squad images", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/admin");
-	await expect(page.getByRole("row")).toHaveCount(10);
-	await expect(page.locator(".ts-bars__labels")).toContainText([
-		"Growth4 companies · 27 squads",
-		"Starter3 companies · 17 squads",
-		"Scale2 companies · 22 squads",
-	]);
-	await expect(page.locator(".ts-bar-chart__segment").first()).toHaveClass(/segment--subtle/);
-	await expect(page.locator(".ts-bar-chart__segment").last()).toHaveClass(/segment--strong/);
-	const online = await page.getByRole("row").all();
-	const onlineCounts = await Promise.all(online.slice(1).map((row) => row.getByRole("cell").last().textContent()));
-	expect(onlineCounts.reduce((sum, value) => sum + Number.parseInt(value ?? "0", 10), 0)).toBe(53);
-	await page.getByRole("button", { name: "Trial", exact: true }).click();
-	await expect(page.getByRole("row")).toHaveCount(3);
-	await page.getByRole("button", { name: "All", exact: true }).click();
-	await page.getByRole("textbox", { name: "Search companies" }).fill("northstar");
-	await expect(page.getByRole("row")).toHaveCount(2);
-	await page.getByRole("textbox", { name: "Search companies" }).fill("no matching company");
-	await expect(page.locator("[data-slot='empty-state']")).toBeVisible();
-	await page.getByRole("button", { name: "Clear filters" }).click();
-	await page.getByRole("button", { name: "Squad images" }).click();
+	await expect(page.getByRole("heading", { level: 2, name: "Stores", exact: true })).toBeVisible();
+	await expect(page.locator(".super-admin__table tbody tr")).toHaveCount(9);
+	await expect(page.getByRole("button", { name: "Usage and billing" })).toHaveCount(0);
+	await expect(page.getByRole("button", { name: "Admin users" })).toHaveCount(0);
+	await expectAccessible(page);
+	await page.getByRole("button", { name: "View as owner: Harbor Grill" }).first().click();
+	await expect(page.locator(".ts-access-bar__who")).toBeFocused();
+	await page.getByRole("button", { name: "Leave" }).click();
+	await expect(page.getByRole("heading", { level: 2, name: /Harbor Grill/ })).toBeFocused();
+	await page.getByRole("button", { name: /^Squad images/ }).click();
 	await expect(page).toHaveURL(/view=images/);
 	await page.getByRole("button", { name: "With bugs" }).click();
 	await expect(page.getByRole("row")).toHaveCount(5);
@@ -38,12 +28,15 @@ test("admin dashboard filters companies and selects image details", async ({ pag
 	await expect(page.locator(".dashboard-stack .ts-card").nth(1)).toContainText("No open bugs");
 	await expect(page.locator(".dashboard-stack .ts-card").nth(2).locator(".dashboard-inset-row")).toHaveCount(4);
 	await expectAccessible(page);
+	await page.getByRole("button", { name: /^Stores/ }).click();
+	await expect(page).not.toHaveURL(/view=/);
+	await expect(page.getByRole("heading", { level: 2, name: "Stores", exact: true })).toBeVisible();
 	await expectNoHorizontalScroll(page);
 });
 
 test("admin image records and reference totals agree in en", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/admin");
-	await page.getByRole("button", { name: "Squad images" }).click();
+	await page.getByRole("button", { name: /^Squad images/ }).click();
 	await expect(page.locator(".ts-stat-tile__value [aria-live]")).toHaveText(["7", "127", "8", "15", "4"]);
 	await expect(page.locator(".ts-stat-tile__footer")).toHaveText([
 		"3 stable · 2 beta or draft",
@@ -108,7 +101,7 @@ test("store approvals send a command and launcher preserves URL state", async ({
 	await expect(page).toHaveURL(/\/chat\?.*locale=en.*dir=ltr.*theme=light/);
 });
 
-for (const view of ["home", "companies", "images"] as const) {
+for (const view of ["home", "stores", "images"] as const) {
 	test(`dashboard ${view} layout across responsive widths`, async ({ page }) => {
 		for (const width of [1440, 1180, 760, 390]) {
 			await page.setViewportSize({ width, height: 900 });
@@ -119,19 +112,18 @@ for (const view of ["home", "companies", "images"] as const) {
 			);
 			if (view === "images") {
 				if (width <= 760) {
-					await expect(page.locator(".ts-sidebar-mobile-bar")).toContainText("Platform admin");
+					await expect(page.locator(".ts-sidebar-mobile-bar")).toContainText("TenSquads admin");
 					await page.getByRole("button", { name: "Open navigation" }).click();
 				}
-				await page.getByRole("button", { name: "Squad images" }).click();
+				await page.getByRole("button", { name: /^Squad images/ }).click();
 				await expect(page).toHaveURL(/view=images/);
 				await expect(page.getByRole("dialog")).toHaveCount(0);
 				await expect(page.locator(".template-detail-rows")).toContainText("6 hours ago");
 			}
 			await expect(page.locator(".sl-demo-intro h1")).toBeVisible();
-			await expect(page.locator(".dashboard-panel h2").first()).toBeVisible();
-			if (view === "companies") {
-				await expect(page.locator(".ts-bars__labels")).toContainText(["Growth4", "Starter3", "Scale2"]);
-				await expect(page.locator(".ts-bar-chart__legend li")).toHaveText(["Prior weeks", "This week"]);
+			await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
+			if (view === "stores") {
+				await expect(page.getByRole("button", { name: "View as owner: Harbor Grill" }).first()).toBeVisible();
 			} else if (view === "home") {
 				await expect(page.locator(".ts-bar-chart__legend li")).toHaveText(["Previous week", "This week"]);
 				await expect(page.locator(".ts-stat-tile__delta")).toHaveCount(4);
@@ -203,7 +195,7 @@ test("Arabic dashboard metrics, counts and chart labels use Arabic-Indic digits"
 	const state = { locale: "ar", direction: "rtl", theme: "light" } as const;
 	for (const [path, expectedMetric, additionalValues] of [
 		["/dashboards/home", "١٬٢٨٤", ".ts-card__count"],
-		["/dashboards/admin", "٤٬٧٦٥", ".ts-bars__labels, .dashboard-numeric, .ts-sidebar-count"],
+		["/dashboards/admin", "٤٧", ".ts-bars__labels, .ts-sidebar-count"],
 		["/templates/dashboard", "١٨٦", ".ts-bars__labels"],
 	] as const) {
 		await openPreview(page, state, path);
@@ -236,7 +228,7 @@ for (const route of ["home", "admin"]) {
 	test(`Dashboard implementation notes start collapsed on ${route}`, async ({ page }) => {
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, `/dashboards/${route}`);
 		const summary = page.getByText("How it works", { exact: true });
-		const notes = page.getByText(/Full-width demo/);
+		const notes = page.getByText(/Full-width demo/).first();
 		await expect(notes).toBeHidden();
 		if (route === "home")
 			await expect(page.getByText("An assistant cannot approve money without you.")).toBeVisible();

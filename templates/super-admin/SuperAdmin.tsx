@@ -45,7 +45,15 @@ export type SuperAdminProps = {
 	/** Why the whole page has no data. */
 	status?: LoadStatus;
 	onRetry?: () => void;
+	/** Views of the host beside the stores and the access log. */
+	views?: readonly AdminView[];
+	/** The id of the open view of the host. */
+	view?: string;
+	/** A person opens a view of the host, or leaves it with `undefined`. */
+	onViewChange?: (view: string | undefined) => void;
 };
+
+export type AdminView = { id: string; label: string; icon?: ReactNode; count?: string; content: ReactNode };
 
 /** The admin of a platform: every store, what it costs, what is broken and what its owner sees. */
 export function SuperAdmin({ locale = "en", onLocaleChange, ...props }: SuperAdminProps) {
@@ -98,7 +106,12 @@ function useFocusAfterNavigation() {
 	useEffect(() => {
 		if (!target) return;
 		// A new screen starts at its top. A section of a screen scrolls into view with its focus.
-		if (target.focus === "bar" || target.focus === "title") main.current?.scrollIntoView?.({ block: "start" });
+		const top = main.current;
+		if (top && (target.focus === "bar" || target.focus === "title")) {
+			// The margin is the room that a sticky header of the host covers.
+			const margin = Number.parseFloat(getComputedStyle(top).scrollMarginBlockStart) || 0;
+			if (top.getBoundingClientRect().top < margin) top.scrollIntoView?.({ block: "start" });
+		}
 		if (target.focus === "bar") {
 			main.current?.querySelector<HTMLElement>(".ts-access-bar__who")?.focus();
 			return;
@@ -195,6 +208,9 @@ function Admin({
 	cards: ownCards = {},
 	status,
 	onRetry,
+	views = [],
+	view,
+	onViewChange,
 }: AdminProps) {
 	const ui = makeUi(locale, { currency, headingLevel, onRetry });
 	const [list, setList] = useState<ListChoice>(firstChoice);
@@ -214,7 +230,9 @@ function Admin({
 	const [notice, setNotice] = useState<{ storeId: string; tone: "info" | "danger"; text: string }>();
 	const busy = useRef({ opening: false, leaving: false });
 	const store = "id" in screen ? stores.find((item) => item.id === screen.id) : undefined;
+	const hostView = views.find((item) => item.id === view);
 	const open = (next: Screen, focus: Target = "title") => {
+		onViewChange?.(undefined);
 		setNotice(undefined);
 		setScreen(next);
 		focusOn(focus);
@@ -339,14 +357,18 @@ function Admin({
 					admin={admin}
 					brandMark={brandMark}
 					needCount={needingStores(stores).length}
-					current={screen.name === "log" ? "log" : "stores"}
+					current={hostView?.id ?? (screen.name === "log" ? "log" : "stores")}
+					views={views}
+					onView={(id) => onViewChange?.(id)}
 					onStores={() => open({ name: "stores" })}
 					onLog={() => open({ name: "log" })}
 					changeLocale={changeLocale}
 				/>
 			</aside>
 			<main id="main" className="super-admin__main">
-				{screen.name === "log" ? (
+				{hostView ? (
+					hostView.content
+				) : screen.name === "log" ? (
 					<AccessLog ui={ui} stores={stores} visits={visits} sample={given === sampleStores} status={cards.log} />
 				) : store ? (
 					<StorePage
@@ -401,12 +423,16 @@ function AdminSidebar({
 	onStores,
 	onLog,
 	changeLocale,
+	views,
+	onView,
 }: {
+	views: readonly AdminView[];
+	onView: (id: string) => void;
 	ui: Ui;
 	admin: AdminUser;
 	brandMark: ReactNode;
 	needCount: number;
-	current: "stores" | "log";
+	current: string;
 	onStores: () => void;
 	onLog: () => void;
 	changeLocale: () => void;
@@ -429,6 +455,17 @@ function AdminSidebar({
 				<SidebarItem icon={<Icon name="clock" size={16} />} active={current === "log"} onClick={onLog}>
 					{copy.nav.log}
 				</SidebarItem>
+				{views.map((item) => (
+					<SidebarItem
+						key={item.id}
+						icon={item.icon}
+						count={item.count}
+						active={current === item.id}
+						onClick={() => onView(item.id)}
+					>
+						{item.label}
+					</SidebarItem>
+				))}
 			</div>
 			<div className="super-admin__language">
 				<Button variant="ghost" size="sm" pill lang={locale === "en" ? "ar" : "en"} onClick={changeLocale}>

@@ -1,57 +1,22 @@
 import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import {
-	Badge,
-	BarChart,
-	Bars,
-	Button,
-	Card,
-	DataTable,
-	EmptyState,
-	EntityCell,
-	Input,
-	PageHeader,
-	PersonCell,
-	Sidebar,
-	SidebarBrand,
-	SidebarItem,
-	SidebarSection,
-	SidebarUser,
-	StatTile,
-} from "@tensquads/ui/react";
-import { useMemo, useState } from "react";
+import { Badge, Button, Card, DataTable, PageHeader, StatTile } from "@tensquads/ui/react";
+import { useState } from "react";
+import { SuperAdmin } from "../../../../templates/super-admin/SuperAdmin";
 import { siteCopy } from "../copy";
 import { adminViews } from "../dashboard-copy";
+import { signal } from "../design-assets";
 import arImages from "../fixtures/dashboard-images.fixture.ar.json";
 import enImages from "../fixtures/dashboard-images.fixture.en.json";
 import { getPreviewState, readerSearch } from "../state";
-import { DashboardFrame, DemoPill, dashboardData, dashboardNumberLocale, demoCopy, Icon } from "./-dashboards.shared";
+import { DemoPill, dashboardData, dashboardNumberLocale, demoCopy, Icon } from "./-dashboards.shared";
 
+import "../../../../templates/app-shell/app-shell.css";
+import "../../../../templates/dashboard/dashboard.css";
 import "../../../../templates/list-detail/list-detail.css";
+import "../../../../templates/super-admin/super-admin.css";
 
 export const Route = createFileRoute("/dashboards/admin")({ component: AdminDashboard });
 
-type Company = {
-	id: string;
-	name: string;
-	mission: string;
-	owner: string;
-	email: string;
-	plan: string;
-	subscription: string;
-	started: string;
-	value: string;
-	squads: number;
-	online: number;
-};
-const companyFixtures = import.meta.glob<string>("../fixtures/dashboard-companies.fixture.*.json", {
-	eager: true,
-	query: "?raw",
-	import: "default",
-});
-const companiesByLocale = {
-	en: JSON.parse(companyFixtures["../fixtures/dashboard-companies.fixture.en.json"] ?? "[]") as Company[],
-	ar: JSON.parse(companyFixtures["../fixtures/dashboard-companies.fixture.ar.json"] ?? "[]") as Company[],
-};
 type ImageFixture = {
 	id: string;
 	name: string;
@@ -88,66 +53,14 @@ function AdminDashboard() {
 	const { locale, direction } = getPreviewState(search);
 	const copy = demoCopy[locale];
 	const { format: numberText } = new Intl.NumberFormat(dashboardNumberLocale(locale));
-	const adminCopy = siteCopy[locale].adminDemo;
 	const destinationSearch = readerSearch(search);
-	const view = adminViews.find((value) => value === search.view) ?? adminViews[0];
+	const view = adminViews.find((value) => value === search.view);
 	const navigate = useNavigate();
-	const [filter, setFilter] = useState("All");
-	const [query, setQuery] = useState("");
-	const rows = useMemo(
-		() =>
-			companiesByLocale[locale].filter(
-				(company) =>
-					(filter === "All" || company.subscription === filter) &&
-					`${company.name} ${company.mission} ${company.owner}`.toLowerCase().includes(query.toLowerCase()),
-			),
-		[filter, query, locale],
-	);
-	const items = [copy.companies, copy.imagesTitle];
-	const setView = (next: (typeof adminViews)[number]) =>
-		void navigate({ to: ".", search: { ...search, view: next } as never });
+	const go = (next: Record<string, unknown>) => void navigate({ to: ".", search: next as never });
 	const data = dashboardData[locale];
-	const stats =
-		view === "companies"
-			? data.stats.admin.map((stat, index) => ({
-					...stat,
-					foot:
-						index === 0 || index === 3 || index === 4
-							? undefined
-							: [
-									adminCopy.companyDelta,
-									adminCopy.trialPaused,
-									adminCopy.onlineNow,
-									adminCopy.tasksDelta,
-									adminCopy.payingCompanies,
-									adminCopy.averagePaying,
-								][index],
-					delta:
-						index === 0
-							? { text: adminCopy.companyDelta, tone: "positive" as const }
-							: index === 3
-								? { text: adminCopy.tasksDelta, tone: "positive" as const }
-								: index === 4
-									? { text: adminCopy.payingCompanies, tone: "positive" as const }
-									: null,
-				}))
-			: [];
-	const planCounts = new Map<string, number>();
-	for (const company of companiesByLocale[locale]) {
-		planCounts.set(company.plan, (planCounts.get(company.plan) ?? 0) + 1);
-	}
-	const plans = Array.from(planCounts, ([label, value]) => {
-		const planCompanies = companiesByLocale[locale].filter((company) => company.plan === label);
-		const squads = planCompanies.reduce((total, company) => total + company.squads, 0);
-		return {
-			label,
-			value,
-			display: `${numberText(value)} ${adminCopy.companyUnit}${locale === "ar" ? "، " : " · "}${numberText(squads)} ${adminCopy.squadUnit}`,
-		};
-	});
 	return (
-		<main id="main" className="sl-demo-page dashboard-page" data-layout="full" dir={direction}>
-			<header className="sl-demo-intro">
+		<div className="sl-demo-page dashboard-page" data-layout="full" dir={direction}>
+			<section className="sl-demo-intro" aria-label={copy.adminTitle}>
 				<div className="sl-demo-intro__copy">
 					<h1>{copy.adminTitle}</h1>
 					<details className="dashboard-notes">
@@ -163,206 +76,57 @@ function AdminDashboard() {
 						variant="outline"
 						size="sm"
 						pill
-						render={<Link to="/templates/$name" params={{ name: "dashboard" }} search={destinationSearch} />}
+						render={<Link to="/templates/$name" params={{ name: "super-admin" }} search={destinationSearch} />}
 					>
-						{copy.templateAction}
+						{copy.adminTemplateAction}
 					</Button>
 					<Button variant="solid" size="sm" pill render={<Link to="/chat" search={destinationSearch} />}>
 						{copy.chatAction}
 					</Button>
 				</div>
-			</header>
-			<DashboardFrame>
-				<Sidebar label="Platform admin" mobileLabel={copy.openNavigation}>
-					<SidebarBrand icon={<Icon name="grid" />} title="Platform admin" subtitle={copy.workspace} />
-					<SidebarSection label={copy.workspace}>
-						<SidebarItem
-							icon={<Icon name="building" />}
-							active={view === "companies"}
-							onClick={() => setView("companies")}
-						>
-							{items[0]}
-						</SidebarItem>
-						<SidebarItem
-							icon={<Icon name="image" />}
-							active={view === "images"}
-							count={numberText(data.attentionCount)}
-							onClick={() => setView("images")}
-						>
-							{items[1]}
-						</SidebarItem>
-					</SidebarSection>
-					<SidebarSection label={copy.comingNext}>
-						<SidebarItem icon={<Icon name="chart" />} disabled>
-							{copy.usageBilling}
-						</SidebarItem>
-						<SidebarItem icon={<Icon name="activity" />} disabled>
-							{copy.platformHealth}
-						</SidebarItem>
-						<SidebarItem icon={<Icon name="users" />} disabled>
-							{copy.adminUsers}
-						</SidebarItem>
-					</SidebarSection>
-					<SidebarUser initials="MG" name="Moe Ghashim" userRole={copy.superAdmin} />
-				</Sidebar>
-				<section className="dashboard-panel">
-					<PageHeader
-						headingLevel={2}
-						title={view === "companies" ? items[0] : items[1]}
-						subtitle={view === "companies" ? copy.companiesSubtitle : copy.imagesSubtitle}
-						meta={
-							<>
-								<DemoPill locale={locale} />
-								<Badge tone={view === "images" ? "danger" : "success"}>
-									{view === "companies" ? data.squadsOnline : data.imagesAttention}
-								</Badge>
-							</>
-						}
-					/>
-					{view === "companies" && (
-						<div className="ts-stat-grid dashboard-stats">
-							{stats.map((stat) => (
-								<StatTile key={stat.label} {...stat} />
-							))}
-						</div>
-					)}
-					{view === "companies" ? (
+			</section>
+			<div className="dashboard-window dashboard-window--admin">
+				<SuperAdmin
+					locale={locale}
+					headingLevel={2}
+					onLocaleChange={(next) => go({ ...search, locale: next, dir: undefined })}
+					brandMark={
 						<>
-							<div className="dashboard-grid dashboard-grid--3-2">
-								<Card title={copy.companiesChartTitle} subtitle={copy.lastEightWeeks}>
-									<BarChart
-										locale={locale}
-										label={adminCopy.companiesCreated}
-										keys={[
-											{
-												key: "history",
-												label: locale === "ar" ? "الأسابيع السابقة" : "Prior weeks",
-												tone: "subtle",
-											},
-											{ key: "current", label: copy.thisWeek, tone: "strong" },
-										]}
-										points={data.companiesChart.map((point, index, points) => ({
-											label: point.label,
-											segments: [
-												{
-													key: index === points.length - 1 ? "current" : "history",
-													value: point.value ?? 0,
-												},
-											],
-										}))}
-									/>
-								</Card>
-								<Card title={copy.plansTitle} subtitle={copy.activePlans}>
-									<Bars style="progress" caption={adminCopy.planCaption} rows={plans} />
-								</Card>
-							</div>
-							<Card
-								className="dashboard-table"
-								title={copy.allCompanies}
-								subtitle={copy.companyRecords}
-								actions={
-									<div className="dashboard-table-tools">
-										<Input
-											aria-label={copy.searchCompanies}
-											placeholder={copy.search}
-											value={query}
-											onChange={(event) => setQuery(event.target.value)}
-										/>
-										{["All", "Active", "Trial", "Paused"].map((item) => (
-											<Button
-												key={item}
-												size="sm"
-												variant={filter === item ? "soft" : "ghost"}
-												onClick={() => setFilter(item)}
-											>
-												{copy.filters[item as keyof typeof copy.filters]}
-											</Button>
-										))}
-									</div>
-								}
-								flush
-							>
-								{rows.length === 0 ? (
-									<EmptyState
-										title={copy.noCompanies}
-										description={copy.noCompaniesDescription}
-										action={
-											<Button
-												pill
-												onClick={() => {
-													setQuery("");
-													setFilter("All");
-												}}
-											>
-												{copy.clearFilters}
-											</Button>
+							<img src={signal.light} alt="" />
+							<img className="theme-mark-dark" src={signal.dark} alt="" />
+						</>
+					}
+					view={view}
+					onViewChange={(next) => {
+						if (next !== view) go({ ...search, view: next });
+					}}
+					views={[
+						{
+							id: "images",
+							label: copy.imagesTitle,
+							icon: <Icon name="image" />,
+							count: numberText(data.attentionCount),
+							content: (
+								<div className="super-admin__page">
+									<PageHeader
+										headingLevel={2}
+										title={copy.imagesTitle}
+										subtitle={copy.imagesSubtitle}
+										meta={
+											<>
+												<DemoPill locale={locale} />
+												<Badge tone="danger">{data.imagesAttention}</Badge>
+											</>
 										}
 									/>
-								) : (
-									<DataTable
-										caption={copy.allCompanies}
-										columns={[
-											{ key: "company", label: copy.company },
-											{ key: "owner", label: copy.owner },
-											{ key: "plan", label: copy.plan },
-											{ key: "subscription", label: copy.subscription },
-											{ key: "started", label: copy.started },
-											{ key: "value", label: copy.allTimeValue, align: "end" },
-											{ key: "squads", label: copy.squads, align: "end" },
-											{ key: "online", label: copy.online, align: "end" },
-										]}
-										rows={rows.map((row) => ({
-											id: row.id,
-											cells: {
-												company: (
-													<EntityCell
-														initials={row.name.slice(0, 2)}
-														name={row.name}
-														detail={row.mission}
-														tint={
-															(["primary", "success"] as const)[
-																companiesByLocale[locale].findIndex(
-																	(company) => company.id === row.id,
-																) % 2
-															]
-														}
-													/>
-												),
-												owner: <PersonCell name={row.owner} email={row.email} />,
-												plan: row.plan,
-												subscription: (
-													<Badge
-														tone={
-															row.subscription === "Active"
-																? "success"
-																: row.subscription === "Paused"
-																	? "warning"
-																	: "default"
-														}
-													>
-														{adminCopy.status[row.subscription as keyof typeof adminCopy.status]}
-													</Badge>
-												),
-												started: row.started,
-												value: row.value,
-												squads: <span className="dashboard-numeric">{numberText(row.squads)}</span>,
-												online: (
-													<Badge tone={row.online / row.squads >= 0.75 ? "success" : "default"}>
-														{numberText(row.online)} / {numberText(row.squads)}
-													</Badge>
-												),
-											},
-										}))}
-									/>
-								)}
-							</Card>
-						</>
-					) : (
-						<ImageView locale={locale} />
-					)}
-				</section>
-			</DashboardFrame>
-		</main>
+									<ImageView locale={locale} />
+								</div>
+							),
+						},
+					]}
+				/>
+			</div>
+		</div>
 	);
 }
 
@@ -455,7 +219,7 @@ function ImageView({ locale }: { locale: "en" | "ar" }) {
 		},
 	];
 	return (
-		<>
+		<div>
 			<div className="ts-stat-grid dashboard-stats dashboard-stats--images">
 				{stats.map((stat) => (
 					<StatTile key={stat.label} {...stat} />
@@ -648,6 +412,6 @@ function ImageView({ locale }: { locale: "en" | "ar" }) {
 					</Card>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 }

@@ -51,10 +51,10 @@ try {
 				}
 			}
 		};
-		for (const view of ["companies", "images"]) {
+		for (const view of ["", "images"]) {
 			await page.goto(`${origin}/dashboards/admin?view=${view}&${search}`);
 			await settings();
-			await checkLinks(["/dashboards/home", "/templates/dashboard", "/chat", "/components"]);
+			await checkLinks(["/dashboards/home", "/templates/super-admin", "/chat", "/components"]);
 		}
 		await page.goto(`${origin}/templates/team-board?frame=true&isolated=true&stage=thread&${search}`);
 		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
