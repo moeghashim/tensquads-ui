@@ -20,11 +20,11 @@ export const FIXED_SMOKE_ROUTES = ["/", "/components/Button", "/templates/dashbo
 export const SMOKE_RUNNER_SPEC = "e2e/locale-theme-smoke-1.spec.ts";
 const SMOKE_SLICE_RE = /^e2e\/locale-theme-smoke-\d+\.spec\.ts$/;
 const SPEC_RE = /^e2e\/.+\.spec\.ts$/;
-// e2e/durations.json holds CI worker seconds. A full run on the Mac with five workers took 2145 s of
-// test time against 1277 s in that file, so one CI second is about 1.7 Mac seconds.
-export const MAC_SECONDS_PER_CI_SECOND = 1.7;
-// The same run: 1033 s for 149 smoke routes, so about 7 Mac worker seconds for one route.
-export const MAC_SECONDS_PER_SMOKE_ROUTE = 7;
+// e2e/durations.json holds CI worker seconds (run 51188430018). Without smoke, a Mac run with five
+// workers took 1080 s of test time against 1569 s in CI, so one CI second is about 0.7 Mac seconds.
+export const MAC_SECONDS_PER_CI_SECOND = 0.7;
+// The same Mac run: 631 s for 149 smoke routes, so about 4 Mac worker seconds for one route.
+export const MAC_SECONDS_PER_SMOKE_ROUTE = 4;
 
 function defaultGit(args, cwd) {
 	return execFileSync("git", args, {
