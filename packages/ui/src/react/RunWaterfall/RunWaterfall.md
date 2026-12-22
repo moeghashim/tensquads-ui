@@ -2,28 +2,6 @@
 
 Import `RunWaterfall` from `@tensquads/ui/react`. `RunWaterfall` displays long background jobs as a time-axis waterfall with a header, summary tiles, one lane per squadmate, nested steps that fold and unfold, dashed running bars up to a host-driven `now` playhead, and a step detail panel.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `title` | `string` | Names the job in the header and labels the waterfall grid. |
-| `subtitle` | `string` | Optional summary line under the title. |
-| `state` | `"working" \| "paused" \| "done" \| "failed"` | Job state shown in the header badge and footer action. |
-| `stats` | `readonly RunWaterfallStat[]` | Optional summary tiles. When omitted or empty, shows elapsed time, completed/total steps, outputs, and unique squadmates across all nested step depths. Elapsed time uses `now` in every job state, or the latest step endpoint when `now` is omitted. |
-| `steps` | `readonly RunWaterfallStep[]` | Top-level steps with optional arbitrarily nested `children` and `detail`. |
-| `scale` | `number` | Total span of the time axis in `unit`. |
-| `unit` | `"minutes" \| "hours"` | Time axis unit. Defaults to `"minutes"`. |
-| `ticks` | `readonly number[]` | Optional tick positions along the axis. |
-| `now` | `number` | Host-supplied elapsed time in `unit`. Sets the derived elapsed tile and extends running durations to at least `now - start`. Durations can exceed `scale`; bar geometry is clipped to the axis. The playhead appears only while the job is working. |
-| `pauseNote` | `string` | Optional warning note shown while paused. |
-| `locale` | `"en" \| "ar"` | Formats labels, durations, and squadmate names. Defaults to `"en"`. |
-| `selectedStepId` | `string \| null` | Controlled selected step ID. |
-| `defaultSelectedStepId` | `string \| null` | Initial selected step ID when uncontrolled. |
-| `onSelectedStepIdChange` | `(id, details) => void` | Fires before a selection or dismissal is committed. Call `details.cancel()` to veto the change. |
-| `expandedStepIds` | `readonly string[]` | Controlled list of unfolded parent step IDs. |
-| `defaultExpandedStepIds` | `readonly string[]` | Initial unfolded parent step IDs when uncontrolled. When omitted, unfolds parents at every depth unless their `defaultFolded` is `true`. |
-| `onExpandedStepIdsChange` | `(ids, details) => void` | Fires before a parent step folds or unfolds. Call `details.cancel()` to veto the change. |
-| `onAction` | `(action: RunWaterfallAction, payload?: { stepId?: string }) => void` | Handles `"pause"`, `"resume"`, `"retry"`, and `"retry-step"` actions. `payload` carries `{ stepId }` for `"retry-step"`. |
-| `disabled` | `boolean` | Disables action buttons. |
-
 ```tsx
 import { RunWaterfall } from "@tensquads/ui/react";
 
@@ -43,12 +21,72 @@ export function MarketResearchRun() {
 }
 ```
 
-## Data shapes
+## Props
 
-- **`RunWaterfallStep`**: `{ id: string; agent: AgentSlug; title: string; kind?: string; start: number; duration: number; durationLabel?: string; status: "running" | "paused" | "done" | "failed"; defaultFolded?: boolean; detail?: RunWaterfallStepDetail; children?: readonly RunWaterfallStep[] }`
-- **`RunWaterfallStepDetail`**: `{ input?: string; error?: string; outputs?: readonly RunWaterfallOutput[]; retryable?: boolean }`
-- **`RunWaterfallOutput`**: `{ kind: "source" | "draft" | "link" | "file"; label: string; url?: string; meta?: string }`
-- **`RunWaterfallStat`**: `{ label: string; value: string }`
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `title` | `string` | Yes | — | Job name in the header; labels the waterfall grid. |
+| `subtitle` | `string` | No | — | Summary line under the title. |
+| `state` | `RunWaterfallState` | Yes | — | Job state (`"working" \| "paused" \| "done" \| "failed"`). |
+| `stats` | `readonly RunWaterfallStat[]` | No | — | Summary tiles. Without them it shows elapsed time, step counts, outputs and squadmates. |
+| `steps` | `readonly RunWaterfallStep[]` | Yes | — | Top-level steps, with nested `children` and `detail`. |
+| `scale` | `number` | Yes | — | Total span of the time axis, in `unit`. |
+| `unit` | `RunWaterfallTimeUnit` | No | `"minutes"` | Axis unit (`"minutes" \| "hours"`). |
+| `ticks` | `readonly number[]` | No | — | Tick positions. |
+| `now` | `number` | No | — | Elapsed time from the host. Extends running durations to at least `now - start`; the playhead shows only while working. |
+| `pauseNote` | `string` | No | — | Warning note while paused. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Labels, durations and squadmate names. |
+| `selectedStepId` | `string \| null` | No | — | Controlled selected step. |
+| `defaultSelectedStepId` | `string \| null` | No | `null` | Initial selected step when uncontrolled. |
+| `onSelectedStepIdChange` | `(stepId: string \| null, details: ChangeDetails) => void` | No | — | Fires before the commit; `details.cancel()` vetoes. |
+| `expandedStepIds` | `readonly string[]` | No | — | Controlled unfolded parent steps. |
+| `defaultExpandedStepIds` | `readonly string[]` | No | — | Initial unfolded parents; without it parents unfold unless `defaultFolded`. |
+| `onExpandedStepIdsChange` | `(stepIds: string[], details: ChangeDetails) => void` | No | — | Fires before fold or unfold; `details.cancel()` vetoes. |
+| `onAction` | `(action: RunWaterfallAction, payload?: { stepId?: string }) => void` | No | — | Handles `"pause"`, `"resume"`, `"retry"` and `"retry-step"`; `payload` has `stepId` for the last one. |
+| `disabled` | `boolean` | No | `false` | Disables the action buttons. |
+
+`ChangeDetails` is a UI SDK type. Native `section` props (except `title` and `children`) are also forwarded.
+
+### RunWaterfallStep
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique step id. |
+| `agent` | `AgentSlug` | Yes | Squadmate. See [Squadmate](../Squadmate/Squadmate.md). |
+| `title` | `string` | Yes | Step title. |
+| `kind` | `string` | No | Kind label. |
+| `start` | `number` | Yes | Start time in `unit`. |
+| `duration` | `number` | Yes | Duration in `unit`. |
+| `durationLabel` | `string` | No | Text that replaces the formatted duration. |
+| `status` | `RunWaterfallStepStatus` | Yes | `"running" \| "paused" \| "done" \| "failed"`. |
+| `defaultFolded` | `boolean` | No | Starts a parent step folded. |
+| `detail` | `RunWaterfallStepDetail` | No | Detail panel content. |
+| `children` | `readonly RunWaterfallStep[]` | No | Nested steps. |
+
+### RunWaterfallStepDetail
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `input` | `string` | No | Input text. |
+| `error` | `string` | No | Error text. |
+| `outputs` | `readonly RunWaterfallOutput[]` | No | Produced outputs. |
+| `retryable` | `boolean` | No | Offers Retry for the step. |
+
+### RunWaterfallOutput
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `kind` | `RunWaterfallOutputKind` | Yes | `"source" \| "draft" \| "link" \| "file"`. |
+| `label` | `string` | Yes | Output name. |
+| `url` | `string` | No | Link target. |
+| `meta` | `string` | No | Extra text. |
+
+### RunWaterfallStat
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | Yes | Tile label. |
+| `value` | `string` | Yes | Tile value. |
 
 ## Layout and responsive behaviour
 
