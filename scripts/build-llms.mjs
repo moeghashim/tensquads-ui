@@ -51,6 +51,21 @@ async function loadIndex() {
 
 const isComplete = (code) => /^import /m.test(code) && /^export (?:default )?function /m.test(code);
 
+function usesComponent(code, name) {
+	const imports = new Set();
+	const tags = new Set();
+	const tokens =
+		/\/\/[^\n]*|\/\*[\s\S]*?\*\/|^import\s*\{([^}]*)\}\s*from\s*["']@tensquads\/ui\/(?:react|squadmates)["']|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`|<(\w+)(?=[\s/>])/gm;
+	for (const [, names, tag] of code.matchAll(tokens)) {
+		if (names) {
+			for (const part of names.split(",")) imports.add(part.trim());
+		}
+		if (tag) tags.add(tag);
+	}
+	const parent = name === "Toast" ? "ToastRegion" : name === "MiniMap" ? "Canvas" : undefined;
+	return imports.has(name) && tags.has(name) && (!parent || (imports.has(parent) && tags.has(parent)));
+}
+
 /** True when the type cell or one line of the page gives each value of the union. */
 function givesValues(markdown, cell, values) {
 	const holds = (text) => values.every((value) => text.includes(`"${value}"`) || text.includes(`\`${value}\``));
@@ -63,22 +78,29 @@ function givesValues(markdown, cell, values) {
  */
 export function pageProblems(markdown, parts, unions = new Map()) {
 	const problems = [];
+	const rootName = markdown.match(/^# (\w+)\s*$/m)?.[1];
 	const example = pageExample(markdown);
 	if (!example) problems.push("has no tsx example");
 	else if (!isComplete(example)) {
 		problems.push("has a first tsx block that is not a complete example");
+	} else if (!rootName || !usesComponent(example, rootName)) {
+		problems.push("has a first tsx block that does not import and render the documented component");
 	}
-	const tables = pageProps(markdown).filter((table) => table.kind === "props");
-	const all = new Set(tables.flatMap((table) => table.rows.map((row) => row.name)));
+	const tables = pageProps(markdown);
 	for (const part of parts) {
-		const own = tables.find((table) => table.name === part.name);
-		const names = own ? new Set(own.rows.map((row) => row.name)) : all;
+		const names = new Set();
+		for (const table of tables) {
+			if (table.kind === "props" && (table.name ?? rootName) === part.name) {
+				for (const row of table.rows) names.add(row.name);
+			}
+		}
 		for (const prop of part.props) {
 			if (!names.has(prop)) problems.push(`does not list the prop ${part.name}.${prop}`);
 		}
 	}
-	for (const table of pageProps(markdown)) {
+	for (const table of tables) {
 		for (const row of table.rows) {
+			if (!row.type.trim()) problems.push(`gives no type for ${row.name}`);
 			for (const name of new Set(row.type.match(/\b[A-Z]\w*/g))) {
 				const values = unions.get(name);
 				if (values && !givesValues(markdown, row.type, values)) {
@@ -134,14 +156,14 @@ export function compileExamples(examples) {
 }
 
 /** Checks every component page against the public props of its component. */
-export async function checkPages({ pageRoot = root } = {}) {
+export async function checkPages() {
 	const { componentTypes } = await import("./build-llms.props.mjs");
 	const { pages, unions } = componentTypes();
 	const { startText } = await loadIndex();
 	const examples = [{ name: "start", code: pageExample(startText()) }];
 	const problems = [];
 	for (const entry of documentationIndex().components) {
-		const markdown = readFileSync(join(pageRoot, entry.path), "utf8");
+		const markdown = readFileSync(join(root, entry.path), "utf8");
 		const directory = entry.path.split("/").at(-2);
 		const found = pageProblems(markdown, pages.get(directory) ?? [], unions);
 		problems.push(...found.map((problem) => `${entry.name} ${problem}`));

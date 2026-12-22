@@ -1,4 +1,4 @@
-import files from "virtual:agent-docs";
+import files, { htmlPaths as pages } from "virtual:agent-docs";
 import start, { createServerEntry } from "@tanstack/react-start/server-entry";
 
 const types: Record<string, string> = {
@@ -7,15 +7,6 @@ const types: Record<string, string> = {
 	".json": "application/json; charset=utf-8",
 	".xml": "application/xml; charset=utf-8",
 };
-
-// The HTML pages of the site. Each one has a Markdown twin.
-const pages = [
-	...new Set(
-		Object.keys(files)
-			.filter((path) => path.endsWith(".md") && !path.includes("?"))
-			.map((path) => (path === "/index.md" ? "/" : path.slice(0, -3))),
-	),
-];
 
 const words = (path: string) =>
 	path
@@ -56,10 +47,11 @@ function closestPages(path: string) {
 }
 
 /**
- * Browsers and `*\/*` get HTML. A client that asks for Markdown, at least as much as for HTML, gets text.
- * Plain text counts only when the client asks for neither HTML nor any type.
+ * An explicit Markdown preference wins a tie with HTML. Plain text also selects
+ * Markdown when it ranks at least as high as HTML and above the wildcard.
+ * This keeps HTML as the default for browsers that accept any format.
  */
-function wantsText(request: Request) {
+function pageFormat(request: Request) {
 	const ranges = new Map(
 		(request.headers.get("Accept") ?? "").split(",").map((range) => {
 			const [type = "", ...parameters] = range.split(";").map((part) => part.trim().toLowerCase());
@@ -68,15 +60,21 @@ function wantsText(request: Request) {
 		}),
 	);
 	const markdown = ranges.get("text/markdown") ?? 0;
-	if (markdown > 0) return markdown >= (ranges.get("text/html") ?? 0);
-	return (ranges.get("text/plain") ?? 0) > 0 && !ranges.has("text/html") && !ranges.has("*/*");
+	const html = ranges.get("text/html") ?? 0;
+	const plain = ranges.get("text/plain") ?? 0;
+	if ((markdown > 0 && markdown >= html) || (plain > 0 && plain >= html && plain > (ranges.get("*/*") ?? 0))) {
+		return "markdown";
+	}
+	// Start rejects requests that mention only the excluded text formats with a JSON 406.
+	if ([...ranges.keys()].every((type) => type === "text/plain" || type === "text/markdown")) return "html";
+	return "default";
 }
 
 function notFound(request: Request, path: string) {
 	const text = [`No page at ${path}.`, "", "Closest pages:", ...closestPages(path), "", "All pages: /llms.txt", ""];
 	return new Response(request.method === "HEAD" ? null : text.join("\n"), {
 		status: 404,
-		headers: { "Content-Type": "text/plain; charset=utf-8" },
+		headers: { "Content-Type": "text/plain; charset=utf-8", Vary: "Accept" },
 	});
 }
 
@@ -99,16 +97,21 @@ export default createServerEntry({
 			return textResponse(request, body, types[path.slice(path.lastIndexOf("."))] ?? "text/plain; charset=utf-8");
 		}
 		const page = path.replace(/(?<=.)\/$/, "");
-		if (!pages.includes(page)) {
-			return reading && wantsText(request) ? notFound(request, path) : start.fetch(request, ...args);
-		}
 		// One address, two forms: a cache must keep them apart.
-		if (reading && wantsText(request)) {
+		const format = reading ? pageFormat(request) : "default";
+		if (format === "markdown") {
+			if (!pages.includes(page)) return notFound(request, path);
 			const twin = page === "/" ? "/index.md" : `${page}.md`;
 			const body = files[arabic ? `${twin}?locale=ar` : twin] ?? files[twin];
 			if (body !== undefined) return textResponse(request, body, "text/markdown; charset=utf-8", { Vary: "Accept" });
 		}
-		const response = await start.fetch(request, ...args);
+		let htmlRequest = request;
+		if (format === "html") {
+			const headers = new Headers(request.headers);
+			headers.set("Accept", "text/html");
+			htmlRequest = new Request(request, { headers });
+		}
+		const response = await start.fetch(htmlRequest, ...args);
 		const headers = new Headers(response.headers);
 		headers.append("Vary", "Accept");
 		return new Response(response.body, { status: response.status, statusText: response.statusText, headers });

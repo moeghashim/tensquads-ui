@@ -51,7 +51,10 @@ export function pageProps(markdown) {
 			});
 		}
 	}
-	return tables.map(({ name, kind, rows }) => ({ name, kind, rows }));
+	return tables.flatMap(({ name, kind, rows }) => {
+		const owners = kind === "props" && name ? name.split(/,\s*(?:and )?| and /) : [name];
+		return owners.map((owner) => ({ name: owner, kind, rows }));
+	});
 }
 
 export function documentationIndex() {

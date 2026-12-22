@@ -84,25 +84,36 @@ export function componentTypes() {
 				if (!/^[A-Z][a-z]/.test(name) || !directory) continue;
 				const symbol = exported.flags & SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
 				if (!(symbol.flags & SymbolFlags.Value)) continue;
-				const signature = checker.getSignaturesOfType(checker.getTypeOfSymbol(symbol), SignatureKind.Call)[0];
-				const parameter = signature?.getParameters()[0];
-				if (!parameter) continue;
 				const parts = pages.get(directory) ?? [];
-				if (parts.some((part) => part.name === name)) continue;
-				const main = name === directory || name === `${directory}View`;
-				const props = checker
-					.getPropertiesOfType(checker.getTypeOfSymbol(parameter))
-					.filter(
-						(property) =>
-							property.declarations?.some((declaration) => isOwn(declaration.path)) ||
-							// UI SDK documents its own state props. Plain HTML attributes of the same name have no comment there.
-							(main &&
-								stateProps.has(property.name) &&
-								property.declarations?.some((declaration) => declaration.path.includes("@ui-sdk")) &&
-								checker.getDocumentationCommentOfSymbol(property) !== ""),
-					)
-					.map((property) => property.name);
-				parts.push({ name, props });
+				function addPart(name, type) {
+					const signature = checker.getSignaturesOfType(type, SignatureKind.Call)[0];
+					const parameter = signature?.getParameters()[0];
+					if (!parameter) return;
+					if (parts.some((part) => part.name === name)) return;
+					const main = name === directory || name === `${directory}View`;
+					const props = checker
+						.getPropertiesOfType(checker.getTypeOfSymbol(parameter))
+						.filter(
+							(property) =>
+								property.declarations?.some((declaration) => isOwn(declaration.path)) ||
+								// UI SDK documents its own state props. Plain HTML attributes of the same name have no comment there.
+								(main &&
+									stateProps.has(property.name) &&
+									property.declarations?.some((declaration) => declaration.path.includes("@ui-sdk")) &&
+									checker.getDocumentationCommentOfSymbol(property) !== ""),
+						)
+						.map((property) => property.name);
+					parts.push({ name, props });
+				}
+				const type = checker.getTypeOfSymbol(symbol);
+				addPart(name, type);
+				for (const member of checker.getPropertiesOfType(type)) {
+					if (!/^[A-Z]/.test(member.name)) continue;
+					const part = checker.getTypeOfSymbol(member);
+					for (const variant of part.isUnionType?.() ? part.getTypes() : [part]) {
+						addPart(`${name}.${member.name}`, variant);
+					}
+				}
 				pages.set(directory, parts);
 			}
 		}

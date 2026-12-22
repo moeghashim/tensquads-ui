@@ -4,14 +4,15 @@ Import `OwnerMessageView`, `OwnerMessageViewProps`, `pendingQuestion`, and `appr
 
 ```tsx
 import { OwnerMessageView } from "@tensquads/ui/react";
+import type { PlatformOwnerMessage } from "@tensquads/ui/schemas";
 
 export function OwnerInbox() {
 	return (
 		<OwnerMessageView
 			messages={[
-				{ seq: 1, type: "reply", text: "The stock sync is complete." },
-				{ seq: 2, type: "question", questionId: "q1", text: "Which warehouse ships first?", options: ["Riyadh", "Jeddah"] },
-			]}
+				{ seq: 1, at: "2026-01-12T09:00:00Z", type: "reply", text: "The stock sync is complete." },
+				{ seq: 2, at: "2026-01-12T09:01:00Z", type: "question", questionId: "q1", text: "Which warehouse ships first?", options: ["Riyadh", "Jeddah"] },
+			] satisfies PlatformOwnerMessage[]}
 			onCommand={(body) => console.log(body)}
 		/>
 	);

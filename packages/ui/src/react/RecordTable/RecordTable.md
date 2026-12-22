@@ -211,7 +211,11 @@ export function ProductsGrid() {
 | `locale` | `"en" \| "ar"` | No | — | Language. |
 | `className` | `string` | No | — | Class name. |
 
-`RecordTable.Footer` takes `children: ReactNode`.
+### RecordTable.Footer
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `children` | `ReactNode` | Yes | — | Content below the grid. |
 
 ## When to use
 

@@ -160,6 +160,8 @@ test("an unknown path that asks for text gets the closest pages with status 404"
 		["/components/ApprovalCards.md", "*/*"],
 		["/components/ApprovalCards", "text/markdown"],
 		["/components/ApprovalCards", "text/plain"],
+		["/components/ApprovalCards", "text/plain, */*;q=0.1"],
+		["/components/ApprovalCards", "text/plain, text/html;q=0"],
 	] as const) {
 		const response = await request.get(path, { headers: { Accept: accept } });
 		expect(response.status(), path).toBe(404);
@@ -171,13 +173,25 @@ test("an unknown path that asks for text gets the closest pages with status 404"
 	}
 });
 
+test("start files have no HTML routes and unknown responses vary by Accept", async ({ request }) => {
+	for (const path of ["/start", "/AGENTS", "/agents", "/skill"]) {
+		const text = await request.get(path, { headers: { Accept: "text/markdown" } });
+		expect(text.status(), path).toBe(404);
+		expect(text.headers()["content-type"], path).toBe(textType);
+		expect(text.headers().vary, path).toContain("Accept");
+		const html = await request.get(path, { headers: { Accept: "text/html" } });
+		expect(html.headers()["content-type"], path).toContain("text/html");
+		expect(html.headers().vary, path).toContain("Accept");
+	}
+});
+
 test("a known page answers with Markdown only when the client asks for it", async ({ request }) => {
 	for (const [path, twin] of [
 		["/components/ApprovalCard", "/components/ApprovalCard.md"],
 		["/components/ApprovalCard?locale=ar", "/components/ApprovalCard.md?locale=ar"],
 		["/", "/index.md"],
 	] as const) {
-		for (const accept of ["text/markdown", "text/markdown, text/html, */*"]) {
+		for (const accept of ["text/markdown", "text/markdown, text/html, */*", "text/plain, text/html"]) {
 			const response = await request.get(path, { headers: { Accept: accept } });
 			expect(response.status(), path).toBe(200);
 			expect(response.headers()["content-type"], path).toBe(markdownType);
@@ -185,8 +199,17 @@ test("a known page answers with Markdown only when the client asks for it", asyn
 			expect(await response.text(), path).toBe(await (await request.get(twin)).text());
 		}
 	}
-	for (const accept of ["*/*", "text/html,application/xhtml+xml,*/*;q=0.8", "text/html, text/markdown;q=0.5"]) {
+	for (const accept of [
+		"*/*",
+		"text/html,application/xhtml+xml,*/*;q=0.8",
+		"text/html, text/markdown;q=0.5",
+		"text/plain, */*",
+		"text/plain;q=0",
+		"text/markdown;q=0, text/plain;q=0",
+		"text/plain;q=0.5, text/html",
+	]) {
 		const response = await request.get("/components/ApprovalCard", { headers: { Accept: accept } });
+		expect(response.status(), accept).toBe(200);
 		expect(response.headers()["content-type"], accept).toContain("text/html");
 		expect(response.headers().vary, accept).toContain("Accept");
 	}

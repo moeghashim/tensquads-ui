@@ -9,25 +9,26 @@ import { useState } from "react";
 export function LargeWorkflow() {
 	const [selection, setSelection] = useState<{ nodes: string[]; edges: string[] }>({ nodes: [], edges: [] });
 	return (
-		<Canvas
-			label="Support workflow"
-			graph={{
-				nodes: [
-					{ id: "start", kind: "start", title: "Start", position: { x: 0, y: 0 } },
-					{ id: "triage", kind: "agent", title: "Triage", position: { x: 260, y: 0 } },
-					{ id: "end", kind: "end", title: "End", position: { x: 520, y: 0 } },
-				],
-				edges: [
-					{ id: "e1", from: "start", to: "triage" },
-					{ id: "e2", from: "triage", to: "end" },
-				],
-			}}
-			selection={selection}
-			onSelectionChange={setSelection}
-			style={{ height: 320 }}
-		>
-			<MiniMap placement="start" />
-		</Canvas>
+		<div style={{ blockSize: "20rem", maxInlineSize: "30rem" }}>
+			<Canvas
+				label="Support workflow"
+				graph={{
+					nodes: [
+						{ id: "start", kind: "start", title: "Start", position: { x: 0, y: 0 } },
+						{ id: "triage", kind: "agent", title: "Triage", position: { x: 260, y: 0 } },
+						{ id: "end", kind: "end", title: "End", position: { x: 520, y: 0 } },
+					],
+					edges: [
+						{ id: "e1", from: "start", to: "triage" },
+						{ id: "e2", from: "triage", to: "end" },
+					],
+				}}
+				selection={selection}
+				onSelectionChange={setSelection}
+			>
+				<MiniMap placement="start" />
+			</Canvas>
+		</div>
 	);
 }
 ```
