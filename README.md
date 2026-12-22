@@ -6,6 +6,16 @@ Site: [tensquads-ui-preview.moe-678.workers.dev](https://tensquads-ui-preview.mo
 
 ## For coding agents
 
+In an app that has `@tensquads/ui` installed, the command line tool adds a working screen and prints component pages. It needs no network.
+
+```sh
+npx tensquads-ui list                 # the templates, one line each (--json for JSON)
+npx tensquads-ui add dashboard        # writes src/tensquads/dashboard/, then prints the lines to add
+npx tensquads-ui docs StatTile        # one component page; `docs` alone prints the index
+```
+
+`add <template> [dir]` also writes each sibling folder that the template imports. It never replaces a changed file without `--force`, and `--dry-run` writes nothing. In the repository:
+
 1. Read [DESIGN.md](DESIGN.md) for the visual rules and page layouts.
 2. Browse [templates](https://tensquads-ui-preview.moe-678.workers.dev/templates) for a page layout.
 3. Read [llms.txt](llms.txt) to find the component documentation.
@@ -296,7 +306,7 @@ Check the [consumer requirements](#requirements) before setting up an App Router
    - Call helpers exported from client modules (such as `createInitialProducts` and `createTeamBoardSampleData`) inside client code.
 
 6. **Copy templates and their sibling folders:**
-   - Copy the template folder into your app together with any sibling folder it imports (for example, `templates/products/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` next to it and import both `products.css` and `app-shell.css` in `app/globals.css`). `templates/list-detail/` and `templates/team-board/` also need `templates/app-shell/`, and `templates/workflows/` needs `templates/workflow-builder/`.
+   - Run `npx tensquads-ui add <template>`, or copy the template folder into your app together with any sibling folder it imports (for example, `templates/products/` imports `../app-shell/AppShell`, so copy `templates/app-shell/` next to it and import both `products.css` and `app-shell.css` in `app/globals.css`). `templates/list-detail/` and `templates/team-board/` also need `templates/app-shell/`, and `templates/workflows/` needs `templates/workflow-builder/`.
    - Interactive template files under `templates/` already carry `"use client"`, so a server page can render them directly. Each template README lists which files are client files.
    - **Images in copied templates:** `makePhoto` in `templates/onboarding/data/menus.ts` accepts both a Vite URL string and a Next.js static image import object (`{ src: string }`), so the onboarding template works in Vite and Next.js without edits.
 
@@ -649,7 +659,7 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 - `mise exec -- pnpm run check:all` runs `check:static`, then root unit tests, then preview unit tests. Each stage requires the previous stage to pass. See the [CI workflow](.github/workflows/ci.yml) for job dependencies and test sharding.
 - `mise exec -- pnpm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that the final consumer `node_modules` contains no preview-only package.
 - `mise exec -- pnpm run check:use-client` checks every built module in `packages/ui/dist` and fails if any module uses React client hooks or context without `"use client"`.
-- `mise exec -- pnpm run check:next` builds and runs `fixtures/consumer-next/` against the packed `@tensquads/ui` tarball. It checks Arabic RTL dark SSR of the Dashboard and onboarding menu, direct server-page rendering of Distribution, StatTile and WorkflowCard, copied portraits, `themeInitScript`, and an OpenUI `/api/chat` route handler with component names matching the client registry.
+- `mise exec -- pnpm run check:next` builds and runs `fixtures/consumer-next/` against the packed `@tensquads/ui` tarball. It adds every template with `tensquads-ui add` and builds the printed pages. It also checks Arabic RTL dark SSR of the Dashboard and onboarding menu, direct server-page rendering of Distribution, StatTile and WorkflowCard, copied portraits, `themeInitScript`, and an OpenUI `/api/chat` route handler with component names matching the client registry.
 - `mise exec -- pnpm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `pnpm run icons:check` checks for drift and runs as part of `pnpm run check`.
 - `mise exec -- pnpm run verify` runs `check:all`, then browser tests if all checks pass.
 - `mise exec -- pnpm run e2e:gate` finds the nearest milestone or `main` base among local and `origin/*` refs, asks `scripts/e2e-select.mjs` for the change plan, and runs only the selected Playwright specs with the matching route and OpenUI filters (skipping Playwright in `none` mode and running the full suite in `full` mode or when no base or valid plan is available). Pass `--dry-run` to print the chosen base, mode, environment variables, and spec list without running Playwright.
