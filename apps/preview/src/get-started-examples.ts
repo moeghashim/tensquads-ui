@@ -49,25 +49,24 @@ export const agentBridgeExample = `"use client";\n\nimport { createAgent, regist
 export const viteRecipeCopy = {
 	en: {
 		title: "Vite: change language and theme while the app runs",
-		lead: "Keep the language in state. Set lang and dir on the html element when it changes, and pass locale to the components. ThemeToggle sets data-theme and saves the choice. Without it, leave data-theme unset and the page follows the system theme.",
+		lead: "Today is the small screen from /start.md. Keep the language in state. Set lang and dir on the html element when it changes, and pass locale to the components. ThemeToggle sets data-theme and saves the choice. Without it, leave data-theme unset and the page follows the system theme.",
 		label: "src/App.tsx",
 	},
 	ar: {
 		title: "Vite: تغيير اللغة والمظهر أثناء تشغيل التطبيق",
-		lead: "احفظ اللغة في الحالة. اضبط lang وdir على عنصر html عند تغيرها، ومرّر locale إلى المكوّنات. يضبط ThemeToggle السمة data-theme ويحفظ الاختيار. وبدونه اترك data-theme غير مضبوطة فتتبع الصفحة مظهر النظام.",
+		lead: "Today هي الشاشة الصغيرة في /start.md. احفظ اللغة في الحالة. اضبط lang وdir على عنصر html عند تغيرها، ومرّر locale إلى المكوّنات. يضبط ThemeToggle السمة data-theme ويحفظ الاختيار. وبدونه اترك data-theme غير مضبوطة فتتبع الصفحة مظهر النظام.",
 		label: "src/App.tsx",
 	},
 };
 export const viteRuntimeExample = `import { useLayoutEffect, useState } from "react";
-import { Button, PageHeader, ThemeToggle } from "@tensquads/ui/react";
+import { Button, ThemeToggle } from "@tensquads/ui/react";
+import { Today } from "./Today";
 
 type Locale = "en" | "ar";
-const titles = { en: "Today", ar: "اليوم" };
 const names = { en: "English", ar: "العربية" };
 
 export function App() {
   const [locale, setLocale] = useState<Locale>(() => (localStorage.getItem("locale") === "ar" ? "ar" : "en"));
-
   const next = locale === "en" ? "ar" : "en";
 
   useLayoutEffect(() => {
@@ -77,12 +76,16 @@ export function App() {
   }, [locale]);
 
   return (
-    <main>
-      <PageHeader title={titles[locale]} />
-      <Button variant="ghost" size="sm" lang={next} onClick={() => setLocale(next)}>
-        {names[next]}
-      </Button>
-      <ThemeToggle locale={locale} />
-    </main>
+    <Today
+      locale={locale}
+      actions={
+        <>
+          <Button variant="ghost" size="sm" lang={next} onClick={() => setLocale(next)}>
+            {names[next]}
+          </Button>
+          <ThemeToggle locale={locale} />
+        </>
+      }
+    />
   );
 }`;

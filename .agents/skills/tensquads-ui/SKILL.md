@@ -19,7 +19,7 @@ npm install github:moeghashim/tensquads-ui#<commit-sha>
 
 ## Styles
 
-In the global stylesheet, in this order:
+In the global stylesheet, in order:
 
 ```css
 @import "@tensquads/ui/layer.css";
@@ -31,30 +31,45 @@ In the global stylesheet, in this order:
 
 Set `lang` and `dir` on `<html>`. Without `data-theme`, the page follows the system theme.
 
-## A small screen
+## A small screen: `src/Today.tsx`
 
 ```tsx
 import { ApprovalCard, Card, PageHeader, StatTile } from "@tensquads/ui/react";
+import type { ReactNode } from "react";
 
-export function Today() {
+const copy = {
+  en: { title: "Today", orders: "Orders", revenue: "Revenue", unit: "SAR", foot: "vs last week",
+    waiting: "Waiting for you", action: "Refund order 1042", reason: "The parcel arrived damaged." },
+  ar: { title: "اليوم", orders: "الطلبات", revenue: "الإيرادات", unit: "ر.س", foot: "عن الأسبوع الماضي",
+    waiting: "بانتظارك", action: "استرداد الطلب ١٠٤٢", reason: "وصل الطرد تالفًا." },
+};
+
+export function Today({ locale = "en", actions }: { locale?: "en" | "ar"; actions?: ReactNode }) {
+  const t = copy[locale];
+  const tag = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
+  const number = new Intl.NumberFormat(tag);
+  const change = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" });
   return (
-    <main>
-      <PageHeader title="Today" subtitle="Orders and one decision" />
+    <main style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--ts-space-4)",
+      maxInlineSize: "60rem", marginInline: "auto", padding: "var(--ts-space-6) var(--ts-space-4)" }}>
+      <PageHeader title={t.title} actions={actions} />
       <div className="ts-stat-grid">
-        <StatTile label="Orders" value="42" delta={{ text: "+8%", tone: "positive" }} foot="vs last week" />
-        <StatTile label="Revenue" value="1,240" unit="SAR" />
+        <StatTile label={t.orders} value={number.format(42)} foot={t.foot}
+          delta={{ text: change.format(0.08), tone: "positive" }} />
+        <StatTile label={t.revenue} value={number.format(1240)} unit={t.unit} />
       </div>
-      <Card title="Waiting for you">
+      <Card title={t.waiting}>
         <ApprovalCard
+          locale={locale}
           request={{
-            approvalId: "approval-1",
-            action: "Refund order 1042",
-            content: "The parcel arrived damaged.",
-            contentHash: "hash-1",
+            approvalId: "a1",
+            action: t.action,
+            content: t.reason,
+            contentHash: "h1",
             rule: null,
             limit: null,
             amount: 12_000_000,
-            bot: "orders-bot",
+            bot: "orders",
             taskId: "task-1042",
           }}
           onDecision={() => {}}
@@ -65,7 +80,7 @@ export function Today() {
 }
 ```
 
-`amount` is in millionths of a US dollar. Pass `locale="ar"` to components with built-in text or numbers.
+Start each page like this: one `main` with these styles and one `PageHeader`. `amount` is in millionths of a US dollar. Pass `locale` to each component that takes it.
 
 ## Choose a component
 
@@ -89,7 +104,7 @@ npx tensquads-ui add dashboard src/tensquads
 npx tensquads-ui docs ApprovalCard
 ```
 
-`add` writes a working screen and prints the style imports and a render example. `docs` prints the page of one component.
+`add` writes a working screen and prints how to use it. `docs` prints one component page.
 
 ## Five rules
 
