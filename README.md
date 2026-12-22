@@ -670,7 +670,32 @@ Each of the 14 CI `e2e` jobs runs [the selector](scripts/e2e-select.mjs) before 
 
 Selected plans keep one to four file shards. The selector targets 45 seconds per shard and caps the count at the number of selected specs. Jobs above that count skip setup and Playwright. All jobs skip setup and Playwright for `none`. The selector still reports four shards for full plans. CI expands only those plans to 14.
 
-The aggregate `verify` job requires `check`, `unit`, `git-install`, `next-consumer` and every `e2e` job to pass. For full plans it downloads each `playwright-json-shard-*` artifact and compares its manifest and results. All 14 manifests must name the same commit. The verifier runs from that commit and requires matching inventory and plan digests. Every test must appear exactly once with its expected result.
+The aggregate `verify` job requires `check`, `unit`, `git-install`, `next-consumer` and every `e2e` job to pass. It is the one required check. For full plans that reuse no evidence it downloads each `playwright-json-shard-*` artifact and compares its manifest and results. All 14 manifests must name the same commit. The verifier runs from that commit and requires matching inventory and plan digests. Every test must appear exactly once with its expected result.
+
+### One result for each Git tree
+
+A passed full run is evidence for its Git tree. CI does not test the same tree twice. [ci-evidence.mjs](scripts/ci-evidence.mjs) writes and reads the evidence.
+
+`verify` writes the artifact `ci-evidence-<tree SHA>` after all its checks pass. GitHub keeps it for 90 days. The artifact names the tree, the commit, the run and whether `git-install` and `check:next` ran. A `selected` or `none` plan writes nothing. A run that reused evidence writes nothing. A manual run of another branch writes nothing, because its jobs can test different commits.
+
+Each job looks for evidence before its setup. The evidence is valid only when all of this is true:
+
+- The artifact and its content name the tree of the checkout.
+- The run is from `ci.yml` of this repository. It does not come from a fork.
+- The run completed with success.
+- The tree of its head commit is the same tree.
+
+With valid evidence, `check`, `unit` and `e2e` end at once. `git-install` and `check:next` end at once only when the evidence says that they ran. Otherwise they follow their usual rules.
+
+A push to `main` can have no evidence for its tree. CI then looks at up to ten first parents. It takes the nearest one with evidence. It asks the selector for the changes since that commit. If the answer is `none`, no browser test runs. All other checks run. Any other answer runs the full suite.
+
+`verify` looks for the evidence again. If it finds none, a run that reused evidence in any job fails. Run it again.
+
+If GitHub does not answer in 15 seconds, or the answer is wrong, there is no evidence. Then everything runs. The log and the `verify` job summary name the run that proved the tree.
+
+A run each week on `main` and each manual run ignore evidence and run everything.
+
+Jobs that end at once fill no cache. On each push to `main` the `cache` job starts after `verify`. It makes sure that the caches for the packages, Chromium and the `.deb` files exist. Pull requests read these caches. A failure of this job does not fail the run.
 
 To inspect a plan locally, run `mise exec -- node scripts/e2e-select.mjs --base <base-sha>`. The JSON output includes the mode, specs, smoke routes, crawl routes (`crawlRoutes`), OpenUI components, shard count, reasons, and duration estimates.
 
