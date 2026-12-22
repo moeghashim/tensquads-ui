@@ -696,7 +696,7 @@
 			padding-block: var(--ts-space-1);
 		}
 		.hx-screen:not([data-view="chat"]) .hx-petra__head,
-		.hx-say > .ts-chat__step {
+		.hx-say > :not(.hx-answer) {
 			display: none;
 		}
 		.hx-screen:not([data-view="chat"]) .hx-petra__body {
@@ -708,9 +708,11 @@
 			padding: var(--ts-space-1) var(--ts-space-3);
 		}
 		/* After a press, Petra's answer takes the place of the squadmate at work. */
-		.hx-screen:not([data-view="chat"]) .hx-petra__body:has(.hx-say[data-answered]) .hx-now,
-		.hx-say:not([data-answered]) {
+		.hx-screen:not([data-view="chat"]) .hx-petra__body:has(.hx-say[data-answered]) .hx-now {
 			display: none;
+		}
+		.hx-say:not([data-answered]) {
+			position: absolute;
 		}
 		/* The answer takes the height of the card that it replaces, so the screen does not move. */
 		.hx-say[data-answered] {

@@ -74,6 +74,20 @@ test("the phone chart shows all days without a scroll; the 44 px rule covers con
 	await expect(workspace(page).locator(".ts-bar-chart__column").last()).toBeInViewport({ ratio: 1 });
 });
 
+test("the phone exposes Petra’s status before the first refund and menu replies", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await openPreview(page, enLight);
+	const status = workspace(page).getByRole("status");
+	await expect(status).toBeEmpty();
+	await workspace(page).getByRole("button", { name: "Approve", exact: true }).click();
+	await expect(status).toHaveText("Done. SAR 34 goes back for order 1042 today.");
+	await control(page, "Start from", "Menu").click();
+	await expect(status).toBeEmpty();
+	await workspace(page).getByRole("button", { name: "Publish", exact: true }).click();
+	await expect(status).toContainText("Your menu is live.");
+});
+
 test("Approve shows its result and Petra answers", async ({ page }) => {
 	await openAtRest(page);
 	await expect(workspace(page)).not.toContainText("task-");
