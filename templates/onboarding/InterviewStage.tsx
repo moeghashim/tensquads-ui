@@ -334,7 +334,11 @@ export function SendButton({
 	ready,
 	label,
 	secondary = false,
-}: { ready: boolean; label: string; secondary?: boolean }) {
+}: {
+	ready: boolean;
+	label: string;
+	secondary?: boolean;
+}) {
 	return (
 		<Button
 			type="submit"
