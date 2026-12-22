@@ -166,24 +166,52 @@ function moveEdge(card: HTMLElement, from: number, motion: Motion): { parts: HTM
 	return { parts: [shell, cap], animations };
 }
 
-/** Bends a travelling portrait to the inline end, so that the two portraits pass beside each other. */
-function bend(element: HTMLElement, distance: number, motion: Motion): Animation | undefined {
-	if (typeof element.animate !== "function") return;
-	return element.animate(
-		[0, 0.75, 1, 0.75, 0].map((share) => ({ translate: `${share * distance}px 0px` })),
-		motion,
-	);
-}
+type Boxes = ReadonlyMap<string | undefined, Pick<DOMRect, "x" | "y" | "width" | "height">>;
+type Paths = { leaving: string; arriving: string; first: Boxes; now: Boxes };
 
-/** The leaving portrait takes the wide way; the two centres stay more than one portrait apart. */
 const LEAVING_BEND = 48;
 const ARRIVING_BEND = 8;
+function curve(distance: number) {
+	return [0, 0.75, 1, 0.75, 0].map((share, index) => ({ offset: index / 4, distance: share * distance }));
+}
+
+function leavingCurve({ leaving, arriving, first, now }: Paths, sign: number) {
+	const start = first.get(leaving);
+	const end = now.get(leaving);
+	const otherStart = first.get(arriving);
+	const otherEnd = now.get(arriving);
+	const normal = curve(LEAVING_BEND);
+	if (!start || !end || !otherStart || !otherEnd) return normal;
+	const dy0 = start.y - otherStart.y + (start.height - otherStart.height) / 2;
+	const dy1 = end.y - otherEnd.y + (end.height - otherEnd.height) / 2;
+	if (dy0 * dy1 >= 0) return normal;
+	const crossing = dy0 / (dy0 - dy1);
+	const dx0 = sign * (start.x - otherStart.x + (start.width - otherStart.width) / 2);
+	const dx1 = sign * (end.x - otherEnd.x + (end.width - otherEnd.width) / 2);
+	const radius = Math.max(start.width + otherStart.width, end.width + otherEnd.width) / 2;
+	const share = Math.min(3 * crossing, 0.5 + crossing, 1.5 - crossing, 3 * (1 - crossing));
+	if (dx0 + (dx1 - dx0) * crossing + share * (LEAVING_BEND - ARRIVING_BEND) >= radius + 1) return normal;
+
+	const span = radius / Math.abs(dy1 - dy0);
+	const left = Math.max(crossing / 2, crossing - span);
+	const right = Math.min((1 + crossing) / 2, crossing + span);
+	const gap = dx0 + (dx1 - dx0) * (dx1 < dx0 ? right : left);
+	const peak = Math.max(LEAVING_BEND, radius + 1 + ARRIVING_BEND - gap);
+	return [
+		{ offset: 0, distance: 0 },
+		{ offset: left / 2, distance: peak * 0.75 },
+		{ offset: left, distance: peak },
+		{ offset: right, distance: peak },
+		{ offset: (1 + right) / 2, distance: peak * 0.75 },
+		{ offset: 1, distance: 0 },
+	];
+}
 
 /** Adds the pictures of one handoff after React committed it. Returns a function that removes them. */
 export function playPictures(
 	scope: HTMLElement,
 	snapshot: NowSnapshot | undefined,
-	mates: { leaving: string; arriving: string },
+	mates: Paths,
 	reduced: boolean,
 ): () => void {
 	const card = scope.querySelector<HTMLElement>('[data-slot="build-status-now"]');
@@ -208,15 +236,16 @@ export function playPictures(
 	if (!reduced) {
 		const sign = getComputedStyle(scope).direction === "rtl" ? -1 : 1;
 		const motion = springMotion(scope);
-		for (const [key, distance] of [
-			[mates.leaving, LEAVING_BEND],
-			[mates.arriving, ARRIVING_BEND],
+		for (const [key, points] of [
+			[mates.leaving, leavingCurve(mates, sign)],
+			[mates.arriving, curve(ARRIVING_BEND)],
 		] as const) {
 			const mate = Array.from(scope.querySelectorAll<HTMLElement>("[data-ts-layout-key]")).find(
 				(element) => element.dataset.tsLayoutKey === key,
 			);
-			const animation = mate ? bend(mate, sign * distance, motion) : undefined;
-			if (animation) animations.push(animation);
+			if (typeof mate?.animate !== "function") continue;
+			const frames = points.map(({ offset, distance }) => ({ offset, translate: `${sign * distance}px 0px` }));
+			animations.push(mate.animate(frames, motion));
 		}
 	}
 	return () => {

@@ -19,6 +19,11 @@ function finiteAnimations(panel: Locator) {
 	);
 }
 
+async function expectStillFills(panel: Locator) {
+	expect(await finiteAnimations(panel.getByRole("progressbar"))).toBe(0);
+	expect(await finiteAnimations(panel.locator('[data-slot="build-status-meter"]'))).toBe(0);
+}
+
 test("BuildStatus hands the work from one stage to the next", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "no-preference" });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
@@ -101,6 +106,7 @@ test("BuildStatus keeps the old card as an inert picture and settles a second ch
 			});
 			animation.currentTime = start;
 			return {
+				pending: root.querySelector('[data-ts-layout-key="row:done:market"]')?.hasAttribute("data-handoff-enter"),
 				positions,
 				opacity: Number(getComputedStyle(picture).opacity),
 				title: picture.querySelector(".ts-build-status__title")?.textContent,
@@ -120,6 +126,7 @@ test("BuildStatus keeps the old card as an inert picture and settles a second ch
 	for (const [index, state] of seen.entries()) {
 		const value = index === 0 ? 25 : 60;
 		expect(state).toMatchObject({ pictures: 1, inert: true, hidden: "true", duplicateIds: 0, value: String(value) });
+		expect(state.pending).toBe(true);
 		expect(state.title).toBe("Machu is searching the web");
 		expect(state.opacity).toBeGreaterThan(0);
 		expect(state.positions[0]).toBeCloseTo(0);
@@ -130,7 +137,11 @@ test("BuildStatus keeps the old card as an inert picture and settles a second ch
 	await expect(panel.getByRole("img", { name: "Step 4 of 5, Menu" })).toBeVisible();
 	await expect(panel).not.toHaveAttribute("data-handoff");
 	await expect(panel.locator(".ts-build-status__ghost")).toHaveCount(0);
-	await expect(panel.locator("[data-handoff-picture], [data-handoff-enter]")).toHaveCount(0);
+	await expect(panel.locator("[data-handoff-picture], [data-handoff-enter], [data-fresh]")).toHaveCount(0);
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await expect.poll(() => infiniteAnimations(panel)).toBe(0);
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await expectStillFills(panel);
 });
 
 test("BuildStatus shows the static preview states with no input or button", async ({ page }) => {
@@ -258,5 +269,60 @@ for (const reduction of ["media", "attribute"] as const) {
 			{ text: "Task 1 of 4", fades: true, moves: false },
 		]);
 		expect(await infiniteAnimations(live)).toBe(0);
+		await expect(live).not.toHaveAttribute("data-handoff");
+		if (reduction === "attribute") await live.evaluate((el) => el.removeAttribute("data-ts-motion-reduced"));
+		else await page.emulateMedia({ reducedMotion: "no-preference" });
+		await expectStillFills(live);
 	});
 }
+
+test("BuildStatus portraits pass side by side between tall and absent scenes", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
+	const panel = page.getByTestId("build-status-handoff");
+	await expect(panel.getByRole("img", { name: "Step 2 of 5, Market" })).toBeVisible();
+	await page.addStyleTag({
+		content: `
+			[data-testid="build-status-handoff"]:has([data-ts-layout-key="mate:idea"][data-slot="build-status-squadmate"])
+				[data-slot="build-status-scene"] { min-block-size: 45rem }
+			[data-testid="build-status-handoff"]:has([data-ts-layout-key="mate:market"][data-slot="build-status-squadmate"])
+				[data-slot="build-status-scene"] { display: none }
+		`,
+	});
+	for (const name of ["Previous stage", "Next stage"]) {
+		await expect(panel).not.toHaveAttribute("data-handoff");
+		const pass = await page.getByRole("button", { name, exact: true }).evaluate(async (button) => {
+			const root = document.querySelector('[data-testid="build-status-handoff"]');
+			if (!root || !(button instanceof HTMLElement)) throw new Error("Missing handoff preview");
+			await new Promise<void>((resolve) => {
+				const observer = new MutationObserver(() => {
+					observer.disconnect();
+					resolve();
+				});
+				observer.observe(root, { attributeFilter: ["data-handoff"] });
+				button.click();
+			});
+			const idea = root.querySelector('[data-ts-layout-key="mate:idea"]');
+			const market = root.querySelector('[data-ts-layout-key="mate:market"]');
+			if (!idea || !market) throw new Error("Missing travelling portraits");
+			const animations = [...idea.getAnimations(), ...market.getAnimations()];
+			const bounds = root.getBoundingClientRect();
+			const order = new Set<number>();
+			for (let step = 0; step <= 80; step++) {
+				for (const animation of animations) {
+					animation.currentTime = (Number(animation.effect?.getTiming().duration) * step) / 80;
+				}
+				const a = idea.getBoundingClientRect();
+				const b = market.getBoundingClientRect();
+				const dx = a.left - b.left + (a.width - b.width) / 2;
+				const dy = a.top - b.top + (a.height - b.height) / 2;
+				order.add(Math.sign(dy));
+				if (Math.hypot(dx, dy) < (a.width + b.width) / 2) return "overlap";
+				if ([a, b].some((box) => box.left < bounds.left || box.right > bounds.right)) return "overflow";
+			}
+			return order.has(-1) && order.has(1) ? "passed" : "no crossing";
+		});
+		expect(pass).toBe("passed");
+	}
+});

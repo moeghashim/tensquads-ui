@@ -302,17 +302,30 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 	componentDidUpdate(previous: StageHandoffProps, _state: object, snapshot: Snapshot | null) {
 		const scope = this.props.scope();
 		if (!scope || previous.running === this.props.running) return;
+		const pending = new Set(
+			Array.from(scope.querySelectorAll<HTMLElement>(`[${ENTER}]`)).filter((element) => {
+				const text = element.querySelector(".ts-build-status__row-text") ?? element;
+				return getComputedStyle(text).opacity === "0";
+			}),
+		);
 		this.settled?.();
 
 		// Read the boxes at rest: an earlier travel stops here, and its elements start from where they were.
 		stopLayoutMotion(scope);
 		if (!snapshot || previous.running === undefined || this.props.running === undefined) return;
+		const reduced = prefersReducedMotion(scope);
+		const fresh = reduced
+			? []
+			: scope.querySelectorAll(
+					'.ts-build-status__meter > [data-state="running"], .ts-build-status__now > .ts-build-status__bar',
+				);
+		for (const element of fresh) element.setAttribute("data-fresh", "");
 		const first = snapshot.boxes;
 		const now = measureLayout(scope);
 		const entering: HTMLElement[] = [];
 		for (const element of scope.querySelectorAll<HTMLElement>("[data-ts-layout-key]")) {
 			const key = element.dataset.tsLayoutKey ?? "";
-			if (first.has(key)) continue;
+			if (first.has(key) && !pending.has(element)) continue;
 			// A row, list label or portrait with no old place comes in with its own entry.
 			if (element.dataset.slot === "build-status-row" || /^(mate|label):/.test(key)) entering.push(element);
 		}
@@ -346,11 +359,10 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 		scope.setAttribute(HANDOFF, "");
 		for (const element of entering) element.setAttribute(ENTER, "");
 		animateLayoutChanges(scope, first);
-		const reduced = prefersReducedMotion(scope);
 		const removePictures = playPictures(
 			scope,
 			snapshot.now,
-			{ leaving: `mate:${previous.running}`, arriving: `mate:${this.props.running}` },
+			{ leaving: `mate:${previous.running}`, arriving: `mate:${this.props.running}`, first, now },
 			reduced,
 		);
 
@@ -381,6 +393,7 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 			observer.disconnect();
 			preference?.removeEventListener("change", stopIfReduced);
 			removePictures();
+			for (const element of fresh) element.removeAttribute("data-fresh");
 			for (const element of entering) element.removeAttribute(ENTER);
 			scope.removeAttribute(HANDOFF);
 			this.settled = undefined;
@@ -460,11 +473,6 @@ export function BuildStatus({
 	const separator = locale === "ar" ? "، " : ", ";
 	const meterLabel = current ? `${stepText}${separator}${current.label}` : stepText;
 
-	// The bar and segment of a stage that the panel moved to start from empty; the first one does not.
-	const firstCurrent = useRef(current?.id);
-	const moved = useRef(false);
-	if (current?.id !== firstCurrent.current) moved.current = true;
-
 	const value = clampProgress(progress);
 	const complete = isComplete(stages, progress);
 	let barValue: number | null;
@@ -510,7 +518,6 @@ export function BuildStatus({
 							data-state={stage.state}
 							data-indeterminate={stage.state === "running" && value === undefined ? "" : undefined}
 							aria-hidden="true"
-							data-fresh={moved.current && stage.state === "running" ? "" : undefined}
 							style={
 								stage.state === "running" && value !== undefined
 									? ({ "--ts-build-status-fill": `${value * 100}%` } as CSSProperties)
@@ -560,7 +567,6 @@ export function BuildStatus({
 					<Progress
 						key={current?.id}
 						className="ts-build-status__bar"
-						data-fresh={moved.current ? "" : undefined}
 						value={barValue}
 						locale={locale}
 						aria-label={title}
