@@ -680,6 +680,7 @@ export function OrderAmounts({ amount, total }: { amount: number; total: number 
 
 - Use logical properties only: `margin-inline-start`, `padding-inline`, `inset-inline-end`, `border-start-start-radius`, `text-align: start`. Never `left` or `right`.
 - Set `dir="rtl"` and `lang="ar"` on `<html>`. Components need no direction provider.
+- A block in the other language sets its own `dir`. Direction rules follow the element with `:dir(rtl)` or a logical property, never with `[dir="rtl"]` on an ancestor.
 
 What mirrors:
 

@@ -47,14 +47,22 @@ export function findRawColors(css) {
 	return violations;
 }
 
-export async function checkDirectory(directory) {
+// An attribute selector for `dir` also matches inside a block of the other direction.
+export function findDirectionSelectors(css) {
+	const source = css.replace(/\/\*[\s\S]*?\*\//g, " ");
+	return Array.from(source.matchAll(/[^{};]*\[\s*dir\s*(?:\]|[~|^$*]?=)[^{};]*(?=\{)/gi), ([selector]) =>
+		selector.trim().replace(/\s+/g, " "),
+	);
+}
+
+export async function checkDirectory(directory, find = findRawColors) {
 	const entries = await readdir(directory, { withFileTypes: true });
 	const failures = [];
 	for (const entry of entries) {
 		const path = join(directory, entry.name);
-		if (entry.isDirectory()) failures.push(...(await checkDirectory(path)));
+		if (entry.isDirectory()) failures.push(...(await checkDirectory(path, find)));
 		else if (entry.isFile() && entry.name.endsWith(".css")) {
-			const violations = findRawColors(await readFile(path, "utf8"));
+			const violations = find(await readFile(path, "utf8"));
 			for (const violation of violations) failures.push(`${path}: ${violation}`);
 		}
 	}
@@ -63,6 +71,7 @@ export async function checkDirectory(directory) {
 
 async function run() {
 	const stylesDirectory = fileURLToPath(new URL("../packages/ui/src/styles/", import.meta.url));
+	const templatesDirectory = fileURLToPath(new URL("../templates/", import.meta.url));
 	const failures = await checkDirectory(stylesDirectory);
 	if (failures.length) {
 		console.error("Raw color literals found in UI styles. Use Agent-UI color tokens instead:");
@@ -70,6 +79,17 @@ async function run() {
 		process.exitCode = 1;
 	} else {
 		console.log("UI styles use no raw color literals.");
+	}
+	const directionFailures = [
+		...(await checkDirectory(stylesDirectory, findDirectionSelectors)),
+		...(await checkDirectory(templatesDirectory, findDirectionSelectors)),
+	];
+	if (directionFailures.length) {
+		console.error("Ancestor direction selectors found. Use :dir(rtl) on the element or a logical property:");
+		for (const failure of directionFailures) console.error(`- ${failure}`);
+		process.exitCode = 1;
+	} else {
+		console.log("Styles use no ancestor direction selectors.");
 	}
 }
 
