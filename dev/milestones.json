@@ -441,6 +441,19 @@
         "006-accept",
         "007-nested-direction"
       ]
+    },
+    {
+      "id": "v0.27-super-admin",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-library-pieces",
+        "003-template",
+        "004-gallery-page",
+        "005-accept",
+        "006-clean-ups",
+        "007-fast-install"
+      ]
     }
   ]
 }
