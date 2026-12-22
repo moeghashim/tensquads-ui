@@ -630,6 +630,19 @@ The admin sidebar switches between Companies and Squad images with `view=compani
 
 On the store owner dashboard, the first four metric tiles show weekly comparisons. Tasks done and Hours saved use footnotes without comparison lines; Hours saved is an estimate for this week. Approval cards show the task from each demo request, with refund and discount rule labels in the selected language. One request demonstrates the [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) state without an agent because its bot has no demo squadmate mapping. Approving or declining a request removes it from the list and lowers both the approval count and the Ask Petra waiting count. Expand Sent commands inside the approval panel to inspect the latest command body locally. Changing the site language translates pending requests and preserves those decisions. Ask Petra opens `/chat` with the current URL settings. The page reserves space so the launcher clears the approval controls. See the [dashboard template guide](templates/dashboard/README.md#copy-it) for the implementation notes and the limits on assistant approvals. These dashboards do not send commands to a backend.
 
+## Deploy
+
+To stay within Cloudflare’s free Worker CPU limit, `mise exec -- pnpm run deploy:preview` builds the gallery and renders each page once per language and theme before deployment. If an HTML request for a listed page includes recognized tracking parameters such as `utm_source`, the Worker redirects to the same URL without those parameters. It serves the matching file when available and renders on demand otherwise.
+
+[The renderer](apps/preview/scripts/render-pages.ts) runs the built Worker locally, follows gallery links and frames, and writes files under `/__pages` for the Worker alone to read. A failed render stops deployment. Wrangler blocks deployment and version uploads if the manifest is missing, lists no files or references a missing file.
+
+For a review version, run the same build and render command as CI, then upload the result.
+
+```sh
+mise exec -- pnpm run render:preview
+(cd apps/preview && mise exec -- pnpm exec wrangler versions upload --preview-alias <alias>)
+```
+
 ## Browser verification
 
 `mise exec -- pnpm run e2e` builds the preview app before starting the preview server and browser tests. To use an existing build, first run `mise exec -- pnpm run build:preview`, then run `PREVIEW_PREBUILT=1 mise exec -- pnpm run e2e`. Only the value `1` skips the build; rebuild after source changes.

@@ -4,7 +4,7 @@ import { CatalogTemplateStage } from "../components/catalog-template-stage";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { TaskJumps } from "../components/task-jumps";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 import {
 	featuredTemplateName,
 	formatComponentCount,
@@ -68,7 +68,8 @@ function TemplateIndex() {
 	const copy = templateCopy[locale];
 	const groupLabels = templateGroupCopy[locale];
 	const activeGroup: GroupTab = parseGroup(search.group) ?? "all";
-	const { group: _group, item: selectedItem, stage: _stage, example: _example, ...templateSearch } = search;
+	const selectedItem = search.item;
+	const templateSearch = readerSearch(search);
 
 	const sidebarGroups: DocsSidebarGroup[] = templateGroupOrder.map((groupId) => {
 		const items = templatesByGroup(groupId);
@@ -142,7 +143,7 @@ function TemplateIndex() {
 						label: copy.allTemplates,
 						count: formatTemplateNumber(templateNames.length, locale),
 						to: "/templates",
-						search: { ...templateSearch, group: undefined },
+						search: templateSearch,
 						active: activeGroup === "all",
 					}}
 					groups={sidebarGroups}

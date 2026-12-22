@@ -21,7 +21,7 @@ import { designAsset } from "../design-assets";
 import { colourGroups, type DesignCopy, logoGroups, primitives, type Token, variable } from "../foundations";
 import { mascotMotionCopy, mascotMotionPath } from "../mascot-motion-copy";
 import { type FoundationName, foundationNames } from "../reference";
-import { getPreviewState, type Locale } from "../state";
+import { getPreviewState, type Locale, readerSearch } from "../state";
 
 export const Route = createFileRoute("/foundations/$name")({
 	loader: ({ params }) => {
@@ -83,7 +83,7 @@ function foundationAgentCopy(name: Exclude<FoundationName, "motion">, locale: Lo
 
 function FoundationPage() {
 	const name = Route.useLoaderData();
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale, direction } = getPreviewState(search);
 	if (name === "motion") return <MotionRecipes locale={locale} direction={direction} search={search} />;
 	const copy = siteCopy[locale].designSystem;

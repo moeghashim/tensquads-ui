@@ -1,3 +1,5 @@
+export const adminViews = ["companies", "images"] as const;
+
 const en = {
 	openNavigation: "Open navigation",
 	workspace: "Workspace",

@@ -23,7 +23,7 @@ import { Squadmate } from "@tensquads/ui/squadmates";
 import { type CSSProperties, Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { partPages } from "../chat-parts";
 import { siteCopy } from "../copy";
-import { getPreviewState, type Theme } from "../state";
+import { getPreviewState, readerSearch, type Theme } from "../state";
 
 type PartId = keyof typeof partPages;
 type ActivationSource = "hover" | "focus";
@@ -287,7 +287,7 @@ function ChatExperience({
 
 			<MobileGuideBar
 				locale={locale}
-				search={search}
+				search={readerSearch(search)}
 				currentPart={currentPart}
 				activePart={guidePart}
 				lockedPart={lockedPart}
@@ -478,7 +478,7 @@ function ChatExperience({
 				</Chat>
 				<ChatGuide
 					locale={locale}
-					search={search}
+					search={readerSearch(search)}
 					direction={direction}
 					currentPart={currentPart}
 					activePart={guidePart}

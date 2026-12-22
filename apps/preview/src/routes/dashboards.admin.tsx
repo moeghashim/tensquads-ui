@@ -20,9 +20,10 @@ import {
 } from "@tensquads/ui/react";
 import { useMemo, useState } from "react";
 import { siteCopy } from "../copy";
+import { adminViews } from "../dashboard-copy";
 import arImages from "../fixtures/dashboard-images.fixture.ar.json";
 import enImages from "../fixtures/dashboard-images.fixture.en.json";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 import { DashboardFrame, DemoPill, dashboardData, dashboardNumberLocale, demoCopy, Icon } from "./-dashboards.shared";
 
 import "../../../../templates/list-detail/list-detail.css";
@@ -88,7 +89,8 @@ function AdminDashboard() {
 	const copy = demoCopy[locale];
 	const { format: numberText } = new Intl.NumberFormat(dashboardNumberLocale(locale));
 	const adminCopy = siteCopy[locale].adminDemo;
-	const view = search.view === "images" ? "images" : "companies";
+	const destinationSearch = readerSearch(search);
+	const view = adminViews.find((value) => value === search.view) ?? adminViews[0];
 	const navigate = useNavigate();
 	const [filter, setFilter] = useState("All");
 	const [query, setQuery] = useState("");
@@ -102,7 +104,7 @@ function AdminDashboard() {
 		[filter, query, locale],
 	);
 	const items = [copy.companies, copy.imagesTitle];
-	const setView = (next: "companies" | "images") =>
+	const setView = (next: (typeof adminViews)[number]) =>
 		void navigate({ to: ".", search: { ...search, view: next } as never });
 	const data = dashboardData[locale];
 	const stats =
@@ -154,18 +156,18 @@ function AdminDashboard() {
 					</details>
 				</div>
 				<div className="sl-demo-intro__actions">
-					<Button variant="soft" size="sm" pill render={<Link to="/dashboards/home" search={search} />}>
+					<Button variant="soft" size="sm" pill render={<Link to="/dashboards/home" search={destinationSearch} />}>
 						{copy.storeAction}
 					</Button>
 					<Button
 						variant="outline"
 						size="sm"
 						pill
-						render={<Link to="/templates/$name" params={{ name: "dashboard" }} search={search} />}
+						render={<Link to="/templates/$name" params={{ name: "dashboard" }} search={destinationSearch} />}
 					>
 						{copy.templateAction}
 					</Button>
-					<Button variant="solid" size="sm" pill render={<Link to="/chat" search={search} />}>
+					<Button variant="solid" size="sm" pill render={<Link to="/chat" search={destinationSearch} />}>
 						{copy.chatAction}
 					</Button>
 				</div>

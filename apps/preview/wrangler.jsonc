@@ -3,5 +3,7 @@
 	"name": "tensquads-ui-preview",
 	"compatibility_date": "2026-11-17",
 	"compatibility_flags": ["nodejs_compat"],
-	"main": "src/server.ts"
+	"main": "src/server.ts",
+	// The files that the deploy renders are under /__pages. Only the Worker reads them.
+	"assets": { "binding": "ASSETS", "run_worker_first": ["/__pages/*"] }
 }

@@ -35,12 +35,12 @@ import {
 	viteStyleExample,
 	workerExample,
 } from "../get-started-examples";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/get-started")({ component: GetStartedPage });
 
 function GetStartedPage() {
-	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale].getStartedPage;
 	const [existing, setExisting] = useState(false);
