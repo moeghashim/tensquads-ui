@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { expectNoHorizontalScroll, openPreview, waitForAnimationsToSettle } from "./helpers/preview";
 
 const enLight = { locale: "en", theme: "light", direction: "ltr" } as const;
 test("task search follows the highlighted result and restores focus", async ({ page }) => {
@@ -60,20 +60,7 @@ test("an unknown task offers groups and a fresh search", async ({ page }) => {
 	await field.fill("edit prices");
 	await expect(dialog.getByRole("heading", { name: "RecordTable" })).toBeVisible();
 	await expectNoHorizontalScroll(page);
-	// Only the dialog is audited. Home examples can pause offscreen during the resize.
-	await expect(dialog).not.toHaveAttribute("data-starting-style");
-	await expect
-		.poll(() =>
-			dialog.evaluate((element) =>
-				element
-					.getAnimations({ subtree: true })
-					.some(
-						(animation) =>
-							animation.playState === "running" && animation.effect?.getTiming().iterations !== Infinity,
-					),
-			),
-		)
-		.toBe(false);
+	await waitForAnimationsToSettle(page);
 	expect((await new AxeBuilder({ page }).include('[data-slot="dialog-content"]').analyze()).violations).toEqual([]);
 });
 test("the component filter and builder both find the price task", async ({ page }) => {
