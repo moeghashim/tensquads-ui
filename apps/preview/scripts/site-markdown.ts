@@ -11,6 +11,7 @@ import { openUIComponents } from "../src/catalog";
 import { partPages } from "../src/chat-parts";
 import { siteCopy } from "../src/copy";
 import { formatNumber, homeCopy } from "../src/copy/home";
+import { type StageView, stageCopy, stageViews } from "../src/copy/home-stage";
 import { credits, creditsTitles } from "../src/credits";
 import { demoCopy, storeHeader } from "../src/dashboard-copy";
 import arDashboard from "../src/fixtures/dashboard-data.fixture.ar.json";
@@ -238,6 +239,13 @@ function routePages(locale: Locale, commit: string): RoutePages {
 			.join("\n");
 
 	const home = homeCopy[locale];
+	const stage = stageCopy[locale];
+	const stageTells: Record<StageView, string> = {
+		dashboard: stage.petra.dashboard,
+		chat: stage.reply,
+		website: stage.petra.website,
+		menu: stage.petra.menu,
+	};
 	const pkgVersion = (JSON.parse(source("package.json")) as { version: string }).version;
 	const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
 	const totalComponents = Object.values(catalogGroups).flat().length;
@@ -252,8 +260,15 @@ function routePages(locale: Locale, commit: string): RoutePages {
 			page(
 				"/",
 				home.title,
-				home.leadPlain,
+				home.lead,
 				blocks(
+					[
+						link(home.ctaPrimary, markdownPath("/components", locale)),
+						link(home.ctaSecondary, markdownPath("/get-started", locale)),
+					].join(" / "),
+					heading(2, stage.screenLabel),
+					`${stage.start}: ${stage.brand} (${stage.demo}).`,
+					stageViews.map((view) => `- **${stage.views[view]}** — ${stageTells[view]}`).join("\n"),
 					home.pillVersion(pkgVersion, totalComponents),
 					heading(2, design.install),
 					fence("sh", installExample),

@@ -1,0 +1,248 @@
+import { Link } from "@tanstack/react-router";
+import {
+	Button,
+	SegmentedControl,
+	SegmentedControlIndicator,
+	SegmentedControlItem,
+	SidebarAgent,
+	SidebarBrand,
+	SidebarItem,
+	SidebarSection,
+	squadmateCharacterName,
+} from "@tensquads/ui/react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { homeCopy } from "../copy/home";
+import { type StageView, stageCopy, stageSquad, stageViews } from "../copy/home-stage";
+import type { Locale, Theme } from "../state";
+import { cupIcon, Glyph, playIcon, stopIcon, viewIcons } from "./home-stage-icons";
+import { PetraPanel } from "./home-stage-petra";
+import { type StageActions, type StageState, type StageTheme, startState } from "./home-stage-state";
+import { type TourStep, useTour } from "./home-stage-tour";
+import { crossing } from "./home-stage-transition";
+import { ChatEvidence, DashboardView, dishSizes, MenuView, stageDrinks, WebsiteView } from "./home-stage-views";
+import "../styles/home-stage.css";
+
+export function HomeStage({
+	locale: pageLocale,
+	theme: pageTheme,
+	search,
+	children,
+}: {
+	locale: Locale;
+	theme: Theme;
+	search: Record<string, unknown>;
+	children: ReactNode;
+}) {
+	const [state, setState] = useState(startState);
+	const latest = useRef(state);
+	const region = useRef<HTMLElement>(null);
+	const screen = useRef<HTMLElement>(null);
+	const [systemTheme, setSystemTheme] = useState<StageTheme>();
+
+	const locale = state.locale ?? pageLocale;
+	const shownTheme = state.theme ?? (pageTheme === "system" ? systemTheme : pageTheme);
+	const copy = stageCopy[locale];
+	// The text around the screen stays in the language of the page.
+	const page = stageCopy[pageLocale];
+	const home = homeCopy[pageLocale];
+
+	const update = (patch: Partial<StageState>) => {
+		latest.current = { ...latest.current, ...patch };
+		setState(latest.current);
+	};
+	/** A change of the starting point, the language or the theme crosses the screen. */
+	const cross = (patch: Partial<StageState>) => {
+		latest.current = { ...latest.current, ...patch };
+		const direction = (latest.current.locale ?? pageLocale) === "ar" ? "rtl" : "ltr";
+		crossing(screen.current, direction, () => setState(latest.current));
+	};
+
+	const tour = useTour(region, screen, (): readonly TourStep[] => {
+		cross({ view: "dashboard", locale: null, theme: null });
+		const otherLocale = pageLocale === "ar" ? "en" : "ar";
+		const dark = (pageTheme === "system" ? systemTheme : pageTheme) === "dark";
+		return [
+			[1200, () => cross({ view: "chat" })],
+			[3100, () => cross({ view: "menu" })],
+			[5000, () => cross({ locale: otherLocale })],
+			[6900, () => cross({ theme: dark ? "light" : "dark" })],
+			[8800, () => cross({ view: "dashboard", locale: null, theme: null })],
+		];
+	});
+
+	const set = (patch: Partial<StageState>) => {
+		tour.stop();
+		cross(patch);
+	};
+
+	const actions: StageActions = {
+		decideRefund: (refund) => update({ refund, answer: refund === "approve" ? "refundApproved" : "refundDeclined" }),
+		decidePrice: (price) => update({ price, answer: price === "approve" ? "priceApproved" : "priceDeclined" }),
+		publish: (published) => update({ published, answer: published ? "published" : "unpublished" }),
+		sell: (index, onSale) => {
+			const soldOut = latest.current.soldOut.filter((item) => item !== index);
+			update({ soldOut: onSale ? soldOut : [...soldOut, index] });
+		},
+		send: (message) => {
+			const sent = [...latest.current.sent, message];
+			if (latest.current.view === "chat") update({ sent });
+			else set({ view: "chat", sent });
+		},
+	};
+
+	useEffect(() => {
+		const query = window.matchMedia("(prefers-color-scheme: dark)");
+		const read = () => setSystemTheme(query.matches ? "dark" : "light");
+		read();
+		query.addEventListener("change", read);
+		return () => query.removeEventListener("change", read);
+	}, []);
+
+	// The drinks load at low priority, after the first content, so that the menu never crosses in empty.
+	useEffect(() => {
+		const preload = () => {
+			for (const drink of stageDrinks(pageLocale)) {
+				const image = new Image();
+				image.fetchPriority = "low";
+				image.sizes = dishSizes;
+				image.srcset = `${drink.photo.src320} 320w, ${drink.photo.src640} 640w`;
+				image.src = drink.photo.src640;
+			}
+		};
+		if (document.readyState === "complete") {
+			preload();
+			return;
+		}
+		window.addEventListener("load", preload, { once: true });
+		return () => window.removeEventListener("load", preload);
+	}, [pageLocale]);
+
+	return (
+		<section
+			className="hx"
+			ref={region}
+			onKeyDownCapture={(event) => {
+				const onToggle = (event.target as Element).closest("[data-hx-tour]");
+				if (!onToggle || (event.key !== "Enter" && event.key !== " ")) tour.stop();
+			}}
+		>
+			<div className="hx-hero">
+				<div>
+					<h1>{home.title}</h1>
+					<p className="hx-hero__lead">{home.lead}</p>
+				</div>
+				<div className="hx-hero__ctas">
+					<Button variant="solid" size="lg" pill render={<Link to="/components" search={search} />}>
+						{home.ctaPrimary}
+					</Button>
+					<Button variant="outline" size="lg" pill render={<Link to="/get-started" search={search} />}>
+						{home.ctaSecondary}
+					</Button>
+				</div>
+			</div>
+			<div className="hx-controls">
+				<SegmentedControl
+					className="hx-controls__views"
+					aria-label={page.start}
+					value={state.view}
+					onValueChange={(value) => set({ view: value as StageView })}
+				>
+					{stageViews.map((id) => (
+						<SegmentedControlItem key={id} value={id}>
+							{page.views[id]}
+						</SegmentedControlItem>
+					))}
+					<SegmentedControlIndicator />
+				</SegmentedControl>
+				<SegmentedControl
+					aria-label={page.language}
+					value={locale}
+					onValueChange={(value) => set({ locale: value as Locale })}
+				>
+					<SegmentedControlItem value="en" aria-label="English" lang="en">
+						<span className="hx-long">English</span>
+						<span className="hx-short">EN</span>
+					</SegmentedControlItem>
+					<SegmentedControlItem value="ar" aria-label="العربية" lang="ar">
+						<span className="hx-long">العربية</span>
+						<span className="hx-short">ع</span>
+					</SegmentedControlItem>
+					<SegmentedControlIndicator />
+				</SegmentedControl>
+				<SegmentedControl
+					aria-label={page.theme}
+					value={shownTheme ?? ""}
+					onValueChange={(value) => set({ theme: value as StageTheme })}
+				>
+					<SegmentedControlItem value="light">{page.light}</SegmentedControlItem>
+					<SegmentedControlItem value="dark">{page.dark}</SegmentedControlItem>
+					<SegmentedControlIndicator />
+				</SegmentedControl>
+				<Button
+					data-hx-tour=""
+					className="hx-controls__tour"
+					variant="ghost"
+					size="sm"
+					pill
+					aria-label={tour.playing ? page.stop : page.play}
+					onClick={tour.playing ? tour.stop : tour.play}
+				>
+					<Glyph d={tour.playing ? stopIcon : playIcon} />
+					<span className="hx-long">{tour.playing ? page.stop : page.play}</span>
+				</Button>
+			</div>
+			<section className="hx-window" ref={screen} aria-label={page.screenLabel}>
+				<div
+					className="hx-screen"
+					lang={locale}
+					dir={locale === "ar" ? "rtl" : "ltr"}
+					data-theme={state.theme ?? undefined}
+					data-view={state.view}
+				>
+					<div className="hx-rail">
+						<SidebarBrand icon={<Glyph d={cupIcon} />} title={copy.brand} subtitle={copy.brandSub} />
+						<nav aria-label={copy.nav} className="hx-nav">
+							{stageViews.map((id) => (
+								<SidebarItem
+									key={id}
+									data-view={id}
+									icon={<Glyph d={viewIcons[id]} />}
+									active={id === state.view}
+									onClick={() => set({ view: id })}
+								>
+									{copy.views[id]}
+								</SidebarItem>
+							))}
+						</nav>
+						<SidebarSection label={copy.squad}>
+							{stageSquad.map((agent) => {
+								const busy = state.view !== "chat" && copy.now[state.view].agent === agent;
+								return (
+									<SidebarAgent
+										key={agent}
+										locale={locale}
+										agent={agent}
+										state={busy ? "running" : "idle"}
+										name={squadmateCharacterName(agent, locale)}
+										roleLabel={copy.roles[agent]}
+										status={busy ? "online" : "idle"}
+									/>
+								);
+							})}
+						</SidebarSection>
+					</div>
+					{state.view !== "chat" && (
+						<div className="hx-work" key={`${state.view}-${locale}`}>
+							{state.view === "dashboard" && <DashboardView locale={locale} state={state} actions={actions} />}
+							{state.view === "website" && <WebsiteView locale={locale} />}
+							{state.view === "menu" && <MenuView locale={locale} state={state} actions={actions} />}
+						</div>
+					)}
+					<PetraPanel locale={locale} state={state} actions={actions} />
+					{state.view === "chat" && <ChatEvidence locale={locale} />}
+				</div>
+			</section>
+			{children}
+		</section>
+	);
+}

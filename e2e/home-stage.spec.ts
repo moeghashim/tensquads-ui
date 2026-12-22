@@ -1,0 +1,121 @@
+import { expect, type Page, test } from "@playwright/test";
+import { isRouteSelected } from "./helpers/e2e-filters";
+import { openPreview, type PreviewState } from "./helpers/preview";
+
+const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
+
+test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
+
+const screen = (page: Page) => page.locator(".hx-screen");
+const workspace = (page: Page) => page.getByRole("region", { name: "A tensquads workspace that you can change" });
+const control = (page: Page, group: string, name: string) =>
+	page.getByRole("radiogroup", { name: group }).getByRole("radio", { name, exact: true });
+
+test("the three controls change the screen and not the site", async ({ page }) => {
+	await openPreview(page, enLight);
+	await control(page, "Start from", "Menu").click();
+	await expect(screen(page)).toHaveAttribute("data-view", "menu");
+	await expect(workspace(page).getByRole("heading", { name: "Menu" })).toBeVisible();
+	await control(page, "Theme", "Dark").click();
+	await expect(screen(page)).toHaveAttribute("data-theme", "dark");
+	await control(page, "Language", "العربية").click();
+	await expect(screen(page)).toHaveAttribute("lang", "ar");
+	await expect(screen(page)).toHaveAttribute("dir", "rtl");
+	await expect(page.locator("html")).toHaveAttribute("lang", "en");
+	await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+	await expect(page.getByRole("button", { name: "Play the tour" })).toBeVisible();
+});
+
+test("focus stays on the menu item, and the controls of the screen work", async ({ page }) => {
+	await openPreview(page, enLight);
+	const menu = workspace(page).getByRole("navigation", { name: "Workspace" });
+	const item = menu.getByRole("button", { name: "Menu" });
+	await item.click();
+	await expect(screen(page)).toHaveAttribute("data-view", "menu");
+	await expect(item).toBeFocused();
+	await expect(item).toHaveAttribute("aria-current", "page");
+	// A press during the crossing works at once.
+	await workspace(page).getByRole("button", { name: "Publish", exact: true }).click();
+	await expect(workspace(page).getByRole("button", { name: "Unpublish" })).toBeVisible();
+	await expect(workspace(page).getByRole("status")).toContainText("Your menu is live.");
+	const drink = workspace(page).getByRole("switch").first();
+	await drink.click();
+	await expect(drink).not.toBeChecked();
+	await expect(workspace(page).getByText("3 drinks on sale")).toBeVisible();
+	await expect(workspace(page).getByText("Demo data")).toBeVisible();
+});
+
+test("Approve shows its result and Petra answers", async ({ page }) => {
+	await openPreview(page, enLight);
+	await expect(workspace(page)).not.toContainText("task-");
+	await workspace(page).getByRole("button", { name: "Approve", exact: true }).click();
+	await expect(workspace(page).locator("[data-decision='approve']")).toHaveText("Approved");
+	await expect(workspace(page).getByRole("status")).toHaveText("Done. SAR 34 goes back for order 1042 today.");
+});
+
+test("a message to Petra opens the chat with one demo answer", async ({ page }) => {
+	await openPreview(page, enLight);
+	const composer = workspace(page).getByRole("textbox", { name: "Message Petra" });
+	await composer.fill("Order more cups");
+	await composer.press("Enter");
+	await expect(screen(page)).toHaveAttribute("data-view", "chat");
+	await expect(control(page, "Start from", "Chat")).toBeChecked();
+	await expect(workspace(page).getByText("Order more cups")).toBeInViewport();
+	await expect(workspace(page).getByText(/This is a demo/)).toBeInViewport();
+});
+
+test("the tour plays once, returns to the start and rests", async ({ page }) => {
+	await page.clock.install();
+	await openPreview(page, enLight);
+	await expect(page.getByRole("button", { name: "Stop the tour" })).toBeVisible();
+	await page.clock.runFor(1300);
+	await expect(screen(page)).toHaveAttribute("data-view", "chat");
+	await page.clock.runFor(8000);
+	await expect(screen(page)).toHaveAttribute("data-view", "dashboard");
+	await expect(screen(page)).toHaveAttribute("lang", "en");
+	await expect(screen(page)).not.toHaveAttribute("data-theme");
+	await expect(page.getByRole("button", { name: "Play the tour" })).toBeVisible();
+});
+
+test("a press and the button stop the tour", async ({ page }) => {
+	await page.clock.install();
+	await openPreview(page, enLight);
+	const stop = page.getByRole("button", { name: "Stop the tour" });
+	const play = page.getByRole("button", { name: "Play the tour" });
+	await expect(stop).toBeVisible();
+	await page.clock.runFor(1300);
+	await expect(screen(page)).toHaveAttribute("data-view", "chat");
+	await page.getByRole("heading", { level: 1 }).click();
+	await expect(play).toBeVisible();
+	await page.clock.runFor(10_000);
+	await expect(screen(page)).toHaveAttribute("data-view", "chat");
+	await play.click();
+	await expect(screen(page)).toHaveAttribute("data-view", "dashboard");
+	await stop.click();
+	await expect(play).toBeVisible();
+	await page.clock.runFor(10_000);
+	await expect(screen(page)).toHaveAttribute("data-view", "dashboard");
+});
+
+test("reduced motion has no tour and no crossing", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.clock.install();
+	await openPreview(page, enLight);
+	await expect(page.locator("[data-hx-tour]")).toBeHidden();
+	await page.clock.runFor(10_000);
+	await expect(screen(page)).toHaveAttribute("data-view", "dashboard");
+	await control(page, "Start from", "Website").click();
+	await expect(screen(page)).toHaveAttribute("data-view", "website");
+	await expect(page.locator("html")).not.toHaveAttribute("data-hx-cross");
+});
+
+test("Arabic in an English page is a mirror", async ({ page }) => {
+	await openPreview(page, enLight);
+	const rail = page.locator(".hx-rail");
+	const petra = page.locator(".hx-petra");
+	const before = [await rail.boundingBox(), await petra.boundingBox()];
+	expect(before[0]!.x).toBeLessThan(before[1]!.x);
+	await control(page, "Language", "العربية").click();
+	await expect(screen(page)).toHaveAttribute("dir", "rtl");
+	await expect.poll(async () => (await rail.boundingBox())!.x > (await petra.boundingBox())!.x).toBe(true);
+});
