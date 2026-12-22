@@ -41,6 +41,20 @@ describe("ApprovalCard", () => {
 		expect(await screen.findByText("Approved")).toBeTruthy();
 		expect(screen.getByRole("button", { name: "Decline" })).toHaveProperty("disabled", true);
 	});
+	it("marks the squadmate as done only after an approval", async () => {
+		const state = (extra: Partial<Parameters<typeof ApprovalCard>[0]>) => {
+			const { container, unmount } = render(
+				<ApprovalCard request={request} squadmates={{ "support-bot": "petra" }} {...extra} />,
+			);
+			const value = container.querySelector(".ts-squadmate")?.getAttribute("data-state");
+			unmount();
+			return value;
+		};
+		expect(state({})).toBe("waiting");
+		expect(state({ decision: "approve" })).toBe("done");
+		expect(state({ decision: "reject" })).toBe("idle");
+		expect(state({ expiresAt: 1_000, now: 2_000 })).toBe("idle");
+	});
 	it("emits reject with the request identifiers", async () => {
 		const onDecision = vi.fn();
 		render(<ApprovalCard request={request} onDecision={onDecision} />);
