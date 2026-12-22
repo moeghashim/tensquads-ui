@@ -628,6 +628,8 @@ test("the end of the work is confirmed, Next becomes the main action and the tab
 	await expect(send).toHaveAttribute("data-ready", "false");
 	await ask.fill("What stands out?");
 	await expect(send).toHaveAttribute("data-ready", "true");
+	const primary = page.locator(".ob-petra-bar .ts-button--solid");
+	await expect(primary).toHaveAccessibleName("Next · Website");
 	await ask.clear();
 	await expect(send).toHaveAttribute("data-ready", "false");
 	const table = page.locator(".ob-table-scroll");
@@ -638,4 +640,8 @@ test("the end of the work is confirmed, Next becomes the main action and the tab
 	await expect(page.locator(".ob-tools").getByText("Website ready")).toBeVisible();
 	await expect(page.getByRole("button", { name: "Next · Menu" })).toHaveAttribute("data-next", "ready");
 	await expect(send).toHaveAttribute("data-ready", "false");
+	await ask.fill("What can I change?");
+	await expect(primary).toHaveAccessibleName("Next · Menu");
+	await send.click();
+	await expect(ask).toHaveValue("");
 });

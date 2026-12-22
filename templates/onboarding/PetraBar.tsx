@@ -5,7 +5,14 @@ import { Button, Input, squadmateCharacterName } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { type FormEvent, type KeyboardEvent, memo, type ReactNode, type RefObject, useId, useRef } from "react";
 import { COMMON_COPY, PETRA_BAR_COPY } from "./data/onboarding-data";
-import { appendTurn, conversationTurn, InterviewLog, type InterviewState, SendButton, type Turn } from "./InterviewStage";
+import {
+	appendTurn,
+	conversationTurn,
+	InterviewLog,
+	type InterviewState,
+	SendButton,
+	type Turn,
+} from "./InterviewStage";
 
 export type PetraBarStage = "market" | "website" | "menu" | "launch";
 
@@ -63,6 +70,7 @@ export const PetraBar = memo(function PetraBar({
 	};
 
 	const text = draft.trim();
+	const nextPrimary = Boolean(nextLabel && onNext && nextReady);
 
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -141,7 +149,7 @@ export const PetraBar = memo(function PetraBar({
 					aria-label={copy.inputLabel}
 					className="ob-composer__input"
 				/>
-				<SendButton ready={Boolean(text)} label={common.send} />
+				<SendButton ready={Boolean(text)} label={common.send} secondary={nextPrimary} />
 			</form>
 		</section>
 	);

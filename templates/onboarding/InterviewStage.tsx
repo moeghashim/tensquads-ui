@@ -330,11 +330,15 @@ export interface InterviewStageProps {
 	readonly onStartResearch: () => void;
 }
 
-export function SendButton({ ready, label }: { ready: boolean; label: string }) {
+export function SendButton({
+	ready,
+	label,
+	secondary = false,
+}: { ready: boolean; label: string; secondary?: boolean }) {
 	return (
 		<Button
 			type="submit"
-			variant={ready ? "solid" : "soft"}
+			variant={ready && !secondary ? "solid" : "soft"}
 			data-ready={ready}
 			size="sm"
 			pill
