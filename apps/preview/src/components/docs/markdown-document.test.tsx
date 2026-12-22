@@ -110,11 +110,22 @@ test("gallery Markdown links inherit reader settings without replacing destinati
 	for (const href of [
 		"#props",
 		"https://example.org/components",
+		"https://[invalid",
 		"//example.org/templates",
 		"mailto:info@example.org",
 	]) {
 		expect(rewriteRepoLink(href, "", options)).toBe(href);
 	}
+});
+
+test("a Markdown destination with its own locale controls its direction", () => {
+	const english = { locale: "en", dir: "ltr", theme: "dark" };
+	const arabic = { locale: "ar", dir: "rtl", theme: "dark" };
+	expect(formatSiteHref("/dashboards/home?locale=ar", "", english)).toBe("/dashboards/home?locale=ar&theme=dark");
+	expect(formatSiteHref("/dashboards/home?locale=en", "", arabic)).toBe("/dashboards/home?locale=en&theme=dark");
+	expect(formatSiteHref("/dashboards/home?locale=ar&dir=rtl", "", english)).toBe(
+		"/dashboards/home?locale=ar&dir=rtl&theme=dark",
+	);
 });
 
 test("every component doc renders without repository-relative links", () => {

@@ -7,7 +7,9 @@ export const REPO_BLOB_BASE = "https://github.com/moeghashim/tensquads-ui/blob/m
 
 export function formatSiteHref(sitePath: string, hash: string, search: Record<string, unknown>): string {
 	const url = new URL(sitePath, galleryOrigin);
+	const hasDestinationLocale = url.searchParams.has("locale");
 	for (const [key, value] of Object.entries(readerSearch(search))) {
+		if (key === "dir" && hasDestinationLocale) continue;
 		if (value === undefined || value === null || url.searchParams.has(key)) continue;
 		url.searchParams.set(key, String(value));
 	}
@@ -47,8 +49,13 @@ export function rewriteRepoLink(href: string, sourceDir: string, options: Rewrit
 	if (!trimmed || trimmed.startsWith("#")) return href;
 	if (trimmed.startsWith("/") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
 		if (options.mode !== "html") return href;
-		const url = URL.parse(trimmed, galleryOrigin);
-		if (url?.origin !== galleryOrigin || url.pathname.startsWith("//") || /\.[^/]+$/.test(url.pathname)) return href;
+		let url: URL;
+		try {
+			url = new URL(trimmed, galleryOrigin);
+		} catch {
+			return href;
+		}
+		if (url.origin !== galleryOrigin || url.pathname.startsWith("//") || /\.[^/]+$/.test(url.pathname)) return href;
 		const path = url.pathname + url.search;
 		return options.siteHref ? options.siteHref(path, url.hash) : path + url.hash;
 	}
