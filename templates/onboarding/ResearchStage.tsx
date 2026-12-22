@@ -39,6 +39,7 @@ import {
 	formatOnboardingSar,
 	resolveSelectedCompetitorId,
 } from "./onboarding-logic";
+import { StageStatus } from "./StageStatus";
 
 export type ResearchPhase = "live" | "result";
 
@@ -104,13 +105,18 @@ export function ResearchStage({
 			>
 				<div className="ob-page-head" data-ob-morph="head">
 					<div>
+						<StageStatus
+							done={research.done}
+							runningLabel={common.researchRunning}
+							doneLabel={common.researchDone}
+						/>
 						<h1 className="ob-page-title">
 							{copy.liveTitle} · {common.researchPriceLevel}
 						</h1>
 						<p className="ob-page-sub">{copy.liveSubtitle}</p>
 					</div>
 					<div className="ob-page-actions">
-						<Button type="button" variant="solid" size="md" onClick={onViewCompleted}>
+						<Button type="button" variant="outline" size="md" onClick={onViewCompleted}>
 							{common.viewCompletedResearch}
 						</Button>
 					</div>
@@ -133,6 +139,11 @@ export function ResearchStage({
 							/>
 						);
 					})}
+				</div>
+
+				{/* The place of the filter bar of the report, so the rows below do not move when it opens. */}
+				<div className="ob-filter-bar" aria-hidden="true">
+					<Skeleton variant="rect" width="min(100%, 20rem)" height="2.25rem" />
 				</div>
 
 				{/* The keys keep React from moving a live row into a row of the report. */}
@@ -162,17 +173,32 @@ export function ResearchStage({
 					</Card>
 				</div>
 
-				<div key="live-gaps" className="ob-grid-3">
-					{[0, 1, 2].map((slot) => (
-						<Card key={slot} title={copy.gapsTitle}>
-							<div className="ob-live-skels">
-								<Skeleton variant="text" width="45%" />
-								<Skeleton variant="text" width="85%" />
-								<Skeleton variant="rect" height="3.25rem" />
-							</div>
-						</Card>
-					))}
+				{/* The next rows of the report, in their shape. */}
+				<div key="live-charts" className="ob-grid-2">
+					<Card title={copy.priceChartTitle} subtitle={copy.priceChartSubtitle}>
+						<div className="ob-live-skels">
+							{["88%", "72%", "94%", "64%", "80%"].map((width) => (
+								<Skeleton key={width} variant="rect" width={width} height="1.5rem" />
+							))}
+						</div>
+					</Card>
+					<Card title={copy.scatterTitle} subtitle={copy.scatterSubtitle}>
+						<div className="ob-live-skels">
+							<Skeleton variant="rect" height="11.5rem" />
+						</div>
+					</Card>
 				</div>
+
+				<Card key="live-hours" title={copy.hoursTitle} subtitle={copy.hoursSubtitle} className="ob-section-card">
+					<div className="ob-live-skels">
+						{["92%", "70%", "84%", "60%"].map((width) => (
+							<div key={width} className="ob-live-hours">
+								<Skeleton variant="text" width="6rem" />
+								<Skeleton variant="rect" width={width} height="1rem" />
+							</div>
+						))}
+					</div>
+				</Card>
 			</div>
 		);
 	}
@@ -315,13 +341,14 @@ export function ResearchStage({
 		<div className="ob-research" data-research-phase="result">
 			<div className="ob-page-head" data-ob-morph="head">
 				<div>
+					<StageStatus done runningLabel={common.researchRunning} doneLabel={common.researchDone} />
 					<h1 className="ob-page-title">
 						{copy.pageTitle} · {common.researchPriceLevel}
 					</h1>
 					<p className="ob-page-sub">{copy.pageSubtitle}</p>
 				</div>
 				<div className="ob-page-actions">
-					<Button type="button" variant="solid" size="md" onClick={onContinueToWebsite}>
+					<Button type="button" variant="outline" size="md" onClick={onContinueToWebsite}>
 						{common.buildWebsite}
 					</Button>
 				</div>

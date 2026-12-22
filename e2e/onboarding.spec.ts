@@ -262,6 +262,8 @@ async function answerInterview(page: Page) {
  * and the Now card has one.
  */
 async function expectOnePerformer(page: Page) {
+	// The deferred rail can still show the completed stage after the work view changes.
+	await expect(page.locator('[data-slot="build-status-now"] .ts-squadmate[data-animated]')).toHaveCount(1);
 	const loops = await page.evaluate(() =>
 		document
 			.getAnimations()
@@ -357,7 +359,6 @@ test.describe("onboarding build status rail (D70)", () => {
 		// Only the squadmate in the Now card moves while the stage runs (D33).
 		await expectOnePerformer(page);
 		await expect(page.locator(".ts-squadmate[data-animated]")).toHaveCount(1);
-		await expect(now(page).locator(".ts-squadmate[data-animated]")).toHaveCount(1);
 		// The feed shows Machu's portrait, still (task 008).
 		const feedMate = page.locator('.ob-research [data-slot="activity-feed-squadmate"] .ts-squadmate');
 		const expectStillMachu = async (state: "waiting" | "running" | "done") => {
@@ -608,4 +609,40 @@ test("quick stage changes end at the last stage, stay usable and leave no transi
 	await expect(page.locator("[style*='view-transition-name']")).toHaveCount(0);
 	await expect(page.locator("html")).not.toHaveAttribute("data-ob-transition");
 	await expect(shell).not.toHaveAttribute("data-ob-arrive");
+});
+
+test("the end of the work is confirmed, Next becomes the main action and the table shows every column", async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/templates/onboarding?locale=en&theme=light&frame=true&stage=market");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const work = page.locator(".ob-work-content");
+	await expect(work.getByText("Research complete")).toBeVisible();
+	await expect(page.getByRole("button", { name: "Next · Website" })).toHaveAttribute("data-next", "ready");
+	const send = page.getByRole("button", { name: "Send", exact: true });
+	const ask = page.getByRole("textbox", { name: "Ask Petra" });
+	await expect(send).toBeEnabled();
+	await expect(send).toHaveAttribute("data-ready", "false");
+	await ask.fill("   ");
+	await expect(send).toHaveAttribute("data-ready", "false");
+	await ask.fill("What stands out?");
+	await expect(send).toHaveAttribute("data-ready", "true");
+	const primary = page.locator(".ob-petra-bar .ts-button--solid");
+	await expect(primary).toHaveAccessibleName("Next · Website");
+	await ask.clear();
+	await expect(send).toHaveAttribute("data-ready", "false");
+	const table = page.locator(".ob-table-scroll");
+	await expect(table.getByRole("columnheader")).toHaveCount(5);
+	const scroller = table.locator(".ts-data-table__scroll");
+	expect(await scroller.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
+	await page.getByRole("button", { name: "Next · Website" }).click();
+	await expect(page.locator(".ob-tools").getByText("Website ready")).toBeVisible();
+	await expect(page.getByRole("button", { name: "Next · Menu" })).toHaveAttribute("data-next", "ready");
+	await expect(send).toHaveAttribute("data-ready", "false");
+	await ask.fill("What can I change?");
+	await expect(primary).toHaveAccessibleName("Next · Menu");
+	await send.click();
+	await expect(ask).toHaveValue("");
 });

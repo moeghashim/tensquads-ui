@@ -330,6 +330,30 @@ export interface InterviewStageProps {
 	readonly onStartResearch: () => void;
 }
 
+export function SendButton({
+	ready,
+	label,
+	secondary = false,
+}: {
+	ready: boolean;
+	label: string;
+	secondary?: boolean;
+}) {
+	return (
+		<Button
+			type="submit"
+			variant={ready && !secondary ? "solid" : "soft"}
+			data-ready={ready}
+			size="sm"
+			pill
+			aria-label={label}
+			className="ob-composer__send"
+		>
+			<Icon name="send" size={16} />
+		</Button>
+	);
+}
+
 /** The Idea work view: Petra's interview at a readable line length, with its own composer. */
 export function InterviewStage({
 	draft,
@@ -342,9 +366,10 @@ export function InterviewStage({
 	const common = COMMON_COPY[locale];
 	const isWorking = Boolean(state.selectedPath && state.answer3);
 
+	const text = draft.trim();
+
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const text = draft.trim();
 		if (!text) return;
 		onDraftChange("");
 
@@ -402,9 +427,7 @@ export function InterviewStage({
 					aria-label={common.composerLabel}
 					className="ob-composer__input"
 				/>
-				<Button type="submit" variant="solid" size="sm" pill aria-label={common.send} className="ob-composer__send">
-					<Icon name="send" size={16} />
-				</Button>
+				<SendButton ready={Boolean(text)} label={common.send} />
 			</form>
 		</div>
 	);
