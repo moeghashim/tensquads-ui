@@ -9,7 +9,11 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { componentGroup } from "../src/catalog-groups.ts";
+import { adminViews } from "../src/dashboard-copy.ts";
 import { locales, pageAddress, pageFile, pagesFolder, themes } from "../src/prerendered.ts";
+import { taskJumps } from "../src/task-index.ts";
+import { templates } from "../src/template-catalog.ts";
 
 const app = fileURLToPath(new URL("..", import.meta.url));
 const client = join(app, "dist/client");
@@ -18,7 +22,32 @@ const manifest = join(output, "manifest.json");
 const config = join(app, "dist/server/wrangler.json");
 const rerun = "Run `pnpm run deploy:preview`, or `pnpm --filter @tensquads/preview run pages` after `vite build`.";
 
-function check() {
+function* navigationAddresses() {
+	for (const view of adminViews) yield ["/dashboards/admin", `view=${view}`] as const;
+	for (const area of ["components", "templates"] as const) {
+		for (const { task } of taskJumps(area, "en").entries) {
+			const group = task.kind === "component" ? componentGroup(task.name) : templates[task.name].group;
+			if (!group) throw new Error(`Missing group for ${task.name}`);
+			yield [`/${area}`, new URLSearchParams({ group, item: task.name }).toString()] as const;
+		}
+	}
+}
+
+async function checkNavigation() {
+	for (const [path, rest] of navigationAddresses()) {
+		for (const locale of locales) {
+			for (const theme of themes) {
+				const url = new URL(`${path}?locale=${locale}&theme=${theme}&${rest}`, "https://preview.test");
+				const file = await pageFile(url);
+				if (!file || !existsSync(join(client, file))) {
+					throw new Error(`Missing page for ${url.pathname}${url.search}. ${rerun}`);
+				}
+			}
+		}
+	}
+}
+
+async function check() {
 	// Wrangler runs the same command before `wrangler dev`, where the Worker renders without files.
 	if (process.env.WRANGLER_COMMAND === "dev") return;
 	if (!existsSync(manifest)) throw new Error(`The rendered pages are missing (${manifest}). ${rerun}`);
@@ -27,6 +56,7 @@ function check() {
 	if (!files.length || missing.length) {
 		throw new Error(`${missing.length} of ${files.length} rendered pages are missing, ${missing[0]} first. ${rerun}`);
 	}
+	await checkNavigation();
 	console.log(`${files.length} rendered pages are present.`);
 }
 
@@ -134,6 +164,7 @@ async function render() {
 		};
 
 		for (const path of pages) follow(path, "");
+		for (const [path, rest] of navigationAddresses()) follow(path, rest);
 
 		const files: string[] = [];
 		let bytes = 0;
@@ -185,6 +216,7 @@ async function render() {
 		mkdirSync(client, { recursive: true });
 		writeFileSync(join(staging, "manifest.json"), JSON.stringify({ addresses, files: files.sort() }));
 		renameSync(staging, output);
+		await checkNavigation();
 		const seconds = ((Date.now() - started) / 1000).toFixed(1);
 		console.log(
 			`Rendered ${files.length} files for ${seen.size} addresses of ${pages.size} pages: ${(bytes / 1e6).toFixed(1)} MB in ${seconds} s.`,
@@ -196,7 +228,7 @@ async function render() {
 }
 
 try {
-	if (process.argv.includes("--check")) check();
+	if (process.argv.includes("--check")) await check();
 	else await render();
 } catch (error) {
 	console.error(error);
