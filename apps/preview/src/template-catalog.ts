@@ -71,7 +71,7 @@ export const templates = {
 			title: "Owner home",
 			description: "Show the owner today's numbers, one decision and the squad's work.",
 			docs: {
-				whenToUse: ["The first screen an owner opens: what happened, what needs a decision and what runs now."],
+				whenToUse: ["The first screen: what happened and what needs a decision."],
 				whenNotToUse: [
 					{ text: "For many metrics and a records table, use Dashboard instead.", alternative: "Dashboard" },
 				],
@@ -88,7 +88,7 @@ export const templates = {
 			title: "الصفحة الرئيسية للمالك",
 			description: "أرقام اليوم وقرار واحد وعمل الفريق في شاشة واحدة.",
 			docs: {
-				whenToUse: ["أول شاشة يفتحها المالك: ما حدث وما يحتاج قراره وما يجري الآن."],
+				whenToUse: ["أول شاشة للمالك: ما حدث وما ينتظر قراره."],
 				whenNotToUse: [{ text: "لمؤشرات كثيرة وجدول سجلات، استخدم لوحة المؤشرات.", alternative: "لوحة المؤشرات" }],
 				layoutRows: [
 					["سطح المكتب (> ٩٦٠ بكسل)", "أربعة أرقام، ثم القرار فوق المخطط بجانب قائمة المهام."],

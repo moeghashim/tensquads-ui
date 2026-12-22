@@ -1,0 +1,38 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, test, vi } from "vitest";
+import { ownerHomeData } from "../../../templates/owner-home/data";
+import { OwnerHome } from "../../../templates/owner-home/OwnerHome";
+
+vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+afterEach(cleanup);
+
+test("another business changes the words and numbers through data only", () => {
+	const data = structuredClone(ownerHomeData);
+	data.en.title = "North Kettle";
+	data.en.stats[1] = { label: "Cups", value: 512, format: "number", change: -0.04, foot: "vs yesterday" };
+	data.en.tasks[1] = { id: "offer", agent: "rio", title: "Print the tea list", state: "queued" };
+	render(<OwnerHome data={data} />);
+	expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("North Kettle");
+	expect(screen.getByText("Print the tea list")).toBeTruthy();
+	expect(screen.getByText("-4%")).toBeTruthy();
+});
+
+test("the tasks follow the language", () => {
+	render(<OwnerHome />);
+	fireEvent.click(screen.getByRole("button", { name: "العربية" }));
+	expect(document.documentElement.dir).toBe("rtl");
+	expect(screen.getByText("تجهيز طلبات الصباح")).toBeTruthy();
+	expect(screen.queryByText("Pack the morning orders")).toBeNull();
+});
+
+test("approval adds the order to the queue and a decline adds nothing", async () => {
+	render(<OwnerHome />);
+	fireEvent.click(screen.getByRole("button", { name: "Approve" }));
+	expect(await screen.findByText("Send the flour order")).toBeTruthy();
+	cleanup();
+	render(<OwnerHome />);
+	fireEvent.click(screen.getByRole("button", { name: "Decline" }));
+	expect(await screen.findByText("Petra: declined. Nothing is ordered.")).toBeTruthy();
+	expect(screen.queryByText("Send the flour order")).toBeNull();
+});

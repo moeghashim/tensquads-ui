@@ -5,7 +5,6 @@ export type OwnerHomeStat = {
 	label: string;
 	value: number;
 	format: "money" | "number" | "percent";
-	/** Change against the day before, as a fraction. */
 	change: number;
 	foot: string;
 };
@@ -40,6 +39,29 @@ export type OwnerHomeData = {
 const today = "2026-12-22";
 const sales = [1040, 1120, 980, 1190, 1450, 1180, 1280];
 
+type Labels = [string, string, string, string];
+
+/** One set of numbers for both languages. */
+const stats = (foot: string, [a, b, c, d]: Labels): OwnerHomeStat[] => [
+	{ label: a, value: 1280, format: "money", change: 0.08, foot },
+	{ label: b, value: 146, format: "number", change: 0.05, foot },
+	{ label: c, value: 8.77, format: "money", change: 0.03, foot },
+	{ label: d, value: 0.96, format: "percent", change: 0.02, foot },
+];
+
+function task(id: string, agent: AgentSlug, title: string, meta: string, state: TaskQueueItem["state"] = "queued") {
+	return { id, agent, title, meta, state };
+}
+
+const pack = (title: string, step: string): TaskQueueItem => ({
+	id: "pack",
+	agent: "pisa",
+	title,
+	step,
+	state: "running",
+	progress: 64,
+});
+
 export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 	en: {
 		title: "Dune Loaf Bakery",
@@ -58,12 +80,7 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 			send: "Send to Petra",
 			meta: "Petra, squad lead",
 		},
-		stats: [
-			{ label: "Sales today", value: 1280, format: "money", change: 0.08, foot: "vs yesterday" },
-			{ label: "Orders", value: 146, format: "number", change: 0.05, foot: "vs yesterday" },
-			{ label: "Average order", value: 8.77, format: "money", change: 0.03, foot: "vs yesterday" },
-			{ label: "Ready on time", value: 0.96, format: "percent", change: 0.02, foot: "vs yesterday" },
-		],
+		stats: stats("vs yesterday", ["Sales today", "Orders", "Average order", "Ready on time"]),
 		chart: { title: "Sales, last 7 days", total: "in total", sales },
 		decision: {
 			heading: "Your decision",
@@ -73,21 +90,15 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 			amount: 180,
 			limit: 100,
 			limitLabel: "Your limit",
-			task: { id: "order", agent: "giza", title: "Send the flour order", meta: "Giza, inventory", state: "queued" },
+			task: task("order", "giza", "Send the flour order", "Giza, inventory"),
 		},
 		tasksTitle: "The squad today",
 		tasks: [
-			{
-				id: "pack",
-				agent: "pisa",
-				title: "Pack the morning orders",
-				step: "Pisa, orders: 9 of 14 packed",
-				state: "running",
-				progress: 64,
-			},
-			{ id: "offer", agent: "rio", title: "Write the weekend offer", meta: "Rio, marketing", state: "queued" },
-			{ id: "reviews", agent: "kyoto", title: "Answer 3 new reviews", meta: "Kyoto, support", state: "queued" },
-			{ id: "close", agent: "zurich", title: "Close yesterday's sales", meta: "Zurich, finance", state: "done" },
+			pack("Pack the morning orders", "Pisa, orders: 9 of 14 packed"),
+			task("offer", "rio", "Write the weekend offer", "Rio, marketing"),
+			task("reviews", "kyoto", "Answer 3 new reviews", "Kyoto, support"),
+			task("prices", "machu", "Compare flour prices", "Machu, market research", "done"),
+			task("close", "zurich", "Close yesterday's sales", "Zurich, finance", "done"),
 		],
 	},
 	ar: {
@@ -107,12 +118,7 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 			send: "أرسل إلى بترا",
 			meta: "بترا، قائدة الفريق",
 		},
-		stats: [
-			{ label: "مبيعات اليوم", value: 1280, format: "money", change: 0.08, foot: "عن أمس" },
-			{ label: "الطلبات", value: 146, format: "number", change: 0.05, foot: "عن أمس" },
-			{ label: "متوسط الطلب", value: 8.77, format: "money", change: 0.03, foot: "عن أمس" },
-			{ label: "جاهز في موعده", value: 0.96, format: "percent", change: 0.02, foot: "عن أمس" },
-		],
+		stats: stats("عن أمس", ["مبيعات اليوم", "الطلبات", "متوسط الطلب", "جاهز في موعده"]),
 		chart: { title: "المبيعات في آخر ٧ أيام", total: "إجمالًا", sales },
 		decision: {
 			heading: "قرارك",
@@ -122,21 +128,15 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 			amount: 180,
 			limit: 100,
 			limitLabel: "حدّك",
-			task: { id: "order", agent: "giza", title: "إرسال طلب الدقيق", meta: "الجيزة، المخزون", state: "queued" },
+			task: task("order", "giza", "إرسال طلب الدقيق", "الجيزة، المخزون"),
 		},
 		tasksTitle: "الفريق اليوم",
 		tasks: [
-			{
-				id: "pack",
-				agent: "pisa",
-				title: "تجهيز طلبات الصباح",
-				step: "بيزا، الطلبات: جُهّز ٩ من ١٤",
-				state: "running",
-				progress: 64,
-			},
-			{ id: "offer", agent: "rio", title: "كتابة عرض نهاية الأسبوع", meta: "ريو، التسويق", state: "queued" },
-			{ id: "reviews", agent: "kyoto", title: "الرد على ٣ تقييمات", meta: "كيوتو، الدعم", state: "queued" },
-			{ id: "close", agent: "zurich", title: "إقفال مبيعات أمس", meta: "زيورخ، المالية", state: "done" },
+			pack("تجهيز طلبات الصباح", "بيزا، الطلبات: جُهّز ٩ من ١٤"),
+			task("offer", "rio", "كتابة عرض نهاية الأسبوع", "ريو، التسويق"),
+			task("reviews", "kyoto", "الرد على ٣ تقييمات", "كيوتو، الدعم"),
+			task("prices", "machu", "مقارنة أسعار الدقيق", "ماتشو، أبحاث السوق", "done"),
+			task("close", "zurich", "إقفال مبيعات أمس", "زيورخ، المالية", "done"),
 		],
 	},
 };

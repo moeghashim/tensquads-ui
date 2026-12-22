@@ -4,7 +4,7 @@ The first screen an owner needs: numbers, one decision and the squad's work.
 
 ## What it shows
 
-A page header with Petra, one `Ask Petra` action and language and theme controls, four `StatTile` numbers, an `ApprovalCard` decision, a seven-day `BarChart` and a `TaskQueue`.
+Petra, one `Ask Petra` action, language and theme controls, four numbers, one decision, seven days of sales and the squad's tasks.
 
 ## Files
 
@@ -34,9 +34,9 @@ To use the app shell, run `npx tensquads-ui add app-shell` and render `<OwnerHom
 
 ## Data
 
-Change the business in `data.ts`, or pass `data` (`Record<"en" | "ar", OwnerHomeData>`). Other props: `locale`, `onLocaleChange`, `theme` and `onThemeChange`. Money is in US dollars.
+Change the business in `data.ts`, or pass `data` (`Record<"en" | "ar", OwnerHomeData>`). Other props: `locale`, `onLocaleChange`, `theme`, `onThemeChange`. Money is in US dollars.
 
-The language button sets `lang` and `dir` on `<html>`. Without `theme`, `ThemeToggle` keeps the choice. The decision and the queue live in the screen's state: connect them to your server there.
+The language button sets `lang` and `dir` on `<html>`. The decision and the queue are the screen's state: connect your server there.
 
 ## Components used
 
@@ -48,12 +48,12 @@ Above `60rem`: four numbers in a row, then the decision over the chart beside th
 
 ## Motion and reduced motion
 
-The header squadmate moves, the chart reveals once and dialogs use the library's enter and exit. Reduced motion stops movement.
+Petra moves and the chart reveals once. Reduced motion stops both.
 
 ## Right to left
 
-Layout uses logical properties. Text, numbers and chart direction follow the language.
+Logical properties. Text, numbers and the chart follow the language.
 
 ## Accessibility
 
-One `h1`; every control has a name. Petra's line is a status region. Approve and decline carry `data-agent-confirm`, so an agent cannot decide money. The queue reorders with arrow keys.
+Every control has a name. Petra's line is a status. An agent cannot approve money. Arrow keys reorder the queue.

@@ -48,15 +48,11 @@ export function OwnerHome({
 	const [asking, setAsking] = useState(false);
 
 	const tag = shown === "ar" ? "ar-EG-u-nu-arab" : "en-US";
-	const money = (value: number) => {
-		const digits = value % 1 ? 2 : 0;
-		return new Intl.NumberFormat(tag, {
-			style: "currency",
-			currency: "USD",
-			minimumFractionDigits: digits,
-			maximumFractionDigits: digits,
-		}).format(value);
-	};
+	const { format: money } = new Intl.NumberFormat(tag, {
+		style: "currency",
+		currency: "USD",
+		trailingZeroDisplay: "stripIfInteger",
+	});
 	const number = new Intl.NumberFormat(tag);
 	const percent = new Intl.NumberFormat(tag, { style: "percent" });
 	const change = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" });
@@ -71,7 +67,8 @@ export function OwnerHome({
 	const words = new Map([...copy.tasks, copy.decision.task].map((task) => [task.id, task]));
 	const queue = tasks.map((task) => {
 		const word = words.get(task.id);
-		return word ? { ...task, title: word.title, step: word.step, meta: word.meta } : task;
+		// A request of the owner keeps its text. Only the line about Petra changes.
+		return word ? { ...task, title: word.title, step: word.step, meta: word.meta } : { ...task, meta: copy.ask.meta };
 	});
 
 	const changeLocale = () => {
@@ -86,10 +83,7 @@ export function OwnerHome({
 		event.preventDefault();
 		const title = String(new FormData(event.currentTarget).get("request")).trim();
 		if (!title) return;
-		setTasks((all) => [
-			...all,
-			{ id: `ask-${all.length}`, agent: "petra", title, meta: copy.ask.meta, state: "queued" },
-		]);
+		setTasks((all) => [...all, { id: `ask-${all.length}`, agent: "petra", title, state: "queued" }]);
 		setAsking(false);
 	};
 

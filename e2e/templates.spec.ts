@@ -144,6 +144,58 @@ const templateDocs = {
 	},
 } as const;
 
+test("owner home controls work", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/owner-home"), "Route /templates/owner-home not in E2E_ROUTES");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/owner-home");
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+
+	await preview.getByRole("button", { name: "Pause: Pack the morning orders" }).click();
+	await preview.getByRole("button", { name: "Resume: Pack the morning orders" }).click();
+	await expect(preview.getByRole("button", { name: "Pause: Pack the morning orders" })).toBeVisible();
+
+	await preview.getByRole("button", { name: "Approve" }).click();
+	await expect(preview.getByText("Petra: approved. Giza sends the flour order.")).toBeVisible();
+	await expect(preview.getByText("Send the flour order", { exact: true })).toBeVisible();
+
+	await preview.getByRole("button", { name: "Ask Petra" }).click();
+	await preview.getByRole("textbox", { name: "Your request" }).fill("Plan a cake");
+	await preview.getByRole("button", { name: "Send to Petra" }).click();
+	await expect(preview.getByRole("dialog")).toBeHidden();
+	await expect(preview.getByText("Plan a cake", { exact: true })).toBeVisible();
+
+	await preview.getByRole("button", { name: "Switch to dark theme" }).click();
+	await expect(preview.locator("html")).toHaveAttribute("data-theme", "dark");
+
+	await preview.getByRole("button", { name: "العربية" }).click();
+	await expect(preview.locator("html")).toHaveAttribute("dir", "rtl");
+	await expect(preview.getByText("إرسال طلب الدقيق", { exact: true })).toBeVisible();
+	// The request keeps the owner's words. The line about Petra changes.
+	await expect(preview.getByText("Plan a cake", { exact: true })).toBeVisible();
+	await expect(preview.getByText("بترا، قائدة الفريق")).toBeVisible();
+});
+
+test("owner home declines the decision", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/owner-home"), "Route /templates/owner-home not in E2E_ROUTES");
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/owner-home");
+	const preview = page.frameLocator(".stage-frame");
+	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await preview.getByRole("button", { name: "Decline" }).click();
+	await expect(preview.getByText("Petra: declined. Nothing is ordered.")).toBeVisible();
+	await expect(preview.getByRole("button", { name: "Approve" })).toBeDisabled();
+});
+
+test("dashboard revenue tile shows its footnote whole at each width", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/dashboard"), "Route /templates/dashboard not in E2E_ROUTES");
+	for (const width of [1440, 768, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto("/templates/dashboard?locale=en&theme=light&frame=true");
+		const foot = page.locator(".ts-stat-tile").first().locator(".ts-stat-tile__foot");
+		await expect(foot).toHaveText("This week");
+		await expect.poll(() => foot.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+	}
+});
+
 test("dashboard copy instructions support keyboard scrolling", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/dashboard"), "Route /templates/dashboard not in E2E_ROUTES");
 	await page.setViewportSize({ width: 320, height: 844 });
