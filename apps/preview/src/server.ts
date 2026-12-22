@@ -47,7 +47,9 @@ function closestPages(path: string) {
 }
 
 /**
- * Browsers and `*\/*` get HTML. A client that asks for Markdown, at least as much as for HTML, gets text.
+ * An explicit Markdown preference wins a tie with HTML. Plain text also selects
+ * Markdown when it ranks at least as high as HTML and above the wildcard.
+ * This keeps HTML as the default for browsers that accept any format.
  */
 function pageFormat(request: Request) {
 	const ranges = new Map(
