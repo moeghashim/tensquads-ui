@@ -67,16 +67,15 @@ export function StorePage({
 	const restarted = serverKinds.find((kind) => restarts[kind]?.status === "restarted");
 	const failed = serverKinds.some((kind) => restarts[kind]?.status === "failed");
 
-	// The button of a finished restart goes away. Do not let focus fall to the page.
+	// A restart takes its button away, at the start in the list and at the end in the banner.
+	// Do not let focus fall to the page.
 	const problem = useRef<HTMLDivElement>(null);
 	const wasRestarting = useRef(false);
 	const restarting = serverKinds.some((kind) => restarts[kind]?.status === "restarting");
 	useEffect(() => {
-		if (restarting) wasRestarting.current = true;
-		else if (wasRestarting.current) {
-			wasRestarting.current = false;
-			if (document.activeElement === document.body) problem.current?.focus();
-		}
+		if (restarting === wasRestarting.current) return;
+		wasRestarting.current = restarting;
+		if (document.activeElement === document.body) problem.current?.focus();
 	}, [restarting]);
 
 	const busy = (kind: ServerKind) => restarts[kind]?.status === "restarting";
@@ -177,13 +176,10 @@ export function StorePage({
 			</div>
 			<PageHeader
 				headingLevel={ui.headingLevel}
-				// PageHeader takes any node. Its type also carries the title attribute of the header.
 				title={
-					(
-						<>
-							{name} <HealthBadge ui={ui} store={store} />
-						</>
-					) as unknown as string
+					<>
+						{name} <HealthBadge ui={ui} store={store} />
+					</>
 				}
 				subtitle={fill(copy.storeSubtitle[store.state], {
 					kind: copy.kinds[store.kind],
@@ -308,9 +304,7 @@ export function StorePage({
 											)}
 										</span>
 										{restarts[kind]?.status === "failed" && (
-											<p className="super-admin__problem" role="alert">
-												{copy.restartFailed}
-											</p>
+											<p className="super-admin__problem">{copy.restartFailed}</p>
 										)}
 									</li>
 								);

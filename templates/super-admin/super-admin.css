@@ -459,7 +459,6 @@
 	transform: scaleX(-1);
 }
 
-/* In a stretched card the plot takes the spare height. */
 .super-admin__chart-note {
 	margin: var(--ts-space-2) 0 0;
 	color: var(--ts-text-secondary);

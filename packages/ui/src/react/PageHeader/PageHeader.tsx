@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-export type PageHeaderProps = ComponentProps<"header"> & {
+export type PageHeaderProps = Omit<ComponentProps<"header">, "title"> & {
 	title: ReactNode;
 	subtitle?: ReactNode;
 	actions?: ReactNode;

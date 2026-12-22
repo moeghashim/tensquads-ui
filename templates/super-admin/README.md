@@ -46,6 +46,8 @@ export default function Page() {
 
 Change `stores`, not the screens. `types.ts` types each `StoreRecord`. Totals and health come from the list.
 
+With your own `stores`, also pass `now`, `currency` and `visits`. Without `now`, the screens read the date of the sample. Without `visits`, the access log is empty.
+
 | Callback | When | Refused |
 | --- | --- | --- |
 | `onRestartServer(storeId, server)` | A person restarts a server. | The server stays stopped. |

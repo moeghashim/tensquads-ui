@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { sampleStores } from "../../../templates/super-admin/data";
 import {
@@ -14,7 +14,10 @@ import {
 import { SuperAdmin } from "../../../templates/super-admin/SuperAdmin";
 
 vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
-afterEach(cleanup);
+afterEach(() => {
+	cleanup();
+	vi.useRealTimers();
+});
 
 const byId = (id: string) => sampleStores.find((store) => store.id === id)!;
 
@@ -145,6 +148,61 @@ test("one failed card does not hide the others, and the page has loading and emp
 	rerender(<SuperAdmin stores={[]} />);
 	expect(screen.getByText("No stores yet")).toBeTruthy();
 	expect(screen.getByText("Every store is running well")).toBeTruthy();
+});
+
+test("a host with its own stores does not see the sample visits", () => {
+	const { rerender } = render(<SuperAdmin />);
+	fireEvent.click(screen.getByRole("button", { name: "Access log" }));
+	expect(screen.getByRole("table")).toBeTruthy();
+	rerender(<SuperAdmin stores={structuredClone(sampleStores)} />);
+	expect(screen.queryByRole("table")).toBeNull();
+	expect(screen.queryByText("Priya Shah")).toBeNull();
+});
+
+const HOUR = 3_600_000;
+const openOwnerView = async () => {
+	fireEvent.click(screen.getByRole("button", { name: "View as owner: Harbor Grill" }));
+	await act(async () => {});
+	return screen.getByRole("region", { name: "Viewing as owner" });
+};
+
+test("a leave that is refused after the hour ends the visit", async () => {
+	vi.useFakeTimers();
+	let refuse = () => {};
+	const onLeave = () =>
+		new Promise<void>((_, reject) => {
+			refuse = () => reject(new Error("no"));
+		});
+	render(<SuperAdmin onLeave={onLeave} />);
+	const bar = await openOwnerView();
+	fireEvent.click(within(bar).getByRole("button", { name: "Leave" }));
+	await act(() => vi.advanceTimersByTimeAsync(HOUR));
+	await act(async () => refuse());
+	expect(screen.queryByRole("region", { name: "Viewing as owner" })).toBeNull();
+});
+
+test("a late answer for changes does not change the next visit", async () => {
+	vi.useFakeTimers();
+	let allow = () => {};
+	const onAllowChanges = () =>
+		new Promise<void>((resolve) => {
+			allow = resolve;
+		});
+	render(<SuperAdmin onAllowChanges={onAllowChanges} />);
+	const first = await openOwnerView();
+	fireEvent.click(within(first).getByRole("button", { name: "Allow changes" }));
+	await act(async () => {});
+	const dialog = screen.getByRole("dialog", { hidden: true });
+	fireEvent.change(within(dialog).getByRole("textbox", { hidden: true }), { target: { value: "Fix a price" } });
+	fireEvent.click(within(dialog).getByRole("button", { name: "Allow changes", hidden: true }));
+	await act(() => vi.advanceTimersByTimeAsync(HOUR));
+	fireEvent.click(screen.getByRole("button", { name: "Stores", hidden: true }));
+	await act(() => vi.advanceTimersByTimeAsync(1000));
+	fireEvent.click(screen.getByRole("button", { name: "View as owner: Harbor Grill", hidden: true }));
+	await act(async () => {});
+	await act(async () => allow());
+	const next = screen.getByRole("region", { name: "Viewing as owner", hidden: true });
+	expect(next.textContent).toContain("View only");
 });
 
 test("the language stays with the state of the list", () => {

@@ -16,6 +16,7 @@ import { firstChoice, type ListChoice, StoresScreen } from "./StoresScreen";
 import type { AdminUser, CardId, LoadStatus, ServerKind, StoreRecord, Visit } from "./types";
 
 export type SuperAdminProps = {
+	/** Your stores. With them, also pass `now`, `currency` and `visits`: the defaults are for the sample. */
 	stores?: readonly StoreRecord[];
 	/** Every visit of an admin to a store, newest first. */
 	visits?: readonly Visit[];
@@ -85,6 +86,8 @@ type Session = {
 	endsAt: number;
 };
 const VISIT_LENGTH = 60 * 60 * 1000;
+// One array for every render, so the visits of this screen are not reset.
+const noVisits: readonly Visit[] = [];
 
 /** The visits of the host with the ones that ended on this screen. New data from the host replaces them. */
 function useVisits(given: readonly Visit[]) {
@@ -195,8 +198,8 @@ export type WorkspaceContext = {
 type AdminProps = Omit<SuperAdminProps, "locale" | "onLocaleChange"> & { locale: Locale; changeLocale: () => void };
 
 function Admin({
-	stores: given = sampleStores,
-	visits: givenVisits = sampleVisits,
+	stores: hostStores,
+	visits: hostVisits,
 	onRestartServer,
 	onOpenAsOwner,
 	onAllowChanges,
@@ -217,6 +220,9 @@ function Admin({
 	view,
 	onViewChange,
 }: AdminProps) {
+	const given = hostStores ?? sampleStores;
+	// The sample visits belong to the sample stores. A host with its own stores sees only its own visits.
+	const givenVisits = hostVisits ?? (hostStores ? noVisits : sampleVisits);
 	const ui = makeUi(locale, { currency, headingLevel, onRetry });
 	const [list, setList] = useState<ListChoice>(firstChoice);
 	const [message, setMessage] = useState("");
@@ -283,11 +289,14 @@ function Admin({
 		busy.current.leaving = true;
 		setLeaving(true);
 		setLeaveFailed(false);
+		// The end of the hour is reported once, so a refusal after it must end the visit too.
+		let over = expired;
 		try {
 			await onLeave?.(visit.storeId);
 		} catch {
 			// The hour is over, so the visit ends even when the host does not answer.
-			if (!expired) {
+			over = expired || Date.now() >= visit.endsAt;
+			if (!over) {
 				setLeaveFailed(true);
 				return;
 			}
@@ -297,7 +306,7 @@ function Admin({
 		}
 		finish(visit);
 		open({ name: "store", id: visit.storeId });
-		if (expired) {
+		if (over) {
 			const message = fill(ui.copy.expired, { store: nameOf(visit.storeId) });
 			setNotice({ storeId: visit.storeId, tone: "info", text: message });
 			setMessage(message);
@@ -337,7 +346,10 @@ function Admin({
 					leaveFailed={leaveFailed}
 					onAllowChanges={async (reason) => {
 						await onAllowChanges?.(store.id, reason);
-						setSession((current) => current && { ...current, mode: "edit", reason });
+						// This answer can come after the visit ended and another one started.
+						setSession((current) =>
+							current?.startedAt === session.startedAt ? { ...current, mode: "edit", reason } : current,
+						);
 					}}
 					onLeave={() => leave(session, false)}
 					onExpire={() => leave(session, true)}
