@@ -1,9 +1,9 @@
 /**
  * A passed full CI run is evidence for its Git tree, so that CI does not test the same tree twice.
  *
- * `find` runs in each job before its setup. It never fails: any doubt or error means that there is no
- * evidence, and everything runs. `verify` looks again by itself, decides if the run passes and, for a
- * complete full run, writes `ci-evidence.json`.
+ * If `find` encounters a lookup error, the job falls back to its normal selection rules.
+ * `verify` checks evidence independently before accepting any reuse. Only a complete full run
+ * without reuse on a fixed commit can produce `ci-evidence.json`.
  *
  * Usage: node scripts/ci-evidence.mjs find [--parents] | verify
  * Only the e2e jobs and `verify` use the parent rule. The other jobs do not fetch history.
