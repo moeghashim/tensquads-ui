@@ -96,6 +96,24 @@ describe("AccessBar", () => {
 		expect(screen.getByRole("region")).toHaveTextContent("Ends in 0:00");
 	});
 
+	it("announces the same warning again after a longer visit", () => {
+		const view = render(<AccessBar {...props} endsAt={start + 301_000} />);
+		const status = screen.getByRole("status");
+		advance(1);
+		expect(status).toHaveTextContent("Your visit ends in 5 minutes");
+		// Now is one second after the start, so this end is 301 seconds away.
+		view.rerender(<AccessBar {...props} endsAt={start + 302_000} />);
+		expect(status).toBeEmptyDOMElement();
+		advance(1);
+		expect(status).toHaveTextContent("Your visit ends in 5 minutes");
+	});
+
+	it("keeps the change of mode when the end changes with it", () => {
+		const view = render(<AccessBar {...props} endsAt={start + 3_600_000} />);
+		view.rerender(<AccessBar {...props} mode="edit" endsAt={start + 7_200_000} />);
+		expect(screen.getByRole("status")).toHaveTextContent("Changes are on");
+	});
+
 	it("stops its timer on unmount", () => {
 		const onExpire = vi.fn();
 		const view = render(<AccessBar {...props} endsAt={start + 5000} onExpire={onExpire} />);

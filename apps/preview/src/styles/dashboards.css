@@ -70,6 +70,31 @@
 		inline-size: 100%;
 	}
 
+	/* The super admin template draws its own shell. `clip` keeps the corners and lets its bar stick. */
+	.sl-demo-page .dashboard-window--admin {
+		display: block;
+		min-block-size: 0;
+		overflow: clip;
+	}
+
+	/* The site header covers the top of the page. */
+	.dashboard-window--admin .super-admin {
+		scroll-margin-block-start: var(--ts-space-16);
+	}
+
+	.dashboard-window--admin .ts-access-bar__bar {
+		inset-block-start: var(--ts-space-16);
+	}
+
+	.dashboard-window--admin .super-admin__sidebar .ts-sidebar-brand-icon {
+		background: transparent;
+	}
+
+	.dashboard-window--admin .super-admin__sidebar .ts-sidebar-brand-icon img {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
 	@media (max-width: 63.9375rem) {
 		.sl-demo-page,
 		.sl-demo-page.dashboard-page {

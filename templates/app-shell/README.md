@@ -43,7 +43,8 @@ Sample copy and squad defaults live in `templates/app-shell/AppShell.tsx` (`appS
 - `current`: active destination key.
 - `squad`: `readonly Omit<SidebarAgentProps, "locale">[]` replacing the sample squad list. The first entry below is the lead. It sets `featured` and `meta`, which shows in place of `roleLabel`.
 - `showLauncher`: boolean (defaults to `true`; hides `ChatLauncher` when `false` or when `current === "chat"`).
-- `children`: page content rendered inside `<main id="main">`.
+- `embedded`: boolean (defaults to `false`; set it when the page around the shell already has the `main` landmark).
+- `children`: page content rendered in the content panel.
 
 A squad list with the lead and one member:
 
@@ -80,8 +81,9 @@ Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The `Sidebar`, div
 
 ## Accessibility
 
-- `<aside>` is labelled by `copy.workspace`; `<Sidebar>` uses `copy.nav` for the navigation landmark and `copy.open` for the mobile drawer trigger.
-- `<main id="main">` provides the skip-link target.
+- By default, `copy.workspace` labels the `<aside>` and `<main id="main">` provides the skip-link target.
+- With `embedded`, both wrappers are `div` elements. Give the host page’s main landmark `id="main"` for links to `#main`.
+- `<Sidebar>` uses `copy.nav` for the navigation landmark and `copy.open` for the mobile drawer trigger.
 - The active `SidebarItem` sets `aria-current="page"`. A destination without a link is not shown, except the current one, which links to `#main`.
 - Navigation icons are decorative (`aria-hidden="true"`).
 - Keyboard users navigate sidebar links with Tab and close the mobile sheet with Escape, returning focus to the menu button.

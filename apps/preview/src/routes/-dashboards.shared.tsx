@@ -45,12 +45,10 @@ export function Icon({ name }: { name: string }) {
 
 type Stat = Pick<StatTileProps, "label" | "value" | "foot" | "series" | "delta" | "unit">;
 type DashboardData = {
-	stats: { home: Stat[]; admin: Stat[]; images: Stat[] };
-	companiesChart: BarChartPoint[];
+	stats: { home: Stat[]; images: Stat[] };
 	revenueChart: BarChartPoint[];
 	images: typeof enData.images;
 	imagesAttention: string;
-	squadsOnline: string;
 	ownerSquadsOnline: string;
 	attentionCount: number;
 };

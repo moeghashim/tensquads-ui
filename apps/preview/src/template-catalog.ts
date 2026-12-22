@@ -49,6 +49,63 @@ export const templateGroupCopy: Record<Locale, Record<TemplateGroupId, string>> 
 };
 
 export const templates = {
+	"super-admin": {
+		file: "SuperAdmin.tsx",
+		group: "workspace",
+		highlightComponents: ["DataTable", "StatTile", "AccessBar"],
+		components: [
+			{ name: "Sidebar", role: { en: "Stores, access log and the admin.", ar: "المتاجر وسجل الدخول والمشرف." } },
+			{ name: "PageHeader", role: { en: "Page title and actions.", ar: "عنوان الصفحة وأزرارها." } },
+			{ name: "StatTile", role: { en: "Five equal totals.", ar: "خمسة إجماليات متساوية." } },
+			{ name: "Card", role: { en: "Frames each question.", ar: "إطار كل سؤال." } },
+			{ name: "Bars", role: { en: "Cost by category.", ar: "التكلفة حسب البند." } },
+			{ name: "AlertBanner", role: { en: "The problem of a store and its fix.", ar: "مشكلة المتجر وحلّها." } },
+			{ name: "BarChart", role: { en: "Sales of fourteen days.", ar: "مبيعات أربعة عشر يومًا." } },
+			{ name: "DataTable", role: { en: "All stores in five views.", ar: "كل المتاجر بخمس طرق عرض." } },
+			{ name: "SegmentedControl", role: { en: "Picks the table view.", ar: "اختيار طريقة عرض الجدول." } },
+			{ name: "Input", role: { en: "Store search.", ar: "البحث في المتاجر." } },
+			{ name: "Badge", role: { en: "One health word for each store.", ar: "كلمة واحدة لحالة كل متجر." } },
+			{ name: "Button", role: { en: "One action for each row.", ar: "إجراء واحد لكل صف." } },
+			{
+				name: "AccessBar",
+				role: { en: "Shows who is viewed and the mode.", ar: "يبيّن من يُستعرض حسابه ونوع الدخول." },
+			},
+			{ name: "Dialog", role: { en: "Asks why changes are needed.", ar: "يسأل عن سبب التعديل." } },
+			{ name: "ApprovalCard", role: { en: "The decisions of the owner.", ar: "قرارات المالك." } },
+		],
+		en: {
+			title: "Super admin",
+			description: "Every store on the platform: what needs you, what it costs and what its owner sees.",
+			docs: {
+				whenToUse: ["The admin of a platform watches many stores and opens one as its owner."],
+				whenNotToUse: [{ text: "For the numbers of one store, use Dashboard instead.", alternative: "Dashboard" }],
+				layoutRows: [
+					["Desktop (>= 960 px)", "Sidebar beside five totals, the lists and one table."],
+					["Phone (< 960 px)", "The sidebar is a sheet. The totals stack and the table scrolls."],
+					["Right to left (ar)", "The layout and the numbers follow the language."],
+				],
+				motionRows: [["Reveal once", "--ts-duration-enter (240ms)", "Numbers roll and bars grow once."]],
+				motionNote: "Under prefers-reduced-motion: reduce, nothing moves.",
+			},
+		},
+		ar: {
+			title: "الإشراف العام",
+			description: "كل متاجر المنصة: ما يحتاج إلى تدخّل، وتكلفة كل متجر، وما يراه مالكه.",
+			docs: {
+				whenToUse: ["يتابع مشرف المنصة متاجر كثيرة ويستعرض أحدها كمالك."],
+				whenNotToUse: [{ text: "لأرقام متجر واحد، استخدم لوحة المؤشرات.", alternative: "لوحة المؤشرات" }],
+				layoutRows: [
+					["سطح المكتب (>= ٩٦٠ بكسل)", "القائمة الجانبية بجانب خمسة إجماليات والقوائم وجدول واحد."],
+					["الهاتف (< ٩٦٠ بكسل)", "القائمة الجانبية لوحة منزلقة، والإجماليات متراصة، والجدول يُمرَّر."],
+					["من اليمين إلى اليسار (ar)", "يتبع التخطيط والأرقام اللغة."],
+				],
+				motionRows: [
+					["الظهور مرة واحدة", "--ts-duration-enter (٢٤٠ مللي ثانية)", "تدور الأرقام وتنمو الأعمدة مرة واحدة."],
+				],
+				motionNote: "مع تقليل الحركة لا يتحرك شيء.",
+			},
+		},
+	},
 	"owner-home": {
 		file: "OwnerHome.tsx",
 		group: "workspace",
