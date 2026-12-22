@@ -99,7 +99,7 @@ export function ResearchStage({
 				data-research-phase="live"
 				data-research-state={research.done ? "done" : "searching"}
 			>
-				<div className="ob-page-head">
+				<div className="ob-page-head" data-ob-morph="head">
 					<div>
 						<h1 className="ob-page-title">
 							{copy.liveTitle} · {common.researchPriceLevel}
@@ -120,6 +120,7 @@ export function ResearchStage({
 							<StatTile
 								key={stat.label}
 								aria-live="off"
+								data-ob-morph={`stat-${index}`}
 								data-landed={landed}
 								data-arrived={landed && travel?.arrived.has(index) ? "" : undefined}
 								label={stat.label}
@@ -133,6 +134,7 @@ export function ResearchStage({
 
 				<div className="ob-grid-2">
 					<ActivityFeed
+						data-ob-morph="feed"
 						heading={copy.liveFeedTitle}
 						subtitle={machuLabel}
 						squadmate="machu"
@@ -142,6 +144,7 @@ export function ResearchStage({
 					/>
 
 					<Card
+						data-ob-morph="map"
 						title={common.mapResolving}
 						subtitle={`${dataset.districtLabel[locale]} · ${dataset.radiusLabel[locale]}`}
 						actions={<Badge>{common.statusLoading}</Badge>}
@@ -306,7 +309,7 @@ export function ResearchStage({
 
 	return (
 		<div className="ob-research" data-research-phase="result">
-			<div className="ob-page-head">
+			<div className="ob-page-head" data-ob-morph="head">
 				<div>
 					<h1 className="ob-page-title">
 						{copy.pageTitle} · {common.researchPriceLevel}
@@ -321,10 +324,11 @@ export function ResearchStage({
 			</div>
 
 			<div className="ts-stat-grid ob-research-stats">
-				{resultStats.map((stat) => (
+				{resultStats.map((stat, index) => (
 					<StatTile
 						key={stat.label}
 						aria-live="off"
+						data-ob-morph={`stat-${index}`}
 						label={stat.label}
 						value={stat.value}
 						delta={null}
@@ -365,6 +369,7 @@ export function ResearchStage({
 
 			<div className="ob-grid-2">
 				<Card
+					data-ob-morph="map"
 					title={copy.mapTitle}
 					subtitle={copy.mapSubtitle}
 					count={formatOnboardingNumber(filteredCompetitors.length, locale)}
@@ -382,7 +387,7 @@ export function ResearchStage({
 					/>
 				</Card>
 
-				<Card title={copy.tableTitle} subtitle={copy.mapSubtitle} flush>
+				<Card data-ob-morph="feed" title={copy.tableTitle} subtitle={copy.mapSubtitle} flush>
 					{filteredCompetitors.length === 0 ? (
 						<EmptyState
 							title={common.noMatchingCompetitors}

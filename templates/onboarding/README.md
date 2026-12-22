@@ -70,7 +70,9 @@ From Market on, `PetraBar` docks under the work view. It shows Petra at 30 px (t
 
 ## Files
 
-- `OnboardingDemo.tsx` — Root component coordinating the top bar, the stage pills, the work view, the Build status rail, the phone status strip and `Drawer`, the Petra squad popover, the shared research and build ticks, and stage transitions; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
+- `OnboardingDemo.tsx` — Root component coordinating the top bar, the stage pills, the work view, the Build status rail, the phone status strip and `Drawer`, the Petra squad popover, the shared research and build ticks, and stage changes; client file (`"use client"`, can be rendered directly from a Next.js App Router server page).
+- `TopBar.tsx` — `TopBar`: the brand, the stage track with its sliding pill and the Demo data badge; memoized, so a research or build tick does not render it; client file (`"use client"`).
+- `stage-transition.ts` — `transitionStage` and `settleStageTransition`: the motion of every change of the work view (see **Transitions**); client file (`"use client"`).
 - `InterviewStage.tsx` — `InterviewLog` (the one conversation with Petra, shared by the Idea view and the Petra bar) and `InterviewStage` (the Idea work view with quick-reply chips and the "Message Petra" composer); client file (`"use client"`).
 - `BuildRail.tsx` — `buildRailModel` (the stages, title, status and progress for the current stage), `BuildRail` (`BuildStatus` with the current stage’s optional scene) and `BriefSheet` (the Idea scene); client file (`"use client"`).
 - `PetraBar.tsx` — The Petra bar under the work view from Market on: latest line, suggestion chips, "Ask Petra" input and the conversation above the bar; client file (`"use client"`).
@@ -209,6 +211,32 @@ Hand-built parts (no library component): the top bar and its `nav` of five stage
 - At viewport widths `<= 40rem` (`640px`), the stage pills stack their label under the portrait, the Petra bar and the Idea column use smaller padding, and the open conversation is at most `45cqb`. At `<= 32.5rem` (`520px`), `templates/onboarding/menu/menu-kiosk.css` stacks customization toggles into `minmax(0, 1fr)`. Wide tables and `HoursGrid` scroll inside their own containers. There is no horizontal scroll at 390, 641, 768, 960, 961 or 1024 px.
 
 ## Motion and reduced motion
+
+### Transitions
+
+Every change of the work view runs through `transitionStage(shell, motion, update)` in `stage-transition.ts`. `update` holds the React state setters. With the View Transitions API, the change is `document.startViewTransition` with `flushSync(update)`. The changes are: a stage change (`forward` or `back`, by stage order; also Start research, Place order, Publish, Start a new order and Start over), the live research that becomes the report (`report`; the button and the automatic change), and Full page (`expand`, `collapse`).
+
+**Names** are set only while a change plays, and each is unique on the page. The page itself is not captured (`root` has `view-transition-name: none`), so the top bar and everything without a name stay live.
+
+| Name | Element | Changes |
+|---|---|---|
+| `ob-work` | the work view (`.ob-work-content`) | stage, report |
+| `ob-tools` | the address bar of Website and Menu | stage, report |
+| `ob-bar`, `ob-composer` | the Petra bar, the box where the owner writes to Petra | stage, report |
+| `ob-rail` | the Build status rail | all |
+| `ob-head`, `ob-stat-0` to `ob-stat-3`, `ob-feed`, `ob-map` | `data-ob-morph` on the page head, the stat tiles, the activity card and table card, the map cards | report |
+| `ob-surface`, `ob-top` | the whole work view and the top bar | expand, collapse |
+
+- **Stage change**: the old work view leaves in `--ts-duration-exit` with a `--ts-space-4` shift away from the direction of travel. The new view arrives from `--ts-space-6`: from the inline end going forward and from the inline start going back. Its parts start at half of the exit, `--ts-stagger` apart: heading, tiles, then cards. The composer moves from the centre of the Idea stage to the Petra bar. The address bar and the page surface stay.
+- **Stage pill** (`TopBar.tsx`): one `.ob-stage-pill` slides under the stage buttons with `--ts-duration-spring-snappy`. It is live, not part of a picture, and works without View Transitions.
+- **Report**: the stat tiles stay in place and their text changes. The loading map card opens into the map, and the activity card moves and becomes the competitor table card. From a `60rem` work view up, the live view shows the map card on the start side, so the two cards keep their sides. The pins drop onto the map in order.
+- **Full page**: the work view grows from its place to the whole area over the top bar and the rail. "Back to split" returns it. Focus moves as before.
+- **Rail**: its old picture never shows. The rail stays live, so the `BuildStatus` stage handoff (D73) plays during the change.
+- **Never in the way**: `::view-transition` takes no pointer events. A second change applies the first one at once, ends its motion and starts its own. `settleStageTransition` runs before a handler reads state.
+- **Fallback**: without the API, or if it throws, the change applies at once and the new view arrives with the same CSS (`data-ob-arrive` on `.ob-shell`, removed at the end).
+- **Reduced motion** (`prefers-reduced-motion` or `[data-ts-motion-reduced]`): no View Transition. The change applies at once and the new view fades in (`--ts-duration-basic`). Nothing travels, and the pill moves at once.
+
+### Ticks and loops
 
 - **One timer for each stage.** `OnboardingDemo` keeps `researchTick` and `buildTick` and moves each with one `setTimeout` chain. No component starts a timer. The work view and the rail derive their state from the same tick.
 - **Market run** (`build-progress.ts`, times from the comp): the first query starts at 0.4 s, and the searches start 3.25 s apart. In one search, the query types in at 0 s, the sources go to reading at 1.15 s and 1.45 s and to done at 2.25 s and 2.55 s, and the finding appears in the rail at 2.7 s. The feed step of a search is `running` from its query; its count is hidden until the first source reads, then counts up (25%, 45%, 65%, 85%, 100%). When all four searches are done, the rail title changes to "Machu finished the market check", nothing loops, and the findings stay. After `RESEARCH_REPORT_HOLD` (1.6 s) the report opens.

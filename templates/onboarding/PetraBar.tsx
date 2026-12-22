@@ -3,7 +3,7 @@
 import { Icon } from "@tensquads/ui/icons";
 import { Button, Input, squadmateCharacterName } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type FormEvent, type KeyboardEvent, type ReactNode, type RefObject, useId, useRef } from "react";
+import { type FormEvent, type KeyboardEvent, memo, type ReactNode, type RefObject, useId, useRef } from "react";
 import { COMMON_COPY, PETRA_BAR_COPY } from "./data/onboarding-data";
 import { appendTurn, conversationTurn, InterviewLog, type InterviewState, type Turn } from "./InterviewStage";
 
@@ -31,7 +31,7 @@ export interface PetraBarProps {
  * The one place to talk to Petra from Market on (PLAN.md D70). It docks at the block end of the
  * work view and continues the conversation of the Idea stage.
  */
-export function PetraBar({
+export const PetraBar = memo(function PetraBar({
 	draft,
 	onDraftChange,
 	locale,
@@ -136,4 +136,4 @@ export function PetraBar({
 			</form>
 		</section>
 	);
-}
+});

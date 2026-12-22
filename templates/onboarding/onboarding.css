@@ -232,6 +232,7 @@
 	gap: var(--ts-space-2);
 }
 .ob-stages {
+	position: relative;
 	justify-content: center;
 }
 .ob-stages button,
@@ -254,9 +255,36 @@
 	background: var(--ts-surface-secondary);
 	color: var(--ts-text-emphasis);
 }
+.ob-stages button {
+	position: relative;
+	z-index: 1;
+	transition: color var(--ts-duration-basic) var(--ts-ease-basic);
+}
 .ob-stages button[aria-current] {
 	background: var(--ts-primary-solid);
 	color: var(--ts-text-inverse);
+}
+/* One dark pill slides between the stages. Until it is placed, the current button paints itself. */
+.ob-stage-pill {
+	display: none;
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inline-size: var(--ob-pill-inline);
+	block-size: var(--ob-pill-block);
+	border-radius: var(--ts-radius-full);
+	background: var(--ts-primary-solid);
+	translate: var(--ob-pill-x) var(--ob-pill-y);
+	pointer-events: none;
+	transition:
+		translate var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
+		inline-size var(--ts-duration-spring-snappy) var(--ts-spring-snappy);
+}
+.ob-stages[data-pill] .ob-stage-pill {
+	display: block;
+}
+.ob-stages[data-pill] button[aria-current] {
+	background: transparent;
 }
 .ob-main {
 	display: grid;
@@ -280,6 +308,12 @@
 	/* The Petra bar sizes its conversation from the pane block size. */
 	container-type: size;
 	container-name: ob-pane;
+}
+.ob-workspace {
+	transition:
+		background-color var(--ts-duration-enter) var(--ts-ease-enter),
+		border-color var(--ts-duration-enter) var(--ts-ease-enter),
+		box-shadow var(--ts-duration-enter) var(--ts-ease-enter);
 }
 .ob-workspace[data-preview="true"] {
 	border: 1px solid var(--ts-border-subtle);
@@ -552,6 +586,9 @@
 	.ob-stages button {
 		flex-direction: column;
 		flex: 1;
+		border-radius: var(--ts-radius-lg);
+	}
+	.ob-stage-pill {
 		border-radius: var(--ts-radius-lg);
 	}
 	.ob-idea {
@@ -897,6 +934,14 @@
 }
 
 /* Stage 2: Market Research */
+/* Live and report share their places: the map is on the start side, the activity card and then
+   the table on the other. The live cards hold nothing that takes focus. */
+@container (min-width: 60rem) {
+	.ob-research[data-research-phase="live"] [data-ob-morph="map"] {
+		order: -1;
+	}
+}
+
 .ob-research-stats {
 	margin-block-end: var(--ts-space-5);
 }
@@ -1260,6 +1305,348 @@
 
 [data-ts-motion-reduced] .ob-status-strip__meter > span[data-state="running"]::after,
 [data-ts-motion-reduced] .ob-petra-bar__toggle svg {
+	transition: none;
+}
+
+/*
+ * One continuous surface (D75). `stage-transition.ts` sets the view transition names and the
+ * attributes below only while a change plays. The page is not captured, so it stays live, takes
+ * clicks and keeps its own motion. Only the named parts are drawn as pictures that move.
+ */
+:root[data-ob-transition] {
+	view-transition-name: none;
+}
+
+:root[data-ob-transition]::view-transition {
+	pointer-events: none;
+}
+
+:root[data-ob-transition]::view-transition-group(*) {
+	overflow: clip;
+	animation-duration: var(--ts-duration-spring-smooth);
+	animation-timing-function: var(--ts-spring-smooth);
+}
+
+/* A part that stays: it travels, and its old picture crosses into the live one. */
+:root[data-ob-transition]::view-transition-old(*),
+:root[data-ob-transition]::view-transition-new(*) {
+	animation-duration: var(--ts-duration-enter);
+	animation-timing-function: var(--ts-ease-move);
+}
+
+/*
+ * Parts whose words change: the old words leave first, then the new ones show, so two lines of text
+ * never sit on each other. The group paints the surface of the part, so the part never blinks.
+ */
+:root[data-ob-transition]::view-transition-group(ob-stat-0),
+:root[data-ob-transition]::view-transition-group(ob-stat-1),
+:root[data-ob-transition]::view-transition-group(ob-stat-2),
+:root[data-ob-transition]::view-transition-group(ob-stat-3),
+:root[data-ob-transition]::view-transition-group(ob-feed),
+:root[data-ob-transition]::view-transition-group(ob-map) {
+	border-radius: var(--ts-radius-2xl);
+	background: var(--ts-surface);
+}
+
+:root[data-ob-transition]::view-transition-old(ob-head),
+:root[data-ob-transition]::view-transition-old(ob-stat-0),
+:root[data-ob-transition]::view-transition-old(ob-stat-1),
+:root[data-ob-transition]::view-transition-old(ob-stat-2),
+:root[data-ob-transition]::view-transition-old(ob-stat-3),
+:root[data-ob-transition]::view-transition-old(ob-feed),
+:root[data-ob-transition]::view-transition-old(ob-map),
+:root[data-ob-transition]::view-transition-old(ob-bar),
+:root[data-ob-transition]::view-transition-old(ob-composer) {
+	mix-blend-mode: normal;
+	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
+}
+
+:root[data-ob-transition]::view-transition-new(ob-head),
+:root[data-ob-transition]::view-transition-new(ob-stat-0),
+:root[data-ob-transition]::view-transition-new(ob-stat-1),
+:root[data-ob-transition]::view-transition-new(ob-stat-2),
+:root[data-ob-transition]::view-transition-new(ob-stat-3),
+:root[data-ob-transition]::view-transition-new(ob-feed),
+:root[data-ob-transition]::view-transition-new(ob-map),
+:root[data-ob-transition]::view-transition-new(ob-bar),
+:root[data-ob-transition]::view-transition-new(ob-composer) {
+	mix-blend-mode: normal;
+	animation: ob-show var(--ts-duration-enter) var(--ts-ease-enter) var(--ts-duration-exit) both;
+}
+
+/* A card of the report keeps its scale and opens from its top corner. */
+:root[data-ob-transition]::view-transition-old(ob-feed),
+:root[data-ob-transition]::view-transition-new(ob-feed),
+:root[data-ob-transition]::view-transition-old(ob-map),
+:root[data-ob-transition]::view-transition-new(ob-map),
+:root[data-ob-transition]::view-transition-old(ob-surface),
+:root[data-ob-transition]::view-transition-new(ob-surface) {
+	block-size: 100%;
+	object-fit: none;
+	object-position: left top;
+}
+
+/* A tall card must not show under the Petra bar. */
+:root[data-ob-transition="report"]::view-transition-group(ob-bar) {
+	overflow: visible;
+	box-shadow: 0 var(--ts-space-4) 0 var(--ts-canvas);
+}
+
+/* "Full page": the new view shows at its own scale in the growing box; the old one leaves over it. */
+:root[data-ob-transition]::view-transition-group(ob-surface) {
+	background: var(--ts-surface);
+}
+
+:root[data-ob-transition]::view-transition-new(ob-surface) {
+	mix-blend-mode: normal;
+	animation: none;
+}
+
+:root[data-ob-transition]::view-transition-old(ob-surface) {
+	z-index: 1;
+	mix-blend-mode: normal;
+	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
+}
+
+/* The work view leaves. The live one arrives under it in parts, with no motion of its own. */
+:root[data-ob-transition]::view-transition-group(ob-work),
+:root[data-ob-transition]::view-transition-group(ob-rail) {
+	animation: none;
+}
+
+:root[data-ob-transition]::view-transition-old(ob-work),
+:root[data-ob-transition]::view-transition-new(ob-work) {
+	block-size: 100%;
+	object-fit: none;
+	object-position: left top;
+	mix-blend-mode: normal;
+}
+
+:root[data-ob-transition][data-ob-dir="rtl"]::view-transition-old(ob-feed),
+:root[data-ob-transition][data-ob-dir="rtl"]::view-transition-new(ob-feed),
+:root[data-ob-transition][data-ob-dir="rtl"]::view-transition-old(ob-map),
+:root[data-ob-transition][data-ob-dir="rtl"]::view-transition-new(ob-surface),
+:root[data-ob-transition][data-ob-dir="rtl"]::view-transition-old(ob-surface),
+:root[data-ob-transition][data-ob-dir="rtl"]::view-transition-new(ob-map),
+:root[data-ob-transition][data-ob-dir="rtl"]::view-transition-old(ob-work),
+:root[data-ob-transition][data-ob-dir="rtl"]::view-transition-new(ob-work) {
+	object-position: right top;
+}
+
+:root[data-ob-transition]::view-transition-old(ob-work) {
+	--ob-leave: calc(-1 * var(--ts-space-4));
+	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
+}
+
+:root[data-ob-transition="back"]::view-transition-old(ob-work),
+:root[data-ob-transition="forward"][data-ob-dir="rtl"]::view-transition-old(ob-work) {
+	--ob-leave: var(--ts-space-4);
+}
+
+:root[data-ob-transition="back"][data-ob-dir="rtl"]::view-transition-old(ob-work) {
+	--ob-leave: calc(-1 * var(--ts-space-4));
+}
+
+:root[data-ob-transition="report"]::view-transition-old(ob-work) {
+	--ob-leave: 0;
+}
+
+:root[data-ob-transition]::view-transition-new(ob-work) {
+	animation: none;
+}
+
+/* The rail is live: it plays its own handoff while the work view changes. */
+:root[data-ob-transition]::view-transition-old(ob-rail) {
+	display: none;
+}
+
+:root[data-ob-transition]::view-transition-new(ob-rail) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+/* A part that was not there rises in after the old view has left. */
+:root[data-ob-transition]::view-transition-new(ob-tools):only-child,
+:root[data-ob-transition]::view-transition-new(ob-bar):only-child,
+:root[data-ob-transition]::view-transition-new(ob-composer):only-child {
+	animation: ob-rise var(--ts-duration-enter) var(--ts-ease-enter) var(--ts-duration-exit) both;
+}
+
+:root[data-ob-transition]::view-transition-old(*):only-child {
+	animation-duration: var(--ts-duration-exit);
+	animation-timing-function: var(--ts-ease-exit);
+}
+
+/*
+ * Groups that were there before are drawn first, so the order is set here: the work view, then the
+ * cards of the report, then the bar, then the box and the name button that move into it.
+ */
+:root[data-ob-transition]::view-transition-group(ob-head),
+:root[data-ob-transition]::view-transition-group(ob-stat-0),
+:root[data-ob-transition]::view-transition-group(ob-stat-1),
+:root[data-ob-transition]::view-transition-group(ob-stat-2),
+:root[data-ob-transition]::view-transition-group(ob-stat-3),
+:root[data-ob-transition]::view-transition-group(ob-feed),
+:root[data-ob-transition]::view-transition-group(ob-map),
+:root[data-ob-transition]::view-transition-group(ob-tools) {
+	z-index: 1;
+}
+
+:root[data-ob-transition]::view-transition-group(ob-bar) {
+	z-index: 2;
+}
+
+:root[data-ob-transition]::view-transition-group(ob-composer) {
+	z-index: 3;
+}
+
+/* "Full page": the preview grows over the bar and the rail. */
+:root[data-ob-transition]::view-transition-group(ob-top) {
+	z-index: 0;
+}
+
+:root[data-ob-transition]::view-transition-group(ob-surface) {
+	z-index: 1;
+}
+
+:root[data-ob-transition="expand"]::view-transition-old(ob-rail) {
+	display: block;
+	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-exit) both;
+}
+
+@keyframes ob-show {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes ob-leave {
+	to {
+		opacity: 0;
+		translate: var(--ob-leave, 0) 0;
+	}
+}
+
+/* The arrival: heading, then tiles, then cards. The last part starts 200 ms after the change. */
+.ob-shell[data-ob-arrive] {
+	--ob-arrive-after: 0ms;
+	--ob-arrive-x: var(--ts-space-6);
+	--ob-arrive-y: 0px;
+}
+
+/* The new parts start while the old view still fades, so the view is never empty. */
+.ob-shell[data-ob-after-exit] {
+	--ob-arrive-after: calc(var(--ts-duration-exit) * 0.75);
+}
+
+.ob-shell[data-ob-arrive="back"],
+.ob-shell[dir="rtl"][data-ob-arrive="forward"] {
+	--ob-arrive-x: calc(-1 * var(--ts-space-6));
+}
+
+.ob-shell[dir="rtl"][data-ob-arrive="back"] {
+	--ob-arrive-x: var(--ts-space-6);
+}
+
+.ob-shell[data-ob-arrive="report"],
+.ob-shell[data-ob-arrive="expand"],
+.ob-shell[data-ob-arrive="collapse"] {
+	--ob-arrive-x: 0px;
+	--ob-arrive-y: var(--ts-space-3);
+}
+
+/* Parts travel a little outside their place; they must not add a scroll bar. */
+.ob-shell[data-ob-arrive] .ob-stage-content {
+	overflow-x: hidden;
+}
+
+.ob-shell:is([data-ob-arrive="forward"], [data-ob-arrive="back"])
+	:is(
+		.ob-work-content > :not(.ob-idea, .ob-kiosk) > *,
+		.ob-work-content > .ob-kiosk,
+		.ob-idea > .ob-idea__head > *,
+		.ob-idea .ob-chat-log
+	) {
+	animation: ob-arrive var(--ts-duration-enter) var(--ts-ease-enter) var(--ob-arrive-after) both;
+}
+
+.ob-shell[data-ob-arrive="report"]
+	.ob-research
+	> :not(.ob-page-head, .ob-research-stats, .ob-grid-2:has([data-ob-morph])) {
+	animation: ob-arrive var(--ts-duration-enter) var(--ts-ease-enter) var(--ob-arrive-after) both;
+}
+
+.ob-shell:is([data-ob-arrive="forward"], [data-ob-arrive="back"], [data-ob-arrive="report"])
+	.ob-work-content
+	> :not(.ob-kiosk)
+	> :nth-child(2) {
+	animation-delay: calc(var(--ob-arrive-after) + var(--ts-stagger));
+}
+
+.ob-shell:is([data-ob-arrive="forward"], [data-ob-arrive="back"], [data-ob-arrive="report"])
+	.ob-work-content
+	> :not(.ob-kiosk)
+	> :nth-child(n + 3) {
+	animation-delay: calc(var(--ob-arrive-after) + 2 * var(--ts-stagger));
+}
+
+/* Pins drop onto the map in order, after it has opened. */
+.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"] {
+	animation: ob-arrive-pin var(--ts-duration-enter) var(--ts-ease-pop) both;
+	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6);
+}
+
+.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(2) {
+	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + var(--ts-stagger));
+}
+
+.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(3) {
+	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 2 * var(--ts-stagger));
+}
+
+.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(4) {
+	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 3 * var(--ts-stagger));
+}
+
+.ob-shell[data-ob-arrive="report"] [data-slot="competitor-map-pin"]:nth-of-type(n + 5) {
+	animation-delay: calc(var(--ts-duration-spring-smooth) * 0.6 + 4 * var(--ts-stagger));
+}
+
+.ob-shell[data-ob-arrive="fade"] .ob-work-content > * {
+	animation: ob-arrive-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
+}
+
+@keyframes ob-arrive {
+	from {
+		opacity: 0;
+		translate: var(--ob-arrive-x) var(--ob-arrive-y);
+	}
+}
+
+@keyframes ob-arrive-pin {
+	from {
+		opacity: 0;
+		translate: 0 calc(-1 * var(--ts-space-3));
+	}
+}
+
+@keyframes ob-arrive-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ob-workspace,
+	.ob-stages button,
+	.ob-stage-pill {
+		transition: none;
+	}
+}
+
+[data-ts-motion-reduced] .ob-workspace,
+[data-ts-motion-reduced] .ob-stages button,
+[data-ts-motion-reduced] .ob-stage-pill {
 	transition: none;
 }
 

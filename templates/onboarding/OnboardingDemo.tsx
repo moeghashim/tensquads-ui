@@ -52,27 +52,9 @@ import { MenuKiosk } from "./menu/MenuKiosk";
 import { formatOnboardingNumber, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
 import { PetraBar } from "./PetraBar";
 import { type ResearchPhase, ResearchStage } from "./ResearchStage";
+import { settleStageTransition, transitionStage } from "./stage-transition";
+import { TopBar } from "./TopBar";
 import { WebsiteStage } from "./WebsiteStage";
-
-// Signal brand mark from design/logo/logo.svg; ring adapts via currentColor
-function SignalBrandMark({ size = 20 }: { readonly size?: number }) {
-	return (
-		<svg className="ob-brand-mark" width={size} height={size} viewBox="0 0 128 128" fill="none" aria-hidden="true">
-			<g transform="matrix(1 0 -0.176327 1 11 0)">
-				<circle cx="36.5" cy="23.5" r="9.5" className="ob-brand-mark__accent" />
-				<path
-					d="M18 56 Q18 48 25 45 L39 39 Q47 36 47 44 V89 C47 98 41 104 32.5 104 C24 104 18 98 18 89 Z"
-					className="ob-brand-mark__accent"
-				/>
-				<path
-					d="M90 32 C106 32 115 43 115 59 V74 C115 93 103 104 85 104 C67 104 56 93 56 77 V64 C56 49 65 41 77 37 L87 33 Q89 32 90 32 Z M85 49 C78 49 74 54 74 61 V74 C74 82 78 87 85 87 C92 87 97 82 97 74 V61 C97 54 92 49 85 49 Z"
-					fill="currentColor"
-					fillRule="evenodd"
-				/>
-			</g>
-		</svg>
-	);
-}
 
 export interface OnboardingDemoProps {
 	readonly locale?: Locale;
@@ -126,9 +108,20 @@ export function OnboardingDemo({
 	const [runningTasks, setRunningTasks] = useState<SquadRunningTask[]>(() => [...INITIAL_RUNNING_TASKS]);
 	const [scheduledTasks, setScheduledTasks] = useState<SquadScheduledTask[]>(() => [...INITIAL_SCHEDULED_TASKS]);
 
+	const shellRef = useRef<HTMLDivElement>(null);
 	const contentRef = useRef<HTMLDivElement>(null);
+	// Handlers read the latest state here, so they stay stable and see a change that a transition just applied.
+	const latest = useRef({ stage, path, researchPhase, selectedPath: interviewState.selectedPath });
+	latest.current = { stage, path, researchPhase, selectedPath: interviewState.selectedPath };
 	const scrollTop = useCallback(() => {
 		if (contentRef.current) contentRef.current.scrollTop = 0;
+	}, []);
+
+	// The live view becomes the report. The button and the timer use the same motion.
+	const showReport = useCallback(() => {
+		settleStageTransition(shellRef.current);
+		if (latest.current.researchPhase === "result") return;
+		transitionStage(shellRef.current, "report", () => setResearchPhase("result"));
 	}, []);
 
 	// Market: one timer moves the shared research tick. The feed, the stat tiles and the rail read it.
@@ -140,11 +133,11 @@ export function OnboardingDemo({
 		}
 		const finished = researchTick >= RESEARCH_TICKS;
 		const timer = window.setTimeout(
-			() => (finished ? setResearchPhase("result") : setResearchTick(researchTick + 1)),
+			() => (finished ? showReport() : setResearchTick(researchTick + 1)),
 			finished ? RESEARCH_REPORT_HOLD : researchDelay(researchTick),
 		);
 		return () => window.clearTimeout(timer);
-	}, [stage, researchPhase, researchTick]);
+	}, [stage, researchPhase, researchTick, showReport]);
 
 	// Website: one timer moves the shared build tick. The frame and the rail's map read it.
 	useEffect(() => {
@@ -175,13 +168,6 @@ export function OnboardingDemo({
 
 	const petraName = squadmateCharacterName("petra", locale);
 
-	function handleStartResearch() {
-		setResearchTick(0);
-		setResearchPhase(prefersReducedMotion() ? "result" : "live");
-		setBuildTick(initialBuildTick);
-		navigate("market", true);
-	}
-
 	const handleToggleGap = useCallback((gapId: string) => {
 		setAppliedGapIds((current) =>
 			current.includes(gapId) ? current.filter((id) => id !== gapId) : [...current, gapId],
@@ -211,17 +197,19 @@ export function OnboardingDemo({
 	}, []);
 
 	const handleRestart = useCallback(() => {
-		setStage("idea");
-		scrollTop();
-		setPath("burgers");
-		setInterviewState(INITIAL_INTERVIEW_STATE);
-		setDraft("");
-		setAppliedGapIds(getDefaultAppliedGapIds("burgers"));
-		setResearchTick(0);
-		setResearchPhase("live");
-		setBuildTick(initialBuildTick);
-		setConversationOpen(false);
-		setPublished(false);
+		transitionStage(shellRef.current, "back", () => {
+			setStage("idea");
+			scrollTop();
+			setPath("burgers");
+			setInterviewState(INITIAL_INTERVIEW_STATE);
+			setDraft("");
+			setAppliedGapIds(getDefaultAppliedGapIds("burgers"));
+			setResearchTick(0);
+			setResearchPhase("live");
+			setBuildTick(initialBuildTick);
+			setConversationOpen(false);
+			setPublished(false);
+		});
 	}, [initialBuildTick, scrollTop]);
 
 	const ar = locale === "ar";
@@ -240,26 +228,43 @@ export function OnboardingDemo({
 		else if (returnFocus.current === "preview") expandButton.current?.focus();
 		returnFocus.current = null;
 	}, [expanded]);
+	function expand() {
+		transitionStage(shellRef.current, "expand", () => setExpanded(true));
+	}
 	function collapse(target: "chat" | "preview") {
 		returnFocus.current = target;
-		setExpanded(false);
+		transitionStage(shellRef.current, "collapse", () => setExpanded(false));
 	}
-	function navigate(next: OnboardingStageId, newRun = false) {
-		if (next === stage) return;
-		if (stage === "idea" && interviewState.selectedPath && (newRun || interviewState.selectedPath !== path)) {
-			setPath(interviewState.selectedPath);
-			setAppliedGapIds(getDefaultAppliedGapIds(interviewState.selectedPath));
-		}
-		// Work that the owner leaves is finished, so it never replays on return.
-		if (stage === "market") setResearchPhase("result");
-		if (stage === "website" && !buildFrozen) setBuildTick(BUILD_TICKS);
-		setPublished(false);
-		setExpanded(false);
-		setPhone(false);
-		setStatusOpen(false);
-		setStage(next);
-		scrollTop();
-	}
+	const navigate = useCallback(
+		(next: OnboardingStageId, newRun = false) => {
+			settleStageTransition(shellRef.current);
+			const { stage, path, selectedPath } = latest.current;
+			if (next === stage) return;
+			const motion = stageIndex(next) > stageIndex(stage) ? "forward" : "back";
+			transitionStage(shellRef.current, motion, () => {
+				if (stage === "idea" && selectedPath && (newRun || selectedPath !== path)) {
+					setPath(selectedPath);
+					setAppliedGapIds(getDefaultAppliedGapIds(selectedPath));
+				}
+				// Work that the owner leaves is finished, so it never replays on return.
+				if (stage === "market") setResearchPhase("result");
+				if (stage === "website" && !buildFrozen) setBuildTick(BUILD_TICKS);
+				if (newRun) {
+					setResearchTick(0);
+					setResearchPhase(prefersReducedMotion() ? "result" : "live");
+					setBuildTick(initialBuildTick);
+				}
+				setPublished(false);
+				setExpanded(false);
+				setPhone(false);
+				setStatusOpen(false);
+				setStage(next);
+				scrollTop();
+			});
+		},
+		[buildFrozen, initialBuildTick, scrollTop],
+	);
+	const handleStartResearch = useCallback(() => navigate("market", true), [navigate]);
 
 	const dataset = getPathDataset(path);
 	const research = useMemo(
@@ -267,7 +272,6 @@ export function OnboardingDemo({
 		[researchPhase, researchTick, dataset, locale],
 	);
 	// A finding travels from the rail to its stat tile; the tile shows its number when it lands (D73).
-	const shellRef = useRef<HTMLDivElement>(null);
 	const travel = useFindingTravel(shellRef, stage === "market" && researchPhase === "live", research.statsLanded);
 	const sections = useMemo(() => resolveWebsiteSections(path, locale, []), [path, locale]);
 	const build = useMemo(() => buildSnapshot(buildTick, sections, locale), [buildTick, sections, locale]);
@@ -300,77 +304,95 @@ export function OnboardingDemo({
 	const rail = buildRailModel(railInput);
 	const nextStage = stage === "market" || stage === "website" ? ONBOARDING_STAGES[activeIndex + 1] : undefined;
 
-	const squad = (
-		<Popover open={squadOpen} onOpenChange={setSquadOpen}>
-			<PopoverTrigger
-				render={
-					<button type="button" className="ob-agent-pill" aria-label={`${helperTitle}, ${common.openSquad}`} />
-				}
-			>
-				<Squadmate agent="petra" state="idle" size={stage === "idea" ? 28 : 30} locale={locale} />
-				<span className="ob-agent-pill__name">{helperTitle}</span>
-				<span className="ob-agent-pill__chev">
-					<Icon name="chevron" size={14} />
-				</span>
-			</PopoverTrigger>
-			<PopoverContent className="ob-squad-popover">
-				<PopoverTitle className="ob-sr-only">{common.activeSquad}</PopoverTitle>
+	const nextStageId = nextStage?.id;
+	const onNext = useMemo(() => (nextStageId ? () => navigate(nextStageId) : undefined), [nextStageId, navigate]);
 
-				<section className="ob-squad-section" aria-label={common.running}>
-					<div className="ob-squad-section__head">
-						<h3 className="ob-squad-section__title">
-							{common.running} ({formatOnboardingNumber(runningTasks.length, locale)})
-						</h3>
-						<Button type="button" variant="outline" size="sm" onClick={handleAssignGoal}>
-							<Icon name="plus" size={14} />
-							{common.assignGoal}
-						</Button>
-					</div>
-					<div className="ob-squad-list">
-						{runningTasks.map((task) => (
-							<div key={task.id} className="ob-squad-row">
-								<Squadmate agent={task.agent} state={task.state} size={32} locale={locale} />
-								<div className="ob-squad-row__body">
-									<div className="ob-squad-row__title">{task[locale].title}</div>
-									<div className="ob-squad-row__meta">{task[locale].detail}</div>
-								</div>
-								<Badge tone={task.state === "running" ? "info" : "default"}>
-									{task.state === "running" ? common.statusRunning : common.statusPlanning}
-								</Badge>
-							</div>
-						))}
-					</div>
-				</section>
+	// A research or build tick does not render the top bar, the Petra bar or the squad popover.
+	const idea = stage === "idea";
+	const squad = useMemo(
+		() => (
+			<Popover open={squadOpen} onOpenChange={setSquadOpen}>
+				<PopoverTrigger
+					render={
+						<button type="button" className="ob-agent-pill" aria-label={`${helperTitle}, ${common.openSquad}`} />
+					}
+				>
+					<Squadmate agent="petra" state="idle" size={idea ? 28 : 30} locale={locale} />
+					<span className="ob-agent-pill__name">{helperTitle}</span>
+					<span className="ob-agent-pill__chev">
+						<Icon name="chevron" size={14} />
+					</span>
+				</PopoverTrigger>
+				<PopoverContent className="ob-squad-popover">
+					<PopoverTitle className="ob-sr-only">{common.activeSquad}</PopoverTitle>
 
-				<section className="ob-squad-section" aria-label={common.scheduled}>
-					<div className="ob-squad-section__head">
-						<h3 className="ob-squad-section__title">
-							{common.scheduled} ({formatOnboardingNumber(scheduledTasks.length, locale)})
-						</h3>
-					</div>
-					<div className="ob-squad-list">
-						{scheduledTasks.map((task) => (
-							<div key={task.id} className="ob-squad-row">
-								<span className="ob-squad-icon-tile" aria-hidden="true">
-									<Icon name="clock" size={16} />
-								</span>
-								<div className="ob-squad-row__body">
-									<div className="ob-squad-row__title">{task[locale].title}</div>
-									<div className="ob-squad-row__meta">{task[locale].nextRun}</div>
+					<section className="ob-squad-section" aria-label={common.running}>
+						<div className="ob-squad-section__head">
+							<h3 className="ob-squad-section__title">
+								{common.running} ({formatOnboardingNumber(runningTasks.length, locale)})
+							</h3>
+							<Button type="button" variant="outline" size="sm" onClick={handleAssignGoal}>
+								<Icon name="plus" size={14} />
+								{common.assignGoal}
+							</Button>
+						</div>
+						<div className="ob-squad-list">
+							{runningTasks.map((task) => (
+								<div key={task.id} className="ob-squad-row">
+									<Squadmate agent={task.agent} state={task.state} size={32} locale={locale} />
+									<div className="ob-squad-row__body">
+										<div className="ob-squad-row__title">{task[locale].title}</div>
+										<div className="ob-squad-row__meta">{task[locale].detail}</div>
+									</div>
+									<Badge tone={task.state === "running" ? "info" : "default"}>
+										{task.state === "running" ? common.statusRunning : common.statusPlanning}
+									</Badge>
 								</div>
-								<Switch
-									aria-label={task[locale].title}
-									checked={task.enabled}
-									onCheckedChange={(checked) => handleToggleScheduled(task.id, checked)}
-								>
-									<SwitchThumb />
-								</Switch>
-							</div>
-						))}
-					</div>
-				</section>
-			</PopoverContent>
-		</Popover>
+							))}
+						</div>
+					</section>
+
+					<section className="ob-squad-section" aria-label={common.scheduled}>
+						<div className="ob-squad-section__head">
+							<h3 className="ob-squad-section__title">
+								{common.scheduled} ({formatOnboardingNumber(scheduledTasks.length, locale)})
+							</h3>
+						</div>
+						<div className="ob-squad-list">
+							{scheduledTasks.map((task) => (
+								<div key={task.id} className="ob-squad-row">
+									<span className="ob-squad-icon-tile" aria-hidden="true">
+										<Icon name="clock" size={16} />
+									</span>
+									<div className="ob-squad-row__body">
+										<div className="ob-squad-row__title">{task[locale].title}</div>
+										<div className="ob-squad-row__meta">{task[locale].nextRun}</div>
+									</div>
+									<Switch
+										aria-label={task[locale].title}
+										checked={task.enabled}
+										onCheckedChange={(checked) => handleToggleScheduled(task.id, checked)}
+									>
+										<SwitchThumb />
+									</Switch>
+								</div>
+							))}
+						</div>
+					</section>
+				</PopoverContent>
+			</Popover>
+		),
+		[
+			squadOpen,
+			helperTitle,
+			common,
+			idea,
+			locale,
+			runningTasks,
+			scheduledTasks,
+			handleAssignGoal,
+			handleToggleScheduled,
+		],
 	);
 
 	const fullLabel = ar ? "صفحة كاملة" : "Full page";
@@ -383,40 +405,13 @@ export function OnboardingDemo({
 			data-onboarding-stage={stage}
 			data-onboarding-path={path}
 		>
-			{/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: This header is the document banner (it is not inside a sectioning element). The docs page shows it next to its own banner, so it needs a name. */}
-			<header hidden={expanded} className="ob-topbar" aria-label={common.brand} data-onboarding-topbar>
-				<div className="ob-topbar__start">
-					<span className="ob-brand">
-						<SignalBrandMark size={20} />
-						<span>{common.brand}</span>
-					</span>
-				</div>
-
-				<nav className="ob-stages" aria-label={ar ? "مراحل الإعداد" : "Setup stages"}>
-					{ONBOARDING_STAGES.map((item, index) => (
-						<button
-							type="button"
-							key={item.id}
-							aria-current={stage === item.id ? "step" : undefined}
-							aria-label={item[locale].label}
-							onClick={() => navigate(item.id)}
-						>
-							<span aria-hidden="true">
-								<Squadmate
-									agent={item.agent}
-									size={24}
-									state={index < activeIndex ? "done" : index === activeIndex ? activeAgentState : "idle"}
-									locale={locale}
-								/>
-							</span>
-							{item[locale].label}
-						</button>
-					))}
-				</nav>
-				<div className="ob-topbar__end">
-					<Badge>{common.demoData}</Badge>
-				</div>
-			</header>
+			<TopBar
+				locale={locale}
+				stage={stage}
+				activeAgentState={activeAgentState}
+				onNavigate={navigate}
+				hidden={expanded}
+			/>
 
 			<main className="ob-main" aria-label={workTitle}>
 				<Drawer open={statusOpen} onOpenChange={setStatusOpen}>
@@ -486,7 +481,7 @@ export function OnboardingDemo({
 									</Button>
 								</div>
 							) : null}
-							<Button ref={expandButton} size="sm" variant="outline" onClick={() => setExpanded(true)}>
+							<Button ref={expandButton} size="sm" variant="outline" onClick={expand}>
 								{fullLabel} <span aria-hidden="true">↗</span>
 							</Button>
 						</div>
@@ -520,7 +515,7 @@ export function OnboardingDemo({
 								phase={researchPhase}
 								research={research}
 								travel={travel}
-								onViewCompleted={() => setResearchPhase("result")}
+								onViewCompleted={showReport}
 								appliedGapIds={appliedGapIds}
 								onToggleGap={handleToggleGap}
 								onContinueToWebsite={() => navigate("website")}
@@ -572,8 +567,10 @@ export function OnboardingDemo({
 										onCheckout={() => navigate("launch")}
 										onStartNewOrder={() => navigate("menu")}
 										onPublish={() => {
-											scrollTop();
-											setPublished(true);
+											transitionStage(shellRef.current, "forward", () => {
+												scrollTop();
+												setPublished(true);
+											});
 										}}
 									/>
 								</>
@@ -581,7 +578,7 @@ export function OnboardingDemo({
 						) : null}
 					</div>
 					{preview && !expanded ? (
-						<button className="ob-expand" type="button" onClick={() => setExpanded(true)}>
+						<button className="ob-expand" type="button" onClick={expand}>
 							{ar ? "توسيع المعاينة" : "Expand preview"} ↗
 						</button>
 					) : null}
@@ -596,7 +593,7 @@ export function OnboardingDemo({
 							open={conversationOpen}
 							onOpenChange={setConversationOpen}
 							nextLabel={nextStage?.[locale].label}
-							onNext={nextStage ? () => navigate(nextStage.id) : undefined}
+							onNext={onNext}
 							squad={squad}
 							inputRef={barInput}
 							hidden={expanded}
