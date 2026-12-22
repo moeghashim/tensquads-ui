@@ -24,6 +24,22 @@ PLAN.md D80. Goal: about 80% less waiting for tests from the first local run to 
 | Push to `main` with a tested tree | 203 to 698 s | about 25 s |
 | Browser tests in the gate for a full plan | 7.5 minutes | at most 2 minutes |
 
+## Results (22 December 2026)
+
+| | Before | Target | Measured |
+|---|---:|---:|---:|
+| Full plan on a pull request | 237 s median, 902 s longest | about 150 s, no stall | 206 to 236 s, no stall |
+| Same tree again | the same time | about 25 s | 34 s |
+| Test step of the local gate | 678 s | browser tests at most 2 minutes | 165 to 282 s for the whole step |
+
+- The target of 150 s is not met. The browser package step no longer stalls, but a job still needs about 60 s for its setup, and equal shards differ by 35 s because the runners differ.
+- Full runs with the old setup in this milestone: 610 s (#366) and 902 s (#367), with 434 s and 698 s in the browser package step. With the new setup: 224 s with an empty cache and 216 s with a full one (run 51188430018, #368), 236 s (#369) and 206 s (#371).
+- With a full cache the browser packages, the preview build and the plan take 13 to 18 s together. With an empty cache they take 16 to 27 s.
+- Tests: 1,015 on `main` before (run 51157043713), 1,018 after (run 51188430018). None is missing, and all passed. The three new ones test the axe helper. Both runs have 1,214 attachments with the same names.
+- Test time of these two runs: 3,168 s before and 2,702 s after. The smoke tests: 1,625 s and 1,133 s.
+- Evidence: PR #369 wrote the first one. The milestone PR #370 had the same tree and ended in 34 s (run 51193770015).
+- Forced fault: a text without contrast on the home page (run 51193954271, manual). One smoke test failed with `color-contrast`, `verify` failed, and the run wrote no evidence.
+
 ## Shared rules for every task
 
 - Read AGENTS.md, PLAN.md (D14, D15, D20, D39, D47, D48, D49, D60, D64, D74, D78 and D80 in full), this README and the task file. D80 wins over older text in AGENTS.md; the orchestrator updates AGENTS.md in task 006.

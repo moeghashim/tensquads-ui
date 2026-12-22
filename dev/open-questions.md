@@ -156,3 +156,21 @@ Declined gate findings:
 6. Task 004: the confirmation can play again when the owner turns reduced motion on and off after the work ends.
 
 **Status**: answered — the orchestrator decided all of them during the gates.
+
+## Q11 — Decisions during v0.28-ci-once
+
+**Context**: D80 asked to test each change once. The task gates (#366 to #369) needed more decisions. Claude Opus 5.6 made them as the orchestrator on 2026-12-22. No check was dropped or weakened.
+
+1. Task 005: two minutes is a target for the browser tests of the local gate, not a hard limit. A changed spec and the fixed set always run. A hard limit would stop each pull request that changes a long spec.
+2. Task 005: when a spec changed, the gate sets no route filter and no OpenUI filter. A filter could skip the tests of that spec.
+3. Task 003: the runner of parallel tasks keeps the output of tasks that passed (`--logs`). It is the only proof in the CI log of a cache hit or a miss.
+4. Task 004: an API error or a timeout ends the search for evidence. The job then does its usual work.
+5. Task 004: with valid evidence, `git-install` and `check:next` run when the evidence says that they did not run.
+
+Declined gate findings:
+6. Task 002: replace the import guard that reads source text with a dependency check. The guard fails in the safe direction.
+7. Task 005: run changed smoke slices in the local gate. The slices hold no logic, and a change to one gives the full suite in CI.
+8. Tasks 003 and 004: a larger YAML model for the tests of `ci.yml`. The real runs of the milestone proved the wiring.
+9. Task 004: fail a pull request when only the lookup of `git-install` or `check:next` timed out. The path rule of today then decides, and on `main` both always run.
+
+**Status**: answered — the orchestrator decided all of them during the gates.
