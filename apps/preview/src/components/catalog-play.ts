@@ -16,16 +16,19 @@ export function useCardPlay(stage: RefObject<HTMLElement | null>) {
 	useEffect(() => {
 		const card = stage.current?.closest<HTMLElement>("[data-play-card]");
 		if (!card) return;
+		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 		let timer: number | undefined;
 		const stop = () => {
 			window.clearTimeout(timer);
+			reducedMotion.removeEventListener("change", stop);
 			if (stopCurrent === stop) stopCurrent = undefined;
 			setPlaying(false);
 		};
 		const start = () => {
-			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+			if (reducedMotion.matches) return;
 			stopCurrent?.();
 			stopCurrent = stop;
+			reducedMotion.addEventListener("change", stop);
 			setPlaying(true);
 			timer = window.setTimeout(stop, PLAY_MS);
 		};

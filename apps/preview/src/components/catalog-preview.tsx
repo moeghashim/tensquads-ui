@@ -154,6 +154,7 @@ const cardSamples: Partial<Record<ComponentName, (stream: string) => string>> = 
 
 /** What a streamed preview does when its card is active: the same stream with a new value. */
 const playedStreams: Partial<Record<ComponentName, (stream: string) => string>> = {
+	Accordion: (stream) => stream.replace('["delivery"]', '["refunds"]'),
 	Checkbox: (stream) => stream.replace(", true, false", ", false, false"),
 	Pagination: (stream) => stream.replace(", 12, 3, ", ", 12, 4, "),
 	Radio: (stream) => stream.replace(/(\["[^"]*", )("[^"]*")(.*\], )"[^"]*"/, "$1$2$3$2"),
@@ -164,6 +165,7 @@ const playedStreams: Partial<Record<ComponentName, (stream: string) => string>> 
 	StageTrack: (stream) => stream.replace(/\)\s*$/, ', "running")'),
 	Switch: (stream) => stream.replace(", true, false", ", false, false"),
 	Tabs: (stream) => stream.replace('], "overview")', '], "fulfillment")'),
+	Tree: (stream) => stream.replace('], "mugs")', '], "boards")'),
 };
 
 export function CatalogPreview({
@@ -641,7 +643,7 @@ function Specimen({
 		case "BranchSwitcher":
 			return <BranchSwitcher value={playing ? 3 : 2} total={3} locale={locale} />;
 		case "Feedback":
-			return <Feedback defaultValue="up" locale={locale} />;
+			return <Feedback value={playing ? "down" : "up"} locale={locale} />;
 		case "Field":
 			return (
 				<Field name="workspace">
@@ -793,10 +795,12 @@ function Specimen({
 		case "Sidebar":
 			return (
 				<Sidebar label={copy.overview}>
-					<SidebarItem icon="▦" active>
+					<SidebarItem icon="▦" active={!playing}>
 						{copy.overview}
 					</SidebarItem>
-					<SidebarItem icon="◈">{copy.settings}</SidebarItem>
+					<SidebarItem icon="◈" active={playing}>
+						{copy.settings}
+					</SidebarItem>
 				</Sidebar>
 			);
 		case "StatTile":
@@ -825,7 +829,7 @@ function Specimen({
 							id: "select",
 							label: copy.select,
 							icon: <span>↖</span>,
-							pressed: true,
+							pressed: !playing,
 							onPressedChange: () => undefined,
 						},
 						{
@@ -833,7 +837,7 @@ function Specimen({
 							id: "pan",
 							label: copy.pan,
 							icon: <span>✥</span>,
-							pressed: false,
+							pressed: playing,
 							onPressedChange: () => undefined,
 						},
 					]}
@@ -1045,7 +1049,7 @@ function Specimen({
 			const played = playing ? playedStreams[name] : undefined;
 			let stream = sample && fixture ? sample(fixture) : fixture;
 			if (played) stream = played(stream ?? "");
-			const key = name === "Tabs" || name === "Pagination" ? stream : undefined;
+			const key = ["Accordion", "Pagination", "Tabs", "Tree"].includes(name) ? stream : undefined;
 			return <TensquadsRenderer key={key} stream={stream} locale={locale} />;
 		}
 	}

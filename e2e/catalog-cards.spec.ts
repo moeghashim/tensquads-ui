@@ -5,7 +5,8 @@ import { openPreview, type PreviewState } from "./helpers/preview";
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 
 const stage = (page: Page, component: string) => page.locator(`.component-card__stage[data-component="${component}"]`);
-const card = (page: Page, component: string) => page.getByRole("link", { name: new RegExp(`^${component} `) });
+const card = (page: Page, component: string) =>
+	page.getByRole("link", { name: new RegExp(`^${component} `) }).and(page.locator("[data-play-card]"));
 
 /** CSS animations that run inside any card preview. */
 const runningAnimations = (page: Page) =>
@@ -94,11 +95,41 @@ test.describe("component cards", () => {
 		await expect(owner).toHaveAttribute("data-state", "planning");
 	});
 
+	test("focus moves the selection and blur restores it", async ({ page }) => {
+		await page.keyboard.press("Tab");
+		for (const [name, selector, initial, active] of [
+			["Accordion", '[aria-expanded="true"]', "Same-day Riyadh delivery rules", "Refund approval threshold"],
+			["Sidebar", '[aria-current="page"]', "Overview", "Settings"],
+			["Tree", '[aria-selected="true"]', "Stoneware mugs", "Olive wood boards"],
+		] as const) {
+			const selected = stage(page, name).locator(selector);
+			await expect(selected).toContainText(initial);
+			await card(page, name).focus();
+			await expect(selected).toContainText(active);
+			await card(page, name).blur();
+			await expect(selected).toContainText(initial);
+		}
+		for (const [name, initial, active] of [
+			["Feedback", "Helpful", "Not helpful"],
+			["Toolbar", "Select", "Pan"],
+		] as const) {
+			const pressed = stage(page, name).locator('[aria-pressed="true"]');
+			await expect(pressed).toHaveAttribute("aria-label", initial);
+			await card(page, name).focus();
+			await expect(pressed).toHaveAttribute("aria-label", active);
+			await card(page, name).blur();
+			await expect(pressed).toHaveAttribute("aria-label", initial);
+		}
+	});
+
 	test("touch and reduced motion do not play", async ({ page }) => {
 		await card(page, "Switch").dispatchEvent("pointerenter", { pointerType: "touch" });
 		await expect(stage(page, "Switch")).not.toHaveAttribute("data-play");
 
+		await card(page, "Progress").hover();
+		await expect(stage(page, "Progress")).toHaveAttribute("data-play", "true");
 		await page.emulateMedia({ reducedMotion: "reduce" });
+		await expect(stage(page, "Progress")).not.toHaveAttribute("data-play", { timeout: 1000 });
 		await card(page, "Switch").hover();
 		await card(page, "Progress").focus();
 		await expect(page.locator(".component-card__stage[data-play]")).toHaveCount(0);

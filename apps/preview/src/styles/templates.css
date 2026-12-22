@@ -2177,15 +2177,15 @@
 	/* The one response of a template card. Nothing here moves until the card is active. */
 	[data-play] .mini-chart__bar {
 		transform-origin: bottom;
-		animation: mini-grow var(--ts-duration-enter) var(--ts-ease-enter) both;
+		animation: catalog-grow-block var(--ts-duration-enter) var(--ts-ease-enter) both;
 	}
 
 	[data-play] :is(.mini-hbar, .mini-prog__fill, .mini-wf__bar, .mini-ob__track .is-active) {
-		animation: mini-wipe var(--ts-duration-spring-smooth) var(--ts-ease-enter) both;
+		animation: catalog-wipe var(--ts-duration-spring-smooth) var(--ts-ease-enter) both;
 	}
 
 	[data-play] :is(.mini-hbar, .mini-prog__fill, .mini-wf__bar, .mini-ob__track .is-active):dir(rtl) {
-		animation-name: mini-wipe-rtl;
+		animation-name: catalog-wipe-rtl;
 	}
 
 	[data-play] :is(.mini-card-block, .mini-tbl__row, .mini-ld__pane, .mini-sheet__row, .mini-bubble, .mini-turn) {
@@ -2198,32 +2198,6 @@
 
 	[data-play] .mini-sw:not(.is-on)::after {
 		inset-inline-start: calc(100% - 0.6rem - 2px);
-	}
-
-	@keyframes mini-grow {
-		from {
-			transform: scaleY(0.2);
-		}
-	}
-
-	@keyframes mini-wipe {
-		from {
-			clip-path: inset(0 100% 0 0);
-		}
-
-		to {
-			clip-path: inset(0);
-		}
-	}
-
-	@keyframes mini-wipe-rtl {
-		from {
-			clip-path: inset(0 0 0 100%);
-		}
-
-		to {
-			clip-path: inset(0);
-		}
 	}
 
 	@keyframes mini-rise {
