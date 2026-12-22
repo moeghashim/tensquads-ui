@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findRawColors } from "../../../scripts/check-css-tokens.mjs";
+import { findDirectionSelectors, findRawColors } from "../../../scripts/check-css-tokens.mjs";
 
 describe("CSS color token check", () => {
 	it.each(["#fff", "rgb(1 2 3)", "hsl(10 20% 30%)", "oklch(50% 0.2 30)", "red"])("rejects raw color %s", (color) => {
@@ -27,5 +27,43 @@ describe("CSS color token check", () => {
 
 	it("still checks raw colors used as variable fallbacks", () => {
 		expect(findRawColors(".sample { color: var(--ts-color, red); }")).toHaveLength(1);
+	});
+});
+
+describe("CSS direction selector check", () => {
+	it.each([
+		'[dir="rtl"] .sample',
+		"[dir=rtl] > .sample",
+		"html[dir='rtl'] .sample",
+		'@layer tensquads { [dir="rtl"]\n.sample',
+		".sample { [dir] &",
+		":dir(rtl) .sample",
+		":dir(ltr)>.sample",
+		"html:dir(rtl) .sample",
+		".parent:dir(ltr) .sample",
+		".parent:dir(rtl):hover > .sample::before",
+		".other, [data-slot]:dir(ltr)+.sample",
+		".parent:dir(rtl).active ~ .sample",
+		":where(.parent:dir(rtl), :is(.other, .third)) .sample",
+		":is(.parent:dir(ltr) .sample, .other)",
+		":is(:dir(rtl), .other) .sample",
+		":where(.other, :dir(ltr)) > .sample",
+		":is(:dir(rtl) .sample, .other)",
+	])("rejects %s", (selector) => {
+		expect(findDirectionSelectors(`${selector} { translate: 0; }`)).toHaveLength(1);
+	});
+
+	it("allows :dir(), logical properties, other attributes and comments", () => {
+		expect(
+			findDirectionSelectors(`
+				/* [dir="rtl"] .sample {} */
+				.sample:dir(rtl) { margin-inline-start: 0; }
+				html .sample:dir(rtl), .parent > .sample:dir(ltr)::after { translate: 0; }
+				.sample:dir(rtl):is(.parent .child, .other) { translate: 0; }
+				.parent .sample:dir(ltr)::before, .sample:is(:dir(rtl)) { translate: 0; }
+				:where(.sample:dir(rtl), .other:dir(ltr)) { translate: 0; }
+				[data-dir="rtl"] .sample, [data-activation-direction] .sample { translate: 0; }
+			`),
+		).toEqual([]);
 	});
 });

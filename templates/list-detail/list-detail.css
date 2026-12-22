@@ -98,7 +98,7 @@
 	font-size: var(--ts-text-sm-font-size);
 }
 
-.template-order__pager:dir(rtl) svg {
+.template-order__pager svg:dir(rtl) {
 	transform: scaleX(-1);
 }
 

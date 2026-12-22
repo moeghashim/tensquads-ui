@@ -83,14 +83,13 @@
 		transform: rotate(90deg);
 	}
 
-	[dir="rtl"] [data-slot="tree-indicator"].ts-tree__indicator {
+	[data-slot="tree-indicator"].ts-tree__indicator:dir(rtl) {
 		transform: scaleX(-1);
 	}
 
-	[dir="rtl"]
-		[data-slot="tree-item"].ts-tree__item[data-expanded]
+	[data-slot="tree-item"].ts-tree__item[data-expanded]
 		> [data-slot="tree-label"].ts-tree__label
-		[data-slot="tree-indicator"].ts-tree__indicator {
+		[data-slot="tree-indicator"].ts-tree__indicator:dir(rtl) {
 		transform: scaleX(-1) rotate(90deg);
 	}
 

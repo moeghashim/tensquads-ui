@@ -554,7 +554,7 @@ Use motion to confirm an action or explain a change. Use the recipes in
 | Enter and exit | A popup or panel tied to a trigger. Use the UI SDK starting and ending states with `--ts-duration-enter` and `--ts-ease-enter` on entry, then `--ts-duration-exit` and `--ts-ease-exit` on exit. | Static page sections or timed decoration. |
 | Sliding indicator | A selection that moves between adjacent controls. Use the internal layout helper with `--ts-duration-enter` and `--ts-ease-move`. | Distant or unrelated controls. |
 | Reorder | Existing rows that change position. Give each row a stable ID and use the same layout helper. | Large refreshes where the old and new rows have no useful correspondence. |
-| Stage handoff | A step of work that passes from one squadmate to the next, as in `BuildStatus`. The finished portrait travels to its row, the next one travels into the "Now" card, rows glide, and the new scene rises in. Use the internal layout helper with `--ts-duration-spring-smooth`. In reduced motion, fade everything at its final place. | A change of progress, text or scene in the same stage, or a decorative loop. |
+| Stage handoff | A step of work that passes from one squadmate to the next, as in `BuildStatus`. The old scene fades where it was (`--ts-duration-exit`) while the new one rises, so the card is never empty. The two portraits travel on a slight curve, rows glide and the card edge moves with them, and a new row shows when its portrait arrives. Bars start empty and never run backwards. Use the internal layout helper with `--ts-duration-spring-smooth`; end within 700 ms. In reduced motion, fade everything at its final place. | A change of progress, text or scene in the same stage, or a decorative loop. |
 | Drawn marks | A result that has landed. Draw the stroke once with `--ts-ease-enter`. | Waiting, errors that need immediate reading, or repeating signals. |
 | Rolling digits | A count or total that has updated. Roll only changed digits and stagger them from the end with `--ts-stagger` and `--ts-ease-move`. Read the full formatted value once. | IDs or values that change too often to read. |
 | Reveal once in view | A chart the reader reaches for the first time. Grow bars from their baseline with `--ts-duration-enter`, `--ts-ease-enter` and `--ts-stagger`. | Repeated scroll passes or later data refreshes. |
@@ -680,6 +680,7 @@ export function OrderAmounts({ amount, total }: { amount: number; total: number 
 
 - Use logical properties only: `margin-inline-start`, `padding-inline`, `inset-inline-end`, `border-start-start-radius`, `text-align: start`. Never `left` or `right`.
 - Set `dir="rtl"` and `lang="ar"` on `<html>`. Components need no direction provider.
+- Set `dir` on any block whose direction differs from its surroundings. Use logical properties or apply `:dir(rtl)` to the styled element itself so an ancestor's direction cannot override the block's direction.
 
 What mirrors:
 

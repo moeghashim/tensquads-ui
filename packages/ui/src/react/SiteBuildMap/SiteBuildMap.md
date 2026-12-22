@@ -106,6 +106,8 @@ Every transition starts from a prop change. The component starts no timer that c
 
 Only loading states loop: the pulsing chip dot and the live dot, and only while a section is `building`. If the host keeps a section in `building` after its parts take their final colour, the slot keeps its info outline and the chip dot keeps its pulse until the host sets `done`. Sections that are done on mount show their final state with no animation.
 
+The light moves with `translate`, so a building section does no layout.
+
 ## Reduced motion
 
 Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no drop, no moving light and no pulse. Parts fade in with their final colour, and the tick and the status text fade in. Every state stays readable from the words and icons.

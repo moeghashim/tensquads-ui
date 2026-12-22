@@ -130,7 +130,7 @@
 		stroke-linejoin: round;
 	}
 
-	[dir="rtl"] .tpl-flip-rtl {
+	.tpl-flip-rtl:dir(rtl) {
 		transform: scaleX(-1);
 	}
 

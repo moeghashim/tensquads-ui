@@ -85,6 +85,10 @@ export interface CommonCopy {
 	readonly statusRunning: string;
 	readonly statusPlanning: string;
 	readonly statusLoading: string;
+	readonly researchRunning: string;
+	readonly researchDone: string;
+	readonly websiteRunning: string;
+	readonly websiteDone: string;
 	readonly mapResolving: string;
 	readonly filterPriceLabel: string;
 	readonly noMatchingCompetitors: string;
@@ -118,6 +122,10 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		statusRunning: "Running",
 		statusPlanning: "Planning",
 		statusLoading: "Loading",
+		researchRunning: "Research in progress",
+		researchDone: "Research complete",
+		websiteRunning: "Build in progress",
+		websiteDone: "Website ready",
 		mapResolving: "District map and competitor profiles",
 		filterPriceLabel: "Price level filter",
 		noMatchingCompetitors: "No competitors match the current filters.",
@@ -149,6 +157,10 @@ export const COMMON_COPY: Record<Locale, CommonCopy> = {
 		statusRunning: "قيد العمل",
 		statusPlanning: "تخطيط",
 		statusLoading: "جاري التحميل",
+		researchRunning: "البحث جارٍ",
+		researchDone: "اكتمل البحث",
+		websiteRunning: "البناء جارٍ",
+		websiteDone: "الموقع جاهز",
 		mapResolving: "خريطة الحي وملفات المنافسين",
 		filterPriceLabel: "تصفية مستوى السعر",
 		noMatchingCompetitors: "لا يوجد منافسون يطابقون عوامل التصفية الحالية.",
