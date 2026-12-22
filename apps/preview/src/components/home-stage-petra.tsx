@@ -29,12 +29,16 @@ function Step({ locale, agent, text }: { locale: Locale; agent: (typeof stageSqu
 function Thread({ locale, state, actions }: PetraProps) {
 	const copy = stageCopy[locale];
 	const scroller = useRef<HTMLDivElement>(null);
-	const length = state.sent.length + (state.price ? 1 : 0);
-	// A new message or decision, and Petra's answer to it, come into view.
+	const reply = useRef<HTMLDivElement>(null);
 	useLayoutEffect(() => {
 		const node = scroller.current;
-		if (node && length) node.scrollTop = node.scrollHeight;
-	}, [length]);
+		if (!node || !state.price || !reply.current) return;
+		node.scrollTop += reply.current.getBoundingClientRect().bottom - node.getBoundingClientRect().bottom;
+	}, [state.price]);
+	useLayoutEffect(() => {
+		const node = scroller.current;
+		if (node && state.sent.length) node.scrollTop = node.scrollHeight;
+	}, [state.sent.length]);
 	return (
 		// biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users scroll the thread.
 		<div className="hx-thread" ref={scroller} tabIndex={0}>
@@ -57,7 +61,7 @@ function Thread({ locale, state, actions }: PetraProps) {
 					/>
 				</div>
 				{state.price && (
-					<ChatAssistantMessage>
+					<ChatAssistantMessage ref={reply}>
 						{copy.answers[state.price === "approve" ? "priceApproved" : "priceDeclined"]}
 					</ChatAssistantMessage>
 				)}
@@ -75,7 +79,14 @@ function Thread({ locale, state, actions }: PetraProps) {
 
 export function PetraPanel({ locale, state, actions }: PetraProps) {
 	const copy = stageCopy[locale];
-	const { view, answer } = state;
+	const { view, refund, published } = state;
+	let answer: string | undefined;
+	if (view === "dashboard" && refund) {
+		answer = refund === "approve" ? copy.answers.refundApproved : copy.answers.refundDeclined;
+	}
+	if (view === "menu" && published !== undefined) {
+		answer = published ? copy.answers.published : copy.answers.unpublished;
+	}
 	const now = view === "chat" ? undefined : copy.now[view];
 	return (
 		<div className="hx-petra">
@@ -104,7 +115,7 @@ export function PetraPanel({ locale, state, actions }: PetraProps) {
 							)}
 							{/* Only an answer to a press is announced, never a line that the tour brings. */}
 							<div className="hx-answer" role="status">
-								{answer && <ChatAssistantMessage>{copy.answers[answer]}</ChatAssistantMessage>}
+								{answer && <ChatAssistantMessage>{answer}</ChatAssistantMessage>}
 							</div>
 							{stageSquad.map((agent) => (
 								<Step key={agent} locale={locale} agent={agent} text={copy.log[agent]} />

@@ -10,8 +10,8 @@ const CONTROL = "button, a[href], input, textarea, select, label, summary, [role
 
 let active: ViewTransition | undefined;
 
-export function prefersReducedMotion() {
-	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export function motionPreference() {
+	return window.matchMedia("(prefers-reduced-motion: reduce)");
 }
 
 /*
@@ -53,7 +53,8 @@ function forwardPresses(screen: HTMLElement, settle: () => void) {
  * `update` must be safe to run late: it reads the latest state.
  */
 export function crossing(screen: HTMLElement | null, direction: "ltr" | "rtl", update: () => void) {
-	if (!screen || prefersReducedMotion() || typeof document.startViewTransition !== "function") {
+	const motion = motionPreference();
+	if (!screen || motion.matches || typeof document.startViewTransition !== "function") {
 		update();
 		return;
 	}
@@ -62,8 +63,11 @@ export function crossing(screen: HTMLElement | null, direction: "ltr" | "rtl", u
 	root.dataset.hxCross = direction;
 	const transition = document.startViewTransition(() => flushSync(update));
 	active = transition;
-	const release = forwardPresses(screen, () => transition.skipTransition());
+	const settle = () => transition.skipTransition();
+	const release = forwardPresses(screen, settle);
+	motion.addEventListener("change", settle);
 	const done = () => {
+		motion.removeEventListener("change", settle);
 		release();
 		if (active !== transition) return;
 		active = undefined;

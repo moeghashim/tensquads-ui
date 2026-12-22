@@ -1,4 +1,4 @@
-import { type StageAnswer, type StageView, salesByDay } from "../copy/home-stage";
+import { type StageView, salesByDay } from "../copy/home-stage";
 import type { Locale } from "../state";
 
 export type StageTheme = "light" | "dark";
@@ -12,9 +12,7 @@ export type StageState = {
 	theme: StageTheme | null;
 	refund?: Decision;
 	price?: Decision;
-	/** The line that Petra said last. */
-	answer?: StageAnswer;
-	published: boolean;
+	published?: boolean;
 	soldOut: readonly number[];
 	/** Messages that the visitor sent to Petra. */
 	sent: readonly string[];
@@ -24,7 +22,6 @@ export const startState: StageState = {
 	view: "dashboard",
 	locale: null,
 	theme: null,
-	published: false,
 	soldOut: [],
 	sent: [],
 };

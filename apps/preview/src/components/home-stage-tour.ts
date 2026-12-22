@@ -1,5 +1,5 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
-import { prefersReducedMotion } from "./home-stage-transition";
+import { motionPreference } from "./home-stage-transition";
 
 export type TourStep = readonly [at: number, run: () => void];
 
@@ -27,7 +27,7 @@ export function useTour(
 
 	const play = useCallback(() => {
 		stop();
-		if (prefersReducedMotion()) return;
+		if (motionPreference().matches) return;
 		const list = latest.current();
 		timers.current = list.map(([at, run], index) =>
 			window.setTimeout(() => {
@@ -41,6 +41,11 @@ export function useTour(
 	useEffect(() => {
 		const node = screen.current;
 		if (!node) return;
+		const motion = motionPreference();
+		const onMotionChange = () => {
+			if (motion.matches) stop();
+		};
+		motion.addEventListener("change", onMotionChange);
 		const observer = new IntersectionObserver(
 			([entry]) => {
 				if (!entry?.isIntersecting || entry.intersectionRatio < 1 / 3) return;
@@ -51,10 +56,11 @@ export function useTour(
 		);
 		observer.observe(node);
 		return () => {
+			motion.removeEventListener("change", onMotionChange);
 			observer.disconnect();
 			for (const timer of timers.current) window.clearTimeout(timer);
 		};
-	}, [play, screen]);
+	}, [play, screen, stop]);
 
 	// The window hears a press that a crossing keeps from the screen.
 	useEffect(() => {

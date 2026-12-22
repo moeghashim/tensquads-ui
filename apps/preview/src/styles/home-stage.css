@@ -662,6 +662,14 @@
 			min-block-size: var(--ts-control-2xl);
 			min-inline-size: var(--ts-control-2xl);
 		}
+		.hx-dish__sale .ts-switch::before {
+			content: "";
+			position: absolute;
+			inset-inline-end: calc(-1 * var(--ts-space-1-5));
+			inset-block-end: calc(-1 * var(--ts-space-1));
+			inline-size: var(--ts-control-2xl);
+			block-size: var(--ts-control-2xl);
+		}
 		.hx-screen[data-view="chat"] .hx-petra {
 			grid-column: 1;
 			gap: var(--ts-space-2);

@@ -55,8 +55,6 @@ export function HomeStage({
 	const cross = (patch: Partial<StageState>) => {
 		const before = latest.current;
 		latest.current = { ...before, ...patch };
-		// Petra's answer belongs to the screen where it was given.
-		if (latest.current.view !== before.view) latest.current.answer = undefined;
 		const { view, locale: nextLocale, theme } = latest.current;
 		if (view === before.view && nextLocale === before.locale && theme === before.theme) {
 			setState(latest.current);
@@ -85,9 +83,9 @@ export function HomeStage({
 	};
 
 	const actions: StageActions = {
-		decideRefund: (refund) => update({ refund, answer: refund === "approve" ? "refundApproved" : "refundDeclined" }),
-		decidePrice: (price) => update({ price, answer: price === "approve" ? "priceApproved" : "priceDeclined" }),
-		publish: (published) => update({ published, answer: published ? "published" : "unpublished" }),
+		decideRefund: (refund) => update({ refund }),
+		decidePrice: (price) => update({ price }),
+		publish: (published) => update({ published }),
 		sell: (index, onSale) => {
 			const soldOut = latest.current.soldOut.filter((item) => item !== index);
 			update({ soldOut: onSale ? soldOut : [...soldOut, index] });

@@ -52,6 +52,10 @@ test("focus stays on the menu item, and the controls of the screen work", async 
 	await expect(drink).not.toBeChecked();
 	await expect(workspace(page).getByText("3 drinks on sale")).toBeVisible();
 	await expect(workspace(page).getByText("Demo data")).toBeVisible();
+	await control(page, "Start from", "Dashboard").click();
+	await expect(screen(page)).toHaveAttribute("data-view", "dashboard");
+	await control(page, "Start from", "Menu").click();
+	await expect(workspace(page).getByRole("status")).toContainText("Your menu is live.");
 });
 
 test("Approve shows its result and Petra answers", async ({ page }) => {
@@ -59,7 +63,12 @@ test("Approve shows its result and Petra answers", async ({ page }) => {
 	await expect(workspace(page)).not.toContainText("task-");
 	await workspace(page).getByRole("button", { name: "Approve", exact: true }).click();
 	await expect(workspace(page).locator("[data-decision='approve']")).toHaveText("Approved");
-	await expect(workspace(page).getByRole("status")).toHaveText("Done. SAR 34 goes back for order 1042 today.");
+	const status = workspace(page).getByRole("status");
+	await expect(status).toHaveText("Done. SAR 34 goes back for order 1042 today.");
+	await control(page, "Start from", "Website").click();
+	await expect(screen(page)).toHaveAttribute("data-view", "website");
+	await control(page, "Start from", "Dashboard").click();
+	await expect(status).toHaveText("Done. SAR 34 goes back for order 1042 today.");
 });
 
 test("a message to Petra opens the chat with one demo answer", async ({ page }) => {
@@ -72,6 +81,29 @@ test("a message to Petra opens the chat with one demo answer", async ({ page }) 
 	await expect(composer).toBeFocused();
 	await expect(workspace(page).getByText("Order more cups")).toBeInViewport();
 	await expect(workspace(page).getByText(/This is a demo/)).toBeInViewport();
+});
+
+test("a price decision reveals Petra’s reply above later messages", async ({ page }) => {
+	await openAtRest(page);
+	await control(page, "Start from", "Chat").click();
+	const composer = workspace(page).getByRole("textbox", { name: "Message Petra" });
+	for (let index = 1; index <= 10; index++) {
+		await composer.fill(`Message ${index}`);
+		await composer.press("Enter");
+	}
+	const last = workspace(page).getByText("Message 10", { exact: true });
+	await expect(last).toBeInViewport();
+	const approve = workspace(page).getByRole("button", { name: "Approve", exact: true });
+	await expect(approve).not.toBeInViewport();
+	await approve.evaluate((button) => button.scrollIntoView({ block: "center", behavior: "instant" }));
+	await approve.focus();
+	const top = await page.evaluate(() => window.scrollY);
+	await approve.press("Enter");
+	await expect(workspace(page).getByText("Done. The new price starts tomorrow morning.")).toBeInViewport();
+	expect(await page.evaluate(() => window.scrollY)).toBe(top);
+	await composer.fill("One more");
+	await composer.press("Enter");
+	await expect(workspace(page).getByText("One more", { exact: true })).toBeInViewport();
 });
 
 test("the tour plays once, returns to the start and rests", async ({ page }) => {
