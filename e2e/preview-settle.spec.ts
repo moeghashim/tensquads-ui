@@ -36,12 +36,11 @@ for (const attribute of ["data-starting-style", "data-ending-style"]) {
 
 // The `card` skips its content when it is out of view. It holds an animation on a child, on a child's
 // pseudo-element and on its own pseudo-element. `plain` uses `display: contents`, which has no box.
-const fixture = (duration: string) => `
+const fixture = `
 <style>
 	@keyframes fade { from { opacity: 0.2; color: red; } to { opacity: 1; color: black; } }
 	#spacer { block-size: 0; }
 	#card { content-visibility: auto; contain-intrinsic-size: auto 100px; }
-	.run .move, .run .pseudo::before, .run#card::before { animation: fade ${duration} linear both; }
 	.pseudo::before, #card::before { content: "•"; display: block; }
 	#plain { display: contents; }
 </style>
@@ -50,70 +49,59 @@ const fixture = (duration: string) => `
 	<div class="move">child</div>
 	<div class="pseudo">pseudo</div>
 </div>
-<div id="plain" class="move"><span>contents</span></div>
+<div id="plain"><span>contents</span></div>
 `;
 
-async function startAnimations(page: Page) {
-	await page.evaluate(() => {
-		document.querySelector("#card")?.classList.add("run");
-		document.querySelector("#plain")?.parentElement?.classList.add("run");
-	});
-	await expect.poll(() => cardStates(page)).toEqual(["running", "running", "running"]);
+const cardTargets = [".move", ".pseudo::before", "#card::before"];
+
+async function startAnimations(page: Page, targets: string[], duration: string) {
+	await page.addStyleTag({ content: `${targets.join(", ")} { animation: fade ${duration} linear both; }` });
+	await expect.poll(() => animationStates(page)).toEqual(targets.map(() => "running"));
 }
 
-const cardStates = (page: Page) =>
-	page.evaluate(() =>
-		document
-			.getAnimations()
-			.filter((animation) => {
-				const target = (animation.effect as KeyframeEffect).target;
-				return target?.closest("#card");
-			})
-			.map((animation) => animation.playState),
-	);
+const animationStates = (page: Page) =>
+	page.evaluate(() => document.getAnimations().map((animation) => animation.playState));
 
 test("a skipped, held animation does not block the wait", async ({ page }) => {
 	// The clock of the page is under test control here, so the wait must not depend on it.
 	await page.clock.install();
-	await page.setContent(fixture("600s"));
-	await startAnimations(page);
+	await page.setContent(fixture);
+	await startAnimations(page, cardTargets, "600s");
 	await page.evaluate(() => {
-		document.querySelector("#plain")?.remove();
 		document.querySelector<HTMLElement>("#spacer")!.style.blockSize = "5000px";
 	});
 	await waitForAnimationsToSettle(page);
-	expect(await cardStates(page)).toEqual(["running", "running", "running"]);
+	expect(await animationStates(page)).toEqual(["running", "running", "running"]);
 });
 
-test("a rendered finite animation still waits", async ({ page }) => {
-	await page.setContent(fixture("1s"));
-	await startAnimations(page);
-	await waitForAnimationsToSettle(page);
-	const states = await page.evaluate(() => document.getAnimations().map((animation) => animation.playState));
-	expect(states).toEqual(["finished", "finished", "finished", "finished"]);
-});
+for (const target of [...cardTargets, "#plain"]) {
+	test(`settle waits for a rendered finite animation on ${target}`, async ({ page }) => {
+		await page.setContent(fixture);
+		await startAnimations(page, [target], "1s");
+		await waitForAnimationsToSettle(page);
+		expect(await animationStates(page)).toEqual(["finished"]);
+	});
+}
 
 test("content that becomes skipped during the wait does not block it", async ({ page }) => {
 	await page.setViewportSize({ width: 800, height: 4000 });
-	await page.setContent(fixture("600s"));
+	await page.setContent(fixture);
 	await page.evaluate(() => {
-		document.querySelector("#plain")?.remove();
 		document.querySelector<HTMLElement>("#spacer")!.style.blockSize = "3000px";
 	});
-	await startAnimations(page);
-	// A wait reads `finished`. This shows that the helper has started to wait.
+	await startAnimations(page, [".move"], "600s");
 	await page.evaluate(() => {
-		const finished = Object.getOwnPropertyDescriptor(Animation.prototype, "finished")!;
-		Object.defineProperty(Animation.prototype, "finished", {
-			get() {
-				document.documentElement.dataset.waiting = "true";
-				return finished.get!.call(this);
-			},
-		});
+		const child = document.querySelector<HTMLElement>(".move")!;
+		const checkVisibility = child.checkVisibility.bind(child);
+		child.checkVisibility = (options) => {
+			const rendered = checkVisibility(options);
+			if (options?.contentVisibilityAuto && rendered) child.dataset.rendered = "true";
+			return rendered;
+		};
 	});
 	const wait = waitForAnimationsToSettle(page);
-	await expect(page.locator("html")).toHaveAttribute("data-waiting", "true");
+	await expect(page.locator(".move")).toHaveAttribute("data-rendered", "true");
 	await page.setViewportSize({ width: 800, height: 600 });
 	await wait;
-	expect(await cardStates(page)).toEqual(["running", "running", "running"]);
+	expect(await animationStates(page)).toEqual(["running"]);
 });
