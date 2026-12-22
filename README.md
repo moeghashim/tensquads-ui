@@ -14,7 +14,9 @@ npx tensquads-ui add dashboard        # writes src/tensquads/dashboard/, then pr
 npx tensquads-ui docs StatTile        # one component page; `docs` alone prints the index
 ```
 
-`add <template> [dir]` also writes each sibling folder that the template imports. It never replaces a changed file without `--force`, and `--dry-run` writes nothing. In the repository:
+`add <template> [dir]` also writes each sibling folder that the template imports. It never replaces a changed file without `--force`, and `--dry-run` writes nothing.
+
+For one screen from a template in Vite, follow [start.md](https://tensquads-ui-preview.moe-678.workers.dev/start.md) and the instructions printed by `add`. For multiple screens, a new layout or a new component, use this reading order:
 
 1. Read [DESIGN.md](DESIGN.md) for the visual rules and page layouts.
 2. Browse [templates](https://tensquads-ui-preview.moe-678.workers.dev/templates) for a page layout.
@@ -218,7 +220,7 @@ The npm 11 warning about unreviewed install scripts and `allowScripts` is expect
 
 ## Styles, locale, and theme
 
-In the consumer's global stylesheet, import the library styles in this order:
+For a new Vite app, follow the [style instructions in start.md](https://tensquads-ui-preview.moe-678.workers.dev/start.md) for `src/main.tsx`. In other apps, import the library styles in the global stylesheet in this order:
 
 ```css
 @import "@tensquads/ui/layer.css";
