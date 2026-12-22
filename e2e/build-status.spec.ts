@@ -220,6 +220,10 @@ for (const reduction of ["media", "attribute"] as const) {
 				observer.observe(panel, { childList: true, subtree: true });
 				button.click();
 			});
+			// The new stage's bar and segment jump to their value: no animation on either.
+			const fills = panel.querySelectorAll('[data-slot="progress-indicator"], [data-slot="build-status-segment"]');
+			const running = Array.from(fills).flatMap((fill) => fill.getAnimations({ subtree: true }));
+			if (running.length > 0) throw new Error(`Fill animations under reduced motion: ${running.length}`);
 			return ["build-status-title", "build-status-status"].map((slot) => {
 				const text = panel.querySelector(`[data-slot="${slot}"]`);
 				const frames = text

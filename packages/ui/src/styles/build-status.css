@@ -443,7 +443,9 @@
 	[data-ts-motion-reduced] .ts-build-status__segment:is([data-state="done"], [data-state="running"])::after,
 	[data-ts-motion-reduced] .ts-build-status__segment[data-state="running"][data-fresh]::after,
 	[data-ts-motion-reduced] .ts-build-status__segment[data-state="running"][data-indeterminate]::after,
-	[data-ts-motion-reduced] .ts-build-status__bar.ts-build-status__bar [data-slot="progress-indicator"].ts-progress__indicator {
+	[data-ts-motion-reduced] .ts-build-status__bar.ts-build-status__bar [data-slot="progress-indicator"].ts-progress__indicator,
+	[data-ts-motion-reduced] .ts-build-status__segment.ts-build-status__segment[data-state="running"][data-fresh]::after,
+	[data-ts-motion-reduced] .ts-build-status__bar.ts-build-status__bar[data-fresh] [data-slot="progress-indicator"].ts-progress__indicator {
 		transition: none;
 		animation: none;
 	}
@@ -475,7 +477,9 @@
 		.ts-build-status__segment:is([data-state="done"], [data-state="running"])::after,
 		.ts-build-status__segment[data-state="running"][data-fresh]::after,
 		.ts-build-status__segment[data-state="running"][data-indeterminate]::after,
-		.ts-build-status__bar.ts-build-status__bar [data-slot="progress-indicator"].ts-progress__indicator {
+		.ts-build-status__bar.ts-build-status__bar [data-slot="progress-indicator"].ts-progress__indicator,
+		.ts-build-status__segment.ts-build-status__segment[data-state="running"][data-fresh]::after,
+		.ts-build-status__bar.ts-build-status__bar[data-fresh] [data-slot="progress-indicator"].ts-progress__indicator {
 			transition: none;
 			animation: none;
 		}
