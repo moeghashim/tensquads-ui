@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { catalogGroups, reactOnlyComponents } from "../apps/preview/src/catalog";
 import pkg from "../package.json" with { type: "json" };
 import { isAnyRouteSelected, isRouteSelected } from "./helpers/e2e-filters";
-import { pinnedCommand } from "./helpers/install-command";
+import { releaseCommand } from "./helpers/install-command";
 import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
 
 const groupIds = Object.keys(catalogGroups) as (keyof typeof catalogGroups)[];
@@ -43,7 +43,7 @@ for (const failure of ["denied", "unavailable"] as const) {
 		await button.click();
 		await expect(card.getByRole("status")).toHaveText("Could not copy. Select and copy the command above.");
 		await expect(button).toHaveAccessibleName("Copy");
-		await expect(card.locator("code")).toHaveText(pinnedCommand);
+		await expect(card.locator("code")).toHaveText(releaseCommand);
 		await page.evaluate(() => {
 			Object.defineProperty(navigator, "clipboard", {
 				configurable: true,
@@ -57,7 +57,7 @@ for (const failure of ["denied", "unavailable"] as const) {
 		await button.click();
 		await expect(button).toHaveAccessibleName("Copied");
 		await expect(card.getByRole("status")).toHaveText("Copied");
-		expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(pinnedCommand);
+		expect(await page.evaluate(() => sessionStorage.getItem("copied-command"))).toBe(releaseCommand);
 		await expect(button).toHaveAccessibleName("Copy");
 		expect(errors).toEqual([]);
 	});
@@ -185,7 +185,7 @@ test("homepage aligns the install bar and stream panes and switches browse group
 	const numbers = page.locator(".stream-code__number");
 	await expect(numbers).toHaveText(["1", "2", "3", "4", "5", "6", "7"]);
 	const installCommand = page.locator(".home-install code");
-	await expect(installCommand).toHaveText(pinnedCommand);
+	await expect(installCommand).toHaveText(releaseCommand);
 	expect(await installCommand.evaluate((element) => element.getClientRects().length)).toBe(1);
 	const dataTab = page.locator(".home-browse").getByRole("tab", { name: /Data and charts/ });
 	await dataTab.click();

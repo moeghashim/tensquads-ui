@@ -12,6 +12,7 @@ import { buildMarkdown } from "../scripts/site-markdown";
 import { catalogGroups } from "./catalog-groups";
 import { TaskJumps } from "./components/task-jumps";
 import { siteCopy } from "./copy";
+import { installExample } from "./install-commands";
 import { rewriteRepoLink } from "./markdown-links";
 import { markdownPath } from "./markdown-path";
 import { commandId, taskIndex } from "./task-index";
@@ -165,7 +166,7 @@ test("index sidebars and Markdown twins expose the same registered task destinat
 });
 
 describe("documentation indexes", () => {
-	const { files } = buildMarkdown("");
+	const { files } = buildMarkdown();
 
 	test("the repo and live indexes are the same short index", () => {
 		const repo = readFileSync(`${repoRoot}llms.txt`, "utf8");
@@ -183,10 +184,10 @@ describe("documentation indexes", () => {
 		expect(urls.sort()).toEqual(twins.sort());
 	});
 
-	test("the start pages serve one text, with the build commit", () => {
-		const built = buildMarkdown("a".repeat(40)).files;
+	test("the start pages serve one text, with the release address", () => {
+		const built = buildMarkdown().files;
 		for (const path of ["/AGENTS.md", "/agents.md", "/skill.md"]) expect(built[path]).toBe(built["/start.md"]);
-		expect(built["/start.md"]).toContain(`tensquads-ui#${"a".repeat(40)}`);
+		expect(built["/start.md"]).toContain(installExample);
 		expect(Buffer.byteLength(built["/start.md"] ?? "")).toBeLessThanOrEqual(5 * 1024);
 		expect(built["/llms.txt"]?.startsWith(built["/start.md"]?.trim() ?? "-")).toBe(true);
 	});

@@ -6,12 +6,10 @@ import { defineConfig } from "vite";
 import { agentDocs } from "./scripts/agent-docs";
 import { designStatic } from "./scripts/design-static";
 import { pagesGuard } from "./scripts/pages-guard";
-import { buildCommit } from "./src/build-commit";
 
 const uiSource = fileURLToPath(new URL("../../packages/ui/src/", import.meta.url));
 
 export default defineConfig({
-	define: { __BUILD_COMMIT__: JSON.stringify(buildCommit) },
 	plugins: [
 		agentDocs(),
 		designStatic(),

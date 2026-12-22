@@ -68,7 +68,7 @@ test.describe("existing components under reduced motion", () => {
 		expect(await sun.evaluate((el) => getComputedStyle(el).transitionProperty)).toBe("opacity");
 
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/get-started");
-		const install = page.getByRole("region", { name: "Install from a pinned commit" });
+		const install = page.getByRole("region", { name: "Install the released package" });
 		const copyBtn = install.locator(".ts-motion-swap--icon");
 		await expect(copyBtn).toBeVisible();
 		expect(

@@ -10,7 +10,7 @@ import { StreamDemo } from "../components/stream-demo";
 import { siteCopy } from "../copy";
 import { formatNumber, homeCopy } from "../copy/home";
 import { credits, creditsTitles } from "../credits";
-import { installExample, revision } from "../get-started-examples";
+import { installExample } from "../get-started-examples";
 import { getPreviewState, readerSearch } from "../state";
 import "../styles/home.css";
 
@@ -45,7 +45,6 @@ function HomePage() {
 					<Link className="hx-foot__meta" to="/components" search={search}>
 						{home.pillVersion(pkg.version, totalComponents)}
 					</Link>
-					{!revision && <p className="get-started-note">{copy.getStartedPage.fallback}</p>}
 				</div>
 			</HomeStage>
 
