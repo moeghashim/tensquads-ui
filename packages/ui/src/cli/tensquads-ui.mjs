@@ -9,6 +9,8 @@ const PACKAGE_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
 const DEFAULT_TARGET = "src/tensquads";
 const IMAGE_FILE = /\.(webp|png|jpe?g|svg)$/;
 const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
+/** The screen that a person adds first. Every list of templates starts with it. */
+export const FIRST_TEMPLATE = "owner-home";
 
 const HELP = `tensquads-ui adds screens and prints component pages from @tensquads/ui. It needs no network.
 
@@ -139,7 +141,8 @@ async function readTemplates() {
 	const root = join(PACKAGE_ROOT, "templates");
 	const templates = new Map();
 	const entries = await readdir(root, { withFileTypes: true });
-	for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
+	const rank = ({ name }) => (name === FIRST_TEMPLATE ? 0 : 1);
+	for (const entry of entries.sort((left, right) => rank(left) - rank(right) || left.name.localeCompare(right.name))) {
 		if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
 		const dir = join(root, entry.name);
 		const readme = await readReadme(dir);
@@ -190,24 +193,21 @@ function dotted(path) {
 }
 
 // Where the printed lines go. A Next.js app imports global styles in its root layout.
-function entryPoint(cwd, target) {
+function entryPoint(cwd) {
 	for (const folder of ["app", "src/app"]) {
 		const base = join(cwd, folder);
 		const extensions = ["tsx", "jsx", "js"];
 		const layout = extensions.find((ext) => existsSync(join(base, `layout.${ext}`)));
 		if (layout) {
 			const page = extensions.find((ext) => existsSync(join(base, `page.${ext}`))) ?? layout;
-			return { base, styles: `${folder}/layout.${layout}`, page: `${folder}/page.${page}` };
+			return { base, styles: `${folder}/layout.${layout}`, page: `${folder}/page.${page}`, next: true };
 		}
 	}
-	const base = target === cwd ? cwd : dirname(target);
-	const folder = toPosix(relative(cwd, base));
-	const file = folder ? `a file in ${folder}/` : "a file in the project folder";
-	return { base, styles: `${file} (for example ${posix.join(folder, "main.tsx")})`, page: file };
+	return { base: join(cwd, "src"), styles: "src/main.tsx", page: "src/App.tsx" };
 }
 
 async function nextSteps({ template, closure, cwd, target, targetArg }) {
-	const entry = entryPoint(cwd, target);
+	const entry = entryPoint(cwd);
 	// `path` is relative to the templates folder, as in "dashboard/Dashboard".
 	const specifier = (path) => dotted(toPosix(relative(entry.base, join(target, path))));
 	const fromTemplate = (path) => posix.join(template.name, path);
@@ -226,6 +226,12 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	].map((path) => `import "${path}";`);
 
 	const lines = ["", `1. Styles. Add these lines to ${entry.styles}, in this order:`, "", ...imports];
+	lines.push(
+		"",
+		entry.next
+			? "In a new app, remove starter rules that override the library styles. Keep your own styles."
+			: `In a new Vite app, put these lines in ${entry.styles} in place of the index.css import. Keep your own styles.`,
+	);
 	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
 	const pages = fences(copyIt, "tsx");
 	for (const [index, { code, lead }] of pages.entries()) {
@@ -252,9 +258,16 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 		const packages = [...extra].sort().map((name) => `${name}@${manifest.dependencies[name]}`);
 		lines.push("", `Also install: npm install ${packages.join(" ")}`);
 	}
+	const ownerHome = template.name === "owner-home";
+	if (ownerHome || template.name === "app-shell") {
+		lines.push("", "The template brings its own page padding. Add none.");
+	}
 	lines.push(
 		"",
-		'Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".',
+		ownerHome
+			? 'Arabic: change locale="en" to locale="ar". The template sets lang and dir on <html> itself.'
+			: 'Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".',
+		"One screen needs no template page and no Get started.",
 		"Component pages: npx tensquads-ui docs <Component>",
 	);
 	return lines;

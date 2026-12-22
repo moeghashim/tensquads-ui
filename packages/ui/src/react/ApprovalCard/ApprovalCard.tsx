@@ -9,6 +9,7 @@ import { Badge, type BadgeTone } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { Card } from "../Card/Card.js";
 import { AutoHeight } from "../internal/AutoHeight.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
 export type ApprovalCardRisk = "low" | "medium" | "high";
@@ -296,7 +297,12 @@ export function ApprovalCard({
 					<div className="ts-approval-card__meta">
 						{agent.success && (
 							<span className="ts-approval-card__agent">
-								<Squadmate agent={agent.data} state={locked ? "done" : "waiting"} size={20} locale={locale} />
+								<Squadmate
+									agent={agent.data}
+									state={selected === "approve" ? "done" : locked ? "idle" : "waiting"}
+									size={20}
+									locale={locale}
+								/>
 								{squadmateCharacterName(agent.data, locale)}
 							</span>
 						)}
@@ -307,20 +313,22 @@ export function ApprovalCard({
 						)}
 					</div>
 				) : null}
-				<p className="ts-approval-card__content">{request.content}</p>
+				<p className="ts-approval-card__content">{isolateCurrency(request.content)}</p>
 				{(request.amount !== null || ruleLabel !== undefined || request.limit !== null) && (
 					<p className="ts-approval-card__limit">
 						{request.amount !== null && (
 							<span>
 								<span>{labels.amount} </span>
-								<strong className="ts-approval-card__amount">{formatMillionths(request.amount, locale)}</strong>
+								<strong className="ts-approval-card__amount">
+									{isolateCurrency(formatMillionths(request.amount, locale))}
+								</strong>
 							</span>
 						)}
 						{(ruleLabel !== undefined || request.limit !== null) && (
 							<span>
 								{request.limit === null
 									? ruleLabel
-									: `${ruleLabel ?? labels.limit} ${formatMillionths(request.limit, locale)}`}
+									: isolateCurrency(`${ruleLabel ?? labels.limit} ${formatMillionths(request.limit, locale)}`)}
 							</span>
 						)}
 					</p>

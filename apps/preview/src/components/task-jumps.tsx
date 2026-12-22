@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { catalogGroups } from "../catalog-groups";
+import { componentGroup } from "../catalog-groups";
 import type { Locale } from "../state";
 import { commandId, taskJumps, taskParams } from "../task-index";
 import { templates } from "../template-catalog";
@@ -23,10 +23,7 @@ export function TaskJumps({
 			<strong>{title}</strong>
 			<ul className="sl-sidebar__flat-list">
 				{entries.map(({ task, label }) => {
-					const group =
-						task.kind === "component"
-							? Object.entries(catalogGroups).find(([, names]) => names.some((name) => name === task.name))?.[0]
-							: templates[task.name].group;
+					const group = task.kind === "component" ? componentGroup(task.name) : templates[task.name].group;
 					const destination = { to: task.route as never, search: { ...search, ...taskParams(task) } as never };
 					return (
 						<li key={commandId(task)}>

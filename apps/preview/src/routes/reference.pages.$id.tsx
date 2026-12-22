@@ -11,7 +11,7 @@ import {
 import { ReferenceViewer } from "../components/reference-viewer";
 import { siteCopy } from "../copy";
 import { pageDesigns } from "../reference";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/reference/pages/$id")({
 	loader: ({ params }) => {
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/reference/pages/$id")({
 
 function PageDesign() {
 	const design = Route.useLoaderData();
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale];
 	const title = copy.reference.pageTitles[design.id];

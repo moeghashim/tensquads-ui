@@ -101,14 +101,9 @@ test("finishing the last step completes the run and Reset returns to working", a
 	await expect(guide.getByRole("article")).toHaveAttribute("data-state", "working");
 	await expect(status).toHaveText("2 of 3 steps complete.");
 });
-test("stage source, stream and phone prompt describe the selected guide", async ({ page }) => {
+test("stage source and stream describe the selected guide", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await openExample(page, "Button", "submit-once", "Submit once");
-	await page.evaluate(() =>
-		Object.defineProperty(navigator, "clipboard", {
-			value: { writeText: async (text: string) => sessionStorage.setItem("copy", text) },
-		}),
-	);
 	const stage = page.locator(".stage-box");
 	const view = stage.getByRole("button", { name: "View", exact: true });
 	await view.click();
@@ -119,13 +114,44 @@ test("stage source, stream and phone prompt describe the selected guide", async 
 	await expect(stage.locator("code")).toContainText("function SubmitOnce");
 	await stage.getByRole("radio", { name: "OpenUI" }).click();
 	await expect(stage.locator("code")).toContainText('Button("Submit"');
-	const more = page.getByRole("button", { name: "More", exact: true });
-	await more.click();
-	await page.getByRole("button", { name: "Copy prompt" }).click();
-	await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copy"))).toContain("Button.md#submit-once");
-	await page.keyboard.press("Escape");
-	await expect(more).toBeFocused();
 });
+
+for (const [name, id, title] of [
+	["Button", "submit-once", "Submit once"],
+	["RecordTable", "edit-price", "Edit a price"],
+	["AgentRun", "finish-step", "Finish a step"],
+] as const) {
+	test(`${name} copies the same short guided prompt from the rail and More`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await openExample(page, name, id, title);
+		await page.evaluate(() =>
+			Object.defineProperty(navigator, "clipboard", {
+				value: { writeText: async (text: string) => sessionStorage.setItem("copy", text) },
+			}),
+		);
+		const readCopy = () => page.evaluate(() => sessionStorage.getItem("copy") ?? "");
+		await page.getByRole("button", { name: "Copy prompt" }).click();
+		await expect
+			.poll(readCopy)
+			.toContain(`https://tensquads-ui-preview.moe-678.workers.dev/components/${name}.md#${id}`);
+		const prompt = await readCopy();
+		expect(prompt).toContain(title);
+		expect(prompt.length).toBeLessThan(1000);
+
+		await page.setViewportSize({ width: 390, height: 844 });
+		const row = page.locator(".doc-actions");
+		await expect(row.getByRole("button", { name: "Copy code" })).toBeVisible();
+		await expect(row.getByRole("button", { name: "Copy page" })).toBeVisible();
+		await expect(page.getByRole("button", { name: "Copy prompt" })).toHaveCount(0);
+		await page.evaluate(() => sessionStorage.removeItem("copy"));
+		const more = row.getByRole("button", { name: "More", exact: true });
+		await more.click();
+		await page.getByRole("button", { name: "Copy prompt" }).click();
+		await expect.poll(readCopy).toBe(prompt);
+		await page.keyboard.press("Escape");
+		await expect(more).toBeFocused();
+	});
+}
 test("task jumps and rail content fit behind site search", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components");

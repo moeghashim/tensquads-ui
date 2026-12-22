@@ -51,6 +51,11 @@ function extractMarkdownHeadings(markdown: string): Array<{ level: number; text:
 describe("template Markdown twins", () => {
 	const { files } = buildMarkdown();
 
+	test.each(["en", "ar"] as const)("owner-home Markdown fits the 16 KB budget (%s)", (locale) => {
+		const twin = files[markdownPath("/templates/owner-home", locale)];
+		expect(Buffer.byteLength(twin ?? "")).toBeLessThanOrEqual(16_000);
+	});
+
 	for (const locale of ["en", "ar"] as const) {
 		for (const name of templateNames) {
 			test(`/templates/${name}.md (${locale}) preserves page headings, template files and README sections`, () => {
@@ -182,6 +187,7 @@ describe("documentation indexes", () => {
 		const built = buildMarkdown("a".repeat(40)).files;
 		for (const path of ["/AGENTS.md", "/agents.md", "/skill.md"]) expect(built[path]).toBe(built["/start.md"]);
 		expect(built["/start.md"]).toContain(`tensquads-ui#${"a".repeat(40)}`);
+		expect(Buffer.byteLength(built["/start.md"] ?? "")).toBeLessThanOrEqual(5 * 1024);
 		expect(built["/llms.txt"]?.startsWith(built["/start.md"]?.trim() ?? "-")).toBe(true);
 	});
 

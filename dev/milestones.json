@@ -410,7 +410,7 @@
     },
     {
       "id": "v0.24-status-motion",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-stage-handoff",
@@ -420,7 +420,7 @@
     },
     {
       "id": "v0.25-one-continuous-flow",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-status-panel",
@@ -439,7 +439,14 @@
         "004-agent-handoff",
         "005-gallery-delight",
         "006-accept",
-        "007-nested-direction"
+        "007-nested-direction",
+        "008-component-cards",
+        "009-first-screen-gaps",
+        "010-owner-home-template",
+        "011-small-polish",
+        "012-settled-pages",
+        "013-last-gaps",
+        "014-always-loads"
       ]
     },
     {

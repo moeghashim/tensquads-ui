@@ -63,13 +63,14 @@ for (const failure of ["denied", "unavailable"] as const) {
 	});
 }
 
-test("home renders hero, wall, stats, browse tabs, and stream demo", async ({ page }) => {
+test("home renders the screen, wall, stats, browse tabs, and stream demo", async ({ page }) => {
 	test.skip(!isRouteSelected("/"), "Route / not in E2E_ROUTES");
 	await openPreview(page, enLight);
 	await expect(page.getByRole("main")).toBeVisible();
 	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 	await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
-	await expect(page.locator(".home-pill")).toContainText(`v${pkg.version}`);
+	await expect(page.locator(".hx-foot__meta")).toContainText(`v${pkg.version}`);
+	await expect(page.locator(".hx-screen")).toBeVisible();
 	const wall = page.locator(".wall-wrap");
 	await expect(wall).toBeVisible();
 	await expect(wall.locator("[data-animated]")).toHaveCount(1);
@@ -116,7 +117,7 @@ test("stream demo replays localized OpenUI fixtures", async ({ page }) => {
 	await expect(page.getByRole("switch", { name: "Email me when done" })).toBeVisible();
 	await expect(page.getByRole("radio", { name: "Weekly" })).toBeVisible();
 	await expect(page.locator(".stream-screen__agent [data-slot='badge']")).toHaveText("Checking");
-	await page.getByRole("radio", { name: "العربية" }).click();
+	await page.locator(".stream-demo__controls").getByRole("radio", { name: "العربية" }).click();
 	await expect(page.getByRole("button", { name: "اعتماد الخطة" })).toBeVisible({ timeout: 5000 });
 	await expect(page.locator(".stream-screen")).toHaveAttribute("dir", "rtl");
 });

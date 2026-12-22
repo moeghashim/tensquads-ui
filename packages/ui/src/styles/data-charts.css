@@ -69,9 +69,7 @@
 	.ts-bar-chart__column:is(:hover, :focus-visible) .ts-bar-chart__segment--subtle { background: var(--ts-chart-comparison-edge); }
 	.ts-bar-chart__ticks { min-inline-size: 0; display: grid; grid-template-columns: repeat(var(--ts-bar-chart-count, 1), minmax(0, 1fr)); gap: var(--ts-space-1); box-sizing: border-box; padding-inline: var(--ts-space-1); }
 	.ts-bar-chart__tick { display: grid; justify-items: center; min-inline-size: 0; color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
-	.ts-bar-chart__tick > span { inline-size: max-content; }
-	.ts-bar-chart__tick:first-child { justify-items: start; }
-	.ts-bar-chart__tick:last-child { justify-items: end; }
+	.ts-bar-chart__tick > span { inline-size: max-content; justify-self: center; }
 	.ts-bar-chart__month { grid-column: 2; grid-row: 2; text-align: center; color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); }
 	.ts-bar-chart__measure { position: absolute; visibility: hidden; inset-block-start: 0; inset-inline-start: 0; block-size: 0; overflow: hidden; white-space: nowrap; font-size: var(--ts-text-xs-font-size); font-variant-numeric: tabular-nums; }
 	.ts-bar-chart__measure span { display: inline-block; }

@@ -1,5 +1,7 @@
+import { env } from "cloudflare:workers";
 import files, { htmlPaths as pages } from "virtual:agent-docs";
 import start, { createServerEntry } from "@tanstack/react-start/server-entry";
+import { prerenderedPage, untrackedRedirect } from "./prerendered";
 
 const types: Record<string, string> = {
 	".md": "text/markdown; charset=utf-8",
@@ -7,6 +9,25 @@ const types: Record<string, string> = {
 	".json": "application/json; charset=utf-8",
 	".xml": "application/xml; charset=utf-8",
 };
+
+// The Workers runtime gives this class. React puts its styles above each tag of the route, so the server adds this one.
+declare const HTMLRewriter: new () => {
+	on(
+		selector: string,
+		handlers: { element(element: { prepend(content: string, options: { html: boolean }): void }): void },
+	): { transform(response: Response): Response };
+};
+
+const startLink =
+	'<link rel="help" type="text/markdown" href="/start.md" title="Start here: instructions for coding agents">';
+
+/** An agent that reads only the HTML finds the start page before any style or script. */
+function leadToStart(response: Response) {
+	if (!response.headers.get("Content-Type")?.startsWith("text/html")) return response;
+	return new HTMLRewriter()
+		.on("head", { element: (head) => head.prepend(startLink, { html: true }) })
+		.transform(response);
+}
 
 const words = (path: string) =>
 	path
@@ -105,6 +126,13 @@ export default createServerEntry({
 			const body = files[arabic ? `${twin}?locale=ar` : twin] ?? files[twin];
 			if (body !== undefined) return textResponse(request, body, "text/markdown; charset=utf-8", { Vary: "Accept" });
 		}
+		// The deploy renders each page one time: the free plan gives a request too little CPU time to render.
+		// The second test is the one that TanStack Start makes before it answers 406.
+		const wantsHtml = format === "html" || /(^|,)\s*(\*\/\*|text\/html)/.test(request.headers.get("Accept") || "*/*");
+		if (reading && format !== "markdown" && wantsHtml) {
+			const answer = untrackedRedirect(request, pages) ?? (await prerenderedPage(request, pages, env.ASSETS));
+			if (answer) return answer;
+		}
 		let htmlRequest = request;
 		if (format === "html") {
 			const headers = new Headers(request.headers);
@@ -114,6 +142,8 @@ export default createServerEntry({
 		const response = await start.fetch(htmlRequest, ...args);
 		const headers = new Headers(response.headers);
 		headers.append("Vary", "Accept");
-		return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+		return leadToStart(
+			new Response(response.body, { status: response.status, statusText: response.statusText, headers }),
+		);
 	},
 });

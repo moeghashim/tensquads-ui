@@ -1,6 +1,6 @@
 ---
 name: tensquads-ui
-description: Build frontend interfaces and OpenUI streams with @tensquads/ui that look like tensquads. Read DESIGN.md first for layouts and visual rules. Covers install, styles, locale and direction, choosing and composing library components, Squadmate, and the OpenUI client and server APIs. Use with the installed ui-sdk skill for UI behavior and components.
+description: Build frontend interfaces and OpenUI streams with @tensquads/ui that look like tensquads. For more than one screen, a new layout or a new component, read DESIGN.md first. Covers install, styles, locale and direction, choosing and composing library components, Squadmate, and the OpenUI client and server APIs. Use with the installed ui-sdk skill for UI behavior and components.
 ---
 
 <!-- start:start -->
@@ -19,59 +19,58 @@ npm install github:moeghashim/tensquads-ui#<commit-sha>
 
 ## Styles
 
-In the global stylesheet, in order:
+In a new Vite app, put these lines in `src/main.tsx` in place of `import "./index.css";`:
 
-```css
-@import "@tensquads/ui/layer.css";
-@import "@tensquads/ui/fonts.css";
-@import "@tensquads/ui/tokens.css";
-@import "@tensquads/ui/styles.css";
-@import "@tensquads/ui/base.css";
+```ts
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
 ```
 
-Set `lang` and `dir` on `<html>`. Without `data-theme`, the page follows the system theme.
+Other apps: `@import` them, in order, in the global stylesheet.
 
-## A small screen: `src/Today.tsx`
+A page sets `lang` and `dir` on `<html>`. Without `data-theme`, the system theme applies. For the OpenUI Inspect button add `[data-openui-devtools-root] { display: block; }`.
+
+## The owner's screen
+
+```sh
+npx tensquads-ui add owner-home
+```
+
+This is enough for an owner's dashboard: a header with Ask Petra, language and theme buttons, four stat tiles, an approval, a 7-day sales chart and a task queue, in English and Arabic. Its README shows how to pass your data, so skip the component pages. It brings its own page padding and sets `lang` and `dir` from its `locale` prop: pass only that.
+
+`npx tensquads-ui list` says what each other template contains.
+
+## By hand: `src/Today.tsx`
 
 ```tsx
 import { ApprovalCard, Card, PageHeader, StatTile } from "@tensquads/ui/react";
 import type { ReactNode } from "react";
 
 const copy = {
-  en: { title: "Today", orders: "Orders", revenue: "Revenue", unit: "SAR", foot: "vs last week",
-    waiting: "Waiting for you", action: "Refund order 1042", reason: "The parcel arrived damaged." },
-  ar: { title: "اليوم", orders: "الطلبات", revenue: "الإيرادات", unit: "ر.س", foot: "عن الأسبوع الماضي",
-    waiting: "بانتظارك", action: "استرداد الطلب ١٠٤٢", reason: "وصل الطرد تالفًا." },
+  en: { title: "Today", orders: "Orders", waiting: "Waiting for you",
+    action: "Refund order 1042", reason: "The parcel arrived damaged." },
+  ar: { title: "اليوم", orders: "الطلبات", waiting: "بانتظارك",
+    action: "استرداد الطلب ١٠٤٢", reason: "وصل الطرد تالفًا." },
 };
 
 export function Today({ locale = "en", actions }: { locale?: "en" | "ar"; actions?: ReactNode }) {
   const t = copy[locale];
-  const tag = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
-  const number = new Intl.NumberFormat(tag);
-  const change = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" });
+  const number = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US");
   return (
     <main style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--ts-space-4)",
       maxInlineSize: "60rem", marginInline: "auto", padding: "var(--ts-space-6) var(--ts-space-4)" }}>
       <PageHeader title={t.title} actions={actions} />
       <div className="ts-stat-grid">
-        <StatTile label={t.orders} value={number.format(42)} foot={t.foot}
-          delta={{ text: change.format(0.08), tone: "positive" }} />
-        <StatTile label={t.revenue} value={number.format(1240)} unit={t.unit} />
+        <StatTile label={t.orders} value={number.format(42)} />
       </div>
       <Card title={t.waiting}>
         <ApprovalCard
           locale={locale}
-          request={{
-            approvalId: "a1",
-            action: t.action,
-            content: t.reason,
-            contentHash: "h1",
-            rule: null,
-            limit: null,
-            amount: 12_000_000,
-            bot: "orders",
-            taskId: "task-1042",
-          }}
+          request={{ approvalId: "a1", action: t.action, content: t.reason, contentHash: "h1",
+            rule: null, limit: null, amount: 12_000_000, bot: "orders", taskId: "1042" }}
           onDecision={() => {}}
         />
       </Card>
@@ -80,21 +79,22 @@ export function Today({ locale = "en", actions }: { locale?: "en" | "ar"; action
 }
 ```
 
-Start each page like this: one `main` with these styles and one `PageHeader`. `amount` is in millionths of a US dollar. Pass `locale` to each component that takes it.
+Give each hand-made page one `main` with these styles and one `PageHeader`. Only a multi-page app needs the app shell: `npx tensquads-ui add app-shell`. `amount` is in millionths of a US dollar. Pass `locale` to each component that takes it.
 
 ## Choose a component
 
 | Need | Use |
 | --- | --- |
-| Full page | `npx tensquads-ui add <template>` |
 | Page title, headline numbers | `PageHeader`, `StatTile` |
 | Records | `DataTable`; `RecordTable` to edit |
 | Trend, breakdown | `BarChart`; `Bars`, `Distribution` |
 | A decision for the owner | `ApprovalCard` |
-| Squad at work | `AgentRun`, `ActivityFeed`, `BuildStatus` |
+| Tasks with progress | `TaskQueue` |
+| Live squad runs | `LiveRuns` |
+| Steps of one run, stages | `AgentRun`, `ActivityFeed`, `BuildStatus` |
 | Chat | `Chat`, `ChatReply` |
 | Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
-| App navigation | `Sidebar` |
+| Navigation in the app shell | `Sidebar` |
 
 ## Commands
 
@@ -104,7 +104,7 @@ npx tensquads-ui add dashboard src/tensquads
 npx tensquads-ui docs ApprovalCard
 ```
 
-`add` writes a working screen and prints how to use it. `docs` prints one component page.
+`add` writes a screen with a README and prints how to use it. `docs` prints one component page.
 
 ## Five rules
 
@@ -112,21 +112,21 @@ npx tensquads-ui docs ApprovalCard
 2. Use logical CSS properties (`margin-inline-start`, not `margin-left`).
 3. One solid button for each card, dialog or page header. Blue is only for links and focus.
 4. Give every control a visible label or an accessible name.
-5. Check English and Arabic, light and dark, at 1440 and 390 px. No horizontal scroll.
+5. Check English and Arabic, light and dark, at 1440 and 390 px. No horizontal scroll. A chart draws when in view: scroll to it before a full-page screenshot.
 
 ## More
 
 - Component pages: https://tensquads-ui-preview.moe-678.workers.dev/components/<Name>.md, list: https://tensquads-ui-preview.moe-678.workers.dev/llms.txt, data: https://tensquads-ui-preview.moe-678.workers.dev/components.json
-- Design guide: https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide.md
-- Setup, Next.js, Vite, OpenUI: https://tensquads-ui-preview.moe-678.workers.dev/get-started.md
+- Setup, Next.js, OpenUI: https://tensquads-ui-preview.moe-678.workers.dev/get-started.md
 - Templates: https://tensquads-ui-preview.moe-678.workers.dev/templates.md
-- All text in one file: https://tensquads-ui-preview.moe-678.workers.dev/llms-full.txt
+
+Long, skip for one screen: the design guide, https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide.md, all text, https://tensquads-ui-preview.moe-678.workers.dev/llms-full.txt.
 
 <!-- start:end -->
 
 ## Before you build
 
-- Read [DESIGN.md](https://github.com/moeghashim/tensquads-ui/blob/main/DESIGN.md) (also `/foundations/guide.md` on the site). The components alone do not make a tensquads screen. Pick the closest page layout, build it, then compare it with its reference screen. Cards are `--ts-surface` on the `--ts-canvas` ground with a subtle line and a small shadow (PLAN.md D51).
+- For one screen, the start rules above and the closest template are enough. For more than one screen, a new layout or a new component, first read [DESIGN.md](https://github.com/moeghashim/tensquads-ui/blob/main/DESIGN.md) (also `/foundations/guide.md` on the site). The components alone do not make a tensquads screen. Pick the closest page layout, build it, then compare it with its reference screen. Cards are `--ts-surface` on the `--ts-canvas` ground with a subtle line and a small shadow (PLAN.md D51).
 - Read the installed [`ui-sdk` skill](../ui-sdk/SKILL.md) for behaviors, composition and accessibility. This skill does not replace it.
 - Read the page of each component before you use it: `npx tensquads-ui docs <Name>`. For a version that you did not install, read the page in that commit.
 

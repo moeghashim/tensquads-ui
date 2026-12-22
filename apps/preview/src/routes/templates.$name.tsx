@@ -21,19 +21,23 @@ import { Dashboard } from "../../../../templates/dashboard/Dashboard";
 import { List, type ListProps } from "../../../../templates/list/List";
 import { ListDetail, type ListDetailProps, type Order } from "../../../../templates/list-detail/ListDetail";
 import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo";
+import { OwnerHome } from "../../../../templates/owner-home/OwnerHome";
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
+import { agentPrompt } from "../agent-prompt";
+import { TemplateAddCommand } from "../components/agent-handoff";
 import { MarkdownProse } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsAskAgentCard, DocsOnThisPage, DocsTocDisclosure } from "../components/docs-rail";
 import { DocsSidebar, type DocsSidebarGroup } from "../components/docs-sidebar";
 import { computeStageScale } from "../components/stage-scale";
 import { StageHeading, TemplateStages, TemplateTools, templateStages } from "../components/template-stages";
+import { useReaderSearch } from "../components/use-reader-search";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath, slugifyHeading } from "../markdown-path";
-import { getPreviewState, type Locale } from "../state";
+import { type Direction, getPreviewState, type Locale } from "../state";
 import {
 	formatComponentCount,
 	formatTemplateNumber,
@@ -61,6 +65,7 @@ import "../../../../templates/list/list.css";
 import "../../../../templates/list-detail/list-detail.css";
 import "../../../../templates/onboarding/menu/menu-kiosk.css";
 import "../../../../templates/onboarding/onboarding.css";
+import "../../../../templates/owner-home/owner-home.css";
 import "../../../../templates/products/products.css";
 import "../../../../templates/settings/settings.css";
 import "../../../../templates/team-board/team-board.css";
@@ -148,6 +153,34 @@ function SettingsPreview({ locale }: { locale: Locale }) {
 					{ id: `local-${rules.length}`, name, enabled, detail: approval === "ask" ? copy.ask : copy.under },
 				]);
 				setSaved(true);
+			}}
+		/>
+	);
+}
+
+// The preview keeps the theme on the page only, so it does not write the site's stored theme.
+function OwnerHomePreview({
+	locale,
+	theme,
+	dir,
+}: {
+	locale: Locale;
+	theme: "light" | "dark";
+	dir: Direction | undefined;
+}) {
+	const [language, setLanguage] = useState(locale);
+	useEffect(() => {
+		if (dir) document.documentElement.dir = dir;
+	});
+	const [chosen, setChosen] = useState<"light" | "dark">();
+	return (
+		<OwnerHome
+			locale={language}
+			onLocaleChange={setLanguage}
+			theme={chosen ?? theme}
+			onThemeChange={(next) => {
+				document.documentElement.dataset.theme = next;
+				setChosen(next);
 			}}
 		/>
 	);
@@ -392,12 +425,13 @@ function TemplateCodeCard({
 
 function TemplatePage() {
 	const { name, markdown } = Route.useLoaderData();
-	const { stage: requestedStage, ...search } = Route.useSearch() as Record<string, unknown>;
+	const currentSearch = Route.useSearch() as Record<string, unknown>;
+	const search = useReaderSearch(currentSearch);
 	const router = useRouter();
-	const { locale, theme } = getPreviewState(search);
+	const { locale, theme } = getPreviewState(currentSearch);
 	const copy = templateCopy[locale];
 	const stages = templateStages(name, locale);
-	const linked = stages.find((stage) => stage.id === requestedStage);
+	const linked = stages.find((stage) => stage.id === currentSearch.stage);
 	const current = linked ?? stages[0];
 	const ar = locale === "ar";
 	const more = ar ? "المزيد" : "More";
@@ -483,7 +517,7 @@ function TemplatePage() {
 	}, [stageLocation]);
 
 	const previewLocale = stageLocale ?? locale;
-	const explicitDir = search.dir === "rtl" || search.dir === "ltr" ? search.dir : undefined;
+	const explicitDir = currentSearch.dir === "rtl" || currentSearch.dir === "ltr" ? currentSearch.dir : undefined;
 	const previewDir = stageLocale === null ? explicitDir : undefined;
 	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
 	useEffect(() => {
@@ -499,7 +533,7 @@ function TemplatePage() {
 		router.buildLocation({
 			to: "/templates/$name",
 			params: { name: target },
-			search: { ...search, frame: undefined },
+			search,
 		}).href;
 	const links = {
 		overview: href(name === "app-shell" ? "app-shell" : "dashboard"),
@@ -512,15 +546,13 @@ function TemplatePage() {
 		name === "list-detail" ||
 		name === "products" ||
 		name === "team-board" ||
-		name === "onboarding"
+		name === "onboarding" ||
+		name === "owner-home"
 			? null
 			: pages[name];
 	const clipboard = siteCopy[locale].getStartedPage;
 
-	const agentPrompt =
-		locale === "ar"
-			? `انسخ قالب ${localized.title} من ${file} و${styleFile} في مستودع tensquads-ui، واستبدل البيانات التجريبية ببيانات تطبيقي مع الحفاظ على رموز --ts-* ودعم RTL.`
-			: `Copy the ${localized.title} template from ${file} and ${styleFile} in tensquads-ui, replace the sample data with my app's live data, and keep all --ts-* tokens and RTL support.`;
+	const promptText = agentPrompt({ kind: "template", name, title: localized.title }, locale);
 
 	const sidebarGroups: DocsSidebarGroup[] = templateGroupOrder.map((groupId) => {
 		const items = templatesByGroup(groupId);
@@ -534,7 +566,7 @@ function TemplatePage() {
 				label: templates[item][locale].title,
 				to: "/templates/$name",
 				params: { name: item },
-				search,
+				search: item === name ? currentSearch : search,
 				active: item === name,
 			})),
 		};
@@ -566,7 +598,7 @@ function TemplatePage() {
 			void router.navigate({
 				to: "/templates/$name",
 				params: { name },
-				search: { ...search, stage } as never,
+				search: { ...currentSearch, stage } as never,
 				resetScroll: false,
 			});
 		}
@@ -627,12 +659,15 @@ function TemplatePage() {
 	];
 
 	useIsomorphicLayoutEffect(() => {
-		if (search.frame === true) window.frameElement?.dispatchEvent(new Event("template-ready"));
-	}, [search.frame]);
+		if (currentSearch.frame === true) window.frameElement?.dispatchEvent(new Event("template-ready"));
+	}, [currentSearch.frame]);
 
-	if (search.frame === true) {
+	if (currentSearch.frame === true) {
 		if (name === "list-detail") {
 			return <ListDetailPreview locale={locale} links={{ ...links, orders: href(name) }} />;
+		}
+		if (name === "owner-home") {
+			return <OwnerHomePreview key={locale} locale={locale} theme={previewThemeValue} dir={explicitDir} />;
 		}
 		if (name === "products") {
 			return <Products locale={locale} links={{ ...links, products: href(name) }} />;
@@ -806,8 +841,8 @@ function TemplatePage() {
 					<DocsOnThisPage title={copy.onPage} items={tocItems} />
 					<DocsAskAgentCard
 						title={copy.askTitle}
-						lead={copy.askLead(entry.file)}
-						prompt={agentPrompt}
+						lead={copy.askLead(localized.title)}
+						prompt={promptText}
 						labels={{ copy: copy.copyPrompt, copied: clipboard.copied, failed: copy.copyFailed }}
 					/>
 				</>
@@ -833,6 +868,15 @@ function TemplatePage() {
 					</div>
 					<p className="doc-head__lead">{localized.description}</p>
 					{!current && actions}
+					<div className="doc-actions rail-prompt">
+						<CopyButton
+							value={promptText}
+							variant="soft"
+							size="sm"
+							pill
+							labels={{ copy: copy.copyPrompt, copied: clipboard.copied, failed: copy.copyFailed }}
+						/>
+					</div>
 				</section>
 
 				<DocsTocDisclosure title={copy.onPage} items={tocItems} />
@@ -884,7 +928,7 @@ function TemplatePage() {
 						<TemplateStages
 							name={name}
 							locale={locale}
-							search={search}
+							search={currentSearch}
 							stages={stages}
 							current={current}
 							linked={!!linked}
@@ -988,6 +1032,7 @@ function TemplatePage() {
 				<div className="sl-prose">
 					<h2 id="code-heading">{copy.codeTitle}</h2>
 				</div>
+				<TemplateAddCommand name={name} locale={locale} />
 				<TemplateCodeCard
 					files={codeFiles}
 					activeFile={selection.file}

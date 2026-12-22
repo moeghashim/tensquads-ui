@@ -44,7 +44,7 @@ export function RefundApproval() {
 | `ruleLabels` | `Record<string, string>` | No | `{}` | Maps rule IDs to labels. An unmapped rule ID stays hidden. |
 | `labels` | `Partial<ApprovalCardLabels>` | No | — | Overrides default copy. |
 | `disabled` | `boolean` | No | `false` | Disables all decision buttons. |
-| `squadmates` | `Readonly<Record<string, AgentSlug>>` | No | — | Maps bot IDs to squadmates, with the [OwnerMessageView mapping rules](../OwnerMessage/OwnerMessage.md). |
+| `squadmates` | `Readonly<Record<string, AgentSlug>>` | No | — | Maps bot IDs to squadmates using the [OwnerMessageView mapping rules](../OwnerMessage/OwnerMessage.md). The squadmate waits while the request is open, shows a green check only after approval, and returns to idle after rejection or expiry. |
 | `decision` | `"approve" \| "reject"` | No | — | Restores a locked decided state from saved host state. |
 | `decisionScope` | `"once" \| "always"` | No | `"once"` | Restores the scope label when `decision` is `approve` in the upgraded layout. |
 | `risk` | `"low" \| "medium" \| "high"` | No | — | Risk badge in the header. `high` adds a danger line and hides Always allow. |

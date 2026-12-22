@@ -17,6 +17,7 @@ import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { Badge, type BadgeTone } from "../Badge/Badge.js";
 import { Button } from "../Button/Button.js";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "../Dialog/Dialog.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { useAutoHeight } from "../internal/motion/useAutoHeight.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
@@ -618,7 +619,9 @@ function DetailBody({ step, unit, locale, now, inSheet, disabled, onClose, onAct
 					<div className="ts-wf-detail__titles">
 						<strong className="ts-wf-detail__title">{step.title}</strong>
 						<span className="ts-wf-detail__meta">
-							{mateName} · {copy.startAt(startText)} · {copy.duration(durationText)}
+							{[mateName, copy.startAt(startText), copy.duration(durationText)].join(
+								locale === "ar" ? "، " : " · ",
+							)}
 						</span>
 					</div>
 				</div>
@@ -978,7 +981,11 @@ export function RunWaterfall({
 					<div className="ts-wf-row__copy">
 						<span className="ts-wf-row__title">{step.title}</span>
 						<span className="ts-wf-row__sub">
-							{isChild ? (step.kind ?? mateName) : step.kind ? `${mateName} · ${step.kind}` : mateName}
+							{isChild
+								? (step.kind ?? mateName)
+								: step.kind
+									? `${mateName}${locale === "ar" ? "، " : " · "}${step.kind}`
+									: mateName}
 						</span>
 					</div>
 
@@ -1108,7 +1115,7 @@ export function RunWaterfall({
 						{derivedStats.map((stat) => (
 							<div key={stat.label} className="ts-wf-stat" data-slot="run-waterfall-stat">
 								<span className="ts-wf-stat__label">{stat.label}</span>
-								<strong className="ts-wf-stat__value">{stat.value}</strong>
+								<strong className="ts-wf-stat__value">{isolateCurrency(stat.value)}</strong>
 							</div>
 						))}
 					</div>

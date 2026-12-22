@@ -12,6 +12,7 @@ import { createParts } from "@ui-sdk/react/primitive";
 import { type CSSProperties, type HTMLAttributes, type ReactNode, useMemo, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Badge } from "../Badge/Badge.js";
+import { isolateCurrency } from "../internal/currency.js";
 
 export interface CompetitorMapPosition {
 	x: number;
@@ -205,11 +206,17 @@ function formatNumber(value: number, locale: Locale): string {
 	return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(value);
 }
 
-function resolveAreaLabel(areaLabel: string | undefined, radius: number | string | null | undefined): string | null {
+function resolveAreaLabel(
+	areaLabel: string | undefined,
+	radius: number | string | null | undefined,
+	locale: Locale,
+): string | null {
 	const trimmedArea = areaLabel?.trim();
 	const trimmedRadius = typeof radius === "string" ? radius.trim() : "";
 	if (trimmedArea && trimmedRadius) {
-		return trimmedArea.includes(trimmedRadius) ? trimmedArea : `${trimmedArea} · ${trimmedRadius}`;
+		return trimmedArea.includes(trimmedRadius)
+			? trimmedArea
+			: `${trimmedArea}${locale === "ar" ? "، " : " · "}${trimmedRadius}`;
 	}
 	if (trimmedArea) return trimmedArea;
 	if (trimmedRadius) return trimmedRadius;
@@ -243,7 +250,7 @@ function DefaultPlaceDetails({ place, locale }: { place: CompetitorMapPlace; loc
 					{details.facts.map((fact) => (
 						<div key={fact.label} className="ts-competitor-map__fact">
 							<dt className="ts-competitor-map__fact-label">{fact.label}</dt>
-							<dd className="ts-competitor-map__fact-value">{fact.value}</dd>
+							<dd className="ts-competitor-map__fact-value">{isolateCurrency(fact.value)}</dd>
 						</div>
 					))}
 				</dl>
@@ -253,7 +260,7 @@ function DefaultPlaceDetails({ place, locale }: { place: CompetitorMapPlace; loc
 					{details.notes.map((note) => (
 						<div key={note.label} className="ts-competitor-map__note" data-tone={note.tone ?? "default"}>
 							<dt className="ts-competitor-map__note-label">{note.label}</dt>
-							<dd className="ts-competitor-map__note-value">{note.value}</dd>
+							<dd className="ts-competitor-map__note-value">{isolateCurrency(note.value)}</dd>
 						</div>
 					))}
 				</dl>
@@ -288,7 +295,7 @@ export function CompetitorMap({
 		onSelectedChange?.(nextId);
 	};
 
-	const displayAreaLabel = resolveAreaLabel(areaLabel, radius);
+	const displayAreaLabel = resolveAreaLabel(areaLabel, radius, locale);
 	const regionLabel = label ?? displayAreaLabel ?? (locale === "ar" ? "خريطة المنافسين" : "Competitor map");
 	const svgRadius = resolveSvgRadius(radius);
 

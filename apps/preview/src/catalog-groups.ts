@@ -111,6 +111,10 @@ export const catalogGroups = {
 
 export type ComponentName = (typeof catalogGroups)[keyof typeof catalogGroups][number];
 
+export function componentGroup(item: ComponentName) {
+	return Object.entries(catalogGroups).find(([, names]) => names.some((name) => name === item))?.[0];
+}
+
 export const reactOnlyComponents = [
 	"BranchSwitcher",
 	"Canvas",

@@ -1,5 +1,5 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
-import guide from "../../../../DESIGN.md?raw";
+import markdown from "../../../../DESIGN.md?raw";
 import { llmsUrl } from "../components/design-reference";
 import { extractMarkdownToc, MarkdownProse } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
@@ -12,18 +12,17 @@ import {
 } from "../components/docs-nav";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/foundations/guide")({ component: DesignGuidePage });
 
-const markdown = guide.replaceAll("](https://tensquads-ui-preview.moe-678.workers.dev/", "](/");
 const guideToc = extractMarkdownToc(markdown, 2).map((item, index) => ({
 	...item,
 	active: index === 0,
 }));
 
 function DesignGuidePage() {
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale } = getPreviewState(search);
 	const design = siteCopy[locale].designSystem;
 	const { title, sourceLanguage } = design.foundationsIndex.guide;

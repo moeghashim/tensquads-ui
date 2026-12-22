@@ -19,7 +19,7 @@ import { useState } from "react";
 import { useDashboardAgentTools } from "../../../../templates/dashboard/agent";
 import { siteCopy } from "../copy";
 import { storeHeader } from "../dashboard-copy";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 import { DashboardFrame, DemoPill, dashboardData, dashboardNumberLocale, demoCopy, Icon } from "./-dashboards.shared";
 
 export const Route = createFileRoute("/dashboards/home")({ component: StoreDashboard });
@@ -38,7 +38,7 @@ const requestsByLocale = {
 };
 function StoreDashboard() {
 	useDashboardAgentTools();
-	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale, direction } = getPreviewState(search);
 	const ar = locale === "ar";
 	const c = demoCopy[locale];
@@ -116,7 +116,6 @@ function StoreDashboard() {
 	const ruleLabels = ar
 		? { refund_limit: "حد الاسترداد", discount_limit: "حد الخصم" }
 		: { refund_limit: "Refund limit", discount_limit: "Discount limit" };
-	const chatSearch = { ...search };
 	return (
 		<main id="main" className="sl-demo-page dashboard-page" data-layout="full" dir={direction}>
 			<header className="sl-demo-intro">
@@ -231,7 +230,7 @@ function StoreDashboard() {
 				waiting={pending.length}
 				label={ar ? "اسأل بيترا" : "Ask Petra"}
 				onClick={() => {
-					window.location.href = `/chat?${new URLSearchParams(chatSearch as Record<string, string>).toString()}`;
+					window.location.href = `/chat?${new URLSearchParams(search as Record<string, string>).toString()}`;
 				}}
 			/>
 		</main>

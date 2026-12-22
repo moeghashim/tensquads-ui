@@ -15,7 +15,7 @@ import { useCallback, useMemo, useState } from "react";
 import { siteCopy } from "../copy";
 import { wordmark } from "../design-assets";
 import { designGuidePath, pageDesigns, productScreens, productScreenTitle, referenceSections } from "../reference";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 import { commandId, type GalleryTask, pagePhrases, taskIndex, taskParams } from "../task-index";
 import { taskLabel } from "../task-search";
 import { templateCopy } from "../template-catalog";
@@ -64,7 +64,8 @@ export function SiteShell() {
 		if (key === "locale") nextSearch.dir = value === "ar" ? "rtl" : "ltr";
 		void navigate({ to: ".", search: nextSearch as never });
 	};
-	const { group: _group, item: _item, example: _example, stage: _stage, ...destinationSearch } = search;
+	const destinationSearch = readerSearch(search);
+	const searchFor = (to: string) => (to === path ? search : destinationSearch);
 	const followDestination: typeof navigate = (options) => {
 		closeDrawer();
 		return navigate(options);
@@ -76,7 +77,7 @@ export function SiteShell() {
 		onSelect: () =>
 			followDestination({
 				to: task.route as never,
-				search: { ...destinationSearch, ...(task.kind === "stage" ? taskParams(task) : {}) } as never,
+				search: { ...searchFor(task.route), ...(task.kind === "stage" ? taskParams(task) : {}) } as never,
 			}),
 	});
 	const taskCommands = taskIndex.map((task) => taskCommand(task));
@@ -180,6 +181,12 @@ export function SiteShell() {
 			<a className="site-skip" href="#main">
 				{design.skip}
 			</a>
+			{/* For agents that read the body. It comes after the skip link, so that stays the first page link. */}
+			<nav aria-label={locale === "ar" ? "لوكلاء البرمجة" : "For coding agents"} className="ts-visually-hidden">
+				<a href="/start.md" tabIndex={-1}>
+					{locale === "ar" ? "ابدأ من هنا: start.md" : "Start here: start.md"}
+				</a>
+			</nav>
 			<header className="site-header">
 				<div className="site-header__inner">
 					<div className="sl-header__start">
@@ -213,7 +220,7 @@ export function SiteShell() {
 											<Link
 												key={item.to}
 												to={item.to}
-												search={destinationSearch}
+												search={searchFor(item.to)}
 												aria-current={item.builderCurrent && builder ? "page" : undefined}
 												onClick={closeDrawer}
 											>
@@ -225,7 +232,7 @@ export function SiteShell() {
 								</div>
 							</DrawerContent>
 						</Drawer>
-						<Link className="site-brand" to="/" search={destinationSearch} aria-label={design.brand}>
+						<Link className="site-brand" to="/" search={searchFor("/")} aria-label={design.brand}>
 							<bdi className="site-brand__mark" dir="ltr">
 								<img src={wordmark.light} alt="" />
 								<img className="theme-mark-dark" src={wordmark.dark} alt="" />
@@ -237,7 +244,7 @@ export function SiteShell() {
 							<Link
 								key={item.to}
 								to={item.to}
-								search={destinationSearch}
+								search={searchFor(item.to)}
 								aria-current={item.builderCurrent && builder ? "page" : undefined}
 							>
 								{item.label}
@@ -334,7 +341,7 @@ export function SiteShell() {
 								}
 								if (item.kind === "route") {
 									return (
-										<Link key={item.to} to={item.to} search={destinationSearch}>
+										<Link key={item.to} to={item.to} search={searchFor(item.to)}>
 											{item.label}
 										</Link>
 									);
@@ -344,7 +351,7 @@ export function SiteShell() {
 										<Link
 											key={`${item.to}#${item.hash}`}
 											to={item.to}
-											search={destinationSearch}
+											search={searchFor(item.to)}
 											hash={item.hash}
 										>
 											{item.label}

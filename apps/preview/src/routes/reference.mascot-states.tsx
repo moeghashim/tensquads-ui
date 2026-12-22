@@ -8,12 +8,12 @@ import { MascotHero } from "../components/mascot-hero";
 import { SquadmateStates } from "../components/squadmate-states";
 import { siteCopy } from "../copy";
 import { getMascotHeroCopy } from "../mascot-hero-copy";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/reference/mascot-states")({ component: MascotStatesPage });
 
 function MascotStatesPage() {
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale];
 	const toc = [

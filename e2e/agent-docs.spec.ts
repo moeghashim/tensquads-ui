@@ -118,8 +118,8 @@ test("Markdown twins preserve source content and the HTML locale", async ({ page
 	const arabic = await request.get(expectedHref);
 	expect(arabic.headers()["content-type"]).toBe(markdownType);
 	const arabicText = await arabic.text();
-	expect(arabicText).toMatch(/^# مكوّنات واجهة للأشخاص والوكلاء/);
-	expect(arabicText).toContain("بنّاء");
+	expect(arabicText).toMatch(/^# فريقك كله على شاشة واحدة/);
+	expect(arabicText).toContain("مكوّنات حقيقية بلغتين ومظهرين.");
 	expect(await (await request.get("/foundations/colour.md?locale=ar")).text()).toContain("الألوان");
 });
 
@@ -139,6 +139,19 @@ test("Markdown endpoints support HEAD and report unknown paths", async ({ reques
 	expect(head.headers()["content-type"]).toBe(markdownType);
 	expect(await head.text()).toBe("");
 	expect((await request.get("/components/missing.md")).status()).toBe(404);
+});
+
+test("the home page leads to the start page", async ({ request }) => {
+	const html = await (await request.get("/")).text();
+	const [head, body] = html.split("<body");
+	const start = head!.indexOf('href="/start.md"');
+	expect(start).toBeGreaterThan(-1);
+	const firstAsset = head!.search(/<style|<script|rel="stylesheet"|rel="modulepreload"/);
+	expect(firstAsset).toBeGreaterThan(start);
+	expect(body).toContain('href="/start.md"');
+	const twin = (await (await request.get("/index.md")).text()).split("\n").slice(0, 8).join("\n");
+	expect(twin).toContain("(/start.md)");
+	expect(twin).toContain("(/llms.txt)");
 });
 
 test("the start text answers at each start address", async ({ request }) => {

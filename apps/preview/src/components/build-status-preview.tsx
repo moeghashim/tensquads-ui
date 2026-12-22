@@ -91,14 +91,14 @@ const COPY: Record<Locale, Copy> = {
 				id: "idea",
 				label: "ملخص المشروع",
 				agent: "petra",
-				doneDetail: "مقهى مختص · وسط المدينة · ١٥–٢٥ ر.س للمشروب",
+				doneDetail: "مقهى مختص، وسط المدينة، ١٥–٢٥ ر.س للمشروب",
 				nextDetail: "التعرّف على مشروعك",
 			},
 			{
 				id: "market",
 				label: "السوق",
 				agent: "machu",
-				doneDetail: "٩ مقاهٍ · ٦٥٧ تقييمًا · فرصة واحدة مختارة",
+				doneDetail: "٩ مقاهٍ، ٦٥٧ تقييمًا، فرصة واحدة مختارة",
 				nextDetail: "فحص السوق",
 			},
 			{

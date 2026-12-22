@@ -36,7 +36,6 @@ export const appShellCopy = {
 		nav: "Workspace navigation",
 		open: "Open workspace navigation",
 		brand: "Northstar Goods",
-		brandMark: "N",
 		workspace: "Store workspace",
 		owner: "Sam",
 		initials: "S",
@@ -62,7 +61,6 @@ export const appShellCopy = {
 		nav: "تنقّل مساحة العمل",
 		open: "فتح قائمة مساحة العمل",
 		brand: "متجر النجم",
-		brandMark: "ن",
 		workspace: "مساحة عمل المتجر",
 		owner: "سام",
 		initials: "س",
@@ -89,6 +87,7 @@ export const appShellCopy = {
 export type AppShellProps = {
 	locale?: Locale;
 	copy?: Omit<typeof appShellCopy.en, "links"> & {
+		brandMark?: string;
 		links: Omit<typeof appShellCopy.en.links, "orders" | "board" | "products"> & {
 			orders?: string;
 			board?: string;
@@ -115,7 +114,11 @@ export function AppShell({
 		<div className="template-shell">
 			<aside className="template-shell__sidebar" aria-label={copy.workspace}>
 				<Sidebar className="template-shell__navigation" label={copy.nav} mobileLabel={copy.open}>
-					<SidebarBrand icon={copy.brandMark} title={copy.brand} subtitle={copy.workspace} />
+					<SidebarBrand
+						icon={copy.brandMark ?? Array.from(copy.brand)[0]}
+						title={copy.brand}
+						subtitle={copy.workspace}
+					/>
 					<SidebarSection label={copy.workspace}>
 						{(Object.keys(icons) as Destination[])
 							.filter((id) => current === id || links[id])

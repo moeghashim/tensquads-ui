@@ -16,14 +16,16 @@ import { TensquadsRenderer } from "@tensquads/ui/openui";
 
 Pass the chat's active locale to the renderer. It provides `OpenUILocaleContext` to the OpenUI adapters. Where a component supports locale fallback, an explicit component `locale` wins; otherwise the adapter uses the renderer's locale, which defaults to `"en"`. See each component's OpenUI section for its locale support. This selects built-in labels, accessible names, and number formatting; supply translated stream text yourself.
 
-## Hide the OpenUI Inspect button
+## The OpenUI Inspect button
 
-`@openuidev/react-lang` 1.1.1 loads the Inspect widget as soon as its browser entry is imported in development, before any renderer props are passed. This version has no public option to disable that auto-mount. To hide the widget, add this rule to your app's global stylesheet after the imports.
+`@openuidev/react-lang` 1.1.1 adds its Inspect button in development as soon as its browser entry is imported. It has no public option for this. A development server can load that entry for an app that never renders OpenUI. So `@tensquads/ui/styles.css` hides the button. A production build has no Inspect button.
+
+To turn it on, add this rule to your app's global stylesheet after the imports. Do not put the rule in a cascade layer.
 
 ```css
 [data-openui-devtools-root] {
-  display: none;
+  display: block;
 }
 ```
 
-The selector matches the devtools root attached to `document.body`. The rule hides the widget and leaves the OpenUI stream visible. Remove it to show the widget during development.
+The selector matches the devtools root on `document.body`. The rule also controls an `<OpenUIDevtools />` that you mount yourself.

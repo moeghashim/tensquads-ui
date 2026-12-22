@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@tensquads/ui/react";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { catalogGroups, openUIComponents } from "../catalog";
 import { siteCopy } from "../copy";
 import { formatNumber, homeCopy } from "../copy/home";
@@ -25,10 +25,20 @@ export function HomeBrowse({
 	const design = siteCopy[locale].designSystem;
 	const copy = homeCopy[locale];
 	const activeItems = catalogGroups[activeGroup];
-	const { group: _group, ...baseSearch } = search;
+	const section = useRef<HTMLElement>(null);
+	// The live examples rest while the section is out of view, so the page does no work there.
+	useEffect(() => {
+		const node = section.current;
+		if (!node) return;
+		const observer = new IntersectionObserver(([entry]) => {
+			node.toggleAttribute("data-ts-motion-reduced", !entry?.isIntersecting);
+		});
+		observer.observe(node);
+		return () => observer.disconnect();
+	}, []);
 
 	return (
-		<section className="home-browse" aria-labelledby="browse-heading">
+		<section className="home-browse" ref={section} aria-labelledby="browse-heading" data-ts-motion-reduced="">
 			<header className="home-browse__head">
 				<h2 id="browse-heading">{copy.browseTitle}</h2>
 				<p>{copy.browseLead(totalComponents, groupIds.length)}</p>
@@ -87,11 +97,11 @@ export function HomeBrowse({
 					variant="outline"
 					size="md"
 					pill
-					render={<Link to="/components" search={{ ...baseSearch, group: activeGroup }} />}
+					render={<Link to="/components" search={{ ...search, group: activeGroup }} />}
 				>
 					{copy.browseGroupCta(activeItems.length, design.groups[activeGroup])}
 				</Button>
-				<Button variant="soft" size="md" pill render={<Link to="/components" search={baseSearch} />}>
+				<Button variant="soft" size="md" pill render={<Link to="/components" search={search} />}>
 					{copy.browseAllCta(totalComponents)}
 				</Button>
 			</div>

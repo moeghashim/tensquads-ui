@@ -12,7 +12,7 @@ const root = fileURLToPath(new URL("../../../../", import.meta.url));
 const templateNames = readdirSync(join(root, "templates"), { withFileTypes: true })
 	.filter((entry) => entry.isDirectory())
 	.map((entry) => entry.name)
-	.sort();
+	.sort((left, right) => Number(right === "owner-home") - Number(left === "owner-home") || left.localeCompare(right));
 const toPosix = (path: string) => path.split(sep).join("/");
 const tempDirs: string[] = [];
 
@@ -223,6 +223,18 @@ describe("tensquads-ui add", () => {
 		expect(out).toContain("Portraits:");
 	});
 
+	it("asks for no lang, dir or padding when the template brings them", async () => {
+		const own = (await run(["add", "owner-home", "--dry-run"], await makeTempDir())).out;
+		expect(own).toContain("The template brings its own page padding.");
+		expect(own).toContain('change locale="en" to locale="ar". The template sets lang and dir');
+		const shell = (await run(["add", "app-shell", "--dry-run"], await makeTempDir())).out;
+		expect(shell).toContain("The template brings its own page padding.");
+		expect(shell).toContain('set lang="ar" dir="rtl" on <html>');
+		const dashboard = (await run(["add", "dashboard", "--dry-run"], await makeTempDir())).out;
+		expect(dashboard).not.toContain("page padding");
+		expect(dashboard).toContain('set lang="ar" dir="rtl" on <html>');
+	});
+
 	it("prints styles, portraits and the page from CRLF package and template READMEs", async () => {
 		const cwd = await makeTempDir();
 		const cli = "packages/ui/src/cli/tensquads-ui.mjs";
@@ -248,13 +260,16 @@ describe("tensquads-ui add", () => {
 		expect(out).toContain(`npm install @ui-sdk/react@${manifest.dependencies["@ui-sdk/react"]}`);
 	});
 
-	it("writes into the folder that the caller gives", async () => {
+	it("prints imports relative to the Vite entry for a custom destination", async () => {
 		const cwd = await makeTempDir();
 		const { out } = await run(["add", "dashboard", "web/screens"], cwd);
 		expect(existsSync(join(cwd, "web/screens/dashboard/Dashboard.tsx"))).toBe(true);
-		expect(out).toContain('import { Dashboard } from "./screens/dashboard/Dashboard";');
+		expect(out).toContain("put these lines in src/main.tsx");
+		expect(out).toContain('import "../web/screens/dashboard/dashboard.css";');
+		expect(out).toContain("for src/App.tsx:");
+		expect(out).toContain('import { Dashboard } from "../web/screens/dashboard/Dashboard";');
 		expect(out).toContain("npx tensquads-ui add app-shell web/screens for its files");
-		expect(out).toContain('import { AppShell } from "./screens/app-shell/AppShell";');
+		expect(out).toContain('import { AppShell } from "../web/screens/app-shell/AppShell";');
 	});
 
 	it.each([

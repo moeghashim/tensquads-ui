@@ -1,21 +1,14 @@
 import pkg from "../../../package.json";
 
+export { createExample, installCommand, installExample, revision } from "./install-commands";
+
 export const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
-declare const __BUILD_COMMIT__: string;
-
-export function installCommand(commit: string) {
-	return `npm install github:moeghashim/tensquads-ui#${commit || "<commit-sha>"}`;
-}
-
-export const revision = typeof __BUILD_COMMIT__ === "string" ? __BUILD_COMMIT__ : "";
-export const installExample = installCommand(revision);
-export const createExample = `npm create vite@latest my-app -- --template react-ts
-cd my-app
-npm install`;
 export const checkExample = "node --version\nnpm ls react react-dom";
 export const localeExample = `<html lang="en" dir="ltr">
 <html lang="ar" dir="rtl" data-theme="dark">`;
 export const styleExample = `@import "@tensquads/ui/layer.css";\n@import "@tensquads/ui/fonts.css";\n@import "@tensquads/ui/tokens.css";\n@import "@tensquads/ui/styles.css";\n@import "@tensquads/ui/base.css";`;
+// A new Vite app takes the same files as JavaScript imports, in place of its index.css import.
+export const viteStyleExample = styleExample.replaceAll("@import", "import");
 export const skillInstallExample = `npx skills@latest add moeghashim/tensquads-ui --skill tensquads-ui\nnpx skills@latest add vercel-labs/ui --skill ui-sdk`;
 export const runExample = "npm run dev";
 export const reactExample = `import { useState } from "react";

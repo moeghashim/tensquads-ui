@@ -5,7 +5,7 @@ import { useContext, useMemo } from "react";
 import { demoWorkflow, type WorkflowId } from "../../../../../templates/workflow-builder/demo-workflows";
 import { WorkflowBuilder } from "../../../../../templates/workflow-builder/WorkflowBuilder";
 import { siteCopy } from "../../copy";
-import { getPreviewState } from "../../state";
+import { getPreviewState, readerSearch } from "../../state";
 import { GalleryCommandDialog } from "../site-command-palette";
 import { SiteCommandGroups, siteSearchEvent } from "../site-page-commands";
 import { SITE_THEME_STORAGE_KEY } from "../site-shell-data";
@@ -24,7 +24,7 @@ function BuilderSearch({ open, onOpenChange, groups, labels, locale = "en" }: Co
 			primaryGroups={groups}
 			labels={labels}
 			locale={locale}
-			search={search}
+			search={readerSearch(search)}
 		/>
 	);
 }
@@ -51,7 +51,7 @@ export function BuilderRoute({ id }: { id: WorkflowId }) {
 			onTheme={setTheme}
 			breadcrumbLabel={site.nav.nodes}
 			renderBreadcrumbLink={({ children }) => (
-				<Link to="/workflows" search={search}>
+				<Link to="/workflows" search={readerSearch(search)}>
 					{children}
 				</Link>
 			)}

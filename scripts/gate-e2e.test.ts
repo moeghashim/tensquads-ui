@@ -288,7 +288,7 @@ describe("buildPlaywrightInvocation", () => {
 });
 
 describe("runGateE2E", () => {
-	it("skips Playwright and returns 0 in none mode", () => {
+	it("skips Playwright and returns 0 in none mode", async () => {
 		const logs: string[] = [];
 		const runCommand = vi.fn();
 		const git = createFakeGit({
@@ -299,14 +299,14 @@ describe("runGateE2E", () => {
 		});
 		const runSelector = () => JSON.stringify({ mode: "none", specs: [], smokeRoutes: [], crawlRoutes: [], openuiComponents: [] });
 
-		const exitCode = runGateE2E({ git, runSelector, runCommand, log: (line) => logs.push(line) });
+		const exitCode = await runGateE2E({ git, runSelector, runCommand, log: (line) => logs.push(line) });
 		expect(exitCode).toBe(0);
 		expect(runCommand).not.toHaveBeenCalled();
 		expect(logs.some((line) => line.includes("base: v0.13-brand-followups"))).toBe(true);
 		expect(logs.some((line) => line.includes("mode: none"))).toBe(true);
 	});
 
-	it("runs only selected specs with plan env vars in selected mode and propagates exit code", () => {
+	it("runs only selected specs with plan env vars in selected mode and propagates exit code", async () => {
 		const logs: string[] = [];
 		const runCommand = vi.fn().mockReturnValue(2);
 		const git = createFakeGit({
@@ -324,7 +324,7 @@ describe("runGateE2E", () => {
 				openuiComponents: [],
 			});
 
-		const exitCode = runGateE2E({
+		const exitCode = await runGateE2E({
 			git,
 			runSelector,
 			runCommand,
@@ -344,7 +344,7 @@ describe("runGateE2E", () => {
 		expect(logs.some((line) => line.includes("e2e/status-components.spec.ts"))).toBe(true);
 	});
 
-	it("falls back to the full suite when no base branch is found", () => {
+	it("falls back to the full suite when no base branch is found", async () => {
 		const logs: string[] = [];
 		const runCommand = vi.fn().mockReturnValue(0);
 		const git = createFakeGit({
@@ -354,14 +354,14 @@ describe("runGateE2E", () => {
 			distances: {},
 		});
 
-		const exitCode = runGateE2E({ git, runCommand, baseEnv: { PATH: "/usr/bin" }, log: (line) => logs.push(line) });
+		const exitCode = await runGateE2E({ git, runCommand, baseEnv: { PATH: "/usr/bin" }, log: (line) => logs.push(line) });
 		expect(exitCode).toBe(0);
 		expect(runCommand).toHaveBeenCalledWith("pnpm", ["exec", "playwright", "test"], expect.any(Object));
 		expect(logs.some((line) => line.includes("base: none found"))).toBe(true);
 		expect(logs.some((line) => line.includes("mode: full"))).toBe(true);
 	});
 
-	it("prints base, mode, env, and specs without running Playwright in --dry-run mode", () => {
+	it("prints base, mode, env, and specs without running Playwright in --dry-run mode", async () => {
 		const logs: string[] = [];
 		const runCommand = vi.fn();
 		const git = createFakeGit({
@@ -379,7 +379,7 @@ describe("runGateE2E", () => {
 				openuiComponents: ["Timeline"],
 			});
 
-		const exitCode = runGateE2E({
+		const exitCode = await runGateE2E({
 			dryRun: true,
 			git,
 			runSelector,
@@ -394,6 +394,34 @@ describe("runGateE2E", () => {
 		expect(logs.some((line) => line.includes("mode: selected"))).toBe(true);
 		expect(logs.some((line) => line.includes("SMOKE_ROUTES="))).toBe(true);
 		expect(logs.some((line) => line.includes("dry-run: pnpm exec playwright test e2e/status-components.spec.ts"))).toBe(true);
+	});
+
+	const noBaseGit = createFakeGit({ currentBranch: "feat/no-base", refs: [], mergeBases: {}, distances: {} });
+
+	it("keeps a PREVIEW_PORT that is set", async () => {
+		const runCommand = vi.fn().mockReturnValue(0);
+		const choosePort = vi.fn();
+
+		await runGateE2E({ git: noBaseGit, runCommand, choosePort, baseEnv: { PREVIEW_PORT: "5180" }, log: () => {} });
+		expect(choosePort).not.toHaveBeenCalled();
+		expect(runCommand.mock.calls[0]?.[2].env.PREVIEW_PORT).toBe("5180");
+	});
+
+	it("chooses a free port and logs it when PREVIEW_PORT is not set", async () => {
+		const logs: string[] = [];
+		const runCommand = vi.fn().mockReturnValue(0);
+
+		await runGateE2E({ git: noBaseGit, runCommand, baseEnv: {}, log: (line) => logs.push(line) });
+		const port = runCommand.mock.calls[0]?.[2].env.PREVIEW_PORT;
+		expect(Number(port)).toBeGreaterThan(0);
+		expect(logs).toContain(`[e2e:gate] port: ${port}`);
+	});
+
+	it("chooses no port in --dry-run mode", async () => {
+		const choosePort = vi.fn();
+
+		await runGateE2E({ dryRun: true, git: noBaseGit, choosePort, baseEnv: {}, log: () => {} });
+		expect(choosePort).not.toHaveBeenCalled();
 	});
 
 	it("parses --dry-run and rejects unknown arguments", () => {

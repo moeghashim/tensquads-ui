@@ -1,11 +1,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { FIRST_TEMPLATE } from "../packages/ui/src/cli/tensquads-ui.mjs";
 import sections from "./documentation-sections.json" with { type: "json" };
+
+export { galleryOrigin as site } from "./gallery-origin.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const componentsRoot = join(root, "packages/ui/src/react");
-export const site = "https://tensquads-ui-preview.moe-678.workers.dev";
 
 const cells = (line) =>
 	line
@@ -122,7 +124,8 @@ export function documentationIndex() {
 					: `/templates/${directory.name}`;
 		templates.push({ title: heading.slice(2), description, repoPath: path, route });
 	}
-	templates.sort((left, right) => left.title.localeCompare(right.title));
+	const rank = ({ repoPath }) => (repoPath === `templates/${FIRST_TEMPLATE}/README.md` ? 0 : 1);
+	templates.sort((left, right) => rank(left) - rank(right) || left.title.localeCompare(right.title));
 	const canvas = JSON.parse(readFileSync(join(root, "design/screens/canvas.json"), "utf8"));
 	const screens = canvas.order
 		.filter((file) => file !== "Home.dc.html")

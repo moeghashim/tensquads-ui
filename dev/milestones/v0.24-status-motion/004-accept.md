@@ -17,8 +17,8 @@ The orchestrator runs this after 002 and 003 merge into `v0.24-status-motion`.
 - [x] The public API did not change: the exports of `@tensquads/ui/react` and `@tensquads/ui/openui` are the same as on `main` before the milestone.
 - [x] `pnpm run verify` passes in CI on the milestone PR. Codex has completed on its head.
 - [x] The milestone is merged to `main` and the preview is deployed to https://tensquads-ui-preview.moe-678.workers.dev (D72). The two motions play on the live preview.
-- [ ] Moe has seen the motion on the preview. His answer is recorded here.
-- [ ] `dev/milestones.json` marks v0.24-status-motion done, and the handoff note below is up to date.
+- [x] Moe has seen the motion on the preview. Moe, 2026-12-22, about the live onboarding with v0.24 and v0.25: "Yes" (see `../v0.25-one-continuous-flow/005-accept.md`).
+- [x] `dev/milestones.json` marks v0.24-status-motion done, and the handoff note below is up to date.
 
 ## Outcome (recorded by Fable on 2026-12-21)
 - Plan PR #337 merged to `main` as 65e2fbfd. It added D73, the task files and the comp.
@@ -27,7 +27,7 @@ The orchestrator runs this after 002 and 003 merge into `v0.24-status-motion`.
 - The gallery was deployed from `main` 7f2c17d6 (Cloudflare version 7eb84ab6). Both motions play on the live site.
 - The decisions from the task gates are in `dev/open-questions.md` Q9. D73 has a sentence that makes two points exact.
 - Ideas 1, 4 and 5 of D70 are not built. `ActivityFeed.animated` still waits for Moe ("I will decide later", 2026-12-21).
-- Open: Moe has not yet seen the motion on the gallery. The milestone stays active until he answers.
+- Closed on 2026-12-22 after Moe's answer.
 
 ## Acceptance check (2026-12-21)
 The check ran on the production build of the preview at the milestone head (5a4dcf75). A script recorded each run as a video and logged the page events. The orchestrator viewed the frames.

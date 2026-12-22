@@ -177,6 +177,16 @@ test("component page uses three-column DocsLayout with stage controls, rail and 
 
 	await expect(page.locator(".doc-head .idx-card__pill")).toHaveText("OpenUI");
 	await expect(rail.getByRole("button", { name: "Copy prompt" })).toBeVisible();
+	await page.evaluate(() =>
+		Object.defineProperty(navigator, "clipboard", {
+			configurable: true,
+			value: { writeText: async (text: string) => sessionStorage.setItem("copy", text) },
+		}),
+	);
+	await rail.getByRole("button", { name: "Copy prompt" }).click();
+	await expect
+		.poll(() => page.evaluate(() => sessionStorage.getItem("copy")))
+		.toContain("npx tensquads-ui docs Timeline");
 	await expect(page.locator(".doc-actions").getByRole("button", { name: "Copy code" })).toBeVisible();
 	await expect(page.locator(".doc-actions").getByRole("button", { name: "Copy page" })).toBeVisible();
 	await expect(rail.getByRole("navigation", { name: "On this page" })).toBeVisible();

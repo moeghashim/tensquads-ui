@@ -350,10 +350,19 @@ export function GoalCard({
 							<Squadmate agent={parsedAgent.data} state={squadmateState} size={24} locale={locale} />
 						</span>
 					) : null}
-					<strong className="ts-goal-card__agent">{agentName}</strong>
+					{locale === "ar" && due ? (
+						// One flex item, so that the comma stays against the name.
+						<span>
+							<strong className="ts-goal-card__agent">{agentName}</strong>
+							{"، "}
+						</span>
+					) : (
+						<strong className="ts-goal-card__agent">{agentName}</strong>
+					)}
 					{due ? (
 						<span className="ts-goal-card__due">
-							· {labels.duePrefix} {due}
+							{locale === "ar" ? null : "· "}
+							{labels.duePrefix} {due}
 						</span>
 					) : null}
 				</div>

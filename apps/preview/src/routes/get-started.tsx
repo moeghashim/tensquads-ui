@@ -1,12 +1,9 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
-import {
-	Button,
-	CopyButton,
-	SegmentedControl,
-	SegmentedControlIndicator,
-	SegmentedControlItem,
-} from "@tensquads/ui/react";
+import { Button, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
 import { useState } from "react";
+import { agentPrompt } from "../agent-prompt";
+import { NewAppPrompt } from "../components/agent-handoff";
+import { CopyableCode, type CopyLabels } from "../components/copyable-code";
 import { DocsLayout } from "../components/docs-layout";
 import {
 	DocsArticleRail,
@@ -35,14 +32,15 @@ import {
 	uiSdkVersion,
 	viteRecipeCopy,
 	viteRuntimeExample,
+	viteStyleExample,
 	workerExample,
 } from "../get-started-examples";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/get-started")({ component: GetStartedPage });
 
 function GetStartedPage() {
-	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale].getStartedPage;
 	const [existing, setExisting] = useState(false);
@@ -65,6 +63,7 @@ function GetStartedPage() {
 		{ id: "agent-heading", label: copy.agentTitle },
 	];
 	const prompt = [
+		copy.agentTask,
 		copy.prerequisites,
 		pathLead,
 		pathCode,
@@ -74,14 +73,12 @@ function GetStartedPage() {
 		copy.pnpmNote,
 		copy.stylesLead,
 		existing ? copy.migration : copy.starterStyles,
-		styleExample,
+		existing ? styleExample : viteStyleExample,
 		copy.localeLead,
 		localeExample,
-		skillInstallExample,
 		reactLead,
 		reactExample,
 		...(existing ? [] : [copy.runLabel, runExample]),
-		copy.agentTask,
 	]
 		.filter(Boolean)
 		.join("\n\n");
@@ -92,9 +89,24 @@ function GetStartedPage() {
 			railLabel={docsRailLabel(locale)}
 			mainClassName="docs-main get-started-page"
 			sidebar={<SiblingAreasSidebar locale={locale} search={search} active="get-started" />}
-			rail={<DocsArticleRail locale={locale} toc={toc} askLead={copy.agentLeadIn} prompt={prompt} />}
+			rail={
+				<DocsArticleRail
+					locale={locale}
+					toc={toc}
+					askLead={copy.agentLeadIn}
+					prompt={existing ? prompt : agentPrompt({ kind: "app" }, locale)}
+				/>
+			}
 		>
-			<DocsPageHeader locale={locale} eyebrow={copy.eyebrow} title={copy.title} lead={copy.intro} toc={toc} />
+			<DocsPageHeader
+				locale={locale}
+				eyebrow={<bdi dir="ltr">{copy.eyebrow}</bdi>}
+				title={copy.title}
+				lead={copy.intro}
+				toc={toc}
+			/>
+
+			<NewAppPrompt locale={locale} />
 
 			<SegmentedControl
 				className="setup-path"
@@ -125,7 +137,11 @@ function GetStartedPage() {
 				<p className="get-started-note">{existing ? copy.migration : copy.starterStyles}</p>
 				<div className="setup-grid">
 					<div className="setup-rules">
-						<CopyableCode code={styleExample} label={copy.stylesCodeLabel} copy={copy} />
+						<CopyableCode
+							code={existing ? styleExample : viteStyleExample}
+							label={existing ? copy.stylesCodeLabel : "src/main.tsx"}
+							copy={copy}
+						/>
 						<p className="get-started-note">
 							{copy.stylesNote}{" "}
 							<Link to="/foundations/$name" params={{ name: "typography" }} search={search}>
@@ -209,6 +225,7 @@ function GetStartedPage() {
 
 			<section className="get-started-section" aria-labelledby="nextjs-heading">
 				<StepHeading step={8} id="nextjs-heading" title={copy.nextjsTitle} lead={copy.nextjsLead} />
+				<CopyableCode code={styleExample} label="app/globals.css" copy={copy} language="css" />
 				<CopyableCode code={nextLayoutExample} label={copy.nextLayoutLabel} copy={copy} language="tsx" />
 				<CopyableCode code={nextRouteExample} label={copy.nextRouteLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.nextjsBoundariesNote}</p>
@@ -277,42 +294,6 @@ function StepHeading({ step, id, title, lead }: { step: number; id: string; titl
 				<h2 id={id}>{title}</h2>
 				<p>{lead}</p>
 			</div>
-		</div>
-	);
-}
-
-type CopyLabels = { copy: string; copied: string; copyFailed: string };
-
-function CopyableCode({
-	code,
-	label,
-	copy,
-	language,
-	wrap,
-}: {
-	code: string;
-	label: string;
-	copy: CopyLabels;
-	language?: string;
-	wrap?: boolean;
-}) {
-	return (
-		<div className="get-started-code">
-			<div className="get-started-code__header">
-				<span>{label}</span>
-				<CopyButton
-					value={code}
-					variant="ghost"
-					size="sm"
-					labels={{ copy: copy.copy, copied: copy.copied, failed: copy.copyFailed }}
-				/>
-			</div>
-			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll long code samples. */}
-			<section aria-label={label} className="get-started-code__scroll" dir="ltr" tabIndex={0}>
-				<pre dir={wrap ? "auto" : "ltr"} data-wrap={wrap || undefined}>
-					<code className={language ? `language-${language}` : undefined}>{code}</code>
-				</pre>
-			</section>
 		</div>
 	);
 }
