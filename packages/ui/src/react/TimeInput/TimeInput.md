@@ -7,11 +7,41 @@ Import `TimeInput`, `TimeInputSegment`, and `createTimeInputController` from `@t
 ```tsx
 import { Field, FieldLabel, TimeInput } from "@tensquads/ui/react";
 
-<Field name="cutoff">
-  <FieldLabel>Same-day dispatch cutoff</FieldLabel>
-  <TimeInput defaultValue="17:30" hourCycle={12} />
-</Field>;
+export function DispatchCutoff() {
+	return (
+		<Field name="cutoff">
+			<FieldLabel>Same-day dispatch cutoff</FieldLabel>
+			<TimeInput defaultValue="17:30" hourCycle={12} />
+		</Field>
+	);
+}
 ```
+
+## Props
+
+Every part also forwards the other UI SDK and native HTML props of its element, including `render` and `className`.
+
+### TimeInput
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string \| null` | No | — | Controlled 24-hour time, such as `"17:30"`. |
+| `defaultValue` | `string \| null` | No | — | Initial time when uncontrolled. |
+| `onValueChange` | `(value: string \| null, details: ChangeDetails<DateInputValueChangeReason>) => void` | No | — | Called when the time changes. |
+| `granularity` | `TimeInputGranularity` | No | — | Smallest segment shown. |
+| `hourCycle` | `HourCycle` | No | — | 12-hour or 24-hour clock. |
+| `min` | `string` | No | — | Earliest allowed time. |
+| `max` | `string` | No | — | Latest allowed time. |
+| `locale` | `string` | No | — | Locale of the segment text. |
+| `disabled` | `boolean` | No | — | Disables the input. |
+| `readOnly` | `boolean` | No | — | Keeps focus and blocks changes. |
+| `required` | `boolean` | No | — | Marks the field as required. |
+
+### TimeInputSegment
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `segment` | `DateInputSegmentData` | Yes | — | Segment to render, from the root's render state. |
 
 ## Motion
 
