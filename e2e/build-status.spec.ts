@@ -49,9 +49,21 @@ test("BuildStatus hands the work from one stage to the next", async ({ page }) =
 		const portraits = ['[data-slot="build-status-squadmate"]', '[data-ts-layout-key="mate:market"]'].map(
 			(selector) => root.querySelector(selector)?.getAnimations().length ?? 0,
 		);
-		return { handoff: root.hasAttribute("data-handoff"), portraits };
+		const entrances = ["title", "status", "scene"].map((slot) => {
+			const element = root.querySelector(`[data-slot="build-status-${slot}"]`);
+			const effect = element?.getAnimations()[0]?.effect;
+			if (!(effect instanceof KeyframeEffect)) throw new Error(`Missing ${slot} entrance`);
+			const { delay, duration } = effect.getTiming();
+			const frames = effect.getKeyframes();
+			return { delay, duration, rises: frames.some((frame) => frame.opacity === "0" && frame.transform) };
+		});
+		return { handoff: root.hasAttribute("data-handoff"), portraits, entrances };
 	});
 	expect(started.handoff).toBe(true);
+	const [title, status, scene] = started.entrances;
+	expect(scene?.rises).toBe(true);
+	expect(title).toEqual(scene);
+	expect(status).toEqual(scene);
 	expect(started.portraits.every((count) => count > 0)).toBe(true);
 
 	await expect(panel.getByText("Step 3 of 5", { exact: true })).toBeVisible();
