@@ -2,6 +2,7 @@
 
 import { type CSSProperties, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
+import { isolateCurrency } from "../internal/currency.js";
 import { useRevealOnce } from "../internal/motion/useRevealOnce.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../Tooltip/Tooltip.js";
 
@@ -171,7 +172,7 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 				<div className="ts-bar-chart__axis" aria-hidden="true">
 					{[0, 1, 2].map((line) => (
 						<div className="ts-bar-chart__gridline" key={line} style={{ gridRow: line + 1 }}>
-							<span>{format((max * (2 - line)) / 2)}</span>
+							<span>{isolateCurrency(format((max * (2 - line)) / 2))}</span>
 						</div>
 					))}
 				</div>
@@ -246,13 +247,13 @@ export function BarChart({ points, keys = [], highlight, label, locale = "en", f
 												</span>
 											</TooltipTrigger>
 											<TooltipContent>
-												{point.label}: {format(total)}
+												{point.label}: {isolateCurrency(format(total))}
 												{parts.length > 1 &&
 													parts.map((part) => (
 														<span key={part.key}>
 															{" "}
 															· {keys.find((item) => item.key === part.key)?.label ?? part.key}:{" "}
-															{format(part.value)}
+															{isolateCurrency(format(part.value))}
 														</span>
 													))}
 											</TooltipContent>

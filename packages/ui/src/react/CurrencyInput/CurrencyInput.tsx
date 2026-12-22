@@ -7,6 +7,7 @@ import {
 } from "@ui-sdk/react/number-input";
 import type { ComponentProps } from "react";
 import type { Locale } from "../../schemas/index.js";
+import { isolateCurrency } from "../internal/currency.js";
 
 export type CurrencyInputProps = Omit<ComponentProps<typeof UiNumberInput>, "children" | "locale"> & {
 	currency?: string;
@@ -87,7 +88,7 @@ export function CurrencyInput({
 		>
 			<UiNumberInputGroup className="ts-currency-input" data-invalid={invalid ? "" : undefined}>
 				<span className="ts-currency-input__unit" aria-hidden="true">
-					{unit}
+					{isolateCurrency(unit)}
 				</span>
 				<UiNumberInputControl
 					{...inputProps}
