@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AccessBar, type AccessBarMode } from "../../../../packages/ui/src/react/AccessBar/AccessBar";
 import { Button } from "../../../../packages/ui/src/react/Button/Button";
 import { Card } from "../../../../packages/ui/src/react/Card/Card";
+import { StatTile } from "../../../../packages/ui/src/react/StatTile/StatTile";
 
 const copy = {
 	en: {
@@ -14,6 +15,9 @@ const copy = {
 		approved: "Approved",
 		left: "You left the store.",
 		again: "View again",
+		workspace: "Owner workspace",
+		orders: "Orders today",
+		sales: "Sales today",
 	},
 	ar: {
 		store: "مشوى المرفأ",
@@ -24,9 +28,20 @@ const copy = {
 		viewing: "هذا عرض فقط. الموافقة تتطلب السماح بالتعديل.",
 		approved: "تمت الموافقة",
 		left: "خرجت من المتجر.",
-		again: "العرض مرة أخرى",
+		again: "الاستعراض مرة أخرى",
+		workspace: "مساحة عمل المالك",
+		orders: "طلبات اليوم",
+		sales: "مبيعات اليوم",
 	},
 };
+
+const viewport = { display: "block", maxBlockSize: "24rem", overflow: "auto" } as const;
+const workspace = {
+	display: "grid",
+	gap: "var(--ts-space-4)",
+	padding: "var(--ts-space-4)",
+	background: "var(--ts-canvas)",
+} as const;
 
 /** A visit of one hour. The host owns the mode; the server of a real app must enforce it. */
 export function AccessBarPreview({ locale }: { locale: "en" | "ar" }) {
@@ -56,7 +71,9 @@ export function AccessBarPreview({ locale }: { locale: "en" | "ar" }) {
 	}
 
 	return (
-		<div className="component-list">
+		// A short viewport of its own, so that the bar sticks while the workspace scrolls.
+		// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be keyboard focusable
+		<section className="component-list" aria-label={t.workspace} tabIndex={0} style={viewport}>
 			<AccessBar
 				locale={locale}
 				store={t.store}
@@ -67,16 +84,18 @@ export function AccessBarPreview({ locale }: { locale: "en" | "ar" }) {
 				onLeave={() => setOpen(false)}
 				onExpire={() => setOpen(false)}
 			>
-				<div style={{ padding: "var(--ts-space-4)", background: "var(--ts-canvas)" }}>
+				<div style={workspace}>
 					<Card title={t.title}>
-						<p>{t.body}</p>
+						<p style={{ marginBlockStart: 0 }}>{t.body}</p>
 						{mode === "view" && <p>{t.viewing}</p>}
 						<Button disabled={mode === "view" || approved} onClick={() => setApproved(true)}>
 							{approved ? t.approved : t.approve}
 						</Button>
 					</Card>
+					<StatTile label={t.orders} value={locale === "ar" ? "٤٢" : "42"} />
+					<StatTile label={t.sales} value={locale === "ar" ? "١٬٣١٠ US$" : "$1,310"} />
 				</div>
 			</AccessBar>
-		</div>
+		</section>
 	);
 }

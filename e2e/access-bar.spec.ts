@@ -12,7 +12,11 @@ test("AccessBar changes mode, stays in view and leaves", async ({ page }) => {
 	await expect(approve).toBeDisabled();
 
 	// The bar sticks while the workspace scrolls under it.
-	await approve.evaluate((element) => element.scrollIntoView({ block: "start" }));
+	const viewport = example.getByRole("region", { name: "Owner workspace" });
+	await viewport.scrollIntoViewIfNeeded();
+	await viewport.evaluate((element) => {
+		element.scrollTop = element.scrollHeight;
+	});
 	await expect(bar).toBeInViewport({ ratio: 1 });
 
 	await bar.getByRole("button", { name: "Allow changes" }).click();
