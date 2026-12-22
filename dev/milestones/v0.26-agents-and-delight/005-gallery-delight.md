@@ -20,9 +20,9 @@ Fixes B9 for the home page. Moe saw two moving comps on 2026-12-22 and chose B: 
 ## What the comp gets wrong
 - [ ] No large empty area. The dashboard has a second card under the refund, for example "Top drinks today" with `Bars`. The columns end on one line. The chat, website and menu screens fill their area with real content too.
 - [ ] No raw id: "task-1042" does not show. The refund shows its amount and the order number, in riyals or with no currency that contradicts the page.
-- [ ] Every control does something. "Approve" and "Decline" show their real result, and Petra answers with one line. A message to Petra opens the chat with the message and one fixed answer that says that this is a demo. "Publish" shows a real result. The switches work. "Demo data" is visible in every screen.
+- [ ] Every control does something. "Approve" and "Decline" show their real result, and Petra answers with one line. A message to Petra opens the chat with the message and one fixed answer that says that this is a demo. "Publish" shows a real result. "Unpublish" takes it back, so that a visitor can play the demo again (orchestrator decision, 2026-12-22). The switches work. "Demo data" is visible in every screen.
 - [ ] Only Petra talks to the owner. The other squadmates show their work.
-- [ ] At 390 px the screen is designed for a phone: no cut card, no cut website preview, no text cut in the middle, targets of at least 44 px. Content that is taller than the screen scrolls or is left out; it is never sliced at the edge.
+- [ ] At 390 px the screen is designed for a phone: no cut card, no cut website preview, no text cut in the middle, targets of at least 44 px. The columns of the sales chart are marks, not controls: they stay narrower than 44 px at 390 px, so that all seven days are in view without a scroll and today is not hidden (orchestrator decision, 2026-12-22). Content that is taller than the screen scrolls or is left out; it is never sliced at the edge.
 - [ ] After a change from the menu of the screen, focus stays on the item that the visitor pressed.
 - [ ] Arabic inside an English page, and the reverse, is a true mirror: switches, arrows, chart, portraits.
 
