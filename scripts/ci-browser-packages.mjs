@@ -30,15 +30,12 @@ const aptDir = process.env.APT_DIR ?? "/etc/apt";
 const attemptSeconds = Number(process.env.APT_ATTEMPT_SECONDS ?? 90);
 const work = mkdtempSync(join(tmpdir(), "browser-packages-"));
 
-const ubuntuUri = /^https?:\/\/([a-z0-9-]+\.)*(archive|security|ports)\.ubuntu\.com(\/|$)/;
-const defaultMirrors =
-	process.arch === "arm64"
-		? ["http://ports.ubuntu.com/ubuntu-ports/"]
-		: [
-				"http://azure.archive.ubuntu.com/ubuntu/",
-				"http://archive.ubuntu.com/ubuntu/",
-				"http://security.ubuntu.com/ubuntu/",
-			];
+const ubuntuUri = /^https?:\/\/([a-z0-9-]+\.)*(archive|security)\.ubuntu\.com(\/|$)/;
+const defaultMirrors = [
+	"http://azure.archive.ubuntu.com/ubuntu/",
+	"http://archive.ubuntu.com/ubuntu/",
+	"http://security.ubuntu.com/ubuntu/",
+];
 
 function run(command, args, options = {}) {
 	const started = Date.now();
@@ -123,7 +120,7 @@ function sourceFiles() {
 }
 
 /** An Ubuntu archive address, or a mirror list that apt reads from a file. */
-const sourceUri = /(?:mirror\+file:|https?:\/\/(?:[a-z0-9-]+\.)*(?:archive|security|ports)\.ubuntu\.com)[^\s\]]*/g;
+const sourceUri = /(?:mirror\+file:|https?:\/\/(?:[a-z0-9-]+\.)*(?:archive|security)\.ubuntu\.com)[^\s\]]*/g;
 
 /** The mirrors of this machine first, then the Ubuntu defaults. */
 function mirrors(sources) {
@@ -180,12 +177,11 @@ function installFromApt(systemChanged) {
 	const packages = playwrightPackages();
 	const sources = sourceFiles();
 	const list = mirrors(sources);
-	const attempts = Math.max(3, list.length);
 	// A failed install leaves some packages behind, so a later download is not the complete set.
 	let partlyInstalled = systemChanged;
-	for (let attempt = 1; attempt <= attempts; attempt++) {
-		const mirror = list[(attempt - 1) % list.length];
-		console.log(`Attempt ${attempt}/${attempts} with ${mirror}, limit ${attemptSeconds} s.`);
+	for (const [index, mirror] of list.entries()) {
+		const attempt = index + 1;
+		console.log(`Attempt ${attempt}/${list.length} with ${mirror}, limit ${attemptSeconds} s.`);
 		emptyDirectory();
 		const options = aptOptions(sources, mirror, attempt);
 		const install = ["install", "-y", "--no-install-recommends", "--fix-broken"];
@@ -223,7 +219,7 @@ function installFromApt(systemChanged) {
 		return;
 	}
 	asRoot(["rm", "-rf", dir]);
-	throw new Error(`The browser packages did not install in ${attempts} attempts.`);
+	throw new Error(`The browser packages did not install in ${list.length} attempts.`);
 }
 
 try {

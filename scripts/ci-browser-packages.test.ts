@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 const script = resolve("scripts/ci-browser-packages.mjs");
 const AZURE = "http://azure.archive.ubuntu.com/ubuntu/";
 const ARCHIVE = "http://archive.ubuntu.com/ubuntu/";
+const SIGNED_BY = "Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg";
 const PACKAGES = ["fonts-one", "libtwo1"];
 
 // The fake commands keep their state in $FAKE: a log of calls and the set of installed packages.
@@ -19,7 +20,10 @@ echo "limit $2" >> "$FAKE/log"
 shift 2
 for option; do
 	case "$option" in Dir::Etc::sourceparts=*)
-		[ -n "$SLOW_MIRROR" ] && grep -rq "$SLOW_MIRROR" "\${option#*=}" && exit 124 ;;
+		if [ -n "$SLOW_MIRROR" ] && grep -rq "$SLOW_MIRROR" "\${option#*=}"; then
+			sed -n 's/^URIs: //p' "\${option#*=}"/*.sources >> "$FAKE/log"
+			exit 124
+		fi ;;
 	esac
 done
 exec "$@"
@@ -27,6 +31,7 @@ exec "$@"
 	"apt-get": `#!/bin/sh
 for option; do
 	case "$option" in
+	Dir::Etc::sourcelist=*) main="\${option#*=}" ;;
 	Dir::Etc::sourceparts=*) parts="\${option#*=}" ;;
 	Dir::Cache::Archives=*) archives="\${option#*=}" ;;
 	update) action=update ;;
@@ -34,6 +39,10 @@ for option; do
 	--no-download) action=install ;;
 	esac
 done
+{
+	printf '%s\\n' "$@"
+	cat "$main" "$parts"/*
+} >> "$FAKE/apt-inputs" || exit 1
 mirror=$(sed -n 's/^URIs: //p' "$parts"/*.sources)
 echo "apt-get $action $mirror" >> "$FAKE/log"
 [ "$action" = update ] && [ -n "$BAD_MIRROR" ] && [ "$mirror" = "$BAD_MIRROR" ] && exit 100
@@ -75,7 +84,7 @@ function machine(mirrorList = `${AZURE}\tpriority:1\n${ARCHIVE}\tpriority:2\nhtt
 	mkdirSync(bin);
 	mkdirSync(join(apt, "sources.list.d"), { recursive: true });
 	for (const [name, text] of Object.entries(fakes)) writeFileSync(join(bin, name), text, { mode: 0o755 });
-	const source = "Types: deb\nURIs: mirror+file:/etc/apt/apt-mirrors.txt\nSuites: noble\n";
+	const source = `Types: deb\nURIs: mirror+file:/etc/apt/apt-mirrors.txt\nSuites: noble\n${SIGNED_BY}\n`;
 	writeFileSync(join(apt, "sources.list.d/ubuntu.sources"), source);
 	writeFileSync(join(apt, "apt-mirrors.txt"), mirrorList);
 
@@ -194,17 +203,32 @@ describe("ci-browser-packages", () => {
 	});
 
 	it("fails when no attempt works and leaves nothing to save", () => {
-		const { debs: dir, run } = machine(`${AZURE}\n`);
+		const { debs: dir, run } = machine(`${ARCHIVE}\n${ARCHIVE}\n`);
 		const result = run({ SLOW_MIRROR: "ubuntu.com" });
 
 		expect(result.status).toBe(1);
 		expect(result.stderr).toContain("did not install in 3 attempts");
 		expect(result.log.filter((line) => line.startsWith("limit"))).toHaveLength(3);
+		expect(result.log.filter((line) => line.startsWith("http"))).toEqual([
+			ARCHIVE,
+			AZURE,
+			"http://security.ubuntu.com/ubuntu/",
+		]);
 		expect(existsSync(dir)).toBe(false);
 	});
 
 	it("keeps the signature check of apt on", () => {
-		const text = readFileSync(script, "utf8");
-		expect(text).not.toMatch(/AllowUnauthenticated|allow-unauthenticated|AllowInsecure|trusted=yes|Check-Valid-Until/i);
+		const { apt, root, run } = machine();
+		writeFileSync(join(apt, "sources.list"), `deb ${AZURE} noble main\n`);
+		writeFileSync(join(apt, "sources.list.d/updates.list"), `deb ${AZURE} noble-updates main\n`);
+		const result = run({ BAD_MIRROR: AZURE });
+
+		expect(result.status, result.output).toBe(0);
+		const inputs = readFileSync(join(root, "apt-inputs"), "utf8");
+		expect(inputs.split("\n").filter((line) => line === SIGNED_BY)).toHaveLength(4);
+		expect(inputs).not.toMatch(
+			/AllowUnauthenticated|AllowInsecureRepositories|AllowDowngradeToInsecureRepositories|--allow-unauthenticated|--force-yes|Check-Valid-Until/i,
+		);
+		expect(inputs).not.toMatch(/trusted\s*[:=]\s*(yes|true|1)/i);
 	});
 });
