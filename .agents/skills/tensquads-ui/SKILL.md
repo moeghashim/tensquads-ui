@@ -128,11 +128,11 @@ Long, skip for one screen: the design guide, https://tensquads-ui-preview.moe-67
 
 - For one screen, the start rules above and the closest template are enough. For more than one screen, a new layout or a new component, first read [DESIGN.md](https://github.com/moeghashim/tensquads-ui/blob/main/DESIGN.md) (also `/foundations/guide.md` on the site). The components alone do not make a tensquads screen. Pick the closest page layout, build it, then compare it with its reference screen. Cards are `--ts-surface` on the `--ts-canvas` ground with a subtle line and a small shadow (PLAN.md D51).
 - Read the installed [`ui-sdk` skill](../ui-sdk/SKILL.md) for behaviors, composition and accessibility. This skill does not replace it.
-- Read the page of each component before you use it: `npx tensquads-ui docs <Name>`. For a version that you did not install, read the page in that commit.
+- Read the page of each component before you use it: `npx tensquads-ui docs <Name>`. For another release, read the page at its Git tag.
 
 ## Install notes
 
-If pnpm 10 reports `ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`, add `@tensquads/ui` to `onlyBuiltDependencies` in `pnpm-workspace.yaml`. React and React DOM are peer dependencies (19.2 or newer within 19.x). The App Router needs Next.js 16 or newer. `fonts.css` self-hosts IBM Plex Sans, IBM Plex Sans Arabic and JetBrains Mono. See the [touch-screen typography rule](../../../DESIGN.md#type).
+For Git installs and pnpm build approval, see [Install from the Git address](../../../README.md#install-from-the-git-address). React and React DOM are peer dependencies (19.2 or newer within 19.x). The App Router needs Next.js 16 or newer. `fonts.css` self-hosts IBM Plex Sans, IBM Plex Sans Arabic and JetBrains Mono. See the [touch-screen typography rule](../../../DESIGN.md#type).
 
 ## Compose components
 

@@ -147,7 +147,7 @@ The footer's Credits link opens the home page's Credits section in the selected 
 
 Coding agents can start at [start.md](https://tensquads-ui-preview.moe-678.workers.dev/start.md). The same page is available at `/AGENTS.md`, `/agents.md` and `/skill.md`. The short index in the [repository](llms.txt) and on the [site](https://tensquads-ui-preview.moe-678.workers.dev/llms.txt) opens with this page and lists each component on one line. Use `/components.json` for the component catalog, props and OpenUI signatures. The sitemap at `/sitemap.xml` lists the HTML pages. [llms-full.txt](https://tensquads-ui-preview.moe-678.workers.dev/llms-full.txt) contains the full text of the site pages.
 
-Send `Accept: text/markdown` or `Accept: text/plain` to a page URL to get Markdown without adding `.md`. If the page is missing, the site returns a plain-text 404 that lists the closest page paths. Unknown `.md` paths get the same response. For pinned APIs, read the component docs in the installed commit. The Get started twin covers the README's consumer setup (install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens); the README also covers custom providers, detailed component contracts, and repository development.
+Send `Accept: text/markdown` or `Accept: text/plain` to a page URL to get Markdown without adding `.md`. If the page is missing, the site returns a plain-text 404 that lists the closest page paths. Unknown `.md` paths get the same response. For the API of your installed version, run `npx tensquads-ui docs <Name>` in your app. The Get started twin covers the README's consumer setup (install, styles, agent skills, React, OpenUI client and server, Next.js App Router, and agent-ready screens); the README also covers custom providers, detailed component contracts, and repository development.
 
 Every site page has a Markdown twin at its path plus `.md`, served as `text/markdown; charset=utf-8`. The home page uses `/index.md`. Use the footer's View as Markdown link where available, or the HTML discovery link (`rel="alternate"`, `type="text/markdown"`). The builder has no site footer. These discovery links preserve the selected language through `?locale=ar` where translated copy is available. For example, `/foundations/colour.md?locale=ar` has Arabic headings. The preview build generates these documents from the same sources as the HTML pages and fails if a route has no Markdown twin. Generated foundation tables include both light and dark values where the tokens differ by theme.
 
@@ -267,13 +267,7 @@ Follow the [coding-agent reading order](#for-coding-agents). Import library icon
 
 Check the [consumer requirements](#requirements) before setting up an App Router project.
 
-1. **Install the released package:**
-
-   ```sh
-   npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
-   ```
-
-   Or with pnpm: `pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz` (see [Install](#install)).
+1. **[Install the released package](#install)** with npm or pnpm.
 
 2. **Import styles in `app/globals.css` in this exact order:**
 
@@ -587,7 +581,7 @@ Install `@ui-sdk/react` as a direct dependency at the exact version `@tensquads/
 pnpm add -E @ui-sdk/react@0.1.0-beta.26
 ```
 
-After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` (or the pinned commit's `package.json`) and match that exact version.
+After upgrading `@tensquads/ui`, read `dependencies["@ui-sdk/react"]` in `node_modules/@tensquads/ui/package.json` and match that exact version.
 
 Create the bridge once in a client-only module (start with `"use client"` in Next.js or import it only from client code), and register WebMCP tools with `allow: (step) => !step.confirm`:
 
