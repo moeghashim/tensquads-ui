@@ -39,7 +39,7 @@ describe("isolateCurrency", () => {
 						limit: 500_000_000,
 						amount: 120_000_000,
 						bot: "petra",
-						taskId: null,
+						taskId: "1042",
 					}}
 				/>
 				<StatTile label="المبيعات" value={money.format(1260)} />
