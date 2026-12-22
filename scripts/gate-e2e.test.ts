@@ -442,7 +442,7 @@ describe("planFullGate", () => {
 				smokeRoutes: ["/components/Timeline"],
 			}),
 		});
-		const durations = { "e2e/a.spec.ts": 500, "e2e/b.spec.ts": 100, "e2e/c.spec.ts": 1 };
+		const durations = { "e2e/a.spec.ts": 1000, "e2e/b.spec.ts": 100, "e2e/c.spec.ts": 1 };
 
 		const result = planFullGate({ changedFiles: ["e2e/a.spec.ts", timeline], select, workers: 5, durations });
 		expect(result.specs).toEqual(["e2e/a.spec.ts", SMOKE_RUNNER_SPEC]);
@@ -460,8 +460,8 @@ describe("planFullGate", () => {
 describe("predictSeconds", () => {
 	it("converts CI worker seconds to Mac wall seconds and counts smoke routes one by one", () => {
 		const durations = { "e2e/a.spec.ts": 100, [SMOKE_RUNNER_SPEC]: 90 };
-		// (100 s * 1.7 + 10 routes * 7 s) / 5 workers
-		expect(predictSeconds({ specs: ["e2e/a.spec.ts", SMOKE_RUNNER_SPEC], smokeRoutes: Array(10).fill("/") }, durations, 5)).toBe(48);
+		// (100 s * 0.7 + 10 routes * 4 s) / 5 workers
+		expect(predictSeconds({ specs: ["e2e/a.spec.ts", SMOKE_RUNNER_SPEC], smokeRoutes: Array(10).fill("/") }, durations, 5)).toBe(22);
 	});
 
 	it("uses half of the CPU cores as workers", () => {
@@ -663,7 +663,7 @@ describe("runGateE2E", () => {
 			const spec = "e2e/home-stage.spec.ts";
 			mkdirSync(join(cwd, "e2e"));
 			writeFileSync(join(cwd, spec), "");
-			writeFileSync(join(cwd, "e2e/durations.json"), JSON.stringify({ durations: { [spec]: 500 } }));
+			writeFileSync(join(cwd, "e2e/durations.json"), JSON.stringify({ durations: { [spec]: 1000 } }));
 			const runCommand = vi.fn().mockReturnValue(3);
 			const logs: string[] = [];
 			const exitCode = await runGateE2E({
@@ -705,7 +705,7 @@ describe("runGateE2E", () => {
 			expect(runCommand.mock.calls[0]?.[1]).toEqual(fixedArgs);
 			expect(runCommand.mock.calls[0]?.[2].env.SMOKE_ROUTES).toBe(fixedEnv);
 			expect(logs.filter((line) => line.includes("durations.json"))).toHaveLength(1);
-			expect(logs.join("\n")).toContain("predicted browser test time: 4s");
+			expect(logs.join("\n")).toContain("predicted browser test time: 2s");
 		} finally {
 			rmSync(cwd, { recursive: true, force: true });
 		}
