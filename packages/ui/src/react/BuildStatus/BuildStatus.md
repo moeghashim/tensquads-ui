@@ -65,23 +65,25 @@ Layout uses logical properties, so the meter fills from the inline start and the
 
 - Only the squadmate in the "Now" card acts out its state (D33). Row portraits can travel during a handoff without playing a state animation.
 - The title and the status line rise 6 px and fade in when their text changes (`--ts-duration-enter`, `--ts-ease-enter`). They do not animate on the first render.
-- The progress bar and the running meter segment move with `--ts-ease-move` (`--ts-duration-spring-smooth`) when the host sends a new `progress`. No timer in the component moves progress.
-- A light travels along the bar every 1.6 s, only while a stage is running and not complete.
-- **Stage handoff** (D73). A handoff plays when the running stage’s `id` changes between consecutive renders. It works in either direction, including jumps over multiple stages.
-  1. The portrait of the stage that was running travels from the "Now" card to the portrait place of its new row ("Done" when the build moved forward, "Next" when the owner went back). It shrinks from 44 px to 30 px on the way.
-  2. The portrait of the new running stage travels from its old row into the "Now" card and grows from 30 px to 44 px.
-  3. Rows and list labels that stay glide to their new places. A portrait inside a row that stays moves with its row.
-  4. The text of a row that is new in its list rises in halfway through the travel duration. A row that is new in "Done" shows a light success tint (`--ts-success-surface`) that fades once (`--ts-duration-spring-gentle`, `--ts-ease-basic`).
-  5. After 60% of the travel duration, the scene and footer begin to rise into view.
+- The progress bar and the running meter segment move with `--ts-ease-move` (`--ts-duration-spring-smooth`) when the host sends a new `progress`. No timer in the component moves progress. A full-width fill slides into view inside its clipped track, so a new value needs no layout and the round end does not distort. Only the bar of this panel works this way; `Progress` elsewhere is unchanged.
+- A light travels along the bar every 1.6 s, only while a stage is running and not complete. The light, the indeterminate segments and the fills move with `translate` and mirror in RTL. A running panel that gets no new props does no layout.
+- **Stage handoff** (D73, D75). A handoff plays when the running stage’s `id` changes between consecutive renders. It works in either direction, including jumps over multiple stages. It ends within 700 ms.
+  1. The old contents of the "Now" card stay as a picture that fades where it was (`--ts-duration-exit`). The picture is hidden from assistive technology, is inert, has no duplicate IDs, is clipped to the visible edge of the card and is removed when it has faded or the handoff is cancelled.
+  2. The new title, status, bar, scene and footer start to rise after half of `--ts-duration-exit`, so the card is never empty.
+  3. The edge of the card moves to its new height with the same duration and spring as the rows under it (`--ts-duration-spring-smooth`). The card has its new size at once; the background, border and contents are clipped to the moving edge. No gap or overlap can open.
+  4. The portrait of the stage that was running travels from the "Now" card to its new row ("Done" when the build moved forward, "Next" when the owner went back) and shrinks from 44 px to 30 px. The portrait of the new running stage travels from its old row into the "Now" card and grows. Both bend toward the inline end, so they pass beside each other.
+  5. Rows and list labels that stay glide to their new places. A portrait inside a row that stays moves with its row.
+  6. A new row has no visible box until its portrait arrives (60% of the travel duration). Then its box and text appear, and a row that is new in "Done" shows a success tint (`--ts-success-surface`) that fades once. A list label that is new appears at the same time, so that nothing passes over it.
+  7. The bar of the new stage is a new bar. It starts empty and moves to its value, and the meter segment of the new stage does the same. The segment of a finished stage fills to its end. A bar never runs backwards.
 
-  The travel uses the internal layout helper (D36) with `--ts-duration-spring-smooth` and the smooth spring. It follows the real positions of the elements, so it mirrors in RTL. The travelling portrait is the element at its new place, so the panel adds no copy, no announcement and no element to the accessibility tree. A portrait with no old place fades in. A second change during a travel starts from where the elements are. While the handoff plays, the root has `data-handoff` and a row or portrait with no old place has `data-handoff-enter`; both go away when the motion ends or is cancelled. The panel keeps its final size during the motion.
+  The travel uses the internal layout helper (D36) and follows the real positions of the elements, so it mirrors in RTL. A portrait with no old place fades in. A second change during a travel starts from where the elements are. While the handoff plays, the root has `data-handoff` and a row, label or portrait with no old place has `data-handoff-enter`; both go away when the motion ends or is cancelled. The scene and footer of the host are never mounted again.
 - Nothing travels on the first render, for a change of `title`, `status`, `progress`, `children` or `footer` only, or when either render has no running stage (including when every stage becomes done). A stage without an `agent` has no portrait. The rest of the handoff still plays.
 
 ## Reduced motion
 
 With `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` on the panel or an ancestor there is no light and no rise. Changed text fades in (`--ts-duration-basic`). The bar and the segment jump to their new value. The squadmate is still and shows its state with its badge.
 
-In a stage handoff nothing travels and nothing scales. The portraits, rows, row text, scene and footer appear at their final places with one fade (`--ts-duration-basic`, `--ts-ease-basic`), and a new "Done" row shows no tint. The preference is read when the handoff starts, after hydration. If the owner turns on reduced motion during a travel, the travel ends at the final state.
+In a stage handoff nothing travels, nothing scales and the card edge does not move. The picture of the old card fades. The portraits, rows, labels, row text, scene and footer appear at their final places with one fade (`--ts-duration-basic`, `--ts-ease-basic`), and a new "Done" row shows no tint. The new bar shows its value at once. The preference is read when the handoff starts, after hydration. If the owner turns on reduced motion during a travel, the travel ends at the final state.
 
 ## OpenUI
 
