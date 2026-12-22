@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
+import { createServer } from "node:net";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -212,13 +213,25 @@ function defaultRunCommand(command, args, { cwd, env }) {
 	return 1;
 }
 
-export function runGateE2E({
+export function chooseFreePort() {
+	return new Promise((resolvePort, reject) => {
+		const server = createServer();
+		server.once("error", reject);
+		server.listen(0, "127.0.0.1", () => {
+			const { port } = server.address();
+			server.close((error) => (error ? reject(error) : resolvePort(port)));
+		});
+	});
+}
+
+export async function runGateE2E({
 	dryRun = false,
 	cwd = DEFAULT_ROOT,
 	baseEnv = process.env,
 	git = defaultGit,
 	runSelector = defaultRunSelector,
 	runCommand = defaultRunCommand,
+	choosePort = chooseFreePort,
 	log = console.log,
 } = {}) {
 	const base = chooseBase({ cwd, git });
@@ -272,16 +285,20 @@ export function runGateE2E({
 		return 0;
 	}
 
+	// Gate runs that share a port would test each other's preview build.
+	const port = invocation.env.PREVIEW_PORT || String(await choosePort());
+	log(`[e2e:gate] port: ${port}`);
+
 	return runCommand(invocation.command, invocation.args, {
 		cwd,
-		env: invocation.env,
+		env: { ...invocation.env, PREVIEW_PORT: port },
 	});
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	try {
 		const { dryRun } = parseArgs(process.argv.slice(2));
-		const exitCode = runGateE2E({ dryRun });
+		const exitCode = await runGateE2E({ dryRun });
 		process.exit(exitCode);
 	} catch (error) {
 		console.error(error instanceof Error ? error.message : String(error));
