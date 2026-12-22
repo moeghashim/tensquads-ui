@@ -269,7 +269,8 @@
 		block-size: 11rem;
 	}
 
-	[data-play-card] .ts-starter-cards {
+	/* One column in every specimen, so the home cards do not squeeze two. */
+	.component-card__specimen .ts-starter-cards {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
