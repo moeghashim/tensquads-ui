@@ -2,16 +2,6 @@
 
 Previous and next version controls with a localized counter (`2 of 3` / `٢ من ٣`) for switching between reply branches. Pair with `BranchSwitcherContent` to animate the reply swap.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `value` | `number` | Controlled 1-based branch index (`1..total`). |
-| `defaultValue` | `number` | Initial 1-based branch index when uncontrolled. Defaults to `1`. |
-| `total` | `number` | Total number of reply versions. |
-| `onValueChange` | `(value: number, details: { direction: "prev" \| "next" }) => void` | Called when the active branch changes. |
-| `disabled` | `boolean` | Disables both navigation buttons. |
-| `locale` | `"en" \| "ar"` | Controls digit formatting and default labels. Defaults to `"en"`. |
-| `labels` | `BranchSwitcherLabels` | Overrides default copy for `group`, `previous`, `next`, and `formatCount`. |
-
 `BranchSwitcherContent` accepts `branchKey`, `direction` (`"next" | "prev"`, default `"next"`), and `children`. Change `branchKey` with the active branch to remount its content and restart the entry animation. Local state inside that content resets on each branch change.
 
 ## Keyboard and motion
@@ -23,26 +13,71 @@ Press Previous or Next with Enter or Space, or use Left and Right arrow keys ins
 `BranchSwitcherContent` fades in the replacement content over `--ts-duration-basic` with a directional inline offset that mirrors in RTL; reduced motion fades without movement.
 
 ```tsx
-import { useState } from "react";
 import { BranchSwitcher, BranchSwitcherContent, type BranchDirection } from "@tensquads/ui/react";
+import { useState } from "react";
 
-const [branch, setBranch] = useState(1);
-const [direction, setDirection] = useState<BranchDirection>("next");
+const replies = ["Refund approved.", "Refund approved. A replacement ships today.", "I need one photo of the damage."];
 
-<>
-  <BranchSwitcherContent branchKey={branch} direction={direction}>
-    <p>Version {branch}</p>
-  </BranchSwitcherContent>
-  <BranchSwitcher
-    value={branch}
-    total={3}
-    onValueChange={(next, details) => {
-      setDirection(details.direction);
-      setBranch(next);
-    }}
-  />
-</>
+export function ReplyVersions() {
+	const [branch, setBranch] = useState(1);
+	const [direction, setDirection] = useState<BranchDirection>("next");
+
+	return (
+		<>
+			<BranchSwitcherContent branchKey={branch} direction={direction}>
+				<p>{replies[branch - 1]}</p>
+			</BranchSwitcherContent>
+			<BranchSwitcher
+				value={branch}
+				total={replies.length}
+				onValueChange={(next, details) => {
+					setDirection(details.direction);
+					setBranch(next);
+				}}
+			/>
+		</>
+	);
+}
 ```
+
+## Props
+
+### BranchSwitcher
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `number` | No | — | Branch index from 1 (controlled). |
+| `defaultValue` | `number` | No | `1` | Branch index at first render. |
+| `total` | `number` | Yes | — | Number of reply versions. |
+| `onValueChange` | `(value: number, details: BranchChangeDetails) => void` | No | — | Called when the branch changes. |
+| `disabled` | `boolean` | No | `false` | Disables both buttons. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Digit format and default labels. |
+| `labels` | `BranchSwitcherLabels` | No | — | Overrides default copy. |
+
+Other `<div>` props are forwarded.
+
+### BranchSwitcherContent
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `branchKey` | `string \| number` | Yes | — | A new value remounts the content and plays the entry motion. State inside resets. |
+| `direction` | `"prev" \| "next"` | No | `"next"` | Direction of the entry motion. |
+| `children` | `ReactNode` | No | — | Content of the branch. |
+
+### BranchChangeDetails
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `direction` | `"prev" \| "next"` | Yes | Button that changed the branch. |
+
+### BranchSwitcherLabels
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `group` | `string` | No | Name of the group. |
+| `previous` | `string` | No | Name of the previous button. |
+| `next` | `string` | No | Name of the next button. |
+| `formatCount` | `(current: number, total: number) => string` | No | Counter text. |
 
 ## OpenUI
 

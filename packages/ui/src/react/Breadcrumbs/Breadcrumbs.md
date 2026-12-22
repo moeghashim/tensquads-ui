@@ -40,3 +40,7 @@ Use `Breadcrumbs(label?, items)`. The OpenUI definition accepts serializable `la
 Links transition colour on hover over `--ts-duration-basic` and `--ts-ease-basic`, and show the 2px `--ts-ring` focus outline on keyboard focus. Layout uses logical properties and mirrors separators in RTL.
 
 Credits: component ideas from UI Stacks (MIT), rebuilt with Agent-UI tokens and `@ui-sdk/core`.
+
+## Props
+
+None of the parts add props. `Breadcrumbs`, `BreadcrumbsList`, `BreadcrumbsItem`, `BreadcrumbsLink`, `BreadcrumbsPage`, `BreadcrumbsSeparator` and `BreadcrumbsEllipsis` take the native props of their element and `render`. `BreadcrumbsSeparator` and `BreadcrumbsEllipsis` use `children` to replace the default chevron or `…`.
