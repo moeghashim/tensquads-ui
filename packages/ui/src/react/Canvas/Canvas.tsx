@@ -627,7 +627,7 @@ const canvas = definePrimitive({
 							api.moving.moveBy(api.groupFor(key), delta[0] ?? 0, delta[1] ?? 0, { reason: "move-key", event });
 							// The host passes the new place back first, then a node that left the view comes back into it.
 							requestAnimationFrame(() => {
-								if (el.isConnected)
+								if (el.contains(el.ownerDocument.activeElement))
 									api.viewport.reveal(api.placeOf(el), { padding: 24 }, { reason: "focus-in" });
 							});
 						}

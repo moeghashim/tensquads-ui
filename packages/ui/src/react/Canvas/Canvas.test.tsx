@@ -672,6 +672,39 @@ describe("Canvas", () => {
 		expect(onViewportChange.mock.lastCall?.[0]).toMatchObject({ x: -1524, y: 0 });
 	});
 
+	it.each(["ltr", "rtl"] as const)("keeps the newly focused node in view after a queued move in %s", async (dir) => {
+		const onViewportChange = vi.fn();
+		const onNodeMove = vi.fn();
+		const distant: WorkflowGraph = {
+			nodes: [
+				{ id: "start", kind: "start", title: "Start", position: { x: 100, y: 30 } },
+				{ id: "end", kind: "end", title: "End", position: { x: 2000, y: 30 } },
+			],
+			edges: [],
+		};
+		const { container, getByRole } = render(
+			<Canvas
+				graph={distant}
+				label="Workflow"
+				dir={dir}
+				onNodeMove={onNodeMove}
+				onViewportChange={onViewportChange}
+			/>,
+		);
+		const root = container.querySelector<HTMLElement>('[data-slot="workflow-canvas"]')!;
+		vi.spyOn(root, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 500, 300));
+		Object.defineProperty(root, "clientWidth", { value: 500 });
+		const end = getByRole("option", { name: "End" });
+		const start = getByRole("option", { name: "Start" });
+		act(() => end.focus());
+		fireEvent.keyDown(end, { key: "ArrowDown", shiftKey: true });
+		expect(onNodeMove).toHaveBeenCalledOnce();
+		act(() => start.focus());
+		await act(async () => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))));
+		expect(start).toHaveFocus();
+		expect(onViewportChange.mock.lastCall?.[0]).toMatchObject({ x: -76, y: 0 });
+	});
+
 	it.each(["ltr", "rtl"] as const)("renders nodes and edges on the server in %s", (dir) => {
 		const markup = renderToStaticMarkup(<Canvas graph={graph} label="Workflow" dir={dir} />);
 		expect(markup).toContain('role="listbox"');
