@@ -111,11 +111,13 @@ describe("AccessBar", () => {
 			<AccessBar {...props} endsAt={start + 60_000} onLeave={onLeave} onRequestChanges={onRequestChanges} />,
 		);
 		fireEvent.click(screen.getByRole("button", { name: "Leave" }));
-		fireEvent.click(screen.getByRole("button", { name: "Allow changes" }));
+		const allow = screen.getByRole("button", { name: "Allow changes" });
+		allow.focus();
+		fireEvent.click(allow);
 		expect(onLeave).toHaveBeenCalledTimes(1);
 		expect(onRequestChanges).toHaveBeenCalledTimes(1);
 		view.rerender(<AccessBar {...props} mode="edit" endsAt={start + 60_000} />);
-		expect(document.activeElement).toHaveTextContent("Viewing Harbor Grill");
+		expect(screen.getByText("Harbor Grill").closest("p")).toHaveFocus();
 	});
 
 	it("keeps its actions away from a page agent", async () => {
