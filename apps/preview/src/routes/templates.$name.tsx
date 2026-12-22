@@ -36,7 +36,7 @@ import { StageHeading, TemplateStages, TemplateTools, templateStages } from "../
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath, slugifyHeading } from "../markdown-path";
-import { getPreviewState, type Locale } from "../state";
+import { type Direction, getPreviewState, type Locale } from "../state";
 import {
 	formatComponentCount,
 	formatTemplateNumber,
@@ -158,11 +158,24 @@ function SettingsPreview({ locale }: { locale: Locale }) {
 }
 
 // The preview keeps the theme on the page only, so it does not write the site's stored theme.
-function OwnerHomePreview({ locale, theme }: { locale: Locale; theme: "light" | "dark" }) {
+function OwnerHomePreview({
+	locale,
+	theme,
+	dir,
+}: {
+	locale: Locale;
+	theme: "light" | "dark";
+	dir: Direction | undefined;
+}) {
+	const [language, setLanguage] = useState(locale);
+	useEffect(() => {
+		if (dir) document.documentElement.dir = dir;
+	});
 	const [chosen, setChosen] = useState<"light" | "dark">();
 	return (
 		<OwnerHome
-			locale={locale}
+			locale={language}
+			onLocaleChange={setLanguage}
 			theme={chosen ?? theme}
 			onThemeChange={(next) => {
 				document.documentElement.dataset.theme = next;
@@ -651,7 +664,9 @@ function TemplatePage() {
 		if (name === "list-detail") {
 			return <ListDetailPreview locale={locale} links={{ ...links, orders: href(name) }} />;
 		}
-		if (name === "owner-home") return <OwnerHomePreview locale={locale} theme={previewThemeValue} />;
+		if (name === "owner-home") {
+			return <OwnerHomePreview key={locale} locale={locale} theme={previewThemeValue} dir={explicitDir} />;
+		}
 		if (name === "products") {
 			return <Products locale={locale} links={{ ...links, products: href(name) }} />;
 		}

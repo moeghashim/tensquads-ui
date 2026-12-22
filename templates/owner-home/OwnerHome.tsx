@@ -20,7 +20,7 @@ import {
 	ThemeToggle,
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { type OwnerHomeData, ownerHomeData } from "./data";
 
 export type OwnerHomeProps = {
@@ -34,13 +34,17 @@ export type OwnerHomeProps = {
 export function OwnerHome({ data = ownerHomeData, locale = "en", onLocaleChange, ...appearance }: OwnerHomeProps) {
 	const [choice, setChoice] = useState({ from: locale, shown: locale });
 	if (choice.from !== locale) setChoice({ from: locale, shown: locale });
-	const shown = choice.shown;
+	const { shown } = choice;
+	useEffect(() => {
+		const root = document.documentElement;
+		root.lang = shown;
+		root.dir = shown === "ar" ? "rtl" : "ltr";
+	}, [shown]);
+
 	const copy = data[shown];
 	const changeLocale = () => {
 		const next = shown === "en" ? "ar" : "en";
 		setChoice({ from: locale, shown: next });
-		document.documentElement.lang = next;
-		document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
 		onLocaleChange?.(next);
 	};
 

@@ -159,7 +159,7 @@ const templateDocs = {
 
 test("owner home controls work", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/owner-home"), "Route /templates/owner-home not in E2E_ROUTES");
-	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/templates/owner-home");
+	await page.goto("/templates/owner-home?locale=en&theme=light");
 	const preview = page.frameLocator(".stage-frame");
 	await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
 
@@ -186,6 +186,20 @@ test("owner home controls work", async ({ page }) => {
 	// The request keeps the owner's words. The line about Petra changes.
 	await expect(preview.getByText("Plan a cake", { exact: true })).toBeVisible();
 	await expect(preview.getByText("بترا، قائدة الفريق")).toBeVisible();
+});
+
+test("owner home respects an explicit preview direction across language changes", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/owner-home"), "Route /templates/owner-home not in E2E_ROUTES");
+	await openPreview(page, { locale: "en", direction: "rtl", theme: "light" }, "/templates/owner-home");
+	const preview = page.frameLocator(".stage-frame");
+	const root = preview.locator("html");
+	await expect(root).toHaveAttribute("data-hydrated", "true");
+	await expect(root).toHaveAttribute("dir", "rtl");
+	await preview.getByRole("button", { name: "العربية" }).click();
+	await expect(root).toHaveAttribute("lang", "ar");
+	await preview.getByRole("button", { name: "English" }).click();
+	await expect(root).toHaveAttribute("lang", "en");
+	await expect(root).toHaveAttribute("dir", "rtl");
 });
 
 test("owner home declines the decision", async ({ page }) => {

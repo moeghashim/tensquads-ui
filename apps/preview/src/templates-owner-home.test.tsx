@@ -12,6 +12,8 @@ test("a new business starts with its own queue and pending decision", async () =
 	fireEvent.click(screen.getByRole("button", { name: "Approve" }));
 	expect(await screen.findByText("Send the flour order")).toBeTruthy();
 	rerender(<OwnerHome data={structuredClone(ownerHomeData)} locale="ar" />);
+	expect(document.documentElement.lang).toBe("ar");
+	expect(document.documentElement.dir).toBe("rtl");
 	expect(screen.getByText("إرسال طلب الدقيق")).toBeTruthy();
 
 	const data = structuredClone(ownerHomeData);
@@ -23,6 +25,8 @@ test("a new business starts with its own queue and pending decision", async () =
 	data.en.stats[1] = { label: "Cups", value: 512, format: "number", change: -0.04, foot: "vs yesterday" };
 	data.en.tasks[1] = { id: "tea", agent: "rio", title: "Print the tea list", state: "queued" };
 	rerender(<OwnerHome data={data} />);
+	expect(document.documentElement.lang).toBe("en");
+	expect(document.documentElement.dir).toBe("ltr");
 	expect(screen.queryByText("Send the flour order")).toBeNull();
 	expect(screen.getByText("$130.02")).toBeTruthy();
 	expect(screen.getByText("Your limit $65.01")).toBeTruthy();
@@ -32,8 +36,14 @@ test("a new business starts with its own queue and pending decision", async () =
 	expect(screen.getByText("-4%")).toBeTruthy();
 });
 
-test("the tasks follow the language", () => {
-	render(<OwnerHome />);
+test("the document and tasks follow the initial language and button", () => {
+	render(<OwnerHome locale="ar" />);
+	expect(document.documentElement.lang).toBe("ar");
+	expect(document.documentElement.dir).toBe("rtl");
+	fireEvent.click(screen.getByRole("button", { name: "English" }));
+	expect(document.documentElement.lang).toBe("en");
+	expect(document.documentElement.dir).toBe("ltr");
+	expect(screen.getByText("Pack the morning orders")).toBeTruthy();
 	fireEvent.click(screen.getByRole("button", { name: "العربية" }));
 	expect(document.documentElement.dir).toBe("rtl");
 	expect(screen.getByText("تجهيز طلبات الصباح")).toBeTruthy();
