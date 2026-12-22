@@ -238,6 +238,7 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 		arrived();
 		root.removeAttribute("data-ob-transition");
 		root.removeAttribute("data-ob-dir");
+		root.removeAttribute("data-ob-old-preview");
 		root.style.removeProperty("--ob-old-x");
 		root.style.removeProperty("--ob-old-y");
 		if (!root.getAttribute("style")) root.removeAttribute("style");
@@ -252,6 +253,9 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 	};
 	root.setAttribute("data-ob-transition", motion);
 	root.setAttribute("data-ob-dir", shell.dir || "ltr");
+	// The old picture keeps the surface that it sat on.
+	const preview = shell.querySelector(".ob-workspace")?.getAttribute("data-preview") === "true";
+	root.toggleAttribute("data-ob-old-preview", preview);
 	runs.set(document, run);
 	release = forwardPresses(shell, run.settle);
 	try {

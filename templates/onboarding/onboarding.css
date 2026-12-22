@@ -1368,7 +1368,7 @@
 :root[data-ob-transition]::view-transition-old(ob-map),
 :root[data-ob-transition]::view-transition-old(ob-feed) {
 	mix-blend-mode: normal;
-	animation: ob-words-out var(--ts-duration-basic) var(--ts-ease-basic) both;
+	animation: ob-words var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
 :root[data-ob-transition]::view-transition-new(ob-head),
@@ -1379,7 +1379,36 @@
 :root[data-ob-transition]::view-transition-new(ob-map),
 :root[data-ob-transition]::view-transition-new(ob-feed) {
 	mix-blend-mode: normal;
-	animation: ob-words-in var(--ts-duration-basic) var(--ts-ease-basic) both;
+	animation: ob-words var(--ts-duration-basic) var(--ts-ease-basic) both;
+}
+
+/* The line of the wave is soft over a few pixels. */
+:root[data-ob-transition]::view-transition-old(ob-head),
+:root[data-ob-transition]::view-transition-old(ob-stat-0),
+:root[data-ob-transition]::view-transition-old(ob-stat-1),
+:root[data-ob-transition]::view-transition-old(ob-stat-2),
+:root[data-ob-transition]::view-transition-old(ob-stat-3),
+:root[data-ob-transition]::view-transition-old(ob-map),
+:root[data-ob-transition]::view-transition-old(ob-feed),
+:root[data-ob-transition]::view-transition-old(ob-bar),
+:root[data-ob-transition]::view-transition-old(ob-composer) {
+	mask:
+		linear-gradient(transparent calc(50% - var(--ts-space-1)), var(--ts-text) calc(50% + var(--ts-space-1))) 0 0 /
+		100% calc(200% + var(--ts-space-2)) no-repeat;
+}
+
+:root[data-ob-transition]::view-transition-new(ob-head),
+:root[data-ob-transition]::view-transition-new(ob-stat-0),
+:root[data-ob-transition]::view-transition-new(ob-stat-1),
+:root[data-ob-transition]::view-transition-new(ob-stat-2),
+:root[data-ob-transition]::view-transition-new(ob-stat-3),
+:root[data-ob-transition]::view-transition-new(ob-map),
+:root[data-ob-transition]::view-transition-new(ob-feed),
+:root[data-ob-transition]::view-transition-new(ob-bar),
+:root[data-ob-transition]::view-transition-new(ob-composer) {
+	mask:
+		linear-gradient(var(--ts-text) calc(50% - var(--ts-space-1)), transparent calc(50% + var(--ts-space-1))) 0 0 /
+		100% calc(200% + var(--ts-space-2)) no-repeat;
 }
 
 :root[data-ob-transition]::view-transition-old(ob-stat-0),
@@ -1414,23 +1443,23 @@
 
 :root[data-ob-transition]::view-transition-old(ob-bar) {
 	mix-blend-mode: normal;
-	animation: ob-words-out var(--ts-duration-basic) var(--ts-ease-basic) both;
+	animation: ob-words var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
 :root[data-ob-transition]::view-transition-new(ob-bar) {
 	mix-blend-mode: normal;
-	animation: ob-words-in var(--ts-duration-basic) var(--ts-ease-basic) both;
+	animation: ob-words var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
 /* The box where the owner writes is one thing that moves: its words change as in the other parts. */
 :root[data-ob-transition]::view-transition-old(ob-composer) {
 	mix-blend-mode: normal;
-	animation: ob-words-out var(--ts-duration-basic) var(--ts-ease-basic) both;
+	animation: ob-words var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
 :root[data-ob-transition]::view-transition-new(ob-composer) {
 	mix-blend-mode: normal;
-	animation: ob-words-in var(--ts-duration-basic) var(--ts-ease-basic) both;
+	animation: ob-words var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
 /* A card of the report keeps its scale and opens from its top corner. */
@@ -1505,43 +1534,71 @@
 }
 
 /*
- * A stage change: an edge crosses the work view from the side that the new view comes from. The new
- * view is behind the edge and the old one before it, so the area is never empty and two texts never
- * sit on each other. The old view holds for one `--ts-stagger` and then goes, faster and faster.
+ * A stage change: a soft edge crosses the work view from the side that the new view comes from. The
+ * old view fades out over a quarter of the width, so no word is cut. The new view is opaque where the
+ * edge has passed, so the area is never empty.
  */
 :root[data-ob-transition] {
 	--ob-shift: calc(-1 * var(--ts-space-4));
-	--ob-cut-old: inset(0 100% 0 0);
-	--ob-cut-new: inset(0 0 0 100%);
+	--ob-enter: var(--ts-space-4);
+	--ob-mask-side: to right;
+	--ob-mask-from: 0%;
+	--ob-mask-to: 100%;
+	--ob-old-surface: var(--ts-canvas);
+}
+
+:root[data-ob-old-preview] {
+	--ob-old-surface: var(--ts-surface);
 }
 
 :root[data-ob-transition="back"],
 :root[data-ob-transition="forward"][data-ob-dir="rtl"] {
 	--ob-shift: var(--ts-space-4);
-	--ob-cut-old: inset(0 0 0 100%);
-	--ob-cut-new: inset(0 100% 0 0);
+	--ob-enter: calc(-1 * var(--ts-space-4));
+	--ob-mask-side: to left;
+	--ob-mask-from: 100%;
+	--ob-mask-to: 0%;
 }
 
 :root[data-ob-transition="back"][data-ob-dir="rtl"] {
 	--ob-shift: calc(-1 * var(--ts-space-4));
-	--ob-cut-old: inset(0 100% 0 0);
-	--ob-cut-new: inset(0 0 0 100%);
+	--ob-enter: var(--ts-space-4);
+	--ob-mask-side: to right;
+	--ob-mask-from: 0%;
+	--ob-mask-to: 100%;
+}
+
+/* The old picture never leaves the sides or the end of the work area. */
+:root[data-ob-transition]::view-transition-group(ob-work) {
+	clip-path: inset(-100vh 0 0 0);
 }
 
 :root[data-ob-transition]::view-transition-old(ob-work) {
 	/* Over the live view, so an empty surface of the new one never hides the old one. */
 	z-index: 1;
-	animation: ob-leave-work var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
 }
 
-:root[data-ob-transition]::view-transition-new(ob-work) {
-	animation: ob-enter-work var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
+:root:is(
+	[data-ob-transition="back"],
+	[data-ob-transition="forward"]:not(:has(.ob-kiosk[data-theme="dark"]))
+)::view-transition-old(ob-work) {
+	background: var(--ob-old-surface);
+	mask: linear-gradient(var(--ob-mask-side), var(--ts-text) 44.444%, transparent 55.556%) 0 0 / 225% 100% no-repeat;
+	animation: ob-leave-work var(--ts-duration-spring-snappy) var(--ts-ease-basic) both;
 }
 
-/* The report does not travel: what has no name in the old view fades. */
+:root:is(
+	[data-ob-transition="back"],
+	[data-ob-transition="forward"]:not(:has(.ob-kiosk[data-theme="dark"]))
+)::view-transition-new(ob-work) {
+	mask: linear-gradient(var(--ob-mask-side), transparent 28.889%, var(--ts-text) 40%) 0 0 / 225% 100% no-repeat;
+	animation: ob-enter-work var(--ts-duration-spring-snappy) var(--ts-ease-basic) both;
+}
+
+/* The report does not travel: its parts are named, and the rest of the old view goes at once. */
 :root[data-ob-transition="report"]::view-transition-old(ob-work) {
-	--ob-shift: 0px;
-	animation: ob-fade-work var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
+	opacity: 0;
+	animation: none;
 }
 
 :root[data-ob-transition="report"]::view-transition-new(ob-work) {
@@ -1561,10 +1618,12 @@
 }
 
 :root[data-ob-transition="forward"]:has(.ob-kiosk[data-theme="dark"])::view-transition-old(ob-bar) {
+	mask: none;
 	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
 }
 
 :root[data-ob-transition="forward"]:has(.ob-kiosk[data-theme="dark"])::view-transition-new(ob-bar) {
+	mask: none;
 	animation: ob-show var(--ts-duration-enter) var(--ts-ease-enter) calc(var(--ts-duration-exit) / 2) both;
 }
 
@@ -1591,16 +1650,20 @@
 
 /* A bar that goes away fades: it has no new words to show. */
 :root[data-ob-transition]::view-transition-old(ob-bar):only-child {
+	mask: none;
 	animation-name: ob-leave;
 }
 
 /* The address row comes and goes with the same edge as the work view, so they never overlap. */
+/* The row lies over the old work view, so it shows only where that has faded. */
 :root[data-ob-transition]::view-transition-new(ob-tools):only-child {
-	animation: ob-enter-work var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
+	mask: linear-gradient(var(--ob-mask-side), transparent 44.444%, var(--ts-text) 55.556%) 0 0 / 225% 100% no-repeat;
+	animation: ob-wipe var(--ts-duration-spring-snappy) var(--ts-ease-basic) both;
 }
 
 :root[data-ob-transition]::view-transition-old(ob-tools):only-child {
-	animation: ob-cut-old var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
+	mask: linear-gradient(var(--ob-mask-side), var(--ts-text) 44.444%, transparent 55.556%) 0 0 / 225% 100% no-repeat;
+	animation: ob-wipe var(--ts-duration-spring-snappy) var(--ts-ease-basic) both;
 }
 
 /*
@@ -1642,33 +1705,41 @@
 
 @keyframes ob-leave-work {
 	from {
-		clip-path: inset(0);
+		mask-position: var(--ob-mask-from) 0;
 		translate: var(--ob-old-x, 0px) var(--ob-old-y, 0px);
 	}
 
 	to {
-		clip-path: var(--ob-cut-old);
+		mask-position: var(--ob-mask-to) 0;
 		translate: calc(var(--ob-old-x, 0px) + var(--ob-shift)) var(--ob-old-y, 0px);
 	}
 }
 
-@keyframes ob-cut-old {
+/* It shows just after the start: before the edge moves, nothing of it may peek past the old view. */
+@keyframes ob-enter-work {
 	from {
-		clip-path: inset(0);
+		mask-position: var(--ob-mask-from) 0;
+		translate: var(--ob-enter) 0;
+		opacity: 0;
+	}
+
+	10% {
+		opacity: 1;
 	}
 
 	to {
-		clip-path: var(--ob-cut-old);
+		mask-position: var(--ob-mask-to) 0;
+		translate: 0 0;
 	}
 }
 
-@keyframes ob-enter-work {
+@keyframes ob-wipe {
 	from {
-		clip-path: var(--ob-cut-new);
+		mask-position: var(--ob-mask-from) 0;
 	}
 
 	to {
-		clip-path: inset(0);
+		mask-position: var(--ob-mask-to) 0;
 	}
 }
 
@@ -1683,23 +1754,13 @@
 	}
 }
 
-@keyframes ob-words-out {
+@keyframes ob-words {
 	from {
-		clip-path: inset(0);
+		mask-position: 0 100%;
 	}
 
 	to {
-		clip-path: inset(100% 0 0 0);
-	}
-}
-
-@keyframes ob-words-in {
-	from {
-		clip-path: inset(0 0 100% 0);
-	}
-
-	to {
-		clip-path: inset(0);
+		mask-position: 0 0;
 	}
 }
 
@@ -1761,6 +1822,18 @@
 		.ob-idea .ob-chat-log
 	) {
 	animation: ob-arrive var(--ts-duration-enter) var(--ts-ease-enter) var(--ob-arrive-after) both;
+}
+
+/* Under the edge of a stage change, the new view is complete: its parts do not arrive again. */
+:root:is([data-ob-transition="back"], [data-ob-transition="forward"]:not(:has(.ob-kiosk[data-theme="dark"])))
+	.ob-shell:is([data-ob-arrive="forward"], [data-ob-arrive="back"])
+	:is(
+		.ob-work-content > :not(.ob-idea, .ob-kiosk) > *,
+		.ob-work-content > .ob-kiosk,
+		.ob-idea > .ob-idea__head > *,
+		.ob-idea .ob-chat-log
+	) {
+	animation: none;
 }
 
 .ob-shell[data-ob-arrive="report"]
