@@ -163,8 +163,8 @@ export function predictSeconds({ specs, smokeRoutes }, durations, workers) {
 export function changedSmokeRoutes(changedFiles) {
 	const routes = new Set();
 	for (const file of changedFiles) {
-		const component = /^packages\/ui\/src\/react\/([^/]+)\//.exec(file)?.[1];
-		if (component && component !== "internal") {
+		const component = /^packages\/ui\/src\/react\/([A-Z][^/]*)\//.exec(file)?.[1];
+		if (component) {
 			routes.add(`/components/${component === "OwnerMessage" ? "OwnerMessageView" : component}`);
 			continue;
 		}
@@ -246,6 +246,7 @@ export function planFullGate({
 		predictedSeconds: predict(),
 		leftForCI: {
 			unmappedFiles: unmapped,
+			mappedFiles: selected ? [] : kept,
 			smokeRoutes: droppedRoutes.sort(compareStrings),
 			specs: [
 				...droppedSpecs,
@@ -348,9 +349,7 @@ export async function runGateE2E({
 	git = defaultGit,
 	runSelector = defaultRunSelector,
 	select,
-	durations,
 	workers = defaultWorkers(),
-	specExists = (spec) => existsSync(resolve(cwd, spec)),
 	runCommand = defaultRunCommand,
 	choosePort = chooseFreePort,
 	log = console.log,
@@ -373,15 +372,15 @@ export async function runGateE2E({
 	const isFull = !plan || plan.mode === "full" || (plan.mode === "selected" && plan.specs.length === 0);
 	let reduced = null;
 	if (isFull) {
-		const weights = durations ?? gateDurations(cwd, log);
+		const durations = gateDurations(cwd, log);
 		const options = {
 			select:
 				select ??
 				((changedFiles) =>
-					selectE2E({ rootDir: cwd, changedFiles, eventName: "pull_request", durations: { durations: weights } })),
-			durations: weights,
+					selectE2E({ rootDir: cwd, changedFiles, eventName: "pull_request", durations: { durations } })),
+			durations,
 			workers,
-			specExists,
+			specExists: (spec) => existsSync(resolve(cwd, spec)),
 		};
 		if (plan) {
 			try {
@@ -428,6 +427,7 @@ export async function runGateE2E({
 		log("[e2e:gate] CI still has to run the full suite, which includes:");
 		for (const [label, items] of [
 			["changed files the gate cannot map", reduced.leftForCI.unmappedFiles],
+			["changed files whose plan together is the full suite", reduced.leftForCI.mappedFiles],
 			["smoke routes dropped for time", reduced.leftForCI.smokeRoutes],
 			["specs not run here", reduced.leftForCI.specs],
 		]) {

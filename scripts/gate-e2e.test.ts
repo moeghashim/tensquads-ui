@@ -345,7 +345,7 @@ describe("planFullGate", () => {
 		expect(result.smokeRoutes).toEqual(["/", "/chat", "/components/Button", "/components/Timeline", "/templates/dashboard"]);
 		expect(result.crawlRoutes).toEqual(["/components/Timeline"]);
 		expect(result.openuiComponents).toEqual(["Timeline"]);
-		expect(result.leftForCI).toEqual({ unmappedFiles: [copy], smokeRoutes: [], specs: [] });
+		expect(result.leftForCI).toEqual({ unmappedFiles: [copy], mappedFiles: [], smokeRoutes: [], specs: [] });
 	});
 
 	it("keeps mapped filters only when they cannot restrict a changed spec", () => {
@@ -382,6 +382,7 @@ describe("planFullGate", () => {
 			"/templates/dashboard",
 			"/templates/list",
 		]);
+		expect(result.leftForCI.mappedFiles).toEqual(["e2e/a.spec.ts", timeline]);
 		expect(result.crawlRoutes).toEqual([]);
 		expect(result.openuiComponents).toEqual([]);
 	});
@@ -441,6 +442,7 @@ describe("planFullGate", () => {
 		expect(result.smokeRoutes).toEqual([...FIXED_SMOKE_ROUTES].sort());
 		expect(result.leftForCI).toEqual({
 			unmappedFiles: [],
+			mappedFiles: [],
 			smokeRoutes: ["/components/Timeline"],
 			specs: ["e2e/b.spec.ts", "e2e/c.spec.ts"],
 		});
@@ -465,6 +467,7 @@ describe("predictSeconds", () => {
 			changedSmokeRoutes([
 				"packages/ui/src/react/OwnerMessage/OwnerMessage.tsx",
 				"packages/ui/src/react/internal/x.ts",
+				"packages/ui/src/react/workflow/geometry.ts",
 				"templates/workflows/x.tsx",
 				"templates/workflow-builder/x.tsx",
 				"package.json",
