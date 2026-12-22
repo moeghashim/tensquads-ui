@@ -110,7 +110,7 @@ Pills use `inset-inline-start`, so their places mirror in RTL. The lines, rings 
 
 Only the reading state and the live dot loop, and only while `state` is `searching`.
 
-Typing is a clip that uncovers the query, and the caret, the ring and the travelling dots move with `translate` and `scale`. No running search does layout in a frame.
+A changing `clip-path` reveals the query. The caret and travelling dots use `translate`, and the ring uses `scale`. These animations need no per-frame layout.
 
 ### Reduced motion
 
