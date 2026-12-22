@@ -117,7 +117,7 @@ test("uses segmented tabs and opens run timeline as a bottom sheet on phones", (
 	render(<TeamBoard locale="ar" />);
 
 	expect(screen.getByRole("heading", { name: "لوحة الفريق", level: 1 })).toBeTruthy();
-	expect(screen.getAllByText("عبر مو").length).toBeGreaterThanOrEqual(2);
+	expect(screen.getAllByText("عبر سام").length).toBeGreaterThanOrEqual(2);
 
 	const liveWorkTab = screen.getByRole("radio", { name: /العمل الجاري/ });
 	fireEvent.click(liveWorkTab);
