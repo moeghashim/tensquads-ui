@@ -1,0 +1,502 @@
+en light Northstar Goods 320,320,844,844 N
+Northstar Goods
+Store workspace
+Store workspace
+Overview
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Rio
+Marketing
+Online
+Zurich
+Finance
+Online
+Giza
+Inventory
+Online
+S
+Sam
+Store owner
+en dark Northstar Goods 320,320,844,844 N
+Northstar Goods
+Store workspace
+Store workspace
+Overview
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Rio
+Marketing
+Online
+Zurich
+Finance
+Online
+Giza
+Inventory
+Online
+S
+Sam
+Store owner
+ar light متجر النجم 320,320,844,844 ن
+متجر النجم
+مساحة عمل المتجر
+مساحة عمل المتجر
+نظرة عامة
+فريقك
+بترا
+قيادة الفريق
+بيزا
+الطلبات
+متصل
+كيوتو
+الدعم
+متصل
+ريو
+التسويق
+متصل
+زيورخ
+المالية
+متصل
+الجيزة
+المخزون
+متصل
+س
+سام
+مالك المتجر
+ar dark متجر النجم 320,320,844,844 ن
+متجر النجم
+مساحة عمل المتجر
+مساحة عمل المتجر
+نظرة عامة
+فريقك
+بترا
+قيادة الفريق
+بيزا
+الطلبات
+متصل
+كيوتو
+الدعم
+متصل
+ريو
+التسويق
+متصل
+زيورخ
+المالية
+متصل
+الجيزة
+المخزون
+متصل
+س
+سام
+مالك المتجر
+list-detail ن
+متجر النجم
+مساحة المتجر
+مساحة المتجر
+الطلبات
+فريقك
+بترا
+قائدة الفريق
+بيزا
+الطلبات
+متصل
+كيوتو
+الدعم
+متصل
+زيورخ
+المالية
+متصل
+س
+سام
+صاحب المتجر
+الطلبات
+
+طلبات متجرك، الأحدث أولًا.
+
+١ نوفمبر ٢٠٢٦
+–
+٢٦ نوفمبر ٢٠٢٦
+١ نوفمبر ٢٠٢٦ – ٢٦ نوفمبر ٢٠٢٦
+تصدير
+الطلبات
+١٢٨
+الحالة: الكل
+الطلبات
+الطلب	العميل	التاريخ	الحالة	الإجمالي
+#١٠٤٧	
+سا
+سارة القحطاني
+	٢٥ نوفمبر ٢٠٢٦	معلّق	‏٤١٢٫٠٠ ر.س.‏
+#١٠٤٦	
+عح
+عمر حداد
+	٢٥
+products ن
+متجر النجم
+مساحة المتجر
+مساحة المتجر
+المنتجات
+فريقك
+بترا
+تدير ٥ فرق
+الإسكندرية
+الكتالوج
+متصل
+بيزا
+الطلبات
+متصل
+الجيزة
+المخزون
+متصل
+كيوتو
+الدعم
+خامل
+س
+سام
+المالك
+المنتجات
+
+عدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد.
+
+إضافة منتج
+بيانات تجريبية
+الكل
+٤٠
+تصفية
+	
+المنتج
+	
+السعر · ر.س.
+	
+المخزون
+	
+الحالة
+	
+الفئة
+	
+آخر تحديث
+	
+مميز
+	
+الوصف العربي
+٢٨/٤٠
+
+
+	
+ع
+عود كمبودي ملكي ١٠٠ مل
+	
+٨٩٠٫٠٠
+	
+١٤
+	
+
+workflow-builder العقد
+/
+فرز طلبات الدعم
+قيد التشغيل
+إيقاف مؤقت
+شاهد بترا تبني
+الدليل
+ترتيب الخطوات
+⌘⇧L
+البداية
+تصنيف:
+تصنيف الطلب
+منطق · تصنيف
+استرداد
+سؤال
+أخرى
+وكيل:
+وكيل الاسترداد
+وكيل · بيزا
+وكيل:
+إجابة من الأسئلة الشائعة
+وكيل · دلفي
+بانتظارك
+موافقة المستخدم:
+طلب قرار بشري
+منطق · موافقة المستخدم
+النهاية
+عرض الخطوة التالية
+إضافة خطوة
+A
+الأساسيات
+وكيل
+المنطق
+تصنيف
+شرط
+حلقة تكرار
+موافقة المستخدم
+الأدوات
+بحث في ال
+callback support-duplicate
+Vite 0 N
+Northstar Goods
+Store workspace
+Store workspace
+Overview
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Rio
+Marketing
+Online
+Zurich
+Finan
+Vite 1 Petra
+
+Squad lead
+
+Replay
+Any refunds waiting?
+Kyoto
+Review refund requests
+Done
+
+Kyoto reviewed the refund queue. One case needs your instructions.
+
+Instructio
+Vite 2 N
+Northstar Goods
+Store workspace
+Store workspace
+Chat
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Rio
+Marketing
+Online
+Zurich
+Finance
+O
+Vite 3 Store overview
+
+Revenue, orders and work across your squad.
+
+Sample data
+Revenue
+$8,420
++12% vs last week
+This week
+Orders
+186
+This week
+Average order
+$45.27
+Th
+Vite 4 N
+Northstar Goods
+Store workspace
+Store workspace
+Overview
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Rio
+Marketing
+Online
+Zurich
+Finan
+Vite 5 Accounts
+
+See companies, subscription plans and active squads.
+
+Companies
+4
+Companies
+Company	Plan	Status	Squads
+
+NG
+Northstar Goods
+northstar.example
+	Growth	A
+Vite 6 N
+Northstar Goods
+Store workspace
+Store workspace
+Accounts
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Rio
+Marketing
+Online
+Zurich
+Finan
+Vite 7 N
+Northstar Goods
+Store workspace
+Store workspace
+Orders
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Zurich
+Finance
+Online
+S
+Sam
+Store o
+Vite 8 tensquads
+Idea
+Market
+Website
+Menu
+Launch
+Demo data
+Getting to know your idea
+Petra · Master
+
+I'm Petra. Tell me what you want to open and I'll coordinate the s
+Vite 9 N
+Northstar Goods
+Store workspace
+Store workspace
+Products
+Your squad
+Petra
+Runs 5 squads
+Alexandria
+Catalog
+Online
+Pisa
+Orders
+Online
+Giza
+Inventory
+Online
+Kyo
+Vite 10 Rules
+
+Decide what your squad can do and when it should ask you.
+
+Rulebook
+3
+Refund requests
+
+Kyoto handles refunds within your limit.
+
+Order tracking
+
+Pisa upd
+Vite 11 N
+Northstar Goods
+Store workspace
+Store workspace
+Rules
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Rio
+Marketing
+Online
+Zurich
+Finance
+
+Vite 12 S
+Store workspace
+Store workspace
+Store workspace
+Team board
+Your squad
+Petra
+Squad lead
+Pisa
+Orders
+Online
+Kyoto
+Support
+Online
+Zurich
+Finance
+Online
+Giza
+Inve
+Vite 13 Nodes
+/
+Support triage
+Running
+Pause
+Watch Petra build
+Guide
+Tidy layout
+⌘⇧L
+Start
+Classify:
+Classify request
+Logic · classify
+Refund
+Question
+Other
+Agent:
+Refu
+Vite 14 Support triage
+Draft
+
+Route support requests by topic
+
+Runs in 7 days
+0
+Grader pass rate
+—
+Last run
+—
+Order review
+Live
+
+Review incoming orders
+
+Runs in 7 days
+
+Page exceptions []

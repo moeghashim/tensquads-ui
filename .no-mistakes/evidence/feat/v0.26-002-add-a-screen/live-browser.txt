@@ -1,0 +1,32 @@
+http://127.0.0.1:5412/app-shell N Northstar Goods Store workspace Store workspace Overview Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Rio Mark
+http://127.0.0.1:5412/dashboard Store overview Revenue, orders and work across your squad. Sample data Revenue $8,420 $ 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2
+http://127.0.0.1:5412/list Accounts See companies, subscription plans and active squads. Companies 4 Companies Company Plan Status Squads NG Northstar Goods north
+http://127.0.0.1:5412/list-detail N Northstar Goods Store workspace Store workspace Orders Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Zurich Fin
+http://127.0.0.1:5412/products N Northstar Goods Store workspace Store workspace Products Your squad Petra Runs 5 squads Alexandria Catalog Online Pisa Orders Online 
+http://127.0.0.1:5412/settings Rules Decide what your squad can do and when it should ask you. Rulebook 3 Refund requests Kyoto handles refunds within your limit. Ord
+http://127.0.0.1:5412/team-board S Store workspace Store workspace Store workspace Team board Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Zurich
+http://127.0.0.1:5412/chat Petra Squad lead Replay Any refunds waiting? Kyoto Review refund requests Done Kyoto reviewed the refund queue. One case needs your ins
+http://127.0.0.1:5412/onboarding tensquads Idea Market Website Menu Launch Demo data Getting to know your idea Petra · Master I'm Petra. Tell me what you want to open a
+http://127.0.0.1:5412/workflows Support triage Draft Route support requests by topic Runs in 7 days 0 Grader pass rate — Last run — Order review Live Review incoming o
+http://127.0.0.1:5412/workflow-builder Nodes / Support triage Running Pause Watch Petra build Guide Tidy layout ⌘⇧L Start Classify: Classify request Logic · classify Refund Q
+http://127.0.0.1:5413/#app-shell N Northstar Goods Store workspace Store workspace Overview Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Rio Mark
+http://127.0.0.1:5413/#dashboard Store overview Revenue, orders and work across your squad. Sample data Revenue $8,420 $ 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2
+http://127.0.0.1:5413/#list Accounts See companies, subscription plans and active squads. Companies 4 Companies Company Plan Status Squads NG Northstar Goods north
+http://127.0.0.1:5413/#list-detail N Northstar Goods Store workspace Store workspace Orders Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Zurich Fin
+http://127.0.0.1:5413/#products N Northstar Goods Store workspace Store workspace Products Your squad Petra Runs 5 squads Alexandria Catalog Online Pisa Orders Online 
+http://127.0.0.1:5413/#settings Rules Decide what your squad can do and when it should ask you. Rulebook 3 Refund requests Kyoto handles refunds within your limit. Ord
+http://127.0.0.1:5413/#team-board S Store workspace Store workspace Store workspace Team board Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Zurich
+http://127.0.0.1:5413/#chat Petra Squad lead Replay Any refunds waiting? Kyoto Review refund requests Done Kyoto reviewed the refund queue. One case needs your ins
+http://127.0.0.1:5413/#onboarding tensquads Idea Market Website Menu Launch Demo data Getting to know your idea Petra · Master I'm Petra. Tell me what you want to open a
+http://127.0.0.1:5413/#workflows Support triage Draft Route support requests by topic Runs in 7 days 0 Grader pass rate — Last run — Order review Live Review incoming o
+http://127.0.0.1:5413/#workflow-builder Nodes / Support triage Running Pause Watch Petra build Guide Tidy layout ⌘⇧L Start Classify: Classify request Logic · classify Refund Q
+list-detail-ar ن متجر النجم مساحة المتجر مساحة المتجر الطلبات فريقك بترا قائدة الفريق بيزا الطلبات متصل كيوتو الدعم متصل زيورخ المالية متصل س سام صاحب المتجر الطلبات طلبات متجرك، الأحدث أولًا. ١ نوفمبر ٢٠٢٦ – ٢٦ نوفمبر ٢٠٢٦ ١ نوفمبر ٢٠٢٦ – ٢٦ نوفمبر ٢٠٢٦ 
+products-ar ن متجر النجم مساحة المتجر مساحة المتجر المنتجات فريقك بترا تدير ٥ فرق الإسكندرية الكتالوج متصل بيزا الطلبات متصل الجيزة المخزون متصل كيوتو الدعم خامل س سام المالك المنتجات عدّل الأسعار والمخزون وأوصاف الوكيل في جدول واحد. إضافة منتج بيانات 
+workflow-builder-ar العقد / فرز طلبات الدعم قيد التشغيل إيقاف مؤقت شاهد بترا تبني الدليل ترتيب الخطوات ⌘⇧L البداية تصنيف: تصنيف الطلب منطق · تصنيف استرداد سؤال أخرى وكيل: وكيل الاسترداد وكيل · بيزا وكيل: إجابة من الأسئلة الشائعة وكيل · دلفي بانتظارك موافقة الم
+actions Support triage Draft Route support requests by topic Runs in 7 days 0 Grader pass rate — Last run — Open Duplicate Publish Delete Order review Live Review incoming orders Runs in 7 days 24 Grader pass rate 96% Last run Yesterday Store onboa
+Callback support-duplicate
+en light nav/sheet/document 320,320,390 N Northstar Goods Store workspace Store workspace Overview Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Rio Marketing Online Zurich Finance Online Giza Inventory Online S Sam Store owner
+en dark nav/sheet/document 320,320,390 N Northstar Goods Store workspace Store workspace Overview Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Rio Marketing Online Zurich Finance Online Giza Inventory Online S Sam Store owner
+ar light nav/sheet/document 320,320,390 ن متجر النجم مساحة عمل المتجر مساحة عمل المتجر نظرة عامة فريقك بترا قيادة الفريق بيزا الطلبات متصل كيوتو الدعم متصل ريو التسويق متصل زيورخ المالية متصل الجيزة المخزون متصل س سام مالك المتجر
+ar dark nav/sheet/document 320,320,390 ن متجر النجم مساحة عمل المتجر مساحة عمل المتجر نظرة عامة فريقك بترا قيادة الفريق بيزا الطلبات متصل كيوتو الدعم متصل ريو التسويق متصل زيورخ المالية متصل الجيزة المخزون متصل س سام مالك المتجر
+ar dark nav/sheet/document 320,320,390 ن متجر النجم مساحة عمل المتجر مساحة عمل المتجر نظرة عامة فريقك بترا قيادة الفريق بيزا الطلبات متصل كيوتو الدعم متصل ريو التسويق متصل زيورخ المالية متصل الجيزة المخزون متصل س سام مالك المتجر

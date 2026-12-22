@@ -1,0 +1,944 @@
+$ tensquads-ui --help [exit 0]
+tensquads-ui adds screens and prints component pages from @tensquads/ui. It needs no network.
+
+  list [--json]                                Show the templates.
+    npx tensquads-ui list
+  add <template> [dir] [--force] [--dry-run]   Copy a template into your app. The default dir is src/tensquads.
+    npx tensquads-ui add dashboard
+  docs [Component]                             Print one component page, or the index.
+    npx tensquads-ui docs StatTile
+  copy-portraits <dir>                         Copy the squadmate portraits into a public folder.
+    npx tensquads-ui copy-portraits public/squadmates/portraits
+  --help                                       Show this text.
+    npx tensquads-ui --help
+
+$ tensquads-ui list [exit 0]
+app-shell         Lay out a signed-in workspace with side navigation, a page heading and a content area on the --ts-canvas ground.
+chat              Show a conversation with Petra, an inline form action and squad hand-offs.
+dashboard         Show store metrics, a revenue trend, work by squad and recent activity.
+list              Show a company table with search, a status filter and an empty state.
+list-detail       Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones.
+onboarding        Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a menu with tap and simulated voice ordering in English and Arabic.
+products          Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.
+settings          Show existing workspace rules, an edit form and operating limits.
+team-board        People and squadmates in one live thread, with presence in the header, inline AgentRun cards, an @mention composer and a live work pane showing RunWaterfall jobs and run timelines.
+workflow-builder  Interactive workflow canvas with floating palette, step inspector, how-to guide, minimap, command palette, undo history, and phone step list.
+workflows         Card grid of workflows with fitted graph thumbnails, status badges, and localized 7-day metrics.
+
+Add one: npx tensquads-ui add <template>
+
+$ tensquads-ui list --json [exit 0]
+[
+  {
+    "name": "app-shell",
+    "title": "App shell",
+    "description": "Lay out a signed-in workspace with side navigation, a page heading and a content area on the --ts-canvas ground.",
+    "requires": []
+  },
+  {
+    "name": "chat",
+    "title": "Chat",
+    "description": "Show a conversation with Petra, an inline form action and squad hand-offs.",
+    "requires": []
+  },
+  {
+    "name": "dashboard",
+    "title": "Dashboard",
+    "description": "Show store metrics, a revenue trend, work by squad and recent activity.",
+    "requires": []
+  },
+  {
+    "name": "list",
+    "title": "List and table",
+    "description": "Show a company table with search, a status filter and an empty state.",
+    "requires": []
+  },
+  {
+    "name": "list-detail",
+    "title": "List and detail",
+    "description": "Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones.",
+    "requires": [
+      "app-shell"
+    ]
+  },
+  {
+    "name": "onboarding",
+    "title": "Onboarding demo",
+    "description": "Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a menu with tap and simulated voice ordering in English and Arabic.",
+    "requires": []
+  },
+  {
+    "name": "products",
+    "title": "Products",
+    "description": "Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.",
+    "requires": [
+      "app-shell"
+    ]
+  },
+  {
+    "name": "settings",
+    "title": "Settings",
+    "description": "Show existing workspace rules, an edit form and operating limits.",
+    "requires": []
+  },
+  {
+    "name": "team-board",
+    "title": "Team board",
+    "description": "People and squadmates in one live thread, with presence in the header, inline AgentRun cards, an @mention composer and a live work pane showing RunWaterfall jobs and run timelines.",
+    "requires": [
+      "app-shell"
+    ]
+  },
+  {
+    "name": "workflow-builder",
+    "title": "Workflow builder",
+    "description": "Interactive workflow canvas with floating palette, step inspector, how-to guide, minimap, command palette, undo history, and phone step list.",
+    "requires": []
+  },
+  {
+    "name": "workflows",
+    "title": "Workflows",
+    "description": "Card grid of workflows with fitted graph thumbnails, status badges, and localized 7-day metrics.",
+    "requires": [
+      "workflow-builder"
+    ]
+  }
+]
+
+$ tensquads-ui add list-det [exit 1]
+Unknown template "list-det". Did you mean "list-detail"?
+See all templates: npx tensquads-ui list
+
+$ tensquads-ui docs StatTiles [exit 1]
+Unknown component "StatTiles". Did you mean "StatTile"?
+See all components: npx tensquads-ui docs
+…
+
+$ tensquads-ui lis [exit 1]
+Unknown command "lis". Did you mean "list"?
+See all commands: npx tensquads-ui --help
+
+$ tensquads-ui copy-portraits "" [exit 1]
+Usage: tensquads-ui copy-portraits <dir>
+
+$ tensquads-ui add dashboard "" [exit 1]
+Usage: tensquads-ui add <template> [dir] [--force] [--dry-run]
+
+$ tensquads-ui add workflows web/screens --dry-run [exit 0]
+Dry run. Nothing was written. add workflows uses web/screens/workflows/ and web/screens/workflow-builder/:
+  web/screens/workflows/README.md (new)
+  web/screens/workflows/Workflows.tsx (new)
+  web/screens/workflows/workflows.css (new)
+  web/screens/workflow-builder/BuilderGuide.tsx (new)
+  web/screens/workflow-builder/PetraRunPanel.tsx (new)
+  web/screens/workflow-builder/README.md (new)
+  web/screens/workflow-builder/StepInspector.tsx (new)
+  web/screens/workflow-builder/WorkflowBuilder.tsx (new)
+  web/screens/workflow-builder/agent.ts (new)
+  web/screens/workflow-builder/copy.ts (new)
+  web/screens/workflow-builder/demo-workflows.ts (new)
+  web/screens/workflow-builder/history.ts (new)
+  web/screens/workflow-builder/node-accessible-names.ts (new)
+  web/screens/workflow-builder/viewport.ts (new)
+  web/screens/workflow-builder/workflow-builder.css (new)
+
+1. Styles. Add these lines to a file in web/ (for example web/main.tsx), in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "./screens/workflows/workflows.css";
+
+2. Portraits: Vite and webpack need no step for squadmate portraits. In Next.js, run npx tensquads-ui copy-portraits public/squadmates/portraits and wrap the children of your root layout in <SquadmatePortraits baseUrl="/squadmates/portraits"> from @tensquads/ui/squadmates.
+
+3. The page, for a file in web/:
+
+import { Workflows } from "./screens/workflows/Workflows";
+
+export default function Page() {
+	return <Workflows locale="en" />;
+}
+
+Also install: npm install @ui-sdk/react@0.1.0-beta.26
+
+Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".
+Component pages: npx tensquads-ui docs <Component>
+
+$ tensquads-ui add workflows web/screens [exit 0]
+Added workflows: 15 files written to web/screens/workflows/ and web/screens/workflow-builder/.
+  web/screens/workflows/README.md (new)
+  web/screens/workflows/Workflows.tsx (new)
+  web/screens/workflows/workflows.css (new)
+  web/screens/workflow-builder/BuilderGuide.tsx (new)
+  web/screens/workflow-builder/PetraRunPanel.tsx (new)
+  web/screens/workflow-builder/README.md (new)
+  web/screens/workflow-builder/StepInspector.tsx (new)
+  web/screens/workflow-builder/WorkflowBuilder.tsx (new)
+  web/screens/workflow-builder/agent.ts (new)
+  web/screens/workflow-builder/copy.ts (new)
+  web/screens/workflow-builder/demo-workflows.ts (new)
+  web/screens/workflow-builder/history.ts (new)
+  web/screens/workflow-builder/node-accessible-names.ts (new)
+  web/screens/workflow-builder/viewport.ts (new)
+  web/screens/workflow-builder/workflow-builder.css (new)
+
+1. Styles. Add these lines to a file in web/ (for example web/main.tsx), in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "./screens/workflows/workflows.css";
+
+2. Portraits: Vite and webpack need no step for squadmate portraits. In Next.js, run npx tensquads-ui copy-portraits public/squadmates/portraits and wrap the children of your root layout in <SquadmatePortraits baseUrl="/squadmates/portraits"> from @tensquads/ui/squadmates.
+
+3. The page, for a file in web/:
+
+import { Workflows } from "./screens/workflows/Workflows";
+
+export default function Page() {
+	return <Workflows locale="en" />;
+}
+
+Also install: npm install @ui-sdk/react@0.1.0-beta.26
+
+Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".
+Component pages: npx tensquads-ui docs <Component>
+
+$ tensquads-ui add workflows web/screens [exit 1]
+Nothing was written. These files exist and are different from the template:
+  web/screens/workflows/Workflows.tsx
+Move them or choose another folder. To replace them, run the command again with --force.
+
+$ tensquads-ui add workflows web/screens --dry-run --force [exit 0]
+Dry run. Nothing was written. add workflows uses web/screens/workflows/ and web/screens/workflow-builder/:
+  web/screens/workflows/README.md (unchanged)
+  web/screens/workflows/Workflows.tsx (changed)
+  web/screens/workflows/workflows.css (unchanged)
+  web/screens/workflow-builder/BuilderGuide.tsx (unchanged)
+  web/screens/workflow-builder/PetraRunPanel.tsx (unchanged)
+  web/screens/workflow-builder/README.md (unchanged)
+  web/screens/workflow-builder/StepInspector.tsx (unchanged)
+  web/screens/workflow-builder/WorkflowBuilder.tsx (unchanged)
+  web/screens/workflow-builder/agent.ts (unchanged)
+  web/screens/workflow-builder/copy.ts (unchanged)
+  web/screens/workflow-builder/demo-workflows.ts (new)
+  web/screens/workflow-builder/history.ts (unchanged)
+  web/screens/workflow-builder/node-accessible-names.ts (unchanged)
+  web/screens/workflow-builder/viewport.ts (unchanged)
+  web/screens/workflow-builder/workflow-builder.css (unchanged)
+
+1. Styles. Add these lines to a file in web/ (for example web/main.tsx), in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "./screens/workflows/workflows.css";
+
+2. Portraits: Vite and webpack need no step for squadmate portraits. In Next.js, run npx tensquads-ui copy-portraits public/squadmates/portraits and wrap the children of your root layout in <SquadmatePortraits baseUrl="/squadmates/portraits"> from @tensquads/ui/squadmates.
+
+3. The page, for a file in web/:
+
+import { Workflows } from "./screens/workflows/Workflows";
+
+export default function Page() {
+	return <Workflows locale="en" />;
+}
+
+Also install: npm install @ui-sdk/react@0.1.0-beta.26
+
+Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".
+Component pages: npx tensquads-ui docs <Component>
+
+$ tensquads-ui add workflows web/screens --force [exit 0]
+Added workflows: 2 files written to web/screens/workflows/ and web/screens/workflow-builder/.
+  web/screens/workflows/README.md (unchanged)
+  web/screens/workflows/Workflows.tsx (changed)
+  web/screens/workflows/workflows.css (unchanged)
+  web/screens/workflow-builder/BuilderGuide.tsx (unchanged)
+  web/screens/workflow-builder/PetraRunPanel.tsx (unchanged)
+  web/screens/workflow-builder/README.md (unchanged)
+  web/screens/workflow-builder/StepInspector.tsx (unchanged)
+  web/screens/workflow-builder/WorkflowBuilder.tsx (unchanged)
+  web/screens/workflow-builder/agent.ts (unchanged)
+  web/screens/workflow-builder/copy.ts (unchanged)
+  web/screens/workflow-builder/demo-workflows.ts (new)
+  web/screens/workflow-builder/history.ts (unchanged)
+  web/screens/workflow-builder/node-accessible-names.ts (unchanged)
+  web/screens/workflow-builder/viewport.ts (unchanged)
+  web/screens/workflow-builder/workflow-builder.css (unchanged)
+
+1. Styles. Add these lines to a file in web/ (for example web/main.tsx), in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "./screens/workflows/workflows.css";
+
+2. Portraits: Vite and webpack need no step for squadmate portraits. In Next.js, run npx tensquads-ui copy-portraits public/squadmates/portraits and wrap the children of your root layout in <SquadmatePortraits baseUrl="/squadmates/portraits"> from @tensquads/ui/squadmates.
+
+3. The page, for a file in web/:
+
+import { Workflows } from "./screens/workflows/Workflows";
+
+export default function Page() {
+	return <Workflows locale="en" />;
+}
+
+Also install: npm install @ui-sdk/react@0.1.0-beta.26
+
+Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".
+Component pages: npx tensquads-ui docs <Component>
+
+$ tensquads-ui add workflows web/screens [exit 1]
+EEXIST: file already exists, open '{run-worktree}/.validation/site/probes/web/screens/workflows/Workflows.tsx'
+
+$ tensquads-ui add dashboard [exit 0]
+Added dashboard: 4 files written to src/tensquads/dashboard/.
+  src/tensquads/dashboard/Dashboard.tsx (new)
+  src/tensquads/dashboard/README.md (new)
+  src/tensquads/dashboard/agent.ts (new)
+  src/tensquads/dashboard/dashboard.css (new)
+
+1. Styles. Add these lines to app/layout.jsx, in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "../src/tensquads/dashboard/dashboard.css";
+
+2. Portraits: Vite and webpack need no step for squadmate portraits. In Next.js, run npx tensquads-ui copy-portraits public/squadmates/portraits and wrap the children of your root layout in <SquadmatePortraits baseUrl="/squadmates/portraits"> from @tensquads/ui/squadmates.
+
+3. The page, for app/page.jsx:
+
+import { Dashboard } from "../src/tensquads/dashboard/Dashboard";
+
+export default function Page() {
+	return <Dashboard locale="en" />;
+}
+
+With the side navigation, run npx tensquads-ui add app-shell for its files and style line, then use this page:
+
+import { AppShell } from "../src/tensquads/app-shell/AppShell";
+import { Dashboard } from "../src/tensquads/dashboard/Dashboard";
+
+export default function Page() {
+	return (
+		<AppShell locale="en" current="overview">
+			<Dashboard locale="en" />
+		</AppShell>
+	);
+}
+
+Also install: npm install @ui-sdk/react@0.1.0-beta.26
+
+Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".
+Component pages: npx tensquads-ui docs <Component>
+
+$ tensquads-ui docs [exit 0]
+# tensquads UI component index
+
+@tensquads/ui is a React component library with 101 documented components. Live gallery: https://tensquads-ui-preview.moe-678.workers.dev/components. Live index: https://tensquad…
+
+$ tensquads-ui docs Accordion [exit 0]
+# Accordion
+
+Import `Accordion`, `AccordionItem`, `AccordionHeader`, `AccordionTrigger`, `AccordionPanel`, `createAccordionController`, and the matching prop types from `@tensquads/ui/react`. Accordion wraps UI…
+
+$ tensquads-ui docs ActivityFeed [exit 0]
+# ActivityFeed
+
+`ActivityFeed` displays a host-driven list of live work steps (`queued`, `running`, `done`) with visible markers and state text, optional rolling counts, optional detail lines, and an optional `…
+
+$ tensquads-ui docs AgentRun [exit 0]
+# AgentRun
+
+Import `AgentRun` from `@tensquads/ui/react`. `AgentRun` shows a squadmate's run inside a chat thread or work pane, with its steps, elapsed time, progress bar, state (`working`, `paused`, `done`, or…
+
+$ tensquads-ui docs AlertBanner [exit 0]
+# AlertBanner
+
+Import `AlertBanner` and its prop types from `@tensquads/ui/react`. AlertBanner displays an inline status or warning notice with a title, optional description, optional action, and optional dismi…
+
+$ tensquads-ui docs AlertDialog [exit 0]
+# AlertDialog
+
+Import `AlertDialog`, its parts, `createAlertDialogController`, `createConfirm`, `confirm`, and the matching prop types from `@tensquads/ui/react`. AlertDialog wraps UI SDK's `@ui-sdk/react/alert…
+
+$ tensquads-ui docs ApprovalCard [exit 0]
+# ApprovalCard
+
+Import `ApprovalCard`, `ApprovalCardProps`, `ApprovalCardLabels`, `ApprovalCardRisk`, `ApprovalCardDecisionScope`, and `ApprovalCardDecisionDetails` from `@tensquads/ui/react`. Pass a platform `…
+
+$ tensquads-ui docs Autocomplete [exit 0]
+# Autocomplete
+
+Import `Autocomplete` and its parts (`AutocompleteLabel`, `AutocompleteInput`, `AutocompleteTrigger`, `AutocompleteClear`, `AutocompleteContent`, `AutocompleteList`, `AutocompleteItem`, `Autocom…
+
+$ tensquads-ui docs Avatar [exit 0]
+# Avatar
+
+Import `Avatar`, `AvatarImage`, `AvatarFallback`, and their prop types from `@tensquads/ui/react`. Avatar wraps UI SDK's Avatar parts (`@ui-sdk/react/avatar`) to show a person's photo, a library `Squa…
+
+$ tensquads-ui docs AvatarStack [exit 0]
+# AvatarStack
+
+Import `AvatarStack`, `AvatarStackProps`, and `AvatarStackItem` from `@tensquads/ui/react`. AvatarStack builds an overlapping row of `Avatar` components with a presence dot on every avatar and an…
+
+$ tensquads-ui docs Badge [exit 0]
+# Badge
+
+Import `Badge` and the `BadgeProps` type from `@tensquads/ui/react`. Badge is a plain, non-interactive `<span>` because UI SDK does not ship a Badge component or behavior for this label. It has no hand…
+
+$ tensquads-ui docs BarChart [exit 0]
+# BarChart
+
+Import `BarChart`, `BarChartProps`, `BarChartPoint`, `BarChartSegment`, and `BarChartKey` from `@tensquads/ui/react`. Pass ordered points with a date label and either a numeric `value` or an array o…
+
+$ tensquads-ui docs Bars [exit 0]
+# Bars
+
+Import `Bars`, `BarsProps`, `BarsRow`, and `BarsTarget` from `@tensquads/ui/react`. Each row has a label, a non-negative numeric `value` used for scale, and a `display` string shown to the reader. The c…
+
+$ tensquads-ui docs BranchSwitcher [exit 0]
+# BranchSwitcher
+
+Previous and next version controls with a localized counter (`2 of 3` / `٢ من ٣`) for switching between reply branches. Pair with `BranchSwitcherContent` to animate the reply swap.
+
+| Prop | T…
+
+$ tensquads-ui docs Breadcrumbs [exit 0]
+# Breadcrumbs
+
+Import `Breadcrumbs`, `BreadcrumbsList`, `BreadcrumbsItem`, `BreadcrumbsLink`, `BreadcrumbsPage`, `BreadcrumbsSeparator`, `BreadcrumbsEllipsis`, and the matching prop types from `@tensquads/ui/re…
+
+$ tensquads-ui docs BuildStatus [exit 0]
+# BuildStatus
+
+`BuildStatus` is a read-only panel that shows what the squad builds now and how far the build is. From the top it shows the heading with "Step n of m", a stage meter, a "Now" card with the workin…
+
+$ tensquads-ui docs BulkGeneration [exit 0]
+# BulkGeneration
+
+Import `BulkGeneration`, `BulkGenerationProps`, `BulkGenerationRow`, `BulkGenerationRowStatus`, `BulkGenerationStatus`, and `BulkGenerationLabels` from `@tensquads/ui/react`. `BulkGeneration` …
+
+$ tensquads-ui docs Button [exit 0]
+# Button
+
+Import `Button` and the `ButtonProps` type from `@tensquads/ui/react`. It wraps UI SDK's `Button` from `@ui-sdk/react/button` and keeps its native button behavior, `data-slot`, `render` prop, and forw…
+
+$ tensquads-ui docs Canvas [exit 0]
+# Canvas
+
+`Canvas` renders a workflow graph in a pannable and zoomable surface. The host owns the graph. Node positions use logical coordinates, so `x` measures from inline start in both directions.
+
+Import `Ca…
+
+$ tensquads-ui docs Card [exit 0]
+# Card
+
+Import `Card` and `CardProps` from `@tensquads/ui/react`. Card is a dashboard panel with one body. Its `title` and `subtitle` accept React nodes. It also accepts `count`, `actions`, `legend`, `footer`, …
+
+$ tensquads-ui docs Chat [exit 0]
+# Chat
+
+Import `Chat`, `ChatHeader`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatWorking`, `ChatError`, `ChatStep`, `ChatEmptyState`, and `ChatComposer` from `@tensquads/ui/react`. Chat parts bui…
+
+$ tensquads-ui docs ChatLauncher [exit 0]
+# ChatLauncher
+
+Import `ChatLauncher` from `@tensquads/ui/react`. It is a floating button for opening the assistant chat. The host supplies `onClick` and controls navigation. `label`, `waiting`, and `locale` se…
+
+$ tensquads-ui docs ChatReply [exit 0]
+# ChatReply
+
+Import `ChatReply` and `ChatReplyProps` from `@tensquads/ui/react`. Pass a streaming reply string and its active locale. ChatReply renders Markdown text and fenced `openui` blocks in reading order.…
+
+$ tensquads-ui docs Checkbox [exit 0]
+# Checkbox
+
+Import `Checkbox`, `CheckboxGroup`, and `CheckboxIndicator` from `@tensquads/ui/react`. They wrap the UI SDK checkbox parts from `@ui-sdk/react/checkbox` and preserve their slots, `render` props, ch…
+
+$ tensquads-ui docs Chip [exit 0]
+# Chip
+
+Import `Chip` and `ChipProps` from `@tensquads/ui/react`. Chip wraps UI SDK `Button` from `@ui-sdk/react/button`. A chip opens an attached object, so it uses button action behavior without a pressed sta…
+
+$ tensquads-ui docs Citation [exit 0]
+# Citation
+
+An inline numbered source pill that opens a popover with source details. Pair it with `CitationList` under a reply to list all referenced records.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| …
+
+$ tensquads-ui docs CodeBlock [exit 0]
+# CodeBlock
+
+A monospace code container with an optional filename, language badge, line numbers, and an integrated `CopyButton`. Code stays left to right in both locales.
+
+| Prop | Type | Behaviour |
+| --- | --…
+
+$ tensquads-ui docs Combobox [exit 0]
+# Combobox
+
+Import `Combobox` and its parts (`ComboboxLabel`, `ComboboxInput`, `ComboboxTrigger`, `ComboboxClear`, `ComboboxContent`, `ComboboxList`, `ComboboxItem`, `ComboboxItemIndicator`, `ComboboxItemText`,…
+
+$ tensquads-ui docs CommandPalette [exit 0]
+# CommandPalette
+
+Import `CommandPalette` and `useCommandPaletteShortcut` from `@tensquads/ui/react`. Provide flat groups, labels and an `onSelect` callback for each item. The palette filters labels and keyword…
+
+$ tensquads-ui docs CompetitorMap [exit 0]
+# CompetitorMap
+
+A stylised SVG area map with numbered competitor pins, a dashed radius, the owner's spot, and an optional selected place detail card.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `places`…
+
+$ tensquads-ui docs CopyButton [exit 0]
+# CopyButton
+
+A button that copies a string to the clipboard, swaps its icon from Copy to Copied without shifting layout width, and announces success or failure politely.
+
+| Prop | Type | Behaviour |
+| --- | --…
+
+$ tensquads-ui docs CopyField [exit 0]
+# CopyField
+
+A read-only monospace field with an integrated `CopyButton` for endpoints, signing secrets, and identifiers. The value defaults to left to right in both locales.
+
+| Prop | Type | Behaviour |
+| --- …
+
+$ tensquads-ui docs CurrencyInput [exit 0]
+# CurrencyInput
+
+A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `value` | `number \| null` | Controlled numeric amoun…
+
+$ tensquads-ui docs DataTable [exit 0]
+# DataTable
+
+Import `DataTable`, its column and row types (`DataTableProps`, `DataTableColumn`, `DataTableRow`), and the `EntityCell`, `PersonCell`, `StackCell`, and `StatusCell` helpers from `@tensquads/ui/rea…
+
+$ tensquads-ui docs DateRangePicker [exit 0]
+# DateRangePicker
+
+Pick a start and an end date in one control. Enter dates in the two fields or use the calendar. The popup shows two months at 1024 px and above, one month at smaller widths, and opens as a sh…
+
+$ tensquads-ui docs Dialog [exit 0]
+# Dialog
+
+Import `Dialog`, its parts, and the matching prop types from `@tensquads/ui/react`. Dialog wraps UI SDK's `@ui-sdk/react/dialog` parts: `Dialog`, `DialogTrigger`, `DialogBackdrop`, `DialogContent`, `D…
+
+$ tensquads-ui docs Distribution [exit 0]
+# Distribution
+
+Import `Distribution`, `DistributionProps`, and `DistributionPart` from `@tensquads/ui/react`. Pass parts with a label and non-negative count. Parts are sorted by count in descending order; when…
+
+$ tensquads-ui docs Drawer [exit 0]
+# Drawer
+
+Import `Drawer`, its parts, `createDrawerController`, and the matching prop types from `@tensquads/ui/react`. Drawer wraps UI SDK's `@ui-sdk/react/drawer` parts: `Drawer`, `DrawerTrigger`, `DrawerBack…
+
+$ tensquads-ui docs EmptyState [exit 0]
+# EmptyState
+
+Import `EmptyState` from `@tensquads/ui/react`. Provide a short `title`, one sentence `description`, and optionally one action element. Use it in place of content when there are no records or when…
+
+$ tensquads-ui docs Feedback [exit 0]
+# Feedback
+
+Thumbs-up and thumbs-down rating buttons for an agent reply, with an optional built-in note field shown only when `onNoteSubmit` is set.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `value` | …
+
+$ tensquads-ui docs Field [exit 0]
+# Field
+
+Import `Field`, `FieldLabel`, `FieldControl`, `FieldDescription`, `FieldError`, and their prop types from `@tensquads/ui/react`. These parts wrap UI SDK's field entry and preserve its root, label, cont…
+
+$ tensquads-ui docs FileInput [exit 0]
+# FileInput
+
+Import `FileInput`, `FileInputDropzone`, `FileInputTrigger`, `FileInputList`, `FileInputItem`, `FileInputItemRemove`, `createFileInputController`, `formatFileSize`, and `relativePath` from `@tensqu…
+
+$ tensquads-ui docs Form [exit 0]
+# Form
+
+Import `Form` and `FormProps` from `@tensquads/ui/react`. Form composes a native form and the library FieldSet. It prevents page navigation on submit, forwards native form props, and calls `onSubmit` wh…
+
+$ tensquads-ui docs GenerationQueue [exit 0]
+# GenerationQueue
+
+A gallery of image, video and audio generation jobs in their live states, with a type filter and cancel, retry and open actions.
+
+Pass `jobs` in newest-first order. Each job has a unique `id`…
+
+$ tensquads-ui docs GoalCard [exit 0]
+# GoalCard
+
+`GoalCard` displays one goal a squadmate is working toward. It combines a progress ring (`role="meter"`), sub-goals with easing progress bars and drawn checks, an optional next step with Run now and…
+
+$ tensquads-ui docs HoursGrid [exit 0]
+# HoursGrid
+
+An hours-by-row coverage table with open spans, an optional highlighted plan row, and a marked gap window.
+
+## When to use
+
+- Use `HoursGrid` to compare opening hours, shift coverage, or availabili…
+
+$ tensquads-ui docs HoverCard [exit 0]
+# HoverCard
+
+Import `HoverCard`, its parts, `createHoverCardController`, and the matching prop types from `@tensquads/ui/react`. HoverCard wraps UI SDK's `@ui-sdk/react/hover-card` parts: `HoverCard`, `HoverCar…
+
+$ tensquads-ui docs Icon [exit 0]
+# Icon
+
+Import `Icon`, `ICON_NAMES`, and the `IconProps`, `IconSize`, and `IconName` types from `@tensquads/ui/icons`. `Icon` renders a 16×16 stroke SVG glyph from the synced Agent-UI icon set in the current te…
+
+$ tensquads-ui docs InlineEdit [exit 0]
+# InlineEdit
+
+Turns plain text into a single-line text input in place with Save and Cancel controls, validation, and keyboard commit or cancel.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `value` | `stri…
+
+$ tensquads-ui docs Input [exit 0]
+# Input
+
+Import `Input` and `InputProps` from `@tensquads/ui/react`. Input wraps UI SDK's `Input` from `@ui-sdk/react/input`, preserving its native input, `data-slot`, `render`, value handling, and forwarded pr…
+
+$ tensquads-ui docs InsightCard [exit 0]
+# InsightCard
+
+A research finding card with title, evidence sentence, optional neutral metric, optional squadmate attribution, and an optional toggle action.
+
+## When to use
+
+- Use `InsightCard` to present an a…
+
+$ tensquads-ui docs Inspector [exit 0]
+# Inspector
+
+`Inspector` is a panel for editing the selected workflow node. It does not position itself. The host floats it at the inline end of the canvas, aligned at the top with the Palette.
+
+Follow the [bui…
+
+$ tensquads-ui docs Kbd [exit 0]
+# Kbd
+
+Import `Kbd`, `KbdGroup`, and their prop types from `@tensquads/ui/react`. Kbd renders a semantic `<kbd>` keycap that stays left-to-right and bidirectionally isolated (`<bdi dir="ltr">`) inside Arabic RT…
+
+$ tensquads-ui docs LiveRuns [exit 0]
+# LiveRuns
+
+`LiveRuns` displays squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers, and an Open action for runs awaiting a person's approval.
+
+| Prop | Type | Behav…
+
+$ tensquads-ui docs Menu [exit 0]
+# Menu
+
+Import `Menu`, its parts, and their prop types from `@tensquads/ui/react`. It wraps the UI SDK Menu from `@ui-sdk/react/menu`. The exported parts keep the SDK slots, `render` prop, forwarded props, and …
+
+$ tensquads-ui docs Meter [exit 0]
+# Meter
+
+Import `Meter`, `MeterLabel`, `MeterValue`, `MeterTrack`, `MeterIndicator`, and their prop types from `@tensquads/ui/react`. Meter wraps UI SDK's `@ui-sdk/react/meter` parts to display a measurement wi…
+
+$ tensquads-ui docs MiniMap [exit 0]
+# MiniMap
+
+`MiniMap` shows the shape of a workflow that is larger than the visible Canvas. The map shows family-tinted node rectangles and a mask for the current viewport.
+
+Render it as a child of `Canvas`. Use…
+
+$ tensquads-ui docs Node [exit 0]
+# Node
+
+`Node` displays one workflow step. Pass its `kind`, `title`, optional `meta`, optional `branches`, and optional `state` (`"idle" | "running" | "done" | "needs-you" | "failed"`). Set `selected` to show t…
+
+$ tensquads-ui docs NumberInput [exit 0]
+# NumberInput
+
+Import `NumberInput` and its parts (`NumberInputGroup`, `NumberInputControl`, `NumberInputDecrement`, `NumberInputIncrement`, `NumberInputScrubArea`, `NumberInputScrubAreaCursor`, `createNumberIn…
+
+$ tensquads-ui docs OtpInput [exit 0]
+# OtpInput
+
+Import `OtpInput`, `OtpInputGroup`, `OtpInputSeparator`, `OtpInputSlot`, and `createOtpInputController` from `@tensquads/ui/react` (also exported with UI SDK casing as `OTPInput`, `OTPInputGroup`, `…
+
+$ tensquads-ui docs OwnerMessageView [exit 0]
+# OwnerMessageView
+
+Import `OwnerMessageView`, `OwnerMessageViewProps`, `pendingQuestion`, and `approvalDecisions` from `@tensquads/ui/react`. Pass owner messages as `messages`. The view sorts valid messages by…
+
+$ tensquads-ui docs PageHeader [exit 0]
+# PageHeader
+
+Import `PageHeader` and `PageHeaderProps` from `@tensquads/ui/react`. PageHeader begins a full-page view with a title, one subtitle line, optional actions at the inline end, and an optional metada…
+
+$ tensquads-ui docs Pagination [exit 0]
+# Pagination
+
+Import `Pagination`, `PaginationList`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationFirst`, `PaginationLast`, `PaginationEllipsis`, `createPaginationContr…
+
+$ tensquads-ui docs Palette [exit 0]
+# Palette
+
+`Palette` lists workflow node kinds in named sections. Press a row to ask the host to insert that kind. It does not position itself. The host floats it at the inline start of the canvas, aligned at t…
+
+$ tensquads-ui docs PasswordInput [exit 0]
+# PasswordInput
+
+Import `PasswordInput`, `PasswordInputControl`, `PasswordInputToggle`, and `createPasswordInputController` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/password-input` and preserve all …
+
+$ tensquads-ui docs PhoneInput [exit 0]
+# PhoneInput
+
+A Saudi mobile phone input with a fixed `+966` prefix (`defaultCountry="SA"`) that stays left to right inside RTL text.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `value` | `string` | Cont…
+
+$ tensquads-ui docs Popover [exit 0]
+# Popover
+
+Import `Popover`, its parts, `createPopoverController`, and the matching prop types from `@tensquads/ui/react`. Popover wraps UI SDK's `@ui-sdk/react/popover` parts: `Popover`, `PopoverTrigger`, `Pop…
+
+$ tensquads-ui docs Progress [exit 0]
+# Progress
+
+Import `Progress`, `ProgressLabel`, `ProgressValue`, `ProgressTrack`, `ProgressIndicator`, and their prop types from `@tensquads/ui/react`. Progress wraps UI SDK's Progress parts (`@ui-sdk/react/pro…
+
+$ tensquads-ui docs Radio [exit 0]
+# Radio
+
+Import `RadioGroup`, `Radio`, and `RadioIndicator` from `@tensquads/ui/react`. They wrap the UI SDK radio parts from `@ui-sdk/react/radio` and preserve their slots, `render` props, value state, callbac…
+
+$ tensquads-ui docs Rating [exit 0]
+# Rating
+
+Import `Rating` and `RatingItem` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/rating` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` sha…
+
+$ tensquads-ui docs RecordTable [exit 0]
+# RecordTable
+
+`RecordTable` is an editable record grid in the Calm look (PLAN.md D54) with comfortable and compact densities, row hairlines without column lines, a soft rounded header band, typed display cells…
+
+$ tensquads-ui docs RollingNumber [exit 0]
+# RollingNumber
+
+A tabular number that rolls changed digits vertically when its value updates, formatted for English or Arabic.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `value` | `number` | Numeric va…
+
+$ tensquads-ui docs RunWaterfall [exit 0]
+# RunWaterfall
+
+Import `RunWaterfall` from `@tensquads/ui/react`. `RunWaterfall` displays long background jobs as a time-axis waterfall with a header, summary tiles, one lane per squadmate, nested steps that fo…
+
+$ tensquads-ui docs ScatterPlot [exit 0]
+# ScatterPlot
+
+A responsive scatter plot with HTML axis titles and tick labels, keyboard-selectable points in the chart data accent (`--ts-chart-accent`), and an optional highlighted owner position.
+
+| Prop | T…
+
+$ tensquads-ui docs SearchActivity [exit 0]
+# SearchActivity
+
+`SearchActivity` shows a web search that the host reports: what is searched, which sources are read, and what was found. It draws the search line (search icon, query, source count), a field wi…
+
+$ tensquads-ui docs SegmentedControl [exit 0]
+# SegmentedControl
+
+Import `SegmentedControl`, `SegmentedControlItem` and `SegmentedControlIndicator` from `@tensquads/ui/react`. They wrap UI SDK's public segmented-control parts from `@ui-sdk/react/segmented-…
+
+$ tensquads-ui docs Select [exit 0]
+# Select
+
+Import `Select` and its parts (`SelectLabel`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectItem`, `SelectItemIcon`, `SelectItemIndicator`, `SelectGroup`, `SelectGroupLabel`, `…
+
+$ tensquads-ui docs Sidebar [exit 0]
+# Sidebar
+
+`Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. Import `Sidebar`, `SidebarBrand`, `SidebarItem`, `SidebarSection`, `Si…
+
+$ tensquads-ui docs SiteBuildMap [exit 0]
+# SiteBuildMap
+
+`SiteBuildMap` shows a whole website in small and fills it section by section as the host reports progress. It has a browser bar with the site address, a page map (a navigation row and one slot …
+
+$ tensquads-ui docs Skeleton [exit 0]
+# Skeleton
+
+Import `Skeleton`, `SkeletonResolve`, and their prop types from `@tensquads/ui/react`. Skeleton renders loading placeholders and pairs with `SkeletonResolve` for the D36 content-resolve cross-fade i…
+
+$ tensquads-ui docs Slider [exit 0]
+# Slider
+
+Import `Slider`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`, and `SliderValue` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/slider` and preserve all UI SDK part names, sl…
+
+$ tensquads-ui docs SplitButton [exit 0]
+# SplitButton
+
+A primary action button paired with an attached dropdown menu trigger for related secondary actions.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `label` | `ReactNode` | Visible label for t…
+
+$ tensquads-ui docs Squadmate [exit 0]
+# Squadmate
+
+Import `Squadmate` and the `SquadmateProps` type from `@tensquads/ui/squadmates` or `@tensquads/ui/react`. The component renders an accessible v2 portrait image of a tensquads agent in an Agent loo…
+
+$ tensquads-ui docs StageTrack [exit 0]
+# StageTrack
+
+`StageTrack` shows an ordered sequence of stages with optional squadmate owners above a segmented progress rail and stage labels below. Stages before the active stage fill as done, the active stag…
+
+$ tensquads-ui docs StarterCards [exit 0]
+# StarterCards
+
+A two-column grid of starting prompt cards for an empty chat. Stacks to one column on narrow viewports.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `items` | `readonly StarterCardItem[]` …
+
+$ tensquads-ui docs StatTile [exit 0]
+# StatTile
+
+Import `StatTile`, `StatTileProps`, and `StatTileDelta` from `@tensquads/ui/react`. A tile shows one headline metric. `label` and `value` are required. Add an optional `glyph`, `unit`, `delta`, `foo…
+
+$ tensquads-ui docs StatusIcon [exit 0]
+# StatusIcon
+
+A workflow status icon for `backlog`, `todo`, `in-progress`, `in-review`, `ready`, `done`, `canceled`, or `blocked`, with a localized screen-reader label and D36 icon swap motion.
+
+| Prop | Type |…
+
+$ tensquads-ui docs Suggestions [exit 0]
+# Suggestions
+
+A row of follow-up prompt pills shown above a chat composer. Selecting a pill calls `onSelect` with the prompt text.
+
+| Prop | Type | Behaviour |
+| --- | --- | --- |
+| `items` | `readonly (string…
+
+$ tensquads-ui docs Switch [exit 0]
+# Switch
+
+Import `Switch` and `SwitchThumb` from `@tensquads/ui/react`. They wrap the UI SDK switch parts from `@ui-sdk/react/switch` and preserve their slots, render props, checked state, callbacks and forward…
+
+$ tensquads-ui docs Tabs [exit 0]
+# Tabs
+
+Import `Tabs`, `TabsList`, `TabsTab`, `TabsTabIcon`, `TabsIndicator`, `TabsPanel`, `createTabsController`, and the matching prop types from `@tensquads/ui/react`. Tabs wraps UI SDK's `@ui-sdk/react/tabs…
+
+$ tensquads-ui docs TaskQueue [exit 0]
+# TaskQueue
+
+`TaskQueue` displays squadmate tasks across three groups: running tasks with step progress and pause or cancel controls, a queue reordered by drag or keyboard, and finished tasks where failed or ca…
+
+$ tensquads-ui docs Textarea [exit 0]
+# Textarea
+
+Import `Textarea` and `createInputController` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/textarea` and preserve all UI SDK slots, `render` props, `value` and `onValueChange(value, details)…
+
+$ tensquads-ui docs ThemeToggle [exit 0]
+# ThemeToggle
+
+Import `ThemeToggle` from `@tensquads/ui/react`. It switches between light and dark themes. The uncontrolled version uses `themePreference` to set `data-theme` on `<html>` and save the choice as …
+
+$ tensquads-ui docs TimeInput [exit 0]
+# TimeInput
+
+Import `TimeInput`, `TimeInputSegment`, and `createTimeInputController` from `@tensquads/ui/react`. They wrap `@ui-sdk/react/time-input` and preserve all UI SDK part names, slots, `render` props, `…
+
+$ tensquads-ui docs Timeline [exit 0]
+# Timeline
+
+Import `Timeline`, `TimelineItem`, `TimelineMarker`, `TimelineConnector`, `TimelineTitle`, `TimelineTime`, `TimelineDescription`, and `createTimelineController` from `@tensquads/ui/react`. Timeline …
+
+$ tensquads-ui docs Toast [exit 0]
+# Toast
+
+Import `ToastRegion`, `Toast`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`, `toast`, and `createToaster` from `@tensquads/ui/react`. Toast wraps UI SDK's Toast parts (`@ui-sdk/react/t…
+
+$ tensquads-ui docs TokenInput [exit 0]
+# TokenInput
+
+Import `TokenInput`, `TokenInputEditor`, `TokenInputToken`, `TokenInputTokenRemove`, `createTokenInputController`, `defaultCodec`, `fromText`, `toLabel`, and `toText` from `@tensquads/ui/react`. T…
+
+$ tensquads-ui docs Toolbar [exit 0]
+# Toolbar
+
+Import `Toolbar` from `@tensquads/ui/react`. It groups up to six icon controls in a floating toolbar. The toolbar has no OpenUI definition because it is application chrome with callbacks (D28).
+
+Pass…
+
+$ tensquads-ui docs Tooltip [exit 0]
+# Tooltip
+
+Import `Tooltip`, its parts, and their prop types from `@tensquads/ui/react`. It wraps the UI SDK Tooltip from `@ui-sdk/react/tooltip` and keeps its root, trigger, content, arrow, and shortcut parts,…
+
+$ tensquads-ui docs Tree [exit 0]
+# Tree
+
+Import `Tree`, `TreeItem`, `TreeItemLabel`, `TreeItemIndicator`, `TreeItemCheckbox`, `TreeGroup`, `TreeItems`, `createTreeController`, `toggleTreeChecked`, `treeCheckedStates`, `treeFromPaths`, `visible…
+
+$ tensquads-ui docs VideoPlayer [exit 0]
+# VideoPlayer
+
+Play a clip inline with a poster, a seek bar and localized controls.
+
+## When to use
+
+Use VideoPlayer to inspect one finished clip. Give it a short title and supply timed captions for speech.
+
+##…
+
+$ tensquads-ui docs WebsiteBuildFrame [exit 0]
+# WebsiteBuildFrame
+
+`WebsiteBuildFrame` renders a browser frame that assembles a generated site section by section, with research-finding tags, expandable "why" notes attributed to the builder squadmate, contr…
+
+$ tensquads-ui docs WorkflowCard [exit 0]
+# WorkflowCard
+
+`WorkflowCard` summarizes a workflow with a fitted graph thumbnail, status, and three stats. The thumbnail mirrors in RTL and is hidden from assistive technology.
+
+Pass a `name`, `status` (`"dra…
+

@@ -1,0 +1,30 @@
+app-shell-en light Northstar Goods Workspace overview  Manage your store and see what your squad is working on.  Store operations Your squad handles orders, customer support and stock.
+[320,320,"Overview"] N Northstar Goods Store workspace Store workspace Overview Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Rio Marketing Online Zurich Finance Online Giza Inventory Online S Sam Store owner
+app-shell-en dark Northstar Goods Workspace overview  Manage your store and see what your squad is working on.  Store operations Your squad handles orders, customer support and stock.
+[320,320,"Overview"] N Northstar Goods Store workspace Store workspace Overview Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Rio Marketing Online Zurich Finance Online Giza Inventory Online S Sam Store owner
+dashboard-en light Store overview  Revenue, orders and work across your squad.  Sample data Revenue $8,420 $ 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 +12% vs last week 
+list-detail-en light N Northstar Goods Store workspace Store workspace Orders Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Zurich Finance Online S Sam Store owner Orders  Orders from your 
+products-en light N Northstar Goods Store workspace Store workspace Products Your squad Petra Runs 5 squads Alexandria Catalog Online Pisa Orders Online Giza Inventory Online Kyoto Support Idle S Sam Owner Pr
+team-board-en light S Store workspace Store workspace Store workspace Team board Your squad Petra Squad lead Pisa Orders Online Kyoto Support Online Zurich Finance Online Giza Inventory Online S Sam Store owner
+workflow-builder-en light Nodes / Support triage Running Pause Watch Petra build Guide Tidy layout ⌘⇧L Start Classify: Classify request Logic · classify Refund Question Other Agent: Refund agent Agent · Pisa Agent: A
+workflows-en light Support triage Draft  Route support requests by topic  Runs in 7 days 0 Grader pass rate — Last run — Order review Live  Review incoming orders  Runs in 7 days 24 Grader pass rate 96% Last r
+list-en light Accounts  See companies, subscription plans and active squads.  Companies 4 Companies Company	Plan	Status	Squads  NG Northstar Goods northstar.example 	Growth	Active	5  FS Forma Studio forma
+settings-en light Rules  Decide what your squad can do and when it should ask you.  Rulebook 3 Refund requests  Kyoto handles refunds within your limit.  Order tracking  Pisa updates tracking when an order sh
+chat-en light Petra  Squad lead  Replay Any refunds waiting? Kyoto Review refund requests Done  Kyoto reviewed the refund queue. One case needs your instructions.  Instructions for Kyoto Send instructions
+onboarding-en light tensquads Idea Market Website Menu Launch Demo data Getting to know your idea Petra · Master  I'm Petra. Tell me what you want to open and I'll coordinate the squad to research your district
+app-shell-ar light متجر النجم نظرة عامة على مساحة العمل  أدر متجرك وتابع عمل فريقك.  عمليات المتجر يتولى فريقك الطلبات ودعم العملاء ومتابعة المخزون.
+[320,320,"نظرة عامة"] ن متجر النجم مساحة عمل المتجر مساحة عمل المتجر نظرة عامة فريقك بترا قيادة الفريق بيزا الطلبات متصل كيوتو الدعم متصل ريو التسويق متصل زيورخ المالية متصل الجيزة المخزون متصل س سام مالك المتجر
+app-shell-ar dark متجر النجم نظرة عامة على مساحة العمل  أدر متجرك وتابع عمل فريقك.  عمليات المتجر يتولى فريقك الطلبات ودعم العملاء ومتابعة المخزون.
+[320,320,"نظرة عامة"] ن متجر النجم مساحة عمل المتجر مساحة عمل المتجر نظرة عامة فريقك بترا قيادة الفريق بيزا الطلبات متصل كيوتو الدعم متصل ريو التسويق متصل زيورخ المالية متصل الجيزة المخزون متصل س سام مالك المتجر
+dashboard-ar light نظرة عامة على المتجر  الإيرادات والطلبات وأعمال فريقك.  بيانات تجريبية الإيرادات ‏٨٬٤٢٠ US$ ‏ ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٬ ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩  US$ ؜+١٢٪؜ مق
+list-detail-ar light ن متجر النجم مساحة المتجر مساحة المتجر الطلبات فريقك بترا قائدة الفريق بيزا الطلبات متصل كيوتو الدعم متصل زيورخ المالية متصل س سام صاحب المتجر الطلبات  طلبات متجرك، الأحدث أولًا.  ١ نوفمبر ٢
+products-ar light ن متجر النجم مساحة المتجر مساحة المتجر المنتجات فريقك بترا تدير ٥ فرق الإسكندرية الكتالوج متصل بيزا الطلبات متصل الجيزة المخزون متصل كيوتو الدعم خامل س سام المالك المنتجات  عدّل الأسعار والم
+team-board-ar light م مساحة عمل المتجر مساحة عمل المتجر مساحة عمل المتجر لوحة الفريق فريقك بترا قائدة الفريق بيزا الطلبات متصل كيوتو الدعم متصل زيورخ المالية متصل الجيزة المخزون متصل س سام صاحب المتجر لوحة الفر
+workflow-builder-ar light العقد / فرز طلبات الدعم قيد التشغيل إيقاف مؤقت شاهد بترا تبني الدليل ترتيب الخطوات ⌘⇧L البداية تصنيف: تصنيف الطلب منطق · تصنيف استرداد سؤال أخرى وكيل: وكيل الاسترداد وكيل · بيزا وكيل: إجابة 
+workflows-ar light فرز طلبات الدعم مسودة  توجيه طلبات الدعم حسب الموضوع  التشغيل خلال ٧ أيام ٠ نسبة اجتياز التقييم — آخر تشغيل — مراجعة الطلبات منشور  مراجعة الطلبات الواردة  التشغيل خلال ٧ أيام ٢٤ نسبة اجتياز
+list-ar light الحسابات  تابع الشركات وخطط الاشتراك والفرق النشطة.  الشركات ٤ الشركات الشركة	الخطة	الحالة	الفرق  ما متجر النجم northstar.example 	النمو	نشط	٥  اف استوديو فورما forma.example 	البداية	نشط	٣ 
+settings-ar light القواعد  حدّد ما يمكن لفريقك تنفيذه ومتى يحتاج إلى موافقتك.  سجل القواعد ٣ طلبات الاسترداد  يتولى كيوتو طلبات الاسترداد ضمن الحد المحدد.  تتبّع الطلبات  يحدّث بيزا بيانات التتبع عند شحن الطل
+chat-ar light بترا  قيادة الفريق  إعادة العرض هل هناك طلبات استرداد معلّقة؟ كيوتو مراجعة طلبات الاسترداد تم  راجع كيوتو طلبات الاسترداد. هناك حالة واحدة تحتاج إلى توجيهك.  تعليمات لكيوتو إرسال التعليمات ه
+onboarding-ar light بنّاء الفكرة السوق الموقع القائمة الإطلاق بيانات تجريبية التعرّف على فكرة مشروعك بترا · القائدة  أنا بترا. أخبرني بالمشروع الذي تريد إطلاقه، وسأنسّق مع الفريق لدراسة حيك، وبناء موقعك، وتجهيز
+actions light Support triage Draft  Route support requests by topic  Runs in 7 days 0 Grader pass rate — Last run — Order review Live  Review incoming orders  Runs in 7 days 24 Grader pass rate 96% Last r
+Callback support-duplicate
