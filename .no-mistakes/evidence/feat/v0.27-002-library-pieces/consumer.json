@@ -1,0 +1,46 @@
+{
+  "OpenUI client": [
+    "Badge"
+  ],
+  "OpenUI server": {
+    "tones": [
+      "default",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "caution"
+    ],
+    "accessBar": false
+  },
+  "page agent": {
+    "help": true,
+    "hidden": true,
+    "attempts": {
+      "Allow changes": false,
+      "Leave": false
+    },
+    "events": []
+  },
+  "plain header": "<th scope=\"col\">Store</th>",
+  "slider after track, indicator and arrow": "21",
+  "host events after sort, controls and one plain cell click": [
+    {
+      "key": "name",
+      "direction": "asc"
+    },
+    "Tea"
+  ],
+  "start 300": "Your visit ends in 5 minutes",
+  "start 60": "Your visit ends in 1 minute",
+  "302s visit plus 6s": {
+    "messages": [
+      "Your visit ends in 5 minutes",
+      "Your visit ends in 1 minute"
+    ],
+    "events": [
+      "expired"
+    ]
+  },
+  "events after unmount": []
+}

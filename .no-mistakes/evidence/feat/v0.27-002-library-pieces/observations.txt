@@ -1,0 +1,25 @@
+{
+  blocked: [ false, false ],
+  visible: false,
+  access: false,
+  badge: true,
+  actions: []
+}
+<div class="ts-data-table__scroll" tabindex="0" title="Plain"><table class="ts-data-table"><caption>Plain</caption><thead><tr><th scope="col">Product</th><th scope="col">Quantity</th></tr></thead><tbody><tr data-ts-layout-key="a"><td class="">Tea</td><td class="">20</td></tr><tr data-ts-layout-key="b"><td class="">Coffee</td><td class="">10</td></tr></tbody></table></div>
+ltr 4.234375
+rtl 4.953125
+light 5.123782582240178
+dark 5.123782582240178
+{
+  errors: [],
+  expiry: 1,
+  actions: [],
+  rows: [],
+  sort: [],
+  spoken: [
+    'Your visit ends in 5 minutes',
+    'Your visit ends in 1 minute',
+    'Your visit ends in 5 minutes',
+    'Your visit ends in 1 minute'
+  ]
+}
