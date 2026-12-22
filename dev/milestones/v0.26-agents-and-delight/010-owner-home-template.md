@@ -1,0 +1,20 @@
+---
+id: 010
+title: A template for the first screen that an owner needs
+milestone: v0.26-agents-and-delight
+category: templates
+priority: high
+files: ["templates/{owner-home,dashboard}/**", "apps/preview/src/**", "e2e/**", "scripts/**"]
+---
+
+Both fresh agents of 2026-12-22 wrote the same thing by hand, because no template has it: headline numbers, one chart, what the squad does now with progress, and one decision for the owner. Both named this as the help that would have saved the most.
+
+- [ ] A new template `owner-home`. One screen: page header with one main action and the language and theme controls, four headline numbers, a seven-day chart, one decision with approve and decline, and the squad's tasks with one that runs and shows its progress and squadmate.
+- [ ] All data and all text come in as props with typed shapes. The sample data is in its own file. A person can change the business without a change to the screen's code. English and Arabic are both complete, and all the content changes with the language, also the tasks.
+- [ ] `npx tensquads-ui add owner-home` writes files that pass type check and build in a new Vite app and in a new Next.js app with no edit. The printed note is enough to show the screen.
+- [ ] The controls work in the template: approve, decline, pause and resume, language, theme.
+- [ ] It looks as good as the best page of the gallery, at 1440, 768 and 390 px, in both languages and themes. On a phone the decision comes before the chart. No empty areas, no raw identifiers.
+- [ ] The whole template, as Markdown, is 15 KB or less. It is the first template in the list, on the start page table and in the prompt.
+- [ ] The `dashboard` template takes its headline numbers and chart points as props. The present figures are the sample data. The Revenue tile shows its text "This week" whole at each width.
+- [ ] Gallery page, card preview, Markdown twin, JSON catalog, tests and axe as for the other templates.
+- [ ] No new component, export, prop of the package, token or dependency.
