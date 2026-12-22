@@ -21,6 +21,20 @@ function sampleGraph(locale: Locale): WorkflowGraph {
 	};
 }
 
+/** The card shows the map alone, so it takes a graph with enough steps to read as a map. */
+function mapGraph(locale: Locale): WorkflowGraph {
+	const { nodes, edges } = sampleGraph(locale);
+	const rows = [-108, 276];
+	const extra = rows.flatMap((y, row) =>
+		[140, 544, 936].map((x, column) => ({
+			...nodes[(row + column) % nodes.length]!,
+			id: `extra-${row}-${column}`,
+			position: { x, y },
+		})),
+	);
+	return { nodes: [...nodes, ...extra], edges };
+}
+
 export function MiniMapExample({
 	locale,
 	direction,
@@ -31,7 +45,7 @@ export function MiniMapExample({
 	specimen?: boolean;
 }) {
 	const ar = locale === "ar";
-	const graph = sampleGraph(locale);
+	const graph = specimen ? mapGraph(locale) : sampleGraph(locale);
 	const large = ar ? "مخطط كبير" : "Large graph";
 	const small = ar ? "مخطط صغير" : "Small graph";
 	return (

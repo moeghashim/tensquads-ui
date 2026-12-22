@@ -24,6 +24,7 @@ import {
 	ChatReply,
 	ChatUserMessage,
 	Chip,
+	Citation,
 	CompetitorMap,
 	DataTable,
 	Distribution,
@@ -92,32 +93,33 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 
 /** The width a specimen is laid out at before it is scaled to the stage. The default is 14rem. */
 const specimenWidths: Partial<Record<ComponentName, string>> = {
-	ActivityFeed: "26rem",
+	ActivityFeed: "24rem",
 	ApprovalCard: "22rem",
 	BarChart: "18rem",
 	Breadcrumbs: "max-content",
-	BulkGeneration: "26rem",
-	CodeBlock: "27rem",
-	CopyField: "27rem",
-	GenerationQueue: "30rem",
-	GoalCard: "28rem",
-	HoursGrid: "22rem",
-	LiveRuns: "26rem",
+	BulkGeneration: "24rem",
+	Citation: "max-content",
+	CodeBlock: "20rem",
+	CopyField: "22rem",
+	GenerationQueue: "22rem",
+	GoalCard: "24rem",
+	HoursGrid: "18rem",
+	LiveRuns: "24rem",
 	MiniMap: "24rem",
 	OtpInput: "max-content",
 	Pagination: "max-content",
 	Progress: "14rem",
 	RecordTable: "22rem",
-	ScatterPlot: "24rem",
+	ScatterPlot: "22rem",
 	SearchActivity: "22.5rem",
-	SiteBuildMap: "26rem",
-	StageTrack: "26rem",
-	StarterCards: "26rem",
+	SiteBuildMap: "24rem",
+	StageTrack: "24rem",
+	StarterCards: "18rem",
 	Tabs: "max-content",
-	TaskQueue: "30rem",
+	TaskQueue: "22rem",
 	TimeInput: "18rem",
 	VideoPlayer: "18rem",
-	WebsiteBuildFrame: "26rem",
+	WebsiteBuildFrame: "24rem",
 	WorkflowCard: "24rem",
 };
 
@@ -126,11 +128,28 @@ const CARD_MAX_SCALE = 1.35;
 
 /** A specimen of one or two small marks grows more, so it does not sit in an empty box. */
 const cardMaxScales: Partial<Record<ComponentName, number>> = {
-	Citation: 2.4,
-	Kbd: 2.4,
+	Citation: 2,
+	CopyButton: 2.4,
+	Kbd: 3.2,
 	RollingNumber: 1.7,
 	StatusIcon: 1.7,
-	ThemeToggle: 2,
+	ThemeToggle: 2.8,
+};
+
+/** A streamed preview shows less than its fixture, so it can be read, and names no real person. */
+const cardSamples: Partial<Record<ComponentName, (stream: string) => string>> = {
+	CodeBlock: (stream) =>
+		stream
+			.replace("verifyWebhook(body, header, secret)", "verify(body, sig)")
+			.replace("verify-webhook.ts", "verify.ts"),
+	CopyField: (stream) => stream.replace("/v1/webhooks/orders", "/v1"),
+	GoalCard: (stream) =>
+		stream
+			.replace(/\{"id": "s1"[^}]*\}, /, "")
+			.replace("for Moe", "for the owner")
+			.replace("on Moe to", "on the owner to")
+			.replace("لمو", "للمالك")
+			.replace("موافقة مو ", "موافقة المالك "),
 };
 
 /** What a streamed preview does when its card is active: the same stream with a new value. */
@@ -247,7 +266,7 @@ function Specimen({
 		case "Avatar":
 			return (
 				<div className="catalog-sample-row">
-					<Avatar initials={locale === "ar" ? "مو" : "MG"} presence="online" locale={locale} />
+					<Avatar initials={locale === "ar" ? "سك" : "SK"} presence="online" locale={locale} />
 					<Avatar squadmate="petra" state="running" presence="online" locale={locale} />
 				</div>
 			);
@@ -258,7 +277,7 @@ function Specimen({
 					locale={locale}
 					overflow={2}
 					items={[
-						{ id: "moe", initials: locale === "ar" ? "مو" : "MG", presence: "online" },
+						{ id: "sara", initials: locale === "ar" ? "سك" : "SK", presence: "online" },
 						{ id: "petra", squadmate: "petra", state: "idle", presence: "online" },
 						{ id: "pisa", squadmate: "pisa", state: "running", presence: "away" },
 					]}
@@ -279,13 +298,20 @@ function Specimen({
 						</BreadcrumbsItem>
 						<BreadcrumbsSeparator />
 						<BreadcrumbsItem>
-							<BreadcrumbsPage>#1044</BreadcrumbsPage>
+							<BreadcrumbsPage>{locale === "ar" ? "#١٠٤٤" : "#1044"}</BreadcrumbsPage>
 						</BreadcrumbsItem>
 					</BreadcrumbsList>
 				</Breadcrumbs>
 			);
 		case "Chip":
 			return <Chip name="response_schema" icon="◇" render={<span />} />;
+		case "Citation":
+			return (
+				<p className="catalog-citation">
+					{locale === "ar" ? "وصل كوبان مكسورين. " : "Two mugs arrived broken. "}
+					<Citation index={1} title={locale === "ar" ? "ملاحظة الإرجاع" : "Return note"} locale={locale} />
+				</p>
+			);
 		case "Progress":
 			return (
 				<Progress value={playing ? 100 : 60} locale={locale} label={locale === "ar" ? "تجهيز الشحن" : "Dispatch"} />
@@ -357,7 +383,7 @@ function Specimen({
 							{locale === "ar" ? "تم إرسال التأكيد" : "Confirmation shipped"}
 						</strong>
 						<p data-slot="toast-description" className="ts-toast__description">
-							{locale === "ar" ? "أُرسل للطلب #1044." : "Sent for order #1044."}
+							{locale === "ar" ? "أُرسل للطلب #١٠٤٤." : "Sent for order #1044."}
 						</p>
 					</div>
 				</div>
@@ -394,15 +420,15 @@ function Specimen({
 				<Bars
 					caption={copy.orders}
 					rows={[
-						{ label: copy.store, display: "74%", value: 74 },
-						{ label: copy.direct, display: "42%", value: 42 },
+						{ label: copy.store, display: locale === "ar" ? "٧٤٪" : "74%", value: 74 },
+						{ label: copy.direct, display: locale === "ar" ? "٤٢٪" : "42%", value: 42 },
 					]}
 				/>
 			);
 		case "Card":
 			return (
-				<Card title={copy.revenue} subtitle={copy.thisWeek} count="2">
-					<strong dir="ltr">$1,284</strong>
+				<Card title={copy.revenue} subtitle={copy.thisWeek} count={locale === "ar" ? "٢" : "2"}>
+					<strong>{locale === "ar" ? "١٬٢٨٤ ر.س." : "$1,284"}</strong>
 				</Card>
 			);
 		case "Chat":
@@ -511,18 +537,18 @@ function Specimen({
 			return (
 				<HoursGrid
 					caption={locale === "ar" ? "ساعات العمل" : "Opening hours"}
-					startHour={20}
+					startHour={22}
 					endHour={3}
 					rows={[
 						{
 							id: "griddle",
 							label: locale === "ar" ? "غريدل آند كو" : "Griddle & Co.",
-							spans: [{ start: 20, end: 1 }],
+							spans: [{ start: 22, end: 1 }],
 						},
 						{
 							id: "your-spot",
 							label: locale === "ar" ? "موقعك المقترح" : "Your spot",
-							spans: [{ start: 20, end: 3 }],
+							spans: [{ start: 22, end: 3 }],
 						},
 					]}
 					highlightedRowId="your-spot"
@@ -775,8 +801,8 @@ function Specimen({
 			return (
 				<StatTile
 					label={copy.orders}
-					value={playing ? "1,302" : "1,284"}
-					delta={{ text: "+12%", tone: "positive" }}
+					value={locale === "ar" ? (playing ? "١٬٣٠٢" : "١٬٢٨٤") : playing ? "1,302" : "1,284"}
+					delta={{ text: locale === "ar" ? "+١٢٪" : "+12%", tone: "positive" }}
 					series={[3, 5, 4, 8, 6, 9, 7]}
 				/>
 			);
@@ -831,7 +857,7 @@ function Specimen({
 						{
 							id: "r1",
 							agent: "zurich",
-							title: locale === "ar" ? "مطابقة تسويات مدى" : "Reconcile Mada settlements",
+							title: locale === "ar" ? "تسويات مدى" : "Mada settlements",
 							state: "needs",
 							mine: true,
 						},
@@ -858,13 +884,6 @@ function Specimen({
 							prompt: locale === "ar" ? "إبريق خزفي" : "Kettle photo",
 							status: "running",
 							progress: 64,
-						},
-						{
-							id: "g2",
-							type: "video",
-							prompt: locale === "ar" ? "صبّ القهوة" : "Coffee reel",
-							status: "queued",
-							position: 2,
 						},
 						{
 							id: "g3",
@@ -921,7 +940,6 @@ function Specimen({
 					locale={locale}
 					sections={[
 						{ id: "hero", label: locale === "ar" ? "الواجهة" : "Hero", state: "done" },
-						{ id: "menu", label: locale === "ar" ? "القائمة" : "Menu", state: "done", kind: "grid" },
 						{
 							id: "orders",
 							label: locale === "ar" ? "الطلب والدفع" : "Order & checkout",
@@ -1021,8 +1039,11 @@ function Specimen({
 				</div>
 			);
 		default: {
+			const sample = cardSamples[name];
 			const played = playing ? playedStreams[name] : undefined;
-			return <TensquadsRenderer stream={played ? played(fixture ?? "") : fixture} locale={locale} />;
+			let stream = sample && fixture ? sample(fixture) : fixture;
+			if (played) stream = played(stream ?? "");
+			return <TensquadsRenderer stream={stream} locale={locale} />;
 		}
 	}
 }

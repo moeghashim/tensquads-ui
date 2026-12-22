@@ -208,6 +208,13 @@
 		.ts-wf-stats,
 		.ts-wf-legend,
 		.ts-task-queue__hint,
+		.ts-task-queue__count,
+		.ts-task-queue__summary,
+		.ts-generation-queue__filters,
+		.ts-search-activity__findings,
+		.ts-generation-queue__tag,
+		.ts-task-queue__group-head,
+		.ts-wf-foot,
 		.ts-bulk-generation__legend,
 		.ts-bulk-generation__foot
 	) {
@@ -219,12 +226,26 @@
 	}
 
 	[data-play-card] .ts-generation-queue__grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
+	[data-play-card] .ts-scatter-plot__y-axis,
 	[data-play-card] .ts-scatter-plot__plot[data-slot="scatter-plot-plot"] {
-		min-block-size: 8rem;
-		block-size: 8rem;
+		min-block-size: 9rem;
+		block-size: 9rem;
+	}
+
+	[data-play-card] .ts-generation-queue__media {
+		aspect-ratio: 2;
+	}
+
+	[data-play-card] .component-card__specimen:has(.ts-goal-card) {
+		max-inline-size: 24rem;
+	}
+
+	[data-play-card] .component-card__specimen .ts-goal-card {
+		box-sizing: border-box;
+		inline-size: 24rem;
 	}
 
 	[data-play-card] input[data-slot="time-input-segment"].ts-time-input__segment {
@@ -246,6 +267,37 @@
 		margin: auto;
 		inline-size: 18rem;
 		block-size: 11rem;
+	}
+
+	[data-play-card] .ts-starter-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-play-card] .component-card__specimen:has(.ts-waterfall-host) {
+		max-inline-size: 24rem;
+	}
+
+	[data-play-card] .component-card__specimen .ts-waterfall-host {
+		inline-size: 24rem;
+	}
+
+	.catalog-citation {
+		margin: 0;
+		white-space: nowrap;
+	}
+
+	/* The map must read at a glance, in both themes. */
+	[data-play-card] .ts-minimap {
+		box-shadow: inset 0 0 0 1px var(--ts-border-strong);
+	}
+
+	[data-play-card] .ts-minimap__node {
+		fill: var(--ts-text-tertiary);
+	}
+
+	[data-play-card] .ts-minimap__viewport {
+		stroke: var(--ts-text-emphasis);
+		stroke-width: 2px;
 	}
 
 	/* Nothing in a card moves until the card is active. */
