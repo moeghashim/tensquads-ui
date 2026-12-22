@@ -239,7 +239,7 @@ export function DocsPageHeader({
 	toc,
 }: {
 	locale: Locale;
-	eyebrow?: string;
+	eyebrow?: ReactNode;
 	breadcrumb?: readonly BreadcrumbItem[];
 	title: string;
 	lead?: string;

@@ -98,7 +98,13 @@ function GetStartedPage() {
 				/>
 			}
 		>
-			<DocsPageHeader locale={locale} eyebrow={copy.eyebrow} title={copy.title} lead={copy.intro} toc={toc} />
+			<DocsPageHeader
+				locale={locale}
+				eyebrow={<bdi dir="ltr">{copy.eyebrow}</bdi>}
+				title={copy.title}
+				lead={copy.intro}
+				toc={toc}
+			/>
 
 			<NewAppPrompt locale={locale} />
 
