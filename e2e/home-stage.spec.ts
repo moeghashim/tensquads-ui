@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { isRouteSelected } from "./helpers/e2e-filters";
-import { openPreview, type PreviewState, waitForAnimationsToSettle } from "./helpers/preview";
+import { openPreview, type PreviewState } from "./helpers/preview";
 
 const enLight: PreviewState = { locale: "en", direction: "ltr", theme: "light" };
 
@@ -194,7 +194,19 @@ for (const view of ["Dashboard", "Chat", "Website", "Menu"]) {
 		await openPreview(page, enLight);
 		await control(page, "Start from", view).click();
 		await expect(screen(page)).toHaveAttribute("data-view", view.toLowerCase());
-		await waitForAnimationsToSettle(page);
+		// Only wait for the audited subtree. Offscreen animations elsewhere can stay suspended.
+		const stage = page.locator(".hx");
+		await expect(stage.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
+		await expect
+			.poll(() =>
+				stage.evaluate((node) =>
+					node.getAnimations({ subtree: true }).some((animation) => {
+						if (animation.playState !== "running" || animation.playbackRate === 0) return false;
+						return Number.isFinite(animation.effect?.getTiming().iterations);
+					}),
+				),
+			)
+			.toBe(false);
 		const results = await new AxeBuilder({ page }).include(".hx").analyze();
 		expect(results.violations, view).toEqual([]);
 	});
