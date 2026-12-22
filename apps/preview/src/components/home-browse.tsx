@@ -25,7 +25,6 @@ export function HomeBrowse({
 	const design = siteCopy[locale].designSystem;
 	const copy = homeCopy[locale];
 	const activeItems = catalogGroups[activeGroup];
-	const { group: _group, ...baseSearch } = search;
 	const section = useRef<HTMLElement>(null);
 	// The live examples rest while the section is out of view, so the page does no work there.
 	useEffect(() => {
@@ -98,11 +97,11 @@ export function HomeBrowse({
 					variant="outline"
 					size="md"
 					pill
-					render={<Link to="/components" search={{ ...baseSearch, group: activeGroup }} />}
+					render={<Link to="/components" search={{ ...search, group: activeGroup }} />}
 				>
 					{copy.browseGroupCta(activeItems.length, design.groups[activeGroup])}
 				</Button>
-				<Button variant="soft" size="md" pill render={<Link to="/components" search={baseSearch} />}>
+				<Button variant="soft" size="md" pill render={<Link to="/components" search={search} />}>
 					{copy.browseAllCta(totalComponents)}
 				</Button>
 			</div>

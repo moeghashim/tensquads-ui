@@ -38,6 +38,27 @@ try {
 			expect(errors).toEqual([]);
 		};
 		const search = `theme=system&dir=${dir}&locale=${locale}`;
+		const checkLinks = async (paths: string[]) => {
+			const links = await page.locator("a[href]").evaluateAll((items) => items.map((item) => (item as HTMLAnchorElement).href));
+			for (const path of paths) {
+				const matches = links.map((href) => new URL(href)).filter((url) => url.pathname === path);
+				expect(matches.length, path).toBeGreaterThan(0);
+				for (const { searchParams } of matches) {
+					expect(searchParams.get("locale") ?? "en").toBe(locale);
+					expect(searchParams.get("dir") ?? dir).toBe(dir);
+					expect(searchParams.get("theme") ?? "system").toBe("system");
+					expect([...searchParams.keys()].filter((key) => !["locale", "dir", "theme"].includes(key))).toEqual([]);
+				}
+			}
+		};
+		for (const view of ["companies", "images"]) {
+			await page.goto(`${origin}/dashboards/admin?view=${view}&${search}`);
+			await settings();
+			await checkLinks(["/dashboards/home", "/templates/dashboard", "/chat", "/components"]);
+		}
+		await page.goto(`${origin}/templates/team-board?frame=true&isolated=true&stage=thread&${search}`);
+		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+		await checkLinks(["/templates/dashboard", "/templates/team-board", "/templates/list", "/templates/settings", "/templates/chat"]);
 		await page.goto(`${origin}/templates/team-board?${search}`);
 		await settings();
 		await page.goto(`${origin}/components?item=RecordTable&${search}&group=data`);

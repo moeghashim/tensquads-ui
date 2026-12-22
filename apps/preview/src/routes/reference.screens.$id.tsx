@@ -11,7 +11,7 @@ import {
 import { ReferenceViewer } from "../components/reference-viewer";
 import { siteCopy } from "../copy";
 import { productScreens, productScreenTitle } from "../reference";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/reference/screens/$id")({
 	loader: ({ params }) => {
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/reference/screens/$id")({
 
 function ScreenPage() {
 	const screen = Route.useLoaderData();
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale } = getPreviewState(search);
 	const copy = siteCopy[locale];
 	const title = productScreenTitle(screen, locale);

@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 import {
 	AlertDialog,
@@ -34,14 +33,14 @@ import {
 } from "../../../../packages/ui/src/react/Popover/Popover";
 import { Squadmate } from "../../../../packages/ui/src/react/Squadmate/Squadmate";
 import type { Locale } from "../state";
+import { GalleryLink } from "./gallery-link";
 
 interface OverlayPreviewProps {
 	locale: Locale;
-	search: Record<string, unknown>;
 	stream: string | undefined;
 }
 
-export function PopoverPreview({ locale, search, stream }: OverlayPreviewProps) {
+export function PopoverPreview({ locale, stream }: OverlayPreviewProps) {
 	const ar = locale === "ar";
 	const copy = ar
 		? {
@@ -72,9 +71,7 @@ export function PopoverPreview({ locale, search, stream }: OverlayPreviewProps) 
 			};
 	return (
 		<div className="gallery dialog-preview">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="dialog-preview__grid" aria-label={ar ? "أمثلة النافذة المنبثقة" : "Popover examples"}>
 				<div className="dialog-preview__item">
@@ -108,7 +105,7 @@ export function PopoverPreview({ locale, search, stream }: OverlayPreviewProps) 
 	);
 }
 
-export function HoverCardPreview({ locale, search, stream }: OverlayPreviewProps) {
+export function HoverCardPreview({ locale, stream }: OverlayPreviewProps) {
 	const ar = locale === "ar";
 	const copy = ar
 		? {
@@ -131,9 +128,7 @@ export function HoverCardPreview({ locale, search, stream }: OverlayPreviewProps
 			};
 	return (
 		<div className="gallery dialog-preview">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="dialog-preview__grid" aria-label={ar ? "أمثلة بطاقة التمرير" : "HoverCard examples"}>
 				<div className="dialog-preview__item">
@@ -166,7 +161,7 @@ export function HoverCardPreview({ locale, search, stream }: OverlayPreviewProps
 	);
 }
 
-export function DrawerPreview({ locale, search, stream }: OverlayPreviewProps) {
+export function DrawerPreview({ locale, stream }: OverlayPreviewProps) {
 	const ar = locale === "ar";
 	const copy = ar
 		? {
@@ -211,9 +206,7 @@ export function DrawerPreview({ locale, search, stream }: OverlayPreviewProps) {
 			};
 	return (
 		<div className="gallery dialog-preview">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="dialog-preview__grid" aria-label={ar ? "أمثلة الدرج الجانبي" : "Drawer examples"}>
 				<div className="dialog-preview__item">
@@ -269,7 +262,7 @@ export function DrawerPreview({ locale, search, stream }: OverlayPreviewProps) {
 	);
 }
 
-export function AlertDialogPreview({ locale, search, stream }: OverlayPreviewProps) {
+export function AlertDialogPreview({ locale, stream }: OverlayPreviewProps) {
 	const ar = locale === "ar";
 	const copy = ar
 		? {
@@ -300,9 +293,7 @@ export function AlertDialogPreview({ locale, search, stream }: OverlayPreviewPro
 			};
 	return (
 		<div className="gallery dialog-preview">
-			<Link className="route-example" to="/components" search={search as never}>
-				{copy.back}
-			</Link>
+			<GalleryLink className="route-example">{copy.back}</GalleryLink>
 			<p className="eyebrow">{copy.eyebrow}</p>
 			<section className="dialog-preview__grid" aria-label={ar ? "أمثلة حوار التنبيه" : "AlertDialog examples"}>
 				<div className="dialog-preview__item">

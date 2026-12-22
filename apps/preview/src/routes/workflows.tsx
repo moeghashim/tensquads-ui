@@ -3,14 +3,14 @@ import { builderCopy } from "../../../../templates/workflow-builder/copy";
 import { Workflows } from "../../../../templates/workflows/Workflows";
 import { DocsLayout } from "../components/docs-layout";
 import { DocsPageHeader, SiblingAreasSidebar, siblingAreasSidebarLabel } from "../components/docs-nav";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/workflows")({
 	component: WorkflowList,
 });
 
 function WorkflowList() {
-	const search = Route.useSearch();
+	const search = readerSearch(Route.useSearch());
 	const router = useRouter();
 	const { locale } = getPreviewState(search);
 	const copy = builderCopy[locale];

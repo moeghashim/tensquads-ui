@@ -36,7 +36,7 @@ import { StageHeading, TemplateStages, TemplateTools, templateStages } from "../
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath, slugifyHeading } from "../markdown-path";
-import { type Direction, getPreviewState, type Locale } from "../state";
+import { type Direction, getPreviewState, type Locale, readerSearch } from "../state";
 import {
 	formatComponentCount,
 	formatTemplateNumber,
@@ -424,12 +424,13 @@ function TemplateCodeCard({
 
 function TemplatePage() {
 	const { name, markdown } = Route.useLoaderData();
-	const { stage: requestedStage, ...search } = Route.useSearch() as Record<string, unknown>;
+	const currentSearch = Route.useSearch() as Record<string, unknown>;
+	const search = readerSearch(currentSearch);
 	const router = useRouter();
 	const { locale, theme } = getPreviewState(search);
 	const copy = templateCopy[locale];
 	const stages = templateStages(name, locale);
-	const linked = stages.find((stage) => stage.id === requestedStage);
+	const linked = stages.find((stage) => stage.id === currentSearch.stage);
 	const current = linked ?? stages[0];
 	const ar = locale === "ar";
 	const more = ar ? "المزيد" : "More";
@@ -531,7 +532,7 @@ function TemplatePage() {
 		router.buildLocation({
 			to: "/templates/$name",
 			params: { name: target },
-			search: { ...search, frame: undefined },
+			search,
 		}).href;
 	const links = {
 		overview: href(name === "app-shell" ? "app-shell" : "dashboard"),
@@ -564,7 +565,7 @@ function TemplatePage() {
 				label: templates[item][locale].title,
 				to: "/templates/$name",
 				params: { name: item },
-				search,
+				search: item === name ? currentSearch : search,
 				active: item === name,
 			})),
 		};
@@ -596,7 +597,7 @@ function TemplatePage() {
 			void router.navigate({
 				to: "/templates/$name",
 				params: { name },
-				search: { ...search, stage } as never,
+				search: { ...currentSearch, stage } as never,
 				resetScroll: false,
 			});
 		}
@@ -657,10 +658,10 @@ function TemplatePage() {
 	];
 
 	useIsomorphicLayoutEffect(() => {
-		if (search.frame === true) window.frameElement?.dispatchEvent(new Event("template-ready"));
-	}, [search.frame]);
+		if (currentSearch.frame === true) window.frameElement?.dispatchEvent(new Event("template-ready"));
+	}, [currentSearch.frame]);
 
-	if (search.frame === true) {
+	if (currentSearch.frame === true) {
 		if (name === "list-detail") {
 			return <ListDetailPreview locale={locale} links={{ ...links, orders: href(name) }} />;
 		}
@@ -926,7 +927,7 @@ function TemplatePage() {
 						<TemplateStages
 							name={name}
 							locale={locale}
-							search={search}
+							search={currentSearch}
 							stages={stages}
 							current={current}
 							linked={!!linked}

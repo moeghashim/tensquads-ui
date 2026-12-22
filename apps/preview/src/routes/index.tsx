@@ -11,7 +11,7 @@ import { siteCopy } from "../copy";
 import { formatNumber, homeCopy } from "../copy/home";
 import { credits, creditsTitles } from "../credits";
 import { installExample, revision } from "../get-started-examples";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 import "../styles/home.css";
 
 export const Route = createFileRoute("/")({ component: HomePage });
@@ -20,7 +20,7 @@ const totalComponents = Object.values(catalogGroups).flat().length;
 const openUICount = openUIComponents.size;
 
 function HomePage() {
-	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale, direction, theme } = getPreviewState(search);
 	const copy = siteCopy[locale];
 	const home = homeCopy[locale];

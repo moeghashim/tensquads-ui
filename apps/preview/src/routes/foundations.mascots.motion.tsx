@@ -34,13 +34,13 @@ import {
 	stageActions,
 	stageSpeeds,
 } from "../mascot-motion-copy";
-import { getPreviewState, type Locale } from "../state";
+import { getPreviewState, type Locale, readerSearch } from "../state";
 import "../styles/mascot-motion.css";
 
 export const Route = createFileRoute("/foundations/mascots/motion")({ component: MascotMotionPage });
 
 function MascotMotionPage() {
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale } = getPreviewState(search);
 	const copy = mascotMotionCopy[locale];
 	const design = siteCopy[locale].designSystem;

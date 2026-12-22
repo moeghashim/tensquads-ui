@@ -12,7 +12,7 @@ import {
 } from "../components/docs-nav";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/foundations/guide")({ component: DesignGuidePage });
 
@@ -23,7 +23,7 @@ const guideToc = extractMarkdownToc(markdown, 2).map((item, index) => ({
 }));
 
 function DesignGuidePage() {
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale } = getPreviewState(search);
 	const design = siteCopy[locale].designSystem;
 	const { title, sourceLanguage } = design.foundationsIndex.guide;

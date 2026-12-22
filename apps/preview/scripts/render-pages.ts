@@ -167,6 +167,7 @@ async function render() {
 		for (const [path, rest] of navigationAddresses()) follow(path, rest);
 
 		const files: string[] = [];
+		const links = new Map<string, string>();
 		let bytes = 0;
 		const renderPage = async (address: string) => {
 			const url = new URL(address, worker.origin);
@@ -184,14 +185,20 @@ async function render() {
 			writeFileSync(target, html);
 			files.push(file);
 			bytes += Buffer.byteLength(html);
-			// A page with parameters copies them into its links. To follow those would multiply every
-			// parameter with every page, so links count only on a page without parameters. Frames always count.
-			const tags = pageAddress(url)?.rest ? "iframe" : "a|iframe";
-			for (const [, value = ""] of html.matchAll(new RegExp(`<(?:${tags})\\b[^>]*?\\s(?:href|src)="([^"]*)"`, "g"))) {
+			for (const [, tag, value = ""] of html.matchAll(/<(a|iframe)\b[^>]*?\s(?:href|src)="([^"]*)"/g)) {
 				const link = new URL(decode(value), url);
-				if (link.origin !== url.origin || !pages.has(link.pathname)) continue;
+				if (link.origin !== url.origin) continue;
+				const destination = link.pathname + link.search;
+				const opensFrame = link.searchParams.has("frame") || link.searchParams.has("isolated");
+				if (tag === "a" && destination !== address && opensFrame) {
+					throw new Error(`Frame link ${destination} from ${address} must open a page.`);
+				}
+				if (links.has(destination)) continue;
+				links.set(destination, address);
+				if (!pages.has(link.pathname)) continue;
 				const found = pageAddress(link);
-				if (found) follow(found.path, found.rest);
+				if (!found) throw new Error(`Unsupported address ${destination} from ${address}.`);
+				follow(found.path, found.rest);
 			}
 		};
 
@@ -211,6 +218,18 @@ async function render() {
 		await drain();
 		addGuideFrames();
 		await drain();
+
+		for (const [destination, source] of links) {
+			const url = new URL(destination, worker.origin);
+			if (pages.has(url.pathname)) {
+				const file = await pageFile(url);
+				if (file && existsSync(join(staging, file.slice(pagesFolder.length)))) continue;
+			} else {
+				const response = await fetch(url, { method: "HEAD" });
+				if (response.ok && !pages.has(new URL(response.url).pathname)) continue;
+			}
+			throw new Error(`Missing file for ${destination} linked from ${source}.`);
+		}
 
 		const addresses = [...seen].map((key) => key.replace(/\?$/, "")).sort();
 		mkdirSync(client, { recursive: true });

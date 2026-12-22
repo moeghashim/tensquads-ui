@@ -7,7 +7,7 @@ export const REPO_BLOB_BASE = "https://github.com/moeghashim/tensquads-ui/blob/m
 export function formatSiteHref(sitePath: string, hash: string, search: Record<string, unknown>): string {
 	const params = new URLSearchParams();
 	for (const [key, value] of Object.entries(search)) {
-		if (value === undefined || value === null || key === "group" || key === "frame") continue;
+		if (value === undefined || value === null) continue;
 		params.set(key, String(value));
 	}
 	const query = params.toString();

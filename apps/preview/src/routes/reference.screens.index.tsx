@@ -4,12 +4,12 @@ import { DocsLayout } from "../components/docs-layout";
 import { DocsPageHeader, ReferenceSidebar, referenceSidebarLabel } from "../components/docs-nav";
 import { siteCopy } from "../copy";
 import { productScreens, productScreenTitle } from "../reference";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/reference/screens/")({ component: ScreensPage });
 
 function ScreensPage() {
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale, direction } = getPreviewState(search);
 	const copy = siteCopy[locale];
 	const numbers = new Intl.NumberFormat(locale);

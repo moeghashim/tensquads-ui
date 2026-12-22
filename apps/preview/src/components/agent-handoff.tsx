@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { addCommand, agentPrompt, handoffCopy } from "../agent-prompt";
 import { siteCopy } from "../copy";
-import type { Locale } from "../state";
+import { type Locale, readerSearch } from "../state";
 import { CopyableCode } from "./copyable-code";
 
 export function NewAppPrompt({ locale }: { locale: Locale }) {
@@ -24,7 +24,7 @@ export function NewAppPrompt({ locale }: { locale: Locale }) {
 
 export function TemplateAddCommand({ name, locale }: { name: string; locale: Locale }) {
 	const ar = locale === "ar";
-	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	return (
 		<div className="agent-handoff">
 			<CopyableCode

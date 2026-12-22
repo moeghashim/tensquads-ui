@@ -3,12 +3,12 @@ import { DesignReferenceLinks, FoundationLinks, llmsUrl } from "../components/de
 import { DocsLayout } from "../components/docs-layout";
 import { DocsPageHeader, FoundationsSidebar, foundationsSidebarLabel } from "../components/docs-nav";
 import { siteCopy } from "../copy";
-import { getPreviewState } from "../state";
+import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/foundations/")({ component: FoundationsPage });
 
 function FoundationsPage() {
-	const search = useRouterState({ select: (state) => state.location.search });
+	const search = useRouterState({ select: (state) => readerSearch(state.location.search) });
 	const { locale, direction } = getPreviewState(search);
 	const copy = siteCopy[locale].designSystem;
 
