@@ -1,0 +1,59 @@
+اقرأ https://tensquads-ui-preview.moe-678.workers.dev/start.md أولًا. لخاصية غامضة راجع صفحة المكوّن. دليل التصميم وقائمة القوالب لأكثر من شاشة فقط.
+
+يتطلب الإعداد Node 20.20 أو أحدث، وReact وReact DOM بالإصدار 19.2 أو أحدث ضمن سلسلة 19.x. ويتطلب App Router إصدار Next.js 16 أو أحدث.
+
+إنشاء تطبيق React باستخدام Vite وTypeScript، ثم تنفيذ بقية الأوامر في مجلد my-app.
+
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+
+يثبّت هذا الأمر الإصدار نفسه المستخدم في هذا الموقع.
+
+npm install github:moeghashim/tensquads-ui#6632515df5e0e206b9d461c7b770792fa7bd5d7c
+
+تُبنى الحزمة أثناء التثبيت من Git. تحذير npm 11 بشأن نصوص التثبيت التي لم تُراجع هو للإحاطة فقط.
+
+إذا ظهر الخطأ ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED في pnpm 10، يُضاف ما تقترحه رسالة الخطأ (مثل @tensquads/ui) إلى قائمة onlyBuiltDependencies في ملف pnpm-workspace.yaml الخاص بالتطبيق. ثم تُعاد محاولة التثبيت.
+
+يأتي استيراد layer.css أولًا، قبل Tailwind عند استخدامه.
+
+توضع هذه الأسطر في src/main.tsx مكان السطر import "./index.css";‎. ويحل مثال App.tsx أدناه محل الملف الأولي واستيراد App.css فيه.
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+
+يكفي أحد الوسمين لبدء المستند. تُحدَّد اللغة والاتجاه عبر lang وdir على عنصر html. يقبل data-theme القيمة light أو dark، وعند حذفه يتبع المظهر إعدادات النظام.
+
+<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-theme="dark">
+
+استبدل محتوى src/App.tsx بهذا النموذج.
+
+import { useState } from "react";
+import { Button, Field, FieldLabel, Input } from "@tensquads/ui/react";
+
+export default function App() {
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <form onSubmit={(event) => {
+      event.preventDefault();
+      setSaved(true);
+    }}>
+      <Field name="displayName">
+        <FieldLabel>Display name</FieldLabel>
+        <Input placeholder="Your name" onChange={() => setSaved(false)} />
+      </Field>
+      <Button type="submit">Save profile</Button>
+      <span role="status">{saved && "Profile saved"}</span>
+    </form>
+  );
+}
+
+شغّل تطبيق Vite
+
+npm run dev

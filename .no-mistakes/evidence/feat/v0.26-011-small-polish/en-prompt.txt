@@ -1,0 +1,59 @@
+Read https://tensquads-ui-preview.moe-678.workers.dev/start.md first. Prop unclear? See its component page. Design guide and template list only for 2+ screens.
+
+Use Node 20.20 or newer with React and React DOM 19.2 or newer within 19.x. For the App Router, use Next.js 16 or newer.
+
+Create a React app with Vite and TypeScript. Run the remaining commands in my-app.
+
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+
+This command installs the same revision as this site.
+
+npm install github:moeghashim/tensquads-ui#6632515df5e0e206b9d461c7b770792fa7bd5d7c
+
+Git installation builds the package. The npm 11 warning about unreviewed install scripts is informational.
+
+If pnpm 10 reports ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED, add the entry that the error suggests (for example, @tensquads/ui) to onlyBuiltDependencies in your app’s pnpm-workspace.yaml. Then retry the install.
+
+Import layer.css first, above Tailwind if you use it.
+
+Put these lines in src/main.tsx in place of import "./index.css";. The App.tsx example below replaces the starter file and its App.css import.
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+
+Choose one opening tag for your document. Set lang and dir on html. Set data-theme to light or dark, or omit it to follow the system.
+
+<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-theme="dark">
+
+Replace src/App.tsx with this form.
+
+import { useState } from "react";
+import { Button, Field, FieldLabel, Input } from "@tensquads/ui/react";
+
+export default function App() {
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <form onSubmit={(event) => {
+      event.preventDefault();
+      setSaved(true);
+    }}>
+      <Field name="displayName">
+        <FieldLabel>Display name</FieldLabel>
+        <Input placeholder="Your name" onChange={() => setSaved(false)} />
+      </Field>
+      <Button type="submit">Save profile</Button>
+      <span role="status">{saved && "Profile saved"}</span>
+    </form>
+  );
+}
+
+Start the Vite app
+
+npm run dev

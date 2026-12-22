@@ -1,0 +1,34 @@
+Added owner-home: 4 files written to src/tensquads/owner-home/.
+  src/tensquads/owner-home/OwnerHome.tsx (new)
+  src/tensquads/owner-home/README.md (new)
+  src/tensquads/owner-home/data.ts (new)
+  src/tensquads/owner-home/owner-home.css (new)
+
+1. Styles. Add these lines to src/main.tsx, in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "./tensquads/owner-home/owner-home.css";
+
+In a new Vite app, put these lines in src/main.tsx in place of the index.css import. Keep your own styles.
+
+2. Portraits: Vite and webpack need no step for squadmate portraits. In Next.js, run npx tensquads-ui copy-portraits public/squadmates/portraits and wrap the children of your root layout in <SquadmatePortraits baseUrl="/squadmates/portraits"> from @tensquads/ui/squadmates.
+
+3. The page, for src/App.tsx:
+
+import { OwnerHome } from "./tensquads/owner-home/OwnerHome";
+
+export default function Page() {
+	return (
+		<main>
+			<OwnerHome locale="en" />
+		</main>
+	);
+}
+
+Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".
+One screen needs no template page and no Get started.
+Component pages: npx tensquads-ui docs <Component>

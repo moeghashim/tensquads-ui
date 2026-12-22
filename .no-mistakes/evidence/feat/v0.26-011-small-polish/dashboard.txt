@@ -1,0 +1,45 @@
+Added dashboard: 0 files written to src/features/screens/dashboard/.
+  src/features/screens/dashboard/Dashboard.tsx (unchanged)
+  src/features/screens/dashboard/README.md (unchanged)
+  src/features/screens/dashboard/agent.ts (unchanged)
+  src/features/screens/dashboard/dashboard.css (unchanged)
+
+1. Styles. Add these lines to src/main.tsx, in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "./features/screens/dashboard/dashboard.css";
+
+In a new Vite app, put these lines in src/main.tsx in place of the index.css import. Keep your own styles.
+
+2. Portraits: Vite and webpack need no step for squadmate portraits. In Next.js, run npx tensquads-ui copy-portraits public/squadmates/portraits and wrap the children of your root layout in <SquadmatePortraits baseUrl="/squadmates/portraits"> from @tensquads/ui/squadmates.
+
+3. The page, for src/App.tsx:
+
+import { Dashboard } from "./features/screens/dashboard/Dashboard";
+
+export default function Page() {
+	return <Dashboard locale="en" />;
+}
+
+With the side navigation, run npx tensquads-ui add app-shell src/features/screens for its files and style line, then use this page:
+
+import { AppShell } from "./features/screens/app-shell/AppShell";
+import { Dashboard } from "./features/screens/dashboard/Dashboard";
+
+export default function Page() {
+	return (
+		<AppShell locale="en" current="overview">
+			<Dashboard locale="en" />
+		</AppShell>
+	);
+}
+
+Also install: npm install @ui-sdk/react@0.1.0-beta.26
+
+Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".
+One screen needs no template page and no Get started.
+Component pages: npx tensquads-ui docs <Component>
