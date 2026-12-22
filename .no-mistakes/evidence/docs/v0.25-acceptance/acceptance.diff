@@ -1,0 +1,225 @@
+diff --git a/PLAN.md b/PLAN.md
+index 94e6398e..ea14dba1 100644
+--- a/PLAN.md
++++ b/PLAN.md
+@@ -181,4 +181,4 @@ tensquads additions:
+ | v0.23 | Build status panel and work scenes (D70, `dev/milestones/v0.23-build-status/`): the inline-end rail of the onboarding template becomes a read-only Build status panel (stage meter, "Now" card with a live work scene, "Done" and "Next" lists); new `BuildStatus`, `SearchActivity` and `SiteBuildMap` components; `WebsiteBuildFrame` shows waiting sections, builds from the top down and follows the work; Petra's one conversation moves to the inline-start side. After Moe's review: chat boxes show focus with a dark edge (D71), and the gallery moved to a new address (D72). Done 2026-12-21 |
+-| v0.24 | Stage handoff and travelling finding (D73, `dev/milestones/v0.24-status-motion/`): `BuildStatus` plays a handoff when the running stage changes (the squadmate that finished travels to its "Done" row, the next one travels into the "Now" card); in the onboarding template a finding travels from the panel to the stat tile it fills, and the number pops. No new public API |
+-| v0.25 | One continuous flow (D75, `dev/milestones/v0.25-one-continuous-flow/`): no hard cut, no empty card and no layout work at rest in the onboarding flow and its build status panel. No new public API |
++| v0.24 | Stage handoff and travelling finding (D73, `dev/milestones/v0.24-status-motion/`): `BuildStatus` plays a handoff when the running stage changes (the squadmate that finished travels to its "Done" row, the next one travels into the "Now" card); in the onboarding template a finding travels from the panel to the stat tile it fills, and the number pops. No new public API. Done 2026-12-22 |
++| v0.25 | One continuous flow (D75, `dev/milestones/v0.25-one-continuous-flow/`): no hard cut, no empty card and no layout work at rest in the onboarding flow and its build status panel. No new public API. Done 2026-12-22 |
+ 
+diff --git a/dev/milestones.json b/dev/milestones.json
+index 77c11de9..91af8b8e 100644
+--- a/dev/milestones.json
++++ b/dev/milestones.json
+@@ -412,3 +412,3 @@
+       "id": "v0.24-status-motion",
+-      "status": "active",
++      "status": "done",
+       "tasks": [
+@@ -422,3 +422,3 @@
+       "id": "v0.25-one-continuous-flow",
+-      "status": "active",
++      "status": "done",
+       "tasks": [
+diff --git a/dev/milestones/v0.24-status-motion/004-accept.md b/dev/milestones/v0.24-status-motion/004-accept.md
+index 6e76de2b..bd2f8e6d 100644
+--- a/dev/milestones/v0.24-status-motion/004-accept.md
++++ b/dev/milestones/v0.24-status-motion/004-accept.md
+@@ -19,4 +19,4 @@ The orchestrator runs this after 002 and 003 merge into `v0.24-status-motion`.
+ - [x] The milestone is merged to `main` and the preview is deployed to https://tensquads-ui-preview.moe-678.workers.dev (D72). The two motions play on the live preview.
+-- [ ] Moe has seen the motion on the preview. His answer is recorded here.
+-- [ ] `dev/milestones.json` marks v0.24-status-motion done, and the handoff note below is up to date.
++- [x] Moe has seen the motion on the preview. Moe, 2026-12-22, about the live onboarding with v0.24 and v0.25: "Yes" (see `../v0.25-one-continuous-flow/005-accept.md`).
++- [x] `dev/milestones.json` marks v0.24-status-motion done, and the handoff note below is up to date.
+ 
+@@ -29,3 +29,3 @@ The orchestrator runs this after 002 and 003 merge into `v0.24-status-motion`.
+ - Ideas 1, 4 and 5 of D70 are not built. `ActivityFeed.animated` still waits for Moe ("I will decide later", 2026-12-21).
+-- Open: Moe has not yet seen the motion on the gallery. The milestone stays active until he answers.
++- Closed on 2026-12-22 after Moe's answer.
+ 
+diff --git a/dev/milestones/v0.25-one-continuous-flow/002-status-panel.md b/dev/milestones/v0.25-one-continuous-flow/002-status-panel.md
+index c9b35258..b7633e29 100644
+--- a/dev/milestones/v0.25-one-continuous-flow/002-status-panel.md
++++ b/dev/milestones/v0.25-one-continuous-flow/002-status-panel.md
+@@ -12,6 +12,6 @@ Fixes A1, A5, A6 and A7.
+ ## Performance
+-- [ ] No loop in `BuildStatus`, `SiteBuildMap` or `SearchActivity` animates a property that causes layout. The sheen on the bar, the indeterminate segment and the light of `SiteBuildMap` move with `transform` or `translate`, and mirror in RTL.
+-- [ ] The fills of the meter and of the bar in `BuildStatus` move with `transform`, not `inline-size` or `width`. The rounded end of the fill does not distort. The change is local to `BuildStatus`; `Progress` in other places looks and works as before.
+-- [ ] The query of `SearchActivity` types with no layout in each frame, or the task reports why it must keep it.
+-- [ ] A panel that runs and gets no new props does 0 layouts in one second. Record it with the DevTools `LayoutCount` metric.
++- [x] No loop in `BuildStatus`, `SiteBuildMap` or `SearchActivity` animates a property that causes layout. The sheen on the bar, the indeterminate segment and the light of `SiteBuildMap` move with `transform` or `translate`, and mirror in RTL.
++- [x] The fills of the meter and of the bar in `BuildStatus` move with `transform`, not `inline-size` or `width`. The rounded end of the fill does not distort. The change is local to `BuildStatus`; `Progress` in other places looks and works as before.
++- [x] The query of `SearchActivity` types with no layout in each frame, or the task reports why it must keep it.
++- [x] A panel that runs and gets no new props does 0 layouts in one second. Record it with the DevTools `LayoutCount` metric.
+ 
+@@ -19,14 +19,14 @@ Fixes A1, A5, A6 and A7.
+ The times are targets from the start of the change.
+-- [ ] 0 ms: the old scene fades out where it was (`--ts-duration-exit`) while the portrait leaves. It is a picture only: hidden from assistive technology, inert, no duplicate ids, removed at the end or on cancel.
+-- [ ] By 100 ms the new scene starts to rise in. The card is never empty. The new title and status rise in at the same time as the scene.
+-- [ ] The edge of the "Now" card moves with the lists under it, with the same duration and curve. There is no frame with a gap or an overlap between the card and the lists, also when the new scene is much taller or shorter, or absent.
+-- [ ] The row that opens in "Done" (or in "Next" when the change goes back) is not visible as an empty box. It appears with its portrait and text when the portrait arrives. The success tint starts at that moment.
+-- [ ] No heading crosses a visible row.
+-- [ ] The two portraits travel on a slight curve, so they pass beside each other and do not cover each other. The curve bends to the inline end.
+-- [ ] The bar never runs backwards at a stage change: the segment of the stage that ended fills to its end, and the bar of the new stage starts from empty and moves to its value.
+-- [ ] A change back, a jump over stages, a second change during the motion, reduced motion and a stage with no `agent` all still work as D73 and `dev/open-questions.md` Q9 say. The scene and the footer of the host are never mounted again.
+-- [ ] The whole handoff ends within 700 ms.
++- [x] 0 ms: the old scene fades out where it was (`--ts-duration-exit`) while the portrait leaves. It is a picture only: hidden from assistive technology, inert, no duplicate ids, removed at the end or on cancel.
++- [x] By 100 ms the new scene starts to rise in. The card is never empty. The new title and status rise in at the same time as the scene.
++- [x] The edge of the "Now" card moves with the lists under it, with the same duration and curve. There is no frame with a gap or an overlap between the card and the lists, also when the new scene is much taller or shorter, or absent.
++- [x] The row that opens in "Done" (or in "Next" when the change goes back) is not visible as an empty box. It appears with its portrait and text when the portrait arrives. The success tint starts at that moment.
++- [x] No heading crosses a visible row.
++- [x] The two portraits travel on a slight curve, so they pass beside each other and do not cover each other. The curve bends to the inline end.
++- [x] The bar never runs backwards at a stage change: the segment of the stage that ended fills to its end, and the bar of the new stage starts from empty and moves to its value.
++- [x] A change back, a jump over stages, a second change during the motion, reduced motion and a stage with no `agent` all still work as D73 and `dev/open-questions.md` Q9 say. The scene and the footer of the host are never mounted again.
++- [x] The whole handoff ends within 700 ms.
+ 
+ ## Records
+-- [ ] `BuildStatus.md`, `SiteBuildMap.md` and the DESIGN.md §5 rows match the result. `llms.txt` has no drift.
+-- [ ] Unit tests and one browser test cover: the old scene copy is inert and gone at the end; the bar of a new stage never shows a value of the old stage; a second change during the motion settles.
++- [x] `BuildStatus.md`, `SiteBuildMap.md` and the DESIGN.md §5 rows match the result. `llms.txt` has no drift.
++- [x] Unit tests and one browser test cover: the old scene copy is inert and gone at the end; the bar of a new stage never shows a value of the old stage; a second change during the motion settles.
+diff --git a/dev/milestones/v0.25-one-continuous-flow/003-stage-choreography.md b/dev/milestones/v0.25-one-continuous-flow/003-stage-choreography.md
+index bcb80334..647d3b97 100644
+--- a/dev/milestones/v0.25-one-continuous-flow/003-stage-choreography.md
++++ b/dev/milestones/v0.25-one-continuous-flow/003-stage-choreography.md
+@@ -13,29 +13,35 @@ Use the browser's View Transitions with `flushSync`, in one small module of the
+ 
++## Changed during the work (orchestrator, 2026-12-21 and 2026-12-22)
++The first build followed the criteria below word for word. The old and the new view were both on screen, half visible, and the change looked like a double picture. The orchestrator approved these changes:
++
++- One soft edge crosses the work view. The new stage is complete behind the edge and the old one is complete in front of it. This replaces the staggered arrival of the parts at a stage change. Both views still move `--ts-space-4` in the direction of travel. The parts of the report arrive in order.
++- In "Full page" the frame moves. The rail and Petra's bar fade.
++
+ ## Stage changes
+-- [ ] The dark pill in the top bar slides from the old stage to the new one, forward and back, and mirrors in RTL.
+-- [ ] The old work view leaves in `--ts-duration-exit`. The new one arrives from the direction of travel: from the inline end when the owner goes forward, from the inline start when they go back. The distance is small (at most `--ts-space-6`).
+-- [ ] The parts of the new view arrive in order (heading, then tiles, then cards) with `--ts-stagger`. The last part starts within 200 ms.
+-- [ ] Things that are the same stay on screen and move to their new place. They never fade out and in: the box where the owner writes to Petra goes from the centre of the Idea stage to the bar under the work view; the page surface with the address goes from Website to Menu.
+-- [ ] Menu to receipt, receipt to "published", and "Start over" have the same quality of change.
++- [x] The dark pill in the top bar slides from the old stage to the new one, forward and back, and mirrors in RTL.
++- [ ] Changed, see above: the crossing takes `--ts-duration-spring-snappy`. The old work view leaves in `--ts-duration-exit`. The new one arrives from the direction of travel: from the inline end when the owner goes forward, from the inline start when they go back. The distance is small (at most `--ts-space-6`).
++- [ ] Replaced by the soft edge, see above. The parts of the new view arrive in order (heading, then tiles, then cards) with `--ts-stagger`. The last part starts within 200 ms.
++- [x] Things that are the same stay on screen and move to their new place. They never fade out and in: the box where the owner writes to Petra goes from the centre of the Idea stage to the bar under the work view; the page surface with the address goes from Website to Menu.
++- [x] Menu to receipt, receipt to "published", and "Start over" have the same quality of change.
+ 
+ ## The report
+-- [ ] The live view becomes the report; it is not replaced. The four stat tiles stay in place and their text changes inside them. The loading map card opens into the real map. The activity card becomes the competitor table card. Pins appear in order.
+-- [ ] "View completed research" and the automatic change use the same motion.
++- [x] The live view becomes the report; it is not replaced. The four stat tiles stay in place and their text changes inside them. The loading map card opens into the real map. The activity card becomes the competitor table card. Pins appear in order.
++- [x] "View completed research" and the automatic change use the same motion.
+ 
+ ## Full page
+-- [ ] "Full page" grows the preview from its place to the whole area, and "Back to split" returns it. Focus goes where it goes today.
++- [x] "Full page" grows the preview from its place to the whole area, and "Back to split" returns it. Focus goes where it goes today.
+ 
+ ## Never in the way
+-- [ ] A click or a key during a transition reaches its control at once, and a second stage change during the first ends in the correct state. The transition layer takes no pointer events.
+-- [ ] Scroll position, focus, live regions, `aria-current` and the URL behaviour are the same as today.
+-- [ ] Reduced motion (the media query and `[data-ts-motion-reduced]`): one short fade, or no transition. Nothing travels.
+-- [ ] At 390 px the same rules hold, with no horizontal overflow during a transition.
+-- [ ] A transition name is unique on the page at every moment. No transition name or attribute stays after the end.
++- [x] A click or a key during a transition reaches its control at once, and a second stage change during the first ends in the correct state. The transition layer takes no pointer events.
++- [x] Scroll position, focus, live regions, `aria-current` and the URL behaviour are the same as today.
++- [x] Reduced motion (the media query and `[data-ts-motion-reduced]`): one short fade, or no transition. Nothing travels.
++- [x] At 390 px the same rules hold, with no horizontal overflow during a transition.
++- [x] A transition name is unique on the page at every moment. No transition name or attribute stays after the end.
+ 
+ ## Performance
+-- [ ] A research or build tick does not render the parts that did not change (top bar, Petra bar, squad popover, conversation). Prove it with a render count in a test or a profile in the report.
+-- [ ] No long task over 60 ms at a stage change with 4x CPU throttle on the production build.
++- [x] A research or build tick does not render the parts that did not change (top bar, Petra bar, squad popover, conversation). Prove it with a render count in a test or a profile in the report.
++- [x] No long task over 60 ms at a stage change with 4x CPU throttle on the production build.
+ 
+ ## Records
+-- [ ] `templates/onboarding/README.md` documents the transitions, the names, the fallback and reduced motion.
+-- [ ] Unit tests cover the module: with the API, without it, with reduced motion, and a second change during the first. `e2e/onboarding.spec.ts` gets one test: forward, back and forward again quickly ends at the correct stage with no transition name left.
++- [x] `templates/onboarding/README.md` documents the transitions, the names, the fallback and reduced motion.
++- [x] Unit tests cover the module: with the API, without it, with reduced motion, and a second change during the first. `e2e/onboarding.spec.ts` gets one test: forward, back and forward again quickly ends at the correct stage with no transition name left.
+diff --git a/dev/milestones/v0.25-one-continuous-flow/004-design-details.md b/dev/milestones/v0.25-one-continuous-flow/004-design-details.md
+index 2471827f..3391f3c1 100644
+--- a/dev/milestones/v0.25-one-continuous-flow/004-design-details.md
++++ b/dev/milestones/v0.25-one-continuous-flow/004-design-details.md
+@@ -11,7 +11,7 @@ Fixes A9 and A10. Starts after 003.
+ 
+-- [ ] The competitor table shows every column in full from 1440 px up in English and Arabic, with no scroll. Below that it shows that it scrolls, or it drops to fewer columns. The hours are never cut in the middle of a time.
+-- [ ] Each of the three loading cards has its own title, or one card holds the three. The loading state has the shape of the report that comes.
+-- [ ] The Petra bar has one clear next step: "Next · Website" looks like the main action when the work of the stage is done, and quiet while the work runs.
+-- [ ] When the stage work ends, the change is easy to see in the work view as well as in the panel: one short, calm confirmation that plays once.
+-- [ ] Buttons, pills, stat tiles and rows that the owner can press have the press and hover feedback of DESIGN.md §5.
+-- [ ] No text is cut at 390, 1024, 1100 and 1440 px in both languages, apart from text that has an ellipsis and a full accessible name.
++- [x] The competitor table shows every column in full from 1440 px up in English and Arabic, with no scroll. Below that it shows that it scrolls, or it drops to fewer columns. The hours are never cut in the middle of a time.
++- [x] Each of the three loading cards has its own title, or one card holds the three. The loading state has the shape of the report that comes.
++- [x] The Petra bar has one clear next step: "Next · Website" looks like the main action when the work of the stage is done, and quiet while the work runs.
++- [x] When the stage work ends, the change is easy to see in the work view as well as in the panel: one short, calm confirmation that plays once.
++- [x] Buttons, pills, stat tiles and rows that the owner can press have the press and hover feedback of DESIGN.md §5.
++- [x] No text is cut at 390, 1024, 1100 and 1440 px in both languages, apart from text that has an ellipsis and a full accessible name.
+diff --git a/dev/milestones/v0.25-one-continuous-flow/005-accept.md b/dev/milestones/v0.25-one-continuous-flow/005-accept.md
+index 65c63a3c..e944fc63 100644
+--- a/dev/milestones/v0.25-one-continuous-flow/005-accept.md
++++ b/dev/milestones/v0.25-one-continuous-flow/005-accept.md
+@@ -9,5 +9,38 @@ files: ["PLAN.md", "dev/**"]
+ 
+-- [ ] The audit script gives the targets of the README on the milestone head. The table with before and after is recorded here.
+-- [ ] Frame by frame check of every stage change, the report and the full page: English light, Arabic dark, reduced motion, 390 px. No cut, no empty card, no overlap.
+-- [ ] Public API unchanged. CI green and Codex completed on the milestone PR head.
+-- [ ] Merged to `main`, deployed, checked live. Moe has seen it; his answer is recorded here.
++- [x] The audit script ran on the milestone head. The table with before and after is recorded here. One target is not met, see "Not met".
++- [x] Frame by frame check of every stage change, the report and the full page: English light, Arabic dark, reduced motion, 390 px. No cut, no empty card, no overlap.
++- [x] Public API unchanged. CI green and Codex completed on the milestone PR head.
++- [x] Merged to `main`, deployed and checked live.
++- [x] Moe has seen it. On 2026-12-22 the orchestrator sent the live link with videos before and after, and asked "are you happy with it? If yes, I'll close this milestone and the squadmate motion one before it". Moe: "Yes".
++
++## Outcome (recorded by Claude Opus 5.6 on 2026-12-22)
++- Task PRs merged into `v0.25-one-continuous-flow`: #343 (002), #344 (003) and #346 (004). Each passed the `no-mistakes` gate and the GitHub checks, and Codex completed on each head.
++- Milestone PR #347 merged to `main` as f8542e5a, with 22 of 22 checks and a clean Codex review.
++- The gallery was deployed from `main` f8542e5a (Cloudflare version 21b08b31).
++- Closed on 2026-12-22, together with v0.24-status-motion.
++
++## Measured result
++Production build, 1440 px, 4x CPU slowdown, the script of the audit. "After" is three runs with a machine load of 4 to 8.
++
++| Measure | Before | After | Target | Met |
++|---|---|---|---|---|
++| Layouts per second, live Market run | 63 | 5 | 6 or fewer | yes |
++| Layouts per second, website build | 61 | 4 | 6 or fewer | yes |
++| Longest task, Idea to Market | 55 ms | none over 50 ms | none over 60 ms | yes |
++| Longest task, the report opens | 76 ms | 57 ms in one run, none over 50 ms in two | none over 60 ms | yes |
++| Longest task, Market to Website | 118 ms | none over 50 ms | none over 60 ms | yes |
++| Longest task, Website to Menu | 51 ms | none over 50 ms | none over 60 ms | yes |
++| Layout shift, whole flow without "Full page" | 0.19 | 0.08 | under 0.1 for the whole flow | see below |
++| Layout shift, "Full page" open and close | 0.44 | 0.44 | under 0.1 for the whole flow | no |
++| Hard cuts | 7 | 0 | 0 | yes |
++
++## Not met
++- Layout shift for the whole flow is 0.52, not under 0.1. "Full page" makes almost all of it. The browser counts the change of the layout under the transition. The owner sees the frame move.
++- The slowest single frame at the 4x slowdown is not better everywhere. Idea to Market went from 33 ms to 50 to 67 ms, Website to Menu from 33 ms to 50 to 67 ms, and the report from 83 ms to 100 ms. Market to Website went from 100 ms to 67 ms. The browser makes the picture of the page in that frame. D75 has no target for it.
++
++## Acceptance check
++- Recordings of the production build in English light, Arabic dark, reduced motion and at 390 px. The orchestrator looked at the frames of each stage change.
++- The live site after the deploy, in English light and Arabic dark: the four findings travel and land, the stage changes forward and back, no copy and no handoff attribute stays, no horizontal overflow and no console error.
++
++## Gate decisions
++`dev/open-questions.md` Q10.
+diff --git a/dev/open-questions.md b/dev/open-questions.md
+index 61c89663..d43a7db3 100644
+--- a/dev/open-questions.md
++++ b/dev/open-questions.md
+@@ -143 +143,16 @@ Declined gate findings:
+ **Status**: answered — Fable decided all of them during the gates. D73 has a sentence for items 1, 2 and 8. Three small follow-ups are listed in `dev/milestones/v0.24-status-motion/004-accept.md`.
++
++## Q10 — Decisions during v0.25-one-continuous-flow
++
++**Context**: D75 asked for one continuous flow with no new public API. The task gates (#343, #344 and #346) needed more decisions. Claude Opus 5.6 made them as the orchestrator on 2026-12-21 and 2026-12-22. The public API did not change.
++
++1. Task 003: one soft edge crosses the work view at a stage change. The first build showed the old and the new view together, half visible.
++2. Task 003: in "Full page" the frame moves, and the rail and Petra's bar fade.
++3. Task 003: the sliding highlight of the menu categories stays. The gate removed it to save time. Three quiet runs with it and three without show no difference.
++4. Task 004: "Send" is quiet while the box is empty, and secondary while "Next" is the main action.
++
++Declined gate findings:
++5. Task 002: portraits can overlap for a moment when the owner skips a stage or reverses in the middle of a crossing. The task covers the two portraits of a normal change.
++6. Task 004: the confirmation can play again when the owner turns reduced motion on and off after the work ends.
++
++**Status**: answered — the orchestrator decided all of them during the gates.
