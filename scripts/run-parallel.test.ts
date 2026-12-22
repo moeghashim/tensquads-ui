@@ -57,6 +57,14 @@ describe("run-parallel", () => {
 		},
 	);
 
+	it("keeps the output of a passed task with --logs", async () => {
+		const dir = await createPackage({ pass: "node -e \"console.log('pass-ok')\"" });
+		const result = spawnSync(process.execPath, [runner, "--logs", "pass"], { cwd: dir, encoding: "utf8" });
+
+		expect(result.status).toBe(0);
+		expect(result.stdout).toContain("::group::pass output\npass-ok\n::endgroup::");
+	});
+
 	it("exits 0 when every package script succeeds", async () => {
 		const dir = await createPackage({ one: "node one.cjs", two: "node two.cjs" });
 		await writeFile(join(dir, "one.cjs"), `console.log("one");`);

@@ -37,9 +37,9 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run check:static
-      # The deploy renders every page to a file. This proves that all of them render.
-      - run: pnpm run render:preview
+      # The static checks, and every page rendered to a file as the deploy does it. The preview build
+      # runs first: check:pack rebuilds the package, which the build reads. The rest runs at the same time.
+      - run: pnpm run ci:check
 
   unit:
     name: unit (${{ matrix.shard }}/3)
@@ -325,40 +325,33 @@ jobs:
           ' >> "$GITHUB_OUTPUT"
           echo "image=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
           echo "tools=$(node -v)-$(pnpm -v)" >> "$GITHUB_OUTPUT"
+          echo "playwright=$(node -p 'require("@playwright/test/package.json").version')" >> "$GITHUB_OUTPUT"
       - name: Cache Chromium and headless shell
         if: steps.shard-files.outputs.has_files == 'true'
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ~/.cache/ms-playwright
-          key: chromium-${{ steps.chromium.outputs.image }}-${{ runner.arch }}-${{ steps.chromium.outputs.tools }}-${{ steps.chromium.outputs.pin }}-${{ hashFiles('pnpm-lock.yaml') }}
+          key: chromium-${{ steps.chromium.outputs.image }}-${{ runner.arch }}-${{ steps.chromium.outputs.tools }}-${{ steps.chromium.outputs.pin }}
+      # The .deb files that Chromium needs, so that a hit does not use the package mirror.
+      - name: Cache browser packages
+        if: steps.shard-files.outputs.has_files == 'true'
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/.cache/tensquads-debs
+          key: debs-${{ steps.chromium.outputs.image }}-${{ runner.arch }}-${{ steps.chromium.outputs.playwright }}
       # Playwright's packages come from the Ubuntu archive; a vendor source such as packages.microsoft.com must not fail apt.
       - name: Use only Ubuntu apt sources
         if: steps.shard-files.outputs.has_files == 'true'
         run: sudo sh scripts/apt-ubuntu-sources.sh
+      # At the same time: the browser packages and any missing browser, the preview build and the full plan.
       # A browser cache hit still needs the Ubuntu libraries and fonts.
-      - name: Install Chromium libraries, fonts and any missing browsers
+      - name: Set up the browser tests
         if: steps.shard-files.outputs.has_files == 'true'
-        run: pnpm exec playwright install --with-deps chromium
-      - name: Plan full Playwright shard
-        if: steps.plan.outputs.mode == 'full'
         env:
+          PLAN_MODE: ${{ steps.plan.outputs.mode }}
           SHARD_INDEX: ${{ matrix.shard }}
           PREVIEW_PREBUILT: "1"
-        run: |
-          node --version
-          node -e 'if (typeof RegExp.escape !== "function") throw new Error("Full planning requires RegExp.escape")'
-          start=$(date +%s)
-          node scripts/e2e-shards.mjs --plan-full "$SHARD_INDEX/14" > manifest.json
-          node -e '
-            const m = require("./manifest.json");
-            console.log("### Full shard " + m.shardIndex + "/" + m.shardCount);
-            console.log("- Kind: " + m.kind + "\n- Reason: " + (m.reason ?? "none"));
-            console.log("- Inventory: " + m.inventoryDigest);
-          ' >> "$GITHUB_STEP_SUMMARY"
-          echo "- Planning time: $(($(date +%s) - start)) s" >> "$GITHUB_STEP_SUMMARY"
-      - name: Build preview
-        if: steps.shard-files.outputs.has_files == 'true'
-        run: pnpm run build:preview
+        run: pnpm run ci:e2e-setup
       - name: Run Playwright shard ${{ matrix.shard }}
         shell: bash
         if: steps.shard-files.outputs.has_files == 'true'

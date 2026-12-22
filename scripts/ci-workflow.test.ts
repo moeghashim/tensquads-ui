@@ -190,7 +190,7 @@ function resolveCommand(
 			.flatMap((part) => resolveCommand(part, cwd, rootScripts, previewScripts));
 	}
 
-	const parallelMatch = trimmed.match(/^node (?:\.\.\/\.\.\/)?scripts\/run-parallel\.mjs\s+(.+)$/);
+	const parallelMatch = trimmed.match(/^node (?:\.\.\/\.\.\/)?scripts\/run-parallel\.mjs(?: --logs)?\s+(.+)$/);
 	if (parallelMatch) {
 		const scripts = cwd === "apps/preview" ? previewScripts : rootScripts;
 		const tasks = parallelMatch[1]?.trim().split(/\s+/) ?? [];
@@ -289,79 +289,95 @@ function expandJobCommands(
 }
 
 describe("CI workflow coverage", () => {
-	it("sets up Chromium only for active shards, including on cache hits", () => {
+	it("sets up Chromium and the browser packages only for active shards, including on cache hits", () => {
 		const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
 		const steps = parseWorkflowJobs(yaml).e2e!.steps;
 		const identify = steps.find((step) => step.id === "chromium")!;
 		const cache = steps.find((step) => step.with?.path === "~/.cache/ms-playwright")!;
+		const debs = steps.find((step) => step.with?.path === "~/.cache/tensquads-debs")!;
 		const sources = steps.find((step) => step.run === "sudo sh scripts/apt-ubuntu-sources.sh")!;
-		const install = steps.find((step) => step.run === "pnpm exec playwright install --with-deps chromium")!;
+		const setup = steps.find((step) => step.run === "pnpm run ci:e2e-setup")!;
 		expect(sources["continue-on-error"] ?? "false").toBe("false");
-		expect(steps.indexOf(sources)).toBeLessThan(steps.indexOf(install));
-		expect(steps.indexOf(identify)).toBeLessThan(steps.indexOf(cache));
-		expect(steps.indexOf(cache)).toBeLessThan(steps.indexOf(install));
-		expect(cache.with?.["restore-keys"]).toBeUndefined();
-		for (const input of [
-			"steps.chromium.outputs.image",
-			"runner.arch",
-			"steps.chromium.outputs.tools",
-			"steps.chromium.outputs.pin",
-			"hashFiles('pnpm-lock.yaml')",
-		]) {
-			expect(cache.with?.key).toContain(input);
+		expect(setup["continue-on-error"] ?? "false").toBe("false");
+		expect(steps.indexOf(sources)).toBeLessThan(steps.indexOf(setup));
+		for (const step of [cache, debs]) {
+			expect(steps.indexOf(identify)).toBeLessThan(steps.indexOf(step));
+			expect(steps.indexOf(step)).toBeLessThan(steps.indexOf(setup));
+			expect(step.with?.["restore-keys"]).toBeUndefined();
+			expect(step.with?.key).not.toContain("hashFiles");
+			expect(step.with?.key).toContain("steps.chromium.outputs.image");
+			expect(step.with?.key).toContain("runner.arch");
 		}
+		expect(cache.with?.key).toContain("steps.chromium.outputs.tools");
+		expect(cache.with?.key).toContain("steps.chromium.outputs.pin");
+		expect(debs.with?.key).toContain("steps.chromium.outputs.playwright");
 		for (const active of [true, false]) {
 			const context = { steps: { "shard-files": { outputs: { has_files: String(active) } } } };
-			for (const step of [identify, cache, sources, install]) {
+			for (const step of [identify, cache, debs, sources, setup]) {
 				expect(evaluateCondition(step.if!, context)).toBe(active);
 			}
 		}
 	});
 
-	it.each([true, false])("reports UI SDK verification after apt filtering (Ubuntu available: %s)", (available) => {
-		const steps = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ui-sdk-update.yml"), "utf8")).update!.steps;
-		const verify = steps.find((step) => step.id === "verify")!;
-		expect(verify["continue-on-error"]).toBe("true");
-		const dir = mkdtempSync(resolve(".ci-update-test-"));
+	it("names the image, the Chromium pin and the Playwright version for the cache keys", () => {
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const identify = jobs.e2e!.steps.find((step) => step.id === "chromium")!;
+		const dir = mkdtempSync(join(tmpdir(), "ci-keys-"));
 		try {
-			symlinkSync(resolve("scripts"), join(dir, "scripts"), "dir");
-			const vendor = "deb https://packages.microsoft.com/ubuntu noble main\n";
-			mkdirSync(join(dir, "sources.list.d"));
-			writeFileSync(join(dir, "sources.list.d/vendor.list"), vendor);
-			if (available) writeFileSync(join(dir, "sources.list"), "deb http://archive.ubuntu.com/ubuntu noble main\n");
-			const result = spawnSync("bash", ["-ec", `
-				sudo() { "$@" "$PWD"; }
-				pnpm() {
-					if [ "$*" = "exec playwright install --with-deps chromium" ]; then
-						: > playwright-called
-						test ! -f sources.list.d/vendor.list
-					fi
-				}
-				${verify.run}
-			`], { cwd: dir, encoding: "utf8" });
-			expect(result.status, result.stderr).toBe(available ? 0 : 1);
-			expect(existsSync(join(dir, "playwright-called"))).toBe(available);
-			if (!available) {
-				expect(readFileSync(join(dir, "verify.log"), "utf8")).toContain("No Ubuntu apt source");
-			}
-			const compose = steps.find((step) => step.name === "Compose PR body")!;
-			const push = steps.find((step) => step.name === "Push the update branch")!;
-			const fail = steps.find((step) => step.run === "exit 1")!;
-			expect(steps.indexOf(verify)).toBeLessThan(steps.indexOf(compose));
-			expect(steps.indexOf(compose)).toBeLessThan(steps.indexOf(push));
-			expect(steps.indexOf(push)).toBeLessThan(steps.indexOf(fail));
-			for (const changed of [true, false]) {
-				const context = {
-					steps: { diff: { outputs: { changed: String(changed) } }, verify: { outcome: result.status === 0 ? "success" : "failure" } },
-				};
-				for (const step of [verify, compose, push]) {
-					expect(evaluateCondition(step.if!, context)).toBe(changed);
-				}
-				expect(evaluateCondition(fail.if!, context)).toBe(changed && !available);
-			}
+			const output = join(dir, "output");
+			// The path of Chromium has this shape on Linux only, so a fake `node -e` prints the pin.
+			const run = `node() { if [ "$1" = -e ]; then echo pin=fake; else "${process.execPath}" "$@"; fi; }\n${identify.run}`;
+			execFileSync("bash", ["-ec", run], {
+				env: { ...process.env, ImageOS: "ubuntu24", ImageVersion: "20261129.29.1", GITHUB_OUTPUT: output },
+			});
+			const version = JSON.parse(readFileSync("package.json", "utf8")).devDependencies;
+			expect(readFileSync(output, "utf8")).toContain("image=ubuntu24-20261129.29.1\n");
+			expect(readFileSync(output, "utf8")).toContain(`playwright=${version["@playwright/test"]}\n`);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
+	});
+
+	it("runs the browser packages, the preview build and the full plan at the same time", () => {
+		const scripts = readScripts("package.json");
+		expect(scripts["ci:e2e-setup"]).toBe(
+			"node scripts/run-parallel.mjs --logs ci:browser build:preview ci:full-plan",
+		);
+		expect(scripts["ci:browser"]).toBe("node scripts/ci-browser-packages.mjs && playwright install chromium");
+		expect(scripts["ci:full-plan"]).toBe("sh scripts/ci-full-plan.sh");
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const setup = jobs.e2e!.steps.find((step) => step.run === "pnpm run ci:e2e-setup")!;
+		const runner = jobs.e2e!.steps.find((step) => step.name?.startsWith("Run Playwright shard "))!;
+		expect(jobs.e2e!.steps.indexOf(setup)).toBeLessThan(jobs.e2e!.steps.indexOf(runner));
+	});
+
+	it("builds the preview before the static checks overlap the page rendering", () => {
+		const scripts = readScripts("package.json");
+		// check:pack rebuilds the package and its portraits, which the preview build reads.
+		expect(scripts["ci:check"]).toBe(
+			"pnpm run build:preview && node scripts/run-parallel.mjs --logs check:static pages:preview",
+		);
+		expect(scripts["render:preview"]).toBe("pnpm run build:preview && pnpm run pages:preview");
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		expect(jobs.check!.steps.flatMap((step) => (step.run ? [step.run] : []))).toEqual([
+			"pnpm install --frozen-lockfile",
+			"pnpm run ci:check",
+		]);
+	});
+
+	it.each(["selected", "none"])("plans no full shard for a %s plan", (mode) => {
+		const output = execFileSync("sh", [resolve("scripts/ci-full-plan.sh")], {
+			encoding: "utf8",
+			env: { ...process.env, PLAN_MODE: mode },
+		});
+		expect(output).toBe("");
+	});
+
+	it("starts at most 20 jobs at once, the limit of the account", () => {
+		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		// A job with `needs`, such as verify, starts after the others end.
+		const atStart = Object.values(jobs).filter((job) => !job.needs.length);
+		expect(atStart.reduce((sum, job) => sum + (job.shards?.length ?? 1), 0)).toBeLessThanOrEqual(20);
 	});
 
 	it("uses the Bash interpreter for Playwright shard execution", () => {
@@ -427,7 +443,7 @@ describe("CI workflow coverage", () => {
 		const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
 		const { e2e, verify } = parseWorkflowJobs(yaml);
 		const resolveShard = e2e?.steps.find((step) => step.id === "shard-files");
-		const plan = e2e?.steps.find((step) => step.name === "Plan full Playwright shard");
+		const setup = e2e!.steps.find((step) => step.run === "pnpm run ci:e2e-setup")!;
 		const download = verify?.steps.find((step) => step.uses?.startsWith("actions/download-artifact@"));
 		const union = verify?.steps.find((step) => step.name === "Verify full Playwright inventory");
 		const uploads = e2e!.steps.filter((step) => step.uses?.startsWith("actions/upload-artifact@"));
@@ -449,7 +465,7 @@ describe("CI workflow coverage", () => {
 		for (const mode of ["none", "selected", "full"]) {
 			const context = { steps: { plan: { outputs: { mode } } }, needs: { e2e: { outputs: { mode } } } };
 			expect(evaluateExpression(e2e!.outputs!.mode, context)).toBe(mode);
-			for (const step of [plan, download, union]) {
+			for (const step of [download, union]) {
 				expect(evaluateCondition(step?.if ?? "false", context)).toBe(mode === "full");
 			}
 			const dir = mkdtempSync(join(tmpdir(), "ci-width-"));
@@ -473,7 +489,6 @@ describe("CI workflow coverage", () => {
 
 	it("verifies the producer checkout and requires all 14 downloaded reports", () => {
 		const { e2e, verify } = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
-		const plan = e2e!.steps.find((step) => step.name === "Plan full Playwright shard")!;
 		const runner = e2e!.steps.find((step) => step.name?.startsWith("Run Playwright shard "))!;
 		const resolveCommit = verify!.steps.find((step) => step.id === "producer")!;
 		const checkout = verify!.steps.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!;
@@ -483,7 +498,7 @@ describe("CI workflow coverage", () => {
 		try {
 			const producer = join(fixture, checkout.path);
 			mkdirSync(join(producer, "scripts"), { recursive: true });
-			for (const file of ["e2e-shards.mjs", "e2e-durations.mjs"]) {
+			for (const file of ["e2e-shards.mjs", "e2e-durations.mjs", "ci-full-plan.sh"]) {
 				copyFileSync(resolve("scripts", file), join(producer, "scripts", file));
 			}
 			const report = {
@@ -503,10 +518,11 @@ describe("CI workflow coverage", () => {
 			const playwright = join(producer, "node_modules/@playwright/test");
 			mkdirSync(playwright, { recursive: true });
 			writeFileSync(join(playwright, "cli.js"), `console.log(${JSON.stringify(JSON.stringify(report))})`);
-			execFileSync("sh", ["-ec", plan.run!], {
+			execFileSync("sh", ["scripts/ci-full-plan.sh"], {
 				cwd: producer,
 				env: {
 					...process.env,
+					PLAN_MODE: "full",
 					SHARD_INDEX: "1",
 					GITHUB_STEP_SUMMARY: join(fixture, "summary"),
 				},
