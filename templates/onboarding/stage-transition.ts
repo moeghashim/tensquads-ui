@@ -62,16 +62,18 @@ function scrolledOut(element: Element): boolean {
 }
 
 function name(shell: HTMLElement, names: Names): () => void {
-	const named: HTMLElement[] = [];
+	const named: [HTMLElement, string][] = [];
 	for (const [selector, value] of names) {
 		const element = shell.querySelector<HTMLElement>(selector);
-		if (!element || element.closest("[hidden]") || getComputedStyle(element).display === "none") continue;
+		if (!element || element.closest("[hidden]")) continue;
 		if (scrolledOut(element)) continue;
-		element.style.setProperty("view-transition-name", value);
-		named.push(element);
+		named.push([element, value]);
 	}
+	// Finish measuring report cards before any name invalidates style. The browser
+	// already excludes elements without a rendered box from capture.
+	for (const [element, value] of named) element.style.setProperty("view-transition-name", value);
 	return () => {
-		for (const element of named) {
+		for (const [element] of named) {
 			element.style.removeProperty("view-transition-name");
 			if (!element.getAttribute("style")) element.removeAttribute("style");
 		}
@@ -82,13 +84,13 @@ function name(shell: HTMLElement, names: Names): () => void {
  * The old picture of the work view sits in the box of the new one, which can start higher or lower
  * (the address bar comes and goes). These offsets keep it where it was while it leaves.
  */
-function holdOldPlace(shell: HTMLElement, before: DOMRect | undefined) {
+function holdOldPlace(shell: HTMLElement, before: DOMRect) {
 	const after = shell.querySelector(".ob-work-content")?.getBoundingClientRect();
-	if (!before || !after) return;
+	if (!after) return;
 	const x = shell.dir === "rtl" ? before.right - after.right : before.left - after.left;
 	const root = shell.ownerDocument.documentElement;
-	root.style.setProperty("--ob-old-x", `${x}px`);
-	root.style.setProperty("--ob-old-y", `${before.top - after.top}px`);
+	if (x) root.style.setProperty("--ob-old-x", `${x}px`);
+	if (before.top !== after.top) root.style.setProperty("--ob-old-y", `${before.top - after.top}px`);
 }
 
 const CONTROL = "button, a[href], input, textarea, select, label, summary, [role='button'], [tabindex]";
@@ -209,36 +211,29 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 	}
 
 	const root = document.documentElement;
+	const before =
+		motion === "forward" || motion === "back"
+			? shell.querySelector(".ob-work-content")?.getBoundingClientRect()
+			: undefined;
 	let unname = name(shell, NAMES[motion]);
-	const before = shell.querySelector(".ob-work-content")?.getBoundingClientRect();
 	// Set from the change until the arrival is under way.
 	let played: (() => void) | undefined;
 	const swap = () => {
 		if (!commit()) return false;
-		played = arrive(shell, motion);
+		// Only the report and the dark kiosk animate parts under the native transition.
+		if (motion === "report" || (motion === "forward" && shell.querySelector('.ob-kiosk[data-theme="dark"]'))) {
+			played = arrive(shell, motion);
+		}
 		return true;
 	};
 	const arrived = () => {
 		played?.();
 		played = undefined;
 	};
-	/*
-	 * The render and the naming are two tasks, so neither blocks input for long. The browser paints
-	 * nothing between them: it holds the old frame until this promise ends.
-	 */
 	const apply = () => {
 		if (!swap()) return;
-		return new Promise<void>((done) => {
-			setTimeout(() => {
-				if (runs.get(document) === run) {
-					unname();
-					unname = name(shell, NAMES[motion]);
-					holdOldPlace(shell, before);
-					arrived();
-				}
-				done();
-			});
-		});
+		unname();
+		unname = name(shell, NAMES[motion]);
 	};
 	let release = () => {};
 	const clean = () => {
@@ -280,6 +275,11 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 		fallback();
 		return;
 	}
-	transition.ready.catch(fallback);
+	// Read the new geometry after capture has laid it out, before the first animated frame.
+	transition.ready.then(() => {
+		if (runs.get(document) !== run) return;
+		arrived();
+		if (before) holdOldPlace(shell, before);
+	}, fallback);
 	transition.finished.then(clean, clean);
 }

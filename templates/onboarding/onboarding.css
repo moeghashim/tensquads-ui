@@ -234,6 +234,9 @@
 .ob-stages {
 	position: relative;
 	justify-content: center;
+	/* Keep the pill's previous position inside the nav on resize, with room for focus rings. */
+	overflow-x: clip;
+	overflow-clip-margin: var(--ts-space-1);
 }
 .ob-stages button,
 .ob-expand {
@@ -1538,7 +1541,7 @@
  * old view fades out over a quarter of the width, so no word is cut. The new view is opaque where the
  * edge has passed, so the area is never empty.
  */
-:root[data-ob-transition] {
+:root[data-ob-transition]::view-transition {
 	--ob-shift: calc(-1 * var(--ts-space-4));
 	--ob-enter: var(--ts-space-4);
 	--ob-mask-side: to right;
@@ -1547,12 +1550,12 @@
 	--ob-old-surface: var(--ts-canvas);
 }
 
-:root[data-ob-old-preview] {
+:root[data-ob-old-preview]::view-transition {
 	--ob-old-surface: var(--ts-surface);
 }
 
-:root[data-ob-transition="back"],
-:root[data-ob-transition="forward"][data-ob-dir="rtl"] {
+:root[data-ob-transition="back"]::view-transition,
+:root[data-ob-transition="forward"][data-ob-dir="rtl"]::view-transition {
 	--ob-shift: var(--ts-space-4);
 	--ob-enter: calc(-1 * var(--ts-space-4));
 	--ob-mask-side: to left;
@@ -1560,7 +1563,7 @@
 	--ob-mask-to: 0%;
 }
 
-:root[data-ob-transition="back"][data-ob-dir="rtl"] {
+:root[data-ob-transition="back"][data-ob-dir="rtl"]::view-transition {
 	--ob-shift: calc(-1 * var(--ts-space-4));
 	--ob-enter: var(--ts-space-4);
 	--ob-mask-side: to right;
