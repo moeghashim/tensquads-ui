@@ -664,13 +664,38 @@ gh release create v0.27.0 release/tensquads-ui.tgz --target "$(git rev-parse HEA
 
 Browser runs write an HTML report to `playwright-report/` and a JSON report to `test-results/playwright-report.json`. The HTML report never opens automatically, including after a failure.
 
-The CI `check` job runs `pnpm run ci:check`. It builds the preview first, because `check:pack` rebuilds the package that the build reads. Then `check:static` and the page rendering run at the same time.
+Unless it [reuses evidence](#one-result-for-each-git-tree), the CI `check` job runs `pnpm run ci:check`. It builds the preview first, because `check:pack` rebuilds the package that the build reads. Then `check:static` and the page rendering run at the same time.
 
-Each of the 14 CI `e2e` jobs runs [the selector](scripts/e2e-select.mjs) before installation. Shard 1 summarizes the plan. Pushes, manual runs, shared code changes, unmapped paths and selections estimated above half the full suite run the full plan. Each full job lists the tests on its checkout, assigns the longest tests first to the least loaded shard and checks its filter with a second listing. Each job summary shows whether the shard uses individual tests or whole files, any fallback reason, the inventory digest and planning time. The shard manifest lists its assigned test IDs.
+When planning is needed, each of the 14 CI `e2e` jobs runs [the selector](scripts/e2e-select.mjs) before installation. Shard 1 summarizes the plan. Without reusable evidence, pushes run the full plan. On pull requests, shared code changes, unmapped paths and selections estimated above half the full suite trigger the full plan. Each full job lists the tests on its checkout, assigns the longest tests first to the least loaded shard and checks its filter with a second listing. Each job summary shows whether the shard uses individual tests or whole files, any fallback reason, the inventory digest and planning time. The shard manifest lists its assigned test IDs.
 
 Selected plans keep one to four file shards. The selector targets 45 seconds per shard and caps the count at the number of selected specs. Jobs above that count skip setup and Playwright. All jobs skip setup and Playwright for `none`. The selector still reports four shards for full plans. CI expands only those plans to 14.
 
-The aggregate `verify` job requires `check`, `unit`, `git-install`, `next-consumer` and every `e2e` job to pass. For full plans it downloads each `playwright-json-shard-*` artifact and compares its manifest and results. All 14 manifests must name the same commit. The verifier runs from that commit and requires matching inventory and plan digests. Every test must appear exactly once with its expected result.
+The aggregate `verify` job requires `check`, `unit`, `git-install`, `next-consumer` and every `e2e` job to pass. It is the one required check. For full plans where no `e2e` shard reused evidence, it downloads each `playwright-json-shard-*` artifact and compares its manifest and results. All 14 manifests must name the same commit. The verifier runs from that commit and requires matching inventory and plan digests. Every test must appear exactly once with its expected result.
+
+### One result for each Git tree
+
+CI can reuse a passed full run for another commit with the same Git tree. [ci-evidence.mjs](scripts/ci-evidence.mjs) writes and reads the evidence.
+
+`verify` writes the artifact `ci-evidence-<tree SHA>` after all its checks pass. GitHub keeps it for 90 days. The artifact names the tree, the commit, the run and whether `git-install` and `check:next` ran. A `selected` or `none` plan writes nothing. A run that reused evidence writes nothing. A manual run of another branch writes nothing, because its jobs can test different commits.
+
+Each test job checks for evidence independently before setup. The evidence is valid only when all of this is true:
+
+- The unexpired artifact and its content name the tree under consideration. The recorded run ID matches the source run.
+- The run is from `ci.yml` of this repository. It does not come from a fork.
+- The run completed with success.
+- The tree of its head commit is the same tree.
+
+With valid evidence, `check`, `unit` and `e2e` end at once. `git-install` and `check:next` end at once only when the evidence says that they ran. Otherwise they run.
+
+A push to `main` can have no evidence for its tree. CI then looks at up to ten first parents. It takes the nearest one with evidence. It asks the selector for the changes since that commit. If the answer is `none`, no browser test runs. All other checks run. Any other answer runs the full suite.
+
+`verify` looks for the evidence again. If it finds none, a run that reused evidence in any job fails. Run it again.
+
+An API error or a 15-second lookup timeout ends that job’s search. The job follows its usual rules without reuse, including pull request path filters. When CI finds evidence, the log and the `verify` job summary name the run that proved the tree.
+
+A run each week on `main` and each manual run ignore evidence and run everything.
+
+Jobs that end at once fill no cache. On each push to `main` the `cache` job starts after `verify`. It makes sure that the caches for the packages, Chromium and the `.deb` files exist. Pull requests read these caches. A failure of this job does not fail the run.
 
 To inspect a plan locally, run `mise exec -- node scripts/e2e-select.mjs --base <base-sha>`. The JSON output includes the mode, specs, smoke routes, crawl routes (`crawlRoutes`), OpenUI components, shard count, reasons, and duration estimates.
 
@@ -712,7 +737,7 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 - `mise exec -- pnpm run verify` runs `check:all`, then browser tests if all checks pass.
 - `mise exec -- pnpm run e2e:gate` finds the nearest milestone or `main` base among local and `origin/*` refs and asks `scripts/e2e-select.mjs` for the change plan. In `none` mode it skips Playwright. In `selected` mode it runs the selected specs with the matching route and OpenUI filters.
 
-  In `full` mode, CI runs the full suite. The local gate combines files that each produce a `selected` plan. It includes their combined plan only if that plan is also `selected`. Either way, it includes changed non-smoke specs without crawl or OpenUI filters. It uses the first smoke slice to check changed components and templates plus a fixed set of three pages (home, Button and the dashboard template). CI covers the other smoke slices even when they change. If the base, plan or changed files are unavailable, the gate runs only the fixed set.
+  In `full` mode, the local gate combines files that each produce a `selected` plan. It includes their combined plan only if that plan is also `selected`. Either way, it includes changed non-smoke specs without crawl or OpenUI filters. It uses the first smoke slice to check changed components and templates plus a fixed set of three pages (home, Button and the dashboard template). CI covers the other smoke slices even when they change. If the base, plan or changed files are unavailable, the gate runs only the fixed set.
 
   The gate targets two minutes of predicted browser time for a reduced plan. It drops smoke routes first, then unchanged specs, longest first. It keeps the fixed set and changed non-smoke specs even if they exceed the target. The log shows the prediction and what remains for CI. Use `pnpm run verify` to run the full suite locally.
 

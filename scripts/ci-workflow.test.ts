@@ -288,6 +288,7 @@ function expandJobCommands(
 					matrix: { shard },
 					always: () => true,
 					steps: {
+						evidence: { outputs: {} },
 						plan: { outputs: { mode: "full", shard_count: "4" } },
 						"shard-files": { outputs: { has_files: "true" } },
 					},
@@ -423,6 +424,7 @@ describe("CI workflow coverage", () => {
 		expect(scripts["render:preview"]).toBe("pnpm run build:preview && pnpm run pages:preview");
 		const jobs = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
 		expect(jobs.check!.steps.flatMap((step) => (step.run ? [step.run] : []))).toEqual([
+			"node scripts/ci-evidence.mjs find",
 			"pnpm install --frozen-lockfile",
 			"pnpm run ci:check",
 		]);
@@ -860,5 +862,190 @@ describe("CI workflow coverage", () => {
 			}
 			expect(vitestLeaves).toEqual(expectedVitestLeaves);
 		}
+	});
+});
+
+describe("CI evidence in the workflow", () => {
+	const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
+	const jobs = parseWorkflowJobs(yaml);
+	const proofJobs = ["check", "unit", "git-install", "next-consumer", "e2e"];
+	const lookFor = "node scripts/ci-evidence.mjs find";
+	const context = (outputs: Record<string, string>, over: Record<string, unknown> = {}) => ({
+		matrix: { shard: 3 },
+		always: () => true,
+		failure: () => true,
+		steps: { evidence: { outputs }, plan: { outputs: {} }, "shard-files": { outputs: {} }, scope: { outputs: {} } },
+		...over,
+	});
+
+	it("keeps minimal permissions and gives GitHub values to scripts through the environment only", () => {
+		expect(/^permissions:\n((?: {2}.*\n)+)/m.exec(yaml)![1]).toBe("  contents: read\n  actions: read\n");
+		for (const job of Object.values(jobs)) {
+			for (const step of job.steps) {
+				// The matrix values are numbers from this file.
+				expect((step.run ?? "").replaceAll("${{ matrix.shard }}", "")).not.toContain("${{");
+			}
+		}
+	});
+
+	it("tests one fixed commit in every job, also in a manual run of its own branch", () => {
+		const refs = [...yaml.matchAll(/^ {10}ref: (.*inputs\.branch.*)$/gm)].map((match) => match[1]!);
+		expect(refs).toHaveLength(6);
+		expect(new Set(refs).size).toBe(1);
+		const ref = (inputs: { branch?: string }, head?: string) =>
+			evaluateExpression(refs[0]!, {
+				inputs,
+				github: { ref_name: "main", sha: "fixed", event: { pull_request: { head: { sha: head } } } },
+			});
+		expect(ref({}, "head")).toBe("head");
+		expect(ref({})).toBe("fixed");
+		expect(ref({ branch: "main" })).toBe("fixed");
+		expect(ref({ branch: "other" })).toBe("other");
+	});
+
+	it.each(proofJobs)("looks for evidence in %s before any setup and never fails there", (name) => {
+		const steps = jobs[name]!.steps;
+		expect(steps[0]!.uses).toMatch(/^actions\/checkout@/);
+		// Only the browser tests use the parent rule.
+		const run = name === "e2e" ? `${lookFor} --parents` : lookFor;
+		expect(steps[1]).toMatchObject({ id: "evidence", run, "continue-on-error": "true" });
+		expect(steps[1]!.if).toBeUndefined();
+	});
+
+	it.each(["check", "unit", "e2e"])("ends %s at once with evidence", (name) => {
+		for (const step of jobs[name]!.steps.slice(2)) {
+			expect(evaluateCondition(step.if!, context({ found: "true" })), step.run ?? step.uses ?? step.name).toBe(false);
+		}
+		expect(evaluateExpression(jobs[name]!.outputs!.reused!, context({ found: "true" }))).toBe("true");
+		for (const step of jobs[name]!.steps.filter((row) => ["plan", "shard-files"].includes(row.id ?? ""))) {
+			expect(evaluateCondition(step.if!, context({}))).toBe(true);
+		}
+	});
+
+	it.each([
+		["git-install", "git_install", "pnpm run check:git-install"],
+		["next-consumer", "next", "pnpm run check:next"],
+	])("ends %s at once only when the evidence says that it ran", (name, key, command) => {
+		const steps = jobs[name]!.steps;
+		const scope = steps.find((step) => step.id === "scope")!;
+		const proof = steps.find((step) => step.run === command)!;
+		expect(proof.id).toBe("proof");
+		const dir = mkdtempSync(join(tmpdir(), "ci-scope-"));
+		try {
+			for (const [event, value, expected] of [
+				["push", "true", "reused=true"],
+				["push", "false", "run=true"],
+				["push", "", "run=true"],
+				["pull_request", "true", "reused=true"],
+				["pull_request", "false", "run=true"],
+			] as const) {
+				const output = join(dir, `output-${event}-${value}`);
+				const steps = { evidence: { outputs: { found: value ? "true" : "", [key]: value } } };
+				execFileSync("bash", ["-ec", scope.run!], {
+					cwd: dir,
+					env: {
+						...process.env,
+						EVENT_NAME: event,
+						EVIDENCE_FOUND: String(evaluateExpression(scope.env!.EVIDENCE_FOUND!, { steps })),
+						EVIDENCE_RAN: String(evaluateExpression(scope.env!.EVIDENCE_RAN!, { steps })),
+						GITHUB_OUTPUT: output,
+					},
+				});
+				expect(readFileSync(output, "utf8").trim()).toBe(expected);
+			}
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+		expect(yaml).toContain(`EVIDENCE_RAN: \${{ steps.evidence.outputs.${key} }}`);
+		for (const step of steps.slice(3)) {
+			const reused = context({}, { steps: { scope: { outputs: { reused: "true" } } } });
+			expect(evaluateCondition(step.if!, reused)).toBe(false);
+		}
+		for (const outcome of ["success", "skipped"]) {
+			const state = { steps: { proof: { outcome }, scope: { outputs: {} } } };
+			expect(evaluateExpression(jobs[name]!.outputs!.ran!, state)).toBe(outcome === "success");
+		}
+	});
+
+	it("plans from the tested parent on a push that the parent rule covers", () => {
+		const plan = jobs.e2e!.steps.find((step) => step.id === "plan")!;
+		const dir = mkdtempSync(join(tmpdir(), "ci-parent-"));
+		try {
+			const script = `node() { if [ "$1" = --version ]; then echo v; else echo "$@" > argv; echo '{}'; fi; }\n${plan.run}`;
+			execFileSync("sh", ["-ec", script], {
+				cwd: dir,
+				env: { ...process.env, EVENT_NAME: "push", PARENT_SHA: "abc", SHARD_INDEX: "2", GITHUB_OUTPUT: "out" },
+			});
+			expect(readFileSync(join(dir, "argv"), "utf8")).toBe("scripts/e2e-select.mjs --base abc --github-output out\n");
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("has verify look for itself and check the reports unless a shard reused evidence", () => {
+		const verify = jobs.verify!;
+		const gate = verify.steps.find((step) => step.run === "node scripts/ci-evidence.mjs verify")!;
+		expect(gate.if).toBeUndefined();
+		expect(gate["continue-on-error"]).toBeUndefined();
+		const upload = verify.steps.find((step) => step.uses?.startsWith("actions/upload-artifact@"))!;
+		expect(verify.steps.indexOf(upload)).toBe(verify.steps.length - 1);
+		expect(upload.with).toMatchObject({
+			name: "ci-evidence-${{ steps.evidence.outputs.tree }}",
+			path: "tree/ci-evidence.json",
+			"retention-days": "90",
+		});
+		for (const tree of ["", "abc"]) {
+			expect(evaluateCondition(upload.if!, { steps: { evidence: { outputs: { tree } } } })).toBe(tree !== "");
+		}
+		for (const [job, variable] of [
+			["check", "CHECK"],
+			["unit", "UNIT"],
+			["git-install", "GIT_INSTALL"],
+			["next-consumer", "NEXT"],
+			["e2e", "E2E"],
+		]) {
+			expect(yaml).toContain(`REUSED_${variable}: \${{ needs.${job}.outputs.reused }}`);
+		}
+		const inventory = verify.steps.find((step) => step.name === "Verify full Playwright inventory")!;
+		const needs = { e2e: { outputs: { mode: "full", reused: "true" } } };
+		expect(evaluateCondition(inventory.if!, { needs })).toBe(false);
+	});
+
+	it("runs the weekly run apart from pushes", () => {
+		expect(yaml).toMatch(/^ {2}schedule:\n {4}- cron: "\d+ \d+ \* \* \d"$/m);
+		const group = /^ {2}group: ci-(.*)$/m.exec(yaml)![1]!;
+		const of = (event_name: string) =>
+			evaluateExpression(group, { inputs: {}, github: { event_name, ref: "refs/heads/main", event: { pull_request: {} } } });
+		expect(of("schedule")).not.toBe(of("push"));
+	});
+
+	it("fills the caches that pull requests read on a push to main, after verify", () => {
+		const cache = jobs.cache!;
+		expect(cache.needs).toEqual(["verify"]);
+		expect(jobs.verify!.needs).not.toContain("cache");
+		expect(/^ {2}cache:\n(?: {4}.*\n)*? {4}continue-on-error: true$/m.test(yaml)).toBe(true);
+		for (const [event_name, ref] of [
+			["push", "refs/heads/main"],
+			["push", "refs/heads/feat/v0.1-foundation"],
+			["pull_request", "refs/pull/1/merge"],
+			["schedule", "refs/heads/main"],
+		]) {
+			const state = { cancelled: () => false, github: { event_name, ref } };
+			expect(evaluateCondition(cache.if!, state)).toBe(event_name === "push" && ref === "refs/heads/main");
+		}
+		const caches = (job: WorkflowJob) =>
+			job.steps
+				.filter((step) => step.uses?.startsWith("actions/cache@"))
+				.map(({ uses, with: input }) => {
+					const { "lookup-only": _, ...rest } = input!;
+					return { uses, ...rest };
+				});
+		expect(caches(cache)).toEqual(caches(jobs.e2e!));
+		const identify = (job: WorkflowJob) => job.steps.find((step) => step.id === "chromium")!.run;
+		expect(identify(cache)).toBe(identify(jobs.e2e!));
+		const node = (job: WorkflowJob) => job.steps.find((step) => step.uses?.startsWith("actions/setup-node@"))!.with;
+		for (const reader of ["check", "unit"]) expect(node(cache)).toEqual(node(jobs[reader]!));
+		expect(yaml).toContain("      npm_config_store_dir: /home/runner/.pnpm-store\n");
+		expect(yaml).toContain('echo "npm_config_store_dir=/home/runner/.pnpm-store" >> "$GITHUB_ENV"');
 	});
 });
