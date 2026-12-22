@@ -1,0 +1,653 @@
+[
+  {
+    "mode": "late update",
+    "entrances": [
+      [
+        [
+          "ts-build-status-handoff-rise",
+          60,
+          240,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-rise",
+          60,
+          240,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-rise",
+          60,
+          240,
+          "running"
+        ]
+      ]
+    ],
+    "sameFooter": true,
+    "sameScene": true,
+    "replacement": "ts-build-status-rise",
+    "after": "running",
+    "ghostLeft": false,
+    "samples": [
+      {
+        "ms": 0,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 0,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 17,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 33,
+        "gap": 16,
+        "old": 0.836575,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 150,
+        "gap": 16,
+        "old": 0,
+        "title": 0.898562,
+        "status": 0.898562,
+        "scene": 0.898562,
+        "crosses": false
+      },
+      {
+        "ms": 167,
+        "gap": 16,
+        "old": 0,
+        "title": 0.940354,
+        "status": 0.940354,
+        "scene": 0.940354,
+        "crosses": false
+      },
+      {
+        "ms": 250,
+        "gap": 16,
+        "old": 0,
+        "title": 0.997526,
+        "status": 0.997526,
+        "scene": 0.997526,
+        "crosses": false
+      },
+      {
+        "ms": 267,
+        "gap": 15.99993896484375,
+        "old": 0,
+        "title": 0.999061,
+        "status": 0.999061,
+        "scene": 0.999061,
+        "crosses": false
+      },
+      {
+        "ms": 367,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 433,
+        "gap": 16.00006103515625,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 567,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 583,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 0,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 700,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 0.975205,
+        "scene": 1,
+        "crosses": false
+      }
+    ]
+  },
+  {
+    "mode": "agentless",
+    "entrances": [
+      [
+        [
+          "ts-build-status-handoff-rise",
+          60,
+          240,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-rise",
+          60,
+          240,
+          "running"
+        ]
+      ],
+      null
+    ],
+    "sameFooter": true,
+    "sameScene": null,
+    "ghostLeft": false,
+    "samples": [
+      {
+        "ms": 0,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 17,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 150,
+        "gap": 16,
+        "old": 0,
+        "title": 0.898419,
+        "status": 0.898419,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 167,
+        "gap": 16,
+        "old": 0,
+        "title": 0.940461,
+        "status": 0.940461,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 183,
+        "gap": 16,
+        "old": 0,
+        "title": 0.965238,
+        "status": 0.965238,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 250,
+        "gap": 15.999984741210938,
+        "old": 0,
+        "title": 0.997521,
+        "status": 0.997521,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 267,
+        "gap": 16,
+        "old": 0,
+        "title": 0.999065,
+        "status": 0.999065,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 350,
+        "gap": 16.000015258789062,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 367,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 433,
+        "gap": 15.999984741210938,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 450,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 550,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 583,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 600,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 700,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 0,
+        "crosses": false
+      }
+    ]
+  },
+  {
+    "mode": "back jump",
+    "entrances": [
+      [
+        [
+          "ts-build-status-handoff-rise",
+          60,
+          240,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-rise",
+          60,
+          240,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-rise",
+          60,
+          240,
+          "running"
+        ]
+      ]
+    ],
+    "sameFooter": true,
+    "sameScene": null,
+    "ghostLeft": false,
+    "samples": [
+      {
+        "ms": 0,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 0,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 17,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 150,
+        "gap": 16,
+        "old": 0,
+        "title": 0.898412,
+        "status": 0.898412,
+        "scene": 0.898412,
+        "crosses": false
+      },
+      {
+        "ms": 183,
+        "gap": 16.000030517578125,
+        "old": 0,
+        "title": 0.965235,
+        "status": 0.965235,
+        "scene": 0.965235,
+        "crosses": false
+      },
+      {
+        "ms": 200,
+        "gap": 16,
+        "old": 0,
+        "title": 0.980249,
+        "status": 0.980249,
+        "scene": 0.980249,
+        "crosses": false
+      },
+      {
+        "ms": 300,
+        "gap": 16,
+        "old": 0,
+        "title": 0.999971,
+        "status": 0.999971,
+        "scene": 0.999971,
+        "crosses": false
+      },
+      {
+        "ms": 317,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 417,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 433,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 533,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 550,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      },
+      {
+        "ms": 667,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      }
+    ]
+  },
+  {
+    "mode": "attribute",
+    "entrances": [
+      [
+        [
+          "ts-build-status-handoff-fade",
+          0,
+          150,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-fade",
+          0,
+          150,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-fade",
+          0,
+          150,
+          "running"
+        ]
+      ]
+    ],
+    "sameFooter": true,
+    "sameScene": true,
+    "ghostLeft": false,
+    "samples": [
+      {
+        "ms": 0,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 17,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 33,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 50,
+        "gap": 16,
+        "old": 0.837097,
+        "title": 0.112456,
+        "status": 0.112456,
+        "scene": 0.112456,
+        "crosses": false
+      },
+      {
+        "ms": 67,
+        "gap": 16,
+        "old": 0.531459,
+        "title": 0.346304,
+        "status": 0.346304,
+        "scene": 0.346304,
+        "crosses": false
+      },
+      {
+        "ms": 83,
+        "gap": 16,
+        "old": 0.294938,
+        "title": 0.57528,
+        "status": 0.57528,
+        "scene": 0.57528,
+        "crosses": false
+      },
+      {
+        "ms": 100,
+        "gap": 16,
+        "old": 0.147823,
+        "title": 0.741031,
+        "status": 0.741031,
+        "scene": 0.741031,
+        "crosses": false
+      },
+      {
+        "ms": 133,
+        "gap": 16,
+        "old": 0.0164367,
+        "title": 0.924999,
+        "status": 0.924999,
+        "scene": 0.924999,
+        "crosses": false
+      },
+      {
+        "ms": 283,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      }
+    ]
+  },
+  {
+    "mode": "media",
+    "entrances": [
+      [
+        [
+          "ts-build-status-handoff-fade",
+          0,
+          150,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-fade",
+          0,
+          150,
+          "running"
+        ]
+      ],
+      [
+        [
+          "ts-build-status-handoff-fade",
+          0,
+          150,
+          "running"
+        ]
+      ]
+    ],
+    "sameFooter": true,
+    "sameScene": true,
+    "ghostLeft": false,
+    "samples": [
+      {
+        "ms": 0,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 0,
+        "gap": 16,
+        "old": 1,
+        "title": 0,
+        "status": 0,
+        "scene": 0,
+        "crosses": false
+      },
+      {
+        "ms": 17,
+        "gap": 16,
+        "old": 0.837684,
+        "title": 0.112056,
+        "status": 0.112056,
+        "scene": 0.112056,
+        "crosses": false
+      },
+      {
+        "ms": 150,
+        "gap": 16,
+        "old": 0,
+        "title": 1,
+        "status": 1,
+        "scene": 1,
+        "crosses": false
+      }
+    ]
+  }
+]

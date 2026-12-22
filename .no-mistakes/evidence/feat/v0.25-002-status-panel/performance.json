@@ -1,0 +1,120 @@
+[
+  {
+    "name": "ltr",
+    "motion": [
+      [
+        "ts-build-status-sheen",
+        [
+          "translateX(-250%)",
+          "translateX(100%)"
+        ]
+      ],
+      [
+        "ts-search-activity-type",
+        [
+          "inset(0px 100% 0px 0px)",
+          "inset(0px)"
+        ]
+      ],
+      [
+        "ts-build-status-slide",
+        [
+          "-111.1%",
+          "277.8%"
+        ]
+      ],
+      [
+        "ts-build-status-slide",
+        [
+          "-111.1%",
+          "277.8%"
+        ]
+      ],
+      [
+        "ts-sbm-light",
+        [
+          "none",
+          "calc(100% + 70px)"
+        ]
+      ]
+    ],
+    "loops": [
+      "ts-sm-running",
+      "ts-build-status-sheen",
+      "ts-search-activity-packet",
+      "ts-search-activity-beat",
+      "ts-search-activity-pulse",
+      "ts-search-activity-live",
+      "ts-build-status-slide",
+      "ts-sbm-pulse",
+      "ts-sbm-dot"
+    ],
+    "typing": 0,
+    "idle": 0,
+    "fills": 0,
+    "bar": [
+      0.25,
+      0.267,
+      0.5
+    ]
+  },
+  {
+    "name": "rtl",
+    "motion": [
+      [
+        "ts-build-status-sheen",
+        [
+          "translateX(250%)",
+          "translateX(-100%)"
+        ]
+      ],
+      [
+        "ts-search-activity-type-rtl",
+        [
+          "inset(0px 0px 0px 100%)",
+          "inset(0px)"
+        ]
+      ],
+      [
+        "ts-build-status-slide",
+        [
+          "111.1%",
+          "-277.8%"
+        ]
+      ],
+      [
+        "ts-build-status-slide",
+        [
+          "111.1%",
+          "-277.8%"
+        ]
+      ],
+      [
+        "ts-sbm-light-rtl",
+        [
+          "none",
+          "calc(-100% - 70px)"
+        ]
+      ]
+    ],
+    "loops": [
+      "ts-sm-running",
+      "ts-build-status-sheen",
+      "ts-search-activity-packet",
+      "ts-search-activity-beat",
+      "ts-search-activity-pulse",
+      "ts-search-activity-live",
+      "ts-build-status-slide",
+      "ts-sbm-pulse",
+      "ts-sbm-dot"
+    ],
+    "typing": 0,
+    "idle": 0,
+    "fills": 0,
+    "bar": [
+      0.25,
+      0.273,
+      0.5
+    ]
+  }
+]
