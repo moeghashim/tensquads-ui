@@ -49,6 +49,7 @@ export function OwnerView({
 	children,
 }: OwnerViewProps) {
 	const { copy, locale } = ui;
+	const [busy, setBusy] = useState(false);
 	const [asking, setAsking] = useState(false);
 	const [allowed, setAllowed] = useState(false);
 	const name = text(store.name, locale);
@@ -77,7 +78,12 @@ export function OwnerView({
 				{children}
 			</AccessBar>
 			{/* "Allow changes" leaves the bar with the change, so focus goes to the bar itself. */}
-			<Dialog open={asking} onOpenChange={setAsking}>
+			<Dialog
+				open={asking}
+				onOpenChange={(open) => {
+					if (!busy) setAsking(open);
+				}}
+			>
 				<DialogBackdrop />
 				<DialogContent finalFocus={allowed ? ".ts-access-bar__who" : "trigger"}>
 					<DialogTitle>{fill(copy.ask.title, { store: name })}</DialogTitle>
@@ -86,8 +92,14 @@ export function OwnerView({
 					</DialogDescription>
 					<AskForm
 						ui={ui}
+						busy={busy}
 						onAllow={async (reason) => {
-							await onAllowChanges(reason);
+							setBusy(true);
+							try {
+								await onAllowChanges(reason);
+							} finally {
+								setBusy(false);
+							}
 							setAllowed(true);
 							setAsking(false);
 						}}
@@ -99,24 +111,20 @@ export function OwnerView({
 }
 
 // The form mounts with the dialog, so every visit to it starts empty.
-function AskForm({ ui, onAllow }: { ui: Ui; onAllow: (reason: string) => Promise<void> }) {
+function AskForm({ ui, busy, onAllow }: { ui: Ui; busy: boolean; onAllow: (reason: string) => Promise<void> }) {
 	const { copy } = ui;
 	const [reason, setReason] = useState("");
 	const [error, setError] = useState<"empty" | "failed">();
-	const [busy, setBusy] = useState(false);
 
 	const submit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		if (busy) return;
 		if (!reason.trim()) return setError("empty");
 		setError(undefined);
-		setBusy(true);
 		try {
 			await onAllow(reason.trim());
 		} catch {
 			setError("failed");
-		} finally {
-			setBusy(false);
 		}
 	};
 
@@ -141,7 +149,9 @@ function AskForm({ ui, onAllow }: { ui: Ui; onAllow: (reason: string) => Promise
 				</p>
 			)}
 			<div className="super-admin__ask-actions">
-				<DialogClose render={<Button variant="soft" pill />}>{copy.ask.cancel}</DialogClose>
+				<DialogClose disabled={busy} render={<Button variant="soft" pill />}>
+					{copy.ask.cancel}
+				</DialogClose>
 				<Button
 					type="submit"
 					pill

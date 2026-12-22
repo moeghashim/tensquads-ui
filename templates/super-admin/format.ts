@@ -43,7 +43,7 @@ export function formats(locale: Locale) {
 		}).format(share);
 	const date = (time: number | string, options: Intl.DateTimeFormatOptions) =>
 		new Intl.DateTimeFormat(dateTag, { timeZone: "UTC", ...options }).format(new Date(time));
-	const clock = (time: string) => isolate(date(time, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
+	const clock = (time: number | string) => isolate(date(time, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
 	const plural = (forms: Plural, count: number) =>
 		fill(forms[new Intl.PluralRules(locale).select(count)] ?? forms.other, { n: number(count) });
 	return {

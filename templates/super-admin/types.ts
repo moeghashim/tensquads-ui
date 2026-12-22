@@ -42,7 +42,7 @@ export type StoreRecord = {
 	trialEndsInDays?: number;
 	/** A short note on what a trial store still misses. */
 	trialNote?: Localized;
-	/** ISO 4217 code of every amount of this store. */
+	/** Use the same ISO 4217 currency for every amount across all stores. Totals use the amounts as given. */
 	currency: string;
 	sales: {
 		/** Money that the store earned since launch. */

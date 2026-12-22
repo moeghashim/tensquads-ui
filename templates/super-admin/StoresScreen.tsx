@@ -26,13 +26,16 @@ import {
 	costOf,
 	countedServers,
 	errorCount,
+	hasDailySales,
 	healthOf,
 	keepOf,
 	lastSeen,
 	matchesStore,
+	mostCommon,
 	needingStores,
 	nextSort,
 	planPays,
+	problemServer,
 	runningServers,
 	type Sort,
 	type SortKey,
@@ -138,7 +141,7 @@ function cell(ui: Ui, store: StoreRecord, key: SortKey): ReactNode {
 		case "avg":
 			return store.sales.orders ? money(averageOrder(store), 2) : quiet(copy.table.noOrders);
 		case "days": {
-			if (!store.sales.month) return quiet(copy.table.noSales);
+			if (!hasDailySales(store)) return quiet(copy.table.noSales);
 			return (
 				<Spark values={store.sales.daily} label={fill(copy.table.spark, { amount: money(salesInChart(store)) })} />
 			);
@@ -168,12 +171,12 @@ function cell(ui: Ui, store: StoreRecord, key: SortKey): ReactNode {
 			return uptime === null ? quiet(copy.table.off) : f.percent(uptime / 100, 2);
 		}
 		case "common": {
-			const top = store.errors[0];
+			const top = mostCommon(store);
 			return top ? text(top.what, locale) : quiet(copy.table.none);
 		}
 		case "last": {
 			const time = lastSeen(store);
-			return time ? f.clock(time) : quiet(copy.table.none);
+			return time !== null ? f.clock(time) : quiet(copy.table.none);
 		}
 		default:
 			return <ServerDot ui={ui} state={store.servers[key].state} />;
@@ -263,21 +266,25 @@ export function StoresScreen({
 		{ key: "action", label: copy.table.actions, align: "end" as const, pinned: "end" as const },
 	];
 	const money = (value: number, digits = 0) => f.money(value, currency, digits);
+	const stopped = totals.serversTotal - totals.serversRunning - totals.serversRestarting;
 	const needsStore = (store: StoreRecord) => {
 		const name = text(store.name, locale);
 		const health = healthOf(store);
-		const down = countedServers(store).find((kind) => store.servers[kind].state !== "running");
+		const down = problemServer(store);
 		let message: string;
 		let label: string;
 		let focus: "problem" | "cost" = "problem";
-		if (health.key === "stopped" && down) {
+		if (down) {
+			const state = store.servers[down].state;
 			const since = store.servers[down].stoppedAt;
 			const minutes = since ? Math.max(0, Math.round((Date.parse(now) - Date.parse(since)) / 60_000)) : 0;
 			message = [
-				fill(copy.needs.stopped, { server: copy.serverNames[down], ago: f.plural(copy.minutesAgo, minutes) }),
+				state === "restarting"
+					? fill(copy.needs.restarting, { server: copy.serverNames[down] })
+					: fill(copy.needs.stopped, { server: copy.serverNames[down], ago: f.plural(copy.minutesAgo, minutes) }),
 				store.waitingOrders ? f.plural(copy.waiting, store.waitingOrders) : "",
 			].join(" ");
-			label = copy.needs.fix;
+			label = state === "stopped" ? copy.needs.fix : copy.needs.open;
 		} else if (health.key === "over") {
 			message = fill(copy.needs.over, {
 				amount: f.money(-keepOf(store), store.currency, 2),
@@ -350,9 +357,14 @@ export function StoresScreen({
 						label: copy.tiles.serversRunning,
 						value: fill(copy.ofTotal, { a: f.number(totals.serversRunning), b: f.number(totals.serversTotal) }),
 						foot:
-							totals.serversTotal - totals.serversRunning
-								? f.plural(copy.stoppedServers, totals.serversTotal - totals.serversRunning)
-								: copy.allRunning,
+							[
+								stopped ? f.plural(copy.stoppedServers, stopped) : "",
+								totals.serversRestarting
+									? fill(copy.restartingServers, { n: f.number(totals.serversRestarting) })
+									: "",
+							]
+								.filter(Boolean)
+								.join(" · ") || copy.allRunning,
 					},
 					{
 						label: copy.tiles.errors,

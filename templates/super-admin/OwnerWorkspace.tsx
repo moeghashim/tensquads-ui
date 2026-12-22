@@ -17,7 +17,7 @@ import { AppShell, appShellCopy } from "../app-shell/AppShell";
 import type { DashboardPoint } from "../dashboard/Dashboard";
 import { superAdminCopy } from "./copy";
 import { sampleApprovals } from "./data";
-import { averageOrder, runningServers, salesInChart } from "./derive";
+import { averageOrder, hasDailySales, runningServers, salesInChart } from "./derive";
 import { fill, formats, initials, text } from "./format";
 import type { Approval, StoreRecord } from "./types";
 
@@ -65,7 +65,7 @@ export function OwnerWorkspace({
 		date: day(end - (store.sales.daily.length - 1 - index) * DAY),
 		value,
 	}));
-	const hasSales = points.some((point) => point.value > 0);
+	const hasSales = hasDailySales(store);
 	const monthStart = Date.parse(`${now.slice(0, 7)}-01T00:00:00Z`);
 
 	return (
@@ -153,7 +153,10 @@ export function OwnerWorkspace({
 									</p>
 								</>
 							) : (
-								<EmptyState title={all.chart.emptyTitle} description={all.chart.emptyText} />
+								<EmptyState
+									title={paused ? all.chart.emptyTitle : all.chart.noSalesTitle}
+									description={paused ? all.chart.emptyText : all.chart.noSalesText}
+								/>
 							)}
 						</Card>
 						<Card title={copy.approvals} count={f.number(items.filter((item) => !decisions[item.id]).length)}>

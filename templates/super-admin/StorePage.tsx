@@ -3,7 +3,7 @@
 import { Icon } from "@tensquads/ui/icons";
 import { AlertBanner, BarChart, Bars, Button, Card, DataTable, EmptyState, PageHeader } from "@tensquads/ui/react";
 import { useEffect, useRef } from "react";
-import { costOf, countedServers, errorCount, healthOf, keepOf, planPays, salesInChart } from "./derive";
+import { costOf, errorCount, hasDailySales, healthOf, keepOf, planPays, problemServer, salesInChart } from "./derive";
 import { fill, text } from "./format";
 import { CardState, HealthBadge, Tiles, type Ui } from "./parts";
 import { ServerDot } from "./StoresScreen";
@@ -63,22 +63,23 @@ export function StorePage({
 	const plan = text(store.plan.name, locale);
 	const money = (value: number, digits = 0) => f.money(value, store.currency, digits);
 	const health = healthOf(store);
-	const down = countedServers(store).find((kind) => store.servers[kind].state !== "running");
-	const restarted = serverKinds.find((kind) => restarts[kind]?.status === "restarted");
+	const down = problemServer(store);
+	const restarted =
+		serverKinds.find((kind) => restarts[kind]?.orders) ??
+		serverKinds.find((kind) => restarts[kind]?.status === "restarted");
 	const failed = serverKinds.some((kind) => restarts[kind]?.status === "failed");
 
 	// A restart takes its button away, at the start in the list and at the end in the banner.
 	// Do not let focus fall to the page.
 	const problem = useRef<HTMLDivElement>(null);
 	const wasRestarting = useRef(false);
-	const restarting = serverKinds.some((kind) => restarts[kind]?.status === "restarting");
+	const busy = (kind: ServerKind) => store.servers[kind].state === "restarting";
+	const restarting = serverKinds.some(busy);
 	useEffect(() => {
 		if (restarting === wasRestarting.current) return;
 		wasRestarting.current = restarting;
 		if (document.activeElement === document.body) problem.current?.focus();
 	}, [restarting]);
-
-	const busy = (kind: ServerKind) => restarts[kind]?.status === "restarting";
 
 	const banner = () => {
 		let tone: "danger" | "success" | "warning";
@@ -88,17 +89,19 @@ export function StorePage({
 		if (down) {
 			const since = store.servers[down].stoppedAt;
 			tone = "danger";
-			title = fill(copy.banner.downTitle, {
-				server: copy.serverNames[down],
-				time: since ? f.clock(since) : f.clock(now),
-			});
+			title = busy(down)
+				? fill(copy.needs.restarting, { server: copy.serverNames[down] })
+				: fill(copy.banner.downTitle, {
+						server: copy.serverNames[down],
+						time: since ? f.clock(since) : f.clock(now),
+					});
 			description = [
 				store.waitingOrders ? f.plural(copy.waiting, store.waitingOrders) : "",
 				down !== "web" && store.servers.web.state === "running" ? copy.banner.websiteUp : "",
 			]
 				.join(" ")
 				.trim();
-			action = down;
+			if (busy(down) || store.servers[down].state === "stopped") action = down;
 		} else if (restarted) {
 			const run = restarts[restarted];
 			tone = "success";
@@ -155,7 +158,7 @@ export function StorePage({
 
 	const end = Date.parse(now);
 	const days = store.sales.daily;
-	const hasSales = days.some((value) => value > 0);
+	const hasSales = hasDailySales(store);
 	const tile = copy.tiles;
 	const planFoot =
 		store.state === "active"
@@ -241,7 +244,10 @@ export function StorePage({
 								</p>
 							</>
 						) : (
-							<EmptyState title={copy.chart.emptyTitle} description={copy.chart.emptyText} />
+							<EmptyState
+								title={store.state === "paused" ? copy.chart.emptyTitle : copy.chart.noSalesTitle}
+								description={store.state === "paused" ? copy.chart.emptyText : copy.chart.noSalesText}
+							/>
 						)}
 					</CardState>
 				</Card>

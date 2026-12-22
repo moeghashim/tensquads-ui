@@ -4,7 +4,9 @@ import { afterEach, expect, test, vi } from "vitest";
 import { sampleStores } from "../../../templates/super-admin/data";
 import {
 	healthOf,
+	lastSeen,
 	matchesStore,
+	mostCommon,
 	needingStores,
 	nextSort,
 	sortStores,
@@ -166,6 +168,71 @@ const openOwnerView = async () => {
 	return screen.getByRole("region", { name: "Viewing as owner" });
 };
 
+test.each([true, false])("expiry ends the visit with an unanswered leave (manual: %s)", async (manual) => {
+	vi.useFakeTimers();
+	const onLeave = vi.fn(() => new Promise<void>(() => {}));
+	render(<SuperAdmin visits={[]} onLeave={onLeave} />);
+	const bar = await openOwnerView();
+	if (manual) fireEvent.click(within(bar).getByRole("button", { name: "Leave" }));
+	await act(() => vi.advanceTimersByTimeAsync(HOUR));
+	expect(screen.queryByRole("region", { name: "Viewing as owner" })).toBeNull();
+	expect(screen.getByText("60 min")).toBeTruthy();
+	expect(screen.getAllByText("Your hour ended. You left the owner view of Harbor Grill.").length).toBeGreaterThan(0);
+	expect(onLeave).toHaveBeenCalledTimes(1);
+});
+
+test("the host can supply the visit before leave resolves", async () => {
+	let resolve = () => {};
+	const leave = new Promise<void>((done) => {
+		resolve = done;
+	});
+	const { rerender } = render(<SuperAdmin visits={[]} onLeave={() => leave} />);
+	const bar = await openOwnerView();
+	fireEvent.click(within(bar).getByRole("button", { name: "Leave" }));
+	rerender(
+		<SuperAdmin
+			visits={[
+				{
+					id: "host",
+					admin: "Moe Ghashim",
+					storeId: "harbor-grill",
+					at: "2026-12-22T14:20Z",
+					mode: "view",
+					seconds: 120,
+				},
+			]}
+		/>,
+	);
+	await act(async () => resolve());
+	expect(screen.getByText("2 min")).toBeTruthy();
+	expect(screen.getAllByText("View only")).toHaveLength(1);
+});
+
+test("pending changes keep the dialog open and show a refusal in place", async () => {
+	let refuse = () => {};
+	const request = new Promise<void>((_, reject) => {
+		refuse = () => reject(new Error("no"));
+	});
+	const allow = vi.fn(() => request);
+	render(<SuperAdmin onAllowChanges={allow} />);
+	const bar = await openOwnerView();
+	fireEvent.click(within(bar).getByRole("button", { name: "Allow changes" }));
+	const dialog = await screen.findByRole("dialog", { hidden: true });
+	const input = within(dialog).getByRole("textbox", { hidden: true });
+	fireEvent.change(input, { target: { value: "Fix a price" } });
+	fireEvent.click(within(dialog).getByRole("button", { name: "Allow changes", hidden: true }));
+	const cancel = within(dialog).getByRole("button", { name: "Cancel", hidden: true });
+	expect(cancel).toHaveProperty("disabled", true);
+	fireEvent.click(cancel);
+	fireEvent.keyDown(input, { key: "Escape" });
+	fireEvent.click(document.querySelector(".ts-dialog__backdrop")!);
+	fireEvent.submit(input.closest("form")!);
+	expect(allow).toHaveBeenCalledTimes(1);
+	await act(async () => refuse());
+	expect(screen.getByText("Changes could not be turned on. You are still viewing only.")).toBeTruthy();
+	expect(cancel).toHaveProperty("disabled", false);
+});
+
 test("a leave that is refused after the hour ends the visit", async () => {
 	vi.useFakeTimers();
 	let refuse = () => {};
@@ -212,4 +279,55 @@ test("the language stays with the state of the list", () => {
 	expect(document.documentElement.dir).toBe("rtl");
 	expect(screen.getByRole("searchbox")).toHaveProperty("value", "boston");
 	expect(screen.getByRole("button", { name: "استعرض كمالك: مشويات المرفأ" })).toBeTruthy();
+});
+
+test("error columns use the highest count and the latest instant across offsets", () => {
+	const early = { id: "one", where: "checkout", what: "Alpha", count: 2, lastSeen: "2026-12-22T14:00+03:00" };
+	const late = { ...early, id: "two", what: "Zulu", count: 34, lastSeen: "2026-12-22T12:00Z" };
+	const store = { ...byId("harbor-grill"), errors: [early, late] };
+	const other = { ...byId("saffron-house"), errors: [{ ...early, what: "Beta", lastSeen: "2026-12-22T13:30+01:00" }] };
+	expect(mostCommon(store)?.what).toBe("Zulu");
+	expect(lastSeen(store)).toBe(Date.parse("2026-12-22T12:00Z"));
+	expect(sortStores([store, other], "errors", { key: "common", direction: "asc" }, "en")[0]).toBe(other);
+	expect(sortStores([store, other], "errors", { key: "last", direction: "desc" }, "en")[0]).toBe(other);
+});
+
+test("a host restart is already busy", () => {
+	const store = byId("harbor-grill");
+	const restart = vi.fn();
+	render(
+		<SuperAdmin
+			stores={[{ ...store, servers: { ...store.servers, squad: { ...store.servers.squad, state: "restarting" } } }]}
+			onRestartServer={restart}
+		/>,
+	);
+	expect(screen.getByText(/The squad server is restarting/)).toBeTruthy();
+	fireEvent.click(screen.getByRole("button", { name: "Open store: Harbor Grill" }));
+	const busy = screen.getByRole("button", { name: "Restarting" });
+	expect(busy.getAttribute("aria-busy")).toBe("true");
+	fireEvent.click(busy);
+	expect(restart).not.toHaveBeenCalled();
+});
+
+test("only the final restart picks up waiting orders", async () => {
+	const store = byId("harbor-grill");
+	render(
+		<SuperAdmin
+			stores={[{ ...store, servers: { ...store.servers, web: { ...store.servers.web, state: "stopped" } } }]}
+		/>,
+	);
+	fireEvent.click(screen.getByRole("button", { name: "Fix: Harbor Grill" }));
+	fireEvent.click(screen.getByRole("button", { name: "Restart website server" }));
+	await screen.findByRole("button", { name: "Restart squad server" });
+	expect(screen.getByText(/6 orders are waiting/)).toBeTruthy();
+	fireEvent.click(screen.getByRole("button", { name: "Restart squad server" }));
+	expect(await screen.findByText("The squad server is running. 6 orders were picked up.")).toBeTruthy();
+});
+
+test("the 14-day column includes sales from the previous month", () => {
+	const store = byId("harbor-grill");
+	const sales = { ...store.sales, month: 0, daily: [...Array<number>(12).fill(0), 25, 0] };
+	render(<SuperAdmin stores={[{ ...store, sales }]} now="2027-01-01T12:00Z" />);
+	fireEvent.click(screen.getByRole("radio", { name: "Sales" }));
+	expect(screen.getByRole("img", { name: "$25 in the last 14 days" })).toBeTruthy();
 });

@@ -6,7 +6,7 @@ import type { Locale } from "@tensquads/ui/schemas";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AccessLog } from "./AccessLog";
 import { sampleAdmin, sampleNow, sampleStores, sampleVisits } from "./data";
-import { needingStores } from "./derive";
+import { countedServers, needingStores } from "./derive";
 import { fill, initials, text } from "./format";
 import { OwnerView } from "./OwnerView";
 import { OwnerWorkspace } from "./OwnerWorkspace";
@@ -33,7 +33,7 @@ export type SuperAdminProps = {
 	admin?: AdminUser;
 	/** ISO time that the screens read as now. */
 	now?: string;
-	/** The currency of totals over all stores. */
+	/** Supply all amounts in this currency. Totals and comparisons do not convert currencies. */
 	currency?: string;
 	locale?: Locale;
 	onLocaleChange?: (locale: Locale) => void;
@@ -93,13 +93,9 @@ const noVisits: readonly Visit[] = [];
 function useVisits(given: readonly Visit[]) {
 	const [work, setWork] = useState({ from: given, added: [] as Visit[] });
 	if (work.from !== given) setWork({ from: given, added: [] });
-	const latest = useRef(given);
-	latest.current = given;
 	const record = (visit: Visit) => {
 		// A host that adds the visit itself in onLeave has already passed new data.
-		setWork((current) =>
-			current.from === latest.current ? { ...current, added: [visit, ...current.added] } : current,
-		);
+		setWork((current) => (current.from === given ? { ...current, added: [visit, ...current.added] } : current));
 	};
 	return { visits: [...work.added, ...given], record };
 }
@@ -150,34 +146,46 @@ function useRestarts(
 		setWork({ from: given, runs });
 	}
 	const set = (id: string, server: ServerKind, run: Restart) =>
-		setWork((current) => ({
-			...current,
-			runs: { ...current.runs, [id]: { ...current.runs[id], [server]: run } },
-		}));
+		setWork((current) => {
+			const runs = { ...current.runs[id], [server]: run };
+			const store = current.from.find((item) => item.id === id);
+			if (
+				run.status === "restarted" &&
+				store?.waitingOrders &&
+				countedServers(store).every(
+					(kind) =>
+						runs[kind]?.status === "restarted" ||
+						(runs[kind]?.status !== "restarting" && store.servers[kind].state === "running"),
+				)
+			) {
+				runs[server] = { ...run, orders: store.waitingOrders };
+			}
+			return { ...current, runs: { ...current.runs, [id]: runs } };
+		});
 	const stores = given.map((store) => {
 		const restarts = Object.entries(work.runs[store.id] ?? {}) as [ServerKind, Restart][];
-		return restarts.reduce<StoreRecord>((result, [kind, run]) => {
+		const updated = restarts.reduce<StoreRecord>((result, [kind, run]) => {
 			if (run.status === "failed") return result;
 			const { stoppedAt, ...server } = result.servers[kind];
 			const state = run.status === "restarted" ? ("running" as const) : ("restarting" as const);
 			return {
 				...result,
-				waitingOrders: run.status === "restarted" ? undefined : result.waitingOrders,
 				servers: {
 					...result.servers,
 					[kind]: { ...server, state, stoppedAt: run.status === "restarted" ? undefined : stoppedAt },
 				},
 			};
 		}, store);
+		return restarts.some(([, run]) => run.orders) ? { ...updated, waitingOrders: undefined } : updated;
 	});
 	const restart = async (id: string, server: ServerKind) => {
-		if (work.runs[id]?.[server]?.status === "restarting") return;
-		const orders = given.find((store) => store.id === id)?.waitingOrders;
+		const store = stores.find((item) => item.id === id);
+		if (!store || store.servers[server].state !== "stopped") return;
 		set(id, server, { status: "restarting" });
 		announce(server, false);
 		try {
 			await onRestartServer?.(id, server);
-			set(id, server, { status: "restarted", at: now, orders });
+			set(id, server, { status: "restarted", at: now });
 			announce(server, true);
 		} catch {
 			set(id, server, { status: "failed" });
@@ -239,7 +247,8 @@ function Admin({
 	const [leaving, setLeaving] = useState(false);
 	const [leaveFailed, setLeaveFailed] = useState(false);
 	const [notice, setNotice] = useState<{ storeId: string; tone: "info" | "danger"; text: string }>();
-	const busy = useRef({ opening: false, leaving: false });
+	const openingRef = useRef(false);
+	const pendingLeave = useRef<typeof record | undefined>(undefined);
 	const store = "id" in screen ? stores.find((item) => item.id === screen.id) : undefined;
 	const hostView = views.find((item) => item.id === view);
 	const open = (next: Screen, focus: Target = "title") => {
@@ -253,8 +262,8 @@ function Admin({
 		return found ? text(found.name, locale) : id;
 	};
 	const viewAsOwner = async (id: string) => {
-		if (busy.current.opening) return;
-		busy.current.opening = true;
+		if (openingRef.current) return;
+		openingRef.current = true;
 		setOpening(id);
 		setNotice(undefined);
 		try {
@@ -267,50 +276,50 @@ function Admin({
 		} catch {
 			setNotice({ storeId: id, tone: "danger", text: ui.copy.openFailed });
 		} finally {
-			busy.current.opening = false;
+			openingRef.current = false;
 			setOpening(undefined);
 		}
 	};
-	const finish = (visit: Session) => {
-		record({
+	const finish = (visit: Session, save: typeof record, expired: boolean) => {
+		pendingLeave.current = undefined;
+		setLeaving(false);
+		save({
 			id: `visit-${visit.startedAt}`,
 			admin: admin.name,
 			storeId: visit.storeId,
 			at: now,
 			mode: visit.mode === "edit" ? "changes" : "view",
 			reason: visit.reason,
-			seconds: Math.floor((Date.now() - visit.startedAt) / 1000),
+			seconds: Math.floor((Math.min(Date.now(), visit.endsAt) - visit.startedAt) / 1000),
 		});
 		setSession(undefined);
-		setMessage(fill(ui.copy.announce.left, { store: nameOf(visit.storeId) }));
+		open({ name: "store", id: visit.storeId });
+		const message = fill(expired ? ui.copy.expired : ui.copy.announce.left, { store: nameOf(visit.storeId) });
+		if (expired) setNotice({ storeId: visit.storeId, tone: "info", text: message });
+		setMessage(message);
 	};
 	const leave = async (visit: Session, expired: boolean) => {
-		if (busy.current.leaving) return;
-		busy.current.leaving = true;
-		setLeaving(true);
-		setLeaveFailed(false);
-		// The end of the hour is reported once, so a refusal after it must end the visit too.
-		let over = expired;
+		const pending = pendingLeave.current;
+		if (expired || Date.now() >= visit.endsAt) {
+			finish(visit, pending ?? record, true);
+		} else if (!pending) {
+			pendingLeave.current = record;
+			setLeaving(true);
+			setLeaveFailed(false);
+		}
+		if (pending) return;
 		try {
 			await onLeave?.(visit.storeId);
 		} catch {
-			// The hour is over, so the visit ends even when the host does not answer.
-			over = expired || Date.now() >= visit.endsAt;
-			if (!over) {
+			if (pendingLeave.current !== record) return;
+			if (Date.now() < visit.endsAt) {
+				pendingLeave.current = undefined;
+				setLeaving(false);
 				setLeaveFailed(true);
 				return;
 			}
-		} finally {
-			busy.current.leaving = false;
-			setLeaving(false);
 		}
-		finish(visit);
-		open({ name: "store", id: visit.storeId });
-		if (over) {
-			const message = fill(ui.copy.expired, { store: nameOf(visit.storeId) });
-			setNotice({ storeId: visit.storeId, tone: "info", text: message });
-			setMessage(message);
-		}
+		if (pendingLeave.current === record) finish(visit, record, Date.now() >= visit.endsAt);
 	};
 	const cards: Partial<Record<CardId, LoadStatus>> = status
 		? {

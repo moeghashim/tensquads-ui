@@ -1,6 +1,6 @@
 import type { Locale } from "@tensquads/ui/schemas";
 import { text } from "./format";
-import { type CostCategory, costCategories, type ServerKind, type StoreRecord, serverKinds } from "./types";
+import { type CostCategory, costCategories, type ErrorGroup, type ServerKind, type StoreRecord, serverKinds } from "./types";
 
 const round = (value: number) => Math.round(value * 100) / 100;
 const total = <T>(list: readonly T[], of: (item: T) => number) => list.reduce((sum, item) => sum + of(item), 0);
@@ -8,6 +8,7 @@ const total = <T>(list: readonly T[], of: (item: T) => number) => list.reduce((s
 export const costOf = (store: StoreRecord) => round(total(costCategories, (category) => store.cost[category]));
 export const planPays = (store: StoreRecord) => (store.state === "active" ? store.plan.price : 0);
 export const keepOf = (store: StoreRecord) => round(planPays(store) - costOf(store));
+export const hasDailySales = (store: StoreRecord) => store.sales.daily.some((value) => value > 0);
 export const salesInChart = (store: StoreRecord) => total(store.sales.daily, (value) => value);
 export const errorCount = (store: StoreRecord) => total(store.errors, (group) => group.count);
 export const averageOrder = (store: StoreRecord) => (store.sales.orders ? store.sales.month / store.sales.orders : 0);
@@ -22,7 +23,13 @@ export function averageUptime(store: StoreRecord) {
 	return values.length ? total(values, (value) => value) / values.length : null;
 }
 
-export type HealthKey = "stopped" | "over" | "ends" | "healthy" | "trial" | "paused";
+export const problemServer = (store: StoreRecord) => {
+	const kinds = countedServers(store);
+	return kinds.find((kind) => store.servers[kind].state === "stopped") ??
+		kinds.find((kind) => store.servers[kind].state !== "running");
+};
+
+export type HealthKey = "restarting" | "stopped" | "over" | "ends" | "healthy" | "trial" | "paused";
 export type Health = { key: HealthKey; rank: number; tone: "danger" | "warning" | "caution" | "success" | "default" };
 
 /** A trial that ends this many days from now or sooner needs the admin. */
@@ -30,7 +37,9 @@ export const TRIAL_WARNING_DAYS = 3;
 
 /** One word for each store. The worst comes first. */
 export function healthOf(store: StoreRecord): Health {
-	if (countedServers(store).some((kind) => store.servers[kind].state !== "running")) {
+	const down = problemServer(store);
+	if (down) {
+		if (store.servers[down].state === "restarting") return { key: "restarting", rank: 0, tone: "danger" };
 		return { key: "stopped", rank: 0, tone: "danger" };
 	}
 	if (store.state === "active" && costOf(store) > planPays(store)) return { key: "over", rank: 1, tone: "warning" };
@@ -58,6 +67,7 @@ export function totalsOf(stores: readonly StoreRecord[]) {
 			costCategories.map((category) => [category, round(total(stores, (store) => store.cost[category]))]),
 		) as Record<CostCategory, number>,
 		serversTotal,
+		serversRestarting: total(stores, (store) => countedServers(store).filter((kind) => store.servers[kind].state === "restarting").length),
 		serversRunning: total(stores, runningServers),
 		errors: total(stores, errorCount),
 		storesWithErrors: stores.filter((store) => errorCount(store) > 0).length,
@@ -114,11 +124,11 @@ export function nextSort(current: Sort, key: SortKey): Sort {
 
 const serverOrder = { stopped: 0, restarting: 1, running: 2, off: 3 } as const;
 
+export const mostCommon = (store: StoreRecord) =>
+	store.errors.reduce<ErrorGroup | null>((top, group) => !top || group.count > top.count ? group : top, null);
+
 export const lastSeen = (store: StoreRecord) =>
-	store.errors
-		.map((group) => group.lastSeen)
-		.sort()
-		.at(-1) ?? null;
+	store.errors.length ? Math.max(...store.errors.map((group) => Date.parse(group.lastSeen))) : null;
 
 function sortValue(store: StoreRecord, key: SortKey, locale: Locale): number | string | null {
 	switch (key) {
@@ -153,7 +163,7 @@ function sortValue(store: StoreRecord, key: SortKey, locale: Locale): number | s
 		case "uptime":
 			return averageUptime(store) ?? 101;
 		case "common": {
-			const top = store.errors[0];
+			const top = mostCommon(store);
 			return top ? text(top.what, locale) : null;
 		}
 		case "last":
