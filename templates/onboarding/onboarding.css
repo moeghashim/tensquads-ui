@@ -1465,6 +1465,8 @@
 
 :root[data-ob-transition]::view-transition-old(ob-work) {
 	--ob-leave: calc(-1 * var(--ts-space-4));
+	/* Over the live view, so an empty surface of the new one never hides the old one. */
+	z-index: 1;
 	animation: ob-leave-work var(--ts-duration-exit) var(--ts-ease-enter) both;
 }
 
