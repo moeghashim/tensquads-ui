@@ -261,6 +261,7 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	lines.push(
 		"",
 		'Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".',
+		"One screen needs no template page and no Get started.",
 		"Component pages: npx tensquads-ui docs <Component>",
 	);
 	return lines;

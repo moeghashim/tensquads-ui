@@ -133,8 +133,8 @@ describe("getting started example exports", () => {
 			expect(twin).toContain(copy.pnpmNote);
 			expect(sectionBlocks(twin, copy.nextjsTitle)[0]).toEqual(readmeStyles);
 			expect(twin).toContain(copy.proof);
-			expect(twin).toContain(copy.agentTask);
-			expect(copy.agentTask).toContain("https://tensquads-ui-preview.moe-678.workers.dev/start.md");
+			const instructions = twin.split(`**${copy.agentSetup}**`)[1]?.split(/^## /m)[0];
+			expect(instructions).toContain("https://tensquads-ui-preview.moe-678.workers.dev/start.md");
 			expect(twin).toContain(`## ${copy.openuiClientTitle}`);
 			expect(twin).toContain(`## ${copy.agentTitle}`);
 			expect(twin).toContain(copy.agentLead(uiSdkVersion));
