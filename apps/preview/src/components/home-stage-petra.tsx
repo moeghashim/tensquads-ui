@@ -56,8 +56,10 @@ function Thread({ locale, state, actions }: PetraProps) {
 						onDecide={actions.decidePrice}
 					/>
 				</div>
-				{(state.answer === "priceApproved" || state.answer === "priceDeclined") && (
-					<ChatAssistantMessage>{copy.answers[state.answer]}</ChatAssistantMessage>
+				{state.price && (
+					<ChatAssistantMessage>
+						{copy.answers[state.price === "approve" ? "priceApproved" : "priceDeclined"]}
+					</ChatAssistantMessage>
 				)}
 				{state.sent.map((message, index) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: The list only grows at its end.

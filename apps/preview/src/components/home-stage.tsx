@@ -55,6 +55,8 @@ export function HomeStage({
 	const cross = (patch: Partial<StageState>) => {
 		const before = latest.current;
 		latest.current = { ...before, ...patch };
+		// Petra's answer belongs to the screen where it was given.
+		if (latest.current.view !== before.view) latest.current.answer = undefined;
 		const { view, locale: nextLocale, theme } = latest.current;
 		if (view === before.view && nextLocale === before.locale && theme === before.theme) {
 			setState(latest.current);

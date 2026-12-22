@@ -573,7 +573,7 @@
 	/* A phone: fewer parts, never a cut one. */
 	@media (max-width: 48rem) {
 		.hx {
-			--hx-screen: 41rem;
+			--hx-screen: 42rem;
 			gap: var(--ts-space-3);
 		}
 		.hx-hero {
@@ -594,9 +594,21 @@
 			gap: var(--ts-space-2);
 		}
 		.hx .hx-hero__ctas a {
-			min-block-size: var(--ts-control-lg);
+			min-block-size: var(--ts-control-2xl);
 			padding-inline: var(--ts-space-3);
 			font-size: var(--ts-text-sm-font-size);
+		}
+		.hx .home-install .cmd-bar__copy {
+			inline-size: var(--ts-control-2xl);
+			block-size: var(--ts-control-2xl);
+		}
+		.hx-foot__meta {
+			display: inline-flex;
+			align-items: center;
+			min-block-size: var(--ts-control-2xl);
+		}
+		.hx-screen .ts-chat__textarea {
+			min-block-size: var(--ts-control-2xl);
 		}
 		.hx-controls {
 			justify-content: center;
@@ -610,8 +622,8 @@
 		}
 		.hx .hx-controls .ts-segmented-control__item,
 		.hx .hx-controls__tour {
-			min-block-size: var(--ts-control-lg);
-			min-inline-size: var(--ts-control-lg);
+			min-block-size: var(--ts-control-2xl);
+			min-inline-size: var(--ts-control-2xl);
 			justify-content: center;
 		}
 		.hx-long {
@@ -647,8 +659,8 @@
 		}
 		.hx-screen .ts-button:not(.ts-chat__composer *),
 		.hx-screen .ts-chat__composer button {
-			min-block-size: var(--ts-control-lg);
-			min-inline-size: var(--ts-control-lg);
+			min-block-size: var(--ts-control-2xl);
+			min-inline-size: var(--ts-control-2xl);
 		}
 		.hx-screen[data-view="chat"] .hx-petra {
 			grid-column: 1;
