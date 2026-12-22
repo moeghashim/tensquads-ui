@@ -187,14 +187,6 @@
 		overflow: hidden;
 	}
 
-	/*
-	 * Once a preview is measured, it is not laid out or painted again while it is out of view.
-	 * It must not apply before that: a specimen that is never laid out is never measured.
-	 */
-	[data-play-card] .component-card__stage:has(> [data-scaled="true"]) {
-		content-visibility: auto;
-	}
-
 	.idx-card.component-card:focus-visible {
 		outline: 2px solid var(--ts-ring);
 		outline-offset: 2px;
