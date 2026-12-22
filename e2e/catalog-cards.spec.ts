@@ -66,6 +66,34 @@ test.describe("component cards", () => {
 		await expect(card(page, "Switch")).toHaveAccessibleName("Switch OpenUI Turn a setting on or off.");
 	});
 
+	test("keyboard focus changes selections and animates the current stage owner", async ({ page }) => {
+		await page.keyboard.press("Tab");
+		const tab = stage(page, "Tabs").locator('[role="tab"][aria-selected="true"]');
+		const currentPage = stage(page, "Pagination").locator('[aria-current="page"]');
+		const themes = stage(page, "ThemeToggle").locator("button");
+		const market = stage(page, "StageTrack").locator('[aria-current="step"]').filter({ hasText: "Market" });
+		const owner = market.locator("[data-animated]");
+
+		await expect(tab).toHaveText("Overview");
+		await card(page, "Tabs").focus();
+		await expect(tab).toHaveText("Fulfillment");
+		await expect(currentPage).toHaveText("3");
+		await card(page, "Pagination").focus();
+		await expect(currentPage).toHaveText("4");
+		await expect(tab).toHaveText("Overview");
+		await card(page, "ThemeToggle").focus();
+		await expect(themes.first()).toHaveAttribute("aria-label", "Switch to light theme");
+		await expect(themes.last()).toHaveAttribute("aria-label", "Switch to dark theme");
+		await expect(currentPage).toHaveText("3");
+		await expect(owner).toHaveAttribute("data-state", "planning");
+		await card(page, "StageTrack").focus();
+		await expect(owner).toHaveAttribute("data-state", "running");
+		await expect(themes.first()).toHaveAttribute("aria-label", "Switch to dark theme");
+		await expect(themes.last()).toHaveAttribute("aria-label", "Switch to light theme");
+		await card(page, "StageTrack").blur();
+		await expect(owner).toHaveAttribute("data-state", "planning");
+	});
+
 	test("touch and reduced motion do not play", async ({ page }) => {
 		await card(page, "Switch").dispatchEvent("pointerenter", { pointerType: "touch" });
 		await expect(stage(page, "Switch")).not.toHaveAttribute("data-play");

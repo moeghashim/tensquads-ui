@@ -155,13 +155,15 @@ const cardSamples: Partial<Record<ComponentName, (stream: string) => string>> = 
 /** What a streamed preview does when its card is active: the same stream with a new value. */
 const playedStreams: Partial<Record<ComponentName, (stream: string) => string>> = {
 	Checkbox: (stream) => stream.replace(", true, false", ", false, false"),
+	Pagination: (stream) => stream.replace(", 12, 3, ", ", 12, 4, "),
 	Radio: (stream) => stream.replace(/(\["[^"]*", )("[^"]*")(.*\], )"[^"]*"/, "$1$2$3$2"),
 	Rating: (stream) => stream.replace(", 4, 5, ", ", 5, 5, "),
 	RollingNumber: (stream) => stream.replace("14820.5", "15096.75"),
 	SegmentedControl: (stream) => stream.replace(/(\[("[^"]*").*\], )"[^"]*"\)/, "$1$2)"),
 	Slider: (stream) => stream.replace(", 500, ", ", 800, "),
-	StageTrack: (stream) => stream.replace('], "market",', '], "website",'),
+	StageTrack: (stream) => stream.replace(/\)\s*$/, ', "running")'),
 	Switch: (stream) => stream.replace(", true, false", ", false, false"),
+	Tabs: (stream) => stream.replace('], "overview")', '], "fulfillment")'),
 };
 
 export function CatalogPreview({
@@ -809,8 +811,8 @@ function Specimen({
 		case "ThemeToggle":
 			return (
 				<div className="catalog-sample-row">
-					<ThemeToggle value="light" locale={locale} />
-					<ThemeToggle value="dark" locale={locale} />
+					<ThemeToggle value={playing ? "dark" : "light"} locale={locale} />
+					<ThemeToggle value={playing ? "light" : "dark"} locale={locale} />
 				</div>
 			);
 		case "Toolbar":
@@ -1043,7 +1045,8 @@ function Specimen({
 			const played = playing ? playedStreams[name] : undefined;
 			let stream = sample && fixture ? sample(fixture) : fixture;
 			if (played) stream = played(stream ?? "");
-			return <TensquadsRenderer stream={stream} locale={locale} />;
+			const key = name === "Tabs" || name === "Pagination" ? stream : undefined;
+			return <TensquadsRenderer key={key} stream={stream} locale={locale} />;
 		}
 	}
 }
