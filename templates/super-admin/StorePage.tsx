@@ -96,16 +96,6 @@ export function StorePage({
 				.join(" ")
 				.trim();
 			if (busy(down) || store.servers[down].state === "stopped") action = down;
-		} else if (restarted) {
-			const run = restarts[restarted];
-			tone = "success";
-			title = [
-				fill(copy.banner.upTitle, { server: copy.serverNames[restarted] }),
-				run?.orders ? f.plural(copy.pickedUp, run.orders) : "",
-			]
-				.join(" ")
-				.trim();
-			description = fill(copy.banner.upText, { time: f.clock(run?.at ?? now) });
 		} else if (health.key === "over") {
 			tone = "warning";
 			title = copy.banner.overTitle;
@@ -118,6 +108,16 @@ export function StorePage({
 			tone = "warning";
 			title = fill(copy.banner.trialTitle, { when: f.plural(copy.inDays, store.trialEndsInDays ?? 0) });
 			description = store.trialNote ? text(store.trialNote, locale) : "";
+		} else if (restarted) {
+			const run = restarts[restarted];
+			tone = "success";
+			title = [
+				fill(copy.banner.upTitle, { server: copy.serverNames[restarted] }),
+				run?.orders ? f.plural(copy.pickedUp, run.orders) : "",
+			]
+				.join(" ")
+				.trim();
+			description = fill(copy.banner.upText, { time: f.clock(run?.at ?? now) });
 		} else return null;
 		return (
 			// biome-ignore lint/a11y/useSemanticElements: a group that can take focus, not a form fieldset.

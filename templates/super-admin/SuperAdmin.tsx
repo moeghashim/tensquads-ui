@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@tensquads/ui/icons";
-import { Button, Sidebar, SidebarBrand, SidebarItem, SidebarUser } from "@tensquads/ui/react";
+import { AlertBanner, Button, Sidebar, SidebarBrand, SidebarItem, SidebarUser } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AccessLog } from "./AccessLog";
@@ -13,7 +13,15 @@ import { OwnerWorkspace } from "./OwnerWorkspace";
 import { makeUi, type Ui } from "./parts";
 import { type Restart, type Restarts, StorePage } from "./StorePage";
 import { firstChoice, type ListChoice, StoresScreen } from "./StoresScreen";
-import type { AdminUser, CardId, LoadStatus, ServerKind, StoreRecord, Visit } from "./types";
+import {
+	type AdminUser,
+	type CardId,
+	type LoadStatus,
+	type ServerKind,
+	type StoreRecord,
+	serverKinds,
+	type Visit,
+} from "./types";
 
 export type SuperAdminProps = {
 	/** Your stores. With them, also pass `now` and `currency`: the defaults are for the sample. */
@@ -123,19 +131,29 @@ function useRestarts(
 ) {
 	const [work, setWork] = useState({ from: given, runs: {} as Record<string, Restarts> });
 	if (work.from !== given) {
-		// A restart that still runs stays. A finished one is in the new data.
-		const runs = Object.fromEntries(
-			Object.entries(work.runs).map(([id, restarts]) => [
-				id,
-				Object.fromEntries(Object.entries(restarts).filter(([, run]) => run.status === "restarting")),
-			]),
-		);
+		const runs: Record<string, Restarts> = {};
+		for (const [id, restarts] of Object.entries(work.runs)) {
+			const store = given.find((item) => item.id === id);
+			for (const kind of serverKinds) {
+				const run = restarts[kind];
+				if (
+					run?.status === "restarting" ||
+					(run?.status === "failed" && store?.servers[kind].state === "stopped")
+				) {
+					runs[id] = { ...runs[id], [kind]: run };
+				}
+			}
+		}
 		setWork({ from: given, runs });
 	}
 	const set = (id: string, server: ServerKind, run: Restart) =>
 		setWork((current) => {
-			const runs = { ...current.runs[id], [server]: run };
 			const store = current.from.find((item) => item.id === id);
+			const { [server]: _previous, ...others } = current.runs[id] ?? {};
+			const runs: Restarts =
+				run.status === "failed" && store?.servers[server].state !== "stopped"
+					? others
+					: { ...others, [server]: run };
 			if (
 				run.status === "restarted" &&
 				store?.waitingOrders &&
@@ -236,7 +254,9 @@ function Admin({
 	const [opening, setOpening] = useState<string>();
 	const [leaving, setLeaving] = useState(false);
 	const [leaveFailed, setLeaveFailed] = useState(false);
-	const [notice, setNotice] = useState<{ storeId: string; tone: "info" | "danger"; text: string }>();
+	const [notice, setNotice] = useState<
+		{ tone: "info"; text: string } | { tone: "danger"; store: StoreRecord["name"] }
+	>();
 	const openingRef = useRef(false);
 	const pendingLeave = useRef<number | undefined>(undefined);
 	const store = "id" in screen ? stores.find((item) => item.id === screen.id) : undefined;
@@ -261,7 +281,7 @@ function Admin({
 			open({ name: "store", id }, "bar");
 			setMessage(fill(ui.copy.announce.viewing, { store: text(target.name, locale) }));
 		} catch {
-			setNotice({ storeId: id, tone: "danger", text: ui.copy.openFailed });
+			setNotice({ tone: "danger", store: target.name });
 		} finally {
 			openingRef.current = false;
 			setOpening(undefined);
@@ -290,7 +310,7 @@ function Admin({
 		const message = fill(expired ? ui.copy.expired : ui.copy.announce.left, {
 			store: text(visit.store.name, locale),
 		});
-		if (expired || !store) setNotice({ storeId, tone: "info", text: message });
+		if (expired || !store) setNotice({ tone: "info", text: message });
 		setMessage(message);
 	};
 	const finishCurrent = useRef(finish);
@@ -379,6 +399,10 @@ function Admin({
 		);
 	}
 
+	const banner =
+		notice?.tone === "danger"
+			? { tone: "danger" as const, text: fill(ui.copy.openFailed, { store: text(notice.store, locale) }) }
+			: notice;
 	const Rail = embedded ? "div" : "aside";
 	const Main = embedded ? "div" : "main";
 	return (
@@ -391,13 +415,19 @@ function Admin({
 					needCount={needingStores(stores).length}
 					current={hostView?.id ?? (screen.name === "log" ? "log" : "stores")}
 					views={views}
-					onView={(id) => onViewChange?.(id)}
+					onView={(id) => {
+						setNotice(undefined);
+						onViewChange?.(id);
+					}}
 					onStores={() => open({ name: "stores" })}
 					onLog={() => open({ name: "log" })}
 					changeLocale={changeLocale}
 				/>
 			</Rail>
 			<Main id={embedded ? undefined : "main"} className="super-admin__main">
+				{(hostView || screen.name === "log") && banner && (
+					<AlertBanner tone={banner.tone} locale={locale} title={banner.text} />
+				)}
 				{hostView ? (
 					hostView.content
 				) : screen.name === "log" ? (
@@ -411,7 +441,7 @@ function Admin({
 						visits={visits.filter((visit) => visit.storeId === store.id)}
 						restarts={restartsOf(store.id)}
 						cards={cards}
-						notice={notice?.storeId === store.id ? notice : undefined}
+						notice={banner}
 						opening={opening === store.id}
 						onBack={() => open({ name: "stores" })}
 						onViewAsOwner={() => viewAsOwner(store.id)}
@@ -429,7 +459,7 @@ function Admin({
 						onOpenStore={(id, focus) => open({ name: "store", id }, focus)}
 						onViewAsOwner={viewAsOwner}
 						opening={opening}
-						notice={notice}
+						notice={banner}
 						announce={setMessage}
 					/>
 				)}

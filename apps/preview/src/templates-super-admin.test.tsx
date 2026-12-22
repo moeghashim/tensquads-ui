@@ -86,6 +86,35 @@ test("a refused restart says so and changes nothing", async () => {
 	expect(screen.getByRole("button", { name: /^Stores\s*3$/ })).toBeTruthy();
 });
 
+test("a refused restart stays visible across refreshes until the server recovers", async () => {
+	const store = byId("harbor-grill");
+	const { rerender } = render(<SuperAdmin stores={[store]} onRestartServer={() => Promise.reject(new Error("no"))} />);
+	fireEvent.click(screen.getByRole("button", { name: "Fix: Harbor Grill" }));
+	fireEvent.click(screen.getByRole("button", { name: "Restart squad server" }));
+	await act(async () => {});
+	rerender(<SuperAdmin stores={[structuredClone(store)]} />);
+	const failure = "The restart did not work. Nothing changed. Try again.";
+	expect(screen.getAllByText(failure)).toHaveLength(2);
+	rerender(
+		<SuperAdmin stores={[{ ...store, servers: { ...store.servers, squad: { state: "running", uptime: 99 } } }]} />,
+	);
+	expect(screen.queryByText(failure)).toBeNull();
+});
+
+test.each([
+	["saffron-house", "Saffron House", "This store costs more than its plan pays"],
+	["casa-verde", "Casa Verde", "The trial ends in 2 days"],
+])("a restart at %s reveals the remaining problem", async (id, name, warning) => {
+	const store = byId(id);
+	render(
+		<SuperAdmin stores={[{ ...store, servers: { ...store.servers, squad: { state: "stopped", uptime: 95 } } }]} />,
+	);
+	fireEvent.click(screen.getByRole("button", { name: `Fix: ${name}` }));
+	fireEvent.click(screen.getByRole("button", { name: "Restart squad server" }));
+	expect(await screen.findByRole("group", { name: warning })).toBeTruthy();
+	expect(screen.getByText("The squad server is running.")).toBeTruthy();
+});
+
 test("a restart that runs shows its busy state, and new data from the host replaces it", async () => {
 	let done = () => {};
 	const restart = vi.fn(
@@ -111,9 +140,28 @@ test("a restart that runs shows its busy state, and new data from the host repla
 test("a refused owner view does not open", async () => {
 	render(<SuperAdmin onOpenAsOwner={() => Promise.reject(new Error("no"))} />);
 	fireEvent.click(screen.getByRole("button", { name: "View as owner: Harbor Grill" }));
-	expect(await screen.findByText("The owner view did not open. Nothing changed. Try again.")).toBeTruthy();
+	expect(
+		await screen.findByText("The owner view of Harbor Grill did not open. Nothing changed. Try again."),
+	).toBeTruthy();
 	expect(screen.queryByRole("region", { name: "Viewing as owner" })).toBeNull();
 });
+
+test.each(["See cost: Saffron House", "Access log", "Squad images"])(
+	"a late refusal names the requested store after navigating to %s",
+	async (destination) => {
+		let refuse = () => {};
+		const request = new Promise<void>((_, reject) => {
+			refuse = () => reject(new Error("no"));
+		});
+		const views = [{ id: "images", label: "Squad images", content: <p>Image registry</p> }];
+		const { rerender } = render(<SuperAdmin views={views} onOpenAsOwner={() => request} />);
+		fireEvent.click(screen.getByRole("button", { name: "View as owner: Harbor Grill" }));
+		fireEvent.click(screen.getByRole("button", { name: destination }));
+		if (destination === "Squad images") rerender(<SuperAdmin views={views} view="images" />);
+		await act(async () => refuse());
+		expect(screen.getByText("The owner view of Harbor Grill did not open. Nothing changed. Try again.")).toBeTruthy();
+	},
+);
 
 test("refused changes and a refused leave keep the view as it was", async () => {
 	render(

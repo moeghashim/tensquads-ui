@@ -127,7 +127,7 @@ export const superAdminCopy = {
 		viewAs: "View as owner",
 		viewAsStore: "View as owner: {store}",
 		opening: "Opening",
-		openFailed: "The owner view did not open. Nothing changed. Try again.",
+		openFailed: "The owner view of {store} did not open. Nothing changed. Try again.",
 		back: "Stores",
 		storeSubtitle: {
 			active: "{kind} in {city}. Owned by {owner}. {plan} plan, {price} a month.",
@@ -438,7 +438,7 @@ export const superAdminCopy = {
 		viewAs: "استعرض كمالك",
 		viewAsStore: "استعرض كمالك: {store}",
 		opening: "يجري الفتح",
-		openFailed: "لم يُفتح الاستعراض كمالك، ولم يتغير شيء. أعد المحاولة.",
+		openFailed: "لم يُفتح استعراض {store} كمالك، ولم يتغير شيء. أعد المحاولة.",
 		back: "المتاجر",
 		storeSubtitle: {
 			active: "{kind} في {city}. المالك: {owner}. باقة {plan}، {price} شهريًا.",
