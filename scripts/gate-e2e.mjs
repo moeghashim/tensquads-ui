@@ -190,7 +190,6 @@ export function planFullGate({
 	durations = {},
 	workers = defaultWorkers(),
 	specExists = () => true,
-	budgetSeconds = BUDGET_SECONDS,
 }) {
 	const kept = [];
 	const unmapped = [];
@@ -227,22 +226,23 @@ export function planFullGate({
 	const droppedRoutes = [];
 	const droppedSpecs = [];
 	for (const route of routeOrder) {
-		if (predict() <= budgetSeconds) break;
+		if (predict() <= BUDGET_SECONDS) break;
 		smokeRoutes.delete(route);
 		droppedRoutes.push(route);
 	}
 	for (const spec of specOrder) {
-		if (predict() <= budgetSeconds) break;
+		if (predict() <= BUDGET_SECONDS) break;
 		specs.delete(spec);
 		droppedSpecs.push(spec);
 	}
 
+	const filters = runnableChangedSpecs.length ? null : selected;
 	return {
 		mode: "selected",
 		specs: [...specs].sort(compareStrings),
 		smokeRoutes: [...smokeRoutes].sort(compareStrings),
-		crawlRoutes: selected?.crawlRoutes ?? [],
-		openuiComponents: selected?.openuiComponents ?? [],
+		crawlRoutes: filters?.crawlRoutes ?? [],
+		openuiComponents: filters?.openuiComponents ?? [],
 		predictedSeconds: predict(),
 		leftForCI: {
 			unmappedFiles: unmapped,
@@ -326,14 +326,29 @@ function changedFilesSince(baseSha, cwd, git) {
 		.filter(Boolean);
 }
 
+function gateDurations(cwd, log) {
+	let durations;
+	try {
+		durations = loadDurations(resolve(cwd, "e2e/durations.json")).durations;
+	} catch {
+		durations = {};
+	}
+	const weights = Object.values(durations);
+	if (!Array.isArray(durations) && weights.length > 0 && weights.every((weight) => Number.isFinite(weight) && weight >= 0)) {
+		return durations;
+	}
+	log("[e2e:gate] e2e/durations.json missing or invalid, using default weights");
+	return {};
+}
+
 export async function runGateE2E({
 	dryRun = false,
 	cwd = DEFAULT_ROOT,
 	baseEnv = process.env,
 	git = defaultGit,
 	runSelector = defaultRunSelector,
-	select = (changedFiles) => selectE2E({ rootDir: cwd, changedFiles, eventName: "pull_request" }),
-	durations = loadDurations(resolve(cwd, "e2e/durations.json")).durations,
+	select,
+	durations,
 	workers = defaultWorkers(),
 	specExists = (spec) => existsSync(resolve(cwd, spec)),
 	runCommand = defaultRunCommand,
@@ -358,7 +373,16 @@ export async function runGateE2E({
 	const isFull = !plan || plan.mode === "full" || (plan.mode === "selected" && plan.specs.length === 0);
 	let reduced = null;
 	if (isFull) {
-		const options = { select, durations, workers, specExists };
+		const weights = durations ?? gateDurations(cwd, log);
+		const options = {
+			select:
+				select ??
+				((changedFiles) =>
+					selectE2E({ rootDir: cwd, changedFiles, eventName: "pull_request", durations: { durations: weights } })),
+			durations: weights,
+			workers,
+			specExists,
+		};
 		if (plan) {
 			try {
 				reduced = planFullGate({ ...options, changedFiles: changedFilesSince(base.mergeBase, cwd, git) });

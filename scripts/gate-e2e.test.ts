@@ -1,4 +1,5 @@
-import { readdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { smokeRoutes } from "../e2e/helpers/locale-theme-smoke";
 import {
@@ -347,6 +348,17 @@ describe("planFullGate", () => {
 		expect(result.leftForCI).toEqual({ unmappedFiles: [copy], smokeRoutes: [], specs: [] });
 	});
 
+	it("keeps mapped filters only when they cannot restrict a changed spec", () => {
+		const filters = { crawlRoutes: ["/components/Timeline"], openuiComponents: ["Timeline"] };
+		const select = fakeSelect({ [timeline]: plan("selected", { ...filters, specs }) });
+		const home = "e2e/home-stage.spec.ts";
+		const result = planFullGate({ changedFiles: ["package.json", timeline, home], select });
+		expect(result.specs).toContain(home);
+		expect(result).toMatchObject({ crawlRoutes: [], openuiComponents: [] });
+		expect(Number.isFinite(result.predictedSeconds)).toBe(true);
+		expect(planFullGate({ changedFiles: ["package.json", timeline], select })).toMatchObject(filters);
+	});
+
 	it("runs the changed specs and component smoke tests when the plan of the mapped files is full", () => {
 		const select = fakeSelect(
 			{
@@ -634,6 +646,31 @@ describe("runGateE2E", () => {
 	});
 
 	const noBaseGit = createFakeGit({ currentBranch: "feat/no-base", refs: [], mergeBases: {}, distances: {} });
+
+	it("runs the fixed set without a base when durations are malformed", async () => {
+		const cwd = mkdtempSync(join(process.cwd(), ".gate-e2e-"));
+		try {
+			mkdirSync(join(cwd, "e2e"));
+			writeFileSync(join(cwd, "e2e/durations.json"), "{");
+			const logs: string[] = [];
+			const runCommand = vi.fn().mockReturnValue(0);
+			const exitCode = await runGateE2E({
+				cwd,
+				git: noBaseGit,
+				runCommand,
+				workers: 5,
+				baseEnv: { PREVIEW_PORT: "5180" },
+				log: (line) => logs.push(line),
+			});
+			expect(exitCode).toBe(0);
+			expect(runCommand.mock.calls[0]?.[1]).toEqual(fixedArgs);
+			expect(runCommand.mock.calls[0]?.[2].env.SMOKE_ROUTES).toBe(fixedEnv);
+			expect(logs.filter((line) => line.includes("durations.json"))).toHaveLength(1);
+			expect(logs.join("\n")).toContain("predicted browser test time: 4s");
+		} finally {
+			rmSync(cwd, { recursive: true, force: true });
+		}
+	});
 
 	it("keeps a PREVIEW_PORT that is set", async () => {
 		const runCommand = vi.fn().mockReturnValue(0);
