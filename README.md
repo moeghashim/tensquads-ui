@@ -157,6 +157,8 @@ On narrow screens, open Menu in the header for site navigation and the current d
 
 Browse `/templates` for copyable page examples. All templates shows a featured Team board and a grid of layout miniatures that fills the available main column. The index has no right rail; its sidebar groups filter the cards. Selecting Workspace, Data or Conversation sets the `group` URL parameter; All templates clears it. See the [template index](llms.txt#templates) for the available layouts.
 
+On `/components` and `/templates`, hover over a card or press Tab to focus it. Its preview plays once and returns to rest. Touch input skips playback, and previews stay still when you prefer reduced motion. Each card is a single link. Click, tap or press Enter to open the full example.
+
 When a component has a registered guided example or a template has a registered stage, its index sidebar lists it under Jump to a task. Follow a link to open that example or stage. Back returns to its group and item.
 
 Each `/templates/<name>` page has grouped template navigation and Preview and Code tabs. Onboarding and Team board list their components under Parts. Other templates use Components used. At 1280 px and above, a right rail holds On this page and Ask your agent. Use Copy prompt in Ask your agent to add the whole template to an existing app. Below 1280 px, Copy prompt moves to the page header and On this page becomes a disclosure under the title. Text blocks stay narrow while the stage, code and tables span the main column.
