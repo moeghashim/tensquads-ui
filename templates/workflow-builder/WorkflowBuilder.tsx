@@ -437,7 +437,7 @@ export function WorkflowBuilder({
 		if (instructions !== undefined) fieldGroup.current ??= {};
 		edit(
 			(doc) => ({
-				settings: { ...doc.settings, [id]: { instructions: "", ...doc.settings[id], ...patch } },
+				settings: { ...doc.settings, [id]: { ...(doc.settings[id] ?? { instructions: "" }), ...patch } },
 				graph: squadmate
 					? {
 							...doc.graph,
