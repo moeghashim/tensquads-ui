@@ -222,7 +222,7 @@ createRoot(document.body).render(
 	const byName = new Map(screen.map((chunk) => [chunk.fileName, chunk]));
 	const loaded = new Set(screen.filter((chunk) => chunk.isEntry).map((chunk) => chunk.fileName));
 	for (const name of loaded) for (const next of byName.get(name).imports) if (byName.has(next)) loaded.add(next);
-	const entryCode = [...loaded].map((name) => byName.get(name).code).join("\n");
+	const entryChunks = screen.filter((chunk) => loaded.has(chunk.fileName));
 
 	const openui = await bundle(
 		"openui",
@@ -233,16 +233,15 @@ export const count = () => Object.keys(createTensquadsLibrary("en").components).
 `,
 		[/^react($|[-/])/],
 	);
-	const openuiCode = openui.map((chunk) => chunk.code).join("\n");
-
-	const markers = { OpenUI: "__openui_errors", "three.js": "THREE.WebGLRenderer" };
-	for (const [name, marker] of Object.entries(markers)) {
-		if (entryCode.includes(marker)) throw new Error(`The entry script of a simple screen contains ${name}.`);
+	for (const [name, dependency, control] of [
+		["OpenUI", /\/node_modules\/@openuidev\//, openui],
+		["three.js", /\/node_modules\/three\//, screen],
+	]) {
+		const contributes = (chunk) =>
+			chunk.moduleIds.some((id) => dependency.test(id) && chunk.modules[id].renderedLength > 0);
+		if (entryChunks.some(contributes)) throw new Error(`The entry script of a simple screen contains ${name}.`);
+		if (!control.some(contributes)) throw new Error(`The control bundle contains no rendered ${name} modules.`);
 	}
-	// Positive controls: the markers must be able to fail. three.js loads later, for a 3D squadmate.
-	if (!openuiCode.includes(markers.OpenUI)) throw new Error("The OpenUI marker is stale.");
-	if (!screen.some((chunk) => chunk.code.includes(markers["three.js"])))
-		throw new Error("The three.js marker is stale.");
 
 	const installed = join(fixtureDir, "node_modules/@tensquads/ui/packages/ui/dist/react");
 	const expected = (await listFiles(installed)).filter((file) => file.endsWith(".openui.js")).length;
