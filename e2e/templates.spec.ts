@@ -764,7 +764,7 @@ test("team board supports keyboard @mentions, run actions with toast, and RunWat
 	await expect(page.locator(".template-board__presence [data-slot='avatar'] [data-presence]")).toHaveCount(4);
 
 	// Attribution pill in thread
-	await expect(page.locator("[data-slot='message-attribution']").first()).toHaveText("via Moe");
+	await expect(page.locator("[data-slot='message-attribution']").first()).toHaveText("via Sam");
 
 	// Keyboard @mention composer
 	const composer = page.getByRole("textbox", { name: "Message the team or @mention a squadmate" });

@@ -646,8 +646,8 @@ export function createInitialProducts(): Product[] {
 
 const copy = {
 	en: {
-		brand: "Moe's store",
-		brandMark: "M",
+		brand: "Northstar Goods",
+		brandMark: "N",
 		workspace: "Store workspace",
 		ownerRole: "Owner",
 		roles: {
@@ -717,8 +717,8 @@ const copy = {
 		newProductDesc: "وصف عربي مقترح للمنتج الجديد جاهز للمراجعة والنشر.",
 	},
 	ar: {
-		brand: "متجر مهند",
-		brandMark: "م",
+		brand: "متجر النجم",
+		brandMark: "ن",
 		workspace: "مساحة المتجر",
 		ownerRole: "المالك",
 		roles: {

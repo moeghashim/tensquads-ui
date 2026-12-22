@@ -481,8 +481,8 @@ export function ListDetail({
 				...shell,
 				workspace: t.workspace,
 				brandMark: "N",
-				owner: "Moe Ghashim",
-				initials: "MG",
+				owner: "Sam",
+				initials: "S",
 				ownerRole: t.ownerRole,
 			}}
 			squad={[
