@@ -1,8 +1,9 @@
 import { execFileSync, spawn } from "node:child_process";
-import { cp, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { addEveryTemplate } from "./add-templates.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const fixtureSrc = join(root, "fixtures/consumer-next");
@@ -118,6 +119,21 @@ try {
 		throw new Error(`Expected 52 copied portrait files, found ${portraits.length}.`);
 	}
 
+	// Every template, added and wired with what the command prints. `next build` type checks and prerenders each page.
+	let addedPages = 0;
+	for (const { name, styles, pages } of addEveryTemplate(workdir)) {
+		for (const [index, page] of pages.entries()) {
+			const screen = `${name}-${index}`;
+			await mkdir(join(workdir, "app/screens", screen), { recursive: true });
+			await writeFile(join(workdir, "app", `${screen}.screen.tsx`), `${styles.join("\n")}\n${page}\n`);
+			await writeFile(
+				join(workdir, "app/screens", screen, "page.tsx"),
+				`export { default } from "../../${screen}.screen";\n`,
+			);
+			addedPages += 1;
+		}
+	}
+
 	const nextBin = join(workdir, "node_modules/.bin/next");
 	execFileSync(nextBin, ["build"], {
 		cwd: workdir,
@@ -230,7 +246,7 @@ try {
 	}
 
 	console.log(
-		`Next.js App Router proof passed (RTL/dark SSR Dashboard, ${portraits.length} portraits, ${reportedNames.length} OpenUI components in route handler).`,
+		`Next.js App Router proof passed (RTL/dark SSR Dashboard, ${portraits.length} portraits, ${reportedNames.length} OpenUI components in route handler, ${addedPages} pages from tensquads-ui add).`,
 	);
 } finally {
 	if (serverProcess && serverProcess.exitCode === null) {
