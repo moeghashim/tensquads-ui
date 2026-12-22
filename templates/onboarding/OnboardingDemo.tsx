@@ -24,6 +24,7 @@ import {
 import type { AgentState, Locale } from "@tensquads/ui/schemas";
 import {
 	type CSSProperties,
+	memo,
 	useCallback,
 	useDeferredValue,
 	useEffect,
@@ -56,14 +57,25 @@ import {
 	type SquadScheduledTask,
 } from "./data/onboarding-data";
 import { useFindingTravel } from "./finding-travel";
-import { appendTurn, INITIAL_INTERVIEW_STATE, InterviewStage, type InterviewState } from "./InterviewStage";
-import { MenuKiosk } from "./menu/MenuKiosk";
+import {
+	appendTurn,
+	INITIAL_INTERVIEW_STATE,
+	InterviewStage as InterviewStageView,
+	type InterviewState,
+} from "./InterviewStage";
+import { MenuKiosk as MenuKioskView } from "./menu/MenuKiosk";
 import { formatOnboardingNumber, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
 import { PetraBar } from "./PetraBar";
-import { type ResearchPhase, ResearchStage } from "./ResearchStage";
+import { type ResearchPhase, ResearchStage as ResearchStageView } from "./ResearchStage";
 import { settleStageTransition, transitionStage } from "./stage-transition";
 import { TopBar } from "./TopBar";
-import { WebsiteStage } from "./WebsiteStage";
+import { WebsiteStage as WebsiteStageView } from "./WebsiteStage";
+
+// The conversation update and deferred rail handoff reuse the stage just mounted.
+const InterviewStage = memo(InterviewStageView);
+const ResearchStage = memo(ResearchStageView);
+const WebsiteStage = memo(WebsiteStageView);
+const MenuKiosk = memo(MenuKioskView);
 
 export interface OnboardingDemoProps {
 	readonly locale?: Locale;
@@ -274,6 +286,20 @@ export function OnboardingDemo({
 		[buildFrozen, initialBuildTick, scrollTop],
 	);
 	const handleStartResearch = useCallback(() => navigate("market", true), [navigate]);
+
+	const openWebsite = useCallback(() => navigate("website"), [navigate]);
+	const openMenu = useCallback(() => navigate("menu"), [navigate]);
+	const checkout = useCallback(() => navigate("launch"), [navigate]);
+	const backToResearch = useCallback(() => {
+		setResearchPhase("result");
+		navigate("market");
+	}, [navigate]);
+	const publish = useCallback(() => {
+		transitionStage(shellRef.current, "forward", () => {
+			scrollTop();
+			setPublished(true);
+		});
+	}, [scrollTop]);
 
 	const dataset = getPathDataset(path);
 	const research = useMemo(
@@ -534,7 +560,7 @@ export function OnboardingDemo({
 								onViewCompleted={showReport}
 								appliedGapIds={appliedGapIds}
 								onToggleGap={handleToggleGap}
-								onContinueToWebsite={() => navigate("website")}
+								onContinueToWebsite={openWebsite}
 							/>
 						) : null}
 
@@ -546,11 +572,8 @@ export function OnboardingDemo({
 								appliedGapIds={appliedGapIds}
 								buildTick={buildTick}
 								showSteps={expanded}
-								onContinueToMenu={() => navigate("menu")}
-								onBackToResearch={() => {
-									setResearchPhase("result");
-									navigate("market");
-								}}
+								onContinueToMenu={openMenu}
+								onBackToResearch={backToResearch}
 								initialDevice={initialWebsiteDevice}
 								initialSelectedSectionId={initialWebsiteWhyId}
 							/>
@@ -580,14 +603,9 @@ export function OnboardingDemo({
 										initialConfirmed={stage === "launch"}
 										menu={path}
 										locale={locale}
-										onCheckout={() => navigate("launch")}
-										onStartNewOrder={() => navigate("menu")}
-										onPublish={() => {
-											transitionStage(shellRef.current, "forward", () => {
-												scrollTop();
-												setPublished(true);
-											});
-										}}
+										onCheckout={checkout}
+										onStartNewOrder={openMenu}
+										onPublish={publish}
 									/>
 								</>
 							)
