@@ -1,0 +1,15 @@
+الهدف: إنشاء تطبيق React جديد يعرض شاشة واحدة جاهزة من @tensquads/ui.
+
+اقرأ هذه الصفحة أولًا: https://tensquads-ui-preview.moe-678.workers.dev/start.md
+
+نفّذ هذه الأوامر:
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+npm install github:moeghashim/tensquads-ui#a92935e55c851f0b5834127d454ef9738dd46dbc
+npx tensquads-ui add app-shell
+npx tensquads-ui add dashboard
+
+بعدها نفّذ ما يطبعه أمرا add. ضع أسطر الأنماط في src/main.tsx مكان السطر الذي يستورد index.css. ثم ضع في src/App.tsx الصفحة ذات التنقّل الجانبي بدل محتواه. ضع بيانات التطبيق مكان البيانات التجريبية.
+
+للتحقق: ينجح الأمر npm run build، ثم طبّق القاعدة ٥ في صفحة البداية.

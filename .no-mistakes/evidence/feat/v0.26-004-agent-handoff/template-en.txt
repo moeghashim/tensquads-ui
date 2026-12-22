@@ -1,0 +1,11 @@
+Goal: add the List and detail screen from @tensquads/ui to my React app.
+
+Read this page first: https://tensquads-ui-preview.moe-678.workers.dev/start.md
+
+Run in the app folder:
+npm install github:moeghashim/tensquads-ui#a92935e55c851f0b5834127d454ef9738dd46dbc
+npx tensquads-ui add list-detail
+
+Then do what the last command prints. If it also shows a page with side navigation, use that page, unless my app has its own navigation. Replace the sample data with my data.
+
+To check: npm run build passes. Then do rule 5 of the start page.

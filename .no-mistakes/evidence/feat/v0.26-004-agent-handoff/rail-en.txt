@@ -1,0 +1,15 @@
+Goal: make a new React app that shows one working screen from @tensquads/ui.
+
+Read this page first: https://tensquads-ui-preview.moe-678.workers.dev/start.md
+
+Run these commands:
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+npm install github:moeghashim/tensquads-ui#a92935e55c851f0b5834127d454ef9738dd46dbc
+npx tensquads-ui add app-shell
+npx tensquads-ui add dashboard
+
+Then do what both add commands print. Put the style lines in src/main.tsx in place of the line that imports index.css. Replace src/App.tsx with the page that has the side navigation. Replace the sample data with my data.
+
+To check: npm run build passes. Then do rule 5 of the start page.

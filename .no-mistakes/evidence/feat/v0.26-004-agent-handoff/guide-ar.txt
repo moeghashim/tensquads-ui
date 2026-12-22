@@ -1,0 +1,17 @@
+الهدف: إضافة مكوّن RecordTable من @tensquads/ui إلى تطبيق React الحالي.
+
+اقرأ هذه الصفحة أولًا: https://tensquads-ui-preview.moe-678.workers.dev/start.md
+
+نفّذ في مجلد التطبيق:
+npm install github:moeghashim/tensquads-ui#a92935e55c851f0b5834127d454ef9738dd46dbc
+npx tensquads-ui docs RecordTable
+
+اعرض مثال تلك الصفحة على إحدى شاشات التطبيق ببيانات التطبيق، بالإنجليزية والعربية. وإذا لم يحمّل التطبيق أنماط المكتبة بعد، فأضفها كما في صفحة البداية.
+
+للتحقق: ينجح الأمر npm run build، ثم طبّق القاعدة ٥ في صفحة البداية.
+
+تعديل سعر
+
+تغيير سعر ورد الطائف من ٦٤٠ إلى ٦٢٠ ر.س، ثم الضغط على Enter للحفظ والانتقال للأسفل.
+
+https://tensquads-ui-preview.moe-678.workers.dev/components/RecordTable.md?locale=ar#edit-price

@@ -1,0 +1,11 @@
+الهدف: إضافة مكوّن OwnerMessageView من @tensquads/ui إلى تطبيق React الحالي.
+
+اقرأ هذه الصفحة أولًا: https://tensquads-ui-preview.moe-678.workers.dev/start.md
+
+نفّذ في مجلد التطبيق:
+npm install github:moeghashim/tensquads-ui#a92935e55c851f0b5834127d454ef9738dd46dbc
+npx tensquads-ui docs OwnerMessage
+
+اعرض مثال تلك الصفحة على إحدى شاشات التطبيق ببيانات التطبيق، بالإنجليزية والعربية. وإذا لم يحمّل التطبيق أنماط المكتبة بعد، فأضفها كما في صفحة البداية.
+
+للتحقق: ينجح الأمر npm run build، ثم طبّق القاعدة ٥ في صفحة البداية.

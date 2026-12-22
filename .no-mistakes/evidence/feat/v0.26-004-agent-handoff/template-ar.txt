@@ -1,0 +1,11 @@
+الهدف: إضافة شاشة «القائمة والتفاصيل» من @tensquads/ui إلى تطبيق React الحالي.
+
+اقرأ هذه الصفحة أولًا: https://tensquads-ui-preview.moe-678.workers.dev/start.md
+
+نفّذ في مجلد التطبيق:
+npm install github:moeghashim/tensquads-ui#a92935e55c851f0b5834127d454ef9738dd46dbc
+npx tensquads-ui add list-detail
+
+بعدها نفّذ ما يطبعه الأمر الأخير. وإذا عرض أيضًا صفحة بتنقّل جانبي، فاستخدمها ما لم يكن للتطبيق تنقّله الخاص. ضع بيانات التطبيق مكان البيانات التجريبية.
+
+للتحقق: ينجح الأمر npm run build، ثم طبّق القاعدة ٥ في صفحة البداية.
