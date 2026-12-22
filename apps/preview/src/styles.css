@@ -76,6 +76,7 @@
 	.agent-handoff { display: grid; gap: var(--ts-space-2); min-inline-size: 0; margin-block: var(--ts-space-3); }
 	.agent-handoff h2, .agent-handoff p { margin: 0; }
 	/* The code font has no Arabic letters. */
+	.agent-handoff [data-line] { display: block; text-align: start; }
 	.agent-handoff pre[data-wrap]:lang(ar) { font-family: var(--ts-text-sm-font-family); font-size: var(--ts-text-sm-font-size); }
 	.agent-handoff pre[data-wrap]:lang(ar) code { font: inherit; }
 	.agent-handoff h2 { font-size: var(--ts-text-lg-font-size); }
