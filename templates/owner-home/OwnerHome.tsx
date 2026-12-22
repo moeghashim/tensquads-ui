@@ -68,6 +68,7 @@ function Home({
 	shown: Locale;
 	changeLocale: () => void;
 }) {
+	// Tasks initialize the local queue.
 	const [tasks, setTasks] = useState<TaskQueueItem[]>(copy.tasks);
 	const [decision, setDecision] = useState<"approve" | "reject">();
 	const [asking, setAsking] = useState(false);
@@ -88,17 +89,22 @@ function Home({
 	const { sales } = copy.chart;
 	const total = sales.reduce((sum, value) => sum + value, 0);
 
-	const words = new Map([...copy.tasks, copy.decision.task].map((task) => [task.id, task]));
+	const { decision: order, ask: request } = copy;
+	const words = new Map([...copy.tasks, order.task].map((task) => [task.id, task]));
 	const queue = tasks.map((task) => {
 		const word = words.get(task.id);
-		return word ? { ...task, title: word.title, step: word.step, meta: word.meta } : { ...task, meta: copy.ask.meta };
+		return word ? { ...task, title: word.title, step: word.step, meta: word.meta } : { ...task, meta: request.meta };
 	});
 
 	const ask = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const title = String(new FormData(event.currentTarget).get("request")).trim();
 		if (!title) return;
-		setTasks((all) => [...all, { id: `ask-${all.length}`, agent: "petra", title, state: "queued" }]);
+		setTasks((all) => {
+			let id = `ask-${all.length}`;
+			while (words.has(id) || all.some((task) => task.id === id)) id += "-";
+			return [...all, { id, agent: "petra", title, state: "queued" }];
+		});
 		setAsking(false);
 	};
 
@@ -122,13 +128,13 @@ function Home({
 							</Button>
 							<ThemeToggle value={theme} onValueChange={onThemeChange} locale={shown} />
 							<Dialog open={asking} onOpenChange={setAsking}>
-								<DialogTrigger render={<Button />}>{copy.ask.button}</DialogTrigger>
+								<DialogTrigger render={<Button />}>{request.button}</DialogTrigger>
 								<DialogBackdrop />
 								<DialogContent>
-									<DialogTitle>{copy.ask.title}</DialogTitle>
+									<DialogTitle>{request.title}</DialogTitle>
 									<form className="owner-home__ask" onSubmit={ask}>
-										<Input name="request" aria-label={copy.ask.label} placeholder={copy.ask.label} />
-										<Button type="submit">{copy.ask.send}</Button>
+										<Input name="request" aria-label={request.label} placeholder={request.label} />
+										<Button type="submit">{request.send}</Button>
 									</form>
 								</DialogContent>
 							</Dialog>
@@ -150,27 +156,27 @@ function Home({
 			</div>
 
 			<div className="owner-home__grid">
-				<Card className="owner-home__decision" title={copy.decision.heading}>
+				<Card className="owner-home__decision" title={order.heading}>
 					<ApprovalCard
 						locale={shown}
 						decision={decision}
-						squadmates={{ [copy.decision.agent]: copy.decision.agent }}
-						actionLabels={{ order: copy.decision.title }}
-						ruleLabels={{ limit: copy.decision.limitLabel }}
+						squadmates={{ [order.agent]: order.agent }}
+						actionLabels={{ order: order.title }}
+						ruleLabels={{ limit: order.limitLabel }}
 						request={{
 							approvalId: "owner-decision",
 							action: "order",
-							content: copy.decision.reason,
+							content: order.reason,
 							contentHash: "sample",
 							rule: "limit",
-							limit: millionths(copy.decision.limit),
-							amount: millionths(copy.decision.amount),
-							bot: copy.decision.agent,
+							limit: millionths(order.limit),
+							amount: millionths(order.amount),
+							bot: order.agent,
 							taskId: "",
 						}}
 						onDecision={(command) => {
 							setDecision(command.decision);
-							if (command.decision === "approve") setTasks((all) => [...all, copy.decision.task]);
+							if (command.decision === "approve") setTasks((all) => [...all, order.task]);
 						}}
 					/>
 				</Card>

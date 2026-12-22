@@ -92,11 +92,14 @@ export type DashboardProps = {
 
 export function Dashboard({
 	locale = "en",
-	copy = defaults[locale],
+	copy: customCopy,
 	numbers = sampleNumbers,
 	points = samplePoints,
 	tasks,
 }: DashboardProps) {
+	const copy = customCopy ?? defaults[locale];
+	const revenue = locale === "ar" ? "الإيرادات" : "Revenue";
+	const trend = customCopy?.trend ?? (points === samplePoints ? copy.trend : revenue);
 	const numberLocale = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
 	const number = new Intl.NumberFormat(numberLocale);
 	const money = new Intl.NumberFormat(numberLocale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -140,9 +143,9 @@ export function Dashboard({
 				))}
 			</div>
 			<div className="template-dashboard__grid">
-				<Card title={copy.trend} subtitle={copy.daily}>
+				<Card title={trend} subtitle={copy.daily}>
 					<BarChart
-						label={copy.trend}
+						label={trend}
 						locale={locale}
 						points={points.map(({ date, value }) => ({ label: day.format(Date.parse(date)), value }))}
 						highlight={[Math.floor(points.length / 2), points.length - 1]}

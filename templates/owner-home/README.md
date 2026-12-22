@@ -4,7 +4,7 @@ The first screen an owner needs: numbers, one decision and the squad's work.
 
 ## What it shows
 
-Daily figures, sales, a decision and tasks.
+Sales, a decision and tasks.
 
 ## Files
 
@@ -14,7 +14,7 @@ Daily figures, sales, a decision and tasks.
 
 ## Copy it
 
-Copy `templates/owner-home/`. After the library styles add
+Copy this folder. After library styles add
 
 ```css
 @import "./owner-home.css";
@@ -34,9 +34,11 @@ Optional shell: `npx tensquads-ui add app-shell`, then `<AppShell><OwnerHome /><
 
 ## Data
 
-Pass `data` in USD. Share IDs across languages. Changing the business `id` or decision task ID resets tasks and approval.
+Use USD and share IDs across languages. A new business `id` or decision task ID resets tasks and approval.
 
-Other props: `locale`, `onLocaleChange`, `theme` and `onThemeChange`. Switching language updates HTML `lang` and `dir`.
+The screen owns the queue after loading `data[locale].tasks`. For live tasks, keep your own state and pass `tasks` and `onTasksChange` to `TaskQueue`.
+
+Props: `locale`, `onLocaleChange`, `theme` and `onThemeChange`. Language sets `lang` and `dir`.
 
 ## Components used
 

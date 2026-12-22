@@ -50,3 +50,18 @@ test("approval adds the order to the queue and a decline adds nothing", async ()
 	expect(await screen.findByText("Petra: declined. Nothing is ordered.")).toBeTruthy();
 	expect(screen.queryByText("Send the flour order")).toBeNull();
 });
+
+test("a request keeps its title alongside existing and pending order tasks", async () => {
+	const data = structuredClone(ownerHomeData);
+	data.en.tasks[1] = { id: "ask-5", agent: "rio", title: "Print menus", state: "queued" };
+	data.en.decision.task.id = "ask-5-";
+	render(<OwnerHome data={data} />);
+	fireEvent.click(screen.getByRole("button", { name: "Ask Petra" }));
+	const input = await screen.findByLabelText("Your request");
+	fireEvent.change(input, { target: { value: "Check stock" } });
+	fireEvent.click(screen.getByText("Send to Petra"));
+	fireEvent.click(await screen.findByRole("button", { name: "Approve" }));
+	expect(await screen.findByText("Send the flour order")).toBeTruthy();
+	expect(screen.getByText("Check stock")).toBeTruthy();
+	expect(screen.getByText("Print menus")).toBeTruthy();
+});
