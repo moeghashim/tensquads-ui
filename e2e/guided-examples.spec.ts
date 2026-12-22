@@ -119,12 +119,8 @@ test("stage source, stream and phone prompt describe the selected guide", async 
 	await expect(stage.locator("code")).toContainText("function SubmitOnce");
 	await stage.getByRole("radio", { name: "OpenUI" }).click();
 	await expect(stage.locator("code")).toContainText('Button("Submit"');
-	const more = page.getByRole("button", { name: "More", exact: true });
-	await more.click();
 	await page.getByRole("button", { name: "Copy prompt" }).click();
 	await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copy"))).toContain("Button.md#submit-once");
-	await page.keyboard.press("Escape");
-	await expect(more).toBeFocused();
 });
 test("task jumps and rail content fit behind site search", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });

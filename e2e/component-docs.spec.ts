@@ -311,6 +311,8 @@ test("component page uses three-column DocsLayout with stage controls, rail and 
 
 	await page.setViewportSize({ width: 1024, height: 900 });
 	await expect(rail).toBeHidden();
+	await expect(page.getByRole("button", { name: "Copy prompt" })).toHaveCount(1);
+	await expect(page.locator(".doc-actions").getByRole("button", { name: "Copy prompt" })).toBeVisible();
 	await page.getByRole("button", { name: "More", exact: true }).click();
 	await expect(page.getByRole("navigation", { name: "On this page" })).toBeVisible();
 	await expect(page.getByRole("button", { name: "Copy prompt" })).toBeVisible();

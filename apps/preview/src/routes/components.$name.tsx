@@ -647,17 +647,19 @@ function ComponentPage() {
 							pill
 							labels={{ copy: stageCopy.copyPage, copied: copy.copied, failed: copy.copyFailed }}
 						/>
+						<CopyButton
+							className="rail-prompt"
+							value={promptText}
+							variant="soft"
+							size="sm"
+							pill
+							labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
+						/>
 						<Popover open={moreOpen} onOpenChange={setMoreOpen}>
 							<PopoverTrigger render={<Button className="comp-more" size="sm" variant="ghost" pill />}>
 								{locale === "ar" ? "المزيد" : "More"}
 							</PopoverTrigger>
 							<PopoverContent className="comp-more-panel" align="end">
-								<CopyButton
-									value={promptText}
-									variant="soft"
-									size="sm"
-									labels={{ copy: stageCopy.copyPrompt, copied: copy.copied, failed: copy.copyFailed }}
-								/>
 								<PopoverTitle>{dsCopy.onPage}</PopoverTitle>
 								<nav aria-label={dsCopy.onPage}>
 									{tocItems.map((item) => (

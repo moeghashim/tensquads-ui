@@ -428,6 +428,11 @@ test("template page provides breadcrumb, stage tabs, copy actions and On this pa
 		.poll(() => page.evaluate(() => navigator.clipboard.readText()))
 		.toContain("npx tensquads-ui add team-board");
 
+	await page.setViewportSize({ width: 1024, height: 900 });
+	await expect(page.getByRole("button", { name: "Copy prompt", exact: true })).toHaveCount(1);
+	await expect(page.locator(".doc-head").getByRole("button", { name: "Copy prompt", exact: true })).toBeVisible();
+	await page.setViewportSize({ width: 1440, height: 900 });
+
 	const add = page.locator("#code .agent-handoff");
 	await add.getByRole("button", { name: "Copy command" }).click();
 	await expect(add.getByRole("status")).toHaveText("Copied");

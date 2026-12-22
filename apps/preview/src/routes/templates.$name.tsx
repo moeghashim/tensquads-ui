@@ -832,6 +832,15 @@ function TemplatePage() {
 					</div>
 					<p className="doc-head__lead">{localized.description}</p>
 					{!current && actions}
+					<div className="doc-actions rail-prompt">
+						<CopyButton
+							value={promptText}
+							variant="soft"
+							size="sm"
+							pill
+							labels={{ copy: copy.copyPrompt, copied: clipboard.copied, failed: copy.copyFailed }}
+						/>
+					</div>
 				</section>
 
 				<DocsTocDisclosure title={copy.onPage} items={tocItems} />
