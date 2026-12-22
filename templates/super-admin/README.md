@@ -61,7 +61,7 @@ Return a promise to show the busy state. Reject it to refuse.
 
 ### View as owner
 
-A visit starts as view only and ends after one hour. `renderWorkspace(store, { mode, locale })` draws what the owner sees. The default is a sample.
+A visit starts as view only and ends after one hour. Supply `renderWorkspace(store, context)` to replace the sample workspace. Use `context.mode` to disable editing controls in `"view"` mode and enable them in `"edit"` mode. The context also provides `locale`, `onLocaleChange`, `headingLevel` and `embedded`.
 
 The access bar only shows the mode. Your server must refuse every write while the mode is view only, and must put each change on record under the name of the admin.
 
@@ -71,7 +71,7 @@ When your page already has the `main` landmark, set `embedded`.
 
 ### Your own views
 
-`views` adds items to the sidebar, below "Access log". Each view has an `id`, a `label`, an `icon`, a `count` and its `content`. You hold which view is open in `view`. `onViewChange` gives the new id, or `undefined` when a person goes back to the stores or the access log.
+`views` adds items to the sidebar, below "Access log". Supply `id`, `label` and `content` for each view. The `icon` and `count` are optional. You hold which view is open in `view`. `onViewChange` gives the new id, or `undefined` when a person goes back to the stores or the access log.
 
 ## Components used
 

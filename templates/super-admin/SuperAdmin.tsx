@@ -124,7 +124,7 @@ function useFocusAfterNavigation() {
 	return { main, focusOn: (focus: Target) => setTarget({ focus }) };
 }
 
-/** The data of the host with the restarts that this screen started. New data from the host replaces them. */
+/** A host refresh replaces successful restarts. Keep all pending requests. Keep failures only while the server is stopped. */
 function useRestarts(
 	given: readonly StoreRecord[],
 	now: string,

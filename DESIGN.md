@@ -165,7 +165,7 @@ Template: [List and table](https://tensquads-ui-preview.moe-678.workers.dev/temp
 | Region | Component | Spacing |
 |---|---|---|
 | Title row | `PageHeader` | `--ts-space-6` after |
-| Table | One `Card` with a `title` and `count`. Its head holds the tools: a search `Input` (12rem, measured, `styles.css` `.dashboard-table-tools`) and at most one `Button`. Body: `DataTable`. | tools gap `--ts-space-1` |
+| Table | One `Card` with a `title` and `count`. Its head holds the tools: a search `Input` (12rem, measured, `templates/list/list.css` `.template-list__filters`) and at most one `Button`. Body: `DataTable`. | tools gap `--ts-space-1` |
 | Empty | `EmptyState` inside the same Card | — |
 | Card grid | `WorkflowCard` or squad cards in an `auto-fill` grid with a `20rem` minimum (`repeat(auto-fill, minmax(min(100%, 20rem), 1fr))`), gap `--ts-space-4` (`templates/workflows/workflows.css`) | — |
 
@@ -450,8 +450,8 @@ Template: [Super admin](https://tensquads-ui-preview.moe-678.workers.dev/templat
 
 - Every total comes from the list of stores.
 - "Sales" is money that a store earns. "Plan" and "Cost" belong to the platform. Each label says which.
-- Each store has one health word, worst first: Stopped, Over cost, Trial ends, Healthy, Trial, Paused.
-- One table answers five questions. A view changes the columns and the first sort, and keeps the search.
+- Each store has one health label. Stopped and Restarting share the highest priority, followed by Over cost, Trial ends, Healthy, Trial and Paused.
+- One table answers five questions. Each view sets its own columns and initial sort instead of the usual newest-first order. Switching views keeps the search.
 - The table card, not the window, decides the row density. Under 1000 px the rows are compact and the row action is an icon with its full name.
 - "View as owner" opens the workspace of the owner under `AccessBar`. No plan or cost of the platform shows there.
 
