@@ -33,6 +33,8 @@ import {
 	skillInstallExample,
 	styleExample,
 	uiSdkVersion,
+	viteRecipeCopy,
+	viteRuntimeExample,
 	workerExample,
 } from "../get-started-examples";
 import { getPreviewState } from "../state";
@@ -56,6 +58,7 @@ function GetStartedPage() {
 		{ id: "styles-heading", label: copy.stylesTitle },
 		{ id: "skills-heading", label: copy.skillsTitle },
 		{ id: "react-heading", label: copy.reactTitle },
+		{ id: "vite-heading", label: viteRecipeCopy[locale].title },
 		{ id: "openui-client-heading", label: copy.openuiClientTitle },
 		{ id: "server-heading", label: copy.serverTitle },
 		{ id: "nextjs-heading", label: copy.nextjsTitle },
@@ -177,6 +180,8 @@ function GetStartedPage() {
 				{!existing && <CopyableCode code={runExample} label={copy.runLabel} copy={copy} language="sh" />}
 			</section>
 
+			<ViteRecipe locale={locale} copy={copy} />
+
 			<section className="get-started-section" aria-labelledby="openui-client-heading">
 				<StepHeading
 					step={6}
@@ -246,6 +251,19 @@ function GetStartedPage() {
 				</ul>
 			</section>
 		</DocsLayout>
+	);
+}
+
+function ViteRecipe({ locale, copy }: { locale: "en" | "ar"; copy: CopyLabels }) {
+	const recipe = viteRecipeCopy[locale];
+	return (
+		<section className="get-started-section" aria-labelledby="vite-heading">
+			<div>
+				<h2 id="vite-heading">{recipe.title}</h2>
+				<p className="get-started-note">{recipe.lead}</p>
+			</div>
+			<CopyableCode code={viteRuntimeExample} label={recipe.label} copy={copy} language="tsx" />
+		</section>
 	);
 }
 
