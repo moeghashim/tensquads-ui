@@ -31,6 +31,7 @@ The sun shows the light state and the moon shows the dark state. The accessible 
 | `locale` | `"en" \| "ar"` | No | `"en"` | Language of the accessible names. |
 | `labels` | `Partial<ThemeToggleLabels>` | No | — | Replaces the accessible names. |
 | `disabled` | `boolean` | No | — | Disables the button. |
+| `pill` | `boolean` | No | — | Rounded pill shape, as on `Button`. |
 
 ### ThemeToggleLabels
 
