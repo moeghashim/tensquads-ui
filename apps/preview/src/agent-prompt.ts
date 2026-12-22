@@ -40,8 +40,8 @@ export function agentPrompt(target: AgentPromptTarget, locale: Locale, install =
 		run = ar ? "نفّذ هذه الأوامر:" : "Run these commands:";
 		commands = [createExample, install, addCommand("owner-home")];
 		next = ar
-			? `بعدها نفّذ ما يطبعه أمر add. ضع أسطر الأنماط في src/main.tsx مكان السطر الذي يستورد index.css. ثم ضع تلك الصفحة في src/App.tsx بدل محتواه. ${data}`
-			: `Then do what the add command prints. Put the style lines in src/main.tsx in place of the line that imports index.css. Replace src/App.tsx with that page. ${data}`;
+			? `بعدها نفّذ ما يطبعه الأمر الأخير. ضع أسطر الأنماط في src/main.tsx مكان السطر الذي يستورد index.css، وضع الصفحة في src/App.tsx. ${data} لا تستخدم هيكل التطبيق إلا إذا كان للتطبيق أكثر من صفحة: ${addCommand("app-shell")}.`
+			: `Then do what the last command prints. Put the style lines in src/main.tsx in place of the index.css import, and the page in src/App.tsx. ${data} Use the app shell only if my app has more than one page: ${addCommand("app-shell")}.`;
 	} else if (target.kind === "component") {
 		goal = ar
 			? `الهدف: إضافة مكوّن ${target.name} من @tensquads/ui إلى تطبيق React الحالي.`

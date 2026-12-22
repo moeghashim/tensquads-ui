@@ -22,6 +22,12 @@ describe("agent prompt", () => {
 		}
 	});
 
+	it("asks for the app shell only for an app with more than one page", () => {
+		const prompt = agentPrompt({ kind: "app" }, "en");
+		expect(prompt.split("\n")).not.toContain("npx tensquads-ui add app-shell");
+		expect(prompt).toContain("only if my app has more than one page: npx tensquads-ui add app-shell.");
+	});
+
 	it("names only templates that the package holds", () => {
 		for (const name of templateNames)
 			expect(existsSync(new URL(`../../../templates/${name}`, import.meta.url))).toBe(true);

@@ -410,9 +410,9 @@ orders = StatTile("Orders", "142")
 
 For chat replies, use `ChatReply` from `@tensquads/ui/react`. See the [ChatReply contract](packages/ui/src/react/ChatReply/ChatReply.md) for usage and the supported reply format.
 
-### Hide the OpenUI Inspect button
+### The OpenUI Inspect button
 
-To hide Inspect in development, add `[data-openui-devtools-root] { display: none; }` to your global stylesheet after the imports. See the [TensquadsRenderer reference](packages/ui/src/openui/TensquadsRenderer.md#hide-the-openui-inspect-button).
+See the [TensquadsRenderer reference](packages/ui/src/openui/TensquadsRenderer.md#the-openui-inspect-button) to enable the Inspect button in development.
 
 ## OpenUI server
 

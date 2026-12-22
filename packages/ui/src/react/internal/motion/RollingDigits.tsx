@@ -1,11 +1,12 @@
 "use client";
 
 import { type CSSProperties, useState } from "react";
+import { isolateCurrency } from "../currency.js";
 
 const alphabets = ["0123456789", "٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"];
 // Keep intra-number separators (UBA W4/W5) inside one LTR run so RTL does not reverse digit groups like ٠١:٠٠.
 const numericRun =
-	/[٠-٩]+(?:[.,:/٬٫\u00A0\u060C\u202F\u2044][٠-٩]+)*|(?:[$¢£¥€#])?[0-9۰-۹]+(?:[.,:/+\-٬٫\u00A0\u060C\u202F\u2044][0-9۰-۹]+)*(?:[%°‰‱]|[A-Za-z]+)?/g;
+	/[٠-٩]+(?:[.,:/٬٫\u00A0\u060C\u202F\u2044][٠-٩]+)*|(?:(?<![A-Z])[$¢£¥€#])?[0-9۰-۹]+(?:[.,:/+\-٬٫\u00A0\u060C\u202F\u2044][0-9۰-۹]+)*(?:[%°‰‱]|[A-Za-z]+)?/g;
 
 function places(value: string) {
 	let place = 0;
@@ -31,7 +32,7 @@ export function RollingDigits({ value, live = "polite" }: { value: string; live?
 	if (frame.value !== value) setFrame({ value, previous: frame.value });
 
 	if (!hasDigits(value)) {
-		return <span className="ts-motion-rolling">{value}</span>;
+		return <span className="ts-motion-rolling">{isolateCurrency(value)}</span>;
 	}
 
 	const previous = new Map(places(frame.previous).map(({ key, glyph }) => [key, glyph]));
@@ -69,7 +70,7 @@ export function RollingDigits({ value, live = "polite" }: { value: string; live?
 		const start = match.index ?? 0;
 		const end = start + match[0].length;
 		if (start > cursor) {
-			runs.push({ key: `prefix-${cursor}`, content: value.slice(cursor, start) });
+			runs.push({ key: `prefix-${cursor}`, content: isolateCurrency(value.slice(cursor, start)) });
 		}
 		runs.push({
 			key: `num-${start}`,
@@ -82,7 +83,7 @@ export function RollingDigits({ value, live = "polite" }: { value: string; live?
 		cursor = end;
 	}
 	if (cursor < value.length) {
-		runs.push({ key: `suffix-${cursor}`, content: value.slice(cursor) });
+		runs.push({ key: `suffix-${cursor}`, content: isolateCurrency(value.slice(cursor)) });
 	}
 
 	return (
@@ -93,7 +94,7 @@ export function RollingDigits({ value, live = "polite" }: { value: string; live?
 				aria-atomic={live === "polite" ? "true" : undefined}
 			>
 				<bdi key={value} data-ts-play={frame.previous !== value ? "" : undefined}>
-					{value}
+					{isolateCurrency(value)}
 				</bdi>
 			</span>
 			<span className="ts-motion-wheels" aria-hidden="true">

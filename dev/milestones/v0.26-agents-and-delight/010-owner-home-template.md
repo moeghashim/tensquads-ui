@@ -18,3 +18,10 @@ Both fresh agents of 2026-12-22 wrote the same thing by hand, because no templat
 - [ ] The `dashboard` template takes its headline numbers and chart points as props. The present figures are the sample data. The Revenue tile shows its text "This week" whole at each width.
 - [ ] Gallery page, card preview, Markdown twin, JSON catalog, tests and axe as for the other templates.
 - [ ] No new component, export, prop of the package, token or dependency.
+
+Orchestrator decisions, 2026-12-22:
+
+- Petra is the only squadmate that talks to the owner. The lead of `owner-home` is not a prop.
+- The "Work by squad" figures of `dashboard` stay sample data in this task. A headline number that the host passes can differ from them. Breakdown data is a later task.
+- A change of less than half a percent shows "0%" with the tone of its sign. This is accepted for sample templates.
+- `owner-home` keeps its own queue. A host with live tasks passes them to `TaskQueue`; the README says how.

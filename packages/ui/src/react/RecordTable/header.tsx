@@ -5,6 +5,7 @@
 import type { PointerEvent, ReactElement } from "react";
 import { ICON_PATHS, type IconName } from "../../icons/icons.js";
 import type { Locale } from "../../schemas/index.js";
+import { isolateCurrency } from "../internal/currency.js";
 import {
 	Menu,
 	MenuContent,
@@ -115,7 +116,7 @@ export function HeaderCell<T>({
 			{column.header}
 			{currencyUnit && (
 				<span className="ts-rt-th__unit" data-slot="record-table-currency-unit">
-					{` · ${currencyUnit}`}
+					{isolateCurrency(` · ${currencyUnit}`)}
 				</span>
 			)}
 		</span>

@@ -1622,6 +1622,22 @@ describe("RecordTable filters, column menu, hiding, and reordering", () => {
 		expect(screen.getByRole("region", { name: "Active filters" })).toHaveTextContent("Space");
 	});
 
+	it("keeps US$ left-to-right in an Arabic price filter and matches the numeric threshold", () => {
+		render(
+			<RecordTable
+				locale="ar"
+				data={SAMPLE_PRODUCTS}
+				getRowId={(row) => row.id}
+				columns={[COLUMNS[0]!, { ...COLUMNS[1]!, currency: "USD" }]}
+				defaultFilters={[{ id: "f", columnId: "price", operator: "gt", value: "250" }]}
+			/>,
+		);
+		const chip = screen.getByRole("button", { name: /Price\s*أكبر من.*٢٥٠٫٠٠.*US\$/ });
+		expect(chip.querySelector('bdi[dir="ltr"]')).toHaveTextContent("US$");
+		const rows = screen.getByRole("grid").querySelectorAll("tbody tr[data-row-id]");
+		expect(Array.from(rows, (row) => row.getAttribute("data-row-id"))).toEqual(["p1"]);
+	});
+
 	it("excludes unset boolean cells from both boolean filters", () => {
 		const values = [true, false, null, undefined, ""];
 		const column: RecordColumn<(typeof values)[number]> = {
