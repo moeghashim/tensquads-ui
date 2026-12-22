@@ -200,12 +200,18 @@ test("owner home declines the decision", async ({ page }) => {
 
 test("dashboard revenue tile shows its footnote whole at each width", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/dashboard"), "Route /templates/dashboard not in E2E_ROUTES");
-	for (const width of [1440, 768, 390]) {
-		await page.setViewportSize({ width, height: 900 });
-		await page.goto("/templates/dashboard?locale=en&theme=light&frame=true");
-		const foot = page.locator(".ts-stat-tile").first().locator(".ts-stat-tile__foot");
-		await expect(foot).toHaveText("This week");
-		await expect.poll(() => foot.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+	for (const [locale, comparison] of [
+		["en", "vs last week"],
+		["ar", "مقارنة بالأسبوع الماضي"],
+	] as const) {
+		for (const width of [1440, 768, 390]) {
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto(`/templates/dashboard?locale=${locale}&theme=light&frame=true`);
+			const foot = page.locator(".ts-stat-tile").first().locator(".ts-stat-tile__foot");
+			await expect(foot).toHaveText(comparison);
+			await page.evaluate(() => document.fonts.ready);
+			await expect.poll(() => foot.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+		}
 	}
 });
 

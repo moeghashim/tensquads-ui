@@ -20,6 +20,7 @@ const defaults = {
 		demo: "Sample data",
 		metrics: ["Revenue", "Orders", "Average order", "Profit margin", "Tasks done", "Hours saved"],
 		week: "This week",
+		comparison: "vs last week",
 		trend: "Revenue, last 14 days",
 		daily: "Daily revenue",
 		queue: "Work by squad",
@@ -38,6 +39,7 @@ const defaults = {
 		demo: "بيانات تجريبية",
 		metrics: ["الإيرادات", "الطلبات", "متوسط الطلب", "هامش الربح", "المهام المنجزة", "الوقت الموفر"],
 		week: "هذا الأسبوع",
+		comparison: "مقارنة بالأسبوع الماضي",
 		trend: "الإيرادات في آخر أسبوعين",
 		daily: "الإيرادات اليومية",
 		queue: "عمل الفريق",
@@ -106,7 +108,12 @@ export function Dashboard({
 	const cents = new Intl.NumberFormat(numberLocale, { style: "currency", currency: "USD" });
 	const percent = new Intl.NumberFormat(numberLocale, { style: "percent" });
 	const delta = new Intl.NumberFormat(numberLocale, { style: "percent", signDisplay: "always" });
-	const day = new Intl.DateTimeFormat(numberLocale, { day: "numeric", timeZone: "UTC" });
+	const spansMonths = new Set(points.map(({ date }) => date.slice(0, 7))).size > 1;
+	const day = new Intl.DateTimeFormat(numberLocale, {
+		day: "numeric",
+		month: spansMonths ? "short" : undefined,
+		timeZone: "UTC",
+	});
 	const metrics = [
 		{
 			id: "revenue",
@@ -139,7 +146,12 @@ export function Dashboard({
 			<PageHeader title={copy.title} subtitle={copy.subtitle} meta={<Badge>{copy.demo}</Badge>} />
 			<div className="ts-stat-grid">
 				{metrics.map(({ id, ...metric }, index) => (
-					<StatTile key={id} label={copy.metrics[index] ?? ""} foot={copy.week} {...metric} />
+					<StatTile
+						key={id}
+						label={copy.metrics[index] ?? ""}
+						foot={id === "revenue" ? copy.comparison : copy.week}
+						{...metric}
+					/>
 				))}
 			</div>
 			<div className="template-dashboard__grid">

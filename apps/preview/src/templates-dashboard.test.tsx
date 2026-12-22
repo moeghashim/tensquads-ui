@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { Dashboard } from "../../../templates/dashboard/Dashboard";
 
@@ -17,4 +17,19 @@ test.each([
 	rerender(<Dashboard locale={locale} points={points} />);
 	expect(screen.getByRole("heading", { level: 2, name: revenue })).toBeTruthy();
 	expect(screen.getByRole("region", { name: revenue })).toBeTruthy();
+});
+
+test.each([
+	["en", "Oct 1", "Nov 1"],
+	["ar", "١ أكتوبر", "١ نوفمبر"],
+] as const)("dashboard distinguishes the same day in different months in %s", (locale, october, november) => {
+	const points = [
+		{ date: "2026-10-01", value: 100 },
+		{ date: "2026-11-01", value: 100 },
+	];
+	render(<Dashboard locale={locale} points={points} />);
+	const chart = within(screen.getByRole("region", { name: locale === "en" ? "Revenue" : "الإيرادات" }));
+	for (const date of [october, november]) {
+		expect(chart.getByRole("button", { name: new RegExp(`^${date}:`) })).toBeTruthy();
+	}
 });
