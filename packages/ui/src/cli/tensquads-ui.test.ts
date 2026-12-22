@@ -377,10 +377,9 @@ describe("tensquads-ui docs", () => {
 	it("prints the matching page for every component advertised by docs", async () => {
 		const { out } = await run(["docs"]);
 		const components = out.split(/## Components\r?\n/)[1]?.split(/\r?\n## /)[0] ?? "";
-		const names = [...components.matchAll(/^- \[([^\]]+)\]\(/gm)].map((match) => match[1]!);
+		const names = [...components.matchAll(/^- (\w+): /gm)].map((match) => match[1]!);
 		expect(names).toContain("OwnerMessageView");
 		for (const name of names) {
-			if (name === "Components index") continue;
 			const page = await run(["docs", name]);
 			expect(page.code, name).toBe(0);
 			expect(page.out.split(/\r?\n/)[0]).toBe(`# ${name}`);

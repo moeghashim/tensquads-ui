@@ -2,6 +2,58 @@
 
 Import `Chat`, `ChatHeader`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatWorking`, `ChatError`, `ChatStep`, `ChatEmptyState`, and `ChatComposer` from `@tensquads/ui/react`. Chat parts build a chat surface: a scrolling log, user messages, agent replies, working and error lines, and a composer. The host renders an agent reply as React content inside `ChatAssistantMessage`. See the message props below for attribution and attached runs. Use `ChatStep` for rows that report work by named agents.
 
+```tsx
+import {
+	Chat,
+	ChatAssistantMessage,
+	ChatComposer,
+	ChatEmptyState,
+	ChatError,
+	ChatHeader,
+	ChatLog,
+	ChatReply,
+	ChatUserMessage,
+	ChatWorking,
+	type ChatTransport,
+	useChat,
+} from "@tensquads/ui/react";
+
+const transport: ChatTransport = async function* () {
+	yield "Order #1044 is packed and waits for the courier.";
+};
+
+export function SupportChat() {
+	const chat = useChat({ endpoint: "/api/chat", locale: "en", transport });
+	const last = chat.turns.at(-1);
+
+	return (
+		<Chat aria-label="Support chat">
+			<ChatHeader onNewChat={chat.reset}>Support</ChatHeader>
+			<ChatLog>
+				{chat.turns.length === 0 && <ChatEmptyState title="Ask about an order" />}
+				{chat.turns.map((turn, index) =>
+					turn.role === "assistant" ? (
+						<ChatAssistantMessage key={index} author="Kyoto">
+							<ChatReply
+								reply={turn.content}
+								isStreaming={chat.busy && index === chat.turns.length - 1}
+								onAction={(event, blockId) => chat.act(event, `${index}/${blockId}`)}
+								locked={(blockId) => chat.locked.has(`${index}/${blockId}`)}
+							/>
+						</ChatAssistantMessage>
+					) : (
+						<ChatUserMessage key={index}>{turn.role === "action" ? turn.action.summary : turn.content}</ChatUserMessage>
+					),
+				)}
+				{chat.busy && last?.role !== "assistant" && <ChatWorking />}
+				{chat.error && <ChatError onRetry={chat.retry}>{chat.error.message}</ChatError>}
+			</ChatLog>
+			<ChatComposer busy={chat.busy} onSend={chat.send} onStop={chat.stop} />
+		</Chat>
+	);
+}
+```
+
 `Chat` fills its container. `ChatHeader` accepts heading content as `children` and includes a ghost New chat button that calls `onNewChat`. The host resets the conversation. `ChatLog` scrolls and follows new entries and nested reply growth while the reader remains at the end. Scrolling up pauses following; returning to the end resumes it. `ChatUserMessage` is the only message bubble. `ChatAssistantMessage` renders plain content by default; pass optional `author`, `invokedBy`, `attributionLabel`, `avatar`, `timestamp`, `run`, and `locale` to show who invoked an agent (for example `Pisa` with a `via Moe` pill, or `بيزا` with `عبر مو` in Arabic) and attach an [AgentRun](../AgentRun/AgentRun.md). `attributionLabel` overrides the text derived from `invokedBy` on both message parts; `locale` defaults to `"en"`. Existing output does not change when these props are omitted. `ChatStep` requires `name` and accepts `invokedBy`, `attributionLabel`, `locale`, `glyph`, `status`, `statusVariant="default" | "danger"`, `responseId`, `running`, `reply`, and `run`. While `running`, a spinner replaces the glyph and honours reduced motion. `ChatEmptyState` accepts `glyph`, `title`, and `description`. `ChatWorking` is a status line for the time before reply text arrives; it accepts `glyph` and `label` (default Working, Arabic جارٍ العمل). Its label shimmers, except under reduced motion. `ChatError` shows a failed turn with a 2px danger rule. It accepts `title` (default Something went wrong, Arabic حدث خطأ), the message as `children`, and `onRetry` with `retryLabel`.
 
 The log content and the composer share a centred column of at most 48rem. `ChatUserMessage` is a solid primary pill. The composer is a floating pill with a round send button.
@@ -26,14 +78,133 @@ Unmounting aborts the active operation's `AbortSignal` and ignores pending actio
 
 `locked` is a set of consumed element IDs. Give each action a stable ID that includes its reply and OpenUI block. IDs stay locked across text turns and new replies until `reset()`. `ChatReply` supplies the block ID as the second callback argument and accepts a block predicate for `locked`. With this wiring, an accepted action disables its entire OpenUI block, including sibling controls, while keeping the displayed values.
 
-```tsx
-const chat = useChat({ endpoint: "/api/chat", locale: "en" });
-<ChatReply
-  reply={reply}
-  isStreaming={chat.busy}
-  onAction={(event, blockId) => chat.act(event, `${replyId}/${blockId}`)}
-  locked={(blockId) => chat.locked.has(`${replyId}/${blockId}`)}
-/>;
-```
-
 Motion recipes: Press on chat action buttons (`ChatHeader`, `ChatComposer`, `ChatError`, `ChatStep`), and Content resolve on streaming replies rendered with [ChatReply](../ChatReply/ChatReply.md). Reduced motion replaces movement and blur with fades. Motion recipes adapt ideas from UI Stacks.
+
+## Props
+
+`Chat` and `ChatUserMessage` take native `<section>` and `<div>` props only. Every other part also forwards native element props.
+
+### ChatHeader
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `onNewChat` | `() => void` | No | — | Called by the New chat button. |
+| `newChatLabel` | `string` | No | — | Button text. Defaults to `New chat` or `محادثة جديدة`. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the default copy. |
+
+### ChatLog
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `children` | `ReactNode` | No | — | Messages and status rows. |
+
+### ChatAssistantMessage
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `author` | `ReactNode` | No | — | Agent name. |
+| `invokedBy` | `string` | No | — | Person who invoked the agent. Shows `via {name}` or `عبر {name}`. |
+| `attributionLabel` | `string` | No | — | Overrides the attribution text. |
+| `avatar` | `ReactNode` | No | — | Avatar beside the reply. |
+| `timestamp` | `string` | No | — | Time text. |
+| `run` | `ReactNode` | No | — | Attached run, such as `AgentRun`. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the default copy. |
+
+### ChatStep
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `name` | `string` | Yes | — | Agent name. |
+| `invokedBy` | `string` | No | — | As on `ChatAssistantMessage`. |
+| `attributionLabel` | `string` | No | — | Overrides the attribution text. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the default copy. |
+| `glyph` | `ReactNode` | No | — | Mark at the start of the row. |
+| `status` | `string` | No | — | Status text. |
+| `statusVariant` | `"default" \| "danger"` | No | `"default"` | Style of the status. |
+| `responseId` | `string` | No | — | Response identifier under the heading. |
+| `running` | `boolean` | No | `false` | Shows a spinner in place of the glyph. |
+| `reply` | `ReactNode` | No | — | Reply content. |
+| `run` | `ReactNode` | No | — | Attached run. |
+| `onRetry` | `() => void` | No | — | Shows a retry button. |
+| `retryLabel` | `string` | No | — | Defaults to `Retry` or `إعادة المحاولة`. |
+
+### ChatEmptyState
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `title` | `string` | No | — | Heading. Defaults to `Preview your agent` or `معاينة الوكيل`. |
+| `description` | `string` | No | — | Text under the heading. It has a localized default. |
+| `glyph` | `ReactNode` | No | — | Decorative mark. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the default copy. |
+
+### ChatWorking
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `glyph` | `ReactNode` | No | — | Decorative mark. |
+| `label` | `string` | No | — | Defaults to `Working` or `جارٍ العمل`. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the default copy. |
+
+### ChatError
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `title` | `string` | No | — | Defaults to `Something went wrong` or `حدث خطأ`. |
+| `onRetry` | `() => void` | No | — | Shows a retry button. |
+| `retryLabel` | `string` | No | — | Defaults to `Retry` or `إعادة المحاولة`. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the default copy. |
+
+The message goes in `children`.
+
+### ChatComposer
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | No | — | Draft (controlled). |
+| `defaultValue` | `string` | No | `""` | Draft at first render. |
+| `onValueChange` | `(value: string) => void` | No | — | Called when the draft changes. |
+| `onSend` | `(value: string) => void` | Yes | — | Receives the trimmed message. |
+| `onStop` | `() => void` | No | — | Called by Stop while `busy`. |
+| `busy` | `boolean` | No | `false` | Blocks sending and shows Stop. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the default copy. |
+| `attach` | `ReactNode` | No | — | Control beside Send. |
+| `placeholder` | `string` | No | — | Defaults to `Ask anything` or `اكتب رسالة`. |
+| `sendLabel` | `string` | No | — | Name of Send. |
+| `stopLabel` | `string` | No | — | Name of Stop. |
+| `textareaProps` | `Omit<ComponentProps<typeof UiTextarea>, "value" \| "defaultValue" \| "onValueChange" \| "onSubmit" \| "submitShortcut" \| "autoResize">` | No | — | Extra UI SDK textarea props. |
+
+### UseChatOptions
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `endpoint` | `string` | Yes | URL for the default transport. |
+| `locale` | `"en" \| "ar"` | No | Sent with the turns. Defaults to `en`. |
+| `transport` | `ChatTransport` | No | Replaces the fetch transport. |
+| `onAction` | `(event: ActionEvent) => boolean \| undefined \| Promise<boolean \| undefined>` | No | Return `false` to veto an action. |
+
+`ChatTransport` is `(request: { endpoint: string; turns: ChatTurn[]; locale: "en" | "ar" }, options: { signal: AbortSignal }) => Promise<Response> | AsyncIterable<string>`. `ActionEvent` comes from `@openuidev/react-lang`.
+
+### UseChatResult
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `turns` | `ChatTurn[]` | Yes | Conversation turns. |
+| `busy` | `boolean` | Yes | A request or approval is pending. |
+| `error` | `Error \| null` | Yes | Failure of the last request. |
+| `locked` | `ReadonlySet<string>` | Yes | Used element IDs. |
+| `send` | `(text: string) => Promise<void>` | Yes | Sends a text turn. |
+| `act` | `(event: ActionEvent, elementId: string) => Promise<boolean>` | Yes | Sends an action turn. |
+| `stop` | `() => void` | Yes | Aborts the request. |
+| `reset` | `() => void` | Yes | Clears the conversation. |
+| `retry` | `() => Promise<void>` | Yes | Sends the last history again. |
+
+### ChatTurn
+
+A turn is `{ role: "user" | "assistant"; content: string }` or a `ChatActionTurn`.
+
+### ChatActionTurn
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `role` | `"action"` | Yes | Turn kind. |
+| `action` | `{ name: string; source: string; values: Record<string, unknown>; summary: string }` | Yes | Action name, source component, values and readable summary. |

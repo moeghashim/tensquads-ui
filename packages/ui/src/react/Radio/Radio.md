@@ -7,21 +7,45 @@ Use `defaultValue` or controlled `value` with `onValueChange(value, details)` on
 ```tsx
 import { Radio, RadioGroup, RadioIndicator } from "@tensquads/ui/react";
 
-<RadioGroup aria-label="Fulfillment channel" defaultValue="courier">
-  <label className="ts-radio-option">
-    <Radio value="courier">
-      <RadioIndicator />
-    </Radio>
-    <span>Same-day Riyadh courier</span>
-  </label>
-  <label className="ts-radio-option">
-    <Radio value="pickup">
-      <RadioIndicator />
-    </Radio>
-    <span>Store pickup</span>
-  </label>
-</RadioGroup>;
+export function FulfillmentChoice() {
+	return (
+		<RadioGroup aria-label="Fulfillment channel" defaultValue="courier">
+			<label className="ts-radio-option">
+				<Radio value="courier">
+					<RadioIndicator />
+				</Radio>
+				<span>Same-day Riyadh courier</span>
+			</label>
+			<label className="ts-radio-option">
+				<Radio value="pickup">
+					<RadioIndicator />
+				</Radio>
+				<span>Store pickup</span>
+			</label>
+		</RadioGroup>
+	);
+}
 ```
+
+## Props
+
+### RadioGroup
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string \| null` | No | — | Controlled chosen value. |
+| `defaultValue` | `string \| null` | No | — | Initial value when uncontrolled. |
+| `onValueChange` | `(value: string \| null, details: ChangeDetails<RadioGroupValueChangeReason>) => void` | No | — | Called when the choice changes. |
+| `disabled` | `boolean` | No | `false` | Disables the group. |
+
+### Radio
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | Yes | — | Value of this choice. |
+| `disabled` | `boolean` | No | `false` | Disables this choice. |
+
+`RadioGroup` takes a type parameter for the value. All parts forward the other UI SDK part props and native HTML props.
 
 ## Motion
 

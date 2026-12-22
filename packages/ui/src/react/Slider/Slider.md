@@ -5,28 +5,41 @@ Import `Slider`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb
 Pass a number for a single-thumb slider or an array such as `[150, 850]` for a range slider. In RTL layouts, the track fills from inline-start and arrow directions mirror automatically. Arrow keys move by `step`, Page Up, Page Down, and Shift with arrows move by `largeStep`, and Home and End move to the bounds.
 
 ```tsx
-import {
-  Slider,
-  SliderControl,
-  SliderIndicator,
-  SliderThumb,
-  SliderTrack,
-  SliderValue,
-} from "@tensquads/ui/react";
+import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@tensquads/ui/react";
 
-<Slider defaultValue={500} min={0} max={1000} step={50}>
-  <div className="ts-slider-head">
-    <span>Auto-approve threshold</span>
-    <SliderValue />
-  </div>
-  <SliderControl>
-    <SliderTrack>
-      <SliderIndicator />
-      <SliderThumb aria-label="Auto-approve threshold" />
-    </SliderTrack>
-  </SliderControl>
-</Slider>;
+export function ApproveThreshold() {
+	return (
+		<Slider defaultValue={500} min={0} max={1000} step={50}>
+			<div className="ts-slider-head">
+				<span>Auto-approve threshold</span>
+				<SliderValue />
+			</div>
+			<SliderControl>
+				<SliderTrack>
+					<SliderIndicator />
+					<SliderThumb aria-label="Auto-approve threshold" />
+				</SliderTrack>
+			</SliderControl>
+		</Slider>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `number \| number[]` | No | — | Controlled value; an array makes a range slider. |
+| `defaultValue` | `number \| number[]` | No | — | Initial value when uncontrolled. |
+| `onValueChange` | `(value: number \| number[], details: SliderValueChangeDetails) => void` | No | — | Called while the value changes. |
+| `onValueCommit` | `(value: number \| number[], details: SliderValueCommitDetails) => void` | No | — | Called when a change ends. |
+| `min` | `number` | No | `0` | Lower bound. |
+| `max` | `number` | No | `100` | Upper bound. |
+| `step` | `number` | No | `1` | Arrow-key step. |
+| `largeStep` | `number` | No | — | Page Up, Page Down and Shift+arrow step. |
+| `disabled` | `boolean` | No | `false` | Disables the slider. |
+
+The reason details are UI SDK types. The other UI SDK root props are also forwarded. The parts forward their UI SDK part props; give `SliderThumb` an accessible name.
 
 ## Motion
 

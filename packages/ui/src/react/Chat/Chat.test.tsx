@@ -181,6 +181,15 @@ describe("Chat surface", () => {
 		expect(onRetry).toHaveBeenCalledOnce();
 	});
 
+	it("labels the step retry in Arabic by default and lets retryLabel win", () => {
+		const onRetry = vi.fn();
+		const { getByRole, rerender } = render(<ChatStep locale="ar" name="بيزا" onRetry={onRetry} />);
+		fireEvent.click(getByRole("button", { name: "إعادة المحاولة" }));
+		expect(onRetry).toHaveBeenCalledOnce();
+		rerender(<ChatStep locale="ar" name="بيزا" onRetry={onRetry} retryLabel="حاول مرة أخرى" />);
+		expect(getByRole("button", { name: "حاول مرة أخرى" })).toBeInTheDocument();
+	});
+
 	it("uses the English placeholder by default", () => {
 		const { getByRole } = render(<ChatComposer onSend={() => {}} />);
 		expect(getByRole("textbox", { name: "Message" })).toHaveAttribute("placeholder", "Ask anything");

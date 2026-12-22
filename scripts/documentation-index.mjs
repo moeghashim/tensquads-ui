@@ -7,6 +7,56 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const componentsRoot = join(root, "packages/ui/src/react");
 export const site = "https://tensquads-ui-preview.moe-678.workers.dev";
 
+const cells = (line) =>
+	line
+		.replace(/^\|/, "")
+		.replace(/\|\s*$/, "")
+		.split(/(?<!\\)\|/)
+		.map((cell) => cell.trim().replaceAll("\\|", "|"));
+const unquote = (value) => value.replace(/^`([^`]*)`$/, "$1");
+
+/** The first `tsx` block of a component page. It is the complete example. */
+export function pageExample(markdown) {
+	return markdown.match(/^```tsx\n([\s\S]*?)\n```$/m)?.[1];
+}
+
+/**
+ * The tables under `## Props`. A `| Prop | Type | Required | Default | Meaning |` table is a part.
+ * A `| Field | Type | Required | Meaning |` table is an object type. The `###` heading names it.
+ */
+export function pageProps(markdown) {
+	const section = markdown.split(/^## /m).find((part) => part.startsWith("Props\n"));
+	const tables = [];
+	let heading;
+	let table;
+	for (const line of section?.split("\n") ?? []) {
+		if (line.startsWith("### ")) {
+			heading = line.slice(4).replaceAll("`", "").trim();
+			table = undefined;
+		} else if (!line.startsWith("|")) table = undefined;
+		else if (!table) {
+			const columns = cells(line).map((cell) => cell.toLowerCase());
+			const kind = columns[0] === "prop" ? "props" : columns[0] === "field" ? "fields" : undefined;
+			table = { name: heading, kind, columns, rows: [] };
+			if (kind && columns.includes("type") && columns.includes("required")) tables.push(table);
+		} else if (!/^\|[\s|:-]+$/.test(line)) {
+			const values = cells(line);
+			const value = (column) => values[table.columns.indexOf(column)] ?? "";
+			table.rows.push({
+				name: unquote(values[0]),
+				type: unquote(value("type")),
+				required: value("required").toLowerCase() === "yes",
+				default: unquote(value("default")),
+				meaning: value("meaning"),
+			});
+		}
+	}
+	return tables.flatMap(({ name, kind, rows }) => {
+		const owners = kind === "props" && name ? name.split(/,\s*(?:and )?| and /) : [name];
+		return owners.map((owner) => ({ name: owner, kind, rows }));
+	});
+}
+
 export function documentationIndex() {
 	const entries = [];
 	for (const directory of readdirSync(componentsRoot, { withFileTypes: true }).filter((entry) =>
