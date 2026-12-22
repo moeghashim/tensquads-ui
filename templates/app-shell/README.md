@@ -25,9 +25,11 @@ The page:
 import { AppShell } from "./AppShell";
 
 export default function Page() {
-	return <AppShell locale="en" links={{ overview: "/", chat: "/chat" }} />;
+	return <AppShell locale="en" />;
 }
 ```
+
+Pass `links` for destinations your app provides.
 
 ## Data
 

@@ -40,8 +40,8 @@ Import the library stylesheets in order, then import `workflow-builder.css`:
 The gallery renders `WorkflowBuilder` inside its shared site header (`64px` tall, footer hidden) inside a `100dvh` flex column (`min-block-size: 38rem`) so `.builder` fills the remaining viewport height. A host app must supply:
 
 - A flex-column viewport container (`block-size: 100dvh; min-block-size: 38rem; display: flex; flex-direction: column`) so `.builder` and `.builder-stage` stretch to fill the screen.
-- The active `workflow` document, `locale` (`"en"` or `"ar"`), `dir` (`"ltr"` or `"rtl"`), `theme` (`"light"` or `"dark"`), and an optional `onTheme` callback to persist or apply theme changes.
-- Optional `breadcrumbLabel` (defaults to Nodes / العقد) and `renderBreadcrumbLink` (or `workflowsHref`, default `"/workflows"`) to link the breadcrumb back to the workflows list.
+- The active `workflow` document, `locale` (`"en"` or `"ar"`), optional `dir` (defaults to the locale direction), `theme` (`"light"` or `"dark"`), and an optional `onTheme` callback to persist or apply theme changes.
+- Optional `breadcrumbLabel` (defaults to Nodes / العقد) and `renderBreadcrumbLink` (or `workflowsHref`) to link the breadcrumb back to the workflows list.
 - Optional `extraCommands` (such as site page navigation) and `searchEventName` if an external header Search button should open the builder's `CommandPalette`.
 - Optional `commandPalette` to render the builder's commands with a host palette that accepts the same props as `CommandPalette`; the gallery uses it to add site search under the builder commands.
 
@@ -49,10 +49,12 @@ The gallery renders `WorkflowBuilder` inside its shared site header (`64px` tall
 import { demoWorkflow } from "./demo-workflows";
 import { WorkflowBuilder } from "./WorkflowBuilder";
 
+const locale = "en";
+
 export default function Page() {
 	return (
 		<div style={{ blockSize: "100dvh", minBlockSize: "38rem", display: "flex", flexDirection: "column" }}>
-			<WorkflowBuilder workflow={demoWorkflow("support", "en")} locale="en" dir="ltr" theme="light" />
+			<WorkflowBuilder workflow={demoWorkflow("support", locale)} locale={locale} theme="light" />
 		</div>
 	);
 }

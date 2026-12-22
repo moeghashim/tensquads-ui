@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -228,6 +228,8 @@ describe("tensquads-ui add", () => {
 		const { out } = await run(["add", "dashboard", "web/screens"], cwd);
 		expect(existsSync(join(cwd, "web/screens/dashboard/Dashboard.tsx"))).toBe(true);
 		expect(out).toContain('import { Dashboard } from "./screens/dashboard/Dashboard";');
+		expect(out).toContain("npx tensquads-ui add app-shell web/screens for its files");
+		expect(out).toContain('import { AppShell } from "./screens/app-shell/AppShell";');
 	});
 
 	it.each(["app", "src/app"])("prints the paths for the Next.js layout in %s", async (folder) => {
@@ -245,6 +247,19 @@ describe("tensquads-ui add", () => {
 		const { out } = await run(["add", "onboarding"], cwd);
 		expect(out).toMatch(/\d+ images in src\/tensquads\/onboarding\/assets\/ \(new\)/);
 		expect(out).not.toContain(".webp");
+	});
+
+	it("refuses an occupied path even when the preflight read returns ENOENT", async () => {
+		const cwd = await makeTempDir();
+		const folder = join(cwd, "src/tensquads/dashboard");
+		await mkdir(folder, { recursive: true });
+		const target = join(cwd, "missing");
+		await symlink(target, join(folder, "Dashboard.tsx"));
+
+		const { code, err } = await run(["add", "dashboard"], cwd);
+		expect(code).toBe(1);
+		expect(toPosix(err)).toContain("src/tensquads/dashboard/Dashboard.tsx");
+		expect(existsSync(target)).toBe(false);
 	});
 
 	it("refuses to overwrite a changed file, names it and writes nothing", async () => {
@@ -287,11 +302,14 @@ describe("tensquads-ui add", () => {
 		expect(await readFile(join(cwd, "src/tensquads/dashboard/Dashboard.tsx"), "utf8")).toBe("mine");
 	});
 
-	it("refuses an unknown template with the closest name", async () => {
+	it.each([
+		["dashbord", "dashboard"],
+		["list-detai", "list-detail"],
+	])("refuses %s and suggests the closest template", async (input, expected) => {
 		const cwd = await makeTempDir();
-		const { code, err } = await run(["add", "dashbord"], cwd);
+		const { code, err } = await run(["add", input], cwd);
 		expect(code).toBe(1);
-		expect(err).toContain('Did you mean "dashboard"?');
+		expect(err).toContain(`Did you mean "${expected}"?`);
 		expect(await readdir(cwd)).toEqual([]);
 	});
 

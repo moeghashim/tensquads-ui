@@ -83,6 +83,16 @@ function distance(left, right) {
 
 export function closestName(input, names) {
 	const wanted = input.toLowerCase();
+	let nearest;
+	let best = Infinity;
+	for (const name of names) {
+		const edits = distance(wanted, name.toLowerCase());
+		if (edits < best) {
+			best = edits;
+			nearest = name;
+		}
+	}
+	if (best <= 2) return nearest;
 	// A part name such as SidebarAgent belongs to the page whose name starts it.
 	const prefix = names
 		.filter((name) => name.length >= 4 && wanted.startsWith(name.toLowerCase()))
@@ -90,10 +100,7 @@ export function closestName(input, names) {
 	if (prefix) return prefix;
 	// The start of a name, such as "team" for team-board.
 	const longer = names.find((name) => wanted.length >= 4 && name.toLowerCase().startsWith(wanted));
-	if (longer) return longer;
-	return [...names].sort(
-		(left, right) => distance(wanted, left.toLowerCase()) - distance(wanted, right.toLowerCase()),
-	)[0];
+	return longer ?? nearest;
 }
 
 async function listFiles(directory, prefix = "") {
@@ -191,7 +198,7 @@ function entryPoint(cwd, target) {
 	return { base, styles: `${file} (for example ${posix.join(folder, "main.tsx")})`, page: file };
 }
 
-async function nextSteps({ template, closure, packageRoot, cwd, target }) {
+async function nextSteps({ template, closure, packageRoot, cwd, target, targetArg }) {
 	const entry = entryPoint(cwd, target);
 	// `path` is relative to the templates folder, as in "dashboard/Dashboard".
 	const specifier = (path) => dotted(toPosix(relative(entry.base, join(target, path))));
@@ -214,7 +221,11 @@ async function nextSteps({ template, closure, packageRoot, cwd, target }) {
 	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
 	const pages = fences(copyIt, "tsx");
 	for (const [index, { code, lead }] of pages.entries()) {
-		const title = index === 0 ? `3. The page, for ${entry.page}:` : lead.replace(/`/g, "");
+		let title = index === 0 ? `3. The page, for ${entry.page}:` : lead.replace(/`/g, "");
+		if (index && targetArg) {
+			const folder = /^[\w./-]+$/.test(targetArg) ? targetArg : `'${targetArg.replaceAll("'", "'\\''")}'`;
+			title = title.replace("add app-shell", (command) => `${command} ${folder}`);
+		}
 		const rebased = code.replace(/(["'])(\.\.?\/[^"']+)\1/g, (match, quote, path) => {
 			const inTemplates = fromTemplate(path);
 			return templateExists(inTemplates, packageRoot) ? `${quote}${specifier(inTemplates)}${quote}` : match;
@@ -235,7 +246,7 @@ async function nextSteps({ template, closure, packageRoot, cwd, target }) {
 	}
 	lines.push(
 		"",
-		'Arabic: set lang="ar" dir="rtl" on <html> and pass locale="ar".',
+		'Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".',
 		"Component pages: npx tensquads-ui docs <Component>",
 	);
 	return lines;
@@ -286,7 +297,7 @@ async function addTemplate({ name, targetArg, force, dryRun, packageRoot, cwd, s
 	if (!dryRun) {
 		for (const file of writes) {
 			await mkdir(dirname(file.destination), { recursive: true });
-			await writeFile(file.destination, file.content);
+			await writeFile(file.destination, file.content, { flag: force ? "w" : "wx" });
 		}
 	}
 
@@ -309,7 +320,7 @@ async function addTemplate({ name, targetArg, force, dryRun, packageRoot, cwd, s
 		stdout(`  ${shown(file.destination)} (${state})`);
 	}
 	for (const [key, count] of images) stdout(`  ${count} images in ${key}`);
-	for (const line of await nextSteps({ template, closure, packageRoot, cwd, target })) stdout(line);
+	for (const line of await nextSteps({ template, closure, packageRoot, cwd, target, targetArg })) stdout(line);
 	return 0;
 }
 
