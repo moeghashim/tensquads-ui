@@ -179,7 +179,7 @@ export function WebsiteStage({
 					<Button type="button" variant="outline" size="md" onClick={onBackToResearch}>
 						{common.backToResearch}
 					</Button>
-					<Button type="button" variant="solid" size="md" onClick={onContinueToMenu}>
+					<Button type="button" variant="outline" size="md" onClick={onContinueToMenu}>
 						{common.viewMenu}
 					</Button>
 				</div>

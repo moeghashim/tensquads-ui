@@ -21,6 +21,8 @@ export interface PetraBarProps {
 	readonly onOpenChange: (open: boolean) => void;
 	readonly nextLabel?: string;
 	readonly onNext?: () => void;
+	/** The work of this stage is done, so the next step is the main action. */
+	readonly nextReady?: boolean;
 	/** Petra's name button that opens the squad popover. */
 	readonly squad: ReactNode;
 	readonly inputRef: RefObject<HTMLInputElement | null>;
@@ -42,6 +44,7 @@ export const PetraBar = memo(function PetraBar({
 	onOpenChange,
 	nextLabel,
 	onNext,
+	nextReady = false,
 	squad,
 	inputRef,
 	hidden,
@@ -104,7 +107,14 @@ export const PetraBar = memo(function PetraBar({
 						{ask.label}
 					</Button>
 					{nextLabel && onNext ? (
-						<Button type="button" size="sm" pill variant="outline" onClick={onNext}>
+						<Button
+							type="button"
+							size="sm"
+							pill
+							variant={nextReady ? "solid" : "outline"}
+							data-next={nextReady ? "ready" : "waiting"}
+							onClick={onNext}
+						>
 							{copy.next(nextLabel)}
 						</Button>
 					) : null}

@@ -261,7 +261,10 @@
 .ob-stages button {
 	position: relative;
 	z-index: 1;
-	transition: color var(--ts-duration-basic) var(--ts-ease-basic);
+	transition:
+		background-color var(--ts-duration-basic) var(--ts-ease-basic),
+		color var(--ts-duration-basic) var(--ts-ease-basic),
+		scale var(--ts-duration-press) var(--ts-ease-pop);
 }
 .ob-stages button[aria-current] {
 	background: var(--ts-primary-solid);
@@ -335,11 +338,18 @@
 	padding: var(--ts-space-2) var(--ts-space-3);
 	border-block-end: 1px solid var(--ts-border-subtle);
 }
+.ob-tools__site {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--ts-space-2);
+	min-inline-size: 0;
+	margin-inline-end: auto;
+}
 .ob-tools bdi {
 	overflow-wrap: anywhere;
 	color: var(--ts-text-secondary);
 	font-size: var(--ts-text-xs-font-size);
-	margin-inline-end: auto;
 }
 .ob-expand {
 	border-block-start: 1px solid var(--ts-border-subtle);
@@ -602,7 +612,7 @@
 		padding: var(--ts-space-1);
 		gap: var(--ts-space-2);
 	}
-	.ob-tools bdi {
+	.ob-tools__site {
 		flex-basis: 100%;
 	}
 }
@@ -947,6 +957,11 @@
 	.ob-research[data-research-phase="live"] [data-ob-morph="map"] {
 		order: -1;
 	}
+
+	/* The table takes the wider share, so every column shows in full from 1440 px up. */
+	.ob-research .ob-grid-2:has([data-ob-morph="feed"]) {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+	}
 }
 
 .ob-research-stats {
@@ -1015,6 +1030,29 @@
 .ob-table-scroll {
 	overflow-x: auto;
 	inline-size: 100%;
+	container-type: inline-size;
+}
+
+/* In a narrow card the table drops columns, so the hours are never cut. The map and the charts keep
+   the distance and the rating. */
+@container (max-width: 34rem) {
+	.ob-table-scroll .ts-data-table :is(th, td):nth-child(2) {
+		display: none;
+	}
+
+	.ob-table-scroll .ts-data-table :is(th, td) {
+		padding-inline: var(--ts-space-2);
+	}
+
+	.ob-table-scroll .ts-data-table td:first-child {
+		white-space: normal;
+	}
+}
+
+@container (max-width: 26rem) {
+	.ob-table-scroll .ts-data-table :is(th, td):nth-child(3) {
+		display: none;
+	}
 }
 
 .ob-table-name {
@@ -1050,6 +1088,62 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--ts-space-3);
+}
+
+.ob-live-hours {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-4);
+}
+
+.ob-live-hours > :first-child {
+	flex: none;
+}
+
+/* The work of the stage: running, then done. Its place is the same in both states. */
+.ob-stage-status {
+	display: flex;
+}
+
+.ob-page-head .ob-stage-status {
+	margin-block-end: var(--ts-space-2);
+}
+
+.ob-stage-status .ts-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ts-space-1);
+}
+
+.ob-stage-status__mark {
+	display: inline-grid;
+	place-items: center;
+	inline-size: var(--ts-icon-xs);
+	block-size: var(--ts-icon-xs);
+}
+
+.ob-stage-status[data-fresh="true"] .ts-badge {
+	animation: ob-status-edge var(--ts-duration-spring-gentle) var(--ts-ease-basic);
+}
+
+.ob-stage-status[data-fresh="true"] path {
+	stroke-dasharray: 1;
+	animation: ob-draw var(--ts-duration-spring-smooth) var(--ts-ease-enter) both;
+}
+
+@keyframes ob-status-edge {
+	from {
+		box-shadow: 0 0 0 0 var(--ts-success-solid);
+	}
+	to {
+		box-shadow: 0 0 0 var(--ts-space-2) transparent;
+	}
+}
+
+@keyframes ob-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
 }
 
 /* Review themes */
@@ -1279,6 +1373,37 @@
 	}
 }
 
+/* Press and hover (DESIGN.md §5). Library buttons bring their own. */
+.ob-shell :is(.ob-expand, .ob-agent-pill, .ob-fallback-card, .ob-petra-bar__toggle, .ob-mic) {
+	transition:
+		background-color var(--ts-duration-basic) var(--ts-ease-basic),
+		border-color var(--ts-duration-basic) var(--ts-ease-basic),
+		color var(--ts-duration-basic) var(--ts-ease-basic),
+		scale var(--ts-duration-press) var(--ts-ease-pop);
+}
+
+.ob-shell :is(.ob-stages button, .ob-expand, .ob-agent-pill, .ob-fallback-card, .ob-petra-bar__toggle, .ob-mic):active {
+	scale: 0.97;
+}
+
+.ob-toggle-pill,
+.ob-status-strip {
+	transition: background-color var(--ts-duration-basic) var(--ts-ease-basic);
+}
+
+.ob-toggle-pill:hover,
+.ob-status-strip:hover {
+	background: var(--ts-surface-secondary);
+}
+
+.ob-toggle-pill:active,
+.ob-status-strip:active,
+.ob-stages button:not([aria-current]):active,
+.ob-expand:active,
+.ob-research .ts-data-table tbody tr[tabindex]:active {
+	background: var(--ts-ghost-active);
+}
+
 /* Reduced motion (D36): loops stop, one-shot rises become fades. */
 @media (prefers-reduced-motion: reduce) {
 	.ob-finding-copy {
@@ -1288,8 +1413,14 @@
 	.ob-research-stats [data-arrived] .ts-stat-tile__value {
 		animation: none;
 	}
-	.ob-working-dot {
+	.ob-working-dot,
+	.ob-stage-status[data-fresh="true"] .ts-badge,
+	.ob-stage-status[data-fresh="true"] path {
 		animation: none;
+	}
+	.ob-shell
+		:is(.ob-stages button, .ob-expand, .ob-agent-pill, .ob-fallback-card, .ob-petra-bar__toggle, .ob-mic):active {
+		scale: none;
 	}
 	.ob-brief-sheet__value[data-fresh] {
 		animation: ob-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
@@ -1306,6 +1437,17 @@
 
 [data-ts-motion-reduced] .ob-finding-copy {
 	display: none;
+}
+
+[data-ts-motion-reduced] .ob-stage-status[data-fresh="true"] .ts-badge,
+[data-ts-motion-reduced] .ob-stage-status[data-fresh="true"] path {
+	animation: none;
+}
+
+[data-ts-motion-reduced]
+	.ob-shell
+	:is(.ob-stages button, .ob-expand, .ob-agent-pill, .ob-fallback-card, .ob-petra-bar__toggle, .ob-mic):active {
+	scale: none;
 }
 
 [data-ts-motion-reduced] .ob-research-stats [data-slot="stat-tile"][data-stat-edge],

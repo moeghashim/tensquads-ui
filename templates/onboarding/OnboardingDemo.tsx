@@ -67,6 +67,7 @@ import { MenuKiosk as MenuKioskView } from "./menu/MenuKiosk";
 import { formatOnboardingNumber, prefersReducedMotion, resolveWebsiteSections } from "./onboarding-logic";
 import { PetraBar } from "./PetraBar";
 import { type ResearchPhase, ResearchStage as ResearchStageView } from "./ResearchStage";
+import { StageStatus } from "./StageStatus";
 import { settleStageTransition, transitionStage } from "./stage-transition";
 import { TopBar } from "./TopBar";
 import { WebsiteStage as WebsiteStageView } from "./WebsiteStage";
@@ -437,6 +438,11 @@ export function OnboardingDemo({
 	);
 
 	const fullLabel = ar ? "صفحة كاملة" : "Full page";
+	// The confirmation stays in the tool row, which is in view wherever the preview has scrolled.
+	const siteStatus =
+		stage === "website" ? (
+			<StageStatus done={build.done} runningLabel={common.websiteRunning} doneLabel={common.websiteDone} />
+		) : null;
 	return (
 		<div
 			ref={shellRef}
@@ -495,13 +501,17 @@ export function OnboardingDemo({
 							<Button size="sm" onClick={() => collapse("chat")}>
 								{ar ? "اسأل بترا" : "Ask Petra"}
 							</Button>
+							{siteStatus}
 						</div>
 					) : preview ? (
 						<div className="ob-tools">
-							<bdi dir="ltr">
-								{dataset.domain}
-								{stage === "menu" ? "/menu" : ""}
-							</bdi>
+							<div className="ob-tools__site">
+								<bdi dir="ltr">
+									{dataset.domain}
+									{stage === "menu" ? "/menu" : ""}
+								</bdi>
+								{siteStatus}
+							</div>
 							{stage === "menu" ? (
 								<div className="ob-devices">
 									<Button
@@ -627,6 +637,7 @@ export function OnboardingDemo({
 							onOpenChange={setConversationOpen}
 							nextLabel={nextStage?.[locale].label}
 							onNext={onNext}
+							nextReady={stage === "market" ? research.done : build.done}
 							squad={squad}
 							inputRef={barInput}
 							hidden={expanded}
