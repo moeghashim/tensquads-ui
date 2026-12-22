@@ -773,18 +773,39 @@ describe("BuildStatus stage handoff", () => {
 		expect(slot(container, "build-status-segment")[2]).toHaveAttribute("data-fresh", "");
 	});
 
-	it("keeps one picture through a second change during the motion, then settles", async () => {
-		layout();
-		const { container, rerender } = render(panel(at(1), "First"));
-		rerender(panel(at(2), "Second"));
-		rerender(panel(at(3), "Third"));
+	describe.each([true, false])("interrupted handoff with scene=%s", (withScene) => {
+		it.each([
+			{ opacity: "0", kept: "First", discarded: "Second" },
+			{ opacity: "0.5", kept: "First", discarded: "Second" },
+			{ opacity: "0.75", kept: "Second", discarded: "First" },
+		])("keeps only the $kept picture when interrupted at opacity $opacity", async ({ opacity, kept, discarded }) => {
+			layout();
+			const card = (stage: number, name: string) =>
+				withScene ? (
+					<BuildStatus heading="Build status" stages={at(stage)} title="Working" progress={0.25}>
+						{name}
+					</BuildStatus>
+				) : (
+					panel(at(stage), name)
+				);
+			const { container, rerender } = render(card(1, "First"));
+			rerender(card(2, "Second"));
+			const picture = container.querySelector<HTMLElement>(".ts-build-status__ghost");
+			const incoming = withScene
+				? container.querySelector<HTMLElement>('[data-slot="build-status-scene"]')
+				: screen.getByRole("progressbar");
+			if (!picture || !incoming) throw new Error("Missing outgoing picture or incoming content");
+			picture.style.opacity = "0.4";
+			incoming.style.opacity = opacity;
+			rerender(card(3, "Third"));
 
-		const pictures = container.querySelectorAll(".ts-build-status__ghost");
-		expect(pictures).toHaveLength(1);
-		expect(pictures[0]).toHaveTextContent("Second");
-		expect(pictures[0]).not.toHaveTextContent("First");
-		await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
-		expect(container.querySelectorAll("[data-handoff-picture], [data-handoff-enter]")).toHaveLength(0);
+			const pictures = container.querySelectorAll(".ts-build-status__ghost");
+			expect(pictures).toHaveLength(1);
+			expect(pictures[0]).toHaveTextContent(kept);
+			expect(pictures[0]).not.toHaveTextContent(discarded);
+			await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
+			expect(container.querySelectorAll("[data-handoff-picture], [data-handoff-enter]")).toHaveLength(0);
+		});
 	});
 
 	it("preserves the scene and footer wrappers and their child state across stage changes", () => {

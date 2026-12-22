@@ -335,7 +335,6 @@ function QueryText({ query, run }: { query: string; run: number }) {
 			className="ts-search-activity__query-text"
 			data-slot="search-activity-query"
 			data-typing={run > 0 ? "" : undefined}
-			style={{ "--search-activity-letters": Math.max(1, Array.from(query).length) } as CSSProperties}
 		>
 			{query}
 		</span>
@@ -409,20 +408,15 @@ export function SearchActivity({
 			<div className="ts-search-activity__sheet" data-slot="search-activity-sheet">
 				<p className="ts-search-activity__search" data-slot="search-activity-search">
 					<SearchIcon />
-					<span className="ts-search-activity__query">
+					<span
+						className="ts-search-activity__query"
+						style={{ "--search-activity-letters": Math.max(1, Array.from(query ?? "").length) } as CSSProperties}
+					>
 						{query ? (
 							<Fragment key={memory.queryRun}>
 								<span className="ts-motion-sr-text">{`${labels.query}: `}</span>
 								<QueryText query={query} run={memory.queryRun} />
-								{memory.queryRun > 0 ? (
-									<span
-										className="ts-search-activity__caret"
-										aria-hidden="true"
-										style={
-											{ "--search-activity-letters": Math.max(1, Array.from(query).length) } as CSSProperties
-										}
-									/>
-								) : null}
+								{memory.queryRun > 0 ? <span className="ts-search-activity__caret" aria-hidden="true" /> : null}
 							</Fragment>
 						) : null}
 					</span>
