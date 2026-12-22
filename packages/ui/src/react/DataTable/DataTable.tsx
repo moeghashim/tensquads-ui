@@ -157,12 +157,27 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect, sor
 			setOverflows(overflow);
 			scroll.style.scrollPaddingInlineEnd = overflow ? `${pinned.offsetWidth}px` : "";
 		};
+		// Native tab navigation can leave a control inside the viewport but behind the sticky cell.
+		const revealFocus = (event: FocusEvent) => {
+			const target = event.target;
+			if (!(target instanceof Element) || target.closest(".is-pinned")) return;
+			const cell = target.closest("th, td");
+			if (!cell || cell.closest("table") !== pinned.closest("table")) return;
+			const edge = pinned.getBoundingClientRect();
+			const focus = target.getBoundingClientRect();
+			const rtl = getComputedStyle(scroll).direction === "rtl";
+			const overlap = rtl ? edge.right - focus.left : focus.right - edge.left;
+			// Leave room for the 2px outline and its 2px offset.
+			if (overlap > -4) scroll.scrollLeft += (rtl ? -1 : 1) * Math.ceil(overlap + 4);
+		};
+		scroll.addEventListener("focusin", revealFocus);
 		const observer = new ResizeObserver(measure);
 		observer.observe(scroll);
 		observer.observe(pinned, { box: "border-box" });
 		if (scroll.firstElementChild) observer.observe(scroll.firstElementChild);
 		measure();
 		return () => {
+			scroll.removeEventListener("focusin", revealFocus);
 			observer.disconnect();
 			scroll.style.scrollPaddingInlineEnd = "";
 		};
