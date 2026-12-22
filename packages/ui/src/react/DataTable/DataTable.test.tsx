@@ -160,7 +160,17 @@ describe("DataTable sort, pin and row controls", () => {
 						id: "a",
 						cells: {
 							store: "Harbor Grill",
-							orders: <a href="#orders">Orders</a>,
+							orders: (
+								<>
+									<a href="#orders">Orders</a>
+									<span role="slider" aria-label="Quantity" aria-valuenow={1} tabIndex={0}>
+										<span>Track</span>
+									</span>
+									<span contentEditable suppressContentEditableWarning>
+										<span>Note</span>
+									</span>
+								</>
+							),
 							action: (
 								<button type="button" onClick={onOpen}>
 									<span>Open</span>
@@ -174,6 +184,8 @@ describe("DataTable sort, pin and row controls", () => {
 		);
 		fireEvent.click(screen.getByText("Open"));
 		fireEvent.click(screen.getByRole("link"));
+		fireEvent.click(screen.getByText("Track"));
+		fireEvent.click(screen.getByText("Note"));
 		expect(onOpen).toHaveBeenCalledTimes(1);
 		expect(onRowSelect).not.toHaveBeenCalled();
 		fireEvent.click(screen.getByText("Harbor Grill"));

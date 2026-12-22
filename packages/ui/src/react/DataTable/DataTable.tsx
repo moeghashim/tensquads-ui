@@ -33,7 +33,9 @@ export type DataTableProps = {
 };
 
 const INTERACTIVE =
-	"a[href],button,input,select,textarea,label,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=menuitem]";
+	"a[href],button,input,select,textarea,label,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=menuitem]," +
+	"[role=slider],[role=radio],[role=combobox],[role=textbox],[role=spinbutton],[role=tab],[role=option]," +
+	"[role=menuitemcheckbox],[role=menuitemradio],[contenteditable]:not([contenteditable=false])";
 
 /** True when the event comes from a control in the row, or from a popup that a control opened. */
 function fromControl(event: { target: EventTarget; currentTarget: Element }) {
