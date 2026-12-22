@@ -122,8 +122,8 @@ test("Markdown twins preserve source content and the HTML locale", async ({ page
 	const arabic = await request.get(expectedHref);
 	expect(arabic.headers()["content-type"]).toBe(markdownType);
 	const arabicText = await arabic.text();
-	expect(arabicText).toMatch(/^# مكوّنات واجهة للأشخاص والوكلاء/);
-	expect(arabicText).toContain("بنّاء");
+	expect(arabicText).toMatch(/^# فريقك كله على شاشة واحدة/);
+	expect(arabicText).toContain("مكوّنات حقيقية بلغتين ومظهرين.");
 	expect(await (await request.get("/foundations/colour.md?locale=ar")).text()).toContain("الألوان");
 });
 

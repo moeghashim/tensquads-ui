@@ -138,6 +138,7 @@ describe("e2e-select script", () => {
 			"e2e/design-reference.spec.ts",
 			"e2e/find-by-task.spec.ts",
 			"e2e/guided-examples.spec.ts",
+			"e2e/home-stage.spec.ts",
 			"e2e/layer-css.spec.ts",
 			"e2e/locale-theme-smoke-1.spec.ts",
 			"e2e/nodes-builder.spec.ts",
