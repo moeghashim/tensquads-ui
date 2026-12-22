@@ -204,7 +204,9 @@
 		position: absolute;
 		inset-block: 0;
 		inset-inline-end: 0;
-		inline-size: calc(var(--ts-build-status-bar, 0%) * 0.4);
+		inline-size: 100%;
+		transform-origin: calc(50% + var(--ts-build-status-sign) * 50%) center;
+		scale: calc(var(--ts-build-status-bar, 0%) * 0.4) 1;
 		background: linear-gradient(90deg, transparent, var(--ts-primary-solid-hover), transparent);
 		animation: ts-build-status-sheen 1.6s var(--ts-ease-move) infinite;
 	}
@@ -343,7 +345,7 @@
 	[data-handoff] .ts-build-status__now > .ts-build-status__bar,
 	[data-handoff] .ts-build-status__now > .ts-build-status__scene,
 	[data-handoff] .ts-build-status__now > .ts-build-status__footer {
-		animation: ts-build-status-rise var(--ts-duration-enter) var(--ts-ease-enter)
+		animation: ts-build-status-handoff-rise var(--ts-duration-enter) var(--ts-ease-enter)
 			calc(var(--ts-duration-exit) / 2) both;
 	}
 
@@ -382,6 +384,19 @@
 		from {
 			opacity: 0;
 			transform: translateY(var(--ts-space-1-5));
+		}
+	}
+
+	@keyframes ts-build-status-handoff-rise {
+		from {
+			opacity: 0;
+			transform: translateY(var(--ts-space-1-5));
+		}
+	}
+
+	@keyframes ts-build-status-handoff-fade {
+		from {
+			opacity: 0;
 		}
 	}
 
@@ -428,10 +443,10 @@
 	/* The light starts just before the visible part of the fill and leaves past its end. */
 	@keyframes ts-build-status-sheen {
 		from {
-			translate: calc(var(--ts-build-status-sign) * -250%) 0;
+			transform: translateX(calc(var(--ts-build-status-sign) * -250%));
 		}
 		to {
-			translate: calc(var(--ts-build-status-sign) * 100%) 0;
+			transform: translateX(calc(var(--ts-build-status-sign) * 100%));
 		}
 	}
 
@@ -460,7 +475,7 @@
 	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__footer,
 	.ts-build-status__label[data-handoff-enter]:is([data-ts-motion-reduced] *),
 	.ts-build-status__row[data-handoff-enter]:is([data-ts-motion-reduced] *) .ts-build-status__row-text {
-		animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
+		animation: ts-build-status-handoff-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
 	}
 
 	.ts-build-status__row[data-handoff-enter]:is([data-ts-motion-reduced] *),
@@ -494,7 +509,7 @@
 		[data-handoff] .ts-build-status__now > .ts-build-status__footer,
 		.ts-build-status__label[data-handoff-enter],
 		.ts-build-status__row[data-handoff-enter] .ts-build-status__row-text {
-			animation: ts-motion-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
+			animation: ts-build-status-handoff-fade var(--ts-duration-basic) var(--ts-ease-basic) both;
 		}
 
 		.ts-build-status__row[data-handoff-enter],

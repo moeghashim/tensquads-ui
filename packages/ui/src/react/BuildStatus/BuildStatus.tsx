@@ -395,6 +395,9 @@ class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null>
 			removePictures();
 			for (const element of fresh) element.removeAttribute("data-fresh");
 			for (const element of entering) element.removeAttribute(ENTER);
+			for (const text of scope.querySelectorAll(".ts-build-status__now > .ts-build-status__now-head [data-rise]")) {
+				text.removeAttribute("data-rise");
+			}
 			scope.removeAttribute(HANDOFF);
 			this.settled = undefined;
 		};

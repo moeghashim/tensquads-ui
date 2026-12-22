@@ -318,7 +318,7 @@ export function BuildStatusPreview({ locale, stream }: { locale: Locale; stream:
 						heading={copy.heading}
 						stages={stagesAt(copy, handoff)}
 						title={handoffStage ? (copy.titles[handoffStage.id]?.running ?? "") : ""}
-						status={copy.status(1, TASKS_PER_STAGE)}
+						status={copy.status(handoff === 0 ? 2 : 1, TASKS_PER_STAGE)}
 						progress={[0.5, 0.75, 0.25, 0.6, 0.4][handoff]}
 						footer={handoffStage?.nextDetail}
 						locale={locale}

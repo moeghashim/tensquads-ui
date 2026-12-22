@@ -34,6 +34,15 @@ test("BuildStatus hands the work from one stage to the next", async ({ page }) =
 	await expect.poll(() => finiteAnimations(panel)).toBe(0);
 
 	const next = page.getByRole("button", { name: "Next stage", exact: true });
+	const task = panel.locator('[data-slot="build-status-status"]');
+	await page.getByRole("button", { name: "Previous stage", exact: true }).click();
+	await expect(task).toHaveText("Task 2 of 4");
+	await expect(panel).not.toHaveAttribute("data-handoff");
+	await next.click();
+	await expect(task).toHaveText("Task 1 of 4");
+	await expect(panel).not.toHaveAttribute("data-handoff");
+	await expect.poll(() => finiteAnimations(panel)).toBe(0);
+
 	// Read the panel right after React commits the click, while the handoff plays.
 	const started = await next.evaluate(async (button) => {
 		const root = document.querySelector('[data-testid="build-status-handoff"]');
@@ -51,7 +60,8 @@ test("BuildStatus hands the work from one stage to the next", async ({ page }) =
 		);
 		const entrances = ["title", "status", "scene"].map((slot) => {
 			const element = root.querySelector(`[data-slot="build-status-${slot}"]`);
-			const effect = element?.getAnimations()[0]?.effect;
+			const animation = element?.getAnimations().find((item) => item.playState === "running");
+			const effect = animation?.effect;
 			if (!(effect instanceof KeyframeEffect)) throw new Error(`Missing ${slot} entrance`);
 			const { delay, duration } = effect.getTiming();
 			const frames = effect.getKeyframes();
@@ -66,6 +76,7 @@ test("BuildStatus hands the work from one stage to the next", async ({ page }) =
 	expect(status).toEqual(scene);
 	expect(started.portraits.every((count) => count > 0)).toBe(true);
 
+	await expect(task).toHaveText("Task 1 of 4");
 	await expect(panel.getByText("Step 3 of 5", { exact: true })).toBeVisible();
 	await expect(panel.getByRole("img", { name: "Step 3 of 5, Website" })).toBeVisible();
 	await expect(panel.getByRole("group", { name: "Now" }).getByText("Angkor is building your website")).toBeVisible();
