@@ -5,3 +5,6 @@ export declare function componentTableRowDescription(entry: {
 	summary: string;
 }): string;
 export declare function buildDocs(options?: { checkOnly?: boolean }): Promise<void>;
+export declare function pageProblems(markdown: string, parts: { name: string; props: string[] }[]): string[];
+export declare function compileExamples(examples: { name: string; code: string }[]): string;
+export declare function checkPages(): Promise<string[]>;
