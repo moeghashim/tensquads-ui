@@ -684,7 +684,11 @@ See [e2e/helpers/locale-theme-smoke.ts](e2e/helpers/locale-theme-smoke.ts) for r
 
 After `pnpm install`, each active e2e job runs `pnpm run ci:e2e-setup`. It runs three tasks at the same time: the browser packages with any missing browser (`ci:browser`), the preview build and, for a full plan, the shard plan (`ci:full-plan`). A failure of one task fails the job, and the log shows its output.
 
-[ci-browser-packages.mjs](scripts/ci-browser-packages.mjs) installs the Ubuntu packages that `playwright install --with-deps chromium` installs. CI caches the `.deb` files for each runner image and version, architecture and Playwright version. With a complete set, the script installs it with `dpkg`, without `apt-get update` and without a download. Without it, apt downloads the packages with its signature check on and then installs them. A download attempt has 90 seconds, and the next attempt uses the next Ubuntu mirror. The job fails when no attempt works. A new cache therefore takes package updates only when the runner image or Playwright changes. The Chromium cache key holds the image, the architecture, the Node and pnpm versions, the Playwright version and the browser revision.
+[ci-browser-packages.mjs](scripts/ci-browser-packages.mjs) installs the Ubuntu packages that `playwright install --with-deps chromium` installs. CI caches the `.deb` files for each runner image and version, architecture and Playwright version. The script checks the cached files against the manifest and installs them with `dpkg` without updating apt indexes or downloading packages.
+
+If the cache is missing, fails validation or does not install, apt tries each Ubuntu mirror in turn with signature checks enabled. Each mirror has a 90-second budget for the index update and package download. Installation runs offline outside that time limit. The job fails if all mirrors fail. After a failed installation, the script skips saving packages because a later download may omit packages already installed.
+
+The Chromium cache key holds the image, the architecture, the Node and pnpm versions, the Playwright version and the browser revision.
 
 The e2e and UI SDK update workflows use [apt-ubuntu-sources.sh](scripts/apt-ubuntu-sources.sh) to disable non-Ubuntu apt sources so vendor outages cannot block installation. The UI SDK update workflow still runs `playwright install --with-deps chromium`. If filtering fails, both workflows skip the install. The UI SDK bot records a verification failure and still runs the PR body and branch publication steps before failing the job.
 
