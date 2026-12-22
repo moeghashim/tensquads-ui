@@ -73,12 +73,14 @@ export function snapshotNow(card: HTMLElement): NowSnapshot {
 	ghost.setAttribute("aria-hidden", "true");
 	ghost.inert = true;
 	ghost.style.inlineSize = `${card.offsetWidth}px`;
-	ghost.style.blockSize = `${card.offsetHeight}px`;
+	// Mid-handoff the card shows less than its height; the copy must not reach past that edge.
+	const height = visibleHeight(card);
+	ghost.style.blockSize = `${height}px`;
 	const scene = card.querySelector<HTMLElement>(":scope > .ts-build-status__scene");
 	const opacity = scene ? getComputedStyle(scene).opacity : "";
 	if (opacity && opacity !== "1") ghost.style.setProperty("--ts-build-status-ghost-from", opacity);
 
-	return { ghost, height: visibleHeight(card), times };
+	return { ghost, height, times };
 }
 
 /** A clone starts its CSS animations again. Put each one where the original was, and hold it there. */

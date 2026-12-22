@@ -60,6 +60,62 @@ test("BuildStatus hands the work from one stage to the next", async ({ page }) =
 	await expect(panel.locator("[data-handoff-enter]")).toHaveCount(0);
 });
 
+test("BuildStatus keeps the old card as an inert picture and settles a second change", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
+
+	const panel = page.getByRole("region", { name: "Build status · Stage handoff", exact: true });
+	await expect(panel.getByRole("img", { name: "Step 2 of 5, Market" })).toBeVisible();
+	await expect.poll(() => finiteAnimations(panel)).toBe(0);
+
+	const next = page.getByRole("button", { name: "Next stage", exact: true });
+	// Read the panel right after React commits each click, while the handoff plays.
+	const seen = await next.evaluate(async (button) => {
+		const root = document.querySelector('[data-testid="build-status-handoff"]');
+		if (!root || !(button instanceof HTMLElement)) throw new Error("Missing handoff preview");
+		const commit = () =>
+			new Promise<void>((resolve) => {
+				const observer = new MutationObserver(() => {
+					observer.disconnect();
+					resolve();
+				});
+				observer.observe(root, { childList: true, subtree: true });
+				button.click();
+			});
+		const read = () => {
+			const picture = root.querySelector<HTMLElement>(".ts-build-status__ghost");
+			const ids = Array.from(root.querySelectorAll("[id]"), (element) => element.id);
+			const bar = root.querySelector('[role="progressbar"]');
+			return {
+				pictures: root.querySelectorAll(".ts-build-status__ghost").length,
+				inert: picture?.inert ?? false,
+				hidden: picture?.getAttribute("aria-hidden"),
+				duplicateIds: ids.length - new Set(ids).size,
+				dupes: ids.filter((id, i) => ids.indexOf(id) !== i),
+				value: bar?.getAttribute("aria-valuenow"),
+				// The indicator starts outside the track, so no value of the old stage shows.
+				fromEmpty: bar
+					?.querySelector('[data-slot="progress-indicator"]')
+					?.getAnimations()
+					.map((animation) => (animation as CSSAnimation).animationName),
+			};
+		};
+		await commit();
+		const first = read();
+		await commit();
+		return [first, read()];
+	});
+	for (const state of seen) {
+		expect(state).toMatchObject({ pictures: 1, inert: true, hidden: "true", duplicateIds: 0, value: "25" });
+		expect(state.fromEmpty).toContain("ts-build-status-fill");
+	}
+
+	await expect(panel.getByRole("img", { name: "Step 4 of 5, Menu" })).toBeVisible();
+	await expect(panel).not.toHaveAttribute("data-handoff");
+	await expect(panel.locator(".ts-build-status__ghost")).toHaveCount(0);
+	await expect(panel.locator("[data-handoff-picture], [data-handoff-enter]")).toHaveCount(0);
+});
+
 test("BuildStatus shows the static preview states with no input or button", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/components/BuildStatus");
 

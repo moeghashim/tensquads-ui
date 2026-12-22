@@ -722,6 +722,71 @@ describe("BuildStatus stage handoff", () => {
 		expect(screen.getByRole("img", { name: "Step 4 of 5, Menu" })).toBeInTheDocument();
 	});
 
+	it("leaves an inert picture of the old card while it fades, and removes it at the end", async () => {
+		layout();
+		const scene = (name: string) => (
+			<div id="scene-root">
+				<svg aria-hidden="true">
+					<linearGradient id="glow" />
+					<rect fill="url(#glow)" />
+				</svg>
+				<a href="#scene-root">{name}</a>
+			</div>
+		);
+		const card = (running: number, name: string) => (
+			<BuildStatus heading="Build status" stages={at(running)} title={name} progress={0.25}>
+				{scene(name)}
+			</BuildStatus>
+		);
+		const { container, rerender } = render(card(1, "Old work"));
+		rerender(card(2, "New work"));
+
+		const picture = container.querySelector<HTMLElement>(".ts-build-status__ghost");
+		expect(picture).toHaveTextContent("Old work");
+		expect(picture).toHaveAttribute("aria-hidden", "true");
+		expect(picture?.inert).toBe(true);
+		const ids = Array.from(container.querySelectorAll("[id]"), (element) => element.id);
+		expect(new Set(ids).size).toBe(ids.length);
+		expect(picture?.querySelector("rect")).toHaveAttribute("fill", "url(#glow-handoff)");
+		expect(picture?.querySelector("a")).toHaveAttribute("href", "#scene-root-handoff");
+		expect(picture?.querySelector("[data-ts-layout-key], [role], [data-slot^='build-status']")).toBeNull();
+		expect(screen.getAllByRole("progressbar")).toHaveLength(1);
+
+		await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
+		expect(container.querySelectorAll("[data-handoff-picture]")).toHaveLength(0);
+	});
+
+	it("gives the new stage its own bar, which never holds the value of the old stage", () => {
+		layout();
+		const { container, rerender } = render(panel(at(1)));
+		const complete = <BuildStatus heading="Build status" stages={at(1)} title="Working" progress={1} />;
+		rerender(complete);
+		const old = screen.getByRole("progressbar");
+		expect(old).toHaveAttribute("aria-valuenow", "100");
+
+		rerender(<BuildStatus heading="Build status" stages={at(2)} title="Working" progress={0.1} />);
+		const bar = screen.getByRole("progressbar");
+		expect(bar).not.toBe(old);
+		expect(bar).toHaveAttribute("aria-valuenow", "10");
+		expect(bar).toHaveAttribute("data-fresh", "");
+		expect(bar.style.getPropertyValue("--ts-build-status-bar")).toBe("10%");
+		expect(slot(container, "build-status-segment")[2]).toHaveAttribute("data-fresh", "");
+	});
+
+	it("keeps one picture through a second change during the motion, then settles", async () => {
+		layout();
+		const { container, rerender } = render(panel(at(1), "First"));
+		rerender(panel(at(2), "Second"));
+		rerender(panel(at(3), "Third"));
+
+		const pictures = container.querySelectorAll(".ts-build-status__ghost");
+		expect(pictures).toHaveLength(1);
+		expect(pictures[0]).toHaveTextContent("Second");
+		expect(pictures[0]).not.toHaveTextContent("First");
+		await waitFor(() => expect(root()).not.toHaveAttribute("data-handoff"));
+		expect(container.querySelectorAll("[data-handoff-picture], [data-handoff-enter]")).toHaveLength(0);
+	});
+
 	it("preserves the scene and footer wrappers and their child state across stage changes", () => {
 		layout();
 		function StageHistory({ stage }: { stage: number }) {
