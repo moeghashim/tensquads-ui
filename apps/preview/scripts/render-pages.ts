@@ -9,6 +9,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { galleryOrigin } from "../../../scripts/gallery-origin.ts";
 import { componentGroup } from "../src/catalog-groups.ts";
 import { adminViews } from "../src/dashboard-copy.ts";
 import { locales, pageAddress, pageFile, pagesFolder, themes } from "../src/prerendered.ts";
@@ -187,7 +188,7 @@ async function render() {
 			bytes += Buffer.byteLength(html);
 			for (const [, tag, value = ""] of html.matchAll(/<(a|iframe)\b[^>]*?\s(?:href|src)="([^"]*)"/g)) {
 				const link = new URL(decode(value), url);
-				if (link.origin !== url.origin) continue;
+				if (link.origin !== url.origin && link.origin !== galleryOrigin) continue;
 				const destination = link.pathname + link.search;
 				const opensFrame = link.searchParams.has("frame") || link.searchParams.has("isolated");
 				if (tag === "a" && destination !== address && opensFrame) {

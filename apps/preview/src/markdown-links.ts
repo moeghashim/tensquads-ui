@@ -1,17 +1,17 @@
+import { galleryOrigin } from "../../../scripts/gallery-origin";
 import { markdownPath } from "./markdown-path";
-import type { Locale } from "./state";
+import { type Locale, readerSearch } from "./state";
 import { isTemplate } from "./template-catalog";
 
 export const REPO_BLOB_BASE = "https://github.com/moeghashim/tensquads-ui/blob/main";
 
 export function formatSiteHref(sitePath: string, hash: string, search: Record<string, unknown>): string {
-	const params = new URLSearchParams();
-	for (const [key, value] of Object.entries(search)) {
-		if (value === undefined || value === null) continue;
-		params.set(key, String(value));
+	const url = new URL(sitePath, galleryOrigin);
+	for (const [key, value] of Object.entries(readerSearch(search))) {
+		if (value === undefined || value === null || url.searchParams.has(key)) continue;
+		url.searchParams.set(key, String(value));
 	}
-	const query = params.toString();
-	return `${sitePath}${query ? `?${query}` : ""}${hash}`;
+	return `${url.pathname}${url.search}${hash}`;
 }
 
 export type RewriteRepoLinkOptions =
@@ -44,8 +44,13 @@ function sitePathForRepoFile(repoPath: string, mode: RewriteRepoLinkOptions["mod
 
 export function rewriteRepoLink(href: string, sourceDir: string, options: RewriteRepoLinkOptions): string {
 	const trimmed = href.trim();
-	if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("/") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
-		return href;
+	if (!trimmed || trimmed.startsWith("#")) return href;
+	if (trimmed.startsWith("/") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+		if (options.mode !== "html") return href;
+		const url = URL.parse(trimmed, galleryOrigin);
+		if (url?.origin !== galleryOrigin || url.pathname.startsWith("//") || /\.[^/]+$/.test(url.pathname)) return href;
+		const path = url.pathname + url.search;
+		return options.siteHref ? options.siteHref(path, url.hash) : path + url.hash;
 	}
 
 	const normalizedDir = sourceDir.replace(/^\/+|\/+$/g, "");
@@ -58,12 +63,13 @@ export function rewriteRepoLink(href: string, sourceDir: string, options: Rewrit
 	const sitePath = sitePathForRepoFile(repoPath, options.mode);
 
 	if (sitePath) {
-		if (sitePath === "/llms.txt") return `${sitePath}${hash}`;
+		if (sitePath === "/llms.txt") return `${sitePath}${resolved.search}${hash}`;
 		if (options.mode === "markdown") {
 			const twinLocale = sitePath.startsWith("/components/") ? undefined : options.locale;
 			return `${markdownPath(sitePath, twinLocale)}${hash}`;
 		}
-		return options.siteHref ? options.siteHref(sitePath, hash) : `${sitePath}${hash}`;
+		const path = sitePath + resolved.search;
+		return options.siteHref ? options.siteHref(path, hash) : path + hash;
 	}
 
 	return `${REPO_BLOB_BASE}/${repoPath}${resolved.search}${hash}`;

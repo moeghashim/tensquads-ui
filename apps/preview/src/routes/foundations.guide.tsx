@@ -1,5 +1,5 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router";
-import guide from "../../../../DESIGN.md?raw";
+import markdown from "../../../../DESIGN.md?raw";
 import { llmsUrl } from "../components/design-reference";
 import { extractMarkdownToc, MarkdownProse } from "../components/docs/markdown-document";
 import { DocsLayout } from "../components/docs-layout";
@@ -16,7 +16,6 @@ import { getPreviewState, readerSearch } from "../state";
 
 export const Route = createFileRoute("/foundations/guide")({ component: DesignGuidePage });
 
-const markdown = guide.replaceAll("](https://tensquads-ui-preview.moe-678.workers.dev/", "](/");
 const guideToc = extractMarkdownToc(markdown, 2).map((item, index) => ({
 	...item,
 	active: index === 0,
