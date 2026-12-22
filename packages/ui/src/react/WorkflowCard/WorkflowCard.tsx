@@ -135,7 +135,7 @@ export function WorkflowCard({
 					))}
 				</dl>
 			</div>
-			{href && (
+			{(href || onAction) && (
 				<Menu>
 					<MenuTrigger
 						aria-label={labels.actions(name)}

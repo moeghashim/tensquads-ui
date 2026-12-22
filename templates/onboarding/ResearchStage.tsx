@@ -27,7 +27,7 @@ import {
 	squadmateCharacterName,
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { useId, useMemo, useState } from "react";
+import { useDeferredValue, useId, useMemo, useState } from "react";
 import type { ResearchSnapshot } from "./build-progress";
 import type { MenuKind } from "./data/menus";
 import { AGENT_ROLES, COMMON_COPY, getPathDataset, type PriceFilter } from "./data/onboarding-data";
@@ -39,6 +39,7 @@ import {
 	formatOnboardingSar,
 	resolveSelectedCompetitorId,
 } from "./onboarding-logic";
+import { StageStatus } from "./StageStatus";
 
 export type ResearchPhase = "live" | "result";
 
@@ -85,6 +86,9 @@ export function ResearchStage({
 		[dataset.competitors, priceFilter, openNowOnly],
 	);
 
+	// One render behind `phase` only when the live view becomes the report.
+	const shownPhase = useDeferredValue(phase);
+
 	const resolvedSelectedId = useMemo(
 		() => resolveSelectedCompetitorId(filteredCompetitors, selectedId),
 		[filteredCompetitors, selectedId],
@@ -99,15 +103,20 @@ export function ResearchStage({
 				data-research-phase="live"
 				data-research-state={research.done ? "done" : "searching"}
 			>
-				<div className="ob-page-head">
+				<div className="ob-page-head" data-ob-morph="head">
 					<div>
+						<StageStatus
+							done={research.done}
+							runningLabel={common.researchRunning}
+							doneLabel={common.researchDone}
+						/>
 						<h1 className="ob-page-title">
 							{copy.liveTitle} · {common.researchPriceLevel}
 						</h1>
 						<p className="ob-page-sub">{copy.liveSubtitle}</p>
 					</div>
 					<div className="ob-page-actions">
-						<Button type="button" variant="solid" size="md" onClick={onViewCompleted}>
+						<Button type="button" variant="outline" size="md" onClick={onViewCompleted}>
 							{common.viewCompletedResearch}
 						</Button>
 					</div>
@@ -120,6 +129,7 @@ export function ResearchStage({
 							<StatTile
 								key={stat.label}
 								aria-live="off"
+								data-ob-morph={`stat-${index}`}
 								data-landed={landed}
 								data-arrived={landed && travel?.arrived.has(index) ? "" : undefined}
 								label={stat.label}
@@ -131,8 +141,15 @@ export function ResearchStage({
 					})}
 				</div>
 
-				<div className="ob-grid-2">
+				{/* The place of the filter bar of the report, so the rows below do not move when it opens. */}
+				<div className="ob-filter-bar" aria-hidden="true">
+					<Skeleton variant="rect" width="min(100%, 20rem)" height="2.25rem" />
+				</div>
+
+				{/* The keys keep React from moving a live row into a row of the report. */}
+				<div key="live-row" className="ob-grid-2">
 					<ActivityFeed
+						data-ob-morph="feed"
 						heading={copy.liveFeedTitle}
 						subtitle={machuLabel}
 						squadmate="machu"
@@ -142,6 +159,7 @@ export function ResearchStage({
 					/>
 
 					<Card
+						data-ob-morph="map"
 						title={common.mapResolving}
 						subtitle={`${dataset.districtLabel[locale]} · ${dataset.radiusLabel[locale]}`}
 						actions={<Badge>{common.statusLoading}</Badge>}
@@ -155,17 +173,32 @@ export function ResearchStage({
 					</Card>
 				</div>
 
-				<div className="ob-grid-3">
-					{[0, 1, 2].map((slot) => (
-						<Card key={slot} title={copy.gapsTitle}>
-							<div className="ob-live-skels">
-								<Skeleton variant="text" width="45%" />
-								<Skeleton variant="text" width="85%" />
-								<Skeleton variant="rect" height="3.25rem" />
-							</div>
-						</Card>
-					))}
+				{/* The next rows of the report, in their shape. */}
+				<div key="live-charts" className="ob-grid-2">
+					<Card title={copy.priceChartTitle} subtitle={copy.priceChartSubtitle}>
+						<div className="ob-live-skels">
+							{["88%", "72%", "94%", "64%", "80%"].map((width) => (
+								<Skeleton key={width} variant="rect" width={width} height="1.5rem" />
+							))}
+						</div>
+					</Card>
+					<Card title={copy.scatterTitle} subtitle={copy.scatterSubtitle}>
+						<div className="ob-live-skels">
+							<Skeleton variant="rect" height="11.5rem" />
+						</div>
+					</Card>
 				</div>
+
+				<Card key="live-hours" title={copy.hoursTitle} subtitle={copy.hoursSubtitle} className="ob-section-card">
+					<div className="ob-live-skels">
+						{["92%", "70%", "84%", "60%"].map((width) => (
+							<div key={width} className="ob-live-hours">
+								<Skeleton variant="text" width="6rem" />
+								<Skeleton variant="rect" width={width} height="1rem" />
+							</div>
+						))}
+					</div>
+				</Card>
 			</div>
 		);
 	}
@@ -306,25 +339,27 @@ export function ResearchStage({
 
 	return (
 		<div className="ob-research" data-research-phase="result">
-			<div className="ob-page-head">
+			<div className="ob-page-head" data-ob-morph="head">
 				<div>
+					<StageStatus done runningLabel={common.researchRunning} doneLabel={common.researchDone} />
 					<h1 className="ob-page-title">
 						{copy.pageTitle} · {common.researchPriceLevel}
 					</h1>
 					<p className="ob-page-sub">{copy.pageSubtitle}</p>
 				</div>
 				<div className="ob-page-actions">
-					<Button type="button" variant="solid" size="md" onClick={onContinueToWebsite}>
+					<Button type="button" variant="outline" size="md" onClick={onContinueToWebsite}>
 						{common.buildWebsite}
 					</Button>
 				</div>
 			</div>
 
 			<div className="ts-stat-grid ob-research-stats">
-				{resultStats.map((stat) => (
+				{resultStats.map((stat, index) => (
 					<StatTile
 						key={stat.label}
 						aria-live="off"
+						data-ob-morph={`stat-${index}`}
 						label={stat.label}
 						value={stat.value}
 						delta={null}
@@ -365,6 +400,7 @@ export function ResearchStage({
 
 			<div className="ob-grid-2">
 				<Card
+					data-ob-morph="map"
 					title={copy.mapTitle}
 					subtitle={copy.mapSubtitle}
 					count={formatOnboardingNumber(filteredCompetitors.length, locale)}
@@ -382,7 +418,7 @@ export function ResearchStage({
 					/>
 				</Card>
 
-				<Card title={copy.tableTitle} subtitle={copy.mapSubtitle} flush>
+				<Card data-ob-morph="feed" title={copy.tableTitle} subtitle={copy.mapSubtitle} flush>
 					{filteredCompetitors.length === 0 ? (
 						<EmptyState
 							title={common.noMatchingCompetitors}
@@ -407,92 +443,97 @@ export function ResearchStage({
 				</Card>
 			</div>
 
-			<div className="ob-grid-2">
-				<Card title={copy.priceChartTitle} subtitle={copy.priceChartSubtitle}>
-					<Bars
-						rows={priceBarsRows}
-						target={{ value: dataset.yourTargetPrice, label: targetPriceLegend }}
-						locale={locale}
-					/>
-				</Card>
+			{/* The cards below the fold render right after the change, so it stays a short task. */}
+			{shownPhase === phase ? (
+				<>
+					<div className="ob-grid-2">
+						<Card title={copy.priceChartTitle} subtitle={copy.priceChartSubtitle}>
+							<Bars
+								rows={priceBarsRows}
+								target={{ value: dataset.yourTargetPrice, label: targetPriceLegend }}
+								locale={locale}
+							/>
+						</Card>
 
-				<Card title={copy.scatterTitle} subtitle={copy.scatterSubtitle}>
-					<ScatterPlot
-						points={scatterPoints}
-						xLabel={copy.scatterXLabel}
-						yLabel={copy.scatterYLabel}
-						xDomain={dataset.priceDomain}
-						yDomain={[3.6, 5.0]}
-						formatX={(value) => formatOnboardingSar(value, locale)}
-						formatY={(value) => formatOnboardingDecimal(value, locale, 1)}
-						highlight={{
-							x: dataset.yourTargetPrice,
-							y: dataset.yourTargetRating,
-							label: copy.yourSpot,
-						}}
-						selectedId={resolvedSelectedId}
-						onSelectedChange={(id) => {
-							if (id) setSelectedId(id);
-						}}
-						label={copy.scatterTitle}
-						locale={locale}
-					/>
-				</Card>
-			</div>
-
-			<Card title={copy.hoursTitle} subtitle={copy.hoursSubtitle} className="ob-section-card">
-				<HoursGrid
-					caption={copy.hoursCaption}
-					startHour={dataset.hoursStart}
-					endHour={dataset.hoursEnd}
-					rows={hoursRows}
-					highlightedRowId="your-spot"
-					gap={{
-						start: dataset.hoursGap.start,
-						end: dataset.hoursGap.end,
-						label: dataset.hoursGap.label[locale],
-					}}
-					locale={locale}
-				/>
-			</Card>
-
-			<Card title={copy.themesTitle} subtitle={copy.themesSubtitle} className="ob-section-card">
-				<div className="ob-themes-cols">
-					<div>
-						<h3 className="ob-theme-group-title">{copy.praiseHeading}</h3>
-						<Bars rows={praiseRows} locale={locale} />
+						<Card title={copy.scatterTitle} subtitle={copy.scatterSubtitle}>
+							<ScatterPlot
+								points={scatterPoints}
+								xLabel={copy.scatterXLabel}
+								yLabel={copy.scatterYLabel}
+								xDomain={dataset.priceDomain}
+								yDomain={[3.6, 5.0]}
+								formatX={(value) => formatOnboardingSar(value, locale)}
+								formatY={(value) => formatOnboardingDecimal(value, locale, 1)}
+								highlight={{
+									x: dataset.yourTargetPrice,
+									y: dataset.yourTargetRating,
+									label: copy.yourSpot,
+								}}
+								selectedId={resolvedSelectedId}
+								onSelectedChange={(id) => {
+									if (id) setSelectedId(id);
+								}}
+								label={copy.scatterTitle}
+								locale={locale}
+							/>
+						</Card>
 					</div>
-					<div>
-						<h3 className="ob-theme-group-title">{copy.complaintHeading}</h3>
-						<Bars rows={complaintRows} locale={locale} />
-					</div>
-				</div>
-			</Card>
 
-			<div className="ob-gaps-head">
-				<h2 className="ob-gaps-title">{copy.gapsTitle}</h2>
-				<p className="ob-gaps-sub">{copy.gapsSubtitle}</p>
-			</div>
-
-			<div className="ob-grid-3">
-				{dataset.gaps.map((gap) => {
-					const applied = appliedGapIds.includes(gap.id);
-					const localized = gap[locale];
-					return (
-						<InsightCard
-							key={gap.id}
-							title={localized.title}
-							finding={localized.body}
-							squadmate="machu"
-							actionLabel={copy.useThis}
-							appliedLabel={copy.usedLabel}
-							applied={applied}
-							onAppliedChange={() => onToggleGap(gap.id)}
+					<Card title={copy.hoursTitle} subtitle={copy.hoursSubtitle} className="ob-section-card">
+						<HoursGrid
+							caption={copy.hoursCaption}
+							startHour={dataset.hoursStart}
+							endHour={dataset.hoursEnd}
+							rows={hoursRows}
+							highlightedRowId="your-spot"
+							gap={{
+								start: dataset.hoursGap.start,
+								end: dataset.hoursGap.end,
+								label: dataset.hoursGap.label[locale],
+							}}
 							locale={locale}
 						/>
-					);
-				})}
-			</div>
+					</Card>
+
+					<Card title={copy.themesTitle} subtitle={copy.themesSubtitle} className="ob-section-card">
+						<div className="ob-themes-cols">
+							<div>
+								<h3 className="ob-theme-group-title">{copy.praiseHeading}</h3>
+								<Bars rows={praiseRows} locale={locale} />
+							</div>
+							<div>
+								<h3 className="ob-theme-group-title">{copy.complaintHeading}</h3>
+								<Bars rows={complaintRows} locale={locale} />
+							</div>
+						</div>
+					</Card>
+
+					<div className="ob-gaps-head">
+						<h2 className="ob-gaps-title">{copy.gapsTitle}</h2>
+						<p className="ob-gaps-sub">{copy.gapsSubtitle}</p>
+					</div>
+
+					<div className="ob-grid-3">
+						{dataset.gaps.map((gap) => {
+							const applied = appliedGapIds.includes(gap.id);
+							const localized = gap[locale];
+							return (
+								<InsightCard
+									key={gap.id}
+									title={localized.title}
+									finding={localized.body}
+									squadmate="machu"
+									actionLabel={copy.useThis}
+									appliedLabel={copy.usedLabel}
+									applied={applied}
+									onAppliedChange={() => onToggleGap(gap.id)}
+									locale={locale}
+								/>
+							);
+						})}
+					</div>
+				</>
+			) : null}
 		</div>
 	);
 }

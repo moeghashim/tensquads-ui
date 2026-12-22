@@ -98,8 +98,19 @@ export function InterviewLog({
 }: InterviewLogProps) {
 	const logRef = useRef<HTMLDivElement>(null);
 	useEffect(() => {
-		if (logRef.current && (readOnly || state.answer1 || state.fallbackQuery || state.turns.length))
-			logRef.current.scrollTop = logRef.current.scrollHeight;
+		const log = logRef.current;
+		if (!log || !(readOnly || state.answer1 || state.fallbackQuery || state.turns.length)) return;
+		const scrollToLatest = () => {
+			log.scrollTop = log.scrollHeight;
+		};
+		// Wait for layout before measuring the conversation on return to Idea.
+		if (typeof ResizeObserver !== "function") return scrollToLatest();
+		const observer = new ResizeObserver(() => {
+			observer.disconnect();
+			scrollToLatest();
+		});
+		observer.observe(log);
+		return () => observer.disconnect();
 	}, [readOnly, state]);
 	const common = COMMON_COPY[locale];
 	const copy = INTERVIEW_COPY[locale];
@@ -319,6 +330,30 @@ export interface InterviewStageProps {
 	readonly onStartResearch: () => void;
 }
 
+export function SendButton({
+	ready,
+	label,
+	secondary = false,
+}: {
+	ready: boolean;
+	label: string;
+	secondary?: boolean;
+}) {
+	return (
+		<Button
+			type="submit"
+			variant={ready && !secondary ? "solid" : "soft"}
+			data-ready={ready}
+			size="sm"
+			pill
+			aria-label={label}
+			className="ob-composer__send"
+		>
+			<Icon name="send" size={16} />
+		</Button>
+	);
+}
+
 /** The Idea work view: Petra's interview at a readable line length, with its own composer. */
 export function InterviewStage({
 	draft,
@@ -331,9 +366,10 @@ export function InterviewStage({
 	const common = COMMON_COPY[locale];
 	const isWorking = Boolean(state.selectedPath && state.answer3);
 
+	const text = draft.trim();
+
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const text = draft.trim();
 		if (!text) return;
 		onDraftChange("");
 
@@ -391,9 +427,7 @@ export function InterviewStage({
 					aria-label={common.composerLabel}
 					className="ob-composer__input"
 				/>
-				<Button type="submit" variant="solid" size="sm" pill aria-label={common.send} className="ob-composer__send">
-					<Icon name="send" size={16} />
-				</Button>
+				<SendButton ready={Boolean(text)} label={common.send} />
 			</form>
 		</div>
 	);

@@ -141,15 +141,22 @@
 		--ts-sbm-final: var(--ts-success-surface);
 	}
 
+	/* The layer is as wide as the slot, so that its travel is a share of the slot and needs no layout. */
 	.ts-sbm__light {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.ts-sbm__light::before {
+		content: "";
 		position: absolute;
 		inset-block: 0;
 		inset-inline-start: -60px;
 		inline-size: 60px;
-		z-index: 1;
 		background: linear-gradient(90deg, transparent, var(--ts-surface), transparent);
-		opacity: 0;
-		pointer-events: none;
 	}
 
 	/* Building */
@@ -214,12 +221,19 @@
 	}
 
 	@keyframes ts-sbm-light {
-		from {
-			inset-inline-start: -60px;
-		}
 		to {
-			inset-inline-start: calc(100% + 10px);
+			translate: calc(100% + 70px) 0;
 		}
+	}
+
+	@keyframes ts-sbm-light-rtl {
+		to {
+			translate: calc(-100% - 70px) 0;
+		}
+	}
+
+	.ts-sbm__slot[data-state="building"] .ts-sbm__light:dir(rtl) {
+		animation-name: ts-sbm-light-rtl;
 	}
 
 	/* Status line */

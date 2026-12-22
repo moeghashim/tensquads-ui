@@ -11,7 +11,7 @@ export interface WorkflowsProps {
 	onAction?: (id: WorkflowId, action: WorkflowCardAction) => void;
 }
 
-export function Workflows({ locale = "en", workflows, getHref = (id) => `/nodes/${id}`, onAction }: WorkflowsProps) {
+export function Workflows({ locale = "en", workflows, getHref, onAction }: WorkflowsProps) {
 	const list = workflows ?? workflowIds.map((id) => demoWorkflow(id, locale));
 	return (
 		<div className="workflow-list__grid">
@@ -23,7 +23,7 @@ export function Workflows({ locale = "en", workflows, getHref = (id) => `/nodes/
 					status={status}
 					stats={stats}
 					graph={document.graph}
-					href={getHref(id)}
+					href={getHref?.(id)}
 					onAction={onAction ? (action) => onAction(id, action) : undefined}
 					locale={locale}
 				/>

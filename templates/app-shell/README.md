@@ -8,7 +8,7 @@ A two-column signed-in workspace frame with a persistent `Sidebar` (brand, works
 
 ## Files
 
-- `AppShell.tsx` — Renders the `AppShell` workspace layout, `appShellCopy` defaults and `AppShellProps` types; not a client file (no hooks or event handlers, needs no `"use client"` directive, and can be rendered directly from a Next.js App Router server page).
+- `AppShell.tsx` — A client component that renders the workspace layout. A server page can pass server components as `children`.
 - `app-shell.css` — Layout grid, responsive sidebar breakpoints and floating launcher positioning; stylesheet, not a client file.
 
 ## Copy it
@@ -19,17 +19,40 @@ Copy `templates/app-shell/` into your app. Import `app-shell.css` after the libr
 @import "./app-shell.css";
 ```
 
+The page:
+
+```tsx
+import { AppShell } from "./AppShell";
+
+export default function Page() {
+	return <AppShell locale="en" />;
+}
+```
+
+`AppShell` creates `SidebarBrand` on the client so the phone bar shows the brand title. See [Sidebar](../../packages/ui/src/react/Sidebar/Sidebar.md) for the title fallback.
+
+Pass `links` for destinations your app provides.
+
 ## Data
 
 Sample copy and squad defaults live in `templates/app-shell/AppShell.tsx` (`appShellCopy` and the default squad list). Pass `AppShellProps` to replace them:
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
-- `copy`: workspace labels, brand, owner and navigation labels (import `appShellCopy` from `AppShell.tsx` to extend defaults).
-- `links`: `Partial<Record<Destination, string>>` mapping `overview`, `board`, `products`, `orders`, `accounts`, `rules` and `chat` to app routes. The `orders`, `board` and `products` destinations appear when their link is set or when they are `current`.
+- `copy`: workspace labels, brand, owner and navigation labels (import `appShellCopy` from `AppShell.tsx` in a client component to extend defaults).
+- `links`: `Partial<Record<Destination, string>>` mapping `overview`, `board`, `products`, `orders`, `accounts`, `rules` and `chat` to app routes. A destination appears only when its link is set or when it is `current`.
 - `current`: active destination key.
-- `squad`: `readonly Omit<SidebarAgentProps, "locale">[]` replacing the sample squad list.
+- `squad`: `readonly Omit<SidebarAgentProps, "locale">[]` replacing the sample squad list. The first entry below is the lead. It sets `featured` and `meta`, which shows in place of `roleLabel`.
 - `showLauncher`: boolean (defaults to `true`; hides `ChatLauncher` when `false` or when `current === "chat"`).
 - `children`: page content rendered inside `<main id="main">`.
+
+A squad list with the lead and one member:
+
+```ts
+const squad = [
+	{ agent: "petra", name: "Petra", roleLabel: "Squad lead", meta: "Squad lead", state: "idle", status: "online", featured: true },
+	{ agent: "pisa", name: "Pisa", roleLabel: "Orders", state: "planning", status: "online" },
+] as const;
+```
 
 For detail pages, follow the [detail layout](../../DESIGN.md#43-detail): place a ghost back link and `PageHeader` at the top of `children`, then a summary `Card`, four `StatTile` cards, a 3:2 row of `Card` panels and a full-width history `Card`.
 
@@ -59,6 +82,6 @@ Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The `Sidebar`, div
 
 - `<aside>` is labelled by `copy.workspace`; `<Sidebar>` uses `copy.nav` for the navigation landmark and `copy.open` for the mobile drawer trigger.
 - `<main id="main">` provides the skip-link target.
-- The active `SidebarItem` sets `aria-current="page"`; destinations without a link are `disabled`.
+- The active `SidebarItem` sets `aria-current="page"`. A destination without a link is not shown, except the current one, which links to `#main`.
 - Navigation icons are decorative (`aria-hidden="true"`).
 - Keyboard users navigate sidebar links with Tab and close the mobile sheet with Escape, returning focus to the menu button.

@@ -8,7 +8,7 @@ import {
 	squadmateCharacterName,
 } from "@tensquads/ui/react";
 import type { AgentSlug, Locale } from "@tensquads/ui/schemas";
-import { type ComponentProps, type ReactNode, useRef } from "react";
+import { type ComponentProps, memo, type ReactNode, useRef } from "react";
 import type { BuildSnapshot, ResearchSnapshot } from "./build-progress";
 import { researchFinding } from "./build-progress";
 import type { MenuKind } from "./data/menus";
@@ -173,7 +173,7 @@ export type BuildRailProps = Omit<ComponentProps<"section">, "title" | "children
 };
 
 /** The read-only Build status panel of the inline-end rail (PLAN.md D70). */
-export function BuildRail({ model, input, ...props }: BuildRailProps) {
+export const BuildRail = memo(function BuildRail({ model, input, ...props }: BuildRailProps) {
 	const { locale, stage, interview, research, build } = input;
 	const dataset = getPathDataset(input.path);
 	let scene: ReactNode = null;
@@ -206,4 +206,4 @@ export function BuildRail({ model, input, ...props }: BuildRailProps) {
 			{scene}
 		</BuildStatus>
 	);
-}
+});

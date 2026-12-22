@@ -239,16 +239,28 @@ export function summarizeCustomisation(
 	return parts.join(" · ");
 }
 
+// Reuse the same three formats across the menu cards, cart and receipt.
+const formats = new Map<string, Intl.NumberFormat>();
+
+function numberFormat(locale: Locale, digits?: 0 | 2) {
+	const key = `${locale}:${digits ?? "number"}`;
+	let format = formats.get(key);
+	if (!format) {
+		format = new Intl.NumberFormat(
+			locale === "ar" ? "ar-EG-u-nu-arab" : "en-US",
+			digits === undefined
+				? undefined
+				: { style: "currency", currency: "SAR", minimumFractionDigits: digits, maximumFractionDigits: digits },
+		);
+		formats.set(key, format);
+	}
+	return format;
+}
+
 export function formatSar(amount: number, locale: Locale): string {
-	const isInt = Number.isInteger(amount);
-	return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US", {
-		style: "currency",
-		currency: "SAR",
-		minimumFractionDigits: isInt ? 0 : 2,
-		maximumFractionDigits: isInt ? 0 : 2,
-	}).format(amount);
+	return numberFormat(locale, Number.isInteger(amount) ? 0 : 2).format(amount);
 }
 
 export function formatNumber(value: number, locale: Locale): string {
-	return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(value);
+	return numberFormat(locale).format(value);
 }
