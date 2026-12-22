@@ -48,11 +48,10 @@ export function OwnerHome({
 	const [asking, setAsking] = useState(false);
 
 	const tag = shown === "ar" ? "ar-EG-u-nu-arab" : "en-US";
-	const { format: money } = new Intl.NumberFormat(tag, {
-		style: "currency",
-		currency: "USD",
-		trailingZeroDisplay: "stripIfInteger",
-	});
+	const money = (value: number) => {
+		const digits = Number.isInteger(value) ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {};
+		return new Intl.NumberFormat(tag, { style: "currency", currency: "USD", ...digits }).format(value);
+	};
 	const number = new Intl.NumberFormat(tag);
 	const percent = new Intl.NumberFormat(tag, { style: "percent" });
 	const change = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" });
