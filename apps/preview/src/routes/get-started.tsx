@@ -1,12 +1,9 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
-import {
-	Button,
-	CopyButton,
-	SegmentedControl,
-	SegmentedControlIndicator,
-	SegmentedControlItem,
-} from "@tensquads/ui/react";
+import { Button, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
 import { useState } from "react";
+import { agentPrompt } from "../agent-prompt";
+import { NewAppPrompt } from "../components/agent-handoff";
+import { CopyableCode, type CopyLabels } from "../components/copyable-code";
 import { DocsLayout } from "../components/docs-layout";
 import {
 	DocsArticleRail,
@@ -92,9 +89,18 @@ function GetStartedPage() {
 			railLabel={docsRailLabel(locale)}
 			mainClassName="docs-main get-started-page"
 			sidebar={<SiblingAreasSidebar locale={locale} search={search} active="get-started" />}
-			rail={<DocsArticleRail locale={locale} toc={toc} askLead={copy.agentLeadIn} prompt={prompt} />}
+			rail={
+				<DocsArticleRail
+					locale={locale}
+					toc={toc}
+					askLead={copy.agentLeadIn}
+					prompt={existing ? prompt : agentPrompt({ kind: "app" }, locale)}
+				/>
+			}
 		>
 			<DocsPageHeader locale={locale} eyebrow={copy.eyebrow} title={copy.title} lead={copy.intro} toc={toc} />
+
+			<NewAppPrompt locale={locale} />
 
 			<SegmentedControl
 				className="setup-path"
@@ -277,42 +283,6 @@ function StepHeading({ step, id, title, lead }: { step: number; id: string; titl
 				<h2 id={id}>{title}</h2>
 				<p>{lead}</p>
 			</div>
-		</div>
-	);
-}
-
-type CopyLabels = { copy: string; copied: string; copyFailed: string };
-
-function CopyableCode({
-	code,
-	label,
-	copy,
-	language,
-	wrap,
-}: {
-	code: string;
-	label: string;
-	copy: CopyLabels;
-	language?: string;
-	wrap?: boolean;
-}) {
-	return (
-		<div className="get-started-code">
-			<div className="get-started-code__header">
-				<span>{label}</span>
-				<CopyButton
-					value={code}
-					variant="ghost"
-					size="sm"
-					labels={{ copy: copy.copy, copied: copy.copied, failed: copy.copyFailed }}
-				/>
-			</div>
-			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll long code samples. */}
-			<section aria-label={label} className="get-started-code__scroll" dir="ltr" tabIndex={0}>
-				<pre dir={wrap ? "auto" : "ltr"} data-wrap={wrap || undefined}>
-					<code className={language ? `language-${language}` : undefined}>{code}</code>
-				</pre>
-			</section>
 		</div>
 	);
 }

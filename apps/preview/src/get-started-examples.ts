@@ -1,17 +1,8 @@
 import pkg from "../../../package.json";
 
+export { createExample, installCommand, installExample, revision } from "./install-commands";
+
 export const uiSdkVersion = pkg.dependencies["@ui-sdk/react"];
-declare const __BUILD_COMMIT__: string;
-
-export function installCommand(commit: string) {
-	return `npm install github:moeghashim/tensquads-ui#${commit || "<commit-sha>"}`;
-}
-
-export const revision = typeof __BUILD_COMMIT__ === "string" ? __BUILD_COMMIT__ : "";
-export const installExample = installCommand(revision);
-export const createExample = `npm create vite@latest my-app -- --template react-ts
-cd my-app
-npm install`;
 export const checkExample = "node --version\nnpm ls react react-dom";
 export const localeExample = `<html lang="en" dir="ltr">
 <html lang="ar" dir="rtl" data-theme="dark">`;

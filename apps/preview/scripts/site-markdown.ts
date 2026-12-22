@@ -35,6 +35,7 @@ import {
 	viteRuntimeExample,
 	workerExample,
 } from "../src/get-started-examples";
+import { agentPrompt, handoffCopy } from "../src/agent-prompt";
 import { taskJumps, taskParams, taskText } from "../src/task-index";
 import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
 import { markdownPath } from "../src/markdown-path";
@@ -400,6 +401,9 @@ function routePages(locale: Locale, commit: string): RoutePages {
 				gettingStarted.intro,
 				blocks(
 					gettingStarted.prerequisites,
+					heading(2, handoffCopy[locale].title),
+					handoffCopy[locale].lead,
+					fence("text", agentPrompt({ kind: "app" }, locale, installExample)),
 					heading(2, gettingStarted.newApp),
 					gettingStarted.newLead,
 					fence("sh", createExample),

@@ -3,9 +3,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sections from "./documentation-sections.json" with { type: "json" };
 
+export { galleryOrigin as site } from "./gallery-origin.ts";
+
 const root = fileURLToPath(new URL("../", import.meta.url));
 const componentsRoot = join(root, "packages/ui/src/react");
-export const site = "https://tensquads-ui-preview.moe-678.workers.dev";
 
 const cells = (line) =>
 	line

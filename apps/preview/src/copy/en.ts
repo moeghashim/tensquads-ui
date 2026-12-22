@@ -74,8 +74,6 @@ const en = {
 		},
 	},
 	designSystem: {
-		componentAgentPrompt: (name: string, sourceName: string) =>
-			`Use ${name} from @tensquads/ui/react following packages/ui/src/react/${sourceName}/${sourceName}.md, keeping all --ts-* tokens and RTL support.`,
 		brand: "Design system",
 		primaryNav: "Primary navigation",
 		skip: "Skip to content",
@@ -437,7 +435,7 @@ const en = {
 		proofButton: "Test button",
 		proofResult: "Button activated",
 		agentSetup: "Setup instructions for your agent",
-		agentLeadIn: "Copy the steps for the selected app, including styles and agent skills.",
+		agentLeadIn: "Copy the prompt for the selected app.",
 		agentTask:
 			"Read DESIGN.md, browse templates, then read llms.txt and the tensquads-ui skill. Import Button from @tensquads/ui/react. Verify its focus ring with Tab.",
 		skillsTitle: "Install the agent skills",
