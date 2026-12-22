@@ -412,7 +412,7 @@ For chat replies, use `ChatReply` from `@tensquads/ui/react`. See the [ChatReply
 
 ### The OpenUI Inspect button
 
-`styles.css` hides the OpenUI Inspect button. To turn it on in development, add `[data-openui-devtools-root] { display: block; }` to your global stylesheet after the imports, outside every cascade layer. See the [TensquadsRenderer reference](packages/ui/src/openui/TensquadsRenderer.md#the-openui-inspect-button).
+See the [TensquadsRenderer reference](packages/ui/src/openui/TensquadsRenderer.md#the-openui-inspect-button) to enable the Inspect button in development.
 
 ## OpenUI server
 

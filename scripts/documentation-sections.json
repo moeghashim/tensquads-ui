@@ -132,7 +132,7 @@
 			},
 			{
 				"title": "TensquadsRenderer",
-				"description": "OpenUI client renderer, error handling, and hiding the Inspect button",
+				"description": "OpenUI client renderer, error handling, and enabling the Inspect button in development",
 				"repoPath": "packages/ui/src/openui/TensquadsRenderer.md",
 				"route": null
 			},

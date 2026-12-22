@@ -268,7 +268,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 - [Foundations index](https://tensquads-ui-preview.moe-678.workers.dev/foundations.md): Token tables, typography, motion, logo, and squadmates
 - [Principles](https://tensquads-ui-preview.moe-678.workers.dev/foundations/principles.md): Agent-UI visual principles and neutral surface rules
 - [Data display](https://github.com/moeghashim/tensquads-ui/blob/main/design/agent-ui/data-display.md): Dashboard, table, and chart guidance
-- [TensquadsRenderer](https://github.com/moeghashim/tensquads-ui/blob/main/packages/ui/src/openui/TensquadsRenderer.md): OpenUI client renderer, error handling, and hiding the Inspect button
+- [TensquadsRenderer](https://github.com/moeghashim/tensquads-ui/blob/main/packages/ui/src/openui/TensquadsRenderer.md): OpenUI client renderer, error handling, and enabling the Inspect button in development
 - [Fonts](https://github.com/moeghashim/tensquads-ui/blob/main/packages/ui/src/fonts/README.md): Self-hosted font files and licences
 - [Product screens](https://tensquads-ui-preview.moe-678.workers.dev/reference/screens.md): Synced Agent-UI product screen references
 - [Page designs](https://tensquads-ui-preview.moe-678.workers.dev/reference/pages.md): Live homepage and archived page design references
