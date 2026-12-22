@@ -29,7 +29,7 @@ export default function Page() {
 }
 ```
 
-`AppShell` creates `SidebarBrand` on the client so the phone bar shows the brand title. When a server component creates `SidebarBrand`, the phone bar shows the `Sidebar` prop `label`.
+`AppShell` creates `SidebarBrand` on the client so the phone bar shows the brand title. See [Sidebar](../../packages/ui/src/react/Sidebar/Sidebar.md) for the title fallback.
 
 Pass `links` for destinations your app provides.
 
