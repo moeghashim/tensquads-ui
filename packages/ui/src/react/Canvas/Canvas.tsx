@@ -405,6 +405,13 @@ const canvas = definePrimitive({
 							})),
 				),
 			pointAt,
+			// Where the node goes, not where it is on screen: a camera or a node still in motion would pan too far.
+			placeOf: (el: HTMLElement) => {
+				const x = Number.parseFloat(el.style.insetInlineStart) || 0;
+				const y = Number.parseFloat(el.style.insetBlockStart) || 0;
+				const left = rtl() ? -x - el.offsetWidth : x;
+				return { left, top: y, right: left + el.offsetWidth, bottom: y + el.offsetHeight };
+			},
 			pan: (value: CanvasViewport, reason: "drag" | "imperative", event: Event) => {
 				viewport.setViewport(toPhysical(value, width(), rtl()), { reason, event });
 			},
@@ -621,7 +628,7 @@ const canvas = definePrimitive({
 							// The host passes the new place back first, then a node that left the view comes back into it.
 							requestAnimationFrame(() => {
 								if (el.isConnected)
-									api.viewport.reveal(api.viewport.rectOf(el), { padding: 24 }, { reason: "focus-in" });
+									api.viewport.reveal(api.placeOf(el), { padding: 24 }, { reason: "focus-in" });
 							});
 						}
 						return;
@@ -638,7 +645,7 @@ const canvas = definePrimitive({
 				},
 				focus: (event, { el, api }) => {
 					if (el?.matches(":focus-visible"))
-						api.viewport.reveal(api.viewport.rectOf(el), { padding: 24 }, { reason: "focus-in", event });
+						api.viewport.reveal(api.placeOf(el), { padding: 24 }, { reason: "focus-in", event });
 				},
 				blur: (event, { el, store, api }) => {
 					// While focus is inside, its node holds the stop. Once it leaves, Tab enters at the selected or first node again.

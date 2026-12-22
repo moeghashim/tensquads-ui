@@ -652,6 +652,26 @@ describe("Canvas", () => {
 		expect(start).toHaveStyle({ insetInlineStart: "20px", insetBlockStart: "30px" });
 	});
 
+	it.each(["ltr", "rtl"] as const)("reveals a focused node at the place it goes to, not where it is, in %s", (dir) => {
+		const onViewportChange = vi.fn();
+		const far: WorkflowGraph = {
+			nodes: [{ id: "far", kind: "end", title: "Far", position: { x: 2000, y: 30 } }],
+			edges: [],
+		};
+		const { container } = render(
+			<Canvas graph={far} label="Workflow" dir={dir} onViewportChange={onViewportChange} />,
+		);
+		const root = container.querySelector<HTMLElement>('[data-slot="workflow-canvas"]')!;
+		const node = container.querySelector<HTMLElement>('[data-node-id="far"]')!;
+		vi.spyOn(root, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 500, 300));
+		Object.defineProperty(root, "clientWidth", { value: 500 });
+		// A camera in motion: the node is still drawn far from the place that the viewport state gives it.
+		const focused = node.closest<HTMLElement>('[role="option"]')!;
+		vi.spyOn(focused, "getBoundingClientRect").mockReturnValue(new DOMRect(-4000, 30, 0, 0));
+		act(() => focused.focus());
+		expect(onViewportChange.mock.lastCall?.[0]).toMatchObject({ x: -1524, y: 0 });
+	});
+
 	it.each(["ltr", "rtl"] as const)("renders nodes and edges on the server in %s", (dir) => {
 		const markup = renderToStaticMarkup(<Canvas graph={graph} label="Workflow" dir={dir} />);
 		expect(markup).toContain('role="listbox"');
