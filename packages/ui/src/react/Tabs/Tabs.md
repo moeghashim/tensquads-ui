@@ -40,11 +40,10 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | `value` | `T \| null` | No | — | Controlled selected tab. |
 | `defaultValue` | `T \| null` | No | — | Initial tab when uncontrolled. |
 | `onValueChange` | `(value: T \| null, details: ChangeDetails<TabsValueChangeReason>) => void` | No | — | Called when the tab changes. |
-| `orientation` | `TabsOrientation` | No | — | Layout and arrow key direction. |
+| `orientation` | `"horizontal" \| "vertical"` | No | — | Layout and arrow key direction. |
 | `activation` | `"automatic" \| "manual"` | No | — | Whether focus selects a tab. |
 | `loop` | `boolean` | No | — | Arrow keys wrap at the ends. |
 | `hiddenUntilFound` | `boolean` | No | — | Lets find-in-page open hidden panels. |
-| `defaultChecked` | `boolean` | No | — | Native HTML attribute that the type also includes. |
 
 `T` is the string type of the tab values. `TabsList` has no own props; give it an `aria-label`.
 

@@ -27,11 +27,11 @@ export function MarketResearchRun() {
 | --- | --- | --- | --- | --- |
 | `title` | `string` | Yes | — | Job name in the header; labels the waterfall grid. |
 | `subtitle` | `string` | No | — | Summary line under the title. |
-| `state` | `RunWaterfallState` | Yes | — | Job state (`"working" \| "paused" \| "done" \| "failed"`). |
+| `state` | `"working" \| "paused" \| "done" \| "failed"` | Yes | — | Job state (`"working" \| "paused" \| "done" \| "failed"`). |
 | `stats` | `readonly RunWaterfallStat[]` | No | — | Summary tiles. Without them it shows elapsed time, step counts, outputs and squadmates. |
 | `steps` | `readonly RunWaterfallStep[]` | Yes | — | Top-level steps, with nested `children` and `detail`. |
 | `scale` | `number` | Yes | — | Total span of the time axis, in `unit`. |
-| `unit` | `RunWaterfallTimeUnit` | No | `"minutes"` | Axis unit (`"minutes" \| "hours"`). |
+| `unit` | `"minutes" \| "hours"` | No | `"minutes"` | Axis unit (`"minutes" \| "hours"`). |
 | `ticks` | `readonly number[]` | No | — | Tick positions. |
 | `now` | `number` | No | — | Elapsed time from the host. Extends running durations to at least `now - start`; the playhead shows only while working. |
 | `pauseNote` | `string` | No | — | Warning note while paused. |
@@ -42,7 +42,7 @@ export function MarketResearchRun() {
 | `expandedStepIds` | `readonly string[]` | No | — | Controlled unfolded parent steps. |
 | `defaultExpandedStepIds` | `readonly string[]` | No | — | Initial unfolded parents; without it parents unfold unless `defaultFolded`. |
 | `onExpandedStepIdsChange` | `(stepIds: string[], details: ChangeDetails) => void` | No | — | Fires before fold or unfold; `details.cancel()` vetoes. |
-| `onAction` | `(action: RunWaterfallAction, payload?: { stepId?: string }) => void` | No | — | Handles `"pause"`, `"resume"`, `"retry"` and `"retry-step"`; `payload` has `stepId` for the last one. |
+| `onAction` | `(action: "pause" \| "resume" \| "retry" \| "retry-step", payload?: { stepId?: string }) => void` | No | — | Handles `"pause"`, `"resume"`, `"retry"` and `"retry-step"`; `payload` has `stepId` for the last one. |
 | `disabled` | `boolean` | No | `false` | Disables the action buttons. |
 
 `ChangeDetails` is a UI SDK type. Native `section` props (except `title` and `children`) are also forwarded.
@@ -52,13 +52,13 @@ export function MarketResearchRun() {
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Unique step id. |
-| `agent` | `AgentSlug` | Yes | Squadmate. See [Squadmate](../Squadmate/Squadmate.md). |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | Yes | Squadmate. See [Squadmate](../Squadmate/Squadmate.md). |
 | `title` | `string` | Yes | Step title. |
 | `kind` | `string` | No | Kind label. |
 | `start` | `number` | Yes | Start time in `unit`. |
 | `duration` | `number` | Yes | Duration in `unit`. |
 | `durationLabel` | `string` | No | Text that replaces the formatted duration. |
-| `status` | `RunWaterfallStepStatus` | Yes | `"running" \| "paused" \| "done" \| "failed"`. |
+| `status` | `"running" \| "paused" \| "done" \| "failed"` | Yes | `"running" \| "paused" \| "done" \| "failed"`. |
 | `defaultFolded` | `boolean` | No | Starts a parent step folded. |
 | `detail` | `RunWaterfallStepDetail` | No | Detail panel content. |
 | `children` | `readonly RunWaterfallStep[]` | No | Nested steps. |
@@ -76,7 +76,7 @@ export function MarketResearchRun() {
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `kind` | `RunWaterfallOutputKind` | Yes | `"source" \| "draft" \| "link" \| "file"`. |
+| `kind` | `"source" \| "draft" \| "link" \| "file"` | Yes | `"source" \| "draft" \| "link" \| "file"`. |
 | `label` | `string` | Yes | Output name. |
 | `url` | `string` | No | Link target. |
 | `meta` | `string` | No | Extra text. |

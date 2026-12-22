@@ -61,7 +61,7 @@ Native `section` props (except `title` and `children`) are also forwarded.
 | `checked` | `boolean` | No | Required for `switch`. |
 | `onCheckedChange` | `(checked: boolean) => void` | No | Required for `switch`. |
 | `options` | `readonly { value: string; label: string }[]` | No | Required for `select`. |
-| `items` | `readonly { id: string; label: string; icon?: IconName }[]` | No | Required for `chips`. |
+| `items` | `readonly { id: string; label: string; icon?: "agent" \| "approval" \| "arrowdown" \| "arrowup" \| "attach" \| "back" \| "chart" \| "check" \| "chevron" \| "classify" \| "clock" \| "close" \| "code" \| "copy" \| "cursor" \| "end" \| "enter" \| "external" \| "file" \| "hand" \| "ifelse" \| "layout" \| "mcp" \| "moon" \| "more" \| "note" \| "pencil" \| "play" \| "plus" \| "redo" \| "schema" \| "search" \| "send" \| "shield" \| "state" \| "sun" \| "tokens" \| "transform" \| "trash" \| "tree" \| "undo" \| "updown" \| "wand" \| "while" }[]` | No | Required for `chips`. |
 | `onAdd` | `() => void` | No | `chips` only. Shows the add button. |
 | `onRemove` | `(id: string) => void` | No | `chips` only. Shows a remove button on each chip. |
 | `targets` | `readonly { id: string; title: string }[]` | No | Required for `connections`; the steps that can be connected. |
@@ -73,7 +73,7 @@ Native `section` props (except `title` and `children`) are also forwarded.
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Unique id. |
 | `label` | `string` | Yes | Accessible name and tooltip. |
-| `icon` | `IconName` | Yes | Icon name from `@tensquads/ui/icons`. |
+| `icon` | `"agent" \| "approval" \| "arrowdown" \| "arrowup" \| "attach" \| "back" \| "chart" \| "check" \| "chevron" \| "classify" \| "clock" \| "close" \| "code" \| "copy" \| "cursor" \| "end" \| "enter" \| "external" \| "file" \| "hand" \| "ifelse" \| "layout" \| "mcp" \| "moon" \| "more" \| "note" \| "pencil" \| "play" \| "plus" \| "redo" \| "schema" \| "search" \| "send" \| "shield" \| "state" \| "sun" \| "tokens" \| "transform" \| "trash" \| "tree" \| "undo" \| "updown" \| "wand" \| "while"` | Yes | Icon name from `@tensquads/ui/icons`. |
 | `onPress` | `() => void` | Yes | Press handler. |
 
 ## Keyboard

@@ -27,7 +27,7 @@ The exported `formatSaudiPhone(raw)` helper applies this normalization and group
 | `defaultValue` | `string` | No | `""` | Initial number when uncontrolled. |
 | `onValueChange` | `(value: string, details: PhoneInputChangeDetails) => void` | No | — | Called with the formatted value. `details.cancel()` stops the update and validity notice. |
 | `onValidityChange` | `(valid: boolean) => void` | No | — | Called when validity changes. Empty is valid; other values need nine digits starting with `5`. |
-| `defaultCountry` | `PhoneCountry` | No | `"SA"` | Only `"SA"` (`+966`); there is no country picker. |
+| `defaultCountry` | `"SA"` | No | `"SA"` | Only `"SA"` (`+966`); there is no country picker. |
 | `invalid` | `boolean` | No | `false` | Marks the control invalid with `aria-invalid` and invalid styling. |
 | `placeholder` | `string` | No | `"55 000 0000"` | Placeholder text. |
 | `disabled` | `boolean` | No | `false` | Disables editing and form submission. |

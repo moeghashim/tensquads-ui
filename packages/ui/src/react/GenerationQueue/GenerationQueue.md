@@ -41,9 +41,9 @@ Under `prefers-reduced-motion: reduce`, progress bars update without transitions
 | --- | --- | --- | --- | --- |
 | `jobs` | `readonly GenerationJob[]` | Yes | — | Generation jobs in newest-first order. |
 | `title` | `string` | No | — | Heading text. It is "Generation queue" in English and "طابور التوليد" in Arabic. |
-| `filter` | `GenerationFilter` | No | — | Controlled media filter (`"all" \| "image" \| "video" \| "audio"`). |
-| `defaultFilter` | `GenerationFilter` | No | `"all"` | Initial media filter. |
-| `onFilterChange` | `(filter: GenerationFilter) => void` | No | — | Called when the active media filter changes. |
+| `filter` | `"all" \| "image" \| "video" \| "audio"` | No | — | Controlled media filter (`"all" \| "image" \| "video" \| "audio"`). |
+| `defaultFilter` | `"all" \| "image" \| "video" \| "audio"` | No | `"all"` | Initial media filter. |
+| `onFilterChange` | `(filter: "all" \| "image" \| "video" \| "audio") => void` | No | — | Called when the active media filter changes. |
 | `onCancel` | `(job: GenerationJob) => void` | No | — | Called when Cancel is pressed on a queued or running tile. |
 | `onRetry` | `(job: GenerationJob) => void` | No | — | Called when Retry is pressed on a failed tile. |
 | `onOpen` | `(job: GenerationJob) => void` | No | — | Called when Open is pressed on a completed image or playable video tile. Overrides the video dialog. |
@@ -58,9 +58,9 @@ Under `prefers-reduced-motion: reduce`, progress bars update without transitions
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Unique id of the job. |
-| `type` | `GenerationJobType` | Yes | Media kind. |
+| `type` | `"image" \| "video" \| "audio"` | Yes | Media kind. |
 | `prompt` | `string` | Yes | Prompt text of the job. |
-| `status` | `GenerationJobStatus` | Yes | Live state of the job. |
+| `status` | `"queued" \| "running" \| "done" \| "failed"` | Yes | Live state of the job. |
 | `position` | `number` | No | Place in line of a queued job. |
 | `progress` | `number` | No | Progress of a running job, 0 to 100. |
 | `eta` | `number \| string` | No | Time left of a running job, in seconds or as display text. |

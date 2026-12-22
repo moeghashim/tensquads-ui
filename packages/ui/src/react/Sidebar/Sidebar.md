@@ -88,8 +88,8 @@ Motion recipes: Press (`--ts-duration-press`, `--ts-ease-pop`) on `SidebarItem` 
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `agent` | `AgentSlug` | Yes | — | Squadmate portrait. See [Squadmate](../Squadmate/Squadmate.md). |
-| `state` | `AgentState` | Yes | — | Portrait state. See [Squadmate](../Squadmate/Squadmate.md). |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | Yes | — | Squadmate portrait. See [Squadmate](../Squadmate/Squadmate.md). |
+| `state` | `"blocked" \| "checking" \| "done" \| "dropped" \| "escalated" \| "idle" \| "planning" \| "running" \| "sentback" \| "waiting"` | Yes | — | Portrait state. See [Squadmate](../Squadmate/Squadmate.md). |
 | `name` | `string` | Yes | — | Squadmate name. |
 | `roleLabel` | `string` | Yes | — | Role text under the name. |
 | `status` | `"online" \| "idle"` | Yes | — | Status dot and its screen-reader label. |

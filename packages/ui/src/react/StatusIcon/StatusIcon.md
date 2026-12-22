@@ -18,7 +18,7 @@ Colour signals state only, using Agent-UI status tokens (`--ts-warning-solid`, `
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `status` | `WorkflowStatus` | Yes | — | One of `"backlog"`, `"todo"`, `"in-progress"`, `"in-review"`, `"ready"`, `"done"`, `"canceled"` or `"blocked"`. |
+| `status` | `"backlog" \| "todo" \| "in-progress" \| "in-review" \| "ready" \| "done" \| "canceled" \| "blocked"` | Yes | — | Workflow state. |
 | `size` | `number` | No | `16` | Icon width and height in pixels. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Language of the default status label. |
 | `label` | `string` | No | — | Overrides the status text; pass `""` when an adjacent word names the status. |

@@ -34,7 +34,7 @@ export function LateNightGap() {
 | `title` | `string` | Yes | — | Short heading of the insight. |
 | `finding` | `string` | Yes | — | Evidence sentence in neutral secondary text. |
 | `metric` | `InsightCardMetric` | No | — | Neutral fact with tabular numerals. |
-| `squadmate` | `AgentSlug` | No | — | Squadmate who produced the finding. See [Squadmate](../Squadmate/Squadmate.md). |
+| `squadmate` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | No | — | Squadmate who produced the finding. See [Squadmate](../Squadmate/Squadmate.md). |
 | `actionLabel` | `string` | No | — | Label of the toggle button. It is also its accessible name. |
 | `appliedLabel` | `string` | No | `"Used"` | Badge text when applied ("مُعتمد" in Arabic). |
 | `applied` | `boolean` | No | — | Controlled pressed state. The host updates it to commit a change. |

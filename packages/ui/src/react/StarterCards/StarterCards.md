@@ -42,7 +42,7 @@ Native `div` props (except `onSelect`) are also forwarded.
 | `id` | `string` | No | Card id. |
 | `description` | `string` | No | Text under the title. |
 | `prompt` | `string` | No | Prompt sent on select. |
-| `icon` | `StarterCardIconName \| ReactNode` | No | `"bar-chart" \| "inbox" \| "shield" \| "file-text" \| "code" \| "clock"` or a node. |
+| `icon` | `"bar-chart" \| "inbox" \| "shield" \| "file-text" \| "code" \| "clock" \| ReactNode` | No | `"bar-chart" \| "inbox" \| "shield" \| "file-text" \| "code" \| "clock"` or a node. |
 | `disabled` | `boolean` | No | Disables the card. |
 
 ## Keyboard and motion

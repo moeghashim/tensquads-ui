@@ -42,8 +42,8 @@ Keep each section `id` unique and stable. Native `div` props (except `children`)
 | `id` | `string` | Yes | Unique id. |
 | `label` | `string` | Yes | Section name. |
 | `shortLabel` | `string` | No | Chip text; default is `label`. |
-| `state` | `SiteBuildMapSectionState` | Yes | `"queued" \| "building" \| "done"`. |
-| `kind` | `SiteBuildMapSectionKind` | No | `"hero" \| "grid" \| "row" \| "map"`. The first section defaults to `"hero"`, the others to `"row"`. |
+| `state` | `"queued" \| "building" \| "done"` | Yes | `"queued" \| "building" \| "done"`. |
+| `kind` | `"hero" \| "grid" \| "row" \| "map"` | No | `"hero" \| "grid" \| "row" \| "map"`. The first section defaults to `"hero"`, the others to `"row"`. |
 
 ### SiteBuildMapLabels
 

@@ -33,7 +33,7 @@ export function SettlementGoal() {
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `agent` | `AgentSlug \| string` | Yes | — | Squadmate slug (shows `Squadmate` and its localized name) or a custom agent name. |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice" \| string` | Yes | — | Squadmate slug (shows `Squadmate` and its localized name) or a custom agent name. |
 | `mark` | `ReactNode` | No | — | Custom mark that replaces the default `Squadmate` artwork. |
 | `goal` | `string` | Yes | — | Goal title. |
 | `due` | `string` | No | — | Due date text beside the agent name. |

@@ -29,7 +29,7 @@ The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance
 | --- | --- | --- | --- | --- |
 | `tasks` | `readonly TaskQueueItem[]` | No | — | Controlled list of tasks in all states. |
 | `defaultTasks` | `readonly TaskQueueItem[]` | No | — | Initial tasks when uncontrolled. |
-| `onTasksChange` | `(tasks: TaskQueueItem[], action: TaskQueueAction, id: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Called for pause, resume, cancel, retry and reorder; return `false`, throw or reject to veto before local state changes. |
+| `onTasksChange` | `(tasks: TaskQueueItem[], action: "pause" \| "resume" \| "cancel" \| "retry" \| "reorder", id: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Called for pause, resume, cancel, retry and reorder; return `false`, throw or reject to veto before local state changes. |
 | `concurrency` | `number` | No | `2` | Maximum active tasks when queued tasks are promoted after cancel or retry, read when the action starts; a change during approval is ignored. |
 | `finishedLimit` | `number` | No | `3` | Finished tasks shown before the "Show N more" button. |
 | `title` | `string` | No | — | Card heading. Default is "Agent tasks" or "مهام الفريق". |
@@ -45,7 +45,7 @@ The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Stable, unique id. |
-| `agent` | `AgentSlug` | Yes | Squadmate on the task. |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | Yes | Squadmate on the task. |
 | `title` | `string` | Yes | Task name. |
 | `step` | `string` | No | Current step, for running and paused tasks. |
 | `meta` | `string` | No | Detail line, for queued and finished tasks. |

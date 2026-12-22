@@ -39,8 +39,8 @@ export function ExportButton() {
 | `items` | `readonly SplitButtonItem[]` | No | — | Secondary menu options. |
 | `onAction` | `(value: string) => void` | No | — | Called when a menu item is chosen. |
 | `children` | `ReactNode` | No | — | Custom `MenuItem` or `MenuSeparator` parts in the menu. |
-| `variant` | `SplitButtonVariant` | No | `"solid"` | Style of both halves (`"solid" \| "soft"`). |
-| `size` | `ButtonSize` | No | `"md"` | Height of both halves. See [Button](../Button/Button.md). |
+| `variant` | `"solid" \| "soft"` | No | `"solid"` | Style of both halves (`"solid" \| "soft"`). |
+| `size` | `"sm" \| "md" \| "lg"` | No | `"md"` | Height of both halves. See [Button](../Button/Button.md). |
 | `disabled` | `boolean` | No | `false` | Disables both halves. |
 | `primaryDisabled` | `boolean` | No | `false` | Disables the primary half. |
 | `menuDisabled` | `boolean` | No | `false` | Disables the menu trigger. |
@@ -50,8 +50,8 @@ export function ExportButton() {
 | `menuLabel` | `string` | No | — | Name of the chevron trigger. Default "More options" or "خيارات إضافية". |
 | `groupLabel` | `string` | No | — | Name of the button group. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Language of default labels. |
-| `side` | `Side` | No | `"bottom"` | Menu side. |
-| `align` | `Align` | No | `"end"` | Menu alignment. |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | No | `"bottom"` | Menu side. |
+| `align` | `"start" \| "center" \| "end"` | No | `"end"` | Menu alignment. |
 
 `ActionDetails`, `ChangeDetails`, `Side` and `Align` are UI SDK types. Native `div` props (except `children`) are also forwarded.
 

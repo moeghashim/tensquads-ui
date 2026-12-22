@@ -37,6 +37,5 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | `required` | `boolean` | No | — | Marks the control as required. |
 | `name` | `string` | No | — | Form field name. |
 | `value` | `string` | No | — | Submitted value when on. |
-| `defaultValue` | `string \| number \| readonly string[]` | No | — | Native HTML attribute that the type also includes. |
 
 `SwitchThumb` has no own props.

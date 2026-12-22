@@ -33,7 +33,7 @@ The indicator fills from `inline-start` and transitions with `--ts-duration-ente
 | `low` | `number` | No | — | Threshold that derives the tone. |
 | `high` | `number` | No | — | Threshold that derives the tone. |
 | `optimum` | `number` | No | — | Best value; with `low` and `high` it derives `success`, `warning` or `danger`. |
-| `tone` | `MeterTone` | No | — | Tone override (`"neutral" \| "success" \| "warning" \| "danger"`). Without thresholds it is `"neutral"`. |
+| `tone` | `"neutral" \| "success" \| "warning" \| "danger"` | No | — | Tone override (`"neutral" \| "success" \| "warning" \| "danger"`). Without thresholds it is `"neutral"`. |
 | `label` | `ReactNode` | No | — | Label shown with the value when there are no `children`. |
 | `note` | `ReactNode` | No | — | Note below the track in that form. |
 | `showValue` | `boolean` | No | `true` | Shows the formatted value beside `label`. |

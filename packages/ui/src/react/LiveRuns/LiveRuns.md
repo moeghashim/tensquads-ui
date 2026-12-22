@@ -27,9 +27,9 @@ The filter state uses an `@ui-sdk/core` primitive.
 | --- | --- | --- | --- | --- |
 | `runs` | `readonly LiveRun[]` | Yes | — | Runs to show. Runs with `startedAt` sort newest first, then undated runs in input order. |
 | `now` | `string \| number` | No | — | Current timestamp for elapsed timers: Unix milliseconds or a `Date.parse` string. The component creates no timers. |
-| `filter` | `LiveRunsFilter` | No | — | Controlled active filter (`"all" \| "mine" \| "needs"`). |
-| `defaultFilter` | `LiveRunsFilter` | No | `"all"` | Initial filter when uncontrolled. |
-| `onFilterChange` | `(filter: LiveRunsFilter) => void` | No | — | Called when the user selects a filter. |
+| `filter` | `"all" \| "mine" \| "needs"` | No | — | Controlled active filter (`"all" \| "mine" \| "needs"`). |
+| `defaultFilter` | `"all" \| "mine" \| "needs"` | No | `"all"` | Initial filter when uncontrolled. |
+| `onFilterChange` | `(filter: "all" \| "mine" \| "needs") => void` | No | — | Called when the user selects a filter. |
 | `onOpen` | `(run: LiveRun) => void` | No | — | Called on Open for a run in `"needs"` state. |
 | `disabled` | `boolean` | No | `false` | Blocks Open. Buttons stay focusable with `aria-disabled`; filters still work. |
 | `title` | `string` | No | — | Card heading. It is "Live runs" in English and "العمليات الحية" in Arabic. |
@@ -44,9 +44,9 @@ The filter state uses an `@ui-sdk/core` primitive.
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Stable unique id. |
-| `agent` | `AgentSlug` | Yes | Squadmate. See [Squadmate](../Squadmate/Squadmate.md). |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | Yes | Squadmate. See [Squadmate](../Squadmate/Squadmate.md). |
 | `title` | `string` | Yes | Run title. |
-| `state` | `LiveRunState` | Yes | Run state. |
+| `state` | `"running" \| "needs" \| "done" \| "failed"` | Yes | Run state. |
 | `meta` | `string` | No | Secondary text. |
 | `reference` | `string` | No | Secondary reference text. |
 | `startedAt` | `string \| number` | No | Start time, same format as `now`. |

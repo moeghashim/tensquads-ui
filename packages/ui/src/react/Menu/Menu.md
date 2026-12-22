@@ -117,8 +117,8 @@ The other UI SDK root props are also forwarded. `ChangeDetails` and the `Menu*` 
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `side` | `Side` | No | — | Side of the trigger on which the menu opens. |
-| `align` | `Align` | No | — | Alignment along that side. |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | No | — | Side of the trigger on which the menu opens. |
+| `align` | `"start" \| "center" \| "end"` | No | — | Alignment along that side. |
 | `sideOffset` | `number` | No | — | Gap between trigger and menu, in pixels. |
 
 ### MenuItem

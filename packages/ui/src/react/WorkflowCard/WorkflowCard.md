@@ -16,7 +16,17 @@ export function RefundWorkflow() {
 				{ label: "Grader pass rate", value: "96%" },
 				{ label: "Last run", value: "12 min ago" },
 			]}
-			graph={{ nodes: [], edges: [] }}
+			graph={{
+				nodes: [
+					{ id: "start", kind: "start", title: "Refund request", position: { x: 0, y: 0 } },
+					{ id: "agent", kind: "agent", title: "Check the order", position: { x: 260, y: 0 } },
+					{ id: "end", kind: "end", title: "Reply to customer", position: { x: 520, y: 0 } },
+				],
+				edges: [
+					{ id: "start-agent", from: "start", to: "agent" },
+					{ id: "agent-end", from: "agent", to: "end" },
+				],
+			}}
 			onAction={(action) => console.log(action)}
 		/>
 	);
@@ -45,7 +55,7 @@ Use `WorkflowCard(name, status, meta, stats, graph)`. OpenUI accepts `name`, `st
 | `stats` | `readonly [WorkflowCardStat, WorkflowCardStat, WorkflowCardStat]` | Yes | — | Runs in seven days, grader pass rate and last run. |
 | `graph` | `WorkflowGraph` | Yes | — | Graph of the thumbnail. See [Node](../Node/Node.md#workflow-data). |
 | `href` | `string` | No | — | Makes the card surface a link. |
-| `onAction` | `(action: WorkflowCardAction) => void` | No | — | Handles the menu; without it only Open works, through `href`. |
+| `onAction` | `(action: "open" \| "duplicate" \| "publish" \| "unpublish" \| "delete") => void` | No | — | Handles the menu; without it only Open works, through `href`. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Language of status and menu labels. |
 
 `WorkflowCardAction` is `"open" | "duplicate" | "publish" | "unpublish" | "delete"`.

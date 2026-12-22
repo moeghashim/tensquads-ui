@@ -32,7 +32,7 @@ The Palette agent bridge registers `workflow-palette` with `insert(kind)` and ex
 | --- | --- | --- | --- | --- |
 | `label` | `string` | Yes | — | Accessible name of the palette. |
 | `sections` | `readonly PaletteSection[]` | Yes | — | Named groups of node kinds. `DEFAULT_PALETTE_SECTIONS.en` and `.ar` are ready. |
-| `onInsert` | `(kind: WorkflowNodeKind, details: PaletteInsertDetails) => void` | Yes | — | Called to insert a kind. |
+| `onInsert` | `(kind: "agent" \| "classify" \| "if-else" \| "while" \| "user-approval" \| "start" \| "end" \| "note" \| "file-search" \| "guardrails" \| "mcp" \| "transform" \| "set-state", details: PaletteInsertDetails) => void` | Yes | — | Called to insert a kind. |
 | `canvas` | `RefObject<CanvasHandle \| null>` | No | — | Enables mouse and pen drag and drop onto that Canvas. |
 | `disabled` | `boolean` | No | `false` | Disables inserting. |
 
@@ -50,14 +50,14 @@ The Palette agent bridge registers `workflow-palette` with `insert(kind)` and ex
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `kind` | `WorkflowNodeKind` | Yes | Node kind. |
+| `kind` | `"agent" \| "classify" \| "if-else" \| "while" \| "user-approval" \| "start" \| "end" \| "note" \| "file-search" \| "guardrails" \| "mcp" \| "transform" \| "set-state"` | Yes | Node kind. |
 | `label` | `string` | Yes | Row text. |
 
 ### PaletteInsertDetails
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `source` | `ChangeSource` | Yes | How the insert happened (UI SDK type). |
+| `source` | `"mouse" \| "touch" \| "pen" \| "keyboard" \| "virtual" \| "programmatic" \| "agent"` | Yes | How the insert happened (UI SDK type). |
 | `position` | `{ x: number; y: number }` | No | Logical graph coordinates of a drop. |
 
 ## Keyboard

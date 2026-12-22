@@ -18,7 +18,7 @@ Use GenerationQueue to follow several jobs. Use a Card for a static image with a
 | `poster` | `string` | No | — | Image shown before playback. |
 | `title` | `string` | No | — | Names the player and video. |
 | `caption` | `string` | No | — | Line below the controls. |
-| `aspectRatio` | `VideoAspectRatio` | No | `"16/9"` | Also `"4/3"`, `"1/1"` and `"9/16"`. |
+| `aspectRatio` | `"16/9" \| "4/3" \| "1/1" \| "9/16"` | No | `"16/9"` | Also `"4/3"`, `"1/1"` and `"9/16"`. |
 | `autoPlay` | `boolean` | No | `false` | Starts playback; browsers can block it with sound. |
 | `loop` | `boolean` | No | `false` | Repeats the clip. |
 | `muted` | `boolean` | No | `false` | Starts without sound. |

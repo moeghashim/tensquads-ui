@@ -65,8 +65,6 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | `boundaries` | `number` | No | — | Page numbers at the start and the end. |
 | `getHref` | `(page: number) => string` | No | — | Renders page controls as links to these addresses. |
 | `disabled` | `boolean` | No | — | Disables all controls. |
-| `defaultValue` | `string \| number \| readonly string[]` | No | — | Native HTML attribute that the type also includes; it does not set the page. |
-| `defaultChecked` | `boolean` | No | — | Native HTML attribute that the type also includes; it does not set the page. |
 
 ### PaginationLink
 

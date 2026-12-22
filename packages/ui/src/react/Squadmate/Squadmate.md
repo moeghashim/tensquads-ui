@@ -21,12 +21,12 @@ The state badge sits on the portrait for states that carry one (`planning`, `don
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `agent` | `AgentSlug` | Yes | — | Which squadmate. |
-| `state` | `AgentState` | Yes | — | Loop state; sets the badge and accessible name. |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | Yes | — | Which squadmate. |
+| `state` | `"blocked" \| "checking" \| "done" \| "dropped" \| "escalated" \| "idle" \| "planning" \| "running" \| "sentback" \| "waiting"` | Yes | — | Loop state; sets the badge and accessible name. |
 | `size` | `number` | No | `64` | Square size in pixels. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Language of the accessible name. |
 | `animated` | `boolean` | No | `false` | Turns on CSS motion or the 3D rig at 64 px and above. |
-| `action` | `SquadmateAction` | No | — | `"walk" \| "run" \| "jump" \| "wave"` on the 3D stage. |
+| `action` | `"walk" \| "run" \| "jump" \| "wave"` | No | — | `"walk" \| "run" \| "jump" \| "wave"` on the 3D stage. |
 | `interactive` | `boolean` | No | `false` | Cursor tracking and click-to-walk. |
 | `showSkeleton` | `boolean` | No | `false` | Shows the rig. |
 | `speed` | `number` | No | `1` | Playback speed; `0` pauses. |

@@ -47,20 +47,18 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
 | `aria-label` | `string` | No | — | Names the timeline list or feed. |
-| `orientation` | `TimelineOrientation` | No | `"vertical"` | `"vertical"` or `"horizontal"`: layout and arrow key direction. |
+| `orientation` | `"horizontal" \| "vertical"` | No | `"vertical"` | Layout and arrow key direction. |
 | `loop` | `boolean` | No | — | Arrow keys wrap at the ends. |
 | `feed` | `boolean` | No | — | Uses the WAI-ARIA feed pattern with PageDown and PageUp. |
 | `busy` | `boolean` | No | — | Sets `aria-busy` while a feed loads; only with `feed`. |
 | `controller` | `{ focus: (value?: string) => void }` | No | — | Moves focus from code; create it with `createTimelineController()`. |
-| `defaultValue` | `string \| number \| readonly string[]` | No | — | Native HTML attribute that the type also includes. |
-| `defaultChecked` | `boolean` | No | — | Native HTML attribute that the type also includes. |
 
 ### TimelineItem
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
 | `tone` | `"default" \| "success" \| "info" \| "warning" \| "danger"` | No | `"default"` | Colour of the marker. |
-| `status` | `TimelineStatus` | No | — | `"complete"`, `"current"` or `"upcoming"`; the current item gets `aria-current="step"`. |
+| `status` | `"complete" \| "current" \| "upcoming"` | No | — | `"complete"`, `"current"` or `"upcoming"`; the current item gets `aria-current="step"`. |
 | `value` | `string` | No | — | Id of the item, used by the controller. |
 
 `TimelineMarker`, `TimelineConnector`, `TimelineTitle`, `TimelineTime` and `TimelineDescription` read the state of their item and need no props of their own.

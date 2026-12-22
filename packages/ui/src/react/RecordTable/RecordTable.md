@@ -68,9 +68,9 @@ export function ProductsGrid() {
 | `columns` | `RecordColumn<T>[]` | Yes | — | Column definitions. |
 | `aria-label` | `string` | No | — | Name of the grid. Default is "Records" or "السجلات". |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Numbers, currencies, dates and totals (`en-US` or `ar-EG-u-nu-arab`). |
-| `density` | `RecordTableDensity` | No | — | Controlled row density. |
-| `defaultDensity` | `RecordTableDensity` | No | `"comfortable"` | Initial density. `"comfortable"` has 56 px rows, `"compact"` 36 px. |
-| `onDensityChange` | `(density: RecordTableDensity) => void` | No | — | Called on density change. |
+| `density` | `"comfortable" \| "compact"` | No | — | Controlled row density. |
+| `defaultDensity` | `"comfortable" \| "compact"` | No | `"comfortable"` | Initial density. `"comfortable"` has 56 px rows, `"compact"` 36 px. |
+| `onDensityChange` | `(density: "comfortable" \| "compact") => void` | No | — | Called on density change. |
 | `className` | `string` | No | — | Class name on the root. |
 | `children` | `ReactNode` | No | — | Takes `RecordTable.Footer` for an action row below the totals. |
 | `sort` | `SortState` | No | — | Controlled column sort. |
@@ -92,12 +92,12 @@ export function ProductsGrid() {
 | `activeCell` | `CellRef \| null` | No | — | Controlled active cell. |
 | `defaultActiveCell` | `CellRef \| null` | No | — | Initial active cell. |
 | `onActiveCellChange` | `(cell: CellRef \| null) => void` | No | — | Called on active cell change. |
-| `aggregates` | `Record<string, Aggregate>` | No | — | Controlled totals calculation per column. |
-| `defaultAggregates` | `Record<string, Aggregate>` | No | — | Initial totals. |
-| `onAggregatesChange` | `(aggregates: Record<string, Aggregate>) => void` | No | — | Called on totals change. |
+| `aggregates` | `Record<string, "none" \| "count" \| "empty" \| "filled" \| "percentFilled" \| "sum" \| "avg" \| "min" \| "max">` | No | — | Controlled totals calculation per column. |
+| `defaultAggregates` | `Record<string, "none" \| "count" \| "empty" \| "filled" \| "percentFilled" \| "sum" \| "avg" \| "min" \| "max">` | No | — | Initial totals. |
+| `onAggregatesChange` | `(aggregates: Record<string, "none" \| "count" \| "empty" \| "filled" \| "percentFilled" \| "sum" \| "avg" \| "min" \| "max">) => void` | No | — | Called on totals change. |
 | `onCellCommit` | `(rowId: string, columnId: string, value: string \| boolean) => void` | No | — | Called when an edit or boolean toggle commits. |
 | `onCellRetry` | `(rowId: string, columnId: string) => void` | No | — | Called for Retry on a failed agent cell. |
-| `cellStatus` | `Record<string, CellSaveStatus>` | No | — | Save mark keyed `"${rowId}:${columnId}"`: `"saving"` shows after 150 ms, `"saved"` draws a check. |
+| `cellStatus` | `Record<string, "saving" \| "saved">` | No | — | Save mark keyed `"${rowId}:${columnId}"`: `"saving"` shows after 150 ms, `"saved"` draws a check. |
 | `selectionBar` | `(target: SelectionBarTarget) => ReactNode` | No | — | Actions in the selection bar. |
 | `onRowOpen` | `(rowId: string) => void` | No | — | Called from the first column title chip or Enter on a read-only first cell, except failed agent cells. |
 | `rowMenu` | `(target: RowMenuTarget) => ReactNode` | No | — | `MenuItem` elements for right-click, long press or `Shift+F10`. |
@@ -113,12 +113,12 @@ export function ProductsGrid() {
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Unique column id. |
 | `header` | `string` | Yes | Header text. |
-| `type` | `ColumnType` | Yes | `"text" \| "number" \| "currency" \| "url" \| "person" \| "tag" \| "date" \| "boolean" \| "agent"`. |
-| `accessor` | `(row: T) => CellValue` | Yes | Cell value (`string \| number \| boolean \| null \| undefined`). |
+| `type` | `"text" \| "number" \| "currency" \| "url" \| "person" \| "tag" \| "date" \| "boolean" \| "agent"` | Yes | `"text" \| "number" \| "currency" \| "url" \| "person" \| "tag" \| "date" \| "boolean" \| "agent"`. |
+| `accessor` | `(row: T) => string \| number \| boolean \| null \| undefined` | Yes | Cell value (`string \| number \| boolean \| null \| undefined`). |
 | `width` | `number` | No | Width in pixels. |
 | `editable` | `boolean` | No | Allows inline editing. |
-| `inputType` | `InputKind` | No | `"text" \| "email" \| "tel" \| "url" \| "numeric" \| "decimal"`. |
-| `aggregate` | `Aggregate` | No | Totals calculation. |
+| `inputType` | `"text" \| "email" \| "tel" \| "url" \| "numeric" \| "decimal"` | No | `"text" \| "email" \| "tel" \| "url" \| "numeric" \| "decimal"`. |
+| `aggregate` | `"none" \| "count" \| "empty" \| "filled" \| "percentFilled" \| "sum" \| "avg" \| "min" \| "max"` | No | Totals calculation. |
 | `currency` | `string` | No | Currency code; currency columns default to `"SAR"`. |
 | `currencyInHeader` | `boolean` | No | Puts the currency unit in the header. |
 | `status` | `boolean` | No | A `tag` column renders a Badge. |
@@ -128,9 +128,9 @@ export function ProductsGrid() {
 | `detail` | `(row: T) => string` | No | Second line on the first column. |
 | `detailMono` | `boolean` | No | Monospace detail line. |
 | `format` | `(value: number) => string` | No | Custom number format. |
-| `align` | `ColumnAlign` | No | `"start" \| "end" \| "center"`. |
-| `squadmate` | `AgentSlug` | No | Squadmate of an agent column. See [Squadmate](../Squadmate/Squadmate.md). |
-| `agentState` | `(row: T) => AgentCellState` | No | `"queued" \| "running" \| "done" \| "failed"`. |
+| `align` | `"start" \| "end" \| "center"` | No | `"start" \| "end" \| "center"`. |
+| `squadmate` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | No | Squadmate of an agent column. See [Squadmate](../Squadmate/Squadmate.md). |
+| `agentState` | `(row: T) => "queued" \| "running" \| "done" \| "failed"` | No | `"queued" \| "running" \| "done" \| "failed"`. |
 | `running` | `boolean` | No | Shows Pause instead of Run. |
 | `onRun` | `() => void` | No | Run handler. |
 | `onPause` | `() => void` | No | Pause handler. |
@@ -142,7 +142,7 @@ export function ProductsGrid() {
 | --- | --- | --- | --- |
 | `value` | `string` | Yes | Option value. |
 | `label` | `string` | No | Display text. |
-| `tone` | `BadgeTone` | No | Colour tone. See [Badge](../Badge/Badge.md). |
+| `tone` | `"default" \| "success" \| "warning" \| "danger" \| "info"` | No | Colour tone. See [Badge](../Badge/Badge.md). |
 
 ### CellRef
 
@@ -166,7 +166,7 @@ export function ProductsGrid() {
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Filter id. |
 | `columnId` | `string` | Yes | Filtered column. |
-| `operator` | `FilterOperator` | Yes | `"contains" \| "notContains" \| "is" \| "isNot" \| "eq" \| "gt" \| "lt" \| "before" \| "after" \| "empty" \| "notEmpty" \| "isTrue" \| "isFalse"`. |
+| `operator` | `"contains" \| "notContains" \| "is" \| "isNot" \| "eq" \| "gt" \| "lt" \| "before" \| "after" \| "empty" \| "notEmpty" \| "isTrue" \| "isFalse"` | Yes | `"contains" \| "notContains" \| "is" \| "isNot" \| "eq" \| "gt" \| "lt" \| "before" \| "after" \| "empty" \| "notEmpty" \| "isTrue" \| "isFalse"`. |
 | `value` | `string` | Yes | Filter value. |
 
 ### RowMenuTarget
@@ -205,9 +205,9 @@ export function ProductsGrid() {
 | `hiddenColumns` | `string[]` | No | — | Controlled hidden columns. |
 | `defaultHiddenColumns` | `string[]` | No | — | Initial hidden columns. |
 | `onHiddenColumnsChange` | `(ids: string[]) => void` | No | — | Called on visibility change. |
-| `density` | `RecordTableDensity` | No | — | Controlled density. |
-| `defaultDensity` | `RecordTableDensity` | No | — | Initial density. |
-| `onDensityChange` | `(density: RecordTableDensity) => void` | No | — | Called on density change. |
+| `density` | `"comfortable" \| "compact"` | No | — | Controlled density. |
+| `defaultDensity` | `"comfortable" \| "compact"` | No | — | Initial density. |
+| `onDensityChange` | `(density: "comfortable" \| "compact") => void` | No | — | Called on density change. |
 | `locale` | `"en" \| "ar"` | No | — | Language. |
 | `className` | `string` | No | — | Class name. |
 

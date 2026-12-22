@@ -44,8 +44,8 @@ The other UI SDK root props are also forwarded.
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
 | `sideOffset` | `number` | No | `8` | Gap between trigger and panel, in pixels. |
-| `side` | `Side` | No | — | Side of the trigger on which the panel opens. |
-| `align` | `Align` | No | — | Alignment along that side. |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | No | — | Side of the trigger on which the panel opens. |
+| `align` | `"start" \| "center" \| "end"` | No | — | Alignment along that side. |
 | `initialFocus` | `PopoverInitialFocus` | No | — | What gets focus when the panel opens (UI SDK type). |
 | `finalFocus` | `PopupFocusTarget` | No | — | What gets focus when the panel closes. |
 | `keepMounted` | `boolean` | No | `false` | Keeps the panel in the page while closed. |

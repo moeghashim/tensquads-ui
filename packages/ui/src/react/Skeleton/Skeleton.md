@@ -26,7 +26,7 @@ Placeholders pulse subtly in opacity while loading and pause under `prefers-redu
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `variant` | `SkeletonVariant` | No | `"text"` | Shape (`"text" \| "title" \| "circle" \| "rect"`). |
+| `variant` | `"text" \| "title" \| "circle" \| "rect"` | No | `"text"` | Shape (`"text" \| "title" \| "circle" \| "rect"`). |
 | `lines` | `number` | No | `1` | Stacked lines for `"text"`; the last line is 74% wide. |
 | `width` | `string \| number` | No | — | Inline size; numbers are pixels. For several lines it sizes the group. |
 | `height` | `string \| number` | No | — | Block size; numbers are pixels. For several lines it sizes each line. |

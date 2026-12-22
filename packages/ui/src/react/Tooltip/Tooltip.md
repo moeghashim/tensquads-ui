@@ -45,7 +45,7 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `side` | `Side` | No | — | Side of the trigger; `start` and `end` follow reading direction. |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | No | — | Side of the trigger; `start` and `end` follow reading direction. |
 | `align` | `"start" \| "center" \| "end"` | No | — | Alignment along that side. |
 | `sideOffset` | `number` | No | — | Gap from the trigger. |
 | `alignOffset` | `number` | No | — | Shift along the alignment. |

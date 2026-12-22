@@ -32,7 +32,7 @@ Approval requests use [ApprovalCard](../ApprovalCard/ApprovalCard.md), with `act
 | `approvalDecisions` | `Readonly<Record<string, "approve" \| "reject">>` | No | — | Decisions by approval id. Message decisions win. |
 | `labels` | `{ answerHint?: string; attempt?: string; errorTitle?: string }` | No | — | Overrides default texts. |
 | `approvalLabels` | `Partial<ApprovalCardLabels>` | No | — | Overrides ApprovalCard copy. See [ApprovalCard](../ApprovalCard/ApprovalCard.md). |
-| `squadmates` | `Readonly<Record<string, AgentSlug>>` | No | — | Maps bot ids to squadmates. See [Squadmate](../Squadmate/Squadmate.md). |
+| `squadmates` | `Readonly<Record<string, "petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice">>` | No | — | Maps bot ids to squadmates. See [Squadmate](../Squadmate/Squadmate.md). |
 | `onCommand` | `(body: PlatformOwnerCommandBody) => void` | No | — | Receives the command body from an answer or a decision. |
 | `onUnknown` | `(message: unknown) => void` | No | — | Receives invalid or unknown messages. |
 

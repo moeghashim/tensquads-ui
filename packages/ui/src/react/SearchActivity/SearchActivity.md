@@ -30,7 +30,7 @@ Standard `div` props, such as `className`, `id` and `aria-label`, go to the root
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `state` | `SearchActivityState` | Yes | — | `"searching"` while the search runs; `"done"` stops every loop. |
+| `state` | `"searching" \| "done"` | Yes | — | `"searching"` while the search runs; `"done"` stops every loop. |
 | `sources` | `readonly SearchActivitySource[]` | Yes | — | Sources. The first eight are drawn; all are listed for assistive technology. |
 | `query` | `string` | No | — | Current search. A new value types in and sends one ring from the hub. |
 | `sourceCount` | `number` | No | — | Sources read so far. Default is the number of `done` sources. |
@@ -47,7 +47,7 @@ Native `div` props (except `children`) go to the root. Keep each `id` stable and
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Unique id. |
 | `label` | `string` | Yes | Source name. |
-| `state` | `SearchActivitySourceState` | Yes | `"queued" \| "reading" \| "done"`. |
+| `state` | `"queued" \| "reading" \| "done"` | Yes | `"queued" \| "reading" \| "done"`. |
 
 ### SearchActivityFinding
 

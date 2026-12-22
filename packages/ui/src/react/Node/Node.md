@@ -26,12 +26,12 @@ export function AvailabilityStep() {
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `kind` | `WorkflowNodeKind` | Yes | — | Step kind (`"agent" \| "classify" \| "end" \| "file-search" \| "guardrails" \| "if-else" \| "mcp" \| "note" \| "set-state" \| "start" \| "transform" \| "user-approval" \| "while"`). |
+| `kind` | `"agent" \| "classify" \| "if-else" \| "while" \| "user-approval" \| "start" \| "end" \| "note" \| "file-search" \| "guardrails" \| "mcp" \| "transform" \| "set-state"` | Yes | — | Step kind (`"agent" \| "classify" \| "end" \| "file-search" \| "guardrails" \| "if-else" \| "mcp" \| "note" \| "set-state" \| "start" \| "transform" \| "user-approval" \| "while"`). |
 | `title` | `string` | Yes | — | Step title. |
 | `meta` | `string` | No | — | Second line; hidden on notes. |
 | `branches` | `string[]` | No | — | One output port for each branch row. |
 | `selected` | `boolean` | No | `false` | Shows the selected ring. |
-| `state` | `CanvasNodeState` | No | — | `"idle" \| "running" \| "done" \| "needs-you" \| "failed"`; sets `data-state`. |
+| `state` | `"idle" \| "running" \| "done" \| "needs-you" \| "failed"` | No | — | `"idle" \| "running" \| "done" \| "needs-you" \| "failed"`; sets `data-state`. |
 
 Native `div` props are also forwarded.
 

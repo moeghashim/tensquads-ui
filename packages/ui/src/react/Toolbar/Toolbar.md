@@ -53,7 +53,7 @@ Motion recipe: Press (`--ts-duration-press`, `--ts-ease-pop`) on toolbar buttons
 | --- | --- | --- | --- | --- |
 | `label` | `string` | Yes | — | Accessible name of the toolbar. |
 | `items` | `readonly ToolbarItem[]` | Yes | — | Controls and separators, at most six controls. |
-| `orientation` | `ToolbarOrientation` | No | — | Layout and arrow key direction. |
+| `orientation` | `"horizontal" \| "vertical"` | No | — | Layout and arrow key direction. |
 | `loop` | `boolean` | No | — | Arrow keys wrap at the ends. |
 | `disabled` | `boolean` | No | — | Disables all controls. |
 

@@ -75,7 +75,7 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | `id` | `string` | No | Reuses a showing notice with this id. |
 | `title` | `string` | No | Main message. |
 | `description` | `string` | No | Detail under the title. |
-| `type` | `ToastType` | No | Kind of notice; styles and announcement. |
+| `type` | `"default" \| "success" \| "error" \| "info" \| "warning" \| "loading"` | No | Kind of notice; styles and announcement. |
 | `duration` | `number` | No | Time in milliseconds; `Infinity` keeps the notice. |
 | `priority` | `"polite" \| "assertive"` | No | Announcement priority. |
 | `action` | `{ label: string; onAction?: (event: Event \| undefined, details: ActionDetails) => unknown; href?: string; dismiss?: boolean }` | No | Action button or link. |

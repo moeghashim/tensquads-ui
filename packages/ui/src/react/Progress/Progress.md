@@ -21,7 +21,7 @@ Determinate fills transition along the inline axis with `--ts-duration-enter` an
 | `value` | `number \| null` | No | — | Progress between `min` and `max`. Omit or pass `null` for an indeterminate bar. |
 | `min` | `number` | No | `0` | Lower bound. |
 | `max` | `number` | No | `100` | Upper bound. |
-| `tone` | `ProgressTone` | No | `"default"` | Fill colour (`"default" \| "success" \| "danger"`). |
+| `tone` | `"default" \| "success" \| "danger"` | No | `"default"` | Fill colour (`"default" \| "success" \| "danger"`). |
 | `label` | `ReactNode` | No | — | Label rendered with `ProgressLabel` and `ProgressValue` when there are no `children`. |
 | `showValue` | `boolean` | No | `true` | Shows the formatted value beside `label` when determinate. |
 | `locale` | `string` | No | — | Formats the value. `"ar"` uses Arabic-Indic digits (`ar-EG-u-nu-arab`). |

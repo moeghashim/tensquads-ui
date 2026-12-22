@@ -55,22 +55,22 @@ The host supplies each section's build state. Changing `status` updates the over
 | --- | --- | --- | --- | --- |
 | `address` | `string` | Yes | — | Site address in the browser bar, isolated left to right. |
 | `sections` | `readonly WebsiteBuildSection[]` | Yes | — | Ordered sections of the site. |
-| `status` | `WebsiteBuildStatus` | No | `"building"` | `"building"` or `"ready"`: tone and label of the status badge. |
+| `status` | `"building" \| "ready"` | No | `"building"` | Tone and label of the status badge. |
 | `statusLabel` | `string` | No | — | Replaces the badge text. |
-| `agent` | `AgentSlug` | No | `"angkor"` | Builder squadmate in the step rail and "why" notes. |
-| `device` | `WebsiteBuildDevice` | No | — | Controlled frame width, `"desktop"` or `"mobile"`. |
-| `defaultDevice` | `WebsiteBuildDevice` | No | `"desktop"` | Initial frame width; mobile is `25.5rem`. |
-| `onDeviceChange` | `(device: WebsiteBuildDevice) => void` | No | — | Called when the user switches device. |
-| `frameLocale` | `Locale` | No | — | Controlled `lang` and `dir` of the framed site. |
-| `defaultFrameLocale` | `Locale` | No | — | Initial site language; default is `locale`. |
-| `onFrameLocaleChange` | `(locale: Locale) => void` | No | — | Called when the user switches the site language. |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | No | `"angkor"` | Builder squadmate in the step rail and "why" notes. |
+| `device` | `"desktop" \| "mobile"` | No | — | Controlled frame width. |
+| `defaultDevice` | `"desktop" \| "mobile"` | No | `"desktop"` | Initial frame width; mobile is `25.5rem`. |
+| `onDeviceChange` | `(device: "desktop" \| "mobile") => void` | No | — | Called when the user switches device. |
+| `frameLocale` | `"en" \| "ar"` | No | — | Controlled `lang` and `dir` of the framed site. |
+| `defaultFrameLocale` | `"en" \| "ar"` | No | — | Initial site language; default is `locale`. |
+| `onFrameLocaleChange` | `(locale: "en" \| "ar") => void` | No | — | Called when the user switches the site language. |
 | `selectedSectionId` | `string \| null` | No | — | Controlled section whose "why" note is open. |
 | `defaultSelectedSectionId` | `string \| null` | No | `null` | Initially open note. |
 | `onSelectedSectionChange` | `(sectionId: string \| null) => void` | No | — | Called when a note opens or closes. |
 | `showSteps` | `boolean` | No | `true` | Shows the list of build steps. |
 | `showControls` | `boolean` | No | `true` | Shows the device and site language switches. |
 | `followBuild` | `boolean` | No | `false` | Scrolls to a section when it starts building; see "Follow the build". |
-| `locale` | `Locale` | No | `"en"` | Language of the chrome, step list and default labels. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Language of the chrome, step list and default labels. |
 | `labels` | `Partial<WebsiteBuildFrameLabels>` | No | — | Replaces default labels. |
 
 ### WebsiteBuildSection

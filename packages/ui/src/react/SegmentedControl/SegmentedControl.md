@@ -39,8 +39,7 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | `readOnly` | `boolean` | No | — | Keeps focus and blocks changes. |
 | `required` | `boolean` | No | — | Marks the group as required. |
 | `loop` | `boolean` | No | — | Arrow keys wrap at the ends. |
-| `orientation` | `SegmentedControlOrientation` | No | — | Layout and arrow key direction. |
-| `defaultChecked` | `boolean` | No | — | Native HTML attribute that the type also includes; it does not select an item. |
+| `orientation` | `"horizontal" \| "vertical"` | No | — | Layout and arrow key direction. |
 
 ### SegmentedControlItem
 

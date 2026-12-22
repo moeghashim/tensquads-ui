@@ -50,7 +50,7 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | `onValueChange` | `(value: TokenInputValue, details: TokenInputValueChangeDetails) => void` | No | — | Called when the content changes. |
 | `renderToken` | `(token: Token) => ReactNode` | No | — | Renders each token. |
 | `submitShortcut` | `"enter" \| "mod+enter"` | No | — | Keys that submit the form. |
-| `tokenDeletion` | `TokenDeletion` | No | — | How Backspace treats a token. |
+| `tokenDeletion` | `"whole" \| "select" \| "revert"` | No | — | How Backspace treats a token. |
 | `copy` | `"codec" \| "label"` | No | — | Text that copying a token gives. |
 | `codec` | `TokenCodec` | No | — | Turns tokens into text and back. |
 | `getTokenDescription` | `(token: Token) => string` | No | — | Screen-reader description of a token. |

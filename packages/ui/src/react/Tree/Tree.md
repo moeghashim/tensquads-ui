@@ -46,7 +46,7 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
 | `aria-label` | `string` | No | — | Accessible name. Set it. |
-| `mode` | `Mode` | No | `"single"` | Selection mode. |
+| `mode` | `"none" \| "single" \| "multiple"` | No | `"single"` | Selection mode. |
 | `value` | `TreeValue<Mode>` | No | — | Controlled selection. |
 | `defaultValue` | `TreeValue<Mode>` | No | — | Initial selection. |
 | `onValueChange` | `(value: TreeValue<Mode>, details: ChangeDetails<TreeValueChangeReason>) => void` | No | — | Called on selection. |
@@ -59,7 +59,7 @@ Every part also forwards the other UI SDK and native HTML props of its element, 
 | `checked` | `string[]` | No | — | Controlled checked rows. |
 | `defaultChecked` | `string[]` | No | — | Initial checked rows. |
 | `onCheckedChange` | `(checked: string[], details: ChangeDetails<TreeCheckedChangeReason>) => void` | No | — | Called on check change. |
-| `checkStrategy` | `TreeCheckStrategy` | No | — | How parent and child checks relate. |
+| `checkStrategy` | `"leaf" \| "trunk" \| "branch" \| "independent"` | No | — | How parent and child checks relate. |
 | `items` | `TreeItemData[]` | No | — | Rows as data, in place of composed parts. |
 | `paths` | `readonly string[]` | No | — | Rows built from path strings. |
 | `onAction` | `(value: string, details: TreeActionDetails) => unknown` | No | — | Called when a row is activated. |

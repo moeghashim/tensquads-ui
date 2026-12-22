@@ -45,8 +45,8 @@ Credits: motion recipe ideas from UI Stacks (MIT), rebuilt with Agent-UI tokens 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
 | `sideOffset` | `number` | No | `8` | Gap between trigger and card, in pixels. |
-| `side` | `Side` | No | — | Side of the trigger on which the card opens (`"top" \| "bottom" \| "start" \| "end"` and physical sides). |
-| `align` | `Align` | No | — | Alignment along that side (`"start" \| "center" \| "end"`). |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | No | — | Side of the trigger on which the card opens (`"top" \| "bottom" \| "start" \| "end"` and physical sides). |
+| `align` | `"start" \| "center" \| "end"` | No | — | Alignment along that side (`"start" \| "center" \| "end"`). |
 | `keepMounted` | `boolean` | No | `false` | Keeps the card in the page while closed. |
 
 `HoverCardTrigger` and `HoverCardArrow` forward the UI SDK part props and native HTML props. `HoverCardTrigger` renders an anchor and takes `href`.

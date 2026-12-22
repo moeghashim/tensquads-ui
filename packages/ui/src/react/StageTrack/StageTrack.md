@@ -31,7 +31,7 @@ export function ResearchStages() {
 | `activeStageId` | `string` | Yes | — | Current stage; earlier are done, later upcoming. |
 | `title` | `string` | No | — | Heading of the current stage. |
 | `ownerTag` | `string` | No | — | Owner label in an info `Badge`. |
-| `activeState` | `AgentState` | No | `"planning"` | State of the active `Squadmate`. See [Squadmate](../Squadmate/Squadmate.md). |
+| `activeState` | `"blocked" \| "checking" \| "done" \| "dropped" \| "escalated" \| "idle" \| "planning" \| "running" \| "sentback" \| "waiting"` | No | `"planning"` | State of the active `Squadmate`. See [Squadmate](../Squadmate/Squadmate.md). |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Stage and squadmate names. |
 
 Native `section` props (except `title`) are also forwarded.
@@ -42,7 +42,7 @@ Native `section` props (except `title`) are also forwarded.
 | --- | --- | --- | --- |
 | `id` | `string` | Yes | Unique id. |
 | `label` | `string` | Yes | Stage name. |
-| `owner` | `AgentSlug` | No | Squadmate that owns the stage. |
+| `owner` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | No | Squadmate that owns the stage. |
 
 ## Accessibility and RTL
 
