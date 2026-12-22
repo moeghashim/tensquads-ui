@@ -95,6 +95,7 @@ export const catalogGroups = {
 		"WebsiteBuildFrame",
 	],
 	app: [
+		"AccessBar",
 		"Accordion",
 		"Breadcrumbs",
 		"CommandPalette",
@@ -116,6 +117,7 @@ export function componentGroup(item: ComponentName) {
 }
 
 export const reactOnlyComponents = [
+	"AccessBar",
 	"BranchSwitcher",
 	"Canvas",
 	"Chat",

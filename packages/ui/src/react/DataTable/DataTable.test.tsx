@@ -103,3 +103,80 @@ describe("DataTable", () => {
 		}
 	});
 });
+
+describe("DataTable sort, pin and row controls", () => {
+	const columns = [
+		{ key: "store", label: "Store", sortable: true },
+		{ key: "orders", label: "Orders", sortable: true },
+		{ key: "action", label: "Action", pinned: "end" as const },
+	];
+	const rows = [{ id: "a", cells: { store: "Harbor Grill", orders: "894", action: "Open" } }];
+
+	it("marks the sorted column and asks the host for the next sort", () => {
+		const onSortChange = vi.fn();
+		const view = render(
+			<DataTable
+				caption="Stores"
+				columns={columns}
+				rows={rows}
+				sort={{ key: "orders", direction: "desc" }}
+				onSortChange={onSortChange}
+			/>,
+		);
+		const header = (name: string) => screen.getByRole("columnheader", { name });
+		expect(header("Orders")).toHaveAttribute("aria-sort", "descending");
+		expect(header("Store")).toHaveAttribute("aria-sort", "none");
+		expect(header("Action")).not.toHaveAttribute("aria-sort");
+		fireEvent.click(screen.getByRole("button", { name: "Orders" }));
+		expect(onSortChange).toHaveBeenLastCalledWith({ key: "orders", direction: "asc" });
+		fireEvent.click(screen.getByRole("button", { name: "Store" }));
+		expect(onSortChange).toHaveBeenLastCalledWith({ key: "store", direction: "asc" });
+		view.rerender(
+			<DataTable caption="Stores" columns={columns} rows={rows} sort={{ key: "orders", direction: "asc" }} />,
+		);
+		expect(header("Orders")).toHaveAttribute("aria-sort", "ascending");
+		expect(header("Action")).toHaveClass("is-pinned");
+		expect(screen.getByRole("cell", { name: "Open" })).toHaveClass("is-pinned");
+	});
+
+	it("renders plain headers without the new props", () => {
+		const { container } = render(
+			<DataTable caption="Stores" columns={[{ key: "store", label: "Store" }]} rows={rows} />,
+		);
+		expect(container.querySelector("th")?.outerHTML).toBe('<th scope="col">Store</th>');
+		expect(screen.queryByRole("button")).not.toBeInTheDocument();
+		expect(container.querySelector("[data-overflow], .is-pinned")).toBeNull();
+	});
+
+	it("does not select a row from a click on its control", () => {
+		const onRowSelect = vi.fn();
+		const onOpen = vi.fn();
+		render(
+			<DataTable
+				caption="Stores"
+				columns={columns}
+				rows={[
+					{
+						id: "a",
+						cells: {
+							store: "Harbor Grill",
+							orders: <a href="#orders">Orders</a>,
+							action: (
+								<button type="button" onClick={onOpen}>
+									<span>Open</span>
+								</button>
+							),
+						},
+					},
+				]}
+				onRowSelect={onRowSelect}
+			/>,
+		);
+		fireEvent.click(screen.getByText("Open"));
+		fireEvent.click(screen.getByRole("link"));
+		expect(onOpen).toHaveBeenCalledTimes(1);
+		expect(onRowSelect).not.toHaveBeenCalled();
+		fireEvent.click(screen.getByText("Harbor Grill"));
+		expect(onRowSelect).toHaveBeenCalledWith("a");
+	});
+});
