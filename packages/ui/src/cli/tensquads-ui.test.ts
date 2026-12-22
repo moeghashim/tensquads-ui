@@ -148,12 +148,19 @@ describe("tensquads-ui --help", () => {
 	it.each([
 		[["lst"], 'Unknown command "lst". Did you mean "list"?'],
 		[["list", "--yaml"], 'Unknown option "--yaml" for list.'],
+		[["list", ""], "Usage: tensquads-ui list [--json]"],
+		[["docs", ""], "Usage: tensquads-ui docs [Component]"],
+		[["add", ""], "Usage: tensquads-ui add <template> [dir]"],
+		[["add", "dashboard", ""], "Usage: tensquads-ui add <template> [dir]"],
+		[["copy-portraits", ""], "Usage: tensquads-ui copy-portraits <dir>"],
 		[["list", "extra"], "Usage: tensquads-ui list [--json]"],
 		[["add"], "Usage: tensquads-ui add <template> [dir] [--force] [--dry-run]"],
 		[["docs", "Card", "Button"], "Usage: tensquads-ui docs [Component]"],
 		[["copy-portraits"], "Usage: tensquads-ui copy-portraits <dir>"],
 	])("refuses %j", async (argv, message) => {
-		const { code, out, err } = await run(argv);
+		const cwd = await makeTempDir();
+		const { code, out, err } = await run(argv, cwd);
+		expect(await readdir(cwd)).toEqual([]);
 		expect(code).toBe(1);
 		expect(out).toBe("");
 		expect(err).toContain(message);
@@ -232,13 +239,19 @@ describe("tensquads-ui add", () => {
 		expect(out).toContain('import { AppShell } from "./screens/app-shell/AppShell";');
 	});
 
-	it.each(["app", "src/app"])("prints the paths for the Next.js layout in %s", async (folder) => {
+	it.each([
+		["app", "tsx"],
+		["src/app", "tsx"],
+		["app", "jsx"],
+		["src/app", "js"],
+	])("prints the Next.js paths in %s for %s", async (folder, ext) => {
 		const cwd = await makeTempDir();
 		await mkdir(join(cwd, folder), { recursive: true });
-		await writeFile(join(cwd, folder, "layout.tsx"), "");
+		await writeFile(join(cwd, folder, `layout.${ext}`), "");
 		const { out } = await run(["add", "dashboard"], cwd);
 		const path = folder === "app" ? "../src/tensquads" : "../tensquads";
-		expect(out).toContain(`Add these lines to ${folder}/layout.tsx`);
+		expect(out).toContain(`Add these lines to ${folder}/layout.${ext}`);
+		expect(out).toContain(`The page, for ${folder}/page.${ext}:`);
 		expect(out).toContain(`import { Dashboard } from "${path}/dashboard/Dashboard";`);
 	});
 
@@ -304,6 +317,7 @@ describe("tensquads-ui add", () => {
 
 	it.each([
 		["dashbord", "dashboard"],
+		["list-det", "list-detail"],
 		["list-detai", "list-detail"],
 	])("refuses %s and suggests the closest template", async (input, expected) => {
 		const cwd = await makeTempDir();
@@ -331,6 +345,8 @@ describe("tensquads-ui docs", () => {
 	});
 
 	it.each([
+		["OwnerMessage", "packages/ui/src/react/OwnerMessage/OwnerMessage.md"],
+		["OwnerMessageView", "packages/ui/src/react/OwnerMessage/OwnerMessage.md"],
 		["StatTile", "packages/ui/src/react/StatTile/StatTile.md"],
 		["stattile", "packages/ui/src/react/StatTile/StatTile.md"],
 		["Icon", "packages/ui/src/icons/Icon.md"],
@@ -338,6 +354,19 @@ describe("tensquads-ui docs", () => {
 		const { code, out } = await run(["docs", name]);
 		expect(code).toBe(0);
 		expect(out).toBe((await readFile(join(root, path), "utf8")).trimEnd());
+	});
+
+	it("prints the matching page for every component advertised by docs", async () => {
+		const { out } = await run(["docs"]);
+		const components = out.split("## Components\n")[1]?.split("\n## ")[0] ?? "";
+		const names = [...components.matchAll(/^- \[([^\]]+)\]\(/gm)].map((match) => match[1]!);
+		expect(names).toContain("OwnerMessageView");
+		for (const name of names) {
+			if (name === "Components index") continue;
+			const page = await run(["docs", name]);
+			expect(page.code, name).toBe(0);
+			expect(page.out.split("\n")[0]).toBe(`# ${name}`);
+		}
 	});
 
 	it("refuses an unknown component with the closest name", async () => {

@@ -71,4 +71,4 @@ All spacing uses logical CSS properties (`padding-block`, `margin-block`). In Ar
 
 ## Accessibility
 
-With `getHref`, each `WorkflowCard` renders an `<article>` with a primary link covering the card surface and a separate keyboard-accessible actions `Menu` button labeled `"Actions for <name>"` (`"إجراءات «<name>»"`). Graph thumbnails are marked `aria-hidden="true"`. Unpublish and Delete menu actions carry `data-agent-confirm` when enabled via `onAction`.
+Each `WorkflowCard` renders an `<article>`. Pass `getHref` to link the card surface. With `getHref` or `onAction`, the card shows a keyboard-accessible actions `Menu` button labeled `"Actions for <name>"` (`"إجراءات «<name>»"`). Graph thumbnails are marked `aria-hidden="true"`. Unpublish and Delete menu actions carry `data-agent-confirm` when enabled via `onAction`.

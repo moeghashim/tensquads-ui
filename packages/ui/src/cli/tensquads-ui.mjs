@@ -83,6 +83,8 @@ function distance(left, right) {
 
 export function closestName(input, names) {
 	const wanted = input.toLowerCase();
+	const completion = names.find((name) => name.toLowerCase().startsWith(wanted));
+	if (completion) return completion;
 	let nearest;
 	let best = Infinity;
 	for (const name of names) {
@@ -97,10 +99,7 @@ export function closestName(input, names) {
 	const prefix = names
 		.filter((name) => name.length >= 4 && wanted.startsWith(name.toLowerCase()))
 		.sort((left, right) => right.length - left.length)[0];
-	if (prefix) return prefix;
-	// The start of a name, such as "team" for team-board.
-	const longer = names.find((name) => wanted.length >= 4 && name.toLowerCase().startsWith(wanted));
-	return longer ?? nearest;
+	return prefix ?? nearest;
 }
 
 async function listFiles(directory, prefix = "") {
@@ -188,8 +187,12 @@ function dotted(path) {
 // Where the printed lines go. A Next.js app imports global styles in its root layout.
 function entryPoint(cwd, target) {
 	for (const folder of ["app", "src/app"]) {
-		if (["tsx", "jsx", "js"].some((extension) => existsSync(join(cwd, folder, `layout.${extension}`)))) {
-			return { base: join(cwd, folder), styles: `${folder}/layout.tsx`, page: `${folder}/page.tsx` };
+		const base = join(cwd, folder);
+		const extensions = ["tsx", "jsx", "js"];
+		const layout = extensions.find((ext) => existsSync(join(base, `layout.${ext}`)));
+		if (layout) {
+			const page = extensions.find((ext) => existsSync(join(base, `page.${ext}`))) ?? layout;
+			return { base, styles: `${folder}/layout.${layout}`, page: `${folder}/page.${page}` };
 		}
 	}
 	const base = target === cwd ? cwd : dirname(target);
@@ -327,16 +330,22 @@ async function addTemplate({ name, targetArg, force, dryRun, packageRoot, cwd, s
 async function componentPages(packageRoot) {
 	const react = join(packageRoot, "packages/ui/src/react");
 	const pages = new Map();
+	async function register(name, path) {
+		const content = (await readFile(path, "utf8")).trimEnd();
+		const heading = content.split(/\r?\n/, 1)[0].replace(/^# /, "");
+		pages.set(name, content);
+		pages.set(heading, content);
+	}
 	for (const entry of await readdir(react, { withFileTypes: true })) {
 		const page = join(react, entry.name, `${entry.name}.md`);
-		if (entry.isDirectory() && existsSync(page)) pages.set(entry.name, page);
+		if (entry.isDirectory() && existsSync(page)) await register(entry.name, page);
 	}
-	pages.set("Icon", join(packageRoot, "packages/ui/src/icons", "Icon.md"));
+	await register("Icon", join(packageRoot, "packages/ui/src/icons", "Icon.md"));
 	return pages;
 }
 
 async function printDocs({ name, packageRoot, stdout, stderr }) {
-	if (!name) {
+	if (name === undefined) {
 		stdout((await readFile(join(packageRoot, "llms.txt"), "utf8")).trimEnd());
 		stdout("\nPrint one page: npx tensquads-ui docs <Component>");
 		return 0;
@@ -348,7 +357,7 @@ async function printDocs({ name, packageRoot, stdout, stderr }) {
 		stderr("See all components: npx tensquads-ui docs");
 		return 1;
 	}
-	stdout((await readFile(pages.get(wanted), "utf8")).trimEnd());
+	stdout(pages.get(wanted));
 	return 0;
 }
 
@@ -391,7 +400,7 @@ export async function runCli(
 	const args = rest.filter((argument) => !argument.startsWith("-"));
 	const unknown = flags.find((flag) => !FLAGS[command].includes(flag));
 	const [min, max] = { list: [0, 0], add: [1, 2], docs: [0, 1], "copy-portraits": [1, 1] }[command];
-	if (unknown || args.length < min || args.length > max) {
+	if (unknown || args.includes("") || args.length < min || args.length > max) {
 		const usage = HELP.split("\n").find((line) => line.trimStart().startsWith(command));
 		if (unknown) stderr(`Unknown option "${unknown}" for ${command}.`);
 		stderr(`Usage: tensquads-ui ${usage.trim().split(/\s{2,}/)[0]}`);
