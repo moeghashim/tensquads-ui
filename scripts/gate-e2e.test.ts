@@ -1,5 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { smokeRoutes } from "../e2e/helpers/locale-theme-smoke";
 import {
 	BUDGET_SECONDS,
 	buildPlaywrightInvocation,
@@ -380,10 +381,16 @@ describe("planFullGate", () => {
 		expect(result.leftForCI.specs).toEqual([slice]);
 	});
 
-	it("keeps a fixed set whose routes exist", () => {
+	it("uses routes in the smoke catalog for the fixed set and every template", () => {
 		expect(FIXED_SMOKE_ROUTES).toEqual(["/", "/components/Button", "/templates/dashboard"]);
-		expect(existsSync("packages/ui/src/react/Button/Button.tsx")).toBe(true);
-		expect(readFileSync("apps/preview/src/template-catalog.ts", "utf8")).toMatch(/^\tdashboard: \{/m);
+		const catalog = smokeRoutes.map(({ route }) => route);
+		expect(catalog).toEqual(expect.arrayContaining(FIXED_SMOKE_ROUTES));
+		for (const folder of readdirSync("templates", { withFileTypes: true })) {
+			if (!folder.isDirectory()) continue;
+			const routes = changedSmokeRoutes([`templates/${folder.name}/x.tsx`]);
+			expect(routes.length).toBeGreaterThan(0);
+			expect(catalog).toEqual(expect.arrayContaining(routes));
+		}
 	});
 
 	it("gives only the fixed set with no changed files", () => {
@@ -450,7 +457,14 @@ describe("predictSeconds", () => {
 				"templates/workflow-builder/x.tsx",
 				"package.json",
 			]),
-		).toEqual(["/components/OwnerMessageView", "/nodes", "/workflows"]);
+		).toEqual([
+			"/components/OwnerMessageView",
+			"/nodes",
+			"/nodes/onboarding",
+			"/nodes/orders",
+			"/nodes/support",
+			"/workflows",
+		]);
 	});
 });
 

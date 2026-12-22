@@ -170,8 +170,12 @@ export function changedSmokeRoutes(changedFiles) {
 		}
 		const template = /^templates\/([^/]+)\//.exec(file)?.[1];
 		if (template === "workflows") routes.add("/workflows");
-		else if (template === "workflow-builder") routes.add("/nodes");
-		else if (template) routes.add(`/templates/${template}`);
+		else if (template === "workflow-builder") {
+			routes.add("/nodes");
+			routes.add("/nodes/support");
+			routes.add("/nodes/orders");
+			routes.add("/nodes/onboarding");
+		} else if (template) routes.add(`/templates/${template}`);
 	}
 	return [...routes].sort(compareStrings);
 }
