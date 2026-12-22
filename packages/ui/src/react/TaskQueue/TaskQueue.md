@@ -2,20 +2,55 @@
 
 `TaskQueue` displays squadmate tasks across three groups: running tasks with step progress and pause or cancel controls, a queue reordered by drag or keyboard, and finished tasks where failed or canceled work can retry.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `tasks` | `readonly TaskQueueItem[]` | Controlled list of tasks across all states. |
-| `defaultTasks` | `readonly TaskQueueItem[]` | Initial tasks when uncontrolled. |
-| `onTasksChange` | `(tasks, action, id) => void \| boolean \| Promise<void \| boolean>` | Return `false`, throw, or reject to veto before local state changes. Single callback for `"pause"`, `"resume"`, `"cancel"`, `"retry"`, and `"reorder"`. |
-| `concurrency` | `number` | Maximum concurrent active tasks when promoting queued tasks after cancel or retry. Defaults to `2`. Promotions use the limit when the action starts. Concurrency changes during approval are ignored; send a distinct value after settlement to change the limit. |
-| `finishedLimit` | `number` | Number of finished tasks shown before the `"Show N more"` button. Defaults to `3`. |
-| `title` | `string` | Card heading. Defaults to `"Agent tasks"` in English and `"مهام الفريق"` in Arabic. |
-| `locale` | `"en" \| "ar"` | Controls copy and localized digits (`en-US` or `ar-EG-u-nu-arab`). |
-| `disabled` | `boolean` | Blocks Pause, Resume, Cancel, Retry, and keyboard or drag reorder. Controls stay focusable with `aria-disabled`. Defaults to `false`. |
-| `emptyTitle` | `string` | Heading shown when there are no tasks. |
-| `emptyDescription` | `string` | Description shown when there are no tasks. |
+```tsx
+import { TaskQueue } from "@tensquads/ui/react";
+
+export function PayoutQueue() {
+	return (
+		<TaskQueue
+			concurrency={2}
+			defaultTasks={[
+				{ id: "t1", agent: "zurich", title: "Reconcile Mada settlements", step: "Matching 112 payouts", state: "running", progress: 68 },
+				{ id: "t2", agent: "rio", title: "Generate studio product photos", meta: "Rio · 12 SKUs", state: "queued" },
+			]}
+			onTasksChange={(tasks, action, id) => console.log(action, id, tasks.length)}
+		/>
+	);
+}
+```
 
 The queue uses an `@ui-sdk/core` primitive for task transitions, host acceptance, keyboard and drag reorder, and finished-list expansion. While approval is pending, the root is busy and controls stay focusable with `aria-disabled` and reject activation. In uncontrolled mode, acceptance commits the exact proposed array unless the task list was replaced during approval; veto or rejection leaves tasks unchanged. In controlled mode, the host applies accepted changes through `tasks`.
+
+## Props
+
+`TaskQueue` also forwards native `<section>` attributes and `className`, except `title` as a native attribute.
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `tasks` | `readonly TaskQueueItem[]` | No | — | Controlled list of tasks in all states. |
+| `defaultTasks` | `readonly TaskQueueItem[]` | No | — | Initial tasks when uncontrolled. |
+| `onTasksChange` | `(tasks: TaskQueueItem[], action: TaskQueueAction, id: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Called for pause, resume, cancel, retry and reorder; return `false`, throw or reject to veto before local state changes. |
+| `concurrency` | `number` | No | `2` | Maximum active tasks when queued tasks are promoted after cancel or retry, read when the action starts; a change during approval is ignored. |
+| `finishedLimit` | `number` | No | `3` | Finished tasks shown before the "Show N more" button. |
+| `title` | `string` | No | — | Card heading. Default is "Agent tasks" or "مهام الفريق". |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Copy and digits (`en-US` or `ar-EG-u-nu-arab`). |
+| `disabled` | `boolean` | No | `false` | Blocks all actions and reorder; controls stay focusable with `aria-disabled`. |
+| `emptyTitle` | `string` | No | — | Heading when there are no tasks. |
+| `emptyDescription` | `string` | No | — | Description when there are no tasks. |
+
+`TaskQueueAction` is `"pause" | "resume" | "cancel" | "retry" | "reorder"`.
+
+### TaskQueueItem
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Stable, unique id. |
+| `agent` | `AgentSlug` | Yes | Squadmate on the task. |
+| `title` | `string` | Yes | Task name. |
+| `step` | `string` | No | Current step, for running and paused tasks. |
+| `meta` | `string` | No | Detail line, for queued and finished tasks. |
+| `state` | `"running" \| "paused" \| "queued" \| "done" \| "failed" \| "canceled"` | Yes | Group and controls of the task. |
+| `progress` | `number \| null` | No | Percentage from 0 to 100; omit or `null` for indeterminate. |
 
 ## Task data
 
@@ -44,18 +79,5 @@ Paused tasks stay in the running group and occupy a concurrency slot. Cancel and
 Use `TaskQueue(tasks, concurrency?, finishedLimit?, title?, emptyTitle?, emptyDescription?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Actions emit a `TaskQueueChange` chat action with `action`, `id`, `count`, the resulting `order` of task IDs, and the resulting `tasks`, including promotions. Local state changes after host acceptance. Incoming task updates replace the local result; unchanged input preserves accepted interactions.
 
 While streaming or when the containing [ChatReply block is locked](../ChatReply/ChatReply.md), the renderer sets `disabled` as described above and blocks action dispatch.
-
-```tsx
-import { TaskQueue } from "@tensquads/ui/react";
-
-<TaskQueue
-  concurrency={2}
-  defaultTasks={[
-    { id: "t1", agent: "zurich", title: "Reconcile Mada settlements", step: "Matching 112 payouts", state: "running", progress: 68 },
-    { id: "t2", agent: "rio", title: "Generate studio product photos", meta: "Rio · 12 SKUs", state: "queued" },
-  ]}
-  onTasksChange={(tasks, action, id) => console.log(action, id, tasks.length)}
-/>
-```
 
 Credits: TaskQueue adapts ideas from UI Stacks (MIT; idea only, no code copied).

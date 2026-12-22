@@ -40,11 +40,11 @@ export function VerificationCode() {
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `maxLength` | `number` | Yes | — | Number of characters, one slot each. |
+| `maxLength` | `number` | No | — | Number of characters, one slot each. |
 | `value` | `string` | No | — | Controlled code. |
 | `defaultValue` | `string` | No | — | Initial code when uncontrolled. |
 | `onValueChange` | `(value: string, details: ChangeDetails<OTPInputValueChangeReason>) => void` | No | — | Called when the code changes. |
-| `onValueCommit` | `(value: string, details: ChangeDetails<OTPInputValueCommitReason>) => void` | No | — | Called when every slot is filled. |
+| `onValueCommit` | `(value: string, details: CommitDetails<OTPInputValueChangeReason>) => void` | No | — | Called when every slot is filled. |
 | `disabled` | `boolean` | No | `false` | Disables the input. |
 
 The other UI SDK root props and native HTML props are also forwarded. `dir` is `"ltr"` by default.
