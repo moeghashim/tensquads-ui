@@ -1,0 +1,44 @@
+[
+  {
+    "name": "ApprovalCard",
+    "errors": [
+      "has no tsx example"
+    ]
+  },
+  {
+    "name": "ApprovalCard",
+    "errors": [
+      "has a first tsx block that does not import and render the documented component"
+    ]
+  },
+  {
+    "name": "Select",
+    "errors": [
+      "does not list the prop Select.value"
+    ]
+  },
+  {
+    "name": "RecordTable",
+    "errors": [
+      "does not list the prop RecordTable.FilterBar.filters"
+    ]
+  },
+  {
+    "name": "ApprovalCard",
+    "errors": [
+      "gives no type for request"
+    ]
+  },
+  {
+    "name": "ApprovalCard",
+    "errors": [
+      "gives no type for approvalId"
+    ]
+  },
+  {
+    "name": "ApprovalCard",
+    "errors": [
+      "cuts the type of request short"
+    ]
+  }
+]

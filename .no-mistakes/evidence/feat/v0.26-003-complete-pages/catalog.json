@@ -1,0 +1,1523 @@
+{
+  "names": [
+    "Accordion",
+    "ActivityFeed",
+    "AgentRun",
+    "AlertBanner",
+    "AlertDialog",
+    "ApprovalCard",
+    "Autocomplete",
+    "Avatar",
+    "AvatarStack",
+    "Badge",
+    "BarChart",
+    "Bars",
+    "BranchSwitcher",
+    "Breadcrumbs",
+    "BuildStatus",
+    "BulkGeneration",
+    "Button",
+    "Canvas",
+    "Card",
+    "Chat",
+    "ChatLauncher",
+    "ChatReply",
+    "Checkbox",
+    "Chip",
+    "Citation",
+    "CodeBlock",
+    "Combobox",
+    "CommandPalette",
+    "CompetitorMap",
+    "CopyButton",
+    "CopyField",
+    "CurrencyInput",
+    "DataTable",
+    "DateRangePicker",
+    "Dialog",
+    "Distribution",
+    "Drawer",
+    "EmptyState",
+    "Feedback",
+    "Field",
+    "FileInput",
+    "Form",
+    "GenerationQueue",
+    "GoalCard",
+    "HoursGrid",
+    "HoverCard",
+    "InlineEdit",
+    "Input",
+    "InsightCard",
+    "Inspector",
+    "Kbd",
+    "LiveRuns",
+    "Menu",
+    "Meter",
+    "MiniMap",
+    "Node",
+    "NumberInput",
+    "OtpInput",
+    "OwnerMessageView",
+    "PageHeader",
+    "Pagination",
+    "Palette",
+    "PasswordInput",
+    "PhoneInput",
+    "Popover",
+    "Progress",
+    "Radio",
+    "Rating",
+    "RecordTable",
+    "RollingNumber",
+    "RunWaterfall",
+    "ScatterPlot",
+    "SearchActivity",
+    "SegmentedControl",
+    "Select",
+    "Sidebar",
+    "SiteBuildMap",
+    "Skeleton",
+    "Slider",
+    "SplitButton",
+    "Squadmate",
+    "StageTrack",
+    "StarterCards",
+    "StatTile",
+    "StatusIcon",
+    "Suggestions",
+    "Switch",
+    "Tabs",
+    "TaskQueue",
+    "Textarea",
+    "ThemeToggle",
+    "TimeInput",
+    "Timeline",
+    "Toast",
+    "TokenInput",
+    "Toolbar",
+    "Tooltip",
+    "Tree",
+    "VideoPlayer",
+    "WebsiteBuildFrame",
+    "WorkflowCard"
+  ],
+  "sample": [
+    {
+      "name": "Select",
+      "summary": "Choose an option from a dropdown list.",
+      "import": "import { Select } from \"@tensquads/ui/react\";",
+      "page": "https://tensquads-ui-preview.moe-678.workers.dev/components/Select.md",
+      "props": [
+        {
+          "part": "Select",
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled open state of the popup."
+        },
+        {
+          "part": "Select",
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "meaning": "Initial open state."
+        },
+        {
+          "part": "Select",
+          "name": "onOpenChange",
+          "type": "(open: boolean, details: ChangeDetails<SelectOpenChangeReason>) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called when the popup asks to open or close."
+        },
+        {
+          "part": "Select",
+          "name": "value",
+          "type": "T | T[] | ItemsOf<T> | null",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled selection; an array with `multiple`."
+        },
+        {
+          "part": "Select",
+          "name": "defaultValue",
+          "type": "T | T[] | ItemsOf<T> | null",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial selection when uncontrolled."
+        },
+        {
+          "part": "Select",
+          "name": "onValueChange",
+          "type": "((value: T | null, details: ChangeDetails<SelectValueChangeReason>) => void) | ((value: T[], details: ChangeDetails<SelectValueChangeReason>) => void)",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on change; `T[]` with `multiple`."
+        },
+        {
+          "part": "Select",
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "meaning": "Allows several choices."
+        },
+        {
+          "part": "Select",
+          "name": "items",
+          "type": "ListData<T>",
+          "required": false,
+          "default": "—",
+          "meaning": "Choices as data, used by `SelectValue`."
+        },
+        {
+          "part": "Select",
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "—",
+          "meaning": "Shown without a selection."
+        },
+        {
+          "part": "Select",
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "meaning": "Disables the select."
+        },
+        {
+          "part": "SelectItem",
+          "name": "value",
+          "type": "T",
+          "required": true,
+          "default": "—",
+          "meaning": "Value of the choice."
+        },
+        {
+          "part": "SelectItem",
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "meaning": "Disables the choice."
+        }
+      ],
+      "types": [],
+      "openui": "Select(label, options, value?, placeholder?, disabled?, name?)"
+    },
+    {
+      "name": "RecordTable",
+      "summary": "Dense record grid with typed cells, sorting, totals, selection, and virtualization.",
+      "import": "import { RecordTable } from \"@tensquads/ui/react\";",
+      "page": "https://tensquads-ui-preview.moe-678.workers.dev/components/RecordTable.md",
+      "props": [
+        {
+          "part": "RecordTable",
+          "name": "data",
+          "type": "T[]",
+          "required": true,
+          "default": "—",
+          "meaning": "Records to display."
+        },
+        {
+          "part": "RecordTable",
+          "name": "getRowId",
+          "type": "(row: T) => string",
+          "required": true,
+          "default": "—",
+          "meaning": "Stable string id of a record."
+        },
+        {
+          "part": "RecordTable",
+          "name": "columns",
+          "type": "RecordColumn<T>[]",
+          "required": true,
+          "default": "—",
+          "meaning": "Column definitions."
+        },
+        {
+          "part": "RecordTable",
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "default": "—",
+          "meaning": "Name of the grid. Default is \"Records\" or \"السجلات\"."
+        },
+        {
+          "part": "RecordTable",
+          "name": "locale",
+          "type": "\"en\" | \"ar\"",
+          "required": false,
+          "default": "\"en\"",
+          "meaning": "Numbers, currencies, dates and totals (`en-US` or `ar-EG-u-nu-arab`)."
+        },
+        {
+          "part": "RecordTable",
+          "name": "density",
+          "type": "\"comfortable\" | \"compact\"",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled row density."
+        },
+        {
+          "part": "RecordTable",
+          "name": "defaultDensity",
+          "type": "\"comfortable\" | \"compact\"",
+          "required": false,
+          "default": "\"comfortable\"",
+          "meaning": "Initial density. `\"comfortable\"` has 56 px rows, `\"compact\"` 36 px."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onDensityChange",
+          "type": "(density: \"comfortable\" | \"compact\") => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on density change."
+        },
+        {
+          "part": "RecordTable",
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": "—",
+          "meaning": "Class name on the root."
+        },
+        {
+          "part": "RecordTable",
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": "—",
+          "meaning": "Takes `RecordTable.Footer` for an action row below the totals."
+        },
+        {
+          "part": "RecordTable",
+          "name": "sort",
+          "type": "SortState",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled column sort."
+        },
+        {
+          "part": "RecordTable",
+          "name": "defaultSort",
+          "type": "SortState",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial sort."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onSortChange",
+          "type": "(sort: SortState) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on sort change."
+        },
+        {
+          "part": "RecordTable",
+          "name": "filters",
+          "type": "ColumnFilter[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled column filters."
+        },
+        {
+          "part": "RecordTable",
+          "name": "defaultFilters",
+          "type": "ColumnFilter[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial filters."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onFiltersChange",
+          "type": "(filters: ColumnFilter[]) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on filter change."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onColumnFilter",
+          "type": "(columnId: string) => boolean",
+          "required": false,
+          "default": "—",
+          "meaning": "Return `true` when the host filters that column; the chip stays and rows are not filtered locally."
+        },
+        {
+          "part": "RecordTable",
+          "name": "columnOrder",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled column order. The first column stays first."
+        },
+        {
+          "part": "RecordTable",
+          "name": "defaultColumnOrder",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial column order."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onColumnOrderChange",
+          "type": "(order: string[]) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on reorder."
+        },
+        {
+          "part": "RecordTable",
+          "name": "hiddenColumns",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled hidden columns. The first column cannot be hidden."
+        },
+        {
+          "part": "RecordTable",
+          "name": "defaultHiddenColumns",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial hidden columns."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onHiddenColumnsChange",
+          "type": "(ids: string[]) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on visibility change."
+        },
+        {
+          "part": "RecordTable",
+          "name": "selection",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled selected row ids."
+        },
+        {
+          "part": "RecordTable",
+          "name": "defaultSelection",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial selected rows."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onSelectionChange",
+          "type": "(ids: string[]) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on selection change."
+        },
+        {
+          "part": "RecordTable",
+          "name": "activeCell",
+          "type": "CellRef | null",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled active cell."
+        },
+        {
+          "part": "RecordTable",
+          "name": "defaultActiveCell",
+          "type": "CellRef | null",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial active cell."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onActiveCellChange",
+          "type": "(cell: CellRef | null) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on active cell change."
+        },
+        {
+          "part": "RecordTable",
+          "name": "aggregates",
+          "type": "Record<string, \"none\" | \"count\" | \"empty\" | \"filled\" | \"percentFilled\" | \"sum\" | \"avg\" | \"min\" | \"max\">",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled totals calculation per column."
+        },
+        {
+          "part": "RecordTable",
+          "name": "defaultAggregates",
+          "type": "Record<string, \"none\" | \"count\" | \"empty\" | \"filled\" | \"percentFilled\" | \"sum\" | \"avg\" | \"min\" | \"max\">",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial totals."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onAggregatesChange",
+          "type": "(aggregates: Record<string, \"none\" | \"count\" | \"empty\" | \"filled\" | \"percentFilled\" | \"sum\" | \"avg\" | \"min\" | \"max\">) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on totals change."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onCellCommit",
+          "type": "(rowId: string, columnId: string, value: string | boolean) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called when an edit or boolean toggle commits."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onCellRetry",
+          "type": "(rowId: string, columnId: string) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called for Retry on a failed agent cell."
+        },
+        {
+          "part": "RecordTable",
+          "name": "cellStatus",
+          "type": "Record<string, \"saving\" | \"saved\">",
+          "required": false,
+          "default": "—",
+          "meaning": "Save mark keyed `\"${rowId}:${columnId}\"`: `\"saving\"` shows after 150 ms, `\"saved\"` draws a check."
+        },
+        {
+          "part": "RecordTable",
+          "name": "selectionBar",
+          "type": "(target: SelectionBarTarget) => ReactNode",
+          "required": false,
+          "default": "—",
+          "meaning": "Actions in the selection bar."
+        },
+        {
+          "part": "RecordTable",
+          "name": "onRowOpen",
+          "type": "(rowId: string) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called from the first column title chip or Enter on a read-only first cell, except failed agent cells."
+        },
+        {
+          "part": "RecordTable",
+          "name": "rowMenu",
+          "type": "(target: RowMenuTarget) => ReactNode",
+          "required": false,
+          "default": "—",
+          "meaning": "`MenuItem` elements for right-click, long press or `Shift+F10`."
+        },
+        {
+          "part": "RecordTable",
+          "name": "empty",
+          "type": "ReactNode",
+          "required": false,
+          "default": "—",
+          "meaning": "Shown when no rows remain, such as [EmptyState](../EmptyState/EmptyState.md)."
+        },
+        {
+          "part": "RecordTable",
+          "name": "selectable",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "meaning": "Shows checkboxes and enables Space, Shift+click, Shift+arrows and drag selection."
+        },
+        {
+          "part": "RecordTable",
+          "name": "maxHeight",
+          "type": "number | string",
+          "required": false,
+          "default": "—",
+          "meaning": "Height of the scroll container, for scrolling and virtualization."
+        },
+        {
+          "part": "RecordTable.FilterBar",
+          "name": "columns",
+          "type": "RecordColumn<T>[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Columns that can be filtered."
+        },
+        {
+          "part": "RecordTable.FilterBar",
+          "name": "filters",
+          "type": "ColumnFilter[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled filters."
+        },
+        {
+          "part": "RecordTable.FilterBar",
+          "name": "defaultFilters",
+          "type": "ColumnFilter[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial filters."
+        },
+        {
+          "part": "RecordTable.FilterBar",
+          "name": "onFiltersChange",
+          "type": "(filters: ColumnFilter[]) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on change."
+        },
+        {
+          "part": "RecordTable.FilterBar",
+          "name": "locale",
+          "type": "\"en\" | \"ar\"",
+          "required": false,
+          "default": "—",
+          "meaning": "Language."
+        },
+        {
+          "part": "RecordTable.FilterBar",
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": "—",
+          "meaning": "Class name."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "columns",
+          "type": "RecordColumn<T>[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Columns listed in the panel."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "columnOrder",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled order."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "defaultColumnOrder",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial order."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "onColumnOrderChange",
+          "type": "(order: string[]) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on reorder."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "hiddenColumns",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled hidden columns."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "defaultHiddenColumns",
+          "type": "string[]",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial hidden columns."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "onHiddenColumnsChange",
+          "type": "(ids: string[]) => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on visibility change."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "density",
+          "type": "\"comfortable\" | \"compact\"",
+          "required": false,
+          "default": "—",
+          "meaning": "Controlled density."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "defaultDensity",
+          "type": "\"comfortable\" | \"compact\"",
+          "required": false,
+          "default": "—",
+          "meaning": "Initial density."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "onDensityChange",
+          "type": "(density: \"comfortable\" | \"compact\") => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Called on density change."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "locale",
+          "type": "\"en\" | \"ar\"",
+          "required": false,
+          "default": "—",
+          "meaning": "Language."
+        },
+        {
+          "part": "RecordTable.ColumnsButton",
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": "—",
+          "meaning": "Class name."
+        },
+        {
+          "part": "RecordTable.Footer",
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "default": "—",
+          "meaning": "Content below the grid."
+        }
+      ],
+      "types": [
+        {
+          "name": "RecordColumn",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "meaning": "Unique column id."
+            },
+            {
+              "name": "header",
+              "type": "string",
+              "required": true,
+              "meaning": "Header text."
+            },
+            {
+              "name": "type",
+              "type": "\"text\" | \"number\" | \"currency\" | \"url\" | \"person\" | \"tag\" | \"date\" | \"boolean\" | \"agent\"",
+              "required": true,
+              "meaning": "`\"text\" | \"number\" | \"currency\" | \"url\" | \"person\" | \"tag\" | \"date\" | \"boolean\" | \"agent\"`."
+            },
+            {
+              "name": "accessor",
+              "type": "(row: T) => string | number | boolean | null | undefined",
+              "required": true,
+              "meaning": "Cell value (`string | number | boolean | null | undefined`)."
+            },
+            {
+              "name": "width",
+              "type": "number",
+              "required": false,
+              "meaning": "Width in pixels."
+            },
+            {
+              "name": "editable",
+              "type": "boolean",
+              "required": false,
+              "meaning": "Allows inline editing."
+            },
+            {
+              "name": "inputType",
+              "type": "\"text\" | \"email\" | \"tel\" | \"url\" | \"numeric\" | \"decimal\"",
+              "required": false,
+              "meaning": "`\"text\" | \"email\" | \"tel\" | \"url\" | \"numeric\" | \"decimal\"`."
+            },
+            {
+              "name": "aggregate",
+              "type": "\"none\" | \"count\" | \"empty\" | \"filled\" | \"percentFilled\" | \"sum\" | \"avg\" | \"min\" | \"max\"",
+              "required": false,
+              "meaning": "Totals calculation."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "required": false,
+              "meaning": "Currency code; currency columns default to `\"SAR\"`."
+            },
+            {
+              "name": "currencyInHeader",
+              "type": "boolean",
+              "required": false,
+              "meaning": "Puts the currency unit in the header."
+            },
+            {
+              "name": "status",
+              "type": "boolean",
+              "required": false,
+              "meaning": "A `tag` column renders a Badge."
+            },
+            {
+              "name": "thumbnail",
+              "type": "boolean | ((row: T) => string | null | undefined)",
+              "required": false,
+              "meaning": "Thumbnail or image URL."
+            },
+            {
+              "name": "options",
+              "type": "ColumnOption[]",
+              "required": false,
+              "meaning": "Picker options of `tag` and `person`."
+            },
+            {
+              "name": "cell",
+              "type": "(row: T) => ReactNode",
+              "required": false,
+              "meaning": "Custom cell content."
+            },
+            {
+              "name": "detail",
+              "type": "(row: T) => string",
+              "required": false,
+              "meaning": "Second line on the first column."
+            },
+            {
+              "name": "detailMono",
+              "type": "boolean",
+              "required": false,
+              "meaning": "Monospace detail line."
+            },
+            {
+              "name": "format",
+              "type": "(value: number) => string",
+              "required": false,
+              "meaning": "Custom number format."
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"end\" | \"center\"",
+              "required": false,
+              "meaning": "`\"start\" | \"end\" | \"center\"`."
+            },
+            {
+              "name": "squadmate",
+              "type": "\"petra\" | \"pisa\" | \"kyoto\" | \"rio\" | \"zurich\" | \"giza\" | \"machu\" | \"angkor\" | \"delphi\" | \"sydney\" | \"greenwich\" | \"alexandria\" | \"venice\"",
+              "required": false,
+              "meaning": "Squadmate of an agent column. See [Squadmate](../Squadmate/Squadmate.md)."
+            },
+            {
+              "name": "agentState",
+              "type": "(row: T) => \"queued\" | \"running\" | \"done\" | \"failed\"",
+              "required": false,
+              "meaning": "`\"queued\" | \"running\" | \"done\" | \"failed\"`."
+            },
+            {
+              "name": "running",
+              "type": "boolean",
+              "required": false,
+              "meaning": "Shows Pause instead of Run."
+            },
+            {
+              "name": "onRun",
+              "type": "() => void",
+              "required": false,
+              "meaning": "Run handler."
+            },
+            {
+              "name": "onPause",
+              "type": "() => void",
+              "required": false,
+              "meaning": "Pause handler."
+            },
+            {
+              "name": "onCellRetry",
+              "type": "(rowId: string, columnId: string) => void",
+              "required": false,
+              "meaning": "Overrides the table callback."
+            }
+          ]
+        },
+        {
+          "name": "ColumnOption",
+          "fields": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "meaning": "Option value."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "meaning": "Display text."
+            },
+            {
+              "name": "tone",
+              "type": "\"default\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+              "required": false,
+              "meaning": "Colour tone. See [Badge](../Badge/Badge.md)."
+            }
+          ]
+        },
+        {
+          "name": "CellRef",
+          "fields": [
+            {
+              "name": "rowId",
+              "type": "string",
+              "required": true,
+              "meaning": "Row id."
+            },
+            {
+              "name": "columnId",
+              "type": "string",
+              "required": true,
+              "meaning": "Column id."
+            }
+          ]
+        },
+        {
+          "name": "SortState",
+          "fields": [
+            {
+              "name": "columnId",
+              "type": "string",
+              "required": true,
+              "meaning": "Sorted column."
+            },
+            {
+              "name": "direction",
+              "type": "\"asc\" | \"desc\"",
+              "required": true,
+              "meaning": "Sort direction."
+            }
+          ]
+        },
+        {
+          "name": "ColumnFilter",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "meaning": "Filter id."
+            },
+            {
+              "name": "columnId",
+              "type": "string",
+              "required": true,
+              "meaning": "Filtered column."
+            },
+            {
+              "name": "operator",
+              "type": "\"contains\" | \"notContains\" | \"is\" | \"isNot\" | \"eq\" | \"gt\" | \"lt\" | \"before\" | \"after\" | \"empty\" | \"notEmpty\" | \"isTrue\" | \"isFalse\"",
+              "required": true,
+              "meaning": "`\"contains\" | \"notContains\" | \"is\" | \"isNot\" | \"eq\" | \"gt\" | \"lt\" | \"before\" | \"after\" | \"empty\" | \"notEmpty\" | \"isTrue\" | \"isFalse\"`."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "meaning": "Filter value."
+            }
+          ]
+        },
+        {
+          "name": "RowMenuTarget",
+          "fields": [
+            {
+              "name": "rowId",
+              "type": "string",
+              "required": true,
+              "meaning": "Row under the menu."
+            },
+            {
+              "name": "rowIds",
+              "type": "string[]",
+              "required": true,
+              "meaning": "Rows that the menu acts on."
+            },
+            {
+              "name": "columnId",
+              "type": "string | null",
+              "required": true,
+              "meaning": "Column under the menu."
+            }
+          ]
+        },
+        {
+          "name": "SelectionBarTarget",
+          "fields": [
+            {
+              "name": "rowIds",
+              "type": "string[]",
+              "required": true,
+              "meaning": "Selected rows."
+            }
+          ]
+        }
+      ],
+      "openui": "RecordTable(label, columns, rows, sort?, locale?, density?)"
+    },
+    {
+      "name": "ApprovalCard",
+      "summary": "Ask for approval or rejection.",
+      "import": "import { ApprovalCard } from \"@tensquads/ui/react\";",
+      "page": "https://tensquads-ui-preview.moe-678.workers.dev/components/ApprovalCard.md",
+      "props": [
+        {
+          "part": "ApprovalCard",
+          "name": "request",
+          "type": "Pick<PlatformApprovalRequest, \"approvalId\" | \"action\" | \"content\" | \"contentHash\" | \"rule\" | \"limit\" | \"amount\" | \"bot\" | \"taskId\">",
+          "required": true,
+          "default": "—",
+          "meaning": "The platform approval request."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "locale",
+          "type": "\"en\" | \"ar\"",
+          "required": false,
+          "default": "\"en\"",
+          "meaning": "Default labels and number format."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "actionLabels",
+          "type": "Record<string, string>",
+          "required": false,
+          "default": "{}",
+          "meaning": "Maps action IDs to titles."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "ruleLabels",
+          "type": "Record<string, string>",
+          "required": false,
+          "default": "{}",
+          "meaning": "Maps rule IDs to labels. An unmapped rule ID stays hidden."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "labels",
+          "type": "Partial<ApprovalCardLabels>",
+          "required": false,
+          "default": "—",
+          "meaning": "Overrides default copy."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "meaning": "Disables all decision buttons."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "squadmates",
+          "type": "Readonly<Record<string, AgentSlug>>",
+          "required": false,
+          "default": "—",
+          "meaning": "Maps bot IDs to squadmates, with the [OwnerMessageView mapping rules](../OwnerMessage/OwnerMessage.md)."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "decision",
+          "type": "\"approve\" | \"reject\"",
+          "required": false,
+          "default": "—",
+          "meaning": "Restores a locked decided state from saved host state."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "decisionScope",
+          "type": "\"once\" | \"always\"",
+          "required": false,
+          "default": "\"once\"",
+          "meaning": "Restores the scope label when `decision` is `approve` in the upgraded layout."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "risk",
+          "type": "\"low\" | \"medium\" | \"high\"",
+          "required": false,
+          "default": "—",
+          "meaning": "Risk badge in the header. `high` adds a danger line and hides Always allow."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "expiresAt",
+          "type": "string | number | Date | null",
+          "required": false,
+          "default": "—",
+          "meaning": "Expiry as a date string, epoch milliseconds or `Date`. Shows a countdown (warning colour below two minutes) and blocks decisions at expiry. `null` or an invalid date disables expiry."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "now",
+          "type": "string | number | Date",
+          "required": false,
+          "default": "—",
+          "meaning": "Host clock. It governs the countdown and expiry checks; the host must advance it. Without it the card updates once per second."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "allowAlways",
+          "type": "boolean",
+          "required": false,
+          "default": "—",
+          "meaning": "Shows Always allow only when `true` and `risk` is not `high`."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "alwaysAllowHint",
+          "type": "string",
+          "required": false,
+          "default": "—",
+          "meaning": "Note under the actions while Always allow is visible and unlocked."
+        },
+        {
+          "part": "ApprovalCard",
+          "name": "onDecision",
+          "type": "(command: ApprovalDecisionCommandBody, details?: ApprovalCardDecisionDetails) => void | boolean | Promise<void | boolean>",
+          "required": false,
+          "default": "—",
+          "meaning": "Receives the command. Approvals also get `details.scope`; rejections get no `details`. Buttons stay disabled while it is pending. `false`, a throw or a rejection stops the local decision."
+        }
+      ],
+      "types": [
+        {
+          "name": "PlatformApprovalRequest",
+          "fields": [
+            {
+              "name": "approvalId",
+              "type": "string",
+              "required": true,
+              "meaning": "Approval ID."
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "meaning": "Action ID. It is the title when `actionLabels` has no entry."
+            },
+            {
+              "name": "content",
+              "type": "string",
+              "required": true,
+              "meaning": "What the person approves."
+            },
+            {
+              "name": "contentHash",
+              "type": "string",
+              "required": true,
+              "meaning": "Hash that the decision returns."
+            },
+            {
+              "name": "rule",
+              "type": "string | null",
+              "required": true,
+              "meaning": "Rule ID, or `null`."
+            },
+            {
+              "name": "limit",
+              "type": "number | null",
+              "required": true,
+              "meaning": "Limit in millionths of a US dollar, or `null`."
+            },
+            {
+              "name": "amount",
+              "type": "number | null",
+              "required": true,
+              "meaning": "Amount in millionths of a US dollar, or `null`."
+            },
+            {
+              "name": "bot",
+              "type": "string",
+              "required": true,
+              "meaning": "Bot ID."
+            },
+            {
+              "name": "taskId",
+              "type": "string",
+              "required": true,
+              "meaning": "Task ID."
+            }
+          ]
+        },
+        {
+          "name": "ApprovalDecisionCommandBody",
+          "fields": [
+            {
+              "name": "type",
+              "type": "\"ApprovalDecision\"",
+              "required": true,
+              "meaning": "Command type."
+            },
+            {
+              "name": "approvalId",
+              "type": "string",
+              "required": true,
+              "meaning": "From the request."
+            },
+            {
+              "name": "contentHash",
+              "type": "string",
+              "required": true,
+              "meaning": "From the request."
+            },
+            {
+              "name": "decision",
+              "type": "\"approve\" | \"reject\"",
+              "required": true,
+              "meaning": "The decision."
+            }
+          ]
+        },
+        {
+          "name": "ApprovalCardDecisionDetails",
+          "fields": [
+            {
+              "name": "scope",
+              "type": "\"once\" | \"always\"",
+              "required": false,
+              "meaning": "Scope of an approval."
+            }
+          ]
+        },
+        {
+          "name": "ApprovalCardLabels",
+          "fields": [
+            {
+              "name": "approve",
+              "type": "string",
+              "required": true,
+              "meaning": "Approve button (default layout)."
+            },
+            {
+              "name": "decline",
+              "type": "string",
+              "required": true,
+              "meaning": "Decline button."
+            },
+            {
+              "name": "approved",
+              "type": "string",
+              "required": true,
+              "meaning": "Outcome after Approve."
+            },
+            {
+              "name": "declined",
+              "type": "string",
+              "required": true,
+              "meaning": "Outcome after Decline."
+            },
+            {
+              "name": "limit",
+              "type": "string",
+              "required": true,
+              "meaning": "Word before the limit."
+            },
+            {
+              "name": "amount",
+              "type": "string",
+              "required": true,
+              "meaning": "Word before the amount."
+            },
+            {
+              "name": "task",
+              "type": "string",
+              "required": true,
+              "meaning": "Word before the task ID."
+            },
+            {
+              "name": "allowOnce",
+              "type": "string",
+              "required": true,
+              "meaning": "Allow once button."
+            },
+            {
+              "name": "alwaysAllow",
+              "type": "string",
+              "required": true,
+              "meaning": "Always allow button."
+            },
+            {
+              "name": "deny",
+              "type": "string",
+              "required": true,
+              "meaning": "Deny button."
+            },
+            {
+              "name": "allowedOnce",
+              "type": "string",
+              "required": true,
+              "meaning": "Outcome after Allow once."
+            },
+            {
+              "name": "allowedAlways",
+              "type": "string",
+              "required": true,
+              "meaning": "Outcome after Always allow."
+            },
+            {
+              "name": "denied",
+              "type": "string",
+              "required": true,
+              "meaning": "Outcome after Deny."
+            },
+            {
+              "name": "riskLow",
+              "type": "string",
+              "required": true,
+              "meaning": "Low risk badge."
+            },
+            {
+              "name": "riskMedium",
+              "type": "string",
+              "required": true,
+              "meaning": "Medium risk badge."
+            },
+            {
+              "name": "riskHigh",
+              "type": "string",
+              "required": true,
+              "meaning": "High risk badge."
+            },
+            {
+              "name": "expiresIn",
+              "type": "string",
+              "required": true,
+              "meaning": "Text before the countdown."
+            },
+            {
+              "name": "expired",
+              "type": "string",
+              "required": true,
+              "meaning": "Countdown text after expiry."
+            },
+            {
+              "name": "expiredOutcome",
+              "type": "string",
+              "required": true,
+              "meaning": "Outcome after expiry."
+            }
+          ]
+        }
+      ],
+      "openui": "ApprovalCard(approvalId, action, content, contentHash, rule?, limit?, actionLabels?, locale?, labels?, ruleLabels?, amount?, bot?, taskId?, risk?, expiresAt?, allowAlways?, alwaysAllowHint?)"
+    },
+    {
+      "name": "Inspector",
+      "summary": "Edit the selected step.",
+      "import": "import { Inspector } from \"@tensquads/ui/react\";",
+      "page": "https://tensquads-ui-preview.moe-678.workers.dev/components/Inspector.md",
+      "props": [
+        {
+          "part": "Inspector",
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": "—",
+          "meaning": "Panel heading; the selected step name."
+        },
+        {
+          "part": "Inspector",
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "default": "—",
+          "meaning": "Line under the heading."
+        },
+        {
+          "part": "Inspector",
+          "name": "fields",
+          "type": "readonly InspectorField[]",
+          "required": true,
+          "default": "—",
+          "meaning": "Fields to edit."
+        },
+        {
+          "part": "Inspector",
+          "name": "onDuplicate",
+          "type": "() => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Shows the Duplicate head action."
+        },
+        {
+          "part": "Inspector",
+          "name": "onDelete",
+          "type": "() => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Shows the Delete head action, with `data-agent-confirm`."
+        },
+        {
+          "part": "Inspector",
+          "name": "onMore",
+          "type": "() => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Shows More in the default footer."
+        },
+        {
+          "part": "Inspector",
+          "name": "onEvaluate",
+          "type": "() => void",
+          "required": false,
+          "default": "—",
+          "meaning": "Shows Evaluate in the default footer."
+        },
+        {
+          "part": "Inspector",
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "default": "—",
+          "meaning": "Replaces the default footer; `null` hides it."
+        },
+        {
+          "part": "Inspector",
+          "name": "locale",
+          "type": "\"en\" | \"ar\"",
+          "required": false,
+          "default": "\"en\"",
+          "meaning": "Language of built-in labels. It does not translate field labels."
+        }
+      ],
+      "types": [
+        {
+          "name": "InspectorField",
+          "fields": [
+            {
+              "name": "type",
+              "type": "\"text\" | \"switch\" | \"select\" | \"chips\" | \"connections\" | \"longtext\"",
+              "required": true,
+              "meaning": "Field kind. The other fields depend on it."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "meaning": "Stable unique id."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "meaning": "Host-provided label."
+            },
+            {
+              "name": "value",
+              "type": "string | readonly string[]",
+              "required": false,
+              "meaning": "Required for `text`, `select` and `longtext` (string) and `connections` (connected ids)."
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void) | ((value: string[]) => void)",
+              "required": false,
+              "meaning": "Required with `value`. `connections` passes `string[]`."
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "meaning": "`text` and `longtext` only."
+            },
+            {
+              "name": "checked",
+              "type": "boolean",
+              "required": false,
+              "meaning": "Required for `switch`."
+            },
+            {
+              "name": "onCheckedChange",
+              "type": "(checked: boolean) => void",
+              "required": false,
+              "meaning": "Required for `switch`."
+            },
+            {
+              "name": "options",
+              "type": "readonly { value: string; label: string }[]",
+              "required": false,
+              "meaning": "Required for `select`."
+            },
+            {
+              "name": "items",
+              "type": "readonly { id: string; label: string; icon?: \"agent\" | \"approval\" | \"arrowdown\" | \"arrowup\" | \"attach\" | \"back\" | \"chart\" | \"check\" | \"chevron\" | \"classify\" | \"clock\" | \"close\" | \"code\" | \"copy\" | \"cursor\" | \"end\" | \"enter\" | \"external\" | \"file\" | \"hand\" | \"ifelse\" | \"layout\" | \"mcp\" | \"moon\" | \"more\" | \"note\" | \"pencil\" | \"play\" | \"plus\" | \"redo\" | \"schema\" | \"search\" | \"send\" | \"shield\" | \"state\" | \"sun\" | \"tokens\" | \"transform\" | \"trash\" | \"tree\" | \"undo\" | \"updown\" | \"wand\" | \"while\" }[]",
+              "required": false,
+              "meaning": "Required for `chips`."
+            },
+            {
+              "name": "onAdd",
+              "type": "() => void",
+              "required": false,
+              "meaning": "`chips` only. Shows the add button."
+            },
+            {
+              "name": "onRemove",
+              "type": "(id: string) => void",
+              "required": false,
+              "meaning": "`chips` only. Shows a remove button on each chip."
+            },
+            {
+              "name": "targets",
+              "type": "readonly { id: string; title: string }[]",
+              "required": false,
+              "meaning": "Required for `connections`; the steps that can be connected."
+            },
+            {
+              "name": "actions",
+              "type": "readonly InspectorAction[]",
+              "required": false,
+              "meaning": "`longtext` only. Icon actions beside the label."
+            }
+          ]
+        },
+        {
+          "name": "InspectorAction",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "meaning": "Unique id."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "meaning": "Accessible name and tooltip."
+            },
+            {
+              "name": "icon",
+              "type": "\"agent\" | \"approval\" | \"arrowdown\" | \"arrowup\" | \"attach\" | \"back\" | \"chart\" | \"check\" | \"chevron\" | \"classify\" | \"clock\" | \"close\" | \"code\" | \"copy\" | \"cursor\" | \"end\" | \"enter\" | \"external\" | \"file\" | \"hand\" | \"ifelse\" | \"layout\" | \"mcp\" | \"moon\" | \"more\" | \"note\" | \"pencil\" | \"play\" | \"plus\" | \"redo\" | \"schema\" | \"search\" | \"send\" | \"shield\" | \"state\" | \"sun\" | \"tokens\" | \"transform\" | \"trash\" | \"tree\" | \"undo\" | \"updown\" | \"wand\" | \"while\"",
+              "required": true,
+              "meaning": "Icon name from `@tensquads/ui/icons`."
+            },
+            {
+              "name": "onPress",
+              "type": "() => void",
+              "required": true,
+              "meaning": "Press handler."
+            }
+          ]
+        }
+      ],
+      "openui": null
+    }
+  ]
+}

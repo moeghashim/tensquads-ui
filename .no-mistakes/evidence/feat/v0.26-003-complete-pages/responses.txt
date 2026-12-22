@@ -1,0 +1,24 @@
+/components/ApprovalCards Accept: text/plain, */*;q=0.1
+404 text/plain; charset=utf-8 Vary: Accept
+No page at /components/ApprovalCards.
+
+Closest pages:
+/components/ApprovalCard.md
+/components/GoalCard.md
+/components/HoverCard.md
+/components/StarterCards.md
+/components/Avatar.md
+
+All pages: /llms.txt
+
+
+/components/ApprovalCards Accept: text/html
+404 text/html; charset=utf-8 Vary: Accept
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/assets/wordmark-BEzLug2R.svg"/><link rel="preload" as="image" href="/assets/wordmark-dark-3dhnJpW-.svg"/><link rel="stylesheet" href="/assets/index-DPgy3hJ7.css" data-precedence="default"/><link rel="stylesheet" href="/asse
+
+/components/ApprovalCard Accept: text/markdown
+200 text/markdown; charset=utf-8 Vary: Accept
+# ApprovalCard
+
+Import `ApprovalCard`, `ApprovalCardProps`, `ApprovalCardLabels`, `ApprovalCardRisk`, `ApprovalCardDecisionScope`, and `ApprovalCardDecisionDetails` from `@tensquads/ui/react`. Pass a platform `approval_request` as `request`. The card displays its action, content, amount, optional labeled rule and limit, and decision controls. `actionLabels` localizes action ids. `ruleLabels` maps 
+
