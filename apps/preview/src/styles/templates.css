@@ -1799,6 +1799,10 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		[data-play-card] .mini-sw::after {
+			transition: none;
+		}
+
 		.tpl-featured,
 		.tpl-card {
 			transition:

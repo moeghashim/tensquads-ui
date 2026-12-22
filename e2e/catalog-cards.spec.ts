@@ -147,4 +147,16 @@ test("a template card plays its miniature on hover and rests after it", async ({
 	await expect(dashboard.locator(".tpl-card__stage")).toHaveAttribute("aria-hidden", "true");
 	await expect(stages.and(page.locator("[data-play]"))).toHaveCount(1);
 	await expect(stages.and(page.locator("[data-play]"))).toHaveCount(0);
+
+	const heading = page.getByRole("heading", { name: "Settings", exact: true });
+	const settings = page.locator(".tpl-card").filter({ has: heading });
+	const toggle = settings.locator(".mini-sw:not(.is-on)");
+	await settings.hover();
+	await expect(settings.locator(".tpl-card__stage")).toHaveAttribute("data-play", "true");
+	await toggle.evaluate(async (el) => {
+		await Promise.all(el.getAnimations({ subtree: true }).map((animation) => animation.finished));
+	});
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await expect(settings.locator(".tpl-card__stage")).not.toHaveAttribute("data-play", { timeout: 1000 });
+	expect(await toggle.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
 });
