@@ -1,39 +1,40 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { act, cleanup, render } from "@testing-library/react";
-import { createElement, memo } from "react";
+import type * as ReactLibrary from "@tensquads/ui/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { researchDelay } from "./build-progress.js";
+import { BUILD_TICKS, buildDelay, RESEARCH_TICKS, researchDelay } from "./build-progress.js";
 import { OnboardingDemo } from "./OnboardingDemo.js";
 
-// The counters wrap each part in `memo`, as the part itself is: a new prop from the parent counts.
-const renders = vi.hoisted(() => ({ topBar: 0, petraBar: 0 }));
+// The portraits of the parts that stay still: 24 px in the top bar, 30 px on Petra's button in the
+// bar, 32 px in the conversation.
+const renders = vi.hoisted(() => new Map<number, number>());
 
-vi.mock("./TopBar", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("./TopBar.js")>();
+vi.mock("@tensquads/ui/react", async (importOriginal) => {
+	const library = await importOriginal<typeof ReactLibrary>();
 	return {
-		TopBar: memo((props: Parameters<typeof actual.TopBar>[0]) => {
-			renders.topBar += 1;
-			return createElement(actual.TopBar, props);
-		}),
-	};
-});
-
-vi.mock("./PetraBar", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("./PetraBar.js")>();
-	return {
-		PetraBar: memo((props: Parameters<typeof actual.PetraBar>[0]) => {
-			renders.petraBar += 1;
-			return createElement(actual.PetraBar, props);
-		}),
+		...library,
+		Squadmate: (props: Parameters<typeof library.Squadmate>[0]) => {
+			const size = Number(props.size);
+			renders.set(size, (renders.get(size) ?? 0) + 1);
+			return <library.Squadmate {...props} />;
+		},
 	};
 });
 
 beforeEach(() => {
 	vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+	vi.stubGlobal(
+		"ResizeObserver",
+		class {
+			observe() {}
+			unobserve() {}
+			disconnect() {}
+		},
+	);
 	Element.prototype.getAnimations = () => [];
 	Element.prototype.scrollIntoView = () => {};
-	Element.prototype.checkVisibility = () => true;
+	vi.useFakeTimers();
 });
 
 afterEach(() => {
@@ -42,20 +43,18 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-test("a research tick renders neither the top bar nor the Petra bar, with its conversation and squad", () => {
-	vi.useFakeTimers();
-	const { container } = render(
-		<OnboardingDemo initialStage="market" initialPath="burgers" initialResearchPhase="live" />,
-	);
-	const state = () => container.querySelector('[data-slot="search-activity"]')?.textContent;
-	const first = state();
-	const before = { ...renders };
-	// The first ticks only move the research: no new line from Petra yet.
-	for (let tick = 0; tick < 3; tick += 1) {
+test.each([
+	["market", RESEARCH_TICKS, researchDelay],
+	["website", BUILD_TICKS, buildDelay],
+] as const)("a %s tick does not render the top bar, the Petra bar or the conversation", (stage, ticks, delay) => {
+	render(<OnboardingDemo initialStage={stage} initialResearchPhase={stage === "market" ? "live" : undefined} />);
+	fireEvent.click(screen.getByRole("button", { name: "Conversation" }));
+	const before = [24, 30, 32].map((size) => renders.get(size) ?? 0);
+	expect(before.every((count) => count > 0)).toBe(true);
+	for (let tick = 0; tick < ticks - 1; tick += 1) {
 		act(() => {
-			vi.advanceTimersByTime(researchDelay(tick));
+			vi.advanceTimersByTime(delay(tick));
 		});
 	}
-	expect(state()).not.toBe(first);
-	expect(renders).toEqual(before);
+	expect([24, 30, 32].map((size) => renders.get(size) ?? 0)).toEqual(before);
 });
