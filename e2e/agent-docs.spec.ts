@@ -173,6 +173,18 @@ test("an unknown path that asks for text gets the closest pages with status 404"
 	}
 });
 
+test("start files have no HTML routes and unknown responses vary by Accept", async ({ request }) => {
+	for (const path of ["/start", "/AGENTS", "/agents", "/skill"]) {
+		const text = await request.get(path, { headers: { Accept: "text/markdown" } });
+		expect(text.status(), path).toBe(404);
+		expect(text.headers()["content-type"], path).toBe(textType);
+		expect(text.headers().vary, path).toContain("Accept");
+		const html = await request.get(path, { headers: { Accept: "text/html" } });
+		expect(html.headers()["content-type"], path).toContain("text/html");
+		expect(html.headers().vary, path).toContain("Accept");
+	}
+});
+
 test("a known page answers with Markdown only when the client asks for it", async ({ request }) => {
 	for (const [path, twin] of [
 		["/components/ApprovalCard", "/components/ApprovalCard.md"],

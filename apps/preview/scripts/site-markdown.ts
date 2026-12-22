@@ -636,7 +636,7 @@ const groups: PageGroup[] = [
 ];
 
 function sitemap(paths: string[]) {
-	const urls = paths.map((path) => `\t<url><loc>${origin}${path === "/" ? "/" : path.replace(/\/$/, "")}</loc></url>`);
+	const urls = paths.map((path) => `\t<url><loc>${origin}${path}</loc></url>`);
 	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
@@ -664,9 +664,10 @@ export function buildMarkdown(commit = buildCommit) {
 	const start = `${startText(commit)}\n`;
 	for (const path of ["/start.md", "/AGENTS.md", "/agents.md", "/skill.md"]) files[path] = start;
 	files["/components.json"] = componentsJson();
-	files["/sitemap.xml"] = sitemap(pages.map(({ path }) => path));
+	const htmlPaths = pages.map(({ path }) => path.replace(/\/$/, "") || "/");
+	files["/sitemap.xml"] = sitemap(htmlPaths);
 	const order = index.sections.flatMap(({ entries }) => entries.map(({ route }) => route));
 	pages.sort((left, right) => order.indexOf(left.path) - order.indexOf(right.path));
 	files["/llms-full.txt"] = `${pages.map(({ body }) => body).join("\n\n---\n\n")}\n`;
-	return { files, routePatterns };
+	return { files, routePatterns, htmlPaths };
 }

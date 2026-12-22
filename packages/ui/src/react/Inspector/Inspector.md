@@ -56,7 +56,7 @@ Native `section` props (except `title` and `children`) are also forwarded.
 | `id` | `string` | Yes | Stable unique id. |
 | `label` | `string` | Yes | Host-provided label. |
 | `value` | `string \| readonly string[]` | No | Required for `text`, `select` and `longtext` (string) and `connections` (connected ids). |
-| `onValueChange` | `(value: string) => void \| (value: string[]) => void` | No | Required with `value`. `connections` passes `string[]`. |
+| `onValueChange` | `((value: string) => void) \| ((value: string[]) => void)` | No | Required with `value`. `connections` passes `string[]`. |
 | `placeholder` | `string` | No | `text` and `longtext` only. |
 | `checked` | `boolean` | No | Required for `switch`. |
 | `onCheckedChange` | `(checked: boolean) => void` | No | Required for `switch`. |

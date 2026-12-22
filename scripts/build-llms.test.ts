@@ -15,7 +15,7 @@ const example = `import { Button } from "@tensquads/ui/react";
 export function Save() {
 	return <Button type="submit">Save</Button>;
 }`;
-const page = `# Thing
+const page = `# Button
 
 A thing.
 
@@ -38,7 +38,7 @@ ${example}
 `;
 
 describe("component page check", () => {
-	const parts = [{ name: "Thing", props: ["value", "items"] }];
+	const parts = [{ name: "Button", props: ["value", "items"] }];
 	// Each of these starts the compiler once, so run them when the file loads and not inside one test.
 	const { pages: props, unions: libraryUnions } = componentTypes();
 	const errors = compileExamples([
@@ -66,13 +66,35 @@ describe("component page check", () => {
 		expect(pageProblems(page, parts)).toEqual([]);
 	});
 
+	it("rejects a working Button example on the ApprovalCard page, even with an unused import", () => {
+		const unrelated = page.replace("# Button", "# ApprovalCard");
+		const problem = ["has a first tsx block that does not import and render the documented component"];
+		expect(pageProblems(unrelated, [])).toEqual(problem);
+		expect(pageProblems(unrelated.replace("{ Button }", "{ ApprovalCard, Button }"), [])).toEqual(problem);
+	});
+
+	it("requires the map example to include its Canvas", () => {
+		const map = page.replace('<Button type="submit">Save</Button>', "<MiniMap />").replaceAll("Button", "MiniMap");
+		expect(pageProblems(map, [])).toEqual([
+			"has a first tsx block that does not import and render the documented component",
+		]);
+	});
+
+	it("rejects a prop with an empty type", () => {
+		expect(pageProblems(page.replace("`Item[]`", ""), parts)).toEqual(["gives no type for items"]);
+	});
+
+	it("rejects an object field with an empty type", () => {
+		expect(pageProblems(page.replace("`string`", ""), parts)).toEqual(["gives no type for id"]);
+	});
+
 	it("reports a missing example, a fragment, a missing prop and a cut type", () => {
-		expect(pageProblems("# Thing", [])).toEqual(["has no tsx example"]);
-		expect(pageProblems("```tsx\n<Thing />\n```", [])).toEqual([
+		expect(pageProblems("# Button", [])).toEqual(["has no tsx example"]);
+		expect(pageProblems("```tsx\n<Button />\n```", [])).toEqual([
 			"has a first tsx block that is not a complete example",
 		]);
-		expect(pageProblems(page, [{ name: "Thing", props: ["value", "onChange"] }])).toEqual([
-			"does not list the prop Thing.onChange",
+		expect(pageProblems(page, [{ name: "Button", props: ["value", "onChange"] }])).toEqual([
+			"does not list the prop Button.onChange",
 		]);
 		expect(pageProblems(page.replace("`Item[]`", "`Pick<Item, ...>`"), parts)).toEqual([
 			"cuts the type of items short",
@@ -81,19 +103,19 @@ describe("component page check", () => {
 	});
 
 	it("requires each part to own its prop rows", () => {
-		const compound = page.replace("## Props\n", "## Props\n\n### `Thing`\n");
+		const compound = page.replace("## Props\n", "## Props\n\n### `Button`\n");
 		expect(pageProblems(compound, parts)).toEqual([]);
-		const both = [...parts, { name: "ThingItem", props: ["value"] }];
+		const both = [...parts, { name: "ButtonItem", props: ["value"] }];
 		for (const rootOnly of [page, compound]) {
-			expect(pageProblems(rootOnly, both)).toEqual(["does not list the prop ThingItem.value"]);
+			expect(pageProblems(rootOnly, both)).toEqual(["does not list the prop ButtonItem.value"]);
 		}
-		const itemOnly = compound.replace("### `Thing`", "### `ThingItem`");
+		const itemOnly = compound.replace("### `Button`", "### `ButtonItem`");
 		expect(pageProblems(itemOnly, both)).toEqual([
-			"does not list the prop Thing.value",
-			"does not list the prop Thing.items",
+			"does not list the prop Button.value",
+			"does not list the prop Button.items",
 		]);
-		expect(pageProblems(compound.replace("### `Thing`", "### `Thing` and `ThingItem`"), both)).toEqual([]);
-		expect(pageProblems(compound, [{ name: "Thing", props: ["id"] }])).toEqual(["does not list the prop Thing.id"]);
+		expect(pageProblems(compound.replace("### `Button`", "### `Button` and `ButtonItem`"), both)).toEqual([]);
+		expect(pageProblems(compound, [{ name: "Button", props: ["id"] }])).toEqual(["does not list the prop Button.id"]);
 	});
 
 	it("reports a named string union with no values on the page", () => {

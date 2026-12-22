@@ -1,4 +1,4 @@
-import files from "virtual:agent-docs";
+import files, { htmlPaths as pages } from "virtual:agent-docs";
 import start, { createServerEntry } from "@tanstack/react-start/server-entry";
 
 const types: Record<string, string> = {
@@ -7,15 +7,6 @@ const types: Record<string, string> = {
 	".json": "application/json; charset=utf-8",
 	".xml": "application/xml; charset=utf-8",
 };
-
-// The HTML pages of the site. Each one has a Markdown twin.
-const pages = [
-	...new Set(
-		Object.keys(files)
-			.filter((path) => path.endsWith(".md") && !path.includes("?"))
-			.map((path) => (path === "/index.md" ? "/" : path.slice(0, -3))),
-	),
-];
 
 const words = (path: string) =>
 	path
@@ -76,7 +67,7 @@ function notFound(request: Request, path: string) {
 	const text = [`No page at ${path}.`, "", "Closest pages:", ...closestPages(path), "", "All pages: /llms.txt", ""];
 	return new Response(request.method === "HEAD" ? null : text.join("\n"), {
 		status: 404,
-		headers: { "Content-Type": "text/plain; charset=utf-8" },
+		headers: { "Content-Type": "text/plain; charset=utf-8", Vary: "Accept" },
 	});
 }
 
@@ -99,11 +90,9 @@ export default createServerEntry({
 			return textResponse(request, body, types[path.slice(path.lastIndexOf("."))] ?? "text/plain; charset=utf-8");
 		}
 		const page = path.replace(/(?<=.)\/$/, "");
-		if (!pages.includes(page)) {
-			return reading && wantsText(request) ? notFound(request, path) : start.fetch(request, ...args);
-		}
 		// One address, two forms: a cache must keep them apart.
 		if (reading && wantsText(request)) {
+			if (!pages.includes(page)) return notFound(request, path);
 			const twin = page === "/" ? "/index.md" : `${page}.md`;
 			const body = files[arabic ? `${twin}?locale=ar` : twin] ?? files[twin];
 			if (body !== undefined) return textResponse(request, body, "text/markdown; charset=utf-8", { Vary: "Accept" });

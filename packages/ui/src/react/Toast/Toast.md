@@ -5,7 +5,7 @@ Import `ToastRegion`, `Toast`, `ToastTitle`, `ToastDescription`, `ToastAction`, 
 Toast has no OpenUI definition. Notices are triggered imperatively with timeouts and client callbacks rather than streamed as static UI.
 
 ```tsx
-import { Button, ToastRegion, toast } from "@tensquads/ui/react";
+import { Button, Toast, ToastClose, ToastDescription, ToastRegion, ToastTitle, toast } from "@tensquads/ui/react";
 
 export function SavePriceList() {
 	return (
@@ -13,7 +13,15 @@ export function SavePriceList() {
 			<Button onClick={() => toast.success("Price list saved", { description: "42 products updated." })}>
 				Save price list
 			</Button>
-			<ToastRegion />
+			<ToastRegion>
+				{() => (
+					<Toast>
+						<ToastTitle />
+						<ToastDescription />
+						<ToastClose>Dismiss</ToastClose>
+					</Toast>
+				)}
+			</ToastRegion>
 		</>
 	);
 }
