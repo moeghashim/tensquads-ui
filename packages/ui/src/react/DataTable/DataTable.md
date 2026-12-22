@@ -1,6 +1,6 @@
 # DataTable
 
-Import `DataTable`, its column and row types (`DataTableProps`, `DataTableColumn`, `DataTableRow`), and the `EntityCell`, `PersonCell`, `StackCell`, and `StatusCell` helpers from `@tensquads/ui/react`. Provide an accessible `caption`, columns, and rows with stable string IDs. Cells accept text or React nodes. Use `StatusCell` for any `Badge` tone, including `info` and `caution`. Set `align: "end"` for numeric columns and optionally set `width` or `mono`.
+Import `DataTable`, its column and row types (`DataTableProps`, `DataTableColumn`, `DataTableRow`), and the `EntityCell`, `PersonCell`, `StackCell`, and `StatusCell` helpers from `@tensquads/ui/react`. Provide an accessible `caption`, columns, and rows with stable string IDs. Cells accept text or React nodes. Use `StatusCell` for a status badge. Set `align: "end"` for numeric columns and optionally set `width` or `mono`.
 
 ```tsx
 import { DataTable, type DataTableColumn, type DataTableRow, StatusCell } from "@tensquads/ui/react";
@@ -138,7 +138,7 @@ Motion recipe: Reorder (`--ts-duration-enter`, `--ts-ease-move`) via the interna
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
 | `label` | `string` | Yes | — | Status word. |
-| `tone` | `"default" \| "success" \| "warning" \| "danger" \| "info" \| "caution"` | No | `"default"` | Badge tone. |
+| `tone` | `BadgeTone` | No | `"default"` | See [Badge tones](../Badge/Badge.md#props). |
 
 ### DataTableColumn
 
