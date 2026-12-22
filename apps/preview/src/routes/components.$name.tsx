@@ -97,7 +97,8 @@ import {
 import { AGENT_ROLE_TO_SLUG, type AgentState } from "../../../../packages/ui/src/schemas";
 import type { WorkflowGraph } from "../../../../packages/ui/src/schemas/workflow";
 import { AGENT_LOOP_STATES, SQUADMATES } from "../../../../packages/ui/src/squadmates";
-import { agentPrompt, galleryOrigin } from "../agent-prompt";
+import { galleryOrigin } from "../../../../scripts/gallery-origin";
+import { agentPrompt } from "../agent-prompt";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { componentDocumentName } from "../catalog-groups";
 import { ActivityFeedPreview } from "../components/activity-feed-preview";

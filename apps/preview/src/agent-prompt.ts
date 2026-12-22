@@ -1,7 +1,7 @@
+import { galleryOrigin } from "../../../scripts/gallery-origin";
 import { createExample, installExample } from "./install-commands";
 import type { Locale } from "./state";
 
-export const galleryOrigin = "https://tensquads-ui-preview.moe-678.workers.dev";
 export const startUrl = `${galleryOrigin}/start.md`;
 
 export function addCommand(template: string) {
