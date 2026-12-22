@@ -410,7 +410,7 @@
     },
     {
       "id": "v0.24-status-motion",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-stage-handoff",
@@ -420,7 +420,7 @@
     },
     {
       "id": "v0.25-one-continuous-flow",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-status-panel",

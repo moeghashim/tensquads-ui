@@ -141,3 +141,18 @@ Declined gate findings:
 18. Task 003: remove the scale to 1.06 at the middle of the path. Declined. It is in the comp.
 
 **Status**: answered — Fable decided all of them during the gates. D73 has a sentence for items 1, 2 and 8. Three small follow-ups are listed in `dev/milestones/v0.24-status-motion/004-accept.md`.
+
+## Q10 — Decisions during v0.25-one-continuous-flow
+
+**Context**: D75 asked for one continuous flow with no new public API. The task gates (#343, #344 and #346) needed more decisions. Claude Opus 5.6 made them as the orchestrator on 2026-12-21 and 2026-12-22. The public API did not change.
+
+1. Task 003: one soft edge crosses the work view at a stage change. The first build showed the old and the new view together, half visible.
+2. Task 003: in "Full page" the frame moves, and the rail and Petra's bar fade.
+3. Task 003: the sliding highlight of the menu categories stays. The gate removed it to save time. Three quiet runs with it and three without show no difference.
+4. Task 004: "Send" is quiet while the box is empty, and secondary while "Next" is the main action.
+
+Declined gate findings:
+5. Task 002: portraits can overlap for a moment when the owner skips a stage or reverses in the middle of a crossing. The task covers the two portraits of a normal change.
+6. Task 004: the confirmation can play again when the owner turns reduced motion on and off after the work ends.
+
+**Status**: answered — the orchestrator decided all of them during the gates.
