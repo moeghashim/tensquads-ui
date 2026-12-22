@@ -87,6 +87,7 @@ Start each page like this: one `main` with these styles and one `PageHeader`. On
 
 | Need | Use |
 | --- | --- |
+| The owner's first screen | `npx tensquads-ui add owner-home` |
 | Ready screen | `npx tensquads-ui add <template>` |
 | Page title, headline numbers | `PageHeader`, `StatTile` |
 | Records | `DataTable`; `RecordTable` to edit |

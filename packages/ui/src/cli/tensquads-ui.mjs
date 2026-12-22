@@ -9,6 +9,8 @@ const PACKAGE_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
 const DEFAULT_TARGET = "src/tensquads";
 const IMAGE_FILE = /\.(webp|png|jpe?g|svg)$/;
 const TEST_FILE = /\.test\.[cm]?[jt]sx?$/;
+/** The screen that a person adds first. Every list of templates starts with it. */
+export const FIRST_TEMPLATE = "owner-home";
 
 const HELP = `tensquads-ui adds screens and prints component pages from @tensquads/ui. It needs no network.
 
@@ -139,7 +141,8 @@ async function readTemplates() {
 	const root = join(PACKAGE_ROOT, "templates");
 	const templates = new Map();
 	const entries = await readdir(root, { withFileTypes: true });
-	for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
+	const rank = ({ name }) => (name === FIRST_TEMPLATE ? 0 : 1);
+	for (const entry of entries.sort((left, right) => rank(left) - rank(right) || left.name.localeCompare(right.name))) {
 		if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
 		const dir = join(root, entry.name);
 		const readme = await readReadme(dir);
@@ -226,6 +229,7 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	].map((path) => `import "${path}";`);
 
 	const lines = ["", `1. Styles. Add these lines to ${entry.styles}, in this order:`, "", ...imports];
+	lines.push("", "In a new app, remove starter rules that override the library styles. Keep your own styles.");
 	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
 	const pages = fences(copyIt, "tsx");
 	for (const [index, { code, lead }] of pages.entries()) {

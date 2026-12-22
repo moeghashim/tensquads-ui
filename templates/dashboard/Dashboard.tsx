@@ -56,29 +56,82 @@ const defaults = {
 
 type Task = { id: string; title: string; squad: string };
 
-export type DashboardProps = { locale?: Locale; copy?: typeof defaults.en; tasks?: Task[] };
+/** Headline numbers. Money is in US dollars. `revenueChange` and `margin` are fractions. */
+export type DashboardNumbers = {
+	revenue: number;
+	revenueChange: number;
+	orders: number;
+	averageOrder: number;
+	margin: number;
+	tasksDone: number;
+	hoursSaved: number;
+};
 
-export function Dashboard({ locale = "en", copy = defaults[locale], tasks }: DashboardProps) {
+/** One day of revenue. `date` is an ISO date. */
+export type DashboardPoint = { date: string; value: number };
+
+const sampleNumbers: DashboardNumbers = {
+	revenue: 8420,
+	revenueChange: 0.12,
+	orders: 186,
+	averageOrder: 45.27,
+	margin: 0.31,
+	tasksDone: 186,
+	hoursSaved: 34,
+};
+
+const samplePoints: DashboardPoint[] = [
+	980, 1040, 1020, 1110, 1060, 1150, 1160, 1010, 1120, 1090, 1250, 1180, 1330, 1440,
+].map((value, index) => ({ date: `2026-10-${14 + index}`, value }));
+
+export type DashboardProps = {
+	locale?: Locale;
+	copy?: typeof defaults.en;
+	numbers?: DashboardNumbers;
+	points?: DashboardPoint[];
+	tasks?: Task[];
+};
+
+export function Dashboard({
+	locale = "en",
+	copy: customCopy,
+	numbers = sampleNumbers,
+	points = samplePoints,
+	tasks,
+}: DashboardProps) {
+	const copy = customCopy ?? defaults[locale];
+	const revenue = locale === "ar" ? "الإيرادات" : "Revenue";
+	const trend = customCopy?.trend ?? (points === samplePoints ? copy.trend : revenue);
 	const numberLocale = locale === "ar" ? "ar-EG-u-nu-arab" : "en-US";
 	const number = new Intl.NumberFormat(numberLocale);
 	const money = new Intl.NumberFormat(numberLocale, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 	const cents = new Intl.NumberFormat(numberLocale, { style: "currency", currency: "USD" });
 	const percent = new Intl.NumberFormat(numberLocale, { style: "percent" });
-	const delta = new Intl.NumberFormat(numberLocale, { style: "percent", signDisplay: "always" });
-	const day = new Intl.DateTimeFormat(numberLocale, { day: "numeric", timeZone: "UTC" });
-	const revenues = [980, 1040, 1020, 1110, 1060, 1150, 1160, 1010, 1120, 1090, 1250, 1180, 1330, 1440];
+	const delta = new Intl.NumberFormat(numberLocale, { style: "percent", signDisplay: "exceptZero" });
+	const spansMonths = new Set(points.map(({ date }) => date.slice(0, 7))).size > 1;
+	const day = new Intl.DateTimeFormat(numberLocale, {
+		day: "numeric",
+		month: spansMonths ? "short" : undefined,
+		timeZone: "UTC",
+	});
 	const metrics = [
 		{
 			id: "revenue",
-			value: money.format(8420),
-			delta: { text: `${delta.format(0.12)} ${copy.comparison}`, tone: "positive" as const },
-			series: revenues.slice(-7),
+			value: money.format(numbers.revenue),
+			delta: {
+				text: delta.format(numbers.revenueChange),
+				tone: numbers.revenueChange < 0 ? "negative" : numbers.revenueChange > 0 ? "positive" : "neutral",
+			} as const,
+			series: points.slice(-7).map((point) => point.value),
 		},
-		{ id: "orders", value: number.format(186) },
-		{ id: "average", value: cents.format(45.27) },
-		{ id: "margin", value: percent.format(0.31) },
-		{ id: "tasks", value: number.format(186) },
-		{ id: "hours", value: new Intl.NumberFormat(numberLocale, { style: "unit", unit: "hour" }).format(34) },
+		{ id: "orders", value: number.format(numbers.orders) },
+		{ id: "average", value: cents.format(numbers.averageOrder) },
+		{ id: "margin", value: percent.format(numbers.margin) },
+		{ id: "tasks", value: number.format(numbers.tasksDone) },
+		{
+			id: "hours",
+			value: new Intl.NumberFormat(numberLocale, { style: "unit", unit: "hour" }).format(numbers.hoursSaved),
+		},
 	];
 	const records =
 		tasks ??
@@ -93,16 +146,21 @@ export function Dashboard({ locale = "en", copy = defaults[locale], tasks }: Das
 			<PageHeader title={copy.title} subtitle={copy.subtitle} meta={<Badge>{copy.demo}</Badge>} />
 			<div className="ts-stat-grid">
 				{metrics.map(({ id, ...metric }, index) => (
-					<StatTile key={id} label={copy.metrics[index] ?? ""} foot={copy.week} {...metric} />
+					<StatTile
+						key={id}
+						label={copy.metrics[index] ?? ""}
+						foot={id === "revenue" ? copy.comparison : copy.week}
+						{...metric}
+					/>
 				))}
 			</div>
 			<div className="template-dashboard__grid">
-				<Card title={copy.trend} subtitle={copy.daily}>
+				<Card title={trend} subtitle={copy.daily}>
 					<BarChart
-						label={copy.trend}
+						label={trend}
 						locale={locale}
-						points={revenues.map((value, index) => ({ label: day.format(Date.UTC(2026, 9, 14 + index)), value }))}
-						highlight={[7, 13]}
+						points={points.map(({ date, value }) => ({ label: day.format(Date.parse(date)), value }))}
+						highlight={[Math.floor(points.length / 2), points.length - 1]}
 						formatValue={money.format}
 					/>
 				</Card>

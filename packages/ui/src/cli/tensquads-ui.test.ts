@@ -12,7 +12,7 @@ const root = fileURLToPath(new URL("../../../../", import.meta.url));
 const templateNames = readdirSync(join(root, "templates"), { withFileTypes: true })
 	.filter((entry) => entry.isDirectory())
 	.map((entry) => entry.name)
-	.sort();
+	.sort((left, right) => Number(right === "owner-home") - Number(left === "owner-home") || left.localeCompare(right));
 const toPosix = (path: string) => path.split(sep).join("/");
 const tempDirs: string[] = [];
 

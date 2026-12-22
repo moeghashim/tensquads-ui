@@ -60,7 +60,7 @@ test("getting started opens with the agent prompt for a new app", async ({ page,
 	const handoff = page.getByRole("region", { name: "Give it to your agent" });
 	const prompt = handoff.locator("code");
 	await expect(prompt).toContainText("/start.md");
-	await expect(prompt).toContainText("npx tensquads-ui add dashboard");
+	await expect(prompt).toContainText("npx tensquads-ui add owner-home");
 	await handoff.getByRole("button", { name: "Copy prompt" }).click();
 	await expect(handoff.getByRole("status")).toHaveText("Copied");
 	const copied = await page.evaluate(() => navigator.clipboard.readText());

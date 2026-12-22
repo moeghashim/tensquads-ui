@@ -4,7 +4,7 @@ import { type AgentPromptTarget, agentPrompt } from "./agent-prompt";
 import { templateNames } from "./template-catalog";
 
 const targets: [AgentPromptTarget, string][] = [
-	[{ kind: "app" }, "npx tensquads-ui add dashboard"],
+	[{ kind: "app" }, "npx tensquads-ui add owner-home"],
 	[{ kind: "component", name: "OwnerMessageView", page: "OwnerMessage" }, "npx tensquads-ui docs OwnerMessage"],
 	[{ kind: "template", name: "list-detail", title: "List and detail" }, "npx tensquads-ui add list-detail"],
 ];

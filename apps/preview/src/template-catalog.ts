@@ -49,6 +49,57 @@ export const templateGroupCopy: Record<Locale, Record<TemplateGroupId, string>> 
 };
 
 export const templates = {
+	"owner-home": {
+		file: "OwnerHome.tsx",
+		group: "workspace",
+		highlightComponents: ["ApprovalCard", "TaskQueue", "StatTile"],
+		components: [
+			{ name: "PageHeader", role: { en: "Business name, date and actions.", ar: "اسم النشاط والتاريخ والأزرار." } },
+			{ name: "Squadmate", role: { en: "Petra, who speaks to the owner.", ar: "بترا التي تخاطب المالك." } },
+			{ name: "Badge", role: { en: "Marks sample data.", ar: "تمييز البيانات التجريبية." } },
+			{ name: "Button", role: { en: "Ask Petra and the language switch.", ar: "سؤال بترا وتبديل اللغة." } },
+			{ name: "ThemeToggle", role: { en: "Light and dark.", ar: "المظهر الفاتح والداكن." } },
+			{ name: "Dialog", role: { en: "Holds the request to Petra.", ar: "نافذة طلبك إلى بترا." } },
+			{ name: "Input", role: { en: "The request text.", ar: "نص الطلب." } },
+			{ name: "StatTile", role: { en: "Four headline numbers.", ar: "أربعة أرقام رئيسية." } },
+			{ name: "Card", role: { en: "Frames the decision and the chart.", ar: "إطار القرار والمخطط." } },
+			{ name: "ApprovalCard", role: { en: "Approve or decline.", ar: "الموافقة أو الرفض." } },
+			{ name: "BarChart", role: { en: "Sales of seven days.", ar: "مبيعات سبعة أيام." } },
+			{ name: "TaskQueue", role: { en: "The squad's work with progress.", ar: "عمل الفريق مع التقدم." } },
+		],
+		en: {
+			title: "Owner home",
+			description: "Show the owner today's numbers, one decision and the squad's work.",
+			docs: {
+				whenToUse: ["The first screen: what happened and what needs a decision."],
+				whenNotToUse: [
+					{ text: "For many metrics and a records table, use Dashboard instead.", alternative: "Dashboard" },
+				],
+				layoutRows: [
+					["Desktop (> 960 px)", "Four numbers, then the decision over the chart beside the queue."],
+					["Phone (<= 960 px)", "Two numbers in a row, then decision, chart and queue."],
+					["Right to left (ar)", "The layout, the chart and the numbers follow the language."],
+				],
+				motionRows: [["Reveal once", "--ts-duration-enter (240ms)", "The chart grows when it comes into view."]],
+				motionNote: "Under prefers-reduced-motion: reduce, nothing moves.",
+			},
+		},
+		ar: {
+			title: "الصفحة الرئيسية للمالك",
+			description: "أرقام اليوم وقرار واحد وعمل الفريق في شاشة واحدة.",
+			docs: {
+				whenToUse: ["أول شاشة للمالك: ما حدث وما ينتظر قراره."],
+				whenNotToUse: [{ text: "لمؤشرات كثيرة وجدول سجلات، استخدم لوحة المؤشرات.", alternative: "لوحة المؤشرات" }],
+				layoutRows: [
+					["سطح المكتب (> ٩٦٠ بكسل)", "أربعة أرقام، ثم القرار فوق المخطط بجانب قائمة المهام."],
+					["الهاتف (<= ٩٦٠ بكسل)", "رقمان في الصف، ثم القرار والمخطط والمهام."],
+					["من اليمين إلى اليسار (ar)", "يتبع التخطيط والمخطط والأرقام اللغة."],
+				],
+				motionRows: [["ظهور لمرة واحدة", "--ts-duration-enter (٢٤٠ مللي ثانية)", "يرتفع المخطط عند ظهوره."]],
+				motionNote: "عند تفعيل prefers-reduced-motion: reduce لا يتحرك شيء.",
+			},
+		},
+	},
 	"team-board": {
 		file: "TeamBoard.tsx",
 		group: "conversation",
