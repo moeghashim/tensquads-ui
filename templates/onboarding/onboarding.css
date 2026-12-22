@@ -310,6 +310,8 @@
 	/* The Petra bar sizes its conversation from the pane block size. */
 	container-type: size;
 	container-name: ob-pane;
+	/* No border until the preview draws one; its colour must not start from the text colour. */
+	border: 0 solid transparent;
 }
 .ob-workspace {
 	transition:
@@ -361,7 +363,7 @@
 }
 .ob-shell[data-expanded="true"] .ob-workspace {
 	margin: 0;
-	border: none;
+	border: 0 solid transparent;
 	border-radius: 0;
 }
 
@@ -1344,8 +1346,9 @@
 }
 
 /*
- * Parts whose words change: the old words leave first, then the new ones show, so two lines of text
- * never sit on each other. The group paints the surface of the part, so the part never blinks.
+ * Parts whose words change: a line moves down each part. Above it are the new words, below it the
+ * old ones, so two words never sit on each other and no part goes blank. The parts change in a wave,
+ * one `--ts-stagger` after the other. The group paints the surface of the part.
  */
 :root[data-ob-transition]::view-transition-group(ob-stat-0),
 :root[data-ob-transition]::view-transition-group(ob-stat-1),
@@ -1362,11 +1365,10 @@
 :root[data-ob-transition]::view-transition-old(ob-stat-1),
 :root[data-ob-transition]::view-transition-old(ob-stat-2),
 :root[data-ob-transition]::view-transition-old(ob-stat-3),
-:root[data-ob-transition]::view-transition-old(ob-feed),
 :root[data-ob-transition]::view-transition-old(ob-map),
-:root[data-ob-transition]::view-transition-old(ob-bar) {
+:root[data-ob-transition]::view-transition-old(ob-feed) {
 	mix-blend-mode: normal;
-	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
+	animation: ob-words-out var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
 :root[data-ob-transition]::view-transition-new(ob-head),
@@ -1374,22 +1376,61 @@
 :root[data-ob-transition]::view-transition-new(ob-stat-1),
 :root[data-ob-transition]::view-transition-new(ob-stat-2),
 :root[data-ob-transition]::view-transition-new(ob-stat-3),
-:root[data-ob-transition]::view-transition-new(ob-feed),
 :root[data-ob-transition]::view-transition-new(ob-map),
-:root[data-ob-transition]::view-transition-new(ob-bar) {
+:root[data-ob-transition]::view-transition-new(ob-feed) {
 	mix-blend-mode: normal;
-	animation: ob-show var(--ts-duration-enter) var(--ts-ease-enter) calc(var(--ts-duration-exit) / 2) both;
+	animation: ob-words-in var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
-/* The box where the owner writes is one thing that moves: the new words show before the old go. */
+:root[data-ob-transition]::view-transition-old(ob-stat-0),
+:root[data-ob-transition]::view-transition-new(ob-stat-0) {
+	animation-delay: calc(1 * var(--ts-stagger));
+}
+
+:root[data-ob-transition]::view-transition-old(ob-stat-1),
+:root[data-ob-transition]::view-transition-new(ob-stat-1) {
+	animation-delay: calc(2 * var(--ts-stagger));
+}
+
+:root[data-ob-transition]::view-transition-old(ob-stat-2),
+:root[data-ob-transition]::view-transition-new(ob-stat-2) {
+	animation-delay: calc(3 * var(--ts-stagger));
+}
+
+:root[data-ob-transition]::view-transition-old(ob-stat-3),
+:root[data-ob-transition]::view-transition-new(ob-stat-3) {
+	animation-delay: calc(4 * var(--ts-stagger));
+}
+
+:root[data-ob-transition]::view-transition-old(ob-map),
+:root[data-ob-transition]::view-transition-new(ob-map) {
+	animation-delay: calc(5 * var(--ts-stagger));
+}
+
+:root[data-ob-transition]::view-transition-old(ob-feed),
+:root[data-ob-transition]::view-transition-new(ob-feed) {
+	animation-delay: calc(6 * var(--ts-stagger));
+}
+
+:root[data-ob-transition]::view-transition-old(ob-bar) {
+	mix-blend-mode: normal;
+	animation: ob-words-out var(--ts-duration-basic) var(--ts-ease-basic) both;
+}
+
+:root[data-ob-transition]::view-transition-new(ob-bar) {
+	mix-blend-mode: normal;
+	animation: ob-words-in var(--ts-duration-basic) var(--ts-ease-basic) both;
+}
+
+/* The box where the owner writes is one thing that moves: its words change as in the other parts. */
 :root[data-ob-transition]::view-transition-old(ob-composer) {
 	mix-blend-mode: normal;
-	animation: ob-leave var(--ts-duration-enter) var(--ts-ease-basic) both;
+	animation: ob-words-out var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
 :root[data-ob-transition]::view-transition-new(ob-composer) {
 	mix-blend-mode: normal;
-	animation: ob-show var(--ts-duration-exit) var(--ts-ease-basic) both;
+	animation: ob-words-in var(--ts-duration-basic) var(--ts-ease-basic) both;
 }
 
 /* A card of the report keeps its scale and opens from its top corner. */
@@ -1463,28 +1504,68 @@
 	object-position: right top;
 }
 
+/*
+ * A stage change: an edge crosses the work view from the side that the new view comes from. The new
+ * view is behind the edge and the old one before it, so the area is never empty and two texts never
+ * sit on each other. The old view holds for one `--ts-stagger` and then goes, faster and faster.
+ */
+:root[data-ob-transition] {
+	--ob-shift: calc(-1 * var(--ts-space-4));
+	--ob-cut-old: inset(0 100% 0 0);
+	--ob-cut-new: inset(0 0 0 100%);
+}
+
+:root[data-ob-transition="back"],
+:root[data-ob-transition="forward"][data-ob-dir="rtl"] {
+	--ob-shift: var(--ts-space-4);
+	--ob-cut-old: inset(0 0 0 100%);
+	--ob-cut-new: inset(0 100% 0 0);
+}
+
+:root[data-ob-transition="back"][data-ob-dir="rtl"] {
+	--ob-shift: calc(-1 * var(--ts-space-4));
+	--ob-cut-old: inset(0 100% 0 0);
+	--ob-cut-new: inset(0 0 0 100%);
+}
+
 :root[data-ob-transition]::view-transition-old(ob-work) {
-	--ob-leave: calc(-1 * var(--ts-space-4));
 	/* Over the live view, so an empty surface of the new one never hides the old one. */
 	z-index: 1;
-	animation: ob-leave-work var(--ts-duration-exit) var(--ts-ease-enter) both;
-}
-
-:root[data-ob-transition="back"]::view-transition-old(ob-work),
-:root[data-ob-transition="forward"][data-ob-dir="rtl"]::view-transition-old(ob-work) {
-	--ob-leave: var(--ts-space-4);
-}
-
-:root[data-ob-transition="back"][data-ob-dir="rtl"]::view-transition-old(ob-work) {
-	--ob-leave: calc(-1 * var(--ts-space-4));
-}
-
-:root[data-ob-transition="report"]::view-transition-old(ob-work) {
-	--ob-leave: 0px;
+	animation: ob-leave-work var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
 }
 
 :root[data-ob-transition]::view-transition-new(ob-work) {
+	animation: ob-enter-work var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
+}
+
+/* The report does not travel: what has no name in the old view fades. */
+:root[data-ob-transition="report"]::view-transition-old(ob-work) {
+	--ob-shift: 0px;
+	animation: ob-fade-work var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
+}
+
+:root[data-ob-transition="report"]::view-transition-new(ob-work) {
 	animation: none;
+}
+
+/*
+ * Into the menu kiosk there is no edge: its dark surface is complete at once, so the old view fades
+ * over it.
+ */
+:root[data-ob-transition="forward"]:has(.ob-kiosk[data-theme="dark"])::view-transition-old(ob-work) {
+	animation: ob-fade-work var(--ts-duration-exit) var(--ts-ease-enter) both;
+}
+
+:root[data-ob-transition="forward"]:has(.ob-kiosk[data-theme="dark"])::view-transition-new(ob-work) {
+	animation: none;
+}
+
+:root[data-ob-transition="forward"]:has(.ob-kiosk[data-theme="dark"])::view-transition-old(ob-bar) {
+	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
+}
+
+:root[data-ob-transition="forward"]:has(.ob-kiosk[data-theme="dark"])::view-transition-new(ob-bar) {
+	animation: ob-show var(--ts-duration-enter) var(--ts-ease-enter) calc(var(--ts-duration-exit) / 2) both;
 }
 
 /* The rail is live: it plays its own handoff while the work view changes. */
@@ -1497,16 +1578,29 @@
 	mix-blend-mode: normal;
 }
 
-/* A part that was not there rises in after the old view has left. */
-:root[data-ob-transition]::view-transition-new(ob-tools):only-child,
+/* A part that was not there rises in with the first part of the new view. */
 :root[data-ob-transition]::view-transition-new(ob-bar):only-child,
 :root[data-ob-transition]::view-transition-new(ob-composer):only-child {
-	animation: ob-rise var(--ts-duration-enter) var(--ts-ease-enter) var(--ts-duration-exit) both;
+	animation: ob-rise var(--ts-duration-enter) var(--ts-ease-enter) both;
 }
 
 :root[data-ob-transition]::view-transition-old(*):only-child {
 	animation-duration: var(--ts-duration-exit);
 	animation-timing-function: var(--ts-ease-exit);
+}
+
+/* A bar that goes away fades: it has no new words to show. */
+:root[data-ob-transition]::view-transition-old(ob-bar):only-child {
+	animation-name: ob-leave;
+}
+
+/* The address row comes and goes with the same edge as the work view, so they never overlap. */
+:root[data-ob-transition]::view-transition-new(ob-tools):only-child {
+	animation: ob-enter-work var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
+}
+
+:root[data-ob-transition]::view-transition-old(ob-tools):only-child {
+	animation: ob-cut-old var(--ts-duration-exit) var(--ts-ease-exit) var(--ts-stagger) both;
 }
 
 /*
@@ -1548,12 +1642,64 @@
 
 @keyframes ob-leave-work {
 	from {
+		clip-path: inset(0);
+		translate: var(--ob-old-x, 0px) var(--ob-old-y, 0px);
+	}
+
+	to {
+		clip-path: var(--ob-cut-old);
+		translate: calc(var(--ob-old-x, 0px) + var(--ob-shift)) var(--ob-old-y, 0px);
+	}
+}
+
+@keyframes ob-cut-old {
+	from {
+		clip-path: inset(0);
+	}
+
+	to {
+		clip-path: var(--ob-cut-old);
+	}
+}
+
+@keyframes ob-enter-work {
+	from {
+		clip-path: var(--ob-cut-new);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@keyframes ob-fade-work {
+	from {
 		translate: var(--ob-old-x, 0px) var(--ob-old-y, 0px);
 	}
 
 	to {
 		opacity: 0;
-		translate: calc(var(--ob-old-x, 0px) + var(--ob-leave)) var(--ob-old-y, 0px);
+		translate: calc(var(--ob-old-x, 0px) + var(--ob-shift)) var(--ob-old-y, 0px);
+	}
+}
+
+@keyframes ob-words-out {
+	from {
+		clip-path: inset(0);
+	}
+
+	to {
+		clip-path: inset(100% 0 0 0);
+	}
+}
+
+@keyframes ob-words-in {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+
+	to {
+		clip-path: inset(0);
 	}
 }
 
@@ -1566,7 +1712,6 @@
 @keyframes ob-leave {
 	to {
 		opacity: 0;
-		translate: var(--ob-leave, 0) 0;
 	}
 }
 
@@ -1577,8 +1722,13 @@
 	--ob-arrive-y: 0px;
 }
 
-/* The new parts start while the old view still fades, so the view is never empty. */
-.ob-shell[data-ob-after-exit] {
+/* In the report, the new cards below the wave follow it. */
+.ob-shell[data-ob-arrive="report"] {
+	--ob-arrive-after: calc(2 * var(--ts-stagger));
+}
+
+/* Into the menu kiosk, the new parts start while the old view still fades. */
+.ob-shell[data-ob-arrive="forward"]:has(.ob-kiosk[data-theme="dark"]) {
 	--ob-arrive-after: calc(var(--ts-duration-exit) / 3);
 }
 

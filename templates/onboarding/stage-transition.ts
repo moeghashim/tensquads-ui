@@ -136,7 +136,7 @@ const arrivals = new WeakMap<HTMLElement, symbol>();
  * makes the browser style the view that leaves. The returned function removes them when the arrival
  * has played.
  */
-function arrive(shell: HTMLElement, motion: StageMotion | "fade", afterExit: boolean): () => void {
+function arrive(shell: HTMLElement, motion: StageMotion | "fade"): () => void {
 	const token = Symbol();
 	arrivals.set(shell, token);
 	// A second change restarts the arrival from its first frame.
@@ -144,12 +144,10 @@ function arrive(shell: HTMLElement, motion: StageMotion | "fade", afterExit: boo
 		shell.removeAttribute("data-ob-arrive");
 		void shell.offsetWidth;
 	}
-	shell.toggleAttribute("data-ob-after-exit", afterExit);
 	shell.setAttribute("data-ob-arrive", motion);
 	const clean = () => {
 		if (arrivals.get(shell) !== token) return;
 		shell.removeAttribute("data-ob-arrive");
-		shell.removeAttribute("data-ob-after-exit");
 	};
 	return () => {
 		const animations = (shell.querySelector(".ob-workspace")?.getAnimations?.({ subtree: true }) ?? []).filter(
@@ -189,7 +187,7 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 	const reduced = prefersReducedMotion() || Boolean(shell.closest("[data-ts-motion-reduced]"));
 	const applyNow = () => {
 		commit();
-		arrive(shell, reduced ? "fade" : motion, false)();
+		arrive(shell, reduced ? "fade" : motion)();
 	};
 	if (reduced || typeof document.startViewTransition !== "function") {
 		applyNow();
@@ -206,7 +204,7 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 		if (!pending) return false;
 		pending = false;
 		commit();
-		played = arrive(shell, motion, true);
+		played = arrive(shell, motion);
 		return true;
 	};
 	const arrived = () => {
