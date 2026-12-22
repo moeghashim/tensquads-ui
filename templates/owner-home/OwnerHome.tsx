@@ -72,7 +72,6 @@ function Home({
 	shown: Locale;
 	changeLocale: () => void;
 }) {
-	// Tasks initialize the local queue.
 	const [tasks, setTasks] = useState<TaskQueueItem[]>(copy.tasks);
 	const [decision, setDecision] = useState<"approve" | "reject">();
 	const [asking, setAsking] = useState(false);
