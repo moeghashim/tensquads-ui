@@ -74,8 +74,8 @@ export async function pageFile(url: URL) {
 const tracking = /^(utm_.*|fbclid|gclid|msclkid|igshid|mc_cid|mc_eid|ref_src)$/;
 
 /**
- * A page copies its address into its links, so a tracked address has no file and would render.
- * The answer sends the visitor to the same address without the tracking parameters.
+ * Tracking parameters have no rendered variants. Redirect before lookup so tracked visits
+ * can use the same file as visits to the clean URL.
  */
 export function untrackedRedirect(request: Request, pages: readonly string[]) {
 	const { pathname, search } = new URL(request.url);

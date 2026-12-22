@@ -632,17 +632,16 @@ On the store owner dashboard, the first four metric tiles show weekly comparison
 
 ## Deploy
 
-The free plan of Cloudflare gives a request 10 ms of CPU time, and a rendered page needs more. So the deploy renders every page of the gallery one time, for each language and theme, and the Worker sends the file. An address with a tracking parameter, such as `utm_source`, redirects to the same address without it, and any other address without a file renders as before.
+To stay within Cloudflare’s free Worker CPU limit, `mise exec -- pnpm run deploy:preview` builds the gallery and renders each page once per language and theme before deployment. If an HTML request for a listed page includes recognized tracking parameters such as `utm_source`, the Worker redirects to the same URL without those parameters. It serves the matching file when available and renders on demand otherwise.
 
-`mise exec -- pnpm run deploy:preview` builds, renders and deploys. To upload a review version, render between the build and the upload:
+[The renderer](apps/preview/scripts/render-pages.ts) runs the built Worker locally, follows gallery links and frames, and writes files under `/__pages` for the Worker alone to read. A failed render stops deployment. Wrangler blocks deployment and version uploads if the manifest is missing, lists no files or references a missing file.
+
+For a review version, run the same build and render command as CI, then upload the result.
 
 ```sh
-mise exec -- pnpm run build:preview
-mise exec -- pnpm --filter @tensquads/preview run pages
+mise exec -- pnpm run render:preview
 (cd apps/preview && mise exec -- pnpm exec wrangler versions upload --preview-alias <alias>)
 ```
-
-[`render-pages.ts`](apps/preview/scripts/render-pages.ts) starts the built Worker on your machine and follows the links and frames of each page. The files are under `/__pages`, and only the Worker reads them. The command stops when a page does not render. Wrangler refuses to deploy or upload a build that has no rendered pages. CI renders all pages with `pnpm run render:preview`.
 
 ## Browser verification
 
