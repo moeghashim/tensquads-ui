@@ -616,7 +616,7 @@ describe("TaskQueue", () => {
 			const { container, rerender } = render(<TaskQueue tasks={tasks} locale={locale} />);
 			expect(
 				screen.getByText(
-					locale === "ar" ? "١ قيد العمل · ١ في الانتظار · ١ مكتملة" : "1 running · 1 queued · 1 done",
+					locale === "ar" ? "١ قيد العمل، ١ في الانتظار، ١ مكتملة" : "1 running · 1 queued · 1 done",
 				),
 			).toBeInTheDocument();
 			expect(container.querySelectorAll('[data-slot="task-queue-running-item"]')).toHaveLength(2);
@@ -631,7 +631,7 @@ describe("TaskQueue", () => {
 			);
 			expect(
 				screen.getByText(
-					locale === "ar" ? "٠ قيد العمل · ٠ في الانتظار · ٠ مكتملة" : "0 running · 0 queued · 0 done",
+					locale === "ar" ? "٠ قيد العمل، ٠ في الانتظار، ٠ مكتملة" : "0 running · 0 queued · 0 done",
 				),
 			).toBeInTheDocument();
 			expect(screen.getByText("Paused task")).toBeInTheDocument();

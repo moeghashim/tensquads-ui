@@ -206,11 +206,17 @@ function formatNumber(value: number, locale: Locale): string {
 	return new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(value);
 }
 
-function resolveAreaLabel(areaLabel: string | undefined, radius: number | string | null | undefined): string | null {
+function resolveAreaLabel(
+	areaLabel: string | undefined,
+	radius: number | string | null | undefined,
+	locale: Locale,
+): string | null {
 	const trimmedArea = areaLabel?.trim();
 	const trimmedRadius = typeof radius === "string" ? radius.trim() : "";
 	if (trimmedArea && trimmedRadius) {
-		return trimmedArea.includes(trimmedRadius) ? trimmedArea : `${trimmedArea} · ${trimmedRadius}`;
+		return trimmedArea.includes(trimmedRadius)
+			? trimmedArea
+			: `${trimmedArea}${locale === "ar" ? "، " : " · "}${trimmedRadius}`;
 	}
 	if (trimmedArea) return trimmedArea;
 	if (trimmedRadius) return trimmedRadius;
@@ -289,7 +295,7 @@ export function CompetitorMap({
 		onSelectedChange?.(nextId);
 	};
 
-	const displayAreaLabel = resolveAreaLabel(areaLabel, radius);
+	const displayAreaLabel = resolveAreaLabel(areaLabel, radius, locale);
 	const regionLabel = label ?? displayAreaLabel ?? (locale === "ar" ? "خريطة المنافسين" : "Competitor map");
 	const svgRadius = resolveSvgRadius(radius);
 

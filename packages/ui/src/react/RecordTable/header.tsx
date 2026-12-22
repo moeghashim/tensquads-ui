@@ -116,7 +116,7 @@ export function HeaderCell<T>({
 			{column.header}
 			{currencyUnit && (
 				<span className="ts-rt-th__unit" data-slot="record-table-currency-unit">
-					{isolateCurrency(` · ${currencyUnit}`)}
+					{isolateCurrency(`${ar ? "، " : " · "}${currencyUnit}`)}
 				</span>
 			)}
 		</span>

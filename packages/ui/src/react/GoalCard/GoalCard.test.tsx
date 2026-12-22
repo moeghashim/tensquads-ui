@@ -234,6 +234,7 @@ describe("GoalCard", () => {
 		expect(meter).toHaveAttribute("aria-valuenow", "75");
 		expect(meter).toHaveAttribute("aria-valuetext", "اكتمل ٧٥٪، ١ من ٢ أهداف فرعية");
 		expect(screen.getByText("على المسار")).toBeInTheDocument();
+		expect(screen.getByRole("article").textContent).toContain("Custom Agent، الاستحقاق ٣٠ نوفمبر");
 	});
 
 	it.each(["en", "ar"] as const)("hides OpenUI actions without a host handler in %s", (locale) => {

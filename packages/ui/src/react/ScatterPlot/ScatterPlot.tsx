@@ -468,7 +468,8 @@ export function ScatterPlot({
 				<Parts.Detail className="ts-scatter-plot__detail">
 					<span className="ts-scatter-plot__detail-name">{selectedPoint.label}</span>
 					<span className="ts-scatter-plot__detail-values">
-						{isolateCurrency(resolvedFormatX(selectedPoint.x))} ·{" "}
+						{isolateCurrency(resolvedFormatX(selectedPoint.x))}
+						{locale === "ar" ? "، " : " · "}
 						{isolateCurrency(resolvedFormatY(selectedPoint.y))}
 					</span>
 					{selectedPoint.detail ? (

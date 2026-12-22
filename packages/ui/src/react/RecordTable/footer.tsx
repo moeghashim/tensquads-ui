@@ -139,7 +139,7 @@ function AggregateCell<T>({
 					<MenuContent side="top" align="start" sideOffset={4}>
 						<MenuRadioGroup value={kind} onValueChange={(next) => onChange(col.id, next as Aggregate)}>
 							<MenuGroupLabel>
-								{calculateLabel} · {col.header}
+								{`${calculateLabel}${locale === "ar" ? "، " : " · "}${col.header}`}
 							</MenuGroupLabel>
 							{opts.map((opt) => (
 								<MenuRadioItem key={opt} value={opt}>
