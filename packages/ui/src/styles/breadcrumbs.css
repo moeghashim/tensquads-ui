@@ -52,7 +52,7 @@
 		block-size: 100%;
 	}
 
-	[data-slot="breadcrumbs-separator"].ts-breadcrumbs__separator:dir(rtl) svg {
+	[data-slot="breadcrumbs-separator"].ts-breadcrumbs__separator svg:dir(rtl) {
 		transform: scaleX(-1);
 	}
 

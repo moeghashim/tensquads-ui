@@ -15,7 +15,7 @@
 	.ts-minimap[data-placement="start"] { inset-inline: var(--ts-space-4) auto; }
 	.ts-minimap:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; }
 	.ts-minimap__map { display: block; inline-size: 100%; block-size: 100%; }
-	.ts-minimap:dir(rtl) .ts-minimap__map { transform: scaleX(-1); }
+	.ts-minimap .ts-minimap__map:dir(rtl) { transform: scaleX(-1); }
 	.ts-minimap__node { fill: var(--ts-node-tint); }
 	.ts-minimap__viewport { fill: var(--ts-alpha-06); stroke: var(--ts-alpha-20); vector-effect: non-scaling-stroke; cursor: grab; }
 	.ts-minimap__viewport:active { cursor: grabbing; }

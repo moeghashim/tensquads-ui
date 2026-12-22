@@ -37,6 +37,11 @@ describe("CSS direction selector check", () => {
 		"html[dir='rtl'] .sample",
 		'@layer tensquads { [dir="rtl"]\n.sample',
 		".sample { [dir] &",
+		":dir(rtl) .sample",
+		":dir(ltr)>.sample",
+		":is(:dir(rtl), .other) .sample",
+		":where(.other, :dir(ltr)) > .sample",
+		":is(:dir(rtl) .sample, .other)",
 	])("rejects %s", (selector) => {
 		expect(findDirectionSelectors(`${selector} { translate: 0; }`)).toHaveLength(1);
 	});
@@ -46,6 +51,8 @@ describe("CSS direction selector check", () => {
 			findDirectionSelectors(`
 				/* [dir="rtl"] .sample {} */
 				.sample:dir(rtl) { margin-inline-start: 0; }
+				.parent .sample:dir(ltr)::before, .sample:is(:dir(rtl)) { translate: 0; }
+				:where(.sample:dir(rtl), .other:dir(ltr)) { translate: 0; }
 				[data-dir="rtl"] .sample, [data-activation-direction] .sample { translate: 0; }
 			`),
 		).toEqual([]);

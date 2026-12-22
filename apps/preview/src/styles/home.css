@@ -68,7 +68,7 @@
 		inline-size: var(--ts-icon-xs);
 		block-size: var(--ts-icon-xs);
 	}
-	.home-pill__arrow:dir(rtl) svg {
+	.home-pill__arrow svg:dir(rtl) {
 		transform: scaleX(-1);
 	}
 	.home-hero h1 {

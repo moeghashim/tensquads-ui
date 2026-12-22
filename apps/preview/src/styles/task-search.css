@@ -119,7 +119,7 @@
 	content: "→";
 	float: inline-end;
 }
-.task-jumps:dir(rtl) a::after {
+.task-jumps a:dir(rtl)::after {
 	content: "←";
 }
 .task-search__actions a {

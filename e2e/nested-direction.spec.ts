@@ -41,6 +41,33 @@ for (const [outer, inner] of [
 		await expect.poll(async () => Math.sign((await center(launcher)) - half)).toBe(inner === "ltr" ? 1 : -1);
 	});
 
+	test(`RunWaterfall keeps its last tick inside the ${inner} axis on a ${outer} page`, async ({ page }) => {
+		const block = await openNested(page, "RunWaterfall", outer, inner);
+		const axis = block.locator(".ts-wf-axis__ticks").first();
+		const tick = axis.locator(".ts-wf-tick.is-last");
+		await expect(tick).toBeVisible();
+		const bounds = await axis.boundingBox();
+		if (!bounds) throw new Error("The axis has no box");
+		const x = await center(tick);
+		expect(x).toBeGreaterThan(bounds.x);
+		expect(x).toBeLessThan(bounds.x + bounds.width);
+		expect(x > (await center(axis))).toBe(inner === "ltr");
+	});
+
+	test(`Rating fills the ${inner} start half of a star on a ${outer} page`, async ({ page }) => {
+		const block = await openNested(page, "Rating", outer, inner);
+		const fill = block.locator(".ts-rating__star-fill").first();
+		await fill.scrollIntoViewIfNeeded();
+		const hits = await fill.evaluate((star) => {
+			star.closest("[inert]")?.removeAttribute("inert");
+			const { x, y, width, height } = star.getBoundingClientRect();
+			return [0.35, 0.65].map((fraction) =>
+				document.elementsFromPoint(x + width * fraction, y + height / 2).some((node) => star.contains(node)),
+			);
+		});
+		expect(hits).toEqual(inner === "ltr" ? [true, false] : [false, true]);
+	});
+
 	for (const { component, group, item, indicator } of [
 		{ component: "SegmentedControl", group: "radiogroup", item: "radio", indicator: "segmented-control-indicator" },
 		{ component: "Tabs", group: "tablist", item: "tab", indicator: "tabs-indicator" },

@@ -272,11 +272,11 @@
 	}
 
 	.ts-date-range-picker__nav [data-slot="calendar-next"] svg,
-	.ts-date-range-picker__nav:dir(rtl) [data-slot="calendar-previous"] svg {
+	.ts-date-range-picker__nav [data-slot="calendar-previous"] svg:dir(rtl) {
 		transform: scaleX(-1);
 	}
 
-	.ts-date-range-picker__nav:dir(rtl) [data-slot="calendar-next"] svg {
+	.ts-date-range-picker__nav [data-slot="calendar-next"] svg:dir(rtl) {
 		transform: none;
 	}
 

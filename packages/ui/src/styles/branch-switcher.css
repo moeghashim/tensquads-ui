@@ -38,7 +38,7 @@
 		block-size: var(--ts-icon-xs);
 	}
 
-	:dir(rtl) .ts-branch-switcher__btn svg {
+	.ts-branch-switcher__btn svg:dir(rtl) {
 		transform: scaleX(-1);
 	}
 
@@ -63,11 +63,11 @@
 		--ts-branch-dir: -1;
 	}
 
-	:dir(rtl) .ts-branch-content {
+	.ts-branch-content:dir(rtl) {
 		--ts-branch-dir: -1;
 	}
 
-	:dir(rtl) .ts-branch-content[data-direction="prev"] {
+	.ts-branch-content[data-direction="prev"]:dir(rtl) {
 		--ts-branch-dir: 1;
 	}
 

@@ -69,7 +69,7 @@
 		clip-path: inset(0 calc((1 - var(--rating-fill, 0)) * 100%) 0 0);
 	}
 
-	:dir(rtl) .ts-rating__star-fill {
+	.ts-rating__star-fill:dir(rtl) {
 		clip-path: inset(0 0 0 calc((1 - var(--rating-fill, 0)) * 100%));
 	}
 

@@ -49,10 +49,12 @@ export function findRawColors(css) {
 
 // An attribute selector for `dir` also matches inside a block of the other direction.
 export function findDirectionSelectors(css) {
-	const source = css.replace(/\/\*[\s\S]*?\*\//g, " ");
-	return Array.from(source.matchAll(/[^{};]*\[\s*dir\s*(?:\]|[~|^$*]?=)[^{};]*(?=\{)/gi), ([selector]) =>
+	const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
+	const attribute = /\[\s*dir\s*(?:\]|[~|^$*]?=)/i;
+	const ancestor = /(?:^|[\s,>+~(]):dir\(\s*(?:rtl|ltr)\s*\)(?:\s*(?:,[^()]*)?\))*(?:[>+~]|\s+[^,)\s])/i;
+	return Array.from(source.matchAll(/(?:^|[{};])([^{};]+)(?=\{)/g), ([, selector]) =>
 		selector.trim().replace(/\s+/g, " "),
-	);
+	).filter((selector) => attribute.test(selector) || ancestor.test(selector));
 }
 
 export async function checkDirectory(directory, find = findRawColors) {
