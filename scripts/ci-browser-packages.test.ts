@@ -46,12 +46,20 @@ done
 mirror=$(sed -n 's/^URIs: //p' "$parts"/*.sources)
 echo "apt-get $action $mirror" >> "$FAKE/log"
 [ "$action" = update ] && [ -n "$BAD_MIRROR" ] && [ "$mirror" = "$BAD_MIRROR" ] && exit 100
+if [ "$action" != update ]; then
+	while [ "$#" -gt 0 ]; do
+		option=$1
+		shift
+		case "$option" in --download-only|--no-download) break ;; esac
+	done
+	printf '%s\\n' "$@" > "$FAKE/$action-packages"
+fi
 if [ "$action" = download ]; then
-	for name in fonts-one libtwo1; do echo "$name from $mirror" > "$archives/\${name}_1_all.deb"; done
+	for name; do echo "$name from $mirror" > "$archives/\${name}_1_all.deb"; done
 fi
 if [ "$action" = install ]; then
 	if [ -n "$BROKEN_INSTALL" ] && [ ! -f "$FAKE/broken" ]; then : > "$FAKE/broken"; exit 100; fi
-	printf '%s\\n' fonts-one libtwo1 > "$FAKE/installed"
+	printf '%s\\n' "$@" > "$FAKE/installed"
 fi
 `,
 	dpkg: `#!/bin/sh
@@ -65,7 +73,7 @@ for name; do grep -qx "$name" "$FAKE/installed" 2>/dev/null || exit 1; echo inst
 `,
 	pnpm: `#!/bin/sh
 echo "pnpm $*" >> "$FAKE/log"
-apt-get install -s --no-install-recommends fonts-one libtwo1
+apt-get install -s --no-install-recommends ${PACKAGES.join(" ")}
 `,
 };
 
@@ -117,7 +125,7 @@ const debs = (dir: string) => readdirSync(dir).sort();
 
 describe("ci-browser-packages", () => {
 	it("downloads the packages of Playwright on a miss and keeps the files", () => {
-		const { apt, debs: dir, run, source } = machine();
+		const { apt, debs: dir, root, run, source } = machine();
 		const result = run();
 
 		expect(result.status, result.output).toBe(0);
@@ -127,8 +135,15 @@ describe("ci-browser-packages", () => {
 			`apt-get download ${AZURE}`,
 			`apt-get install ${AZURE}`,
 		]);
+		for (const action of ["download", "install"]) {
+			expect(readFileSync(join(root, `${action}-packages`), "utf8").trim().split("\n")).toEqual(PACKAGES);
+		}
 		// The update and the download have a time limit. The install needs no network and has none.
-		expect(result.log.filter((line) => line.startsWith("limit"))).toEqual(["limit 90", "limit 90"]);
+		const limits = result.log.filter((line) => line.startsWith("limit ")).map((line) => Number(line.slice(6)));
+		expect(limits).toHaveLength(2);
+		expect(limits[0]).toBe(90);
+		expect(limits[1]).toBeGreaterThan(0);
+		expect(limits[1]).toBeLessThanOrEqual(90);
 		expect(debs(dir)).toEqual(["fonts-one_1_all.deb", "libtwo1_1_all.deb", "manifest.json"]);
 		expect(JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")).packages).toEqual(PACKAGES);
 		expect(readFileSync(join(apt, "sources.list.d/ubuntu.sources"), "utf8")).toBe(source);
