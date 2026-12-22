@@ -32,7 +32,7 @@ export function CreditLimit() {
 | `step` | `number` | No | — | Arrow key step. Defaults to the smallest unit (`0.01` for SAR). |
 | `format` | `Intl.NumberFormatOptions` | No | — | Number format. Defaults to the currency's fraction digits. |
 | `placeholder` | `string` | No | — | Placeholder text. |
-| `invalid` | `boolean` | No | `false` | Marks the control invalid. |
+| `invalid` | `boolean` | No | `false` | Marks the control invalid with `aria-invalid` and invalid border styling. |
 | `disabled` | `boolean` | No | `false` | Disables editing and submission. |
 | `readOnly` | `boolean` | No | `false` | Keeps the value focusable and submitted. |
 | `name` | `string` | No | — | Submits the plain number in form data. |

@@ -126,7 +126,7 @@ Motion recipes: Press on chat action buttons (`ChatHeader`, `ChatComposer`, `Cha
 | `reply` | `ReactNode` | No | — | Reply content. |
 | `run` | `ReactNode` | No | — | Attached run. |
 | `onRetry` | `() => void` | No | — | Shows a retry button. |
-| `retryLabel` | `string` | No | `"Retry"` | Retry button text. The default is English for every locale. |
+| `retryLabel` | `string` | No | — | Defaults to `Retry` or `إعادة المحاولة`. |
 
 ### ChatEmptyState
 
