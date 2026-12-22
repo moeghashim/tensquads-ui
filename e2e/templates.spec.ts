@@ -15,10 +15,27 @@ const templates = [
 	["settings", "Settings.tsx", "Rules", "القواعد"],
 	["chat", "ChatPage.tsx", "Petra", "بترا"],
 	["team-board", "TeamBoard.tsx", "Team board", "لوحة الفريق"],
+	["super-admin", "SuperAdmin.tsx", "Stores", "المتاجر"],
 	["onboarding", "OnboardingDemo.tsx", "Getting to know your idea", "التعرّف على فكرة مشروعك"],
 ] as const;
 
 const templateDocs = {
+	"super-admin": {
+		en: "Super admin",
+		ar: "الإشراف العام",
+		components: [
+			"Sidebar",
+			"PageHeader",
+			"StatTile",
+			"Card",
+			"Bars",
+			"DataTable",
+			"SegmentedControl",
+			"Input",
+			"Badge",
+			"Button",
+		],
+	},
 	"owner-home": {
 		en: "Owner home",
 		ar: "الصفحة الرئيسية للمالك",

@@ -24,6 +24,7 @@ import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo"
 import { OwnerHome } from "../../../../templates/owner-home/OwnerHome";
 import { Products } from "../../../../templates/products/Products";
 import { Settings, type SettingsProps, settingsCopy } from "../../../../templates/settings/Settings";
+import { SuperAdmin } from "../../../../templates/super-admin/SuperAdmin";
 import { TeamBoard } from "../../../../templates/team-board/TeamBoard";
 import { agentPrompt } from "../agent-prompt";
 import { TemplateAddCommand } from "../components/agent-handoff";
@@ -66,6 +67,7 @@ import "../../../../templates/list-detail/list-detail.css";
 import "../../../../templates/onboarding/menu/menu-kiosk.css";
 import "../../../../templates/onboarding/onboarding.css";
 import "../../../../templates/owner-home/owner-home.css";
+import "../../../../templates/super-admin/super-admin.css";
 import "../../../../templates/products/products.css";
 import "../../../../templates/settings/settings.css";
 import "../../../../templates/team-board/team-board.css";
@@ -547,7 +549,8 @@ function TemplatePage() {
 		name === "products" ||
 		name === "team-board" ||
 		name === "onboarding" ||
-		name === "owner-home"
+		name === "owner-home" ||
+		name === "super-admin"
 			? null
 			: pages[name];
 	const clipboard = siteCopy[locale].getStartedPage;
@@ -668,6 +671,9 @@ function TemplatePage() {
 		}
 		if (name === "owner-home") {
 			return <OwnerHomePreview key={locale} locale={locale} theme={previewThemeValue} dir={explicitDir} />;
+		}
+		if (name === "super-admin") {
+			return <SuperAdmin key={locale} locale={locale} />;
 		}
 		if (name === "products") {
 			return <Products locale={locale} links={{ ...links, products: href(name) }} />;
