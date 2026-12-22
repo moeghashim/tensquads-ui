@@ -263,6 +263,8 @@
 .ob-stages button[aria-current] {
 	background: var(--ts-primary-solid);
 	color: var(--ts-text-inverse);
+	/* The words turn light when the sliding pill is under them. */
+	transition-delay: var(--ts-duration-press);
 }
 /* One dark pill slides between the stages. Until it is placed, the current button paints itself. */
 .ob-stage-pill {
@@ -1362,8 +1364,7 @@
 :root[data-ob-transition]::view-transition-old(ob-stat-3),
 :root[data-ob-transition]::view-transition-old(ob-feed),
 :root[data-ob-transition]::view-transition-old(ob-map),
-:root[data-ob-transition]::view-transition-old(ob-bar),
-:root[data-ob-transition]::view-transition-old(ob-composer) {
+:root[data-ob-transition]::view-transition-old(ob-bar) {
 	mix-blend-mode: normal;
 	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
 }
@@ -1375,10 +1376,20 @@
 :root[data-ob-transition]::view-transition-new(ob-stat-3),
 :root[data-ob-transition]::view-transition-new(ob-feed),
 :root[data-ob-transition]::view-transition-new(ob-map),
-:root[data-ob-transition]::view-transition-new(ob-bar),
+:root[data-ob-transition]::view-transition-new(ob-bar) {
+	mix-blend-mode: normal;
+	animation: ob-show var(--ts-duration-enter) var(--ts-ease-enter) calc(var(--ts-duration-exit) / 2) both;
+}
+
+/* The box where the owner writes is one thing that moves: the new words show before the old go. */
+:root[data-ob-transition]::view-transition-old(ob-composer) {
+	mix-blend-mode: normal;
+	animation: ob-leave var(--ts-duration-enter) var(--ts-ease-basic) both;
+}
+
 :root[data-ob-transition]::view-transition-new(ob-composer) {
 	mix-blend-mode: normal;
-	animation: ob-show var(--ts-duration-enter) var(--ts-ease-enter) var(--ts-duration-exit) both;
+	animation: ob-show var(--ts-duration-exit) var(--ts-ease-basic) both;
 }
 
 /* A card of the report keeps its scale and opens from its top corner. */
@@ -1396,6 +1407,7 @@
 /* A tall card must not show under the Petra bar. */
 :root[data-ob-transition="report"]::view-transition-group(ob-bar) {
 	overflow: visible;
+	background: var(--ts-surface);
 	box-shadow: 0 var(--ts-space-4) 0 var(--ts-canvas);
 }
 
@@ -1412,13 +1424,24 @@
 :root[data-ob-transition]::view-transition-old(ob-surface) {
 	z-index: 1;
 	mix-blend-mode: normal;
-	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
+	animation: ob-leave var(--ts-duration-press) var(--ts-ease-enter) both;
+}
+
+/* The picture grows and shrinks with its box, so it reads as one surface. */
+:root[data-ob-transition]::view-transition-old(ob-surface),
+:root[data-ob-transition]::view-transition-new(ob-surface) {
+	object-fit: cover;
 }
 
 /* The work view leaves. The live one arrives under it in parts, with no motion of its own. */
 :root[data-ob-transition]::view-transition-group(ob-work),
 :root[data-ob-transition]::view-transition-group(ob-rail) {
 	animation: none;
+}
+
+/* The old work view is held at its old place, which can start above the box of the new one. */
+:root[data-ob-transition]::view-transition-group(ob-work) {
+	overflow: visible;
 }
 
 :root[data-ob-transition]::view-transition-old(ob-work),
@@ -1442,7 +1465,7 @@
 
 :root[data-ob-transition]::view-transition-old(ob-work) {
 	--ob-leave: calc(-1 * var(--ts-space-4));
-	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-basic) both;
+	animation: ob-leave-work var(--ts-duration-exit) var(--ts-ease-enter) both;
 }
 
 :root[data-ob-transition="back"]::view-transition-old(ob-work),
@@ -1455,7 +1478,7 @@
 }
 
 :root[data-ob-transition="report"]::view-transition-old(ob-work) {
-	--ob-leave: 0;
+	--ob-leave: 0px;
 }
 
 :root[data-ob-transition]::view-transition-new(ob-work) {
@@ -1521,6 +1544,17 @@
 	animation: ob-leave var(--ts-duration-exit) var(--ts-ease-exit) both;
 }
 
+@keyframes ob-leave-work {
+	from {
+		translate: var(--ob-old-x, 0px) var(--ob-old-y, 0px);
+	}
+
+	to {
+		opacity: 0;
+		translate: calc(var(--ob-old-x, 0px) + var(--ob-leave)) var(--ob-old-y, 0px);
+	}
+}
+
 @keyframes ob-show {
 	from {
 		opacity: 0;
@@ -1543,7 +1577,7 @@
 
 /* The new parts start while the old view still fades, so the view is never empty. */
 .ob-shell[data-ob-after-exit] {
-	--ob-arrive-after: calc(var(--ts-duration-exit) * 0.75);
+	--ob-arrive-after: calc(var(--ts-duration-exit) / 3);
 }
 
 .ob-shell[data-ob-arrive="back"],

@@ -78,6 +78,19 @@ function name(shell: HTMLElement, names: Names): () => void {
 	};
 }
 
+/**
+ * The old picture of the work view sits in the box of the new one, which can start higher or lower
+ * (the address bar comes and goes). These offsets keep it where it was while it leaves.
+ */
+function holdOldPlace(shell: HTMLElement, before: DOMRect | undefined) {
+	const after = shell.querySelector(".ob-work-content")?.getBoundingClientRect();
+	if (!before || !after) return;
+	const x = shell.dir === "rtl" ? before.right - after.right : before.left - after.left;
+	const root = shell.ownerDocument.documentElement;
+	root.style.setProperty("--ob-old-x", `${x}px`);
+	root.style.setProperty("--ob-old-y", `${before.top - after.top}px`);
+}
+
 const CONTROL = "button, a[href], input, textarea, select, label, summary, [role='button'], [tabindex]";
 
 /*
@@ -185,6 +198,7 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 
 	const root = document.documentElement;
 	let unname = name(shell, NAMES[motion]);
+	const before = shell.querySelector(".ob-work-content")?.getBoundingClientRect();
 	let pending = true;
 	// Set from the change until the arrival is under way.
 	let played: (() => void) | undefined;
@@ -210,6 +224,7 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 				if (runs.get(document) === run) {
 					unname();
 					unname = name(shell, NAMES[motion]);
+					holdOldPlace(shell, before);
 					arrived();
 				}
 				done();
@@ -225,6 +240,9 @@ export function transitionStage(shell: HTMLElement | null, motion: StageMotion, 
 		arrived();
 		root.removeAttribute("data-ob-transition");
 		root.removeAttribute("data-ob-dir");
+		root.style.removeProperty("--ob-old-x");
+		root.style.removeProperty("--ob-old-y");
+		if (!root.getAttribute("style")) root.removeAttribute("style");
 	};
 	let transition: ViewTransition | undefined;
 	const run: Run = {
