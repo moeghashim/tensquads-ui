@@ -620,6 +620,16 @@ test("the end of the work is confirmed, Next becomes the main action and the tab
 	const work = page.locator(".ob-work-content");
 	await expect(work.getByText("Research complete")).toBeVisible();
 	await expect(page.getByRole("button", { name: "Next · Website" })).toHaveAttribute("data-next", "ready");
+	const send = page.getByRole("button", { name: "Send", exact: true });
+	const ask = page.getByRole("textbox", { name: "Ask Petra" });
+	await expect(send).toBeEnabled();
+	await expect(send).toHaveAttribute("data-ready", "false");
+	await ask.fill("   ");
+	await expect(send).toHaveAttribute("data-ready", "false");
+	await ask.fill("What stands out?");
+	await expect(send).toHaveAttribute("data-ready", "true");
+	await ask.clear();
+	await expect(send).toHaveAttribute("data-ready", "false");
 	const table = page.locator(".ob-table-scroll");
 	await expect(table.getByRole("columnheader")).toHaveCount(5);
 	const scroller = table.locator(".ts-data-table__scroll");
@@ -627,4 +637,5 @@ test("the end of the work is confirmed, Next becomes the main action and the tab
 	await page.getByRole("button", { name: "Next · Website" }).click();
 	await expect(page.locator(".ob-tools").getByText("Website ready")).toBeVisible();
 	await expect(page.getByRole("button", { name: "Next · Menu" })).toHaveAttribute("data-next", "ready");
+	await expect(send).toHaveAttribute("data-ready", "false");
 });

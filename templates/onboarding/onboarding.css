@@ -831,6 +831,11 @@
 	flex: none;
 }
 
+.ob-composer__send[data-ready="false"]:not(:hover, :active) {
+	background-color: var(--ts-alpha-12);
+	color: var(--ts-text-disabled);
+}
+
 /* Petra bar: the one place to talk to Petra from Market on */
 .ob-petra-bar {
 	display: flex;
