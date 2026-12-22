@@ -98,8 +98,19 @@ export function InterviewLog({
 }: InterviewLogProps) {
 	const logRef = useRef<HTMLDivElement>(null);
 	useEffect(() => {
-		if (logRef.current && (readOnly || state.answer1 || state.fallbackQuery || state.turns.length))
-			logRef.current.scrollTop = logRef.current.scrollHeight;
+		const log = logRef.current;
+		if (!log || !(readOnly || state.answer1 || state.fallbackQuery || state.turns.length)) return;
+		const scrollToLatest = () => {
+			log.scrollTop = log.scrollHeight;
+		};
+		// Wait for layout before measuring the conversation on return to Idea.
+		if (typeof ResizeObserver !== "function") return scrollToLatest();
+		const observer = new ResizeObserver(() => {
+			observer.disconnect();
+			scrollToLatest();
+		});
+		observer.observe(log);
+		return () => observer.disconnect();
 	}, [readOnly, state]);
 	const common = COMMON_COPY[locale];
 	const copy = INTERVIEW_COPY[locale];

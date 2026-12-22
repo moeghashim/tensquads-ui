@@ -20,7 +20,7 @@ import {
 	SwitchThumb,
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { useEffect, useId, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useId, useRef, useState } from "react";
 import {
 	type AllergenId,
 	type DietaryRuleId,
@@ -31,6 +31,7 @@ import {
 	type MenuItem,
 	type MenuKind,
 } from "../data/menus";
+import { transitionStage } from "../stage-transition";
 import {
 	addOrderItem,
 	buildInitialOrder,
@@ -249,21 +250,26 @@ export function MenuKiosk({
 		);
 	};
 
-	const handlePlaceOrder = () => {
+	// The receipt and a new order change the view, in the demo shell, with one motion.
+	const handlePlaceOrder = (event: MouseEvent<HTMLElement>) => {
 		if (lines.length === 0) return;
 		const snapshot: ConfirmedOrder = {
 			menu,
 			lines: [...lines],
 			totals,
 		};
-		setConfirmedOrder(snapshot);
-		onCheckout?.(snapshot);
+		transitionStage(event.currentTarget.closest<HTMLElement>(".ob-shell"), "forward", () => {
+			setConfirmedOrder(snapshot);
+			onCheckout?.(snapshot);
+		});
 	};
 
-	const handleStartNew = () => {
-		setConfirmedOrder(null);
-		setLines(initialItems ? [...initialItems] : buildInitialOrder(menuDef, getInitialOrderSeeds(menu)));
-		onStartNewOrder?.();
+	const handleStartNew = (event: MouseEvent<HTMLElement>) => {
+		transitionStage(event.currentTarget.closest<HTMLElement>(".ob-shell"), "back", () => {
+			setConfirmedOrder(null);
+			setLines(initialItems ? [...initialItems] : buildInitialOrder(menuDef, getInitialOrderSeeds(menu)));
+			onStartNewOrder?.();
+		});
 	};
 
 	const rootClass = ["ob-kiosk", className].filter(Boolean).join(" ");

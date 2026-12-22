@@ -589,3 +589,23 @@ test.describe("onboarding build status rail (D70)", () => {
 		).toHaveLength(0);
 	});
 });
+
+test("quick stage changes end at the last stage, stay usable and leave no transition name (D75)", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/templates/onboarding?locale=en&theme=light&frame=true");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const nav = page.locator(".ob-topbar nav");
+	const shell = page.locator(".ob-shell");
+	await nav.getByRole("button", { name: "Website" }).click();
+	await nav.getByRole("button", { name: "Idea" }).click();
+	await nav.getByRole("button", { name: "Menu" }).click();
+	// A press on a part that is still moving reaches its control.
+	const ask = page.getByRole("textbox", { name: "Ask Petra" });
+	await ask.click();
+	await expect(ask).toBeFocused();
+	await expect(shell).toHaveAttribute("data-onboarding-stage", "menu");
+	await expect(nav.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-current", "step");
+	await expect(page.locator("[style*='view-transition-name']")).toHaveCount(0);
+	await expect(page.locator("html")).not.toHaveAttribute("data-ob-transition");
+	await expect(shell).not.toHaveAttribute("data-ob-arrive");
+});

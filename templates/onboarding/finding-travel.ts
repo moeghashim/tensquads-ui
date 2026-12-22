@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { prefersReducedMotion } from "./onboarding-logic";
 
 /*
@@ -271,5 +271,5 @@ export function useFindingTravel(
 		};
 	}, [arrive, cancelAll, held, shellRef, statsLanded]);
 
-	return { held: live ? held : EMPTY, arrived: live ? arrived : EMPTY };
+	return useMemo(() => ({ held: live ? held : EMPTY, arrived: live ? arrived : EMPTY }), [live, held, arrived]);
 }
