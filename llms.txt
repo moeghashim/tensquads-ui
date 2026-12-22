@@ -221,6 +221,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 
 ### App shell
 
+- AccessBar: Show whose account is open, the mode and the time left.
 - Accordion: Expand and collapse sections from their headings.
 - Breadcrumbs: Show the current page inside its hierarchy.
 - CommandPalette: Find and run commands by keyboard.

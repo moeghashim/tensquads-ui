@@ -101,6 +101,7 @@ import { galleryOrigin } from "../../../../scripts/gallery-origin";
 import { agentPrompt } from "../agent-prompt";
 import { type ComponentName, catalogGroups, openUIComponents } from "../catalog";
 import { componentDocumentName } from "../catalog-groups";
+import { AccessBarPreview } from "../components/access-bar-preview";
 import { ActivityFeedPreview } from "../components/activity-feed-preview";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
@@ -164,6 +165,7 @@ import { SearchActivityPreview } from "../components/search-activity-preview";
 import { SearchRecovery } from "../components/search-recovery";
 import { SiteBuildMapPreview } from "../components/site-build-map-preview";
 import { tryExampleEvent } from "../components/site-page-commands";
+import { SortableTablePreview } from "../components/sortable-table-preview";
 import { StageTrackPreview } from "../components/stage-track-preview";
 import { AlertBannerPreview, KbdPreview, MeterPreview, SkeletonPreview } from "../components/status-feedback-previews";
 import {
@@ -208,6 +210,7 @@ const documents = import.meta.glob<string>("../../../../packages/ui/src/react/*/
 });
 const componentOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
+	"AccessBar",
 	"OtpInput",
 	"PasswordInput",
 	"OwnerMessageView",
@@ -1067,6 +1070,7 @@ function SelectedStatusPreview({ locale }: { locale: "en" | "ar" }) {
 		{ tone: "warning", label: ar ? "بانتظار المراجعة" : "Awaiting review" },
 		{ tone: "danger", label: ar ? "فشل" : "Failed" },
 		{ tone: "info", label: ar ? "قيد المعالجة" : "Processing" },
+		{ tone: "caution", label: ar ? "للمراجعة" : "Check" },
 	];
 	const title = ar ? "حالات الطلبات" : "Order statuses";
 	return (
@@ -1358,13 +1362,22 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "StageTrack") return <StageTrackPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "SearchActivity") return <SearchActivityPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
+	if (name === "AccessBar") return <AccessBarPreview key={locale} locale={locale} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle")
 		return <ThemeTogglePreview locale={locale} theme={theme} onThemeChange={onThemeChange} />;
 	if (name === "Toolbar") return <ToolbarPreview locale={locale} />;
 	if (name === "CommandPalette") return <CommandPalettePreview locale={locale} />;
-	if (name === "DataTable" || name === "EmptyState") {
-		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty={name === "EmptyState"} />;
+	if (name === "DataTable") {
+		return (
+			<>
+				<CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty={false} />
+				<SortableTablePreview locale={locale} />
+			</>
+		);
+	}
+	if (name === "EmptyState") {
+		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty />;
 	}
 	if (name === "CompetitorMap") {
 		return <CompetitorMapPreview key={locale} locale={locale} stream={stream ?? null} />;
@@ -2024,11 +2037,25 @@ ${options.map((option) => `  <SegmentedControlItem value="${option}">${option}</
 		);
 	}
 	if (name === "Badge") {
-		const tones = ["default", "success", "warning", "danger", "info"] as const;
+		const tones = ["default", "success", "warning", "danger", "info", "caution"] as const;
 		const labels =
 			locale === "ar"
-				? { default: "مسودة", success: "مكتمل", warning: "قيد الانتظار", danger: "فشل", info: "معلومات" }
-				: { default: "Draft", success: "Complete", warning: "Pending", danger: "Failed", info: "Information" };
+				? {
+						default: "مسودة",
+						success: "مكتمل",
+						warning: "قيد الانتظار",
+						danger: "فشل",
+						info: "معلومات",
+						caution: "للمراجعة",
+					}
+				: {
+						default: "Draft",
+						success: "Complete",
+						warning: "Pending",
+						danger: "Failed",
+						info: "Information",
+						caution: "Check",
+					};
 		return (
 			<div className="gallery badge-preview">
 				<GalleryLink className="route-example">

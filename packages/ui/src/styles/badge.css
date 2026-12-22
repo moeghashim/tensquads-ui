@@ -19,6 +19,7 @@
 	[data-slot="badge"].ts-badge--warning { color: var(--ts-warning-text); background: var(--ts-warning-surface); }
 	[data-slot="badge"].ts-badge--danger { color: var(--ts-danger-text); background: var(--ts-danger-surface); }
 	[data-slot="badge"].ts-badge--info { color: var(--ts-info-text); background: var(--ts-info-surface); }
+	[data-slot="badge"].ts-badge--caution { color: var(--ts-caution-surface-text); background: var(--ts-caution-surface); }
 	[data-theme="dark"] .ts-badge--success { color: var(--ts-success-surface-text); }
 	[data-theme="dark"] .ts-badge--warning { color: var(--ts-orange-300); }
 	[data-theme="dark"] .ts-badge--danger { color: var(--ts-red-300); }

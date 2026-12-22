@@ -280,6 +280,7 @@ const en = {
 			Breadcrumbs: "Show the current page inside its hierarchy.",
 			PageHeader: "Introduce a page and its actions.",
 			Pagination: "Move across numbered pages and step controls.",
+			AccessBar: "Show whose account is open, the mode and the time left.",
 			Sidebar: "Navigate among sections of an app.",
 			Tabs: "Switch between related panels with an underline indicator.",
 			ThemeToggle: "Switch between light and dark.",
