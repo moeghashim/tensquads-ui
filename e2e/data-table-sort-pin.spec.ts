@@ -47,13 +47,21 @@ for (const [locale, direction, name, last] of [
 		};
 		await expect.poll(async () => Math.abs(await atEnd())).toBeLessThan(1);
 
+		const gapBeforePinned = async (target: Locator) => {
+			const [cell, previous] = [await box(pinned), await box(target)];
+			return direction === "ltr" ? cell.x - (previous.x + previous.width) : previous.x - (cell.x + cell.width);
+		};
+		const headers = table.locator("thead").getByRole("button");
+		await headers.first().focus();
+		await page.keyboard.press("Tab");
+		await expect(headers.nth(1)).toBeFocused();
+		await expect.poll(() => gapBeforePinned(headers.nth(1))).toBeGreaterThan(-1);
+
 		await scroll.evaluate((element) => {
 			element.scrollLeft = (getComputedStyle(element).direction === "rtl" ? -1 : 1) * element.scrollWidth;
 		});
 		await expect.poll(async () => Math.abs(await atEnd())).toBeLessThan(1);
 		// At the end of the scroll the last data column is clear of the pinned one.
-		const [cell, previous] = [await box(pinned), await box(data)];
-		const gap = direction === "ltr" ? cell.x - (previous.x + previous.width) : previous.x - (cell.x + cell.width);
-		expect(gap).toBeGreaterThan(-1);
+		expect(await gapBeforePinned(data)).toBeGreaterThan(-1);
 	});
 }

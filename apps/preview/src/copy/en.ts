@@ -362,7 +362,7 @@ const en = {
 	themeLabel: "Theme",
 	locale: { en: "English", ar: "العربية" },
 	theme: { light: "Light", dark: "Dark", system: "System" },
-	install: "Install from a pinned commit",
+	install: "Install the released package",
 	copy: "Copy",
 	copied: "Copied",
 	copyFailed: "Could not copy. Select and copy the command above.",
@@ -396,14 +396,13 @@ const en = {
 			"Use Node 20.20 or newer with React and React DOM 19.2 or newer within 19.x. For the App Router, use Next.js 16 or newer.",
 		createLabel: "Create the project",
 		checkLabel: "Check dependencies",
-		installTitle: "Install from a pinned commit",
-		installLead: "This command installs the same revision as this site.",
-		fallback: "Replace <commit-sha> with the full SHA of a commit on main before running the command.",
+		installTitle: "Install the released package",
+		installLead: "This command installs the release that this site describes.",
 		installCodeLabel: "Install command",
 		installNote:
-			"Git installation builds the package. The npm 11 warning about unreviewed install scripts is informational.",
+			"The release file is already built, so the install builds nothing. The address names one version, so your lock file stays valid.",
 		pnpmNote:
-			"If pnpm 10 reports ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED, add the entry that the error suggests (for example, @tensquads/ui) to onlyBuiltDependencies in your app’s pnpm-workspace.yaml. Then retry the install.",
+			"The README also gives the Git address as a second way. With it, pnpm 10 can report ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED. Then add the entry that the error suggests (for example, @tensquads/ui) to onlyBuiltDependencies in your app’s pnpm-workspace.yaml and retry.",
 		stylesTitle: "Load the styles",
 		stylesLead: "Import layer.css first, above Tailwind if you use it.",
 		starterStyles:
@@ -458,7 +457,7 @@ const en = {
 			"buildSystemPrompt accepts locale, mode (ui or chat), library, persona, and extra (use extra to steer the model toward named components). Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
-			"Install the pinned commit, put the five CSS @import lines below in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
+			"Install the package, put the five CSS @import lines below in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",
 		nextLayoutLabel: "app/layout.tsx",
 		nextRouteLabel: "app/api/chat/route.ts",
 		nextjsBoundariesNote:

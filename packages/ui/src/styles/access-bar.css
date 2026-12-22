@@ -33,6 +33,6 @@
 	.ts-access-bar__status { display: flex; flex-wrap: wrap; gap: var(--ts-space-1) var(--ts-space-4); margin: 0; font-variant-numeric: tabular-nums; }
 	.ts-access-bar__actions { display: flex; flex-wrap: wrap; gap: var(--ts-space-2); }
 	.ts-access-bar__actions [data-slot="button"].ts-button { border-color: currentColor; background: transparent; color: var(--ts-access-bar-ink); }
-	.ts-access-bar__actions [data-slot="button"].ts-button:hover { background: color-mix(in srgb, var(--ts-access-bar-ink) 14%, transparent); }
+	.ts-access-bar__actions [data-slot="button"].ts-button:hover { background: var(--ts-access-bar-ink); color: var(--ts-access-bar-bg); }
 	.ts-access-bar__actions [data-slot="button"].ts-button:focus-visible { outline: 2px solid var(--ts-access-bar-ink); outline-offset: 2px; }
 }

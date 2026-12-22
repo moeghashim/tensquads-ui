@@ -1,8 +1,4 @@
-import { spawnSync } from "node:child_process";
+import pkg from "../../package.json" with { type: "json" };
+import { releaseAddress } from "../../packages/ui/src/cli/release-address.mjs";
 
-const revision = spawnSync("git", ["rev-parse", "HEAD"], {
-	cwd: new URL("../../", import.meta.url),
-	encoding: "utf8",
-});
-const head = revision.status === 0 ? revision.stdout.trim() : "<commit-sha>";
-export const pinnedCommand = `npm install github:moeghashim/tensquads-ui#${head}`;
+export const releaseCommand = `npm install ${releaseAddress(pkg.version)}`;

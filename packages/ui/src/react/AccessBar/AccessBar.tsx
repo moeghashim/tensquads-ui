@@ -34,8 +34,6 @@ const COPY = {
 		leaveConfirm: "Ends your visit to this store",
 		fiveMinutes: "Your visit ends in 5 minutes",
 		oneMinute: "Your visit ends in 1 minute",
-		viewAnnounced: "View only",
-		editAnnounced: "Changes are on",
 	},
 	ar: {
 		region: "الاستعراض كمالك",
@@ -49,8 +47,6 @@ const COPY = {
 		leaveConfirm: "ينهي زيارتك لهذا المتجر",
 		fiveMinutes: "تنتهي زيارتك بعد ٥ دقائق",
 		oneMinute: "تنتهي زيارتك بعد دقيقة واحدة",
-		viewAnnounced: "عرض فقط",
-		editAnnounced: "التعديل مفعّل",
 	},
 } as const;
 
@@ -103,7 +99,8 @@ export function AccessBar({
 			const milliseconds = Math.max(0, end - Date.now());
 			const next = Math.ceil(milliseconds / 1000);
 			setSeconds(next);
-			if (previous !== null && next > 0) {
+			previous ??= next + 1;
+			if (next > 0) {
 				if (previous > 60 && next <= 60) setAnnouncement(copyRef.current.oneMinute);
 				else if (previous > 300 && next <= 300) setAnnouncement(copyRef.current.fiveMinutes);
 			}
@@ -121,7 +118,7 @@ export function AccessBar({
 	useLayoutEffect(() => {
 		if (previousMode.current === mode) return;
 		previousMode.current = mode;
-		setAnnouncement(mode === "edit" ? copyRef.current.editAnnounced : copyRef.current.viewAnnounced);
+		setAnnouncement(copyRef.current[mode]);
 		// "Allow changes" leaves the bar; do not let focus fall to the body.
 		const active = document.activeElement;
 		if (mode === "edit" && asked.current && (!active || active === document.body)) whoRef.current?.focus();
@@ -143,7 +140,7 @@ export function AccessBar({
 					</span>
 				</p>
 				<p className="ts-access-bar__status">
-					<strong>{mode === "edit" ? copy.edit : copy.view}</strong>
+					<strong>{copy[mode]}</strong>
 					<span>
 						{copy.ends} <bdi dir="ltr">{seconds === null ? "–:––" : formatRemaining(seconds, locale)}</bdi>
 					</span>

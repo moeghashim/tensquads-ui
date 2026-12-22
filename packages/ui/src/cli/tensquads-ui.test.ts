@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { releaseAddress } from "./release-address.mjs";
 import { closestName, copyPortraits, runCli, suggestBaseUrl } from "./tensquads-ui.mjs";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -128,11 +129,15 @@ describe("tensquads-ui copy-portraits", () => {
 });
 
 describe("tensquads-ui --help", () => {
+	const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+	const install = `npm install ${releaseAddress(version)}`;
+
 	it.each([["--help"], ["-h"], ["help"], ["add", "--help"]])(
 		"shows each command with an example for %s",
 		async (...argv) => {
 			const { code, out } = await run(argv);
 			expect(code).toBe(0);
+			expect(out.match(/npm install .+/g)).toEqual([install]);
 			for (const command of ["list", "add", "docs", "copy-portraits"]) {
 				expect(out).toContain(`npx tensquads-ui ${command}`);
 			}
@@ -143,6 +148,7 @@ describe("tensquads-ui --help", () => {
 	it("fails with the help when there is no command", async () => {
 		const { code, err } = await run([]);
 		expect(code).toBe(1);
+		expect(err.match(/npm install .+/g)).toEqual([install]);
 		expect(err).toContain("npx tensquads-ui add");
 	});
 
@@ -238,7 +244,7 @@ describe("tensquads-ui add", () => {
 	it("prints styles, portraits and the page from CRLF package and template READMEs", async () => {
 		const cwd = await makeTempDir();
 		const cli = "packages/ui/src/cli/tensquads-ui.mjs";
-		for (const path of [cli, "package.json", "templates/dashboard"]) {
+		for (const path of [cli, "packages/ui/src/cli/release-address.mjs", "package.json", "templates/dashboard"]) {
 			await cp(join(root, path), join(cwd, path), { recursive: true });
 		}
 		for (const path of ["README.md", "templates/dashboard/README.md"]) {

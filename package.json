@@ -1,6 +1,6 @@
 {
 	"name": "@tensquads/ui",
-	"version": "0.1.0",
+	"version": "0.27.0",
 	"description": "Shared UI components for tensquads and بنّاء",
 	"license": "MIT",
 	"type": "module",
@@ -86,6 +86,7 @@
 		"prepare": "node scripts/build.mjs",
 		"typecheck": "tsc --noEmit -p tsconfig.json",
 		"test": "vitest run",
+		"release:pack": "node scripts/release-pack.mjs",
 		"check:pack": "node scripts/check-pack.mjs",
 		"check:use-client": "node scripts/check-use-client.mjs",
 		"check:next": "node scripts/check-next.mjs",

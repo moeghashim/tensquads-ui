@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { type AgentPromptTarget, agentPrompt } from "./agent-prompt";
+import { installExample } from "./install-commands";
 import { templateNames } from "./template-catalog";
 
 const targets: [AgentPromptTarget, string][] = [
@@ -14,7 +15,7 @@ describe("agent prompt", () => {
 		for (const locale of ["en", "ar"] as const) {
 			const prompt = agentPrompt(target, locale);
 			expect(prompt).toContain("https://tensquads-ui-preview.moe-678.workers.dev/start.md");
-			expect(prompt).toContain("npm install github:moeghashim/tensquads-ui#");
+			expect(prompt.split("\n").filter((line) => line.startsWith("npm install "))).toEqual([installExample]);
 			expect(prompt.split("\n")).toContain(command);
 			expect(prompt).toContain("npm run build");
 			expect(prompt).not.toContain("·");

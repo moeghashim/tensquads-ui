@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from "../Slider/Slider.js";
 import { DataTable, EntityCell, PersonCell, StackCell, StatusCell } from "./DataTable.js";
 
 afterEach(cleanup);
@@ -160,7 +161,22 @@ describe("DataTable sort, pin and row controls", () => {
 						id: "a",
 						cells: {
 							store: "Harbor Grill",
-							orders: <a href="#orders">Orders</a>,
+							orders: (
+								<>
+									<a href="#orders">Orders</a>
+									<Slider defaultValue={1}>
+										<SliderControl>
+											<SliderTrack data-testid="track">
+												<SliderIndicator data-testid="indicator" />
+												<SliderThumb aria-label="Quantity" />
+											</SliderTrack>
+										</SliderControl>
+									</Slider>
+									<span contentEditable suppressContentEditableWarning>
+										<span>Note</span>
+									</span>
+								</>
+							),
 							action: (
 								<button type="button" onClick={onOpen}>
 									<span>Open</span>
@@ -174,6 +190,9 @@ describe("DataTable sort, pin and row controls", () => {
 		);
 		fireEvent.click(screen.getByText("Open"));
 		fireEvent.click(screen.getByRole("link"));
+		fireEvent.click(screen.getByTestId("track"));
+		fireEvent.click(screen.getByTestId("indicator"));
+		fireEvent.click(screen.getByText("Note"));
 		expect(onOpen).toHaveBeenCalledTimes(1);
 		expect(onRowSelect).not.toHaveBeenCalled();
 		fireEvent.click(screen.getByText("Harbor Grill"));

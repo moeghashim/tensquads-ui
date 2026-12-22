@@ -33,7 +33,10 @@ export type DataTableProps = {
 };
 
 const INTERACTIVE =
-	"a[href],button,input,select,textarea,label,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=menuitem]";
+	"a[href],button,input,select,textarea,label,summary,[role=button],[role=link],[role=checkbox],[role=switch],[role=menuitem]," +
+	'[role=slider],[data-slot="slider-control"],[role=radio],[role=combobox],[role=textbox],[role=spinbutton],' +
+	"[role=tab],[role=option]," +
+	"[role=menuitemcheckbox],[role=menuitemradio],[contenteditable]:not([contenteditable=false])";
 
 /** True when the event comes from a control in the row, or from a popup that a control opened. */
 function fromControl(event: { target: EventTarget; currentTarget: Element }) {
@@ -117,7 +120,7 @@ function orderChanged(previous: readonly string[], next: readonly string[]) {
 export function DataTable({ caption, columns, rows, selectedId, onRowSelect, sort, onSortChange }: DataTableProps) {
 	const scrollRef = useRef<HTMLDivElement>(null);
 	const [overflows, setOverflows] = useState(false);
-	const hasPinned = columns.some((column) => column.pinned === "end");
+	const pinnedKey = columns.find((column) => column.pinned === "end")?.key;
 	const bodyRef = useRef<HTMLTableSectionElement>(null);
 	const previousIds = useRef<string[]>([]);
 	const previousOffsets = useRef<Map<string, number>>(new Map());
@@ -146,14 +149,39 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect, sor
 	// A pinned column gets its divider only while the table is wider than its container.
 	useEffect(() => {
 		const scroll = scrollRef.current;
-		if (!hasPinned || !scroll || typeof ResizeObserver === "undefined") return;
-		const measure = () => setOverflows(scroll.scrollWidth > scroll.clientWidth);
+		if (pinnedKey === undefined || !scroll || typeof ResizeObserver === "undefined") return;
+		const pinned = scroll.querySelector<HTMLTableCellElement>(":scope > table > thead > tr > th.is-pinned");
+		if (!pinned) return;
+		const measure = () => {
+			const overflow = scroll.scrollWidth > scroll.clientWidth;
+			setOverflows(overflow);
+			scroll.style.scrollPaddingInlineEnd = overflow ? `${pinned.offsetWidth}px` : "";
+		};
+		// Native tab navigation can leave a control inside the viewport but behind the sticky cell.
+		const revealFocus = (event: FocusEvent) => {
+			const target = event.target;
+			if (!(target instanceof Element) || target.closest(".is-pinned")) return;
+			const cell = target.closest("th, td");
+			if (!cell || cell.closest("table") !== pinned.closest("table")) return;
+			const edge = pinned.getBoundingClientRect();
+			const focus = target.getBoundingClientRect();
+			const rtl = getComputedStyle(scroll).direction === "rtl";
+			const overlap = rtl ? edge.right - focus.left : focus.right - edge.left;
+			// Leave room for the 2px outline and its 2px offset.
+			if (overlap > -4) scroll.scrollLeft += (rtl ? -1 : 1) * Math.ceil(overlap + 4);
+		};
+		scroll.addEventListener("focusin", revealFocus);
 		const observer = new ResizeObserver(measure);
 		observer.observe(scroll);
+		observer.observe(pinned, { box: "border-box" });
 		if (scroll.firstElementChild) observer.observe(scroll.firstElementChild);
 		measure();
-		return () => observer.disconnect();
-	}, [hasPinned]);
+		return () => {
+			scroll.removeEventListener("focusin", revealFocus);
+			observer.disconnect();
+			scroll.style.scrollPaddingInlineEnd = "";
+		};
+	}, [pinnedKey]);
 
 	const cellClass = (column: DataTableColumn, mono: boolean) =>
 		[column.align === "end" && "is-end", mono && column.mono && "is-mono", column.pinned === "end" && "is-pinned"]
@@ -167,7 +195,7 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect, sor
 			tabIndex={0}
 			title={caption}
 			ref={scrollRef}
-			data-overflow={hasPinned && overflows ? "" : undefined}
+			data-overflow={pinnedKey !== undefined && overflows ? "" : undefined}
 		>
 			<table className="ts-data-table">
 				<caption>{caption}</caption>

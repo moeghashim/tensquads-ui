@@ -48,6 +48,7 @@ describe("AccessBar", () => {
 
 	it("uses Arabic words, digits and direction", () => {
 		const { container } = render(<AccessBar {...props} locale="ar" endsAt={start + 65_000} />);
+		expect(screen.getByRole("status")).toBeEmptyDOMElement();
 		expect(container.firstElementChild).toHaveAttribute("dir", "rtl");
 		expect(screen.getByRole("region", { name: "الاستعراض كمالك" })).toHaveTextContent("١:٠٥");
 		expect(screen.getByRole("button", { name: "السماح بالتعديل" })).toBeInTheDocument();
@@ -67,6 +68,14 @@ describe("AccessBar", () => {
 		expect(status).toHaveTextContent("Changes are on");
 		view.rerender(<AccessBar {...props} mode="view" endsAt={start + 3_600_000} />);
 		expect(status).toHaveTextContent("View only");
+	});
+
+	it("announces exact thresholds on mount and when the end changes", () => {
+		const view = render(<AccessBar {...props} endsAt={start + 300_000} />);
+		const status = screen.getByRole("status");
+		expect(status).toHaveTextContent("Your visit ends in 5 minutes");
+		view.rerender(<AccessBar {...props} endsAt={new Date(start + 60_000)} />);
+		expect(status).toHaveTextContent("Your visit ends in 1 minute");
 	});
 
 	it("announces five minutes and one minute, and expires once", () => {
@@ -120,11 +129,13 @@ describe("AccessBar", () => {
 			<AccessBar {...props} endsAt={start + 60_000} onLeave={onLeave} onRequestChanges={onRequestChanges} />,
 		);
 		fireEvent.click(screen.getByRole("button", { name: "Leave" }));
-		fireEvent.click(screen.getByRole("button", { name: "Allow changes" }));
+		const allow = screen.getByRole("button", { name: "Allow changes" });
+		allow.focus();
+		fireEvent.click(allow);
 		expect(onLeave).toHaveBeenCalledTimes(1);
 		expect(onRequestChanges).toHaveBeenCalledTimes(1);
 		view.rerender(<AccessBar {...props} mode="edit" endsAt={start + 60_000} />);
-		expect(document.activeElement).toHaveTextContent("Viewing Harbor Grill");
+		expect(screen.getByText("Harbor Grill").closest("p")).toHaveFocus();
 	});
 
 	it("keeps its actions away from a page agent", async () => {

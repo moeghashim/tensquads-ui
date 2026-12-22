@@ -1,5 +1,6 @@
 node_modules/
 dist/
+release/
 packages/ui/dist/
 packages/ui/src/squadmates/portraits/
 .wrangler/

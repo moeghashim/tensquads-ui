@@ -7,7 +7,7 @@
 React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
-npm install github:moeghashim/tensquads-ui#<commit-sha>
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
 ```
 
 ## Styles
