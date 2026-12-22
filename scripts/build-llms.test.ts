@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { releaseAddress } from "../packages/ui/src/cli/release-address.mjs";
+import { startText } from "../apps/preview/scripts/llms-index";
 import {
 	compileExamples,
 	componentTableRowDescription,
@@ -188,13 +188,7 @@ describe("README component table generator", () => {
 
 describe("short start", () => {
 	it("keeps the start text at 5 KB or less and opens llms.txt and the skill with it", () => {
-		const start = readFileSync("apps/preview/scripts/start.md", "utf8");
-		const site = "https://tensquads-ui-preview.moe-678.workers.dev";
-		const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
-		const text = start
-			.trim()
-			.replaceAll("<site>", site)
-			.replaceAll("<install>", `npm install ${releaseAddress(version)}`);
+		const text = startText();
 		expect(Buffer.byteLength(text)).toBeLessThanOrEqual(5 * 1024);
 		const index = readFileSync("llms.txt", "utf8");
 		expect(index.startsWith(text)).toBe(true);

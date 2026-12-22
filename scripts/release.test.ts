@@ -1,10 +1,12 @@
+// @vitest-environment node
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { startText } from "../apps/preview/scripts/llms-index";
 import { releaseAddress, releaseTag } from "../packages/ui/src/cli/release-address.mjs";
 
 const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
-const address = releaseAddress(version);
+const address = `https://github.com/moeghashim/tensquads-ui/releases/download/v${version}/tensquads-ui.tgz`;
 const tag = releaseTag(version);
 // Every file that a person or an agent reads to install the package.
 const files = execFileSync(
@@ -26,12 +28,11 @@ const files = execFileSync(
 	.filter((file) => /\.(md|txt|tsx?|mjs)$/.test(file) && !/\.test\./.test(file));
 
 describe("release address", () => {
-	it("agrees with the version and the tag", () => {
+	it("matches D79 in the release URL and generated start command", () => {
 		expect(version).toMatch(/^\d+\.\d+\.\d+$/);
 		expect(tag).toBe(`v${version}`);
-		expect(address).toBe(
-			`https://github.com/moeghashim/tensquads-ui/releases/download/v${version}/tensquads-ui.tgz`,
-		);
+		expect(releaseAddress(version)).toBe(address);
+		expect(startText().split("\n")).toContain(`npm install ${address}`);
 	});
 
 	it("is the only install address in every text", () => {
