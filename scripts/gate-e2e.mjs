@@ -226,7 +226,8 @@ export function planFullGate({
 		.filter((spec) => !protectedSpecs.has(spec))
 		.sort((a, b) => (durations[b] ?? 0) - (durations[a] ?? 0) || compareStrings(a, b));
 
-	const predict = () => predictSeconds({ specs: [...specs], smokeRoutes: [...smokeRoutes], nativeSlices }, durations, workers);
+	const predict = () =>
+		predictSeconds({ specs: [...specs], smokeRoutes: [...smokeRoutes], nativeSlices }, durations, workers);
 	const droppedRoutes = [];
 	const droppedSpecs = [];
 	for (const route of routeOrder) {
@@ -337,7 +338,11 @@ function gateDurations(cwd, log) {
 		durations = {};
 	}
 	const weights = Object.values(durations);
-	if (!Array.isArray(durations) && weights.length > 0 && weights.every((weight) => Number.isFinite(weight) && weight >= 0)) {
+	if (
+		!Array.isArray(durations) &&
+		weights.length > 0 &&
+		weights.every((weight) => Number.isFinite(weight) && weight >= 0)
+	) {
 		return durations;
 	}
 	log("[e2e:gate] e2e/durations.json missing or invalid, using default weights");
