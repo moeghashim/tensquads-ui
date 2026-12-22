@@ -1,22 +1,9 @@
-import type { AgentSlug, AgentState } from "@tensquads/ui/schemas";
 import { Squadmate } from "@tensquads/ui/squadmates";
 import type { Locale } from "../state";
 import { formatTemplateNumber, type TemplateName } from "../template-catalog";
 
-export function TemplateMiniature({
-	id,
-	locale,
-	playing = false,
-}: {
-	id: TemplateName;
-	locale: Locale;
-	playing?: boolean;
-}) {
+export function TemplateMiniature({ id, locale }: { id: TemplateName; locale: Locale }) {
 	const ar = locale === "ar";
-	// An active card sets its squadmates to work. They are small, so only CSS moves them.
-	const mate = (agent: AgentSlug, state: AgentState, size: number) => (
-		<Squadmate agent={agent} state={playing ? "running" : state} size={size} locale={locale} animated={playing} />
-	);
 
 	switch (id) {
 		case "app-shell":
@@ -49,7 +36,7 @@ export function TemplateMiniature({
 							<span className="mini-line is-sub" />
 						</div>
 						<div className="mini-launcher">
-							{mate("petra", "idle", 14)}
+							<Squadmate agent="petra" state="idle" size={14} locale={locale} />
 							<span />
 						</div>
 					</div>
@@ -212,7 +199,7 @@ export function TemplateMiniature({
 							<span />
 							<span />
 							<span className="mini-sheet__agent-head">
-								{mate("alexandria", "idle", 12)}
+								<Squadmate agent="alexandria" state="idle" size={12} locale={locale} />
 								<i className="mini-pill" />
 							</span>
 						</div>
@@ -281,7 +268,7 @@ export function TemplateMiniature({
 				<div className="mini-chat" aria-hidden="true">
 					<div className="mini-chat__main">
 						<div className="mini-chat__head">
-							{mate("petra", "idle", 16)}
+							<Squadmate agent="petra" state="idle" size={16} locale={locale} />
 							<span className="mini-line is-head" />
 						</div>
 						<div className="mini-chat__log">
@@ -289,7 +276,7 @@ export function TemplateMiniature({
 								<span />
 							</div>
 							<div className="mini-turn">
-								{mate("petra", "done", 14)}
+								<Squadmate agent="petra" state="done" size={14} locale={locale} />
 								<div className="mini-turn__body">
 									<span className="mini-line is-head" />
 									<div className="mini-inline-form">
@@ -307,15 +294,15 @@ export function TemplateMiniature({
 					<div className="mini-chat__side">
 						<span className="mini-line is-head" />
 						<div className="mini-handoff">
-							{mate("kyoto", "done", 14)}
+							<Squadmate agent="kyoto" state="done" size={14} locale={locale} />
 							<span />
 						</div>
 						<div className="mini-handoff">
-							{mate("giza", "idle", 14)}
+							<Squadmate agent="giza" state="idle" size={14} locale={locale} />
 							<span />
 						</div>
 						<div className="mini-handoff">
-							{mate("pisa", "running", 14)}
+							<Squadmate agent="pisa" state="running" size={14} locale={locale} />
 							<span />
 						</div>
 					</div>
@@ -328,7 +315,7 @@ export function TemplateMiniature({
 					<div className="mini-ob__top">
 						<span className="mini-ob__brand" />
 						<span className="mini-ob__petra">
-							{mate("petra", "running", 14)}
+							<Squadmate agent="petra" state="running" size={14} locale={locale} />
 							<span className="mini-line is-head" />
 						</span>
 						<span className="mini-pill" />
@@ -349,7 +336,7 @@ export function TemplateMiniature({
 						</div>
 						<div className="mini-box mini-ob__chat">
 							<div className="mini-turn">
-								{mate("machu", "running", 14)}
+								<Squadmate agent="machu" state="running" size={14} locale={locale} />
 								<div className="mini-turn__body">
 									<span className="mini-line is-head" />
 									<span className="mini-line is-sub" />
@@ -395,7 +382,7 @@ export function TemplateMiniature({
 									</div>
 								</div>
 								<div className="mini-tb__msg">
-									{mate("pisa", "running", 18)}
+									<Squadmate agent="pisa" state="running" size={18} locale={locale} />
 									<div className="mini-tb__run">
 										<div className="mini-tb__run-top">
 											<span className="mini-line is-head" />
@@ -418,20 +405,20 @@ export function TemplateMiniature({
 										<span className="mini-wf__playhead" />
 									</div>
 									<div className="mini-wf__lane">
-										{mate("pisa", "running", 14)}
+										<Squadmate agent="pisa" state="running" size={14} locale={locale} />
 										<div className="mini-wf__track">
 											<i className="mini-wf__bar is-done mini-wf__bar--a" />
 											<i className="mini-wf__bar is-run mini-wf__bar--b" />
 										</div>
 									</div>
 									<div className="mini-wf__lane">
-										{mate("kyoto", "done", 14)}
+										<Squadmate agent="kyoto" state="done" size={14} locale={locale} />
 										<div className="mini-wf__track">
 											<i className="mini-wf__bar is-done mini-wf__bar--c" />
 										</div>
 									</div>
 									<div className="mini-wf__lane">
-										{mate("giza", "idle", 14)}
+										<Squadmate agent="giza" state="idle" size={14} locale={locale} />
 										<div className="mini-wf__track">
 											<i className="mini-wf__bar is-wait mini-wf__bar--d" />
 										</div>

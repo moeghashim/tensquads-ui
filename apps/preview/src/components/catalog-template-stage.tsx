@@ -18,7 +18,7 @@ export function CatalogTemplateStage({
 	const playing = useCardPlay(stage);
 	return (
 		<div className={className} data-play={playing || undefined} inert aria-hidden="true" ref={stage}>
-			<TemplateMiniature id={id} locale={locale} playing={playing} />
+			<TemplateMiniature id={id} locale={locale} />
 		</div>
 	);
 }
