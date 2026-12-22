@@ -450,3 +450,76 @@
 		padding: var(--ts-space-4);
 	}
 }
+
+.super-admin__back {
+	display: inline-flex;
+}
+
+.super-admin__back:dir(rtl) {
+	transform: scaleX(-1);
+}
+
+/* In a stretched card the plot takes the spare height. */
+.super-admin__chart-note {
+	margin: var(--ts-space-2) 0 0;
+	color: var(--ts-text-secondary);
+	font-size: var(--ts-text-xs-font-size);
+	text-align: center;
+}
+
+.super-admin__reason {
+	display: block;
+	min-inline-size: 14rem;
+	white-space: normal;
+}
+
+.super-admin--owner {
+	display: block;
+}
+
+.super-admin--owner .template-shell {
+	min-block-size: auto;
+	padding: 0;
+}
+
+.super-admin--owner .template-shell__panel > .super-admin__page,
+.super-admin__leaving {
+	margin: 0;
+}
+
+.super-admin__leaving {
+	padding: var(--ts-space-2) var(--ts-space-4);
+	color: var(--ts-text-secondary);
+}
+
+.super-admin-workspace__stats {
+	--ts-stat-grid-columns: 4;
+}
+
+.super-admin-workspace__grid.template-dashboard__grid {
+	align-items: stretch;
+}
+
+.super-admin-workspace__approvals {
+	display: grid;
+	gap: var(--ts-space-3);
+}
+
+.super-admin-workspace__approvals > p {
+	margin: 0;
+}
+
+.super-admin-workspace[data-offline] .ts-sidebar-agent .ts-squadmate {
+	filter: grayscale(1);
+}
+
+.super-admin__ask {
+	display: grid;
+	gap: var(--ts-space-3);
+}
+
+.super-admin__ask-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--ts-space-2);
+}

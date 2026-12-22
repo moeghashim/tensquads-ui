@@ -1,6 +1,7 @@
 "use client";
 
 import {
+	AlertBanner,
 	Badge,
 	Bars,
 	Button,
@@ -62,6 +63,8 @@ export type StoresScreenProps = {
 	onOpenStore: (id: string, focus?: "problem" | "cost") => void;
 	onViewAsOwner: (id: string) => void;
 	opening?: string;
+	/** Why the owner view did not open. */
+	notice?: { text: string; tone: "info" | "danger" };
 	announce: (message: string) => void;
 };
 
@@ -239,6 +242,7 @@ export function StoresScreen({
 	onOpenStore,
 	onViewAsOwner,
 	opening,
+	notice,
 	announce,
 }: StoresScreenProps) {
 	const { copy, f, locale, currency } = ui;
@@ -325,6 +329,7 @@ export function StoresScreen({
 				}
 				meta={sample ? <Badge>{copy.sample}</Badge> : undefined}
 			/>
+			{notice && <AlertBanner tone={notice.tone} locale={locale} title={notice.text} />}
 			<Tiles
 				ui={ui}
 				status={cards.totals}

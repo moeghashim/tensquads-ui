@@ -3,16 +3,32 @@
 import { Icon } from "@tensquads/ui/icons";
 import { Button, Sidebar, SidebarBrand, SidebarItem, SidebarUser } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type ReactNode, useEffect, useState } from "react";
-import { sampleAdmin, sampleNow, sampleStores } from "./data";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { AccessLog } from "./AccessLog";
+import { sampleAdmin, sampleNow, sampleStores, sampleVisits } from "./data";
 import { needingStores } from "./derive";
-import { initials, text } from "./format";
+import { fill, initials, text } from "./format";
+import { OwnerView } from "./OwnerView";
+import { OwnerWorkspace } from "./OwnerWorkspace";
 import { makeUi, type Ui } from "./parts";
+import { type Restart, type Restarts, StorePage } from "./StorePage";
 import { firstChoice, type ListChoice, StoresScreen } from "./StoresScreen";
-import type { AdminUser, CardId, LoadStatus, StoreRecord } from "./types";
+import type { AdminUser, CardId, LoadStatus, ServerKind, StoreRecord, Visit } from "./types";
 
 export type SuperAdminProps = {
 	stores?: readonly StoreRecord[];
+	/** Every visit of an admin to a store, newest first. */
+	visits?: readonly Visit[];
+	/** Restarts one server of one store. Reject the promise to refuse. */
+	onRestartServer?: (storeId: string, server: ServerKind) => unknown;
+	/** Starts a visit of an admin to a store. Reject the promise to refuse. */
+	onOpenAsOwner?: (storeId: string) => unknown;
+	/** Turns changes on for this visit. Reject the promise to refuse. */
+	onAllowChanges?: (storeId: string, reason: string) => unknown;
+	/** Ends the visit. Reject the promise to refuse. At the end of the hour the visit ends anyway. */
+	onLeave?: (storeId: string) => unknown;
+	/** What the owner sees. The default is a sample workspace. */
+	renderWorkspace?: (store: StoreRecord, context: WorkspaceContext) => ReactNode;
 	admin?: AdminUser;
 	/** ISO time that the screens read as now. */
 	now?: string;
@@ -49,10 +65,126 @@ export function SuperAdmin({ locale = "en", onLocaleChange, ...props }: SuperAdm
 	return <Admin {...props} locale={shown} changeLocale={changeLocale} />;
 }
 
+type Screen = { name: "stores" } | { name: "log" } | { name: "store" | "owner"; id: string };
+type Target = "title" | "problem" | "cost" | "bar";
+type Session = {
+	storeId: string;
+	mode: "view" | "edit";
+	reason?: string;
+	startedAt: number;
+	endsAt: number;
+};
+const VISIT_LENGTH = 60 * 60 * 1000;
+
+/** The visits of the host with the ones that ended on this screen. New data from the host replaces them. */
+function useVisits(given: readonly Visit[]) {
+	const [work, setWork] = useState({ from: given, added: [] as Visit[] });
+	if (work.from !== given) setWork({ from: given, added: [] });
+	const latest = useRef(given);
+	latest.current = given;
+	const record = (visit: Visit) => {
+		// A host that adds the visit itself in onLeave has already passed new data.
+		setWork((current) =>
+			current.from === latest.current ? { ...current, added: [visit, ...current.added] } : current,
+		);
+	};
+	return { visits: [...work.added, ...given], record };
+}
+
+/** Moves focus to the title or to one section after a screen opens. */
+function useFocusAfterNavigation() {
+	const main = useRef<HTMLDivElement>(null);
+	const [target, setTarget] = useState<{ focus: Target }>();
+	useEffect(() => {
+		if (!target) return;
+		// A new screen starts at its top. A section of a screen scrolls into view with its focus.
+		if (target.focus === "bar" || target.focus === "title") main.current?.scrollIntoView?.({ block: "start" });
+		if (target.focus === "bar") {
+			main.current?.querySelector<HTMLElement>(".ts-access-bar__who")?.focus();
+			return;
+		}
+		const title = main.current?.querySelector<HTMLElement>(".ts-page-header__title");
+		const section = main.current?.querySelector<HTMLElement>(`[data-focus-target="${target.focus}"]`);
+		const element = section ?? title;
+		if (!element) return;
+		if (element === title) title.tabIndex = -1;
+		element.focus({ preventScroll: element === title });
+	}, [target]);
+	return { main, focusOn: (focus: Target) => setTarget({ focus }) };
+}
+
+/** The data of the host with the restarts that this screen started. New data from the host replaces them. */
+function useRestarts(
+	given: readonly StoreRecord[],
+	now: string,
+	onRestartServer: SuperAdminProps["onRestartServer"],
+	announce: (server: ServerKind, done: boolean) => void,
+) {
+	const [work, setWork] = useState({ from: given, runs: {} as Record<string, Restarts> });
+	if (work.from !== given) {
+		// A restart that still runs stays. A finished one is in the new data.
+		const runs = Object.fromEntries(
+			Object.entries(work.runs).map(([id, restarts]) => [
+				id,
+				Object.fromEntries(Object.entries(restarts).filter(([, run]) => run.status === "restarting")),
+			]),
+		);
+		setWork({ from: given, runs });
+	}
+	const set = (id: string, server: ServerKind, run: Restart) =>
+		setWork((current) => ({
+			...current,
+			runs: { ...current.runs, [id]: { ...current.runs[id], [server]: run } },
+		}));
+	const stores = given.map((store) => {
+		const restarts = Object.entries(work.runs[store.id] ?? {}) as [ServerKind, Restart][];
+		return restarts.reduce<StoreRecord>((result, [kind, run]) => {
+			if (run.status === "failed") return result;
+			const { stoppedAt, ...server } = result.servers[kind];
+			const state = run.status === "restarted" ? ("running" as const) : ("restarting" as const);
+			return {
+				...result,
+				waitingOrders: run.status === "restarted" ? undefined : result.waitingOrders,
+				servers: {
+					...result.servers,
+					[kind]: { ...server, state, stoppedAt: run.status === "restarted" ? undefined : stoppedAt },
+				},
+			};
+		}, store);
+	});
+	const restart = async (id: string, server: ServerKind) => {
+		if (work.runs[id]?.[server]?.status === "restarting") return;
+		const orders = given.find((store) => store.id === id)?.waitingOrders;
+		set(id, server, { status: "restarting" });
+		announce(server, false);
+		try {
+			await onRestartServer?.(id, server);
+			set(id, server, { status: "restarted", at: now, orders });
+			announce(server, true);
+		} catch {
+			set(id, server, { status: "failed" });
+		}
+	};
+	return { stores, restart, restartsOf: (id: string) => work.runs[id] ?? {} };
+}
+
+export type WorkspaceContext = {
+	mode: "view" | "edit";
+	locale: Locale;
+	headingLevel: 1 | 2;
+	onLocaleChange: () => void;
+};
+
 type AdminProps = Omit<SuperAdminProps, "locale" | "onLocaleChange"> & { locale: Locale; changeLocale: () => void };
 
 function Admin({
-	stores = sampleStores,
+	stores: given = sampleStores,
+	visits: givenVisits = sampleVisits,
+	onRestartServer,
+	onOpenAsOwner,
+	onAllowChanges,
+	onLeave,
+	renderWorkspace,
 	admin = sampleAdmin,
 	now = sampleNow,
 	currency = "USD",
@@ -67,34 +199,186 @@ function Admin({
 	const ui = makeUi(locale, { currency, headingLevel, onRetry });
 	const [list, setList] = useState<ListChoice>(firstChoice);
 	const [message, setMessage] = useState("");
+	const [screen, setScreen] = useState<Screen>({ name: "stores" });
+	const { stores, restartsOf, restart } = useRestarts(given, now, onRestartServer, (kind, done) =>
+		setMessage(
+			fill(done ? ui.copy.announce.restarted : ui.copy.announce.restarting, { server: ui.copy.serverNames[kind] }),
+		),
+	);
+	const { main, focusOn } = useFocusAfterNavigation();
+	const { visits, record } = useVisits(givenVisits);
+	const [session, setSession] = useState<Session>();
+	const [opening, setOpening] = useState<string>();
+	const [leaving, setLeaving] = useState(false);
+	const [leaveFailed, setLeaveFailed] = useState(false);
+	const [notice, setNotice] = useState<{ storeId: string; tone: "info" | "danger"; text: string }>();
+	const busy = useRef({ opening: false, leaving: false });
+	const store = "id" in screen ? stores.find((item) => item.id === screen.id) : undefined;
+	const open = (next: Screen, focus: Target = "title") => {
+		setNotice(undefined);
+		setScreen(next);
+		focusOn(focus);
+	};
+	const nameOf = (id: string) => {
+		const found = stores.find((item) => item.id === id);
+		return found ? text(found.name, locale) : id;
+	};
+	const viewAsOwner = async (id: string) => {
+		if (busy.current.opening) return;
+		busy.current.opening = true;
+		setOpening(id);
+		setNotice(undefined);
+		try {
+			await onOpenAsOwner?.(id);
+			const startedAt = Date.now();
+			setSession({ storeId: id, mode: "view", startedAt, endsAt: startedAt + VISIT_LENGTH });
+			setLeaveFailed(false);
+			open({ name: "owner", id }, "bar");
+			setMessage(fill(ui.copy.announce.viewing, { store: nameOf(id) }));
+		} catch {
+			setNotice({ storeId: id, tone: "danger", text: ui.copy.openFailed });
+		} finally {
+			busy.current.opening = false;
+			setOpening(undefined);
+		}
+	};
+	const finish = (visit: Session) => {
+		record({
+			id: `visit-${visit.startedAt}`,
+			admin: admin.name,
+			storeId: visit.storeId,
+			at: now,
+			mode: visit.mode === "edit" ? "changes" : "view",
+			reason: visit.reason,
+			seconds: Math.floor((Date.now() - visit.startedAt) / 1000),
+		});
+		setSession(undefined);
+		setMessage(fill(ui.copy.announce.left, { store: nameOf(visit.storeId) }));
+	};
+	const leave = async (visit: Session, expired: boolean) => {
+		if (busy.current.leaving) return;
+		busy.current.leaving = true;
+		setLeaving(true);
+		setLeaveFailed(false);
+		try {
+			await onLeave?.(visit.storeId);
+		} catch {
+			// The hour is over, so the visit ends even when the host does not answer.
+			if (!expired) {
+				setLeaveFailed(true);
+				return;
+			}
+		} finally {
+			busy.current.leaving = false;
+			setLeaving(false);
+		}
+		finish(visit);
+		open({ name: "store", id: visit.storeId });
+		if (expired) {
+			const message = fill(ui.copy.expired, { store: nameOf(visit.storeId) });
+			setNotice({ storeId: visit.storeId, tone: "info", text: message });
+			setMessage(message);
+		}
+	};
 	const cards: Partial<Record<CardId, LoadStatus>> = status
-		? { totals: status, needs: status, cost: status, stores: status }
+		? {
+				totals: status,
+				needs: status,
+				cost: status,
+				stores: status,
+				sales: status,
+				storeCost: status,
+				servers: status,
+				errors: status,
+				visits: status,
+				log: status,
+			}
 		: ownCards;
 
+	if (screen.name === "owner" && store && session) {
+		const context = {
+			mode: session.mode,
+			locale,
+			headingLevel,
+			onLocaleChange: changeLocale,
+		} satisfies WorkspaceContext;
+		return (
+			<div ref={main} className="super-admin super-admin--owner">
+				<OwnerView
+					ui={ui}
+					store={store}
+					mode={session.mode}
+					endsAt={session.endsAt}
+					leaving={leaving}
+					leaveFailed={leaveFailed}
+					onAllowChanges={async (reason) => {
+						await onAllowChanges?.(store.id, reason);
+						setSession((current) => current && { ...current, mode: "edit", reason });
+					}}
+					onLeave={() => leave(session, false)}
+					onExpire={() => leave(session, true)}
+				>
+					{renderWorkspace ? (
+						renderWorkspace(store, context)
+					) : (
+						<OwnerWorkspace key={store.id} store={store} now={now} {...context} />
+					)}
+				</OwnerView>
+				<p className="ts-visually-hidden" role="status">
+					{message}
+				</p>
+			</div>
+		);
+	}
+
 	return (
-		<div className="super-admin">
+		<div ref={main} className="super-admin">
 			<aside className="super-admin__sidebar" aria-label={ui.copy.adminNav}>
 				<AdminSidebar
 					ui={ui}
 					admin={admin}
 					brandMark={brandMark}
 					needCount={needingStores(stores).length}
+					current={screen.name === "log" ? "log" : "stores"}
+					onStores={() => open({ name: "stores" })}
+					onLog={() => open({ name: "log" })}
 					changeLocale={changeLocale}
 				/>
 			</aside>
 			<main id="main" className="super-admin__main">
-				<StoresScreen
-					ui={ui}
-					stores={stores}
-					now={now}
-					sample={stores === sampleStores}
-					cards={cards}
-					choice={list}
-					onChoiceChange={setList}
-					onOpenStore={() => {}}
-					onViewAsOwner={() => {}}
-					announce={setMessage}
-				/>
+				{screen.name === "log" ? (
+					<AccessLog ui={ui} stores={stores} visits={visits} sample={given === sampleStores} status={cards.log} />
+				) : store ? (
+					<StorePage
+						key={store.id}
+						ui={ui}
+						store={store}
+						now={now}
+						visits={visits.filter((visit) => visit.storeId === store.id)}
+						restarts={restartsOf(store.id)}
+						cards={cards}
+						notice={notice?.storeId === store.id ? notice : undefined}
+						opening={opening === store.id}
+						onBack={() => open({ name: "stores" })}
+						onViewAsOwner={() => viewAsOwner(store.id)}
+						onRestart={(server) => restart(store.id, server)}
+					/>
+				) : (
+					<StoresScreen
+						ui={ui}
+						stores={stores}
+						now={now}
+						sample={given === sampleStores}
+						cards={cards}
+						choice={list}
+						onChoiceChange={setList}
+						onOpenStore={(id, focus) => open({ name: "store", id }, focus)}
+						onViewAsOwner={viewAsOwner}
+						opening={opening}
+						notice={notice}
+						announce={setMessage}
+					/>
+				)}
 			</main>
 			<p className="ts-visually-hidden" role="status">
 				{message}
@@ -113,12 +397,18 @@ function AdminSidebar({
 	admin,
 	brandMark,
 	needCount,
+	current,
+	onStores,
+	onLog,
 	changeLocale,
 }: {
 	ui: Ui;
 	admin: AdminUser;
 	brandMark: ReactNode;
 	needCount: number;
+	current: "stores" | "log";
+	onStores: () => void;
+	onLog: () => void;
 	changeLocale: () => void;
 }) {
 	const { copy, f, locale } = ui;
@@ -129,13 +419,16 @@ function AdminSidebar({
 			<div className="super-admin__nav">
 				<SidebarItem
 					icon={<Icon name="layout" size={16} />}
-					active
+					active={current === "stores"}
+					onClick={onStores}
 					count={needCount ? f.number(needCount) : undefined}
-					aria-label={needCount ? `${copy.nav.stores}, ${f.number(needCount)} ${copy.needYou}` : undefined}
+					aria-description={needCount ? `${f.number(needCount)} ${copy.needYou}` : undefined}
 				>
 					{copy.nav.stores}
 				</SidebarItem>
-				<SidebarItem icon={<Icon name="clock" size={16} />}>{copy.nav.log}</SidebarItem>
+				<SidebarItem icon={<Icon name="clock" size={16} />} active={current === "log"} onClick={onLog}>
+					{copy.nav.log}
+				</SidebarItem>
 			</div>
 			<div className="super-admin__language">
 				<Button variant="ghost" size="sm" pill lang={locale === "en" ? "ar" : "en"} onClick={changeLocale}>

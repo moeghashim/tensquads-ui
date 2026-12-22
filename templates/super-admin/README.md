@@ -10,6 +10,10 @@ Totals over all stores, a list of the stores that need the admin, the cost of th
 
 - `SuperAdmin.tsx` — `"use client"`. The screens and their state.
 - `StoresScreen.tsx` — The list of stores.
+- `StorePage.tsx` — One store, with the restart of a server.
+- `OwnerView.tsx` — The access bar and the reason for changes.
+- `OwnerWorkspace.tsx` — A sample of what the owner sees.
+- `AccessLog.tsx` — Every visit.
 - `parts.tsx` — Tiles, the health word and the card states.
 - `derive.ts` — Totals, health and sorting, as pure functions.
 - `format.ts` — Amounts, dates and plurals in both languages.
@@ -24,6 +28,8 @@ Copy this folder. After library styles add
 
 ```css
 @import "./super-admin.css";
+@import "../app-shell/app-shell.css";
+@import "../dashboard/dashboard.css";
 ```
 
 The page:
@@ -40,9 +46,26 @@ export default function Page() {
 
 Change `stores`, not the screens. `types.ts` types each `StoreRecord`. Totals and health come from the list.
 
+| Callback | When | Refused |
+| --- | --- | --- |
+| `onRestartServer(storeId, server)` | A person restarts a server. | The server stays stopped. |
+| `onOpenAsOwner(storeId)` | A person opens the owner view. | The view does not open. |
+| `onAllowChanges(storeId, reason)` | A person gives a reason for changes. | The view stays view only. |
+| `onLeave(storeId)` | A person leaves, or the hour ends. | The person stays, except at the end of the hour. |
+
+Return a promise to show the busy state. Reject it to refuse.
+
+## View as owner
+
+A visit starts as view only and ends after one hour. `renderWorkspace(store, { mode, locale })` draws what the owner sees. The default is a sample.
+
+The access bar only shows the mode. Your server must refuse every write while the mode is view only, and must put each change on record under the name of the admin.
+
+A restart touches only one server of one store.
+
 ## Components used
 
-`Sidebar`, `PageHeader`, `StatTile`, `Card`, `Bars`, `DataTable`, `SegmentedControl`, `Input`, `Badge`, `Button`, `Tooltip`, `EmptyState`, `Skeleton`.
+`Sidebar`, `PageHeader`, `StatTile`, `Card`, `AlertBanner`, `BarChart`, `Bars`, `DataTable`, `SegmentedControl`, `Input`, `Badge`, `Button`, `Tooltip`, `EmptyState`, `Skeleton`, `AccessBar`, `ApprovalCard`, `Dialog`, `Field`.
 
 ## Layout
 

@@ -97,6 +97,7 @@ From top to bottom:
 ### Header
 
 - **Inside the app** there is no header bar. The PageHeader is the first thing in the content area.
+- **Access bar** is the only bar above an app shell. It shows while a person uses the account of another person ([section 4.9](#49-super-admin)).
 - **Workflow builder**: see section 4.6 for the shared site header and builder toolbar row.
 - **Public pages** (sign in): a top row with the logo, 68 px tall (measured, [SignIn.dc.html](/design/screens/SignIn.dc.html)), padding 20 px / 32 px (measured; `--ts-space-5` / `--ts-space-8`). For multi-stage business onboarding flows, use the [Onboarding template](https://tensquads-ui-preview.moe-678.workers.dev/templates/onboarding).
 
@@ -435,6 +436,24 @@ The copyable source lives in `templates/workflow-builder/` and `templates/workfl
 - `/nodes/<id>`: `apps/preview/src/routes/nodes.$id.tsx` (validates `isWorkflowId(id)` and renders `<BuilderRoute id={id} />`)
 - `/workflows`: `apps/preview/src/routes/workflows.tsx`
 - Builder route wrapper: `apps/preview/src/components/nodes/builder.tsx`
+
+### 4.9 Super admin
+
+Template: [Super admin](https://tensquads-ui-preview.moe-678.workers.dev/templates/super-admin)
+
+```
+| Sidebar | PageHeader                                         |
+|         | StatTile × 5, equal                                |
+|         | Card 3fr (needs you)     | Card 2fr (Bars)         |
+|         | Card full width (DataTable, five views)            |
+```
+
+- Every total comes from the list of stores.
+- "Sales" is money that a store earns. "Plan" and "Cost" belong to the platform. Each label says which.
+- Each store has one health word, worst first: Stopped, Over cost, Trial ends, Healthy, Trial, Paused.
+- One table answers five questions. A view changes the columns and the first sort, and keeps the search.
+- The table card, not the window, decides the row density. Under 1000 px the rows are compact and the row action is an icon with its full name.
+- "View as owner" opens the workspace of the owner under `AccessBar`. No plan or cost of the platform shows there.
 
 ---
 
