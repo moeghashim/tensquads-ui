@@ -40,8 +40,8 @@ export function agentPrompt(target: AgentPromptTarget, locale: Locale, install =
 		run = ar ? "نفّذ هذه الأوامر:" : "Run these commands:";
 		commands = [createExample, install, addCommand("app-shell"), addCommand("dashboard")];
 		next = ar
-			? `بعدها نفّذ ما يطبعه أمرا add. ضع أسطر الأنماط في src/main.tsx مكان استيراد ./index.css. ثم ضع في src/App.tsx الصفحة ذات التنقّل الجانبي بدل محتواه. ${data}`
-			: `Then do what both add commands print. Put the style lines in src/main.tsx in place of the import of ./index.css. Replace src/App.tsx with the page that has the side navigation. ${data}`;
+			? `بعدها نفّذ ما يطبعه أمرا add. ضع أسطر الأنماط في src/main.tsx مكان السطر الذي يستورد index.css. ثم ضع في src/App.tsx الصفحة ذات التنقّل الجانبي بدل محتواه. ${data}`
+			: `Then do what both add commands print. Put the style lines in src/main.tsx in place of the line that imports index.css. Replace src/App.tsx with the page that has the side navigation. ${data}`;
 	} else if (target.kind === "component") {
 		goal = ar
 			? `الهدف: إضافة مكوّن ${target.name} من @tensquads/ui إلى تطبيق React الحالي.`

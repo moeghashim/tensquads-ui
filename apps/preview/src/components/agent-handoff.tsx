@@ -96,7 +96,7 @@ function PromptLines({ code, locale }: { code: string; locale: Locale }) {
 // Keeps addresses, commands and attributes in order inside right-to-left text.
 function isolateLatin(line: string) {
 	let offset = 0;
-	return line.split(/((?:\.\/)?[A-Za-z@](?:[ -~]*[A-Za-z0-9"/])?)/).map((part, position) => {
+	return line.split(/([A-Za-z@](?:[ -~]*[A-Za-z0-9"/])?)/).map((part, position) => {
 		const start = offset;
 		offset += part.length;
 		return position % 2 ? (
