@@ -1,0 +1,14 @@
+owner-home        The first screen an owner needs: numbers, one decision and the squad's work.
+app-shell         Lay out a signed-in workspace with side navigation, a page heading and a content area on the --ts-canvas ground.
+chat              Show a conversation with Petra, an inline form action and squad hand-offs.
+dashboard         Show store metrics, a revenue trend, work by squad and recent activity.
+list              Show a company table with search, a status filter and an empty state.
+list-detail       Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones.
+onboarding        Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a menu with tap and simulated voice ordering in English and Arabic.
+products          Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.
+settings          Show existing workspace rules, an edit form and operating limits.
+team-board        People and squadmates in one live thread, with presence in the header, inline AgentRun cards, an @mention composer and a live work pane showing RunWaterfall jobs and run timelines.
+workflow-builder  Interactive workflow canvas with floating palette, step inspector, how-to guide, minimap, command palette, undo history, and phone step list.
+workflows         Card grid of workflows with fitted graph thumbnails, status badges, and localized 7-day metrics.
+
+Add one: npx tensquads-ui add <template>
