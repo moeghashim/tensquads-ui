@@ -405,8 +405,8 @@
 		inline-size: 100%;
 	}
 	.hx-screen:not([data-view="chat"]) .ts-chat__textarea {
+		/* The limit counts the library's padding, which centres one line. A long draft shows three whole lines. */
 		max-block-size: 3lh;
-		padding-block: 0;
 		overflow-y: auto;
 	}
 
@@ -615,6 +615,7 @@
 		}
 		.hx-screen .ts-chat__textarea {
 			min-block-size: var(--ts-control-2xl);
+			padding-block: calc((var(--ts-control-2xl) - 1lh) / 2);
 		}
 		.hx-controls {
 			justify-content: center;
