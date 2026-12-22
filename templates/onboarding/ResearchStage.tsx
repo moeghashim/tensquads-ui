@@ -161,7 +161,7 @@ export function ResearchStage({
 					<Card
 						data-ob-morph="map"
 						title={common.mapResolving}
-						subtitle={`${dataset.districtLabel[locale]} · ${dataset.radiusLabel[locale]}`}
+						subtitle={`${dataset.districtLabel[locale]}${locale === "ar" ? "، " : " · "}${dataset.radiusLabel[locale]}`}
 						actions={<Badge>{common.statusLoading}</Badge>}
 					>
 						<div className="ob-live-skels">
@@ -240,7 +240,7 @@ export function ResearchStage({
 			facts: [
 				{
 					label: copy.detailSignature,
-					value: `${comp[locale].signature} · ${formatOnboardingSar(comp.price, locale)}`,
+					value: `${comp[locale].signature}${locale === "ar" ? "، " : " · "}${formatOnboardingSar(comp.price, locale)}`,
 				},
 				{
 					label: copy.detailReviews,
@@ -304,7 +304,7 @@ export function ResearchStage({
 		label: comp[locale].name,
 		x: comp.price,
 		y: comp.rating,
-		detail: `${comp[locale].signature} · ${comp[locale].hours}`,
+		detail: `${comp[locale].signature}${locale === "ar" ? "، " : " · "}${comp[locale].hours}`,
 	}));
 
 	const hoursRows: readonly HoursGridRow[] = [

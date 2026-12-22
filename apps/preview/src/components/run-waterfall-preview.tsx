@@ -16,7 +16,7 @@ function marketSteps(ar: boolean): readonly RunWaterfallStep[] {
 				status: "done",
 				detail: {
 					input: "ملخّص مو: حصر منافسي الأدوات المنزلية في الرياض ووعود التوصيل ونطاقات الأسعار.",
-					outputs: [{ kind: "file", label: "riyadh-research-brief.md", meta: "٤ أسئلة بحثية · ٦ متاجر" }],
+					outputs: [{ kind: "file", label: "riyadh-research-brief.md", meta: "٤ أسئلة بحثية، ٦ متاجر" }],
 				},
 			},
 			{
@@ -366,7 +366,7 @@ export function RunWaterfallPreview({ locale, stream }: { locale: Locale; stream
 					<RunWaterfall
 						aria-label={ar ? "مثال شلال مهمة قيد العمل" : "Working run waterfall example"}
 						title={ar ? "بحث سوق الأدوات المنزلية في الرياض" : "Research the Riyadh home-goods market"}
-						subtitle={ar ? "٤ أعضاء · ٧ خطوات · job-204" : "4 squadmates · 7 steps · job-204"}
+						subtitle={ar ? "٤ أعضاء، ٧ خطوات، job-204" : "4 squadmates · 7 steps · job-204"}
 						state={jobState}
 						scale={25}
 						ticks={[0, 5, 10, 15, 20, 25]}
@@ -398,7 +398,7 @@ export function RunWaterfallPreview({ locale, stream }: { locale: Locale; stream
 			>
 				<RunWaterfall
 					title={ar ? "بناء موقع المتجر" : "Build the store website"}
-					subtitle={ar ? "٣ أعضاء · ٥ خطوات · job-199" : "3 squadmates · 5 steps · job-199"}
+					subtitle={ar ? "٣ أعضاء، ٥ خطوات، job-199" : "3 squadmates · 5 steps · job-199"}
 					state="failed"
 					scale={45}
 					ticks={[0, 15, 30, 45]}

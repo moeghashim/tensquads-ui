@@ -214,7 +214,7 @@ export function CompetitorMapPreview({ locale, stream }: { locale: Locale; strea
 				facts: [
 					{
 						label: ar ? "الصنف الأشهر" : "Signature item",
-						value: `${copy.signature} · ${copy.classic}`,
+						value: `${copy.signature}${ar ? "، " : " · "}${copy.classic}`,
 					},
 					{
 						label: ar ? "المراجعات" : "Reviews",

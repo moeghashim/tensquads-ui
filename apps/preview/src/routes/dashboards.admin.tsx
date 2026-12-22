@@ -140,7 +140,7 @@ function AdminDashboard() {
 		return {
 			label,
 			value,
-			display: `${numberText(value)} ${adminCopy.companyUnit} · ${numberText(squads)} ${adminCopy.squadUnit}`,
+			display: `${numberText(value)} ${adminCopy.companyUnit}${locale === "ar" ? "، " : " · "}${numberText(squads)} ${adminCopy.squadUnit}`,
 		};
 	});
 	return (

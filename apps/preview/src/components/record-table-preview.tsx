@@ -290,7 +290,7 @@ export function RecordTablePreview({ locale, stream }: { locale: Locale; stream:
 					if (r.stock < 5) {
 						return (
 							<span className="ts-rt-num ts-rt-tag-text" data-tone="warning">
-								{ar ? `${num} · منخفض` : `${num} · Low`}
+								{ar ? `${num}، منخفض` : `${num} · Low`}
 							</span>
 						);
 					}

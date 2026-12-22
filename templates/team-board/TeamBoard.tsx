@@ -624,7 +624,7 @@ export function createTeamBoardSampleData(locale: Locale): {
 						status: "done",
 						detail: {
 							input: "ملخّص سام: مقارنة شرائح الأسعار ومواعيد التوصيل للمستلزمات المنزلية في الرياض.",
-							outputs: [{ kind: "draft", label: "نطاق البحث", meta: "٤ فئات · ٣ شرائح سعر" }],
+							outputs: [{ kind: "draft", label: "نطاق البحث", meta: "٤ فئات، ٣ شرائح سعر" }],
 						},
 					},
 					{
@@ -1392,7 +1392,9 @@ export function TeamBoard({
 											onClick={() => handleReact(message.id, t.ackLabel)}
 										>
 											{t.ackLabel}
-											{ack && ack.count > 0 ? ` · ${formatNumber(ack.count, locale)}` : ""}
+											{ack && ack.count > 0
+												? `${locale === "ar" ? "، " : " · "}${formatNumber(ack.count, locale)}`
+												: ""}
 										</Button>
 										<Button variant="ghost" size="sm" onClick={() => setReplyTarget(message)}>
 											<span className="template-board__ico" aria-hidden="true">
