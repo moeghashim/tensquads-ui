@@ -428,6 +428,18 @@
         "004-design-details",
         "005-accept"
       ]
+    },
+    {
+      "id": "v0.26-agents-and-delight",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-add-a-screen",
+        "003-complete-pages",
+        "004-agent-handoff",
+        "005-gallery-delight",
+        "006-accept"
+      ]
     }
   ]
 }
