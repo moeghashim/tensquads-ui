@@ -24,7 +24,7 @@ Totals over all stores, a list of the stores that need the admin, the cost of th
 
 ## Copy it
 
-Copy this folder. After library styles add
+Copy this folder. Also copy each sibling folder it uses, `templates/app-shell/` and `templates/dashboard/`, beside it. After library styles add
 
 ```css
 @import "./super-admin.css";
@@ -55,7 +55,7 @@ Change `stores`, not the screens. `types.ts` types each `StoreRecord`. Totals an
 
 Return a promise to show the busy state. Reject it to refuse.
 
-## View as owner
+### View as owner
 
 A visit starts as view only and ends after one hour. `renderWorkspace(store, { mode, locale })` draws what the owner sees. The default is a sample.
 
@@ -65,7 +65,7 @@ A restart touches only one server of one store.
 
 When your page already has the `main` landmark, set `embedded`.
 
-## Your own views
+### Your own views
 
 `views` adds items to the sidebar, below "Access log". Each view has an `id`, a `label`, an `icon`, a `count` and its `content`. You hold which view is open in `view`. `onViewChange` gives the new id, or `undefined` when a person goes back to the stores or the access log.
 
