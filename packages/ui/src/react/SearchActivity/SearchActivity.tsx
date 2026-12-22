@@ -325,7 +325,9 @@ function QueryText({ query, run }: { query: string; run: number }) {
 	useIsomorphicLayoutEffect(() => {
 		const element = ref.current;
 		if (!element || run === 0) return;
-		element.style.setProperty("--search-activity-query-width", `${element.scrollWidth}px`);
+		// The caret starts at the inline start of the text and runs to its end as the text is uncovered.
+		const sign = getComputedStyle(element).direction === "rtl" ? 1 : -1;
+		element.parentElement?.style.setProperty("--search-activity-caret-from", `${sign * element.offsetWidth}px`);
 	}, [run]);
 	return (
 		<span
@@ -412,7 +414,15 @@ export function SearchActivity({
 							<Fragment key={memory.queryRun}>
 								<span className="ts-motion-sr-text">{`${labels.query}: `}</span>
 								<QueryText query={query} run={memory.queryRun} />
-								{memory.queryRun > 0 ? <span className="ts-search-activity__caret" aria-hidden="true" /> : null}
+								{memory.queryRun > 0 ? (
+									<span
+										className="ts-search-activity__caret"
+										aria-hidden="true"
+										style={
+											{ "--search-activity-letters": Math.max(1, Array.from(query).length) } as CSSProperties
+										}
+									/>
+								) : null}
 							</Fragment>
 						) : null}
 					</span>
@@ -422,16 +432,6 @@ export function SearchActivity({
 				<div className="ts-search-activity__field" data-slot="search-activity-field" aria-hidden="true">
 					<div className="ts-search-activity__stage">
 						<svg className="ts-search-activity__lines" aria-hidden="true" focusable="false">
-							{memory.queryRun > 0 ? (
-								<circle
-									key={memory.queryRun}
-									className="ts-search-activity__ring"
-									data-play=""
-									cx={hubX}
-									cy={hubY}
-									r="17"
-								/>
-							) : null}
 							{drawn.map((source) => {
 								const from = memory.from.get(source.id);
 								return (
@@ -446,22 +446,13 @@ export function SearchActivity({
 											y2={source.y}
 											pathLength={1}
 										/>
-										{packetOrders(source).map((order) => (
-											<line
-												key={order}
-												className="ts-search-activity__packet"
-												data-order={order}
-												x1={hubX}
-												y1={hubY}
-												x2={source.x}
-												y2={source.y}
-												pathLength={1}
-											/>
-										))}
 									</g>
 								);
 							})}
 						</svg>
+						{memory.queryRun > 0 ? (
+							<span key={memory.queryRun} className="ts-search-activity__ring" data-play="" />
+						) : null}
 						{DOTS.map(([x, y]) => {
 							const distance = Math.hypot(x - FIELD.hubX, y - FIELD.hubY) / FIELD.ringReach;
 							return (
@@ -479,6 +470,16 @@ export function SearchActivity({
 								/>
 							);
 						})}
+						{drawn.flatMap((source) =>
+							packetOrders(source).map((order) => (
+								<span
+									key={`${source.id}-${order}`}
+									className="ts-search-activity__packet"
+									data-order={order}
+									style={{ "--search-activity-x": source.x, "--search-activity-y": source.y } as CSSProperties}
+								/>
+							)),
+						)}
 						{drawn.flatMap((source) =>
 							packetOrders(source).map((order) => (
 								<span key={`${source.id}-${order}`} className="ts-search-activity__beat" data-order={order} />
