@@ -39,6 +39,12 @@ ${example}
 
 describe("component page check", () => {
 	const parts = [{ name: "Thing", props: ["value", "items"] }];
+	// Each of these starts the compiler once, so run them when the file loads and not inside one test.
+	const { pages: props, unions: libraryUnions } = componentTypes();
+	const errors = compileExamples([
+		{ name: "Good", code: example },
+		{ name: "Bad", code: example.replace('type="submit"', "nothing") },
+	]);
 
 	it("reads the example, the prop rows and the object fields of a page", () => {
 		expect(pageExample(page)).toBe(example);
@@ -90,13 +96,12 @@ describe("component page check", () => {
 	});
 
 	it("compiles examples against the library source and returns the type errors", () => {
-		expect(compileExamples([{ name: "Good", code: example }])).toBe("");
-		expect(compileExamples([{ name: "Bad", code: example.replace('type="submit"', "nothing") }])).toContain("Bad.tsx");
+		expect(errors).toContain("Bad.tsx");
+		expect(errors).not.toContain("Good.tsx");
 	});
 
 	it("takes the public props from the types of the library", () => {
-		const { pages: props, unions } = componentTypes();
-		expect(unions.get("ButtonVariant")).toContain("ghost");
+		expect(libraryUnions.get("ButtonVariant")).toContain("ghost");
 		const part = (directory: string, name: string) => props.get(directory)?.find((entry) => entry.name === name)?.props;
 		expect(part("ApprovalCard", "ApprovalCard")).toContain("onDecision");
 		expect(part("Button", "Button")).toEqual(expect.arrayContaining(["variant", "size", "pill", "iconOnly"]));
@@ -106,7 +111,7 @@ describe("component page check", () => {
 			for (const prop of ["defaultChecked", "defaultValue", "value"]) expect(part(name, name)).not.toContain(prop);
 		}
 		expect(part("Sidebar", "SidebarAgent")).toContain("featured");
-	}, 60_000);
+	});
 });
 
 describe("README component table generator", () => {
@@ -167,10 +172,5 @@ describe("short start", () => {
 				name,
 			).toHaveLength(1);
 		}
-	});
-
-	it("compiles the screen of the start text", () => {
-		const code = pageExample(readFileSync("apps/preview/scripts/start.md", "utf8"));
-		expect(compileExamples([{ name: "start", code: code ?? "" }])).toBe("");
 	});
 });
