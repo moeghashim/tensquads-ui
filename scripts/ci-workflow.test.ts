@@ -6,6 +6,7 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 interface WorkflowStep {
+	env?: Record<string, string>;
 	"continue-on-error"?: string;
 	with?: Record<string, string>;
 	id?: string;
@@ -61,7 +62,7 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 		if (blockScalarIndent !== null && currentStep) {
 			const value = blockScalarLines.join("\n").trim();
 			if (blockKey === "run") currentStep.run = value;
-			else currentStep.with![blockKey] = value;
+			else mapping![blockKey] = value;
 		}
 		blockScalarIndent = null;
 		blockKey = "run";
@@ -117,7 +118,13 @@ function parseWorkflowJobs(yamlText: string): Record<string, WorkflowJob> {
 			continue;
 		}
 
-		if (inSteps && indent <= 8) mapping = trimmed === "with:" && currentStep ? (currentStep.with = {}) : undefined;
+		if (inSteps && indent <= 8) {
+			mapping = undefined;
+			if (currentStep && (trimmed === "with:" || trimmed === "env:")) {
+				mapping = {};
+				currentStep[trimmed === "with:" ? "with" : "env"] = mapping;
+			}
+		}
 		if (mapping && indent === (inSteps ? 10 : 6)) {
 			const split = trimmed.indexOf(":");
 			const key = trimmed.slice(0, split);
@@ -236,6 +243,15 @@ function evaluateExpression(expression: string, context: Record<string, unknown>
 		.replace(/needs\.([\w-]+)\./g, 'needs["$1"].')
 		.replace(/steps\.([\w-]+)\./g, 'steps["$1"].');
 	return runInNewContext(normalized, { fromJSON: JSON.parse, ...context });
+}
+
+function setupEnv(job: WorkflowJob, mode: string, shard: number) {
+	const env = job.steps.find((step) => step.run === "pnpm run ci:e2e-setup")!.env!;
+	const steps = { plan: { outputs: { mode } } };
+	return {
+		PLAN_MODE: env.PLAN_MODE.replace(/\$\{\{(.*?)\}\}/g, (_, expr) => String(evaluateExpression(expr, { steps }))),
+		SHARD_INDEX: renderShard(env.SHARD_INDEX, shard),
+	};
 }
 
 function renderShard(template: string, shard: number): string {
@@ -395,6 +411,7 @@ describe("CI workflow coverage", () => {
 		const setup = jobs.e2e!.steps.find((step) => step.run === "pnpm run ci:e2e-setup")!;
 		const runner = jobs.e2e!.steps.find((step) => step.name?.startsWith("Run Playwright shard "))!;
 		expect(jobs.e2e!.steps.indexOf(setup)).toBeLessThan(jobs.e2e!.steps.indexOf(runner));
+		expect(setupEnv(jobs.e2e!, "full", 14)).toEqual({ PLAN_MODE: "full", SHARD_INDEX: "14" });
 	});
 
 	it("builds the preview before the static checks overlap the page rendering", () => {
@@ -412,9 +429,12 @@ describe("CI workflow coverage", () => {
 	});
 
 	it.each(["selected", "none"])("plans no full shard for a %s plan", (mode) => {
+		const { e2e } = parseWorkflowJobs(readFileSync(resolve(".github/workflows/ci.yml"), "utf8"));
+		const env = setupEnv(e2e!, mode, 2);
+		expect(env).toEqual({ PLAN_MODE: mode, SHARD_INDEX: "2" });
 		const output = execFileSync("sh", [resolve("scripts/ci-full-plan.sh")], {
 			encoding: "utf8",
-			env: { ...process.env, PLAN_MODE: mode },
+			env: { ...process.env, ...env },
 		});
 		expect(output).toBe("");
 	});
@@ -489,7 +509,6 @@ describe("CI workflow coverage", () => {
 		const yaml = readFileSync(resolve(".github/workflows/ci.yml"), "utf8");
 		const { e2e, verify } = parseWorkflowJobs(yaml);
 		const resolveShard = e2e?.steps.find((step) => step.id === "shard-files");
-		const setup = e2e!.steps.find((step) => step.run === "pnpm run ci:e2e-setup")!;
 		const download = verify?.steps.find((step) => step.uses?.startsWith("actions/download-artifact@"));
 		const union = verify?.steps.find((step) => step.name === "Verify full Playwright inventory");
 		const uploads = e2e!.steps.filter((step) => step.uses?.startsWith("actions/upload-artifact@"));
@@ -568,8 +587,7 @@ describe("CI workflow coverage", () => {
 				cwd: producer,
 				env: {
 					...process.env,
-					PLAN_MODE: "full",
-					SHARD_INDEX: "1",
+					...setupEnv(e2e!, "full", 1),
 					GITHUB_STEP_SUMMARY: join(fixture, "summary"),
 				},
 			});
