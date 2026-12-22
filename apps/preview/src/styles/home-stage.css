@@ -577,6 +577,7 @@
 
 	/* A phone: fewer parts, never a cut one. */
 	@media (max-width: 48rem) {
+		/* The 44 px targets cover controls. Chart columns are marks: all days stay in view without a scroll. */
 		.hx {
 			--hx-screen: 42rem;
 			gap: var(--ts-space-3);
@@ -748,10 +749,6 @@
 		}
 		.hx-chart .ts-bar-chart__viewport {
 			padding-block: 0;
-		}
-		/* Keep one touch target per day, plus the gaps and both outer paddings. */
-		.hx-chart .ts-bar-chart__canvas {
-			inline-size: max(100%, calc(var(--ts-bar-chart-count) * (var(--ts-control-2xl) + var(--ts-space-1)) + var(--ts-space-1)));
 		}
 		.hx-web {
 			gap: var(--ts-space-3);

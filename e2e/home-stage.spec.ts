@@ -62,17 +62,16 @@ test("focus stays on the menu item, and the controls of the screen work", async 
 	await expect(workspace(page).getByRole("status")).toContainText("Your menu is live.");
 });
 
-test("each day on the phone chart receives a press at the far edge of its 44px target", async ({ page }) => {
+test("the phone chart shows all days without a scroll; the 44 px rule covers controls, not chart columns", async ({
+	page,
+}) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await openPreview(page, enLight);
-	const days = workspace(page).locator(".ts-bar-chart__column");
-	await expect(days).toHaveCount(7);
-	for (const day of await days.all()) {
-		await day.scrollIntoViewIfNeeded();
-		await day.click({ position: { x: 43, y: 43 } });
-		await expect(day).toBeFocused();
-	}
+	const viewport = workspace(page).locator(".ts-bar-chart__viewport");
+	await viewport.scrollIntoViewIfNeeded();
+	expect(await viewport.evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
+	await expect(workspace(page).locator(".ts-bar-chart__column").last()).toBeInViewport({ ratio: 1 });
 });
 
 test("Approve shows its result and Petra answers", async ({ page }) => {
