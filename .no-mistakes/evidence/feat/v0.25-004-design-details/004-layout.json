@@ -1,0 +1,822 @@
+[
+  {
+    "lang": "en",
+    "width": 1440,
+    "headers": [
+      "Competitor",
+      "Distance",
+      "Rating",
+      "Classic",
+      "Hours",
+      "11\n:00",
+      "12\n:00",
+      "13\n:00",
+      "14\n:00",
+      "15\n:00",
+      "16\n:00",
+      "17\n:00",
+      "18\n:00",
+      "19\n:00",
+      "20\n:00",
+      "21\n:00",
+      "22\n:00",
+      "23\n:00",
+      "00\n:00",
+      "01\n:00",
+      "02\n:00",
+      "Griddle & Co.",
+      "Olaya Smash House",
+      "Stack & Bun",
+      "Copper Grill",
+      "Lane 9 Burgers",
+      "Cedar Patty",
+      "Your spot"
+    ],
+    "times": [
+      "12:00 – 01:00",
+      "13:00 – 00:30",
+      "11:30 – 00:00",
+      "16:00 – 01:00",
+      "12:00 – 23:30",
+      "13:00 – 00:30",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "open"
+    ],
+    "scroll": 0,
+    "page": 0,
+    "overflow": [
+      [
+        "ts-motion-rolling-text",
+        "6",
+        18
+      ],
+      [
+        "ts-motion-rolling-text",
+        "1,240",
+        85
+      ],
+      [
+        "ts-motion-rolling-text",
+        "SAR 38",
+        106
+      ],
+      [
+        "ts-motion-rolling-text",
+        "After 01:00",
+        141
+      ],
+      [
+        "",
+        "District burger competito",
+        163
+      ],
+      [
+        "ts-visually-hidden",
+        "Your spot: Rating 4.7, Cl",
+        339
+      ],
+      [
+        "",
+        "Competitor opening hours ",
+        258
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ]
+    ]
+  },
+  {
+    "lang": "en",
+    "width": 1100,
+    "headers": [
+      "Competitor",
+      "Distance",
+      "Rating",
+      "Classic",
+      "Hours",
+      "11\n:00",
+      "12\n:00",
+      "13\n:00",
+      "14\n:00",
+      "15\n:00",
+      "16\n:00",
+      "17\n:00",
+      "18\n:00",
+      "19\n:00",
+      "20\n:00",
+      "21\n:00",
+      "22\n:00",
+      "23\n:00",
+      "00\n:00",
+      "01\n:00",
+      "02\n:00",
+      "Griddle & Co.",
+      "Olaya Smash House",
+      "Stack & Bun",
+      "Copper Grill",
+      "Lane 9 Burgers",
+      "Cedar Patty",
+      "Your spot"
+    ],
+    "times": [
+      "12:00 – 01:00",
+      "13:00 – 00:30",
+      "11:30 – 00:00",
+      "16:00 – 01:00",
+      "12:00 – 23:30",
+      "13:00 – 00:30",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "open"
+    ],
+    "scroll": 0,
+    "page": 0,
+    "overflow": [
+      [
+        "ts-motion-rolling-text",
+        "6",
+        13
+      ],
+      [
+        "ts-motion-rolling-text",
+        "1,240",
+        63
+      ],
+      [
+        "ts-motion-rolling-text",
+        "SAR 38",
+        79
+      ],
+      [
+        "ts-motion-rolling-text",
+        "After 01:00",
+        94
+      ],
+      [
+        "",
+        "District burger competito",
+        163
+      ],
+      [
+        "ts-visually-hidden",
+        "Your spot: Rating 4.7, Cl",
+        339
+      ],
+      [
+        "",
+        "Competitor opening hours ",
+        258
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ]
+    ]
+  },
+  {
+    "lang": "en",
+    "width": 1024,
+    "headers": [
+      "Competitor",
+      "Distance",
+      "Rating",
+      "Classic",
+      "Hours",
+      "11\n:00",
+      "12\n:00",
+      "13\n:00",
+      "14\n:00",
+      "15\n:00",
+      "16\n:00",
+      "17\n:00",
+      "18\n:00",
+      "19\n:00",
+      "20\n:00",
+      "21\n:00",
+      "22\n:00",
+      "23\n:00",
+      "00\n:00",
+      "01\n:00",
+      "02\n:00",
+      "Griddle & Co.",
+      "Olaya Smash House",
+      "Stack & Bun",
+      "Copper Grill",
+      "Lane 9 Burgers",
+      "Cedar Patty",
+      "Your spot"
+    ],
+    "times": [
+      "12:00 – 01:00",
+      "13:00 – 00:30",
+      "11:30 – 00:00",
+      "16:00 – 01:00",
+      "12:00 – 23:30",
+      "13:00 – 00:30",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "open"
+    ],
+    "scroll": 0,
+    "page": 0,
+    "overflow": [
+      [
+        "ts-motion-rolling-text",
+        "6",
+        11
+      ],
+      [
+        "ts-motion-rolling-text",
+        "1,240",
+        54
+      ],
+      [
+        "ts-motion-rolling-text",
+        "SAR 38",
+        68
+      ],
+      [
+        "ts-motion-rolling-text",
+        "After 01:00",
+        82
+      ],
+      [
+        "",
+        "District burger competito",
+        163
+      ],
+      [
+        "ts-visually-hidden",
+        "Your spot: Rating 4.7, Cl",
+        339
+      ],
+      [
+        "",
+        "Competitor opening hours ",
+        258
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ]
+    ]
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "headers": [
+      "Competitor",
+      "Classic",
+      "Hours",
+      "11\n:00",
+      "12\n:00",
+      "13\n:00",
+      "14\n:00",
+      "15\n:00",
+      "16\n:00",
+      "17\n:00",
+      "18\n:00",
+      "19\n:00",
+      "20\n:00",
+      "21\n:00",
+      "22\n:00",
+      "23\n:00",
+      "00\n:00",
+      "01\n:00",
+      "02\n:00",
+      "Griddle & Co.",
+      "Olaya Smash House",
+      "Stack & Bun",
+      "Copper Grill",
+      "Lane 9 Burgers",
+      "Cedar Patty",
+      "Your spot"
+    ],
+    "times": [
+      "12:00 – 01:00",
+      "13:00 – 00:30",
+      "11:30 – 00:00",
+      "16:00 – 01:00",
+      "12:00 – 23:30",
+      "13:00 – 00:30",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "closed, gap",
+      "open"
+    ],
+    "scroll": 0,
+    "page": 0,
+    "overflow": [
+      [
+        "ts-motion-rolling-text",
+        "6",
+        13
+      ],
+      [
+        "ts-motion-rolling-text",
+        "1,240",
+        63
+      ],
+      [
+        "ts-motion-rolling-text",
+        "SAR 38",
+        79
+      ],
+      [
+        "ts-motion-rolling-text",
+        "After 01:00",
+        93
+      ],
+      [
+        "",
+        "District burger competito",
+        163
+      ],
+      [
+        "ts-visually-hidden",
+        "Your spot: Rating 4.7, Cl",
+        339
+      ],
+      [
+        "ts-hours-grid__scroll",
+        "Competitor opening hours ",
+        284
+      ],
+      [
+        "",
+        "Competitor opening hours ",
+        258
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ],
+      [
+        "ts-visually-hidden",
+        ":00",
+        17
+      ]
+    ]
+  },
+  {
+    "lang": "ar",
+    "width": 1440,
+    "headers": [
+      "المنافس",
+      "المسافة",
+      "التقييم",
+      "الكلاسيك",
+      "الساعات",
+      "١١\n:٠٠",
+      "١٢\n:٠٠",
+      "١٣\n:٠٠",
+      "١٤\n:٠٠",
+      "١٥\n:٠٠",
+      "١٦\n:٠٠",
+      "١٧\n:٠٠",
+      "١٨\n:٠٠",
+      "١٩\n:٠٠",
+      "٢٠\n:٠٠",
+      "٢١\n:٠٠",
+      "٢٢\n:٠٠",
+      "٢٣\n:٠٠",
+      "٠٠\n:٠٠",
+      "٠١\n:٠٠",
+      "٠٢\n:٠٠",
+      "غريدل آند كو",
+      "بيت سماش العليا",
+      "ستاك آند بن",
+      "كوبر غريل",
+      "لين ٩ برجر",
+      "سيدار باتي",
+      "موقعك المقترح"
+    ],
+    "times": [
+      "١٢:٠٠ – ٠١:٠٠",
+      "١٣:٠٠ – ٠٠:٣٠",
+      "١١:٣٠ – ٠٠:٠٠",
+      "١٦:٠٠ – ٠١:٠٠",
+      "١٢:٠٠ – ٢٣:٣٠",
+      "١٣:٠٠ – ٠٠:٣٠",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مفتوح"
+    ],
+    "scroll": 0,
+    "page": 0,
+    "overflow": [
+      [
+        "ts-motion-rolling-text",
+        "٦",
+        15
+      ],
+      [
+        "ts-motion-rolling-text",
+        "١٬٢٤٠",
+        59
+      ],
+      [
+        "ts-motion-rolling-text",
+        "‏٣٨ ر.س.‏",
+        109
+      ],
+      [
+        "ts-motion-rolling-text",
+        "بعد ٠١:٠٠",
+        97
+      ],
+      [
+        "",
+        "منافسو البرجر في الحي",
+        111
+      ],
+      [
+        "ts-visually-hidden",
+        "موقعك المقترح: التقييم ٤٫",
+        340
+      ],
+      [
+        "",
+        "ساعات عمل المنافسين في حي",
+        184
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ]
+    ]
+  },
+  {
+    "lang": "ar",
+    "width": 1100,
+    "headers": [
+      "المنافس",
+      "المسافة",
+      "التقييم",
+      "الكلاسيك",
+      "الساعات",
+      "١١\n:٠٠",
+      "١٢\n:٠٠",
+      "١٣\n:٠٠",
+      "١٤\n:٠٠",
+      "١٥\n:٠٠",
+      "١٦\n:٠٠",
+      "١٧\n:٠٠",
+      "١٨\n:٠٠",
+      "١٩\n:٠٠",
+      "٢٠\n:٠٠",
+      "٢١\n:٠٠",
+      "٢٢\n:٠٠",
+      "٢٣\n:٠٠",
+      "٠٠\n:٠٠",
+      "٠١\n:٠٠",
+      "٠٢\n:٠٠",
+      "غريدل آند كو",
+      "بيت سماش العليا",
+      "ستاك آند بن",
+      "كوبر غريل",
+      "لين ٩ برجر",
+      "سيدار باتي",
+      "موقعك المقترح"
+    ],
+    "times": [
+      "١٢:٠٠ – ٠١:٠٠",
+      "١٣:٠٠ – ٠٠:٣٠",
+      "١١:٣٠ – ٠٠:٠٠",
+      "١٦:٠٠ – ٠١:٠٠",
+      "١٢:٠٠ – ٢٣:٣٠",
+      "١٣:٠٠ – ٠٠:٣٠",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مفتوح"
+    ],
+    "scroll": 0,
+    "page": 0,
+    "overflow": [
+      [
+        "ts-motion-rolling-text",
+        "٦",
+        11
+      ],
+      [
+        "ts-motion-rolling-text",
+        "١٬٢٤٠",
+        44
+      ],
+      [
+        "ts-motion-rolling-text",
+        "‏٣٨ ر.س.‏",
+        81
+      ],
+      [
+        "ts-motion-rolling-text",
+        "بعد ٠١:٠٠",
+        67
+      ],
+      [
+        "",
+        "منافسو البرجر في الحي",
+        111
+      ],
+      [
+        "ts-visually-hidden",
+        "موقعك المقترح: التقييم ٤٫",
+        340
+      ],
+      [
+        "",
+        "ساعات عمل المنافسين في حي",
+        184
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ]
+    ]
+  },
+  {
+    "lang": "ar",
+    "width": 1024,
+    "headers": [
+      "المنافس",
+      "المسافة",
+      "التقييم",
+      "الكلاسيك",
+      "الساعات",
+      "١١\n:٠٠",
+      "١٢\n:٠٠",
+      "١٣\n:٠٠",
+      "١٤\n:٠٠",
+      "١٥\n:٠٠",
+      "١٦\n:٠٠",
+      "١٧\n:٠٠",
+      "١٨\n:٠٠",
+      "١٩\n:٠٠",
+      "٢٠\n:٠٠",
+      "٢١\n:٠٠",
+      "٢٢\n:٠٠",
+      "٢٣\n:٠٠",
+      "٠٠\n:٠٠",
+      "٠١\n:٠٠",
+      "٠٢\n:٠٠",
+      "غريدل آند كو",
+      "بيت سماش العليا",
+      "ستاك آند بن",
+      "كوبر غريل",
+      "لين ٩ برجر",
+      "سيدار باتي",
+      "موقعك المقترح"
+    ],
+    "times": [
+      "١٢:٠٠ – ٠١:٠٠",
+      "١٣:٠٠ – ٠٠:٣٠",
+      "١١:٣٠ – ٠٠:٠٠",
+      "١٦:٠٠ – ٠١:٠٠",
+      "١٢:٠٠ – ٢٣:٣٠",
+      "١٣:٠٠ – ٠٠:٣٠",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مفتوح"
+    ],
+    "scroll": 0,
+    "page": 0,
+    "overflow": [
+      [
+        "ts-motion-rolling-text",
+        "٦",
+        9
+      ],
+      [
+        "ts-motion-rolling-text",
+        "١٬٢٤٠",
+        38
+      ],
+      [
+        "ts-motion-rolling-text",
+        "‏٣٨ ر.س.‏",
+        70
+      ],
+      [
+        "ts-motion-rolling-text",
+        "بعد ٠١:٠٠",
+        57
+      ],
+      [
+        "",
+        "منافسو البرجر في الحي",
+        111
+      ],
+      [
+        "ts-visually-hidden",
+        "موقعك المقترح: التقييم ٤٫",
+        340
+      ],
+      [
+        "",
+        "ساعات عمل المنافسين في حي",
+        184
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ]
+    ]
+  },
+  {
+    "lang": "ar",
+    "width": 390,
+    "headers": [
+      "المنافس",
+      "الكلاسيك",
+      "الساعات",
+      "١١\n:٠٠",
+      "١٢\n:٠٠",
+      "١٣\n:٠٠",
+      "١٤\n:٠٠",
+      "١٥\n:٠٠",
+      "١٦\n:٠٠",
+      "١٧\n:٠٠",
+      "١٨\n:٠٠",
+      "١٩\n:٠٠",
+      "٢٠\n:٠٠",
+      "٢١\n:٠٠",
+      "٢٢\n:٠٠",
+      "٢٣\n:٠٠",
+      "٠٠\n:٠٠",
+      "٠١\n:٠٠",
+      "٠٢\n:٠٠",
+      "غريدل آند كو",
+      "بيت سماش العليا",
+      "ستاك آند بن",
+      "كوبر غريل",
+      "لين ٩ برجر",
+      "سيدار باتي",
+      "موقعك المقترح"
+    ],
+    "times": [
+      "١٢:٠٠ – ٠١:٠٠",
+      "١٣:٠٠ – ٠٠:٣٠",
+      "١١:٣٠ – ٠٠:٠٠",
+      "١٦:٠٠ – ٠١:٠٠",
+      "١٢:٠٠ – ٢٣:٣٠",
+      "١٣:٠٠ – ٠٠:٣٠",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مغلق، فجوة",
+      "مفتوح"
+    ],
+    "scroll": 0,
+    "page": 0,
+    "overflow": [
+      [
+        "ts-motion-rolling-text",
+        "٦",
+        11
+      ],
+      [
+        "ts-motion-rolling-text",
+        "١٬٢٤٠",
+        44
+      ],
+      [
+        "ts-motion-rolling-text",
+        "‏٣٨ ر.س.‏",
+        81
+      ],
+      [
+        "ts-motion-rolling-text",
+        "بعد ٠١:٠٠",
+        67
+      ],
+      [
+        "",
+        "منافسو البرجر في الحي",
+        111
+      ],
+      [
+        "ts-visually-hidden",
+        "موقعك المقترح: التقييم ٤٫",
+        340
+      ],
+      [
+        "ts-hours-grid__scroll",
+        "ساعات عمل المنافسين في حي",
+        284
+      ],
+      [
+        "",
+        "ساعات عمل المنافسين في حي",
+        184
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ],
+      [
+        "ts-visually-hidden",
+        ":٠٠",
+        9
+      ]
+    ]
+  }
+]
