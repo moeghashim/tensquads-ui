@@ -2,41 +2,67 @@
 
 A responsive scatter plot with HTML axis titles and tick labels, keyboard-selectable points in the chart data accent (`--ts-chart-accent`), and an optional highlighted owner position.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `points` | `readonly ScatterPlotPoint[]` | Data points plotted on the x and y axes. Each point has `id`, `label`, `x`, `y`, and optional `detail`. Points are ordered by `x` for keyboard navigation. |
-| `xLabel` | `string` | Title for the horizontal axis, rendered as HTML text at `--ts-text-xs-font-size` (12 px). |
-| `yLabel` | `string` | Title for the vertical axis, rendered as HTML text at `--ts-text-xs-font-size` (12 px). |
-| `xDomain` | `readonly [number, number]` | Optional `[min, max]` range for the horizontal axis. Defaults to the data range (including `highlight.x`) with padding. |
-| `yDomain` | `readonly [number, number]` | Optional `[min, max]` range for the vertical axis. Defaults to the data range (including `highlight.y`) with padding. |
-| `formatX` | `(value: number) => string` | Formats horizontal tick labels, accessible point names, and selected point readouts. Defaults to `Intl.NumberFormat` in the active `locale`. React-only callback. |
-| `formatY` | `(value: number) => string` | Formats vertical tick labels, accessible point names, and selected point readouts. Defaults to `Intl.NumberFormat` in the active `locale`. React-only callback. |
-| `highlight` | `ScatterPlotHighlight \| null` | Optional highlighted owner position with `x`, `y`, and `label`. Drawn as a `--ts-primary-solid` dot with a dashed ring and HTML label. |
-| `selectedId` | `string \| null` | Controlled selected point id. Pass `null` for no selection. |
-| `defaultSelectedId` | `string \| null` | Initial selected point id when uncontrolled. Defaults to `null`. |
-| `onSelectedChange` | `(id: string \| null) => void` | Called when a point is selected by pointer or keyboard. |
-| `label` | `string` | Accessible name for the scatter plot `region`. Defaults to `"{yLabel} by {xLabel}"` in English or `"{yLabel} مقابل {xLabel}"` in Arabic. |
-| `locale` | `"en" \| "ar"` | Locale for default `Intl.NumberFormat` tick and value formatting, accessible point names, and default region label. Uses `en-US` or `ar-EG-u-nu-arab`, with at most two fractional digits. Defaults to `"en"`; pass `"ar"` explicitly on Arabic React pages. |
-
 ```tsx
 import { ScatterPlot } from "@tensquads/ui/react";
 
-<ScatterPlot
-	xLabel="Price (SAR)"
-	yLabel="Rating"
-	xDomain={[28, 52]}
-	yDomain={[3.6, 5.0]}
-	formatX={(value) => `SAR ${value}`}
-	formatY={(value) => value.toFixed(1)}
-	highlight={{ x: 34, y: 4.65, label: "Your spot" }}
-	points={[
-		{ id: "stack-bun", label: "Stack & Bun", x: 32, y: 4.2, detail: "Budget single burger" },
-		{ id: "olaya-smash", label: "Olaya Smash House", x: 38, y: 4.4, detail: "Mid-tier double smash" },
-		{ id: "griddle", label: "Griddle & Co.", x: 41, y: 4.6, detail: "412 reviews · closes 01:00" },
-		{ id: "copper-grill", label: "Copper Grill", x: 48, y: 4.7, detail: "Premium wagyu brioche" },
-	]}
-/>;
+export function PriceAgainstRating() {
+	return (
+		<ScatterPlot
+			xLabel="Price (SAR)"
+			yLabel="Rating"
+			xDomain={[28, 52]}
+			yDomain={[3.6, 5.0]}
+			formatX={(value) => `SAR ${value}`}
+			formatY={(value) => value.toFixed(1)}
+			highlight={{ x: 34, y: 4.65, label: "Your spot" }}
+			points={[
+				{ id: "stack-bun", label: "Stack & Bun", x: 32, y: 4.2, detail: "Budget single burger" },
+				{ id: "olaya-smash", label: "Olaya Smash House", x: 38, y: 4.4, detail: "Mid-tier double smash" },
+				{ id: "griddle", label: "Griddle & Co.", x: 41, y: 4.6, detail: "412 reviews · closes 01:00" },
+				{ id: "copper-grill", label: "Copper Grill", x: 48, y: 4.7, detail: "Premium wagyu brioche" },
+			]}
+		/>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `points` | `readonly ScatterPlotPoint[]` | Yes | — | Points, ordered by `x` for keyboard navigation. |
+| `xLabel` | `string` | Yes | — | Horizontal axis title, HTML text at 12 px. |
+| `yLabel` | `string` | Yes | — | Vertical axis title, HTML text at 12 px. |
+| `xDomain` | `readonly [number, number]` | No | — | `[min, max]` of the horizontal axis. Default is the data range, with `highlight.x` and padding. |
+| `yDomain` | `readonly [number, number]` | No | — | `[min, max]` of the vertical axis. Default is the data range, with `highlight.y` and padding. |
+| `formatX` | `(value: number) => string` | No | — | Formats x ticks, point names and readouts. Default is `Intl.NumberFormat`. React only. |
+| `formatY` | `(value: number) => string` | No | — | Formats y ticks, point names and readouts. Default is `Intl.NumberFormat`. React only. |
+| `highlight` | `ScatterPlotHighlight \| null` | No | — | Owner position: a `--ts-primary-solid` dot with a dashed ring and label. |
+| `selectedId` | `string \| null` | No | — | Controlled selected point; `null` for none. |
+| `defaultSelectedId` | `string \| null` | No | `null` | Initial selected point when uncontrolled. |
+| `onSelectedChange` | `(id: string \| null) => void` | No | — | Called on selection by pointer or keyboard. |
+| `label` | `string` | No | — | Name of the plot region. Default "{yLabel} by {xLabel}" or "{yLabel} مقابل {xLabel}". |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Default number formatting (`en-US` or `ar-EG-u-nu-arab`, two fraction digits at most) and names. Pass `"ar"` on Arabic React pages. |
+
+Native `div` props are also forwarded.
+
+### ScatterPlotPoint
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique id. |
+| `label` | `string` | Yes | Point name. |
+| `x` | `number` | Yes | Horizontal value. |
+| `y` | `number` | Yes | Vertical value. |
+| `detail` | `string` | No | Extra readout text. |
+
+### ScatterPlotHighlight
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `x` | `number` | Yes | Horizontal value. |
+| `y` | `number` | Yes | Vertical value. |
+| `label` | `string` | Yes | Marker label. |
 
 ## Axis ranges
 

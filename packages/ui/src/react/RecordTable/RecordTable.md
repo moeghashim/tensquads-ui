@@ -2,37 +2,221 @@
 
 `RecordTable` is an editable record grid in the Calm look (PLAN.md D54) with comfortable and compact densities, row hairlines without column lines, a soft rounded header band, typed display cells, inline editing, searchable pickers, cell save marks, a selection bar, column menus, typed filters with a filter bar, column hiding and reordering, pinned header and first column, quiet opt-in totals, sorting, row selection, keyboard navigation, row virtualization, and a row context menu.
 
+```tsx
+import { Button, type CellSaveStatus, MenuItem, type RecordColumn, RecordTable } from "@tensquads/ui/react";
+import { useState } from "react";
+
+type Product = { id: string; name: string; price: number; stock: number; status: string };
+
+const columns: RecordColumn<Product>[] = [
+	{ id: "name", header: "Product", type: "text", accessor: (r) => r.name, aggregate: "count" },
+	{ id: "price", header: "Price", type: "currency", currency: "SAR", editable: true, accessor: (r) => r.price, aggregate: "avg" },
+	{ id: "stock", header: "Stock", type: "number", editable: true, inputType: "numeric", accessor: (r) => r.stock, aggregate: "sum" },
+	{
+		id: "status",
+		header: "Status",
+		type: "tag",
+		editable: true,
+		accessor: (r) => r.status,
+		options: [
+			{ value: "Live", tone: "success" },
+			{ value: "Draft", tone: "default" },
+		],
+	},
+];
+
+export function ProductsGrid() {
+	const [rows, setRows] = useState<Product[]>([
+		{ id: "p1", name: "Ceramic kettle", price: 240, stock: 18, status: "Live" },
+		{ id: "p2", name: "Linen runner", price: 90, stock: 0, status: "Draft" },
+	]);
+	const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
+
+	return (
+		<RecordTable
+			aria-label="Products"
+			data={rows}
+			getRowId={(r) => r.id}
+			columns={columns}
+			cellStatus={cellStatus}
+			onCellCommit={(rowId, columnId, value) => {
+				const nextValue = columnId === "price" || columnId === "stock" ? Number(value) : value;
+				setRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, [columnId]: nextValue } : r)));
+				setCellStatus((prev) => ({ ...prev, [`${rowId}:${columnId}`]: "saved" }));
+			}}
+			selectionBar={({ rowIds }) => (
+				<Button variant="danger" size="sm" data-agent-confirm={`Delete ${rowIds.length} products`}>
+					Delete
+				</Button>
+			)}
+			rowMenu={({ rowIds }) => (
+				<MenuItem value="delete" data-agent-confirm={`Delete ${rowIds.length} products`}>
+					Delete
+				</MenuItem>
+			)}
+		/>
+	);
+}
+```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `data` | `T[]` | Yes | — | Records to display. |
+| `getRowId` | `(row: T) => string` | Yes | — | Stable string id of a record. |
+| `columns` | `RecordColumn<T>[]` | Yes | — | Column definitions. |
+| `aria-label` | `string` | No | — | Name of the grid. Default is "Records" or "السجلات". |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Numbers, currencies, dates and totals (`en-US` or `ar-EG-u-nu-arab`). |
+| `density` | `"comfortable" \| "compact"` | No | — | Controlled row density. |
+| `defaultDensity` | `"comfortable" \| "compact"` | No | `"comfortable"` | Initial density. `"comfortable"` has 56 px rows, `"compact"` 36 px. |
+| `onDensityChange` | `(density: "comfortable" \| "compact") => void` | No | — | Called on density change. |
+| `className` | `string` | No | — | Class name on the root. |
+| `children` | `ReactNode` | No | — | Takes `RecordTable.Footer` for an action row below the totals. |
+| `sort` | `SortState` | No | — | Controlled column sort. |
+| `defaultSort` | `SortState` | No | — | Initial sort. |
+| `onSortChange` | `(sort: SortState) => void` | No | — | Called on sort change. |
+| `filters` | `ColumnFilter[]` | No | — | Controlled column filters. |
+| `defaultFilters` | `ColumnFilter[]` | No | — | Initial filters. |
+| `onFiltersChange` | `(filters: ColumnFilter[]) => void` | No | — | Called on filter change. |
+| `onColumnFilter` | `(columnId: string) => boolean` | No | — | Return `true` when the host filters that column; the chip stays and rows are not filtered locally. |
+| `columnOrder` | `string[]` | No | — | Controlled column order. The first column stays first. |
+| `defaultColumnOrder` | `string[]` | No | — | Initial column order. |
+| `onColumnOrderChange` | `(order: string[]) => void` | No | — | Called on reorder. |
+| `hiddenColumns` | `string[]` | No | — | Controlled hidden columns. The first column cannot be hidden. |
+| `defaultHiddenColumns` | `string[]` | No | — | Initial hidden columns. |
+| `onHiddenColumnsChange` | `(ids: string[]) => void` | No | — | Called on visibility change. |
+| `selection` | `string[]` | No | — | Controlled selected row ids. |
+| `defaultSelection` | `string[]` | No | — | Initial selected rows. |
+| `onSelectionChange` | `(ids: string[]) => void` | No | — | Called on selection change. |
+| `activeCell` | `CellRef \| null` | No | — | Controlled active cell. |
+| `defaultActiveCell` | `CellRef \| null` | No | — | Initial active cell. |
+| `onActiveCellChange` | `(cell: CellRef \| null) => void` | No | — | Called on active cell change. |
+| `aggregates` | `Record<string, "none" \| "count" \| "empty" \| "filled" \| "percentFilled" \| "sum" \| "avg" \| "min" \| "max">` | No | — | Controlled totals calculation per column. |
+| `defaultAggregates` | `Record<string, "none" \| "count" \| "empty" \| "filled" \| "percentFilled" \| "sum" \| "avg" \| "min" \| "max">` | No | — | Initial totals. |
+| `onAggregatesChange` | `(aggregates: Record<string, "none" \| "count" \| "empty" \| "filled" \| "percentFilled" \| "sum" \| "avg" \| "min" \| "max">) => void` | No | — | Called on totals change. |
+| `onCellCommit` | `(rowId: string, columnId: string, value: string \| boolean) => void` | No | — | Called when an edit or boolean toggle commits. |
+| `onCellRetry` | `(rowId: string, columnId: string) => void` | No | — | Called for Retry on a failed agent cell. |
+| `cellStatus` | `Record<string, "saving" \| "saved">` | No | — | Save mark keyed `"${rowId}:${columnId}"`: `"saving"` shows after 150 ms, `"saved"` draws a check. |
+| `selectionBar` | `(target: SelectionBarTarget) => ReactNode` | No | — | Actions in the selection bar. |
+| `onRowOpen` | `(rowId: string) => void` | No | — | Called from the first column title chip or Enter on a read-only first cell, except failed agent cells. |
+| `rowMenu` | `(target: RowMenuTarget) => ReactNode` | No | — | `MenuItem` elements for right-click, long press or `Shift+F10`. |
+| `empty` | `ReactNode` | No | — | Shown when no rows remain, such as [EmptyState](../EmptyState/EmptyState.md). |
+| `selectable` | `boolean` | No | `true` | Shows checkboxes and enables Space, Shift+click, Shift+arrows and drag selection. |
+| `maxHeight` | `number \| string` | No | — | Height of the scroll container, for scrolling and virtualization. |
+
+`RecordTableDensity` is `"comfortable" | "compact"`. `CellSaveStatus` is `"saving" | "saved"`. `Aggregate` is `"none" | "count" | "empty" | "filled" | "percentFilled" | "sum" | "avg" | "min" | "max"`.
+
+### RecordColumn
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique column id. |
+| `header` | `string` | Yes | Header text. |
+| `type` | `"text" \| "number" \| "currency" \| "url" \| "person" \| "tag" \| "date" \| "boolean" \| "agent"` | Yes | `"text" \| "number" \| "currency" \| "url" \| "person" \| "tag" \| "date" \| "boolean" \| "agent"`. |
+| `accessor` | `(row: T) => string \| number \| boolean \| null \| undefined` | Yes | Cell value (`string \| number \| boolean \| null \| undefined`). |
+| `width` | `number` | No | Width in pixels. |
+| `editable` | `boolean` | No | Allows inline editing. |
+| `inputType` | `"text" \| "email" \| "tel" \| "url" \| "numeric" \| "decimal"` | No | `"text" \| "email" \| "tel" \| "url" \| "numeric" \| "decimal"`. |
+| `aggregate` | `"none" \| "count" \| "empty" \| "filled" \| "percentFilled" \| "sum" \| "avg" \| "min" \| "max"` | No | Totals calculation. |
+| `currency` | `string` | No | Currency code; currency columns default to `"SAR"`. |
+| `currencyInHeader` | `boolean` | No | Puts the currency unit in the header. |
+| `status` | `boolean` | No | A `tag` column renders a Badge. |
+| `thumbnail` | `boolean \| ((row: T) => string \| null \| undefined)` | No | Thumbnail or image URL. |
+| `options` | `ColumnOption[]` | No | Picker options of `tag` and `person`. |
+| `cell` | `(row: T) => ReactNode` | No | Custom cell content. |
+| `detail` | `(row: T) => string` | No | Second line on the first column. |
+| `detailMono` | `boolean` | No | Monospace detail line. |
+| `format` | `(value: number) => string` | No | Custom number format. |
+| `align` | `"start" \| "end" \| "center"` | No | `"start" \| "end" \| "center"`. |
+| `squadmate` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice"` | No | Squadmate of an agent column. See [Squadmate](../Squadmate/Squadmate.md). |
+| `agentState` | `(row: T) => "queued" \| "running" \| "done" \| "failed"` | No | `"queued" \| "running" \| "done" \| "failed"`. |
+| `running` | `boolean` | No | Shows Pause instead of Run. |
+| `onRun` | `() => void` | No | Run handler. |
+| `onPause` | `() => void` | No | Pause handler. |
+| `onCellRetry` | `(rowId: string, columnId: string) => void` | No | Overrides the table callback. |
+
+### ColumnOption
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `value` | `string` | Yes | Option value. |
+| `label` | `string` | No | Display text. |
+| `tone` | `"default" \| "success" \| "warning" \| "danger" \| "info"` | No | Colour tone. See [Badge](../Badge/Badge.md). |
+
+### CellRef
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `rowId` | `string` | Yes | Row id. |
+| `columnId` | `string` | Yes | Column id. |
+
+### SortState
+
+`SortState` is this object or `null`.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `columnId` | `string` | Yes | Sorted column. |
+| `direction` | `"asc" \| "desc"` | Yes | Sort direction. |
+
+### ColumnFilter
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Filter id. |
+| `columnId` | `string` | Yes | Filtered column. |
+| `operator` | `"contains" \| "notContains" \| "is" \| "isNot" \| "eq" \| "gt" \| "lt" \| "before" \| "after" \| "empty" \| "notEmpty" \| "isTrue" \| "isFalse"` | Yes | `"contains" \| "notContains" \| "is" \| "isNot" \| "eq" \| "gt" \| "lt" \| "before" \| "after" \| "empty" \| "notEmpty" \| "isTrue" \| "isFalse"`. |
+| `value` | `string` | Yes | Filter value. |
+
+### RowMenuTarget
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `rowId` | `string` | Yes | Row under the menu. |
+| `rowIds` | `string[]` | Yes | Rows that the menu acts on. |
+| `columnId` | `string \| null` | Yes | Column under the menu. |
+
+### SelectionBarTarget
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `rowIds` | `string[]` | Yes | Selected rows. |
+
+### RecordTable.FilterBar
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `columns` | `RecordColumn<T>[]` | No | — | Columns that can be filtered. |
+| `filters` | `ColumnFilter[]` | No | — | Controlled filters. |
+| `defaultFilters` | `ColumnFilter[]` | No | — | Initial filters. |
+| `onFiltersChange` | `(filters: ColumnFilter[]) => void` | No | — | Called on change. |
+| `locale` | `"en" \| "ar"` | No | — | Language. |
+| `className` | `string` | No | — | Class name. |
+
+### RecordTable.ColumnsButton
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `columns` | `RecordColumn<T>[]` | No | — | Columns listed in the panel. |
+| `columnOrder` | `string[]` | No | — | Controlled order. |
+| `defaultColumnOrder` | `string[]` | No | — | Initial order. |
+| `onColumnOrderChange` | `(order: string[]) => void` | No | — | Called on reorder. |
+| `hiddenColumns` | `string[]` | No | — | Controlled hidden columns. |
+| `defaultHiddenColumns` | `string[]` | No | — | Initial hidden columns. |
+| `onHiddenColumnsChange` | `(ids: string[]) => void` | No | — | Called on visibility change. |
+| `density` | `"comfortable" \| "compact"` | No | — | Controlled density. |
+| `defaultDensity` | `"comfortable" \| "compact"` | No | — | Initial density. |
+| `onDensityChange` | `(density: "comfortable" \| "compact") => void` | No | — | Called on density change. |
+| `locale` | `"en" \| "ar"` | No | — | Language. |
+| `className` | `string` | No | — | Class name. |
+
+`RecordTable.Footer` takes `children: ReactNode`.
+
 ## When to use
 
 - Use `RecordTable` for product catalogs, inventory grids, and multi-row workflows that need inline editing, typed columns, sorting, optional totals, multi-row selection, keyboard cell navigation, or hundreds of virtualized rows.
 - Use [DataTable](../DataTable/DataTable.md) for simple read-only lists with up to six columns and single-row selection.
-
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `data` | `T[]` | Records to display. |
-| `getRowId` | `(row: T) => string` | Returns a stable string ID for each record. |
-| `columns` | `RecordColumn<T>[]` | Column definitions (`id`, `header`, `type`, `accessor`, `width`, `editable`, `inputType`, `aggregate`, `currency`, `currencyInHeader`, `status`, `thumbnail`, `options`, `cell`, `detail`, `detailMono`, `format`, `align`, `squadmate`, `agentState`, `running`, `onRun`, `onPause`, `onCellRetry`). |
-| `aria-label` | `string` | Accessible name for the `<table role="grid">`. Defaults to `"Records"` or `"السجلات"`. |
-| `locale` | `"en" \| "ar"` | Formats numbers, currencies, dates, and totals (`en-US` or `ar-EG-u-nu-arab`). |
-| `density` / `defaultDensity` / `onDensityChange` | `"comfortable" \| "compact"` | Controlled or uncontrolled row density. Defaults to `"comfortable"` (56 px rows, 40 px thumbnail, two-line wrapping first-column names). `"compact"` uses 36 px rows, 24 px thumbnails, and one-line names. |
-| `sort` / `defaultSort` / `onSortChange` | `SortState` | Controlled or uncontrolled column sort (`{ columnId, direction } \| null`). |
-| `filters` / `defaultFilters` / `onFiltersChange` | `ColumnFilter[]` | Controlled or uncontrolled column filters (`{ id, columnId, operator, value }`). |
-| `onColumnFilter` | `(columnId: string) => boolean` | Return `true` when the host filters that column itself (for example on the server). `RecordTable` keeps the filter chip but skips client-side row filtering for that column. |
-| `columnOrder` / `defaultColumnOrder` / `onColumnOrderChange` | `string[]` | Controlled or uncontrolled column ID order. The first column always stays pinned first. |
-| `hiddenColumns` / `defaultHiddenColumns` / `onHiddenColumnsChange` | `string[]` | Controlled or uncontrolled hidden column IDs. The first column cannot be hidden. |
-| `selection` / `defaultSelection` / `onSelectionChange` | `string[]` | Controlled or uncontrolled selected row IDs. |
-| `activeCell` / `defaultActiveCell` / `onActiveCellChange` | `CellRef \| null` | Controlled or uncontrolled active cell (`{ rowId, columnId }`). |
-| `aggregates` / `defaultAggregates` / `onAggregatesChange` | `Record<string, Aggregate>` | Controlled or uncontrolled totals calculation per column. |
-| `onCellCommit` | `(rowId: string, columnId: string, value: string \| boolean) => void` | Called when an inline edit or boolean toggle commits a valid value. |
-| `onCellRetry` | `(rowId: string, columnId: string) => void` | Called when Retry is activated on a failed `agent` cell. |
-| `cellStatus` | `Record<string, "saving" \| "saved">` | Per-cell save mark keyed by `"${rowId}:${columnId}"`. `"saving"` appears after 150 ms; `"saved"` draws a check mark and fades out. |
-| `selectionBar` | `(target: SelectionBarTarget) => ReactNode` | Actions rendered in the selection bar while one or more rows are selected (`target.rowIds`). |
-| `onRowOpen` | `(rowId: string) => void` | Called when the first column title chip is pressed or Enter is pressed on a read-only first-column cell, except failed agent cells (see [Agent column](#agent-column)). |
-| `rowMenu` | `(target: RowMenuTarget) => ReactNode` | Returns `MenuItem` elements for right-click, long press, or `Shift+F10`. |
-| `empty` | `ReactNode` | Rendered when no rows remain after filtering (typically [EmptyState](../EmptyState/EmptyState.md)). |
-| `selectable` | `boolean` | Shows the checkbox column and enables Space, Shift+click, Shift+arrows, and drag selection. Defaults to `true`. |
-| `maxHeight` | `number \| string` | Constrains the scroll container height for vertical scrolling and virtualization. |
-| `children` | `ReactNode` | Accepts `RecordTable.Footer` for an action row below the totals row. |
 
 ## Column types and Calm look
 
@@ -160,58 +344,6 @@ When `Enter`, `Tab`, or `Shift+Tab` moves focus after editing, the table scrolls
 ## OpenUI
 
 `RecordTable` provides a read-only OpenUI definition: `RecordTable(label, columns, rows, sort?, locale?, density?)`. When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`. Columns declare `id`, `header`, `type`, and optional `aggregate`, `currency`, `currencyInHeader`, `status`, `align`, and `options`. Rows pass `id` and `cells` with string, number, boolean, or null values. The OpenUI definition includes `density` (`"comfortable"` or `"compact"`), `currencyInHeader`, and `status` because they are purely visual, serializable presentation choices that fit read-only streamed tables (for example, `comfortable` for a short product highlight and `compact` for a longer comparison). Streamed tables omit editing, selection checkboxes, selection bars, and menus, and display static totals only when at least one column sets `aggregate`. Header sorting remains interactive; a changed streamed `sort` replaces the local sort choice. The OpenUI schema supports the non-agent column types only; agent job controls require a React host.
-
-```tsx
-import { Button, MenuItem, RecordTable, type CellSaveStatus, type RecordColumn } from "@tensquads/ui/react";
-import { useState } from "react";
-
-type Product = { id: string; name: string; price: number; stock: number; status: string };
-
-const columns: RecordColumn<Product>[] = [
-  { id: "name", header: "Product", type: "text", accessor: (r) => r.name, aggregate: "count" },
-  { id: "price", header: "Price", type: "currency", currency: "SAR", editable: true, accessor: (r) => r.price, aggregate: "avg" },
-  { id: "stock", header: "Stock", type: "number", editable: true, inputType: "numeric", accessor: (r) => r.stock, aggregate: "sum" },
-  {
-    id: "status",
-    header: "Status",
-    type: "tag",
-    editable: true,
-    accessor: (r) => r.status,
-    options: [
-      { value: "Live", tone: "success" },
-      { value: "Draft", tone: "default" },
-    ],
-  },
-];
-
-function ProductsGrid({ initial }: { initial: Product[] }) {
-  const [rows, setRows] = useState(initial);
-  const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
-
-  return (
-    <RecordTable
-      aria-label="Products"
-      data={rows}
-      getRowId={(r) => r.id}
-      columns={columns}
-      cellStatus={cellStatus}
-      onCellCommit={(rowId, columnId, value) => {
-        const nextValue = columnId === "price" || columnId === "stock" ? Number(value) : value;
-        setRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, [columnId]: nextValue } : r)));
-        setCellStatus((prev) => ({ ...prev, [`${rowId}:${columnId}`]: "saved" }));
-      }}
-      selectionBar={({ rowIds }) => (
-        <Button variant="danger" size="sm" data-agent-confirm={`Delete ${rowIds.length} products`}>
-          Delete
-        </Button>
-      )}
-      rowMenu={({ rowIds }) => (
-        <MenuItem data-agent-confirm={`Delete ${rowIds.length} products`}>Delete</MenuItem>
-      )}
-    />
-  );
-}
-```
 
 Credits: `RecordTable` is adapted from Signalt's record table (`github.com/Codehagen/Table`, MIT).
 

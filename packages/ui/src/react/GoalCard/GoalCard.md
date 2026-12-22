@@ -2,49 +2,97 @@
 
 `GoalCard` displays one goal a squadmate is working toward. It combines a progress ring (`role="meter"`), sub-goals with easing progress bars and drawn checks, an optional next step with Run now and Skip actions, and blockers that fold away once resolved.
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `agent` | `AgentSlug \| string` | Squadmate slug (renders `Squadmate` and its localized name) or a custom agent name. |
-| `mark` | `ReactNode` | Optional custom mark that replaces the default `Squadmate` artwork. |
-| `goal` | `string` | Goal title. |
-| `due` | `string` | Optional due date text shown beside the agent name. |
-| `subGoals` | `readonly GoalCardSubGoal[]` | Sub-goals with `id`, `label`, and `progress` (`0` to `1`). Progress determines state: `0` is `"todo"`, `1` is `"done"`, and values between `0` and `1` are `"active"`. Overall progress displays the rounded average of all sub-goals. The goal is complete only when there is at least one sub-goal and every sub-goal is done; rounding to 100% does not complete it. |
-| `nextStep` | `GoalCardNextStep \| string \| null` | Optional next action step, as a string or an object with `label` and optional `id`. When omitted or null and the goal is complete, the card renders a completion footer. |
-| `blockers` | `readonly GoalCardBlocker[]` | Active blockers with `id`, `title`, optional `detail`, and optional `actionLabel`. |
-| `completedText` | `string` | Optional message for the completion footer described under `nextStep`. |
-| `locale` | `"en" \| "ar"` | Locale for default labels, numerals, and Squadmate name. Defaults to `"en"`. |
-| `labels` | `Partial<GoalCardLabels>` | Overrides for default text labels. |
-| `disabled` | `boolean` | Disables interactive buttons. |
-| `onRunNow` | `(step) => void \| boolean \| Promise<void \| boolean>` | Handler for Run now. The button renders only when this handler is set and stays pending while the returned promise is unsettled. |
-| `onSkip` | `(step) => void \| boolean \| Promise<void \| boolean>` | Handler for Skip. The button renders only when this handler is set. |
-| `onResolve` | `(blocker) => void \| boolean \| Promise<void \| boolean>` | Handler for a blocker's resolve button. The button renders only when this handler is set. Once the promise settles without returning `false` or rejecting, the blocker folds away. |
-
 ```tsx
 import { GoalCard } from "@tensquads/ui/react";
 
-<GoalCard
-	agent="zurich"
-	due="Nov 30"
-	goal="Close November Mada settlements"
-	subGoals={[
-		{ id: "s1", label: "Match 4 Mada payout batches", progress: 1 },
-		{ id: "s2", label: "Verify Aramex COD deposits", progress: 1 },
-		{ id: "s3", label: "Reconcile fee variance on batch MADA-1128", progress: 0.45 },
-		{ id: "s4", label: "Export VAT summary for Moe", progress: 0 },
-	]}
-	nextStep="Post journal adjustment for SAR 1,420.00"
-	blockers={[
-		{
-			id: "b1",
-			title: "Waiting on Moe to approve variance",
-			detail: "Approval #APR-208 exceeds Zurich's auto-post limit.",
-		},
-	]}
-	onRunNow={async () => {}}
-	onSkip={() => {}}
-	onResolve={async () => {}}
-/>;
+export function SettlementGoal() {
+	return (
+		<GoalCard
+			agent="zurich"
+			due="Nov 30"
+			goal="Close November Mada settlements"
+			subGoals={[
+				{ id: "s1", label: "Match 4 Mada payout batches", progress: 1 },
+				{ id: "s2", label: "Verify Aramex COD deposits", progress: 1 },
+				{ id: "s3", label: "Reconcile fee variance on batch MADA-1128", progress: 0.45 },
+				{ id: "s4", label: "Export VAT summary", progress: 0 },
+			]}
+			nextStep="Post journal adjustment for SAR 1,420.00"
+			blockers={[
+				{ id: "b1", title: "Waiting for variance approval", detail: "Approval #APR-208 exceeds the auto-post limit." },
+			]}
+			onRunNow={async () => {}}
+			onSkip={() => {}}
+			onResolve={async () => {}}
+		/>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `agent` | `"petra" \| "pisa" \| "kyoto" \| "rio" \| "zurich" \| "giza" \| "machu" \| "angkor" \| "delphi" \| "sydney" \| "greenwich" \| "alexandria" \| "venice" \| string` | Yes | — | Squadmate slug (shows `Squadmate` and its localized name) or a custom agent name. |
+| `mark` | `ReactNode` | No | — | Custom mark that replaces the default `Squadmate` artwork. |
+| `goal` | `string` | Yes | — | Goal title. |
+| `due` | `string` | No | — | Due date text beside the agent name. |
+| `subGoals` | `readonly GoalCardSubGoal[]` | Yes | — | Sub-goals. Overall progress is their rounded average; the goal is complete only when there is at least one and all are done. |
+| `nextStep` | `GoalCardNextStep \| string \| null` | No | — | Next action step. Without it, a complete goal shows a completion footer. |
+| `blockers` | `readonly GoalCardBlocker[]` | No | `[]` | Active blockers. |
+| `completedText` | `string` | No | — | Message in the completion footer. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Locale for default labels, numerals and Squadmate name. |
+| `labels` | `Partial<GoalCardLabels>` | No | — | Overrides default text labels. |
+| `disabled` | `boolean` | No | `false` | Disables the buttons. |
+| `onRunNow` | `(step: GoalCardNextStep) => void \| boolean \| Promise<void \| boolean>` | No | — | Run now handler. The button shows only when set and stays pending while the promise is unsettled. |
+| `onSkip` | `(step: GoalCardNextStep) => void \| boolean \| Promise<void \| boolean>` | No | — | Skip handler. The button shows only when set. |
+| `onResolve` | `(blocker: GoalCardBlocker) => void \| boolean \| Promise<void \| boolean>` | No | — | Blocker resolve handler. The blocker folds away when the result is not `false` and does not reject. |
+| `className` | `string` | No | — | Class name on the card root. |
+
+`AgentSlug` is the squadmate union on the [Squadmate](../Squadmate/Squadmate.md) page.
+
+### GoalCardSubGoal
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique id. |
+| `label` | `string` | Yes | Sub-goal text. |
+| `progress` | `number` | Yes | 0 to 1. `0` is todo, `1` is done, and values between are active. |
+
+### GoalCardNextStep
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | No | Id that the handlers receive. |
+| `label` | `string` | Yes | Step text. |
+
+### GoalCardBlocker
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique id. |
+| `title` | `string` | Yes | Blocker title. |
+| `detail` | `string` | No | Extra text. |
+| `actionLabel` | `string` | No | Label of the resolve button. |
+
+### GoalCardLabels
+
+Pass any subset of these labels.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `duePrefix` | `string` | Yes | Text before the due date. |
+| `onTrack` | `string` | Yes | On-track status. |
+| `done` | `string` | Yes | Done status. |
+| `blockerCount` | `(count: number) => string` | Yes | Blocker count text. |
+| `subGoalsDone` | `(done: number, total: number) => string` | Yes | Sub-goal count text. |
+| `progressValueText` | `(percent: number, done: number, total: number) => string` | Yes | Value text of the progress ring. |
+| `progressLabel` | `string` | Yes | Name of the progress ring. |
+| `nextStep` | `string` | Yes | Next step heading. |
+| `runNow` | `string` | Yes | Run now button. |
+| `skip` | `string` | Yes | Skip button. |
+| `resolve` | `string` | Yes | Default resolve button. |
+| `completedSummary` | `(total: number) => string` | Yes | Completion footer text. |
 
 ## Accessibility and RTL
 

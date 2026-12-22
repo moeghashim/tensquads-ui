@@ -6,21 +6,38 @@ The input is masked by default and includes an inline reveal toggle button that 
 
 ```tsx
 import {
-  Field,
-  FieldLabel,
-  PasswordInput,
-  PasswordInputControl,
-  PasswordInputToggle,
+	Field,
+	FieldLabel,
+	PasswordInput,
+	PasswordInputControl,
+	PasswordInputToggle,
 } from "@tensquads/ui/react";
 
-<Field name="webhookSecret">
-  <FieldLabel>Webhook signing secret</FieldLabel>
-  <PasswordInput>
-    <PasswordInputControl placeholder="Enter signing secret" />
-    <PasswordInputToggle aria-label="Show password" />
-  </PasswordInput>
-</Field>;
+export function SigningSecret() {
+	return (
+		<Field name="webhookSecret">
+			<FieldLabel>Webhook signing secret</FieldLabel>
+			<PasswordInput>
+				<PasswordInputControl placeholder="Enter signing secret" />
+				<PasswordInputToggle aria-label="Show password" />
+			</PasswordInput>
+		</Field>
+	);
+}
 ```
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `value` | `string` | No | — | Controlled value. |
+| `defaultValue` | `string` | No | — | Initial value when uncontrolled. |
+| `onValueChange` | `(value: string, details: ChangeDetails<InputValueChangeReason>) => void` | No | — | Called when the value changes. |
+| `visible` | `boolean` | No | — | Controlled reveal state. |
+| `onVisibleChange` | `(visible: boolean, details: ChangeDetails<PasswordInputVisibleChangeReason>) => void` | No | — | Called when the reveal state changes. |
+| `disabled` | `boolean` | No | `false` | Disables the field. |
+
+The other UI SDK root props are also forwarded. `PasswordInputControl` takes native `input` props such as `placeholder`. `PasswordInputToggle` needs an accessible name.
 
 ## Motion
 

@@ -36,18 +36,45 @@ export function OpeningHoursCard() {
 }
 ```
 
-| Prop | Type | Behaviour |
-| --- | --- | --- |
-| `caption` | `string` | Visually hidden `<caption>` naming the table for assistive technology. |
-| `startHour` | `number` | First hour column on the 24-hour clock (integer `0`–`23`). |
-| `endHour` | `number` | Exclusive end hour (integer `0`–`24`). Values less than or equal to `startHour` cross midnight; equal endpoints show 24 columns. |
-| `rows` | `readonly HoursGridRow[]` | Rows with `id`, `label`, and `spans` (`readonly HoursSpan[]`). `start` is a clock hour from `0` up to but excluding `24`; `end` accepts `0`–`24` (including fractional hours). Both `end: 0` and `end: 24` mean midnight at the end of the day (`{ start: 18, end: 24 }` is the same as `{ start: 18, end: 0 }`). Spans where `end <= start` cross midnight; equal endpoints (or `0` to `24`) cover 24 hours. |
-| `highlightedRowId` | `string` | Optional row ID highlighted as the owner's plan using the strong tone (`--ts-primary-solid`). |
-| `gap` | `HoursGridGap` | Optional host-supplied window (`{ start, end, label }`) with the same endpoint rules as row spans (`end` accepts `0` or `24` for midnight, and equal endpoints or `0` to `24` cover 24 hours). Marks hour headers, outlines closed cells in the window, and renders a visible success `Badge` with `label`. |
-| `scrollToGap` | `boolean` | When `true` and the grid scrolls horizontally with a `gap`, scrolls the first gap column into view once on mount using the logical scroll direction without moving page scroll or stealing focus. Defaults to `true`. |
-| `locale` | `"en" \| "ar"` | Formats hour headers with `Intl` (`en-US` or `ar-EG-u-nu-arab`) and localizes screen-reader cell states. Defaults to `"en"`. |
-
 Each column samples coverage at its labelled hour. A span includes its start and excludes its end: `{ start: 11.5, end: 13 }` marks `11:00` closed and `12:00` open. Write midnight at the end of the day as either `end: 0` or `end: 24` (`{ start: 18, end: 24 }` and `{ start: 18, end: 0 }` produce the same coverage); `start: 24` is invalid. The grid does not draw partial-hour bars. The host chooses the gap and its label; the grid does not calculate uncovered hours. Open cells in the gap keep their open or highlighted fill.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `caption` | `string` | Yes | — | Visually hidden `<caption>` that names the table. |
+| `startHour` | `number` | Yes | — | First hour column, integer 0 to 23. |
+| `endHour` | `number` | Yes | — | Exclusive end hour, integer 0 to 24. A value at or below `startHour` crosses midnight; equal values show 24 columns. |
+| `rows` | `readonly HoursGridRow[]` | Yes | — | Rows of the table. |
+| `highlightedRowId` | `string` | No | — | Row highlighted as the owner's plan with `--ts-primary-solid`. |
+| `gap` | `HoursGridGap` | No | — | Marked window; marks headers, outlines closed cells and shows a success `Badge`. |
+| `scrollToGap` | `boolean` | No | `true` | With horizontal scroll and a `gap`, scrolls the first gap column into view once on mount. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Formats hour headers and localizes screen-reader cell states. |
+
+Native `div` props (except `children`) are also forwarded.
+
+### HoursGridRow
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique row id. |
+| `label` | `string` | Yes | Row header text. |
+| `spans` | `readonly HoursSpan[]` | Yes | Open spans. |
+
+### HoursSpan
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `start` | `number` | Yes | Clock hour from 0 up to but excluding 24. |
+| `end` | `number` | Yes | Clock hour from 0 to 24. `0` and `24` both mean midnight at the end of the day. `end <= start` crosses midnight; equal values or `0` to `24` cover 24 hours. |
+
+### HoursGridGap
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `start` | `number` | Yes | Same rules as `HoursSpan.start`. |
+| `end` | `number` | Yes | Same rules as `HoursSpan.end`. |
+| `label` | `string` | Yes | Badge text of the window. |
 
 ## Keyboard and accessibility
 
