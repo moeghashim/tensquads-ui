@@ -188,17 +188,17 @@ test("reduced motion has no tour and no crossing", async ({ page }) => {
 	await expect(page.locator("html")).not.toHaveAttribute("data-hx-cross");
 });
 
-test("every screen passes axe", async ({ page }) => {
-	await page.emulateMedia({ reducedMotion: "reduce" });
-	await openPreview(page, enLight);
-	for (const view of ["Dashboard", "Chat", "Website", "Menu"]) {
+for (const view of ["Dashboard", "Chat", "Website", "Menu"]) {
+	test(`the ${view} screen passes axe`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await openPreview(page, enLight);
 		await control(page, "Start from", view).click();
 		await expect(screen(page)).toHaveAttribute("data-view", view.toLowerCase());
 		await waitForAnimationsToSettle(page);
 		const results = await new AxeBuilder({ page }).include(".hx").analyze();
 		expect(results.violations, view).toEqual([]);
-	}
-});
+	});
+}
 
 test("Arabic in an English page is a mirror", async ({ page }) => {
 	await openAtRest(page);
