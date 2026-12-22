@@ -514,6 +514,15 @@
 	gap: var(--ts-space-3);
 }
 
+/* The question is long, so the answer goes below it. */
+.super-admin__ask [data-slot="field"].ts-field {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.super-admin__ask [data-slot="field-error"].ts-field__error {
+	grid-column: 1;
+}
+
 .super-admin__ask-actions {
 	display: flex;
 	justify-content: flex-end;
