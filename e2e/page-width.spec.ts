@@ -107,9 +107,10 @@ test("dashboards, chat and home span the full-width gutters without a site sideb
 		expect(wallBox).not.toBeNull();
 		expect(Math.round(wallBox!.x)).toBe(24);
 		expect(Math.round(wallBox!.width)).toBe(1392);
-		const leadBox = await page.locator(".home-hero__lead").boundingBox();
-		expect(leadBox).not.toBeNull();
-		expect(leadBox!.width).toBeLessThanOrEqual(760);
+		const screenBox = await page.locator(".hx-window").boundingBox();
+		expect(screenBox).not.toBeNull();
+		expect(Math.round(screenBox!.x)).toBe(24);
+		expect(Math.round(screenBox!.width)).toBe(1392);
 	}
 
 	if (isRouteSelected("/chat")) {
