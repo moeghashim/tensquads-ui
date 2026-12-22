@@ -5,8 +5,10 @@ import { createParts } from "@ui-sdk/react/primitive";
 import { Component, type ComponentProps, type CSSProperties, type ReactNode, useId, useRef } from "react";
 import type { AgentSlug, AgentState, Locale } from "../../schemas/index.js";
 import { animateLayoutChanges, measureLayout, stopLayoutMotion } from "../internal/motion/layout.js";
+import { prefersReducedMotion } from "../internal/motion/spring.js";
 import { Progress } from "../Progress/Progress.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
+import { type NowSnapshot, playPictures, snapshotNow } from "./handoff-picture.js";
 
 export type BuildStatusStageState = "queued" | "running" | "done";
 
@@ -245,25 +247,43 @@ const HANDOFF_TARGETS = [
 	"[data-ts-layout-key]",
 	`[${ENTER}]`,
 	`[${ENTER}] .ts-build-status__row-text`,
+	".ts-build-status__title",
+	".ts-build-status__status",
+	".ts-build-status__bar",
 	".ts-build-status__scene",
 	".ts-build-status__footer",
+	".ts-build-status__ghost",
+	".ts-build-status__shell",
+	".ts-build-status__cap",
 ].join(", ");
+
+type Snapshot = { boxes: LayoutBoxes; now: NowSnapshot | undefined };
 
 /**
  * Plays the stage handoff with the internal layout helper (D36, D73). The stages come from the host as
  * props, so the boxes are read before React changes the DOM (`getSnapshotBeforeUpdate`), from where the
  * elements are at that moment, and the FLIP plays after the commit. Renders nothing.
  */
-class StageHandoff extends Component<StageHandoffProps, object, LayoutBoxes | null> {
+class StageHandoff extends Component<StageHandoffProps, object, Snapshot | null> {
 	private settled: (() => void) | undefined;
 
-	getSnapshotBeforeUpdate(previous: StageHandoffProps): LayoutBoxes | null {
+	getSnapshotBeforeUpdate(previous: StageHandoffProps): Snapshot | null {
 		if (previous.running === undefined || this.props.running === undefined) return null;
 		if (previous.running === this.props.running) return null;
 		const scope = this.props.scope();
 		if (!scope) return null;
-		const first = measureLayout(scope);
-		if (!this.settled || typeof DOMMatrixReadOnly !== "function") return first;
+		const card = scope.querySelector<HTMLElement>('[data-slot="build-status-now"]');
+		const snapshot: Snapshot = { boxes: measureLayout(scope), now: card ? snapshotNow(card) : undefined };
+		const first = snapshot.boxes;
+		if (!this.settled || typeof DOMMatrixReadOnly !== "function") return snapshot;
+		// A portrait on its curve is beside the path that the layout helper reads.
+		for (const mate of scope.querySelectorAll<HTMLElement>("[data-ts-layout-key]")) {
+			const [x, y] = (getComputedStyle(mate).translate || "").split(" ").map(Number.parseFloat);
+			const box = first.get(mate.dataset.tsLayoutKey);
+			if (!box) continue;
+			box.x += x || 0;
+			box.y += y || 0;
+		}
 		for (const row of scope.querySelectorAll<HTMLElement>('[data-slot="build-status-row"]')) {
 			const transform = getComputedStyle(row).transform;
 			if (!transform || transform === "none") continue;
@@ -276,24 +296,25 @@ class StageHandoff extends Component<StageHandoffProps, object, LayoutBoxes | nu
 			mate.width *= a;
 			mate.height *= d;
 		}
-		return first;
+		return snapshot;
 	}
 
-	componentDidUpdate(previous: StageHandoffProps, _state: object, first: LayoutBoxes | null) {
+	componentDidUpdate(previous: StageHandoffProps, _state: object, snapshot: Snapshot | null) {
 		const scope = this.props.scope();
 		if (!scope || previous.running === this.props.running) return;
 		this.settled?.();
 
 		// Read the boxes at rest: an earlier travel stops here, and its elements start from where they were.
 		stopLayoutMotion(scope);
-		if (!first) return;
+		if (!snapshot || previous.running === undefined || this.props.running === undefined) return;
+		const first = snapshot.boxes;
 		const now = measureLayout(scope);
 		const entering: HTMLElement[] = [];
 		for (const element of scope.querySelectorAll<HTMLElement>("[data-ts-layout-key]")) {
 			const key = element.dataset.tsLayoutKey ?? "";
 			if (first.has(key)) continue;
-			// A row that is new in its list, or a portrait with no old place, comes in with its own entry.
-			if (element.dataset.slot === "build-status-row" || key.startsWith("mate:")) entering.push(element);
+			// A row, list label or portrait with no old place comes in with its own entry.
+			if (element.dataset.slot === "build-status-row" || /^(mate|label):/.test(key)) entering.push(element);
 		}
 
 		// A portrait inside a row that stays moves with its row. Take the row's travel out of the portrait's own.
@@ -325,16 +346,26 @@ class StageHandoff extends Component<StageHandoffProps, object, LayoutBoxes | nu
 		scope.setAttribute(HANDOFF, "");
 		for (const element of entering) element.setAttribute(ENTER, "");
 		animateLayoutChanges(scope, first);
+		const removePictures = playPictures(
+			scope,
+			snapshot.now,
+			{ leaving: `mate:${previous.running}`, arriving: `mate:${this.props.running}` },
+			prefersReducedMotion(scope),
+		);
 
 		// Wait for the handoff's own animations only. A scene may start animations of its own.
 		const own = (animation: Animation) => {
 			const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
-			return target instanceof Element && target.matches(HANDOFF_TARGETS) && scope.contains(target);
+			// The frozen animations inside the copy of the old card never finish.
+			if (!(target instanceof Element) || target.matches(".ts-build-status__ghost *")) return false;
+			return target.matches(HANDOFF_TARGETS) && scope.contains(target);
 		};
 		const finite =
 			typeof scope.getAnimations === "function" ? scope.getAnimations({ subtree: true }).filter(own) : [];
 		const observer = new MutationObserver(() => {
-			if (scope.closest("[data-ts-motion-reduced]")) stopLayoutMotion(scope);
+			if (!scope.closest("[data-ts-motion-reduced]")) return;
+			stopLayoutMotion(scope);
+			this.settled?.();
 		});
 		if (!scope.closest("[data-ts-motion-reduced]")) {
 			for (let node: HTMLElement | null = scope; node; node = node.parentElement) {
@@ -344,6 +375,7 @@ class StageHandoff extends Component<StageHandoffProps, object, LayoutBoxes | nu
 		const settle = () => {
 			if (this.settled !== settle) return;
 			observer.disconnect();
+			removePictures();
 			for (const element of entering) element.removeAttribute(ENTER);
 			scope.removeAttribute(HANDOFF);
 			this.settled = undefined;
@@ -423,6 +455,11 @@ export function BuildStatus({
 	const separator = locale === "ar" ? "، " : ", ";
 	const meterLabel = current ? `${stepText}${separator}${current.label}` : stepText;
 
+	// The bar and segment of a stage that the panel moved to start from empty; the first one does not.
+	const firstCurrent = useRef(current?.id);
+	const moved = useRef(false);
+	if (current?.id !== firstCurrent.current) moved.current = true;
+
 	const value = clampProgress(progress);
 	const complete = isComplete(stages, progress);
 	let barValue: number | null;
@@ -468,6 +505,7 @@ export function BuildStatus({
 							data-state={stage.state}
 							data-indeterminate={stage.state === "running" && value === undefined ? "" : undefined}
 							aria-hidden="true"
+							data-fresh={moved.current && stage.state === "running" ? "" : undefined}
 							style={
 								stage.state === "running" && value !== undefined
 									? ({ "--ts-build-status-fill": `${value * 100}%` } as CSSProperties)
@@ -514,7 +552,15 @@ export function BuildStatus({
 							) : null}
 						</div>
 					</div>
-					<Progress className="ts-build-status__bar" value={barValue} locale={locale} aria-label={title} />
+					<Progress
+						key={current?.id}
+						className="ts-build-status__bar"
+						data-fresh={moved.current ? "" : undefined}
+						value={barValue}
+						locale={locale}
+						aria-label={title}
+						style={{ "--ts-build-status-bar": `${barValue ?? 0}%` } as CSSProperties}
+					/>
 					{children !== undefined && children !== null ? (
 						<div className="ts-build-status__scene" data-slot="build-status-scene">
 							{children}
