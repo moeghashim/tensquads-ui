@@ -56,7 +56,13 @@ export default function Page() {
 }
 ```
 
-Amounts are USD; languages share IDs. A new `id` resets the screen. For live tasks, control `TaskQueue`.
+Change `ar` in the same way. If you do not, the Arabic button shows the sample bakery. In Arabic, write a unit with Arabic digits (`"/ ٥"`).
+
+Amounts are in USD. Use the same IDs in both languages. A new business `id` or decision task ID resets tasks and approval.
+
+The screen owns the queue after it loads `data[locale].tasks`. For live tasks, keep your own state. Pass `tasks` and `onTasksChange` to `TaskQueue`.
+
+Props: `data`, `locale`, `onLocaleChange`, `theme` and `onThemeChange`. `data` is `Record<Locale, OwnerHomeData>`, with one full entry per language. The language sets `lang` and `dir`.
 
 ## Components used
 
@@ -64,15 +70,15 @@ Amounts are USD; languages share IDs. A new `id` resets the screen. For live tas
 
 ## Layout
 
-Stacks below `60rem`.
+At `60rem` or less, the decision, chart and queue stack in that order. On wider screens, the queue is beside them.
 
 ## Motion and reduced motion
 
-Reduced motion stops it.
+Reduced motion stops Petra and the chart animation.
 
 ## Right to left
 
-Follows `locale`.
+Text, numbers and the chart follow the locale.
 
 ## Accessibility
 
