@@ -45,6 +45,10 @@ Other `<div>` props are forwarded. `children` is not accepted.
 | `presence` | `"online" \| "away" \| "offline"` | No | Presence dot. Defaults to `online`. |
 | `presenceLabel` | `string` | No | Overrides the presence label. |
 
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`.
+
+`AgentState` (from `@tensquads/ui/schemas`) is one of `blocked`, `checking`, `done`, `dropped`, `escalated`, `idle`, `planning`, `running`, `sentback` or `waiting`.
+
 ## OpenUI
 
 Use `AvatarStack(label?, items, max?, overflow?, size?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`).

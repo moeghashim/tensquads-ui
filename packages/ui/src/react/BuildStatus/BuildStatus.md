@@ -55,6 +55,8 @@ Other `<section>` props go to the root.
 | `agent` | `AgentSlug` | No | Squadmate of the stage. |
 | `detail` | `string` | No | One line for the Done or Next row. |
 
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`.
+
 ### BuildStatusLabels
 
 In `labels`, each field is optional.

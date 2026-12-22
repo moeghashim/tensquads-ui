@@ -72,6 +72,8 @@ export function CatalogBulkEdit() {
 | `onApply` | `(includedRowIds: string[]) => void \| boolean \| Promise<void \| boolean>` | No | — | Apply of the included done rows. |
 | `onUndo` | `() => void \| boolean \| Promise<void \| boolean>` | No | — | Undo request. |
 
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`.
+
 Returning `false`, throwing or rejecting from a callback stops the status change. Controls are disabled while a promise is pending. Other `<article>` props are forwarded.
 
 ### BulkGenerationRow

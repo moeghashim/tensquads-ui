@@ -29,7 +29,7 @@ export function ResearchFeed() {
 | `animated` | `boolean` | No | `true` | The squadmate moves while a step runs and plays once on entry to done. With `false` the portrait stays still but its state and name still follow the feed. No effect without `squadmate`. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | State labels, squadmate name, announcements and count format (`en-US` or `ar-EG-u-nu-arab`). |
 
-`AgentSlug` comes from `@tensquads/ui/schemas`. Other `<section>` props, such as `className` and an overriding `aria-label`, are forwarded.
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`. Other `<section>` props, such as `className` and an overriding `aria-label`, are forwarded.
 
 ### ActivityFeedStep
 

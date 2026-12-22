@@ -54,6 +54,8 @@ export function RefundApproval() {
 | `alwaysAllowHint` | `string` | No | — | Note under the actions while Always allow is visible and unlocked. |
 | `onDecision` | `(command: ApprovalDecisionCommandBody, details?: ApprovalCardDecisionDetails) => void \| boolean \| Promise<void \| boolean>` | No | — | Receives the command. Approvals also get `details.scope`; rejections get no `details`. Buttons stay disabled while it is pending. `false`, a throw or a rejection stops the local decision. |
 
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`.
+
 ### PlatformApprovalRequest
 
 The card reads these fields of the request.

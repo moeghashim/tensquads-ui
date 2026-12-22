@@ -37,7 +37,9 @@ export function TeamMember() {
 | `presenceLabel` | `string` | No | — | Overrides the presence label. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Language of the squadmate name and presence label. |
 
-`AgentSlug` and `AgentState` come from `@tensquads/ui/schemas`.
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`.
+
+`AgentState` (from `@tensquads/ui/schemas`) is one of `blocked`, `checking`, `done`, `dropped`, `escalated`, `idle`, `planning`, `running`, `sentback` or `waiting`.
 
 ### AvatarFallback
 

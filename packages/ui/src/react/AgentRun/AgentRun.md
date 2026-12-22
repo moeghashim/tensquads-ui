@@ -50,7 +50,7 @@ export function PackingRun() {
 | `animated` | `boolean` | No | `false` | Squadmate motion (PLAN.md D33). |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Default labels and step-count numerals. |
 
-`AgentSlug` comes from `@tensquads/ui/schemas`. Other `<article>` props are forwarded.
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`. Other `<article>` props are forwarded.
 
 ### AgentRunStep
 
