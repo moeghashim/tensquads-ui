@@ -546,6 +546,7 @@
 		line-height: var(--ts-text-xs-line-height);
 	}
 	.home-browse__card .component-card__stage {
+		content-visibility: auto;
 		flex: 1;
 		margin: 0 var(--ts-space-3) var(--ts-space-3);
 		min-block-size: 10.5rem;
