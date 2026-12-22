@@ -27,6 +27,7 @@ class ResizeObserverStub {
 
 afterEach(() => {
 	cleanup();
+	vi.useRealTimers();
 	vi.unstubAllGlobals();
 });
 
@@ -42,6 +43,20 @@ function stubBrowser(phone: boolean) {
 		addEventListener() {},
 		removeEventListener() {},
 	}));
+}
+
+// Petra works on a clock that the test moves, so a slow machine cannot use up a time limit between her steps.
+// One timer for each act call: React commits when act returns, and Petra's next step reads the commit.
+async function petraReaches(check: () => void) {
+	for (let step = 0; step < 200; step++) {
+		try {
+			check();
+			return;
+		} catch {
+			await act(() => vi.advanceTimersToNextTimerAsync());
+		}
+	}
+	check();
 }
 
 for (const locale of ["en", "ar"] as const) {
@@ -303,6 +318,7 @@ for (const locale of ["en", "ar"] as const) {
 }
 
 test("Petra reselects the inserted node after the person selects another step", async () => {
+	vi.useFakeTimers();
 	stubBrowser(false);
 	const { container } = render(
 		<>
@@ -315,23 +331,27 @@ test("Petra reselects the inserted node after the person selects another step", 
 	const rows = within(panel).getAllByRole("listitem");
 	const [insert, rename, connect, move] = rows;
 	if (!insert || !rename || !connect || !move) throw new Error("Petra must log each graph edit");
-	await waitFor(() => expect(insert.getAttribute("data-status")).toBe("done"));
+	await petraReaches(() => expect(insert.getAttribute("data-status")).toBe("done"));
+	let selected: boolean | undefined;
 	await act(async () => {
-		const result = await agent.act({
-			steps: [{ ref: builderCopy.en.canvas, action: "select", args: [["refund"], []] }],
-		});
-		expect(result.ok).toBe(true);
+		void agent
+			.act({ steps: [{ ref: builderCopy.en.canvas, action: "select", args: [["refund"], []] }] })
+			.then((result) => {
+				selected = result.ok;
+			});
 	});
+	await petraReaches(() => expect(selected).toBe(true));
 	expect(screen.getByRole("textbox", { name: "Title" }).getAttribute("value")).toBe("Refund agent");
-	await waitFor(() => expect(rename.getAttribute("data-status")).toBe("done"));
+	await petraReaches(() => expect(rename.getAttribute("data-status")).toBe("done"));
 	expect(container.querySelector('[data-node-id="refund"]')?.textContent).toContain("Refund agent");
 	expect(container.querySelector('[data-node-id="step-1"]')?.textContent).toContain("Order follow-up");
-	await waitFor(() => expect(connect.getAttribute("data-status")).toBe("done"));
+	await petraReaches(() => expect(connect.getAttribute("data-status")).toBe("done"));
 	expect(container.querySelector('[data-edge-from="step-1"][data-edge-to="end"]')).toBeTruthy();
-	await waitFor(() => expect(move.getAttribute("data-status")).toBe("done"));
-	const dialog = await screen.findByRole("alertdialog", { name: "Confirm step deletion" });
+	await petraReaches(() => expect(move.getAttribute("data-status")).toBe("done"));
+	await petraReaches(() => screen.getByRole("alertdialog", { name: "Confirm step deletion" }));
+	const dialog = screen.getByRole("alertdialog", { name: "Confirm step deletion" });
 	fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
-	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("done"));
+	await petraReaches(() => expect(panel.getAttribute("data-phase")).toBe("done"));
 	const start = screen.getByRole("button", { name: "Watch Petra build" });
 	expect(start.hasAttribute("disabled")).toBe(false);
 	expect(start.getAttribute("aria-pressed")).toBe("false");
@@ -341,6 +361,7 @@ test("Petra reselects the inserted node after the person selects another step", 
 });
 
 test("Petra stops with a failed step if the inserted node disappears before rename", async () => {
+	vi.useFakeTimers();
 	stubBrowser(false);
 	const { container } = render(<WorkflowBuilder workflow={demoWorkflow("support", "en")} />);
 	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
@@ -348,10 +369,10 @@ test("Petra stops with a failed step if the inserted node disappears before rena
 	const rows = within(panel).getAllByRole("listitem");
 	const [insert, rename, connect] = rows;
 	if (!insert || !rename || !connect) throw new Error("Petra must log each graph edit");
-	await waitFor(() => expect(insert.getAttribute("data-status")).toBe("done"));
+	await petraReaches(() => expect(insert.getAttribute("data-status")).toBe("done"));
 	fireEvent.keyDown(window, { key: "Delete" });
 	expect(container.querySelector('[data-node-id="step-1"]')).toBeNull();
-	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("stopped"));
+	await petraReaches(() => expect(panel.getAttribute("data-phase")).toBe("stopped"));
 	expect(rename.getAttribute("data-status")).toBe("failed");
 	expect(rename.textContent).toContain("The step no longer exists.");
 	expect(connect.getAttribute("data-status")).toBe("pending");
@@ -365,6 +386,7 @@ test("Petra stops with a failed step if the inserted node disappears before rena
 });
 
 test("Petra confirmation suspends background shortcuts and search, and Cancel preserves the graph and history", async () => {
+	vi.useFakeTimers();
 	stubBrowser(false);
 	vi.stubGlobal("matchMedia", (query: string) => ({
 		matches: query === "(prefers-reduced-motion: reduce)",
@@ -382,9 +404,10 @@ test("Petra confirmation suspends background shortcuts and search, and Cancel pr
 	fireEvent.click(screen.getByRole("button", { name: "Watch Petra build" }));
 	const panel = screen.getByRole("complementary", { name: "Petra build log" });
 	for (const step of within(panel).getAllByRole("listitem").slice(0, 4)) {
-		await waitFor(() => expect(step.getAttribute("data-status")).toBe("done"));
+		await petraReaches(() => expect(step.getAttribute("data-status")).toBe("done"));
 	}
-	const dialog = await screen.findByRole("alertdialog", { name: "Confirm step deletion" });
+	await petraReaches(() => screen.getByRole("alertdialog", { name: "Confirm step deletion" }));
+	const dialog = screen.getByRole("alertdialog", { name: "Confirm step deletion" });
 	const cancel = within(dialog).getByRole("button", { name: "Cancel" });
 	cancel.focus();
 	for (const key of ["Delete", "Backspace", "a", "v", "s"]) fireEvent.keyDown(cancel, { key });
@@ -399,7 +422,7 @@ test("Petra confirmation suspends background shortcuts and search, and Cancel pr
 	expect(container.querySelectorAll("[data-node-id]")).toHaveLength(7);
 	expect(container.querySelector('[data-node-id="faq"]')).toBeTruthy();
 	fireEvent.click(cancel);
-	await waitFor(() => expect(panel.getAttribute("data-phase")).toBe("done"));
+	await petraReaches(() => expect(panel.getAttribute("data-phase")).toBe("done"));
 	expect(panel.textContent).toContain("Cancelled — kept “Answer from FAQ”");
 	expect(container.querySelector('[data-node-id="faq"]')).toBeTruthy();
 	for (let index = 0; index < 3; index++) fireEvent.keyDown(window, { key: "z", ctrlKey: true });
