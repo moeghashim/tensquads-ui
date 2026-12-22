@@ -6,8 +6,8 @@
  * the files stay in the directory for the cache. Each attempt to download has a time limit, and the next
  * attempt uses the next Ubuntu mirror. apt checks the signatures as it always does.
  *
- * Usage: node scripts/ci-browser-packages.mjs [deb-dir]
- * Environment (for tests): APT_DIR, APT_ATTEMPT_SECONDS.
+ * Usage: node scripts/ci-browser-packages.mjs
+ * Environment (for tests): HOME, APT_DIR.
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -22,12 +22,12 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { delimiter, join, resolve } from "node:path";
+import { delimiter, join } from "node:path";
 
-const dir = resolve(process.argv[2] ?? join(homedir(), ".cache/tensquads-debs"));
+const dir = join(homedir(), ".cache/tensquads-debs");
 const manifestPath = join(dir, "manifest.json");
 const aptDir = process.env.APT_DIR ?? "/etc/apt";
-const attemptSeconds = Number(process.env.APT_ATTEMPT_SECONDS ?? 90);
+const attemptSeconds = 90;
 const work = mkdtempSync(join(tmpdir(), "browser-packages-"));
 
 const ubuntuUri = /^https?:\/\/([a-z0-9-]+\.)*(archive|security)\.ubuntu\.com(\/|$)/;

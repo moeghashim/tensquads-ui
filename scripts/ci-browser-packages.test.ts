@@ -80,7 +80,7 @@ function machine(mirrorList = `${AZURE}\tpriority:1\n${ARCHIVE}\tpriority:2\nhtt
 	temporary.push(root);
 	const bin = join(root, "bin");
 	const apt = join(root, "apt");
-	const debs = join(root, "debs");
+	const debs = join(root, ".cache/tensquads-debs");
 	mkdirSync(bin);
 	mkdirSync(join(apt, "sources.list.d"), { recursive: true });
 	for (const [name, text] of Object.entries(fakes)) writeFileSync(join(bin, name), text, { mode: 0o755 });
@@ -90,14 +90,14 @@ function machine(mirrorList = `${AZURE}\tpriority:1\n${ARCHIVE}\tpriority:2\nhtt
 
 	const run = (env: Record<string, string> = {}) => {
 		rmSync(join(root, "log"), { force: true });
-		const result = spawnSync(process.execPath, [script, debs], {
+		const result = spawnSync(process.execPath, [script], {
 			encoding: "utf8",
 			env: {
 				...process.env,
 				PATH: `${bin}${delimiter}${process.env.PATH}`,
 				FAKE: root,
 				APT_DIR: apt,
-				APT_ATTEMPT_SECONDS: "30",
+				HOME: root,
 				SLOW_MIRROR: "",
 				BAD_MIRROR: "",
 				BROKEN_DPKG: "",
@@ -128,7 +128,7 @@ describe("ci-browser-packages", () => {
 			`apt-get install ${AZURE}`,
 		]);
 		// The update and the download have a time limit. The install needs no network and has none.
-		expect(result.log.filter((line) => line.startsWith("limit"))).toEqual(["limit 30", "limit 30"]);
+		expect(result.log.filter((line) => line.startsWith("limit"))).toEqual(["limit 90", "limit 90"]);
 		expect(debs(dir)).toEqual(["fonts-one_1_all.deb", "libtwo1_1_all.deb", "manifest.json"]);
 		expect(JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")).packages).toEqual(PACKAGES);
 		expect(readFileSync(join(apt, "sources.list.d/ubuntu.sources"), "utf8")).toBe(source);

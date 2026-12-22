@@ -65,6 +65,24 @@ describe("run-parallel", () => {
 		expect(result.stdout).toContain("::group::pass output\npass-ok\n::endgroup::");
 	});
 
+	it("runs both tasks before either finishes", async () => {
+		const dir = await createPackage({ one: "node wait.cjs one two", two: "node wait.cjs two one" });
+		await writeFile(
+			join(dir, "wait.cjs"),
+			`const { existsSync, writeFileSync } = require("node:fs");
+const [own, other] = process.argv.slice(2);
+writeFileSync(own, "");
+setTimeout(() => process.exit(1), 5000);
+setInterval(() => { if (existsSync(other)) process.exit(0); }, 10);`,
+		);
+
+		const result = spawnSync(process.execPath, [runner, "--logs", "one", "two"], { cwd: dir, encoding: "utf8" });
+
+		expect(result.status, result.stderr).toBe(0);
+		expect(result.stdout).toContain("PASS one");
+		expect(result.stdout).toContain("PASS two");
+	});
+
 	it("exits 0 when every package script succeeds", async () => {
 		const dir = await createPackage({ one: "node one.cjs", two: "node two.cjs" });
 		await writeFile(join(dir, "one.cjs"), `console.log("one");`);
