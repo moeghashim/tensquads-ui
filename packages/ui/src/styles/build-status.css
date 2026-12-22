@@ -341,7 +341,7 @@
 	}
 
 	/* The new contents start to rise while the old picture fades, so the card is never empty. */
-	[data-handoff] .ts-build-status__now > .ts-build-status__now-text > [data-handoff-enter],
+	[data-handoff] .ts-build-status__now > .ts-build-status__now-head > .ts-build-status__now-text > [data-handoff-enter],
 	[data-handoff] .ts-build-status__now > .ts-build-status__bar,
 	[data-handoff] .ts-build-status__now > .ts-build-status__scene,
 	[data-handoff] .ts-build-status__now > .ts-build-status__footer {
@@ -469,7 +469,7 @@
 		content: none;
 	}
 
-	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__now-text > [data-handoff-enter],
+	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__now-head > .ts-build-status__now-text > [data-handoff-enter],
 	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__bar,
 	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__scene,
 	[data-handoff]:is([data-ts-motion-reduced], [data-ts-motion-reduced] *) .ts-build-status__now > .ts-build-status__footer,
@@ -503,7 +503,7 @@
 			content: none;
 		}
 
-		[data-handoff] .ts-build-status__now > .ts-build-status__now-text > [data-handoff-enter],
+		[data-handoff] .ts-build-status__now > .ts-build-status__now-head > .ts-build-status__now-text > [data-handoff-enter],
 		[data-handoff] .ts-build-status__now > .ts-build-status__bar,
 		[data-handoff] .ts-build-status__now > .ts-build-status__scene,
 		[data-handoff] .ts-build-status__now > .ts-build-status__footer,

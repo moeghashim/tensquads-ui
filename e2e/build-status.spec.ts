@@ -61,7 +61,8 @@ test("BuildStatus hands the work from one stage to the next", async ({ page }) =
 		const entrances = ["title", "status", "scene"].map((slot) => {
 			const element = root.querySelector(`[data-slot="build-status-${slot}"]`);
 			const animation = element?.getAnimations().find((item) => item.playState === "running");
-			const effect = animation?.effect;
+			if (!animation || element?.closest("[inert]")) throw new Error(`No running entrance on live ${slot}`);
+			const effect = animation.effect;
 			if (!(effect instanceof KeyframeEffect)) throw new Error(`Missing ${slot} entrance`);
 			const { delay, duration } = effect.getTiming();
 			const frames = effect.getKeyframes();
