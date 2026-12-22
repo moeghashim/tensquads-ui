@@ -169,7 +169,25 @@ test("an unknown path that asks for text gets the closest pages with status 404"
 		expect(body, path).not.toContain("<html");
 		expect(Buffer.byteLength(body)).toBeLessThan(600);
 	}
-	const known = await request.get("/components/ApprovalCard", { headers: { Accept: "text/markdown" } });
-	// The page exists, so the answer of this worker is not the 404 text.
-	expect(known.status()).not.toBe(404);
+});
+
+test("a known page answers with Markdown only when the client asks for it", async ({ request }) => {
+	for (const [path, twin] of [
+		["/components/ApprovalCard", "/components/ApprovalCard.md"],
+		["/components/ApprovalCard?locale=ar", "/components/ApprovalCard.md?locale=ar"],
+		["/", "/index.md"],
+	] as const) {
+		for (const accept of ["text/markdown", "text/markdown, text/html, */*"]) {
+			const response = await request.get(path, { headers: { Accept: accept } });
+			expect(response.status(), path).toBe(200);
+			expect(response.headers()["content-type"], path).toBe(markdownType);
+			expect(response.headers().vary, path).toContain("Accept");
+			expect(await response.text(), path).toBe(await (await request.get(twin)).text());
+		}
+	}
+	for (const accept of ["*/*", "text/html,application/xhtml+xml,*/*;q=0.8", "text/html, text/markdown;q=0.5"]) {
+		const response = await request.get("/components/ApprovalCard", { headers: { Accept: accept } });
+		expect(response.headers()["content-type"], accept).toContain("text/html");
+		expect(response.headers().vary, accept).toContain("Accept");
+	}
 });

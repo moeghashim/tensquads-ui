@@ -55,9 +55,21 @@ function closestPages(path: string) {
 		.map(({ page }) => (page === "/" ? "/index.md" : `${page}.md`));
 }
 
+/**
+ * Browsers and `*\/*` get HTML. A client that asks for Markdown, at least as much as for HTML, gets text.
+ * Plain text counts only when the client asks for neither HTML nor any type.
+ */
 function wantsText(request: Request) {
-	const accept = request.headers.get("Accept") ?? "";
-	return /text\/(?:markdown|plain)/.test(accept) && !accept.includes("text/html");
+	const ranges = new Map(
+		(request.headers.get("Accept") ?? "").split(",").map((range) => {
+			const [type = "", ...parameters] = range.split(";").map((part) => part.trim().toLowerCase());
+			const quality = parameters.find((parameter) => parameter.startsWith("q="));
+			return [type, quality ? Number(quality.slice(2)) || 0 : 1] as const;
+		}),
+	);
+	const markdown = ranges.get("text/markdown") ?? 0;
+	if (markdown > 0) return markdown >= (ranges.get("text/html") ?? 0);
+	return (ranges.get("text/plain") ?? 0) > 0 && !ranges.has("text/html") && !ranges.has("*/*");
 }
 
 function notFound(request: Request, path: string) {
@@ -68,24 +80,37 @@ function notFound(request: Request, path: string) {
 	});
 }
 
+function textResponse(request: Request, body: string, type: string, headers?: Record<string, string>) {
+	return new Response(request.method === "HEAD" ? null : body, { headers: { "Content-Type": type, ...headers } });
+}
+
 export default createServerEntry({
-	fetch(request, ...args) {
+	async fetch(request, ...args) {
 		const url = new URL(request.url);
 		const path = url.pathname;
+		const arabic = url.searchParams.get("locale") === "ar";
 		const markdown = path.endsWith(".md");
-		const type = types[path.slice(path.lastIndexOf("."))];
+		const reading = request.method === "GET" || request.method === "HEAD";
 		if (markdown || Object.hasOwn(files, path)) {
-			if (request.method !== "GET" && request.method !== "HEAD") {
-				return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
-			}
-			const key = markdown && url.searchParams.get("locale") === "ar" ? `${path}?locale=ar` : path;
-			const body = Object.hasOwn(files, key) ? files[key] : Object.hasOwn(files, path) ? files[path] : undefined;
+			if (!reading) return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+			const key = markdown && arabic ? `${path}?locale=ar` : path;
+			const body = files[Object.hasOwn(files, key) ? key : path];
 			if (body === undefined) return notFound(request, path);
-			return new Response(request.method === "HEAD" ? null : body, {
-				headers: { "Content-Type": type ?? "text/plain; charset=utf-8" },
-			});
+			return textResponse(request, body, types[path.slice(path.lastIndexOf("."))] ?? "text/plain; charset=utf-8");
 		}
-		if (wantsText(request) && !pages.includes(path.replace(/(?<=.)\/$/, ""))) return notFound(request, path);
-		return start.fetch(request, ...args);
+		const page = path.replace(/(?<=.)\/$/, "");
+		if (!pages.includes(page)) {
+			return reading && wantsText(request) ? notFound(request, path) : start.fetch(request, ...args);
+		}
+		// One address, two forms: a cache must keep them apart.
+		if (reading && wantsText(request)) {
+			const twin = page === "/" ? "/index.md" : `${page}.md`;
+			const body = files[arabic ? `${twin}?locale=ar` : twin] ?? files[twin];
+			if (body !== undefined) return textResponse(request, body, "text/markdown; charset=utf-8", { Vary: "Accept" });
+		}
+		const response = await start.fetch(request, ...args);
+		const headers = new Headers(response.headers);
+		headers.append("Vary", "Accept");
+		return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 	},
 });
