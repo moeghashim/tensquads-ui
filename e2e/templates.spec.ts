@@ -335,10 +335,10 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	const sidebar = page.locator(".sl-sidebar");
 	const allLink = sidebar.getByRole("link", { name: /^All templates/ });
 	await expect(allLink).toHaveAttribute("aria-current", "page");
-	await expect(allLink).toContainText("10");
+	await expect(allLink).toContainText("11");
 
 	for (const [groupId, label, members] of [
-		["workspace", "Workspace", ["app-shell", "owner-home", "settings"]],
+		["workspace", "Workspace", ["app-shell", "owner-home", "settings", "super-admin"]],
 		["data", "Data", ["dashboard", "list", "list-detail", "products"]],
 		["conversation", "Conversation", ["team-board", "chat", "onboarding"]],
 	] as const) {
