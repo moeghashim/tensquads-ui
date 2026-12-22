@@ -488,7 +488,7 @@
 	.catalog-sample-row { display: flex; align-items: center; gap: var(--ts-space-2); }
 	.catalog-chat { inline-size: 14rem; }
 	.catalog-chat__turn { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--ts-space-2); }
-	.catalog-dialog { display: grid; gap: var(--ts-space-2); inline-size: 14rem; padding: var(--ts-space-3); border: 1px solid var(--ts-panel-border); border-radius: var(--ts-radius-xl); background: var(--ts-panel); box-shadow: var(--ts-shadow-overlay); }
+	.catalog-dialog { box-sizing: border-box; display: grid; gap: var(--ts-space-2); inline-size: 14rem; padding: var(--ts-space-3); border: 1px solid var(--ts-panel-border); border-radius: var(--ts-radius-xl); background: var(--ts-panel); box-shadow: var(--ts-shadow-overlay); }
 	.catalog-dialog [data-slot="dialog-title"] { font-size: var(--ts-text-sm-font-size); line-height: var(--ts-text-sm-line-height); }
 	.catalog-dialog [data-slot="dialog-description"] { font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); }
 	.catalog-dialog__actions { margin-block-start: var(--ts-space-1); }
@@ -496,10 +496,9 @@
 	.catalog-tooltip__bubble { white-space: nowrap; }
 	.catalog-command { display: grid; gap: var(--ts-space-1); padding: var(--ts-space-2); border: var(--site-rule); border-radius: var(--ts-radius-md); background: var(--ts-surface-elevated); box-shadow: var(--ts-shadow-overlay); font-size: var(--ts-text-sm-font-size); }
 	.catalog-command span { padding-inline: var(--ts-space-2); }
-	.catalog-chart { display: grid; inline-size: 14rem; gap: var(--ts-space-1); }
+	.catalog-chart { display: grid; inline-size: 18rem; gap: var(--ts-space-1); }
 	.catalog-chart .ts-bar-chart__viewport { overflow: visible; padding-block: 0; }
-	.catalog-chart .ts-bar-chart__canvas { grid-template-columns: max-content minmax(0, 1fr) !important; }
-	.catalog-chart .ts-bar-chart__plot { block-size: var(--ts-space-16); padding-block-start: var(--ts-space-2); }
+	.catalog-chart :is(.ts-bar-chart__axis, .ts-bar-chart__plot) { block-size: var(--ts-space-16); padding-block-start: var(--ts-space-2); }
 	.catalog-chart .ts-bar-chart__column, .catalog-chart .ts-bar-chart__tick { min-inline-size: 0; margin-inline: var(--ts-space-0-5); text-align: center; }
 	.component-card__meta { min-inline-size: 0; }
 	.component-card__meta strong { color: var(--ts-text-emphasis); font-size: var(--ts-text-sm-font-size); overflow-wrap: anywhere; }

@@ -78,6 +78,7 @@ function ComponentsPage() {
 				return (
 					<Link
 						className="idx-card component-card"
+						data-play-card=""
 						to="/components/$name"
 						params={{ name }}
 						search={componentSearch}
