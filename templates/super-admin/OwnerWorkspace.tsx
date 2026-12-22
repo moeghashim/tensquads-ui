@@ -117,7 +117,13 @@ export function OwnerWorkspace({
 							)
 						}
 					/>
-					{offline && <AlertBanner tone="danger" locale={locale} title={copy.squadOffline} />}
+					{offline && (
+						<AlertBanner
+							tone="danger"
+							locale={locale}
+							title={store.waitingOrders ? `${copy.squadOffline} ${copy.ordersWaiting}` : copy.squadOffline}
+						/>
+					)}
 					{paused && <AlertBanner tone="info" locale={locale} title={copy.storePaused} />}
 					<div className="ts-stat-grid super-admin-workspace__stats">
 						<StatTile

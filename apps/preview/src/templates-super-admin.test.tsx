@@ -216,6 +216,36 @@ const openOwnerView = async () => {
 	return screen.getByRole("region", { name: "Viewing as owner" });
 };
 
+test.each(["leave", "expiry"])("local history keeps the opening time after %s", async (end) => {
+	vi.useFakeTimers();
+	const { rerender } = render(<SuperAdmin stores={sampleStores} now="2026-12-22T14:20Z" />);
+	const bar = await openOwnerView();
+	rerender(<SuperAdmin stores={sampleStores} now="2026-12-22T15:20Z" />);
+	if (end === "expiry") {
+		await act(() => vi.advanceTimersByTimeAsync(HOUR));
+		fireEvent.click(screen.getByRole("button", { name: "العربية" }));
+		expect(
+			within(screen.getByRole("main")).getByText("انتهت الساعة، وانتهى استعراض مشويات المرفأ كمالك."),
+		).toBeTruthy();
+		fireEvent.click(screen.getByRole("button", { name: "English" }));
+	} else {
+		fireEvent.click(within(bar).getByRole("button", { name: "Leave" }));
+		await act(async () => {});
+	}
+	expect(screen.getByRole("cell", { name: /14:20/ })).toBeTruthy();
+	fireEvent.click(screen.getByRole("button", { name: "Access log" }));
+	expect(screen.getByRole("cell", { name: /14:20/ })).toBeTruthy();
+});
+
+test("an offline squad reports waiting orders only when the queue has orders", async () => {
+	const store = byId("harbor-grill");
+	const { rerender } = render(<SuperAdmin stores={[{ ...store, waitingOrders: 0 }]} />);
+	await openOwnerView();
+	expect(screen.getByText("Your squad is offline.")).toBeTruthy();
+	rerender(<SuperAdmin stores={[store]} />);
+	expect(screen.getByText("Your squad is offline. Orders are waiting.")).toBeTruthy();
+});
+
 test.each([true, false])("expiry ends the visit with an unanswered leave (manual: %s)", async (manual) => {
 	vi.useFakeTimers();
 	const onLeave = vi.fn(() => new Promise<void>(() => {}));
@@ -319,6 +349,7 @@ test("pending changes keep the dialog open and show a refusal in place", async (
 	fireEvent.change(input, { target: { value: "Fix a price" } });
 	fireEvent.click(within(dialog).getByRole("button", { name: "Allow changes", hidden: true }));
 	const cancel = within(dialog).getByRole("button", { name: "Cancel", hidden: true });
+	expect(input).toHaveProperty("readOnly", true);
 	expect(cancel).toHaveProperty("disabled", true);
 	fireEvent.click(cancel);
 	fireEvent.keyDown(input, { key: "Escape" });
@@ -327,6 +358,7 @@ test("pending changes keep the dialog open and show a refusal in place", async (
 	expect(allow).toHaveBeenCalledTimes(1);
 	await act(async () => refuse());
 	expect(screen.getByText("Changes could not be turned on. You are still viewing only.")).toBeTruthy();
+	expect(input).toHaveProperty("readOnly", false);
 	expect(cancel).toHaveProperty("disabled", false);
 });
 

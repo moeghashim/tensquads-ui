@@ -90,9 +90,11 @@ type Session = {
 	store: StoreRecord;
 	mode: "view" | "edit";
 	reason?: string;
+	openedAt: string;
 	startedAt: number;
 	endsAt: number;
 };
+type Notice = { kind: "openFailed" | "expired" | "left"; store: StoreRecord["name"] };
 const VISIT_LENGTH = 60 * 60 * 1000;
 
 /** Moves focus to the title or to one section after a screen opens. */
@@ -242,7 +244,7 @@ function Admin({
 	const visits = hostVisits ?? (hostStores ? localVisits : [...localVisits, ...sampleVisits]);
 	const ui = makeUi(locale, { currency, headingLevel, onRetry });
 	const [list, setList] = useState<ListChoice>(firstChoice);
-	const [message, setMessage] = useState("");
+	const [message, setMessage] = useState<string | Notice>("");
 	const [screen, setScreen] = useState<Screen>({ name: "stores" });
 	const { stores, restartsOf, restart } = useRestarts(given, now, onRestartServer, (kind, done) =>
 		setMessage(
@@ -254,10 +256,12 @@ function Admin({
 	const [opening, setOpening] = useState<string>();
 	const [leaving, setLeaving] = useState(false);
 	const [leaveFailed, setLeaveFailed] = useState(false);
-	const [notice, setNotice] = useState<
-		{ tone: "info"; text: string } | { tone: "danger"; store: StoreRecord["name"] }
-	>();
+	const [notice, setNotice] = useState<Notice>();
+	const noticeText = ({ kind, store }: Notice) =>
+		fill(kind === "left" ? ui.copy.announce.left : ui.copy[kind], { store: text(store, locale) });
+	const announcement = typeof message === "string" ? message : noticeText(message);
 	const openingRef = useRef(false);
+	const displayedNow = useRef(now);
 	const pendingLeave = useRef<number | undefined>(undefined);
 	const store = "id" in screen ? stores.find((item) => item.id === screen.id) : undefined;
 	const hostView = views.find((item) => item.id === view);
@@ -276,12 +280,18 @@ function Admin({
 		try {
 			await onOpenAsOwner?.(id);
 			const startedAt = Date.now();
-			setSession({ store: target, mode: "view", startedAt, endsAt: startedAt + VISIT_LENGTH });
+			setSession({
+				store: target,
+				mode: "view",
+				openedAt: displayedNow.current,
+				startedAt,
+				endsAt: startedAt + VISIT_LENGTH,
+			});
 			setLeaveFailed(false);
 			open({ name: "store", id }, "bar");
 			setMessage(fill(ui.copy.announce.viewing, { store: text(target.name, locale) }));
 		} catch {
-			setNotice({ tone: "danger", store: target.name });
+			setNotice({ kind: "openFailed", store: target.name });
 		} finally {
 			openingRef.current = false;
 			setOpening(undefined);
@@ -298,7 +308,7 @@ function Admin({
 				id: `visit-${visit.startedAt}`,
 				admin: admin.name,
 				storeId,
-				at: now,
+				at: visit.openedAt,
 				mode: visit.mode === "edit" ? "changes" : "view",
 				reason: visit.reason,
 				seconds: Math.floor((Math.min(Date.now(), visit.endsAt) - visit.startedAt) / 1000),
@@ -307,14 +317,13 @@ function Admin({
 		}
 		setSession(undefined);
 		open(store ? { name: "store", id: storeId } : { name: "stores" });
-		const message = fill(expired ? ui.copy.expired : ui.copy.announce.left, {
-			store: text(visit.store.name, locale),
-		});
-		if (expired || !store) setNotice({ tone: "info", text: message });
-		setMessage(message);
+		const departure: Notice = { kind: expired ? "expired" : "left", store: visit.store.name };
+		if (expired || !store) setNotice(departure);
+		setMessage(departure);
 	};
 	const finishCurrent = useRef(finish);
 	useLayoutEffect(() => {
+		displayedNow.current = now;
 		finishCurrent.current = finish;
 	});
 	const leave = async (visit: Session, expired: boolean) => {
@@ -393,16 +402,16 @@ function Admin({
 					)}
 				</OwnerView>
 				<p className="ts-visually-hidden" role="status">
-					{message}
+					{announcement}
 				</p>
 			</div>
 		);
 	}
 
-	const banner =
-		notice?.tone === "danger"
-			? { tone: "danger" as const, text: fill(ui.copy.openFailed, { store: text(notice.store, locale) }) }
-			: notice;
+	const banner = notice && {
+		tone: notice.kind === "openFailed" ? ("danger" as const) : ("info" as const),
+		text: noticeText(notice),
+	};
 	const Rail = embedded ? "div" : "aside";
 	const Main = embedded ? "div" : "main";
 	return (
@@ -465,7 +474,7 @@ function Admin({
 				)}
 			</Main>
 			<p className="ts-visually-hidden" role="status">
-				{message}
+				{announcement}
 			</p>
 		</div>
 	);

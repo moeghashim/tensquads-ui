@@ -137,6 +137,7 @@ function AskForm({ ui, busy, onAllow }: { ui: Ui; busy: boolean; onAllow: (reaso
 				<FieldLabel>{copy.ask.label}</FieldLabel>
 				<Input
 					value={reason}
+					readOnly={busy}
 					required
 					autoComplete="off"
 					onChange={(event) => {
