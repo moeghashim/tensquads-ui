@@ -1,3 +1,4 @@
+import { findAreaGap } from "@tensquads/ui/react";
 import { describe, expect, test } from "vitest";
 import { getDefaultAppliedGapIds, getPathDataset } from "./data/onboarding-data.js";
 import {
@@ -79,5 +80,37 @@ describe("resolveWebsiteSections gap-card mapping", () => {
 		const arStory = arSections.find((s) => s.id === "story");
 		expect(arStory?.tag).toBe("تحضير خلال ١٨ دقيقة وتغليف مهوّى");
 		expect(arStory?.appliedInsights[0]?.highlight).toContain("١٨ دقيقة");
+	});
+});
+
+/** Great-circle distance in metres. */
+function metres(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+	const rad = Math.PI / 180;
+	const h =
+		Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 +
+		Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lng - a.lng) * rad) / 2) ** 2;
+	return 2 * 6_371_008.8 * Math.asin(Math.sqrt(h));
+}
+
+describe.each(["burgers", "cafe", "cantina"] as const)("the %s places", (path) => {
+	const dataset = getPathDataset(path);
+
+	test("are as far from the spot on the map as in the data", () => {
+		for (const competitor of dataset.competitors) {
+			expect(Math.abs(metres(dataset.spot, competitor) - competitor.distanceKm * 1000), competitor.id).toBeLessThan(50);
+			expect(competitor.distanceKm, competitor.id).toBeLessThanOrEqual(dataset.radiusKm);
+		}
+	});
+
+	test("have no text that claims a side the data does not show", () => {
+		const direction = findAreaGap({
+			spot: dataset.spot,
+			places: dataset.competitors,
+			radiusKm: dataset.radiusKm,
+		})?.direction;
+		expect(direction ?? null).toBe({ burgers: "east", cafe: "west", cantina: null }[path]);
+		const text = JSON.stringify([dataset.copy, dataset.gaps, dataset.websiteSections]);
+		expect(text).not.toMatch(/(north|south|east|west)(ern)? side|to the (north|south|east|west)\b/i);
+		expect(text).not.toMatch(/الجهة (الشمالية|الجنوبية|الشرقية|الغربية)/);
 	});
 });

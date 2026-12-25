@@ -284,8 +284,8 @@ describe("OnboardingDemo", () => {
 
 	test.each([
 		["burgers", "Olaya District", "حي العليا"],
-		["cafe", "Cedar Quarter", "حي الأرز"],
-		["cantina", "Palm Promenade", "ممشى النخيل"],
+		["cafe", "As Sulaymaniyah", "حي السليمانية"],
+		["cantina", "Hittin", "حي حطين"],
 	] as const)("offers only the fixed %s district and price before research", (path, districtEn, districtAr) => {
 		for (const locale of ["en", "ar"] as const) {
 			const copy = INTERVIEW_COPY[locale];
@@ -655,7 +655,7 @@ describe("OnboardingDemo build status rail", () => {
 		render(<OnboardingDemo />);
 		const nav = within(screen.getByRole("navigation"));
 		fireEvent.click(screen.getByRole("button", { name: "Specialty coffee & matcha café" }));
-		fireEvent.click(screen.getByRole("button", { name: "Cedar Quarter · open from 6 am" }));
+		fireEvent.click(screen.getByRole("button", { name: "As Sulaymaniyah · open from 6 am" }));
 		fireEvent.click(screen.getByRole("button", { name: "Mid-range (SAR 20–24)" }));
 		fireEvent.click(nav.getByRole("button", { name: "Market" }));
 		fireEvent.click(screen.getByRole("button", { name: "Use this", pressed: false }));
@@ -701,7 +701,7 @@ describe("OnboardingDemo build status rail", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Specialty coffee & matcha café" }));
 		fireEvent.click(within(screen.getByRole("navigation")).getByRole("button", { name: "Market" }));
 		expect(
-			screen.getByRole("heading", { level: 1, name: /^Cedar Quarter café market research/ }),
+			screen.getByRole("heading", { level: 1, name: /^As Sulaymaniyah café market research/ }),
 		).toBeInTheDocument();
 		const done = within(rail()).getByRole("list", { name: "Done" });
 		expect(within(done).getByText("Specialty coffee & matcha café")).toBeInTheDocument();

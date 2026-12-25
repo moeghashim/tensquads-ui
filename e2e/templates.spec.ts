@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 import { filterRoutes, isRoutePrefixSelected, isRouteSelected } from "./helpers/e2e-filters";
 import { expectAccessible, expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { blockStreets } from "./helpers/streets";
+
+test.beforeEach(async ({ page }) => {
+	await blockStreets(page);
+});
 
 const templates = [
 	["owner-home", "OwnerHome.tsx", "Dune Loaf Bakery", "مخبز رغيف الكثبان"],
@@ -152,7 +157,7 @@ const templateDocs = {
 		en: "Onboarding demo",
 		ar: "عرض التأسيس التفاعلي",
 		components: [
-			"CompetitorMap",
+			"AreaMap",
 			"HoursGrid",
 			"WebsiteBuildFrame",
 			"BuildStatus",

@@ -2,12 +2,12 @@
 
 import {
 	ActivityFeed,
+	AreaMap,
+	type AreaMapPlace,
 	Badge,
 	Bars,
 	Button,
 	Card,
-	CompetitorMap,
-	type CompetitorMapPlace,
 	DataTable,
 	type DataTableColumn,
 	type DataTableRow,
@@ -230,11 +230,12 @@ export function ResearchStage({
 		},
 	];
 
-	const mapPlaces: CompetitorMapPlace[] = filteredCompetitors.map((comp) => ({
+	const mapPlaces: AreaMapPlace[] = filteredCompetitors.map((comp) => ({
 		id: comp.id,
 		number: comp.pin,
 		name: comp[locale].name,
-		position: { x: comp.x, y: comp.y },
+		lat: comp.lat,
+		lng: comp.lng,
 		details: {
 			badge: comp[locale].priceLabel,
 			facts: [
@@ -405,10 +406,11 @@ export function ResearchStage({
 					subtitle={copy.mapSubtitle}
 					count={formatOnboardingNumber(filteredCompetitors.length, locale)}
 				>
-					<CompetitorMap
-						areaLabel={dataset.districtLabel[locale]}
-						radius={dataset.radiusLabel[locale]}
-						spot={{ position: { x: 50, y: 50 }, label: copy.yourSpot }}
+					<AreaMap
+						label={`${copy.mapLabel}${locale === "ar" ? " في " : " in "}${dataset.districtLabel[locale]}`}
+						status={`${dataset.districtLabel[locale]}${locale === "ar" ? "، " : ", "}${dataset.radiusLabel[locale]}`}
+						spot={{ ...dataset.spot, label: copy.yourSpot }}
+						radiusKm={dataset.radiusKm}
 						places={mapPlaces}
 						selectedId={resolvedSelectedId}
 						onSelectedChange={(id) => {
