@@ -130,8 +130,8 @@ export async function capturePreviewScreenshots(
 	if (original) await page.setViewportSize(original);
 }
 
-export async function expectNoHorizontalScroll(page: Page) {
-	await page.setViewportSize({ width: 390, height: 844 });
+export async function expectNoHorizontalScroll(page: Page, width = 390) {
+	await page.setViewportSize({ width, height: 844 });
 	const dimensions = await page.evaluate(() => ({
 		viewport: document.documentElement.clientWidth,
 		content: document.documentElement.scrollWidth,
