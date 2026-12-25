@@ -514,6 +514,7 @@ function Specimen({
 				<AreaMap
 					locale={locale}
 					radiusKm={2}
+					source={null}
 					spot={{ lat: 24.6935, lng: 46.685, label: locale === "ar" ? "موقعك" : "Your spot" }}
 					renderDetails={null}
 					places={[

@@ -1,3 +1,4 @@
+import { dragThreshold } from "@ui-sdk/core";
 import { type RefObject, useEffect, useState } from "react";
 import type { Camera } from "./camera.js";
 
@@ -5,7 +6,7 @@ const HINT_MS = 1600;
 
 /**
  * A mouse drags the map. A wheel and one finger scroll the page. Two fingers move and zoom the map. Returns true
- * while the hint for one finger shows.
+ * while the hint shows: one finger started sideways, so the person tries to move the map.
  */
 export function useGestures(stage: RefObject<HTMLDivElement | null>, camera: Camera, enabled: boolean): boolean {
 	const [hint, setHint] = useState(false);
@@ -21,14 +22,16 @@ export function useGestures(stage: RefObject<HTMLDivElement | null>, camera: Cam
 		const onControl = (target: EventTarget | null) => target instanceof Element && target.closest("button, a");
 		const pointerdown = (event: PointerEvent) => {
 			if (event.pointerType !== "mouse" || event.button !== 0 || onControl(event.target)) return;
-			camera.stop();
 			drag = { x: event.clientX, y: event.clientY };
 			node.setPointerCapture?.(event.pointerId);
-			node.toggleAttribute("data-dragging", true);
 		};
 		const pointermove = (event: PointerEvent) => {
 			if (!drag) return;
-			camera.zoom(1, { pan: [event.clientX - drag.x, event.clientY - drag.y] });
+			const dx = event.clientX - drag.x;
+			const dy = event.clientY - drag.y;
+			if (!node.hasAttribute("data-dragging") && Math.max(Math.abs(dx), Math.abs(dy)) < dragThreshold) return;
+			node.toggleAttribute("data-dragging", true);
+			camera.zoom(1, { pan: [dx, dy] });
 			drag = { x: event.clientX, y: event.clientY };
 		};
 		const pointerup = () => {
@@ -49,7 +52,6 @@ export function useGestures(stage: RefObject<HTMLDivElement | null>, camera: Cam
 			single = event.touches.length === 1 && first ? { x: first.clientX, y: first.clientY } : null;
 			fingers = event.touches.length >= 2 ? center(event) : null;
 			if (fingers) {
-				camera.stop();
 				clearTimeout(timer);
 				setHint(false);
 			}
@@ -59,13 +61,18 @@ export function useGestures(stage: RefObject<HTMLDivElement | null>, camera: Cam
 			if (fingers && event.touches.length >= 2) {
 				event.preventDefault();
 				const next = center(event);
+				if (next.x === fingers.x && next.y === fingers.y && next.distance === fingers.distance) return;
 				camera.zoom(fingers.distance ? next.distance / fingers.distance : 1, {
 					at: camera.fromAnchor(fingers.x, fingers.y),
 					pan: [next.x - fingers.x, next.y - fingers.y],
 				});
 				fingers = next;
-			} else if (single && first && Math.hypot(first.clientX - single.x, first.clientY - single.y) > 10) {
+			} else if (single && first) {
+				const [across, down] = [Math.abs(first.clientX - single.x), Math.abs(first.clientY - single.y)];
+				if (Math.hypot(across, down) < 10) return;
 				single = null;
+				// A vertical move scrolls the page, and that needs no hint.
+				if (across <= down) return;
 				setHint(true);
 				clearTimeout(timer);
 				timer = setTimeout(() => setHint(false), HINT_MS);

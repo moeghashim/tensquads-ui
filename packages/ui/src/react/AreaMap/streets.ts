@@ -1,5 +1,5 @@
 import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import type { Camera, StreetsMap } from "./camera.js";
 import { loadMapLibre } from "./maplibre.js";
@@ -60,14 +60,16 @@ export function useStreets({
 	map: RefObject<StreetsMap | null>;
 	camera: Camera;
 	near: boolean;
-	source: AreaMapSource;
+	source: AreaMapSource | null;
 	locale: Locale;
 	keepClear: readonly KeepClear[];
 }): StreetsStatus {
 	const [status, setStatus] = useState<StreetsStatus>("loading");
 	const [created, setCreated] = useState<MapLibreMap | null>(null);
 	const theme = useThemeChanges();
-	const { tiles, glyphs } = source;
+	// With no source there is no download and no request.
+	const tiles = source?.tiles;
+	const glyphs = source?.glyphs;
 	const points = JSON.stringify(keepClear);
 	// The style that the map has, so that a change of theme, language or places replaces it one time.
 	const styleKey = `${locale}|${theme}|${points}`;
@@ -75,13 +77,18 @@ export function useStreets({
 	current.current = {
 		key: styleKey,
 		style: (node) =>
-			streetStyle({ colors: readColors(node), locale, source: { tiles, glyphs }, keepClear: JSON.parse(points) }),
+			streetStyle({
+				colors: readColors(node),
+				locale,
+				source: { tiles: tiles!, glyphs: glyphs! },
+				keepClear: JSON.parse(points),
+			}),
 	};
 	const applied = useRef("");
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const node = host.current;
-		if (!near || !node) return;
+		if (!near || !node || !tiles) return;
 		if (!hasWebGL()) {
 			setStatus("plain");
 			return;
@@ -99,6 +106,7 @@ export function useStreets({
 			.then((lib) => {
 				if (off) return;
 				let loaded = false;
+				let hasStreets = false;
 				made = new lib.Map({
 					container: node,
 					...camera.camera(),
@@ -114,16 +122,24 @@ export function useStreets({
 						made?.addImage(id, { ...size, data: new Uint8Array(size.width * size.height * 4) });
 					}
 				});
-				// A tile or a glyph that fails leaves a hole. A style or a source that fails leaves nothing to show.
+				const tilesLoaded = made.on("sourcedata", (event) => {
+					if (event.sourceId === "streets" && event.tile?.latestRawTileData) hasStreets = true;
+				});
+				made.once("webglcontextlost", fail);
 				made.on("error", (event) => {
 					if (!loaded && !("tile" in event)) fail();
 				});
 				made.once("load", () => {
+					if (off || !made) return;
+					tilesLoaded.unsubscribe();
+					if (!hasStreets) return fail();
 					loaded = true;
-					if (!off) setStatus("ready");
+					setStatus("ready");
 				});
 				map.current = made;
-				setCreated(made);
+				made.once("style.load", () => {
+					if (!off && made) setCreated(made);
+				});
 			})
 			.catch(() => {
 				if (!off) fail();
@@ -141,9 +157,9 @@ export function useStreets({
 	useEffect(() => {
 		if (!created || !host.current || map.current !== created || applied.current === styleKey) return;
 		applied.current = styleKey;
-		created.setStyle(current.current.style(host.current), { diff: created.isStyleLoaded() === true });
+		created.setStyle(current.current.style(host.current), { diff: true });
 		camera.apply();
 	}, [created, styleKey, host, map, camera]);
 
-	return status;
+	return tiles ? status : "plain";
 }

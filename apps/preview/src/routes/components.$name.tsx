@@ -1381,7 +1381,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty />;
 	}
 	if (name === "AreaMap") {
-		return <AreaMapPreview key={locale} locale={locale} stream={stream ?? null} />;
+		return <AreaMapPreview locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "CompetitorMap") {
 		return <CompetitorMapPreview key={locale} locale={locale} stream={stream ?? null} />;

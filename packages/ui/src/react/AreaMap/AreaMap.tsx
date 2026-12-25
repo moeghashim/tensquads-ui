@@ -7,6 +7,7 @@ import {
 	type ReactNode,
 	useContext,
 	useEffect,
+	useEffectEvent,
 	useLayoutEffect,
 	useMemo,
 	useRef,
@@ -38,7 +39,8 @@ export interface AreaMapProps extends Omit<HTMLAttributes<HTMLDivElement>, "chil
 	status?: ReactNode;
 	label?: string;
 	locale?: Locale;
-	source?: AreaMapSource;
+	/** `null` draws the plain ground and asks no service. */
+	source?: AreaMapSource | null;
 }
 
 const TEXT = {
@@ -128,7 +130,7 @@ export function AreaMap({
 }: AreaMapProps) {
 	const text = TEXT[locale];
 	const provided = useContext(SourceContext);
-	const streetsSource = source ?? provided;
+	const streetsSource = source === undefined ? provided : source;
 	const numbers = useMemo(() => new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US"), [locale]);
 
 	const sorted = useMemo(() => places.filter(isPoint).sort((a, b) => a.number - b.number), [places]);
@@ -141,7 +143,11 @@ export function AreaMap({
 		() => (radius !== null && isPoint({ lat, lng }) ? ringPoints({ lat, lng }, radius) : null),
 		[lat, lng, radius],
 	);
-	const fit = useMemo(() => fitPoints(ring ?? (center ? [center, ...sorted] : sorted)), [ring, center, sorted]);
+	const gapShape = center && gap && gap.shape.length > 2 && gap.shape.every(isPoint) ? gap.shape : null;
+	const fit = useMemo(
+		() => fitPoints(ring ?? (center ? [center, ...sorted, ...(gapShape ?? [])] : sorted)),
+		[ring, center, sorted, gapShape],
+	);
 	const padding = ring ? RING_PADDING : PLACES_PADDING;
 
 	const [uncontrolled, setUncontrolled] = useState<string | null>(defaultSelectedId);
@@ -166,29 +172,48 @@ export function AreaMap({
 		map,
 		camera,
 		near,
-		source: streetsSource,
+		source: fit.empty ? null : streetsSource,
 		locale,
 		keepClear,
 	});
+	const positionCamera = useEffectEvent((transition: "play" | "plain" | "ready") => {
+		const id = stage.current?.querySelector<HTMLElement>(".ts-area-map__pin:focus")?.dataset.placeId;
+		const focused = sorted.find((item) => item.id === id);
+		if (transition === "play" && !focused) return camera.fly(FLY_MS);
+		if (transition !== "ready") camera.home();
+		if (focused) camera.reveal(place(fit, focused));
+	});
+	useLayoutEffect(() => {
+		if (streets !== "loading") positionCamera(streets);
+	}, [streets]);
 	const hint = useGestures(stage, camera, streets === "ready");
 
 	// The server HTML and reduced motion show the end state. Otherwise the parts wait for the streets and then land.
 	const [motion, setMotion] = useState<"wait" | "play" | undefined>(undefined);
-	const firstIds = useRef<readonly string[]>(placeIds);
+	// The places that are there when the motion starts land one after the other. A later place lands at once.
+	const [landing, setLanding] = useState<readonly (string | null)[]>([]);
+	const removed = (id: string | null) => id !== null && !placeIds.includes(id);
+	if (landing.some(removed)) setLanding(landing.map((id) => (removed(id) ? null : id)));
+	const latestIds = useRef(placeIds);
+	latestIds.current = placeIds;
 	useLayoutEffect(() => {
 		if (!reducedMotion()) setMotion("wait");
 	}, []);
 	useEffect(() => {
 		if (motion !== "wait" || !near) return;
+		const play = () => {
+			setLanding(latestIds.current);
+			setMotion("play");
+		};
 		if (streets === "loading") {
-			const timer = setTimeout(() => setMotion("play"), INTRO_WAIT_MS);
+			const timer = setTimeout(play, INTRO_WAIT_MS);
 			return () => clearTimeout(timer);
 		}
-		setMotion("play");
+		play();
 	}, [motion, near, streets]);
 	useLayoutEffect(() => {
-		if (motion === "play") camera.fly(FLY_MS);
-	}, [motion, camera]);
+		if (motion === "play") positionCamera("play");
+	}, [motion]);
 
 	const selected = sorted.find((item) => item.id === activeId) ?? null;
 	const details =
@@ -201,7 +226,6 @@ export function AreaMap({
 	const spotAt = center ? place(fit, center) : null;
 	const path = (points: readonly { lat: number; lng: number }[]) =>
 		`M${points.map((point) => place(fit, point).join(" ")).join("L")}Z`;
-	const gapShape = center && gap && gap.shape.length > 2 && gap.shape.every(isPoint) ? gap.shape : null;
 	// The label sits between the middle of the outer arc and the middle of the inner arc.
 	const gapAt = gapShape
 		? (() => {
@@ -265,11 +289,12 @@ export function AreaMap({
 						const isSelected = activeId === item.id;
 						const dimmed = Boolean(item.dimmed) || Boolean(highlightIds && !highlightIds.includes(item.id));
 						const at = place(fit, item);
-						const first = firstIds.current.indexOf(item.id);
+						const first = landing.indexOf(item.id);
 						return (
 							<Parts.Pin
 								key={item.id}
 								value={item.id}
+								data-place-id={item.id}
 								label={[number, item.name, ...(dimmed ? [text.dimmed] : [])].join(text.separator)}
 								selected={isSelected}
 								dimmed={dimmed}
@@ -315,11 +340,15 @@ export function AreaMap({
 						</Button>
 					</div>
 				) : null}
-				<p className="ts-area-map__hint" aria-hidden="true" data-show={hint ? "" : undefined}>
-					{text.hint}
-				</p>
-				<div className="ts-area-map__credit" dir="ltr">
-					{streetsSource.attribution}
+				<div className="ts-area-map__foot">
+					<p className="ts-area-map__hint" aria-hidden="true" data-show={hint ? "" : undefined}>
+						{text.hint}
+					</p>
+					{streetsSource ? (
+						<div className="ts-area-map__credit" dir="ltr">
+							{streetsSource.attribution}
+						</div>
+					) : null}
 				</div>
 			</Parts.Canvas>
 

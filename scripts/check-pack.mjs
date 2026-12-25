@@ -202,7 +202,12 @@ async function proveLazyMap(fixtureDir, bundle) {
 		"map",
 		`import { AreaMap } from "@tensquads/ui/react";
 import { createRoot } from "react-dom/client";
-createRoot(document.body).render(<AreaMap />);
+const spot = { lat: 24.6935, lng: 46.685, label: "Your spot" };
+const places = [
+	{ id: "griddle", number: 1, name: "Griddle & Co.", lat: 24.6953, lng: 46.6816 },
+	{ id: "stack", number: 2, name: "Stack & Bun", lat: 24.688, lng: 46.676 },
+];
+createRoot(document.body).render(<AreaMap spot={spot} places={places} />);
 `,
 	);
 	const holdsMap = (chunk) => chunk.moduleIds.some((id) => /\/node_modules\/maplibre-gl\//.test(id));

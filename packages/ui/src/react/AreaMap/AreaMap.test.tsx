@@ -1,12 +1,14 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { AreaMap } from "./AreaMap.js";
 import { AreaMapDataProvider, AreaMapSourceProvider } from "./context.js";
 import { findAreaGap } from "./gap.js";
 import { destination } from "./geo.js";
+import * as maplibre from "./maplibre.js";
+import { carryView, type Framing, fitPoints, fitWidth, place, type View } from "./project.js";
 import type { AreaMapPlace } from "./types.js";
 
 declare global {
@@ -31,6 +33,7 @@ const PLACES: AreaMapPlace[] = [
 ];
 const pins = () => screen.getAllByRole("button").map((button) => button.getAttribute("aria-label"));
 const pin = (name: string) => screen.getByRole("button", { name });
+const delay = (name: string) => pin(name).style.getPropertyValue("--ts-map-delay");
 const credit = () => document.querySelector(".ts-area-map__credit");
 
 describe("AreaMap", () => {
@@ -86,12 +89,131 @@ describe("AreaMap", () => {
 		expect(screen.getByRole("link", { name: "OpenStreetMap" })).toBeInTheDocument();
 	});
 
+	it.each([0, 90, 180, 270])("fits the entire gap opposite a place at %i degrees without a ring", (bearing) => {
+		const places = [{ ...PLACES[0]!, ...at(bearing, 2) }];
+		const gap = findAreaGap({ spot: SPOT, places });
+		const { container } = render(<AreaMap spot={SPOT} places={places} gap={gap} />);
+		const shape = container.querySelector(".ts-area-map__gap")!;
+		const [left, top, width, height] = shape.closest("svg")!.getAttribute("viewBox")!.split(" ").map(Number);
+		const vertices = shape.getAttribute("d")!.slice(1, -1).split("L");
+		expect(vertices.length).toBeGreaterThan(2);
+		for (const vertex of vertices) {
+			const [x, y] = vertex.split(" ").map(Number);
+			expect(x).toBeGreaterThanOrEqual(left! - 0.000001);
+			expect(x).toBeLessThanOrEqual(left! + width! + 0.000001);
+			expect(y).toBeGreaterThanOrEqual(top! - 0.000001);
+			expect(y).toBeLessThanOrEqual(top! + height! + 0.000001);
+		}
+	});
+
+	it("skips WebGL on empty maps and resumes when valid places return", () => {
+		vi.stubGlobal("WebGL2RenderingContext", class {});
+		const probe = vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+		try {
+			const map = (places: AreaMapPlace[]) => <AreaMap spot={{ ...SPOT, lat: Number.NaN }} places={places} />;
+			const { rerender } = render(map([]));
+			expect(screen.getByRole("region")).toHaveAttribute("data-streets", "plain");
+			expect(probe).not.toHaveBeenCalled();
+			rerender(map(PLACES));
+			expect(probe).toHaveBeenCalledWith("webgl2");
+			probe.mockClear();
+			rerender(map([]));
+			expect(probe).not.toHaveBeenCalled();
+			rerender(map(PLACES));
+			expect(probe).toHaveBeenCalledWith("webgl2");
+		} finally {
+			probe.mockRestore();
+			vi.unstubAllGlobals();
+		}
+	});
+
 	// Math differs in the last digits between a server and a browser. Long decimals would not hydrate.
 	it("draws the ring with rounded positions", () => {
 		render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
 		const path = document.querySelector(".ts-area-map__ring")?.getAttribute("d");
 		expect(path).toMatch(/^M/);
 		expect(path).not.toMatch(/\.\d{8,}/);
+	});
+
+	it("lands the first places one after the other and a later place at once", () => {
+		const { rerender } = render(<AreaMap spot={SPOT} places={PLACES.slice(0, 2)} radiusKm={2} />);
+		expect(screen.getByRole("region")).toHaveAttribute("data-motion", "play");
+		expect([delay("1, Griddle & Co."), delay("3, Stack & Bun")]).toEqual(["900ms", "1120ms"]);
+		rerender(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
+		expect(delay("2, Olaya Smash House, dimmed")).toBe("0ms");
+		expect(delay("3, Stack & Bun")).toBe("1120ms");
+	});
+
+	it("lands a returning pin immediately without changing the other pins' delays", () => {
+		const { rerender } = render(<AreaMap spot={SPOT} places={PLACES} />);
+		const last = delay("3, Stack & Bun");
+		expect(delay("1, Griddle & Co.")).toBe("900ms");
+		rerender(<AreaMap spot={SPOT} places={PLACES.filter((place) => place.id !== "griddle")} />);
+		expect(delay("3, Stack & Bun")).toBe(last);
+		rerender(<AreaMap spot={SPOT} places={PLACES} />);
+		expect(delay("1, Griddle & Co.")).toBe("0ms");
+		expect(delay("3, Stack & Bun")).toBe(last);
+	});
+
+	it("asks no service with a null source, from the prop or the provider", () => {
+		for (const map of [
+			<AreaMap key="prop" spot={SPOT} places={PLACES} source={null} />,
+			<AreaMapSourceProvider key="provider" source={null}>
+				<AreaMap spot={SPOT} places={PLACES} />
+			</AreaMapSourceProvider>,
+		]) {
+			render(map);
+			expect(screen.getByRole("region")).toHaveAttribute("data-streets", "plain");
+			expect(credit()).toBeNull();
+			expect(screen.queryByRole("button", { name: "Zoom in" })).toBeNull();
+			cleanup();
+		}
+	});
+
+	it("removes the old map before it can request the new spot when source becomes null", async () => {
+		const jumpTo = vi.fn();
+		const remove = vi.fn();
+		class StreetMap {
+			jumpTo = jumpTo;
+			remove = remove;
+			redraw = vi.fn();
+			setMissingStyleImageResolver = vi.fn();
+			on(event: string, listener: (data: unknown) => void) {
+				if (event === "sourcedata") listener({ sourceId: "streets", tile: { latestRawTileData: true } });
+				return { unsubscribe: vi.fn() };
+			}
+			once(event: string, listener: () => void) {
+				if (event === "load") listener();
+			}
+		}
+
+		vi.stubGlobal("WebGL2RenderingContext", class {});
+		vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+			getExtension: () => null,
+		} as unknown as WebGL2RenderingContext);
+		vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(700);
+		vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(440);
+		vi.spyOn(maplibre, "loadMapLibre").mockResolvedValue({
+			Map: StreetMap,
+		} as unknown as Awaited<ReturnType<typeof maplibre.loadMapLibre>>);
+		try {
+			const { rerender } = render(<AreaMap spot={SPOT} places={[]} radiusKm={2} />);
+			const map = screen.getByRole("region");
+			await waitFor(() => expect(map).toHaveAttribute("data-streets", "ready"));
+			fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+			await waitFor(() => expect(jumpTo).toHaveBeenCalled());
+			jumpTo.mockClear();
+
+			const london = { lat: 51.5, lng: -0.12, label: "London" };
+			rerender(<AreaMap spot={london} places={[]} radiusKm={2} source={null} />);
+			expect(map).toHaveAttribute("data-streets", "plain");
+			expect(screen.getByText("London")).toBeVisible();
+			expect(remove).toHaveBeenCalledOnce();
+			expect(jumpTo).not.toHaveBeenCalled();
+		} finally {
+			vi.restoreAllMocks();
+			vi.unstubAllGlobals();
+		}
 	});
 
 	it("takes the source from the provider, and the prop wins", () => {
@@ -175,6 +297,22 @@ describe("AreaMap in OpenUI", () => {
 		expect(pin("1, Griddle & Co., dimmed")).toHaveAttribute("aria-pressed", "true");
 	});
 
+	it("keeps the reader's selection until a shown id or a completed null arrives", () => {
+		const { rerender } = render(data("root = AreaMap()", true));
+		fireEvent.click(pin("3, Stack & Bun"));
+		rerender(data('root = AreaMap(null, 2, null, false, "gri', true));
+		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "true");
+		rerender(data('root = AreaMap(["stack"], 2, null, false, "griddle")', true));
+		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "true");
+		rerender(data('root = AreaMap(null, 2, null, false, "griddle")', true));
+		expect(pin("1, Griddle & Co.")).toHaveAttribute("aria-pressed", "true");
+		fireEvent.click(pin("3, Stack & Bun"));
+		rerender(data('root = AreaMap(null, 2, ["stack"])'));
+		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "true");
+		rerender(data("root = AreaMap(null, 2, null, false, null)"));
+		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "false");
+	});
+
 	it("renders the English and Arabic fixtures", () => {
 		const fixture = (locale: string) =>
 			readFileSync(resolve(import.meta.dirname, `AreaMap.fixture.${locale}.txt`), "utf8");
@@ -190,5 +328,40 @@ describe("AreaMap in OpenUI", () => {
 		rerender(view("ar"));
 		expect(screen.getByRole("region", { name: "مطاعم البرجر قرب موقعك" })).toBeInTheDocument();
 		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+	});
+});
+
+describe("a new fit", () => {
+	const size = { width: 700, height: 440 };
+	const around: Framing = { fit: fitPoints([SPOT, at(300, 0.4)]), padding: { x: 32, top: 56, bottom: 56 } };
+	const wider: Framing = { fit: fitPoints([SPOT, at(300, 0.4), at(120, 3)]), padding: { x: 16, top: 40, bottom: 20 } };
+	const pixel = ({ fit, padding }: Framing, view: View, point: { lat: number; lng: number }) => {
+		const unit = fitWidth({ fit, padding }, size) * view.k;
+		const [x, y] = place(fit, point);
+		return [
+			size.width / 2 + view.x + unit * x,
+			size.height / 2 + (padding.top - padding.bottom) / 2 + view.y + unit * y,
+		];
+	};
+
+	it("shows each ground point at the same pixel in the first frame", () => {
+		for (const view of [
+			{ k: 1, x: 0, y: 0 },
+			{ k: 2.5, x: 90, y: -40 },
+		]) {
+			const carried = carryView(view, around, wider, size);
+			for (const point of [SPOT, at(45, 0.8), at(200, 2)]) {
+				const [x, y] = pixel(around, view, point);
+				const [nextX, nextY] = pixel(wider, carried, point);
+				expect(nextX).toBeCloseTo(x!, 1);
+				expect(nextY).toBeCloseTo(y!, 1);
+			}
+		}
+	});
+
+	it("goes the short way across the 180 degree line", () => {
+		const west: Framing = { ...around, fit: fitPoints([{ lat: 0, lng: 179.99 }]) };
+		const east: Framing = { ...around, fit: fitPoints([{ lat: 0, lng: -179.99 }]) };
+		expect(Math.abs(carryView({ k: 1, x: 0, y: 0 }, west, east, size).x)).toBeLessThan(size.width * 10);
 	});
 });
