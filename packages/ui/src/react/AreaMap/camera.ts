@@ -127,7 +127,7 @@ export function useCamera({
 	const zoom = useCallback(
 		(factor: number, { at = [0, 0], pan = [0, 0], duration = 0 } = {}) => {
 			const { k, x, y } = view.current;
-			const next = clamp(k * factor, MIN_SCALE, MAX_SCALE);
+			const next = clamp(k * factor, Math.min(MIN_SCALE, k), Math.max(MAX_SCALE, k));
 			const ratio = next / k;
 			const target = {
 				k: next,
@@ -162,7 +162,7 @@ export function useCamera({
 		([fx, fy]: [number, number]) => {
 			const { padding: room } = latest.current;
 			const { width, height } = size.current;
-			const { k, x, y } = view.current;
+			const { k, x, y } = goal.current;
 			const unit = scale() * k;
 			const px = width / 2 + x + unit * fx;
 			const py = height / 2 + (room.top - room.bottom) / 2 + y + unit * fy;
@@ -195,7 +195,7 @@ export function useCamera({
 		const measure = () => {
 			const width = node.clientWidth;
 			const height = node.clientHeight;
-			if (width === size.current.width && height === size.current.height) return;
+			if (!width || !height || (width === size.current.width && height === size.current.height)) return;
 			const before = size.current.width ? scale() : 0;
 			size.current = { width, height };
 			streets.current?.resize();
@@ -226,7 +226,9 @@ export function useCamera({
 		const next = { fit, padding };
 		framing.current = next;
 		if (fit.empty) return home();
-		if (!size.current.width || before.fit.empty || sameFraming(before, next)) {
+		const unchanged = sameFraming(before, next);
+		if (!streets.current && moved.current && (!unchanged || !stage.current?.matches(":focus-within"))) return home();
+		if (!size.current.width || before.fit.empty || unchanged) {
 			apply();
 			return;
 		}
@@ -235,7 +237,7 @@ export function useCamera({
 		apply();
 		if (!moved.current) moveTo(HOME, REFIT_MS);
 		else if (!sameView(view.current, goal.current)) moveTo(goal.current, REFIT_MS);
-	}, [apply, home, moveTo, fit, padding]);
+	}, [apply, home, moveTo, fit, padding, stage, streets]);
 
 	return useMemo(
 		() => ({ apply, camera, zoom, home, fly, stop, reveal, fromAnchor }),

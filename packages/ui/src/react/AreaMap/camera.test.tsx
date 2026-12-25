@@ -23,13 +23,17 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-function setup() {
+function setup(withStreets = true) {
 	const node = document.createElement("div");
 	Object.defineProperties(node, {
 		clientWidth: { value: 700, configurable: true },
 		clientHeight: { value: 440, configurable: true },
 	});
-	const refs = { stage: { current: node }, shapes: { current: null }, streets: { current: null } };
+	const refs = {
+		stage: { current: node },
+		shapes: { current: null },
+		streets: { current: withStreets ? { resize: vi.fn(), jumpTo: vi.fn(), redraw: vi.fn() } : null },
+	};
 	const hook = renderHook(({ fit }: { fit: Fit }) => useCamera({ fit, padding: PADDING, ...refs }), {
 		initialProps: { fit: NEAR },
 	});
@@ -73,6 +77,55 @@ describe("the camera with a new fit", () => {
 		expect(view()).toEqual(after);
 	});
 
+	it("keeps the last focused pin visible when focus reverses before the first move ends", () => {
+		const { result, finish, node, view } = setup();
+		act(() => {
+			result.current.zoom(8);
+			result.current.reveal([0.5, -0.5]);
+			result.current.reveal([0, 0]);
+		});
+		finish();
+		const [, tx, ty] = view();
+		expect(Math.abs(Number.parseFloat(tx!))).toBeLessThan(node.clientWidth / 2);
+		expect(Math.abs(Number.parseFloat(ty!))).toBeLessThan(node.clientHeight / 2);
+	});
+
+	it.each([0.01, 100])("keeps carried scale during a pan after a %s× change of span", (factor) => {
+		const { result, rerender } = setup();
+		act(() => result.current.zoom(2));
+		rerender({ fit: { ...NEAR, spanX: NEAR.spanX * factor } });
+		const zoom = result.current.camera().zoom;
+		act(() => result.current.zoom(1, { pan: [20, -40] }));
+		expect(result.current.camera().zoom).toBeCloseTo(zoom);
+		act(() => result.current.zoom(factor > 1 ? 2 : 0.5));
+		expect(result.current.camera().zoom).toBeCloseTo(zoom);
+		act(() => result.current.zoom(factor > 1 ? 0.5 : 2));
+		expect(result.current.camera().zoom).toBeCloseTo(zoom + (factor > 1 ? -1 : 1));
+	});
+
+	it.each([
+		{ frame: "same", fit: NEAR },
+		{ frame: "new", fit: WIDE },
+	])("returns plain ground to the start with the $frame framing after the revealed pin disappears", ({ fit }) => {
+		const { result, node, rerender, finish } = setup(false);
+		const pin = document.createElement("button");
+		node.append(pin);
+		document.body.append(node);
+		try {
+			pin.focus();
+			act(() => result.current.reveal([3, -3]));
+			finish();
+			rerender({ fit: { ...NEAR } });
+			expect(node).toHaveAttribute("data-moved");
+			pin.remove();
+			rerender({ fit: { ...fit } });
+			finish();
+			expect(node).not.toHaveAttribute("data-moved");
+		} finally {
+			node.remove();
+		}
+	});
+
 	it("discards the old pan when the map empties and places return", () => {
 		const { result, rerender, node } = setup();
 		act(() => result.current.zoom(2, { pan: [40, 0] }));
@@ -100,6 +153,16 @@ describe("the camera with a new fit", () => {
 		act(() => {
 			result.current.home();
 			result.current.zoom(2, { pan: [100, -60], duration });
+			for (const [width, height] of [
+				[700, 0],
+				[0, 440],
+				[0, 0],
+			]) {
+				const before = result.current.camera();
+				Object.defineProperties(node, { clientWidth: { value: width }, clientHeight: { value: height } });
+				resize();
+				expect(result.current.camera()).toEqual(before);
+			}
 			Object.defineProperties(node, { clientWidth: { value: 382 }, clientHeight: { value: 276 } });
 			resize();
 		});
