@@ -86,6 +86,14 @@ describe("AreaMap", () => {
 		expect(screen.getByRole("link", { name: "OpenStreetMap" })).toBeInTheDocument();
 	});
 
+	// Math differs in the last digits between a server and a browser. Long decimals would not hydrate.
+	it("draws the ring with rounded positions", () => {
+		render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
+		const path = document.querySelector(".ts-area-map__ring")?.getAttribute("d");
+		expect(path).toMatch(/^M/);
+		expect(path).not.toMatch(/\.\d{8,}/);
+	});
+
 	it("takes the source from the provider, and the prop wins", () => {
 		const own = { tiles: "/tiles.json", glyphs: "/{fontstack}/{range}.pbf", attribution: "Own streets" };
 		const { rerender } = render(

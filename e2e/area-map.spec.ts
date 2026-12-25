@@ -109,7 +109,7 @@ test("AreaMap selects, highlights, shows the gap, moves and returns to the start
 	expect(errors).toEqual([]);
 });
 
-test("AreaMap shows the same map on a plain ground without WebGL", async ({ page }) => {
+test("AreaMap shows the same map on a plain ground without WebGL, with reduced motion", async ({ page }) => {
 	await page.addInitScript(() => {
 		const original = HTMLCanvasElement.prototype.getContext;
 		HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
@@ -124,10 +124,13 @@ test("AreaMap shows the same map on a plain ground without WebGL", async ({ page
 	page.on("console", (message) => {
 		if (message.type() === "error") errors.push(message.text());
 	});
+	await page.emulateMedia({ reducedMotion: "reduce" });
 	await openDemo(page);
 	const map = demoMap(page);
 
 	await expect(map).toHaveAttribute("data-streets", "plain");
+	// Reduced motion shows the end state, with no step of the intro.
+	await expect(map).not.toHaveAttribute("data-motion");
 	await expect(map.getByRole("status")).toHaveText("6 competitors within 2 km");
 	await expect(map.locator("[data-slot=area-map-pin]")).toHaveCount(6);
 	await expect(map.getByText("Your spot")).toBeVisible();

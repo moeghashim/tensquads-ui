@@ -16,6 +16,9 @@ export interface Fit {
 	aspect: number;
 }
 
+// Math differs in the last digits between a server and a browser, and server HTML must match.
+const stable = (value: number) => Math.round(value * 1e7) / 1e7;
+
 const mercatorY = (lat: number) => -Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / (2 * Math.PI);
 
 function world(origin: AreaMapPoint, point: AreaMapPoint): [number, number] {
@@ -42,14 +45,14 @@ export function fitPoints(points: readonly AreaMapPoint[]): Fit {
 		x: (Math.max(...xs) + Math.min(...xs)) / 2,
 		y: (Math.max(...ys) + Math.min(...ys)) / 2,
 		spanX,
-		aspect: spanX / spanY,
+		aspect: stable(spanX / spanY),
 	};
 }
 
 /** A position as a fraction of the fitted width, from the middle of the fit. */
 export function place(fit: Fit, point: AreaMapPoint): [number, number] {
 	const [x, y] = world(fit.origin, point);
-	return [(x - fit.x) / fit.spanX, (y - fit.y) / fit.spanX];
+	return [stable((x - fit.x) / fit.spanX), stable((y - fit.y) / fit.spanX)];
 }
 
 /** The position of a world point, as the latitude and longitude that MapLibre reads. */
