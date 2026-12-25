@@ -248,8 +248,11 @@ describe("AreaMap in OpenUI", () => {
 		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "true");
 		rerender(data('root = AreaMap(null, 2, null, false, "griddle")', true));
 		expect(pin("1, Griddle & Co.")).toHaveAttribute("aria-pressed", "true");
+		fireEvent.click(pin("3, Stack & Bun"));
+		rerender(data('root = AreaMap(null, 2, ["stack"])'));
+		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "true");
 		rerender(data("root = AreaMap(null, 2, null, false, null)"));
-		expect(pin("1, Griddle & Co.")).toHaveAttribute("aria-pressed", "false");
+		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "false");
 	});
 
 	it("renders the English and Arabic fixtures", () => {

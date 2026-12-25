@@ -136,7 +136,9 @@ export function useStreets({
 					setStatus("ready");
 				});
 				map.current = made;
-				setCreated(made);
+				made.once("style.load", () => {
+					if (!off && made) setCreated(made);
+				});
 			})
 			.catch(() => {
 				if (!off) fail();
@@ -154,7 +156,7 @@ export function useStreets({
 	useEffect(() => {
 		if (!created || !host.current || map.current !== created || applied.current === styleKey) return;
 		applied.current = styleKey;
-		created.setStyle(current.current.style(host.current), { diff: created.isStyleLoaded() === true });
+		created.setStyle(current.current.style(host.current), { diff: true });
 		camera.apply();
 	}, [created, styleKey, host, map, camera]);
 

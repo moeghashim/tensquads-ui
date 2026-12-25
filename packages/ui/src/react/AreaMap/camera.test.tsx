@@ -25,7 +25,10 @@ afterEach(() => {
 
 function setup() {
 	const node = document.createElement("div");
-	Object.defineProperties(node, { clientWidth: { value: 700 }, clientHeight: { value: 440 } });
+	Object.defineProperties(node, {
+		clientWidth: { value: 700, configurable: true },
+		clientHeight: { value: 440, configurable: true },
+	});
 	const refs = { stage: { current: node }, shapes: { current: null }, streets: { current: null } };
 	const hook = renderHook(({ fit }: { fit: Fit }) => useCamera({ fit, padding: PADDING, ...refs }), {
 		initialProps: { fit: NEAR },
@@ -77,6 +80,34 @@ describe("the camera with a new fit", () => {
 		rerender({ fit: WIDE });
 		expect(node).not.toHaveAttribute("data-moved");
 		expect(result.current.camera().center[0]).toBeCloseTo(SPOT.lng, 1);
+	});
+
+	it.each([0, 300])("keeps the target ground through resize and refit after a %i ms move", (duration) => {
+		let resize = () => {};
+		vi.stubGlobal(
+			"ResizeObserver",
+			class {
+				constructor(callback: () => void) {
+					resize = callback;
+				}
+				observe() {}
+				disconnect() {}
+			},
+		);
+		const { result, node, rerender, finish } = setup();
+		act(() => result.current.zoom(2, { pan: [100, -60] }));
+		const center = result.current.camera().center;
+		act(() => {
+			result.current.home();
+			result.current.zoom(2, { pan: [100, -60], duration });
+			Object.defineProperties(node, { clientWidth: { value: 382 }, clientHeight: { value: 276 } });
+			resize();
+		});
+		expect(frames).toHaveLength(0);
+		rerender({ fit: WIDE });
+		finish();
+		expect(result.current.camera().center[0]).toBeCloseTo(center[0], 6);
+		expect(result.current.camera().center[1]).toBeCloseTo(center[1], 6);
 	});
 
 	it("changes at once with reduced motion", () => {

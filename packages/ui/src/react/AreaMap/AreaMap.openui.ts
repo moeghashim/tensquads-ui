@@ -1,14 +1,14 @@
 "use client";
 
 import { useIsStreaming } from "@openuidev/react-lang";
-import { createElement, useContext, useRef, useState } from "react";
+import { createElement, useContext, useMemo, useRef, useState } from "react";
 import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { AreaMap } from "./AreaMap.js";
 import { AreaMapOpenUISpec, areaMapPropsSchema } from "./AreaMap.openui.schema.js";
-import { DataContext } from "./context.js";
+import { type AreaMapData, DataContext } from "./context.js";
 import { findAreaGap } from "./gap.js";
 import { isPoint } from "./geo.js";
 
@@ -19,6 +19,10 @@ const EMPTY = {
 	ar: "لا توجد أماكن لعرضها على هذه الخريطة.",
 };
 
+function resolvePlaces(data: AreaMapData | null, ids: AreaMapOpenUIProps["placeIds"]) {
+	return data?.places.filter((item) => isPoint(item) && (!ids || ids.includes(item.id))) ?? [];
+}
+
 function AreaMapOpenUIView({ props }: { props: AreaMapOpenUIProps }) {
 	const locale = useContext(OpenUILocaleContext);
 	const data = useContext(DataContext);
@@ -28,30 +32,36 @@ function AreaMapOpenUIView({ props }: { props: AreaMapOpenUIProps }) {
 	if (!parsed.success && !streaming) throw parsed.error;
 
 	// While a stream is open, a list with no known id yet does not replace the last map.
-	const resolvePlaces = (value: AreaMapOpenUIProps) =>
-		data?.places.filter((item) => isPoint(item) && (!value.placeIds || value.placeIds.includes(item.id))) ?? [];
-	let places = parsed.success ? resolvePlaces(parsed.data) : [];
-	if (parsed.success && (!streaming || places.length > 0)) lastValid.current = parsed.data;
-	else if (lastValid.current) places = resolvePlaces(lastValid.current);
+	const wanted = JSON.stringify(parsed.data?.placeIds ?? null);
+	const incoming = useMemo(() => resolvePlaces(data, JSON.parse(wanted)), [data, wanted]);
+	const accept = parsed.success && (!streaming || incoming.length > 0);
+	if (accept) lastValid.current = parsed.data;
 	const value = lastValid.current;
+	const places = useMemo(
+		() => (accept ? incoming : resolvePlaces(data, value?.placeIds)),
+		[accept, incoming, data, value?.placeIds],
+	);
+	const gap = useMemo(
+		() => (data && value?.gap ? findAreaGap({ spot: data.spot, places, radiusKm: value.radiusKm }) : null),
+		[data, places, value?.gap, value?.radiusKm],
+	);
 
 	// A new streamed id replaces the reader's selection. Other changes keep it.
-	const [selection, setSelection] = useState<{ streamed: string | null; id: string | null }>({
-		streamed: null,
+	const [selection, setSelection] = useState<{ streamed: string | null | undefined; id: string | null }>({
+		streamed: undefined,
 		id: null,
 	});
-	const streamed = value?.selectedId ?? null;
+	const streamed = value?.selectedId;
 	if (
 		selection.streamed !== streamed &&
-		(streamed === null ? !streaming : places.some((item) => item.id === streamed))
+		(typeof streamed === "string" ? places.some((item) => item.id === streamed) : !streaming)
 	) {
-		setSelection({ streamed, id: streamed });
+		setSelection({ streamed, id: streamed === undefined ? selection.id : streamed });
 	}
 
 	if (!data || !value || places.length === 0) {
 		return streaming ? null : createElement("p", { "data-slot": "area-map-empty" }, EMPTY[locale]);
 	}
-	const gap = value.gap ? findAreaGap({ spot: data.spot, places, radiusKm: value.radiusKm }) : null;
 	return createElement(AreaMap, {
 		spot: data.spot,
 		places,

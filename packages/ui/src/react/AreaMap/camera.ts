@@ -90,7 +90,10 @@ export function useCamera({
 		}
 	}, [camera, scale, shapes, stage, streets]);
 
-	const stop = useCallback(() => cancelAnimationFrame(frame.current), []);
+	const stop = useCallback(() => {
+		cancelAnimationFrame(frame.current);
+		goal.current = view.current;
+	}, []);
 
 	const moveTo = useCallback(
 		(target: View, duration = 0) => {
@@ -192,15 +195,16 @@ export function useCamera({
 		const measure = () => {
 			const width = node.clientWidth;
 			const height = node.clientHeight;
+			if (width === size.current.width && height === size.current.height) return;
 			const before = size.current.width ? scale() : 0;
 			size.current = { width, height };
+			streets.current?.resize();
 			// A new size keeps the same place in the middle.
 			if (before) {
 				const ratio = scale() / before;
-				view.current = { k: view.current.k, x: view.current.x * ratio, y: view.current.y * ratio };
-			}
-			streets.current?.resize();
-			apply();
+				const { k, x, y } = goal.current;
+				moveTo({ k, x: x * ratio, y: y * ratio });
+			} else apply();
 		};
 		measure();
 		if (typeof ResizeObserver === "undefined") return stop;
@@ -210,7 +214,7 @@ export function useCamera({
 			observer.disconnect();
 			stop();
 		};
-	}, [apply, scale, stage, stop, streets]);
+	}, [apply, moveTo, scale, stage, stop, streets]);
 
 	/**
 	 * A new fit first shows the same ground at the same pixels. Then it eases to its start view. A reader who has

@@ -7,7 +7,7 @@ type GetContext = (this: HTMLCanvasElement, type: string, ...args: unknown[]) =>
 const EN = { locale: "en", direction: "ltr", theme: "light" } as const;
 
 /** Answers the map requests from a small local fixture: a TileJSON document, and empty tiles and glyphs. */
-async function streetFixture(page: Page, tileStatus = () => 200) {
+async function streetFixture(page: Page, tileStatus: () => number | Promise<number> = () => 200) {
 	const served: string[] = [];
 	await page.context().route("https://tiles.openfreemap.org/**", async (route) => {
 		const { pathname } = new URL(route.request().url());
@@ -25,7 +25,7 @@ async function streetFixture(page: Page, tileStatus = () => 200) {
 			return;
 		}
 		await route.fulfill({
-			status: pathname.startsWith("/fixture/") ? tileStatus() : 200,
+			status: pathname.startsWith("/fixture/") ? await tileStatus() : 200,
 			body: "",
 			contentType: "application/x-protobuf",
 			headers: { "access-control-allow-origin": "*" },
@@ -178,22 +178,30 @@ test("AreaMap falls back when every street tile fails after TileJSON loads", asy
 
 test("AreaMap keeps streets after one missing tile and a later outage", async ({ page }) => {
 	let requests = 0;
+	const outage = Promise.withResolvers<number>();
 	let offline = false;
-	await streetFixture(page, () => {
+	const served = await streetFixture(page, () => {
 		requests += 1;
-		return offline || requests === 1 ? 503 : 200;
+		if (offline) return outage.promise;
+		return requests === 1 ? 503 : 200;
 	});
 	await openDemo(page);
 	const map = demoMap(page);
 	await expect(map).toHaveAttribute("data-streets", "ready");
 	expect(requests).toBeGreaterThan(1);
+	const sources = () => served.filter((path) => path === "/planet").length;
+	const initial = sources();
 	offline = true;
 	const before = requests;
 	await map.getByRole("button", { name: "Zoom in" }).click();
 	await expect.poll(() => requests).toBeGreaterThan(before);
+	await page.getByRole("banner").getByRole("radio", { name: "Dark" }).click();
+	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+	outage.resolve(503);
 	await expect(map.locator("[data-slot=area-map-canvas]")).toHaveAttribute("data-zoom", "2");
 	await expect(map).toHaveAttribute("data-streets", "ready");
 	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
+	expect(sources()).toBe(initial);
 });
 
 test("AreaMap in the gallery counts the pins as they land, and opens the closest one last", async ({ page }) => {

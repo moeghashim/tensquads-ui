@@ -175,6 +175,9 @@ export function AreaMap({
 		locale,
 		keepClear,
 	});
+	useLayoutEffect(() => {
+		if (streets === "plain") camera.home();
+	}, [camera, streets]);
 	const hint = useGestures(stage, camera, streets === "ready");
 
 	// The server HTML and reduced motion show the end state. Otherwise the parts wait for the streets and then land.

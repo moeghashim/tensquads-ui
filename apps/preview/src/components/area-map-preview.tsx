@@ -250,12 +250,11 @@ function Conversation({ locale, onReplay }: { locale: Locale; onReplay: () => vo
 	// The closest place opens after the last pin has landed.
 	useEffect(() => {
 		if (!searched.current || found !== SAMPLES.length) return;
-		searched.current = false;
 		const pins = reply.current?.querySelectorAll("[data-slot=area-map-pin]");
 		const landing = pins?.[pins.length - 1]?.getAnimations?.() ?? [];
-		void Promise.allSettled(landing.map((animation) => animation.finished)).then(() =>
-			setSelectedId((current) => current ?? "griddle"),
-		);
+		void Promise.allSettled(landing.map((animation) => animation.finished)).then(() => {
+			if (searched.current) setSelectedId((current) => current ?? "griddle");
+		});
 	}, [found]);
 
 	const done = found === places.length;
@@ -272,6 +271,7 @@ function Conversation({ locale, onReplay }: { locale: Locale; onReplay: () => vo
 	const petra = <Squadmate agent="petra" state="idle" size={32} locale={locale} />;
 
 	const pick = (next: View) => {
+		searched.current = false;
 		setView(next);
 		setAsked(next);
 		if (next === "gap") setSelectedId(null);
