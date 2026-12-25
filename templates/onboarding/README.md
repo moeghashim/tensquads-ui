@@ -179,7 +179,7 @@ The market report draws `AreaMap`. In your app, give it what your research found
 
 - The owner's spot and the radius: `spot` and `radiusKm` of each `PathDataset`.
 - Each competitor: an `id`, a pin number, a name, `lat` and `lng`. `distanceKm` in the data must agree with the coordinates.
-- A street source. The default is [OpenFreeMap](https://openfreemap.org/), an outside service with no uptime promise that sees the address of the reader and the area of the map. For an app with real users, set your own with `AreaMapSourceProvider` around the template ([AreaMap](../../packages/ui/src/react/AreaMap/AreaMap.md#streets-and-their-source)).
+- By default, the browser requests streets from OpenFreeMap, an outside service. See [AreaMap street sources](../../packages/ui/src/react/AreaMap/AreaMap.md#streets-and-their-source) for privacy and availability limits and how to host or disable streets with `AreaMapSourceProvider`.
 
 The map is useful without the streets: without a network or WebGL the same pins and ring show on a plain ground. No stage waits for it. Demo datasets live in `templates/onboarding/data/onboarding-data.ts` (`PathDataset`, `CompetitorRecord`, `LiveFeedStep`, `ReviewTheme`, `GapInsight`) and `templates/onboarding/data/menus.ts` (`MenuDefinition`, `MenuItem`, `MenuKind`). Numeric counts, ratings and SAR values format through `Intl.NumberFormat` (`en-US` and `ar-EG-u-nu-arab`). Template formatting helpers live in `onboarding-logic.ts` and `menu/menu-logic.ts`; `ActivityFeed` formats its own counts. Live step labels describe the work and may include a distance or time. The count column shows progress, and the stat tile shows the final total.
 
@@ -278,7 +278,7 @@ Every change of the work view runs through `transitionStage(shell, motion, updat
 
 ## Right to left
 
-Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. Every part mirrors automatically using logical CSS properties and `Intl`:
+Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The layout uses logical CSS properties for direction and `Intl` for number formatting.
 
 - **Top bar and sides**: brand and Demo data badge swap inline edges, and stages advance right to left. The rail moves to the left and the work view to the right. The Petra bar and the status strip mirror; Petra's line keeps its start-start corner.
 - **`BuildStatus`, `SearchActivity` and `SiteBuildMap`**: the meter fills from the inline start, source pills and section parts mirror, counts use Arabic-Indic digits (`ar-EG-u-nu-arab`), and the site address stays left to right.

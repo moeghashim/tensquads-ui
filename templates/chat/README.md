@@ -76,7 +76,7 @@ export function ChatWithMaps({ spot, places }: { spot: AreaMapSpot; places: read
 
 - `spot`: the owner's `lat`, `lng` and `label`.
 - `places`: each place that your research found, with `id`, `number`, `name`, `lat` and `lng`. List the ids in the system prompt of your model.
-- A street source. The default is [OpenFreeMap](https://openfreemap.org/), an outside service with no uptime promise that sees the address of the reader and the area of the map. For an app with real users, set your own with `AreaMapSourceProvider`.
+- By default, the browser requests streets from OpenFreeMap, an outside service. See [AreaMap street sources](../../packages/ui/src/react/AreaMap/AreaMap.md#streets-and-their-source) for privacy and availability limits and how to host or disable streets with `AreaMapSourceProvider`.
 
 The gallery's [chat demo](https://tensquads-ui-preview.moe-678.workers.dev/chat) shows this with sample places.
 
