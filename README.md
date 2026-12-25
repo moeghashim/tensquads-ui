@@ -207,13 +207,13 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 Install the released package. The file is already built, so the install builds nothing:
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
 ```
 
 With pnpm:
 
 ```sh
-pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
 ```
 
 The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
@@ -654,7 +654,7 @@ After the version is on `main`, run these commands on a clean checkout of `main`
 
 ```sh
 mise exec -- pnpm run release:pack
-gh release create v0.27.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.27.0 --notes "tensquads UI 0.27.0"
+gh release create v0.29.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.29.0 --notes "tensquads UI 0.29.0"
 ```
 
 `release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.

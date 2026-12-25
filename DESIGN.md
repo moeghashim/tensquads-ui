@@ -19,7 +19,7 @@ Add `locale=ar` to a live page's query string to see Arabic.
 
 Do these five steps in order.
 
-1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
+1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
 
    ```css
    @import "@tensquads/ui/layer.css";
