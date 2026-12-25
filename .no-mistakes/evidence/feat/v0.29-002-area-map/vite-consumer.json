@@ -1,0 +1,103 @@
+[
+  [
+    "server gap",
+    "empty",
+    null
+  ],
+  [
+    "server gap",
+    "coincident and outside",
+    null
+  ],
+  [
+    "server gap",
+    "one east",
+    "west"
+  ],
+  [
+    "server gap",
+    "tie",
+    "north"
+  ],
+  [
+    "server gap",
+    "west open",
+    "west"
+  ],
+  [
+    "server gap",
+    "eight sides",
+    null
+  ],
+  [
+    "OpenUI kept selection through partial stream",
+    [
+      [
+        "1, East, dimmed",
+        "false"
+      ],
+      [
+        "2, North",
+        "true"
+      ]
+    ]
+  ],
+  [
+    "agent",
+    "root = AreaMap([\"unknown\"])",
+    "This map has no places to show."
+  ],
+  [
+    "agent",
+    "root = AreaMap([\"24.1,46.2\"])",
+    "This map has no places to show."
+  ],
+  [
+    "missing",
+    "root = AreaMap()",
+    "This map has no places to show."
+  ],
+  [
+    "source null, invalid places omitted, no MapLibre download",
+    []
+  ],
+  [
+    "Vite below fold no download until scroll, stationary press lands at 1x",
+    [
+      [
+        "maplibre-worker-Bt0L5no2.mjs",
+        200
+      ]
+    ],
+    [
+      "/planet",
+      "/grid/12/2048/2047.pbf",
+      "/grid/12/2047/2047.pbf",
+      "/grid/12/2048/2048.pbf",
+      "/grid/12/2047/2048.pbf",
+      "/grid/10/512/511.pbf",
+      "/grid/10/511/511.pbf",
+      "/grid/10/512/512.pbf",
+      "/grid/10/511/512.pbf",
+      "/grid/11/1024/1023.pbf",
+      "/grid/11/1023/1023.pbf",
+      "/grid/11/1024/1024.pbf",
+      "/grid/11/1023/1024.pbf"
+    ],
+    {
+      "ring": 327.5,
+      "east": 81.921875,
+      "gap": -97.4375
+    }
+  ],
+  [
+    "rapid zoom in/out 1→4→1, stationary press during reset ends at 1"
+  ],
+  [
+    "changed spot to London and source to null together, subsequent requests",
+    []
+  ],
+  [
+    "4 km east pin with 2 km radius stayed focused and hit-testable while waiting, ready and after WebGL loss"
+  ]
+]

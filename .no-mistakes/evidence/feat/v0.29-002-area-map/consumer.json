@@ -1,0 +1,82 @@
+[
+  [
+    "server gap",
+    "empty",
+    null
+  ],
+  [
+    "server gap",
+    "coincident and outside",
+    null
+  ],
+  [
+    "server gap",
+    "one east",
+    "west"
+  ],
+  [
+    "server gap",
+    "tie",
+    "north"
+  ],
+  [
+    "server gap",
+    "west open",
+    "west"
+  ],
+  [
+    "server gap",
+    "eight sides",
+    null
+  ],
+  [
+    "Next start",
+    "server pin, ring, gap, label",
+    [
+      [
+        "maplibre-worker.3wyz6pfncqi4t.mjs",
+        200
+      ]
+    ],
+    [
+      "/planet",
+      "/grid/12/2048/2047.pbf",
+      "/grid/12/2047/2047.pbf",
+      "/grid/12/2048/2048.pbf",
+      "/grid/12/2047/2048.pbf"
+    ]
+  ],
+  [
+    "Next dev",
+    "server pin, ring, gap, label",
+    [
+      [
+        "maplibre-worker.3wyz6pfncqi4t.mjs",
+        200
+      ]
+    ],
+    [
+      "/planet",
+      "/grid/12/2048/2047.pbf",
+      "/grid/12/2047/2047.pbf",
+      "/grid/12/2048/2048.pbf",
+      "/grid/12/2047/2048.pbf"
+    ]
+  ],
+  [
+    "Vite dev",
+    [
+      [
+        "maplibre-worker.mjs",
+        200
+      ]
+    ],
+    [
+      "/planet",
+      "/grid/12/2048/2047.pbf",
+      "/grid/12/2047/2047.pbf",
+      "/grid/12/2048/2048.pbf",
+      "/grid/12/2047/2048.pbf"
+    ]
+  ]
+]
