@@ -187,6 +187,10 @@
 		gap: var(--ts-space-2);
 		padding-block-start: var(--ts-space-0-5);
 	}
+	/* The whole map fits in the height of the chat. */
+	.chat-demo__surface .ts-area-map {
+		max-inline-size: 30rem;
+	}
 	.chat-demo__turn-body {
 		min-inline-size: 0;
 		display: grid;

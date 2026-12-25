@@ -72,7 +72,7 @@ test.describe("onboarding demo", () => {
 		await expect(track.getByRole("button", { name: "Market" })).toHaveAttribute("aria-current", "step");
 		await page.setViewportSize({ width: 1440, height: 900 });
 
-		// Select a competitor from CompetitorMap and confirm DataTable & card follow
+		// Select a competitor on the map and confirm DataTable & card follow
 		const mapRegion = page.getByRole("region", { name: /Olaya District/ });
 		const table = page.getByRole("table", { name: "District burger competitors" });
 		const pin2 = mapRegion.getByRole("button", { name: "2, Olaya Smash House" });
@@ -81,7 +81,7 @@ test.describe("onboarding demo", () => {
 		await expect(table.getByRole("row", { name: /Olaya Smash House/ })).toHaveAttribute("aria-selected", "true");
 		await expect(mapRegion.getByText("Olaya Smash Stack · SAR 38")).toBeVisible();
 
-		// Select a competitor from DataTable and confirm CompetitorMap & card follow
+		// Select a competitor from DataTable and confirm the map & card follow
 		const row3 = table.getByRole("row", { name: /Stack & Bun/ });
 		await row3.click();
 		await expect(row3).toHaveAttribute("aria-selected", "true");
@@ -168,11 +168,11 @@ test.describe("onboarding demo", () => {
 
 		await expect(page.getByText(/three complete sample menus/i)).toBeVisible();
 		await page.getByRole("button", { name: /^Café/ }).click();
-		await page.getByRole("button", { name: "Cedar Quarter · open from 6 am" }).click();
+		await page.getByRole("button", { name: "As Sulaymaniyah · open from 6 am" }).click();
 		await page.getByRole("button", { name: "Mid-range (SAR 20–24)" }).click();
 
 		await page.getByRole("button", { name: "Start market research" }).click();
-		await expect(page.getByRole("heading", { name: "Cedar Quarter café market research", level: 1 })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "As Sulaymaniyah café market research", level: 1 })).toBeVisible();
 		await expect(page.locator("[data-onboarding-topbar]").getByText("Demo data", { exact: true })).toBeVisible();
 	});
 });
@@ -646,4 +646,22 @@ test("the end of the work is confirmed, Next becomes the main action and the tab
 	await expect(primary).toHaveAccessibleName("Next · Menu");
 	await send.click();
 	await expect(ask).toHaveValue("");
+});
+
+test("the report shows the district map on a plain ground, and a filter keeps the map", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openOnboarding(page, "&stage=market");
+	const map = page.getByRole("region", { name: "Map of competitors in Olaya District" });
+	const pins = map.locator('[data-slot="area-map-pin"]');
+	await map.scrollIntoViewIfNeeded();
+	await expect(map).toHaveAttribute("data-streets", "plain");
+	await expect(map).toHaveAttribute("data-motion", "play");
+	await expect(pins).toHaveCount(6);
+	await expect(map.getByRole("status")).toHaveText("Olaya District, 2 km");
+	await page.getByRole("radio", { name: "Budget", exact: true }).click();
+	await expect(pins).toHaveCount(2);
+	await expect(map).toHaveAttribute("data-motion", "play");
+	await page.getByRole("radio", { name: "All prices", exact: true }).click();
+	await expect(pins).toHaveCount(6);
+	await expectAccessible(page);
 });

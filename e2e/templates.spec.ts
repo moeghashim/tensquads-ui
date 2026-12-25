@@ -152,7 +152,7 @@ const templateDocs = {
 		en: "Onboarding demo",
 		ar: "عرض التأسيس التفاعلي",
 		components: [
-			"CompetitorMap",
+			"AreaMap",
 			"HoursGrid",
 			"WebsiteBuildFrame",
 			"BuildStatus",

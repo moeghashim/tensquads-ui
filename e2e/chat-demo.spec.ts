@@ -34,7 +34,7 @@ test("chat demo submits inline form and uses its values", async ({ page }) => {
 	await expect(page.locator(".chat-demo__header")).toContainText("Petra");
 	await expect(page.locator(".chat-demo__plan > header")).toContainText("OpenUI");
 	await expect(page.locator(".chat-guide li")).toHaveCount(6);
-	await expect(page.locator(".chat-demo__suggestions button")).toHaveCount(3);
+	await expect(page.locator(".chat-demo__suggestions button")).toHaveCount(4);
 	for (const width of [1440, 390]) {
 		await page.setViewportSize({ width, height: 900 });
 		await expect
@@ -449,6 +449,39 @@ test("chat suggestions fill the composer and Send back locks the plan", async ({
 	const field = page.getByRole("textbox", { name: "Try a message" });
 	await expect(field).toHaveValue("Add a returns policy");
 	await expect(field).toBeFocused();
+});
+
+test("chat draws the competitors on a map and answers its follow-ups", async ({ page }) => {
+	await openPreview(page, enState, "/chat");
+	await expect(page.getByRole("button", { name: enState.approve })).toBeVisible();
+	const composer = page.getByRole("textbox", { name: "Try a message" });
+	const send = page.getByRole("button", { name: "Send", exact: true });
+	const ask = async (question: string) => {
+		await page.getByRole("button", { name: question, exact: true }).click();
+		await expect(composer).toHaveValue(question);
+		await send.click();
+	};
+
+	await ask("Who are my competitors nearby?");
+	const all = page.getByRole("region", { name: "Competitors near your spot" });
+	await expect(all.locator('[data-slot="area-map-pin"]')).toHaveCount(6);
+	await expect(all.getByRole("button", { name: "1, Griddle & Co." })).toHaveAttribute("aria-pressed", "true");
+	await expect(page.getByText("Sample competitors", { exact: true })).toHaveCount(1);
+	await expect(page.getByRole("button", { name: "Who are my competitors nearby?" })).toHaveCount(0);
+
+	await ask("Only the ones open after midnight");
+	const late = page.getByRole("region", { name: "Competitors open after midnight" });
+	await expect(late.locator('[data-slot="area-map-pin"][data-dimmed]')).toHaveCount(2);
+	await expect(late.getByRole("button", { name: "3, Stack & Bun, dimmed" })).toBeVisible();
+
+	await ask("Where is the gap?");
+	const gap = page.getByRole("region", { name: "The gap near your spot" });
+	await expect(gap.locator('[data-slot="area-map-gap"]')).toHaveText("Gap");
+	await expect(page.locator(".ts-chat__log").getByText("The east side.", { exact: false })).toBeVisible();
+	await expect(page.getByText("Sample competitors", { exact: true })).toHaveCount(3);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expectNoHorizontalScroll(page);
+	await expectAccessible(page);
 });
 
 async function computedContrastRatio(locator: Locator) {

@@ -145,8 +145,7 @@ test("AreaMap shows the same map on a plain ground without WebGL, with reduced m
 	expect(requests.filter((url) => url.includes("openfreemap") || /maplibre-gl.*\.js/.test(url))).toEqual([]);
 	expect(errors).toEqual([]);
 
-	await page.setViewportSize({ width: 320, height: 800 });
-	await expectNoHorizontalScroll(page);
+	await expectNoHorizontalScroll(page, 320);
 	await expect(map.getByRole("link", { name: "OpenStreetMap" })).toBeInViewport();
 	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
@@ -163,6 +162,7 @@ test("AreaMap shows the plain ground when the source fails", async ({ page }) =>
 	await expect(map.getByRole("button", { name: "Zoom in" })).toHaveCount(0);
 	await expect(map.locator("canvas")).toHaveCount(0);
 	expect(thrown).toEqual([]);
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
 test("AreaMap falls back when every street tile fails after TileJSON loads", async ({ page }) => {
@@ -246,6 +246,8 @@ test("AreaMap in the gallery counts the pins as they land, and opens the closest
 	// The server HTML shows all six. Then the search starts from none.
 	expect(steps.slice(steps.indexOf("0:0"))).toEqual(["0:0", "1:1", "2:2", "3:3", "4:4", "5:5", "6:6"]);
 	expect(early).toBe(false);
+	await waitForAnimationsToSettle(page);
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
 test("AreaMap keeps its zoom, position and selection over a change of theme and language", async ({ page }) => {
@@ -277,6 +279,8 @@ test("AreaMap keeps its zoom, position and selection over a change of theme and 
 	await expect(stage).toHaveAttribute("data-zoom", "2");
 	await expect(pin(page, "٤، كوبر غريل")).toHaveAttribute("aria-pressed", "true");
 	await expect.poll(offset).toEqual(before);
+	await waitForAnimationsToSettle(page);
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
 test("AreaMap does not mirror in Arabic", async ({ page }) => {
@@ -349,6 +353,8 @@ test("AreaMap leaves no WebGL context behind after ten mounts", async ({ page })
 	expect(made).toBeGreaterThanOrEqual(11);
 	// The demo map, and the OpenUI map below it when it is near the viewport.
 	expect(live).toBeLessThanOrEqual(2);
+	await waitForAnimationsToSettle(page);
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
 test("AreaMap takes two fingers, and shows a hint for a sideways finger", async ({ browser, baseURL }) => {
@@ -402,5 +408,7 @@ test("AreaMap takes two fingers, and shows a hint for a sideways finger", async 
 		]),
 	).toEqual([false, true]);
 	await expect(map.locator("[data-slot=area-map-canvas]")).toHaveAttribute("data-zoom", "2");
+	await waitForAnimationsToSettle(page);
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 	await context.close();
 });
