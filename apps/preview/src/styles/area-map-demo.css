@@ -4,6 +4,11 @@
 	min-inline-size: 0;
 }
 
+.area-demo > .ts-chat__user-message {
+	justify-self: end;
+	max-inline-size: 85%;
+}
+
 .area-demo__bar {
 	display: flex;
 	justify-content: flex-end;

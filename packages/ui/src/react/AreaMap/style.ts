@@ -94,7 +94,7 @@ export function streetStyle({
 			type: "symbol",
 			source: "streets",
 			"source-layer": "transportation_name",
-			minzoom: 12.5,
+			minzoom: 11.5,
 			filter: classes("primary", "secondary", "tertiary", "trunk", "motorway"),
 			layout: {
 				"symbol-placement": "line",

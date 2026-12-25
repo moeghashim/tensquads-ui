@@ -2,8 +2,8 @@
 	:root,
 	[data-theme="light"] {
 		--ts-area-map-ground: var(--ts-gray-75);
-		--ts-area-map-park: var(--ts-green-50);
-		--ts-area-map-water: var(--ts-blue-75);
+		--ts-area-map-park: var(--ts-green-a25);
+		--ts-area-map-water: var(--ts-blue-a50);
 		--ts-area-map-building: var(--ts-gray-100);
 		--ts-area-map-road: var(--ts-gray-0);
 		--ts-area-map-road-edge: var(--ts-gray-150);
@@ -13,37 +13,40 @@
 		--ts-area-map-area-name: var(--ts-text);
 		--ts-area-map-accent: var(--ts-purple-500);
 		--ts-area-map-ring: var(--ts-purple-400);
+		--ts-area-map-gap-text: var(--ts-gray-0);
 	}
 
 	[data-theme="dark"] {
-		--ts-area-map-ground: var(--ts-gray-850);
-		--ts-area-map-park: var(--ts-green-950);
-		--ts-area-map-water: var(--ts-blue-900);
-		--ts-area-map-building: var(--ts-gray-800);
-		--ts-area-map-road: var(--ts-gray-750);
-		--ts-area-map-road-edge: var(--ts-gray-850);
-		--ts-area-map-road-major: var(--ts-gray-650);
-		--ts-area-map-motorway: var(--ts-gray-600);
+		--ts-area-map-ground: var(--ts-gray-150);
+		--ts-area-map-park: var(--ts-green-a25);
+		--ts-area-map-water: var(--ts-blue-a50);
+		--ts-area-map-building: var(--ts-gray-200);
+		--ts-area-map-road: var(--ts-gray-250);
+		--ts-area-map-road-edge: var(--ts-gray-150);
+		--ts-area-map-road-major: var(--ts-gray-350);
+		--ts-area-map-motorway: var(--ts-gray-400);
 		--ts-area-map-road-name: var(--ts-text-secondary);
 		--ts-area-map-area-name: var(--ts-text);
 		--ts-area-map-accent: var(--ts-purple-300);
 		--ts-area-map-ring: var(--ts-purple-300);
+		--ts-area-map-gap-text: var(--ts-gray-1000);
 	}
 
 	@media (prefers-color-scheme: dark) {
 		:root:not([data-theme="light"]) {
-			--ts-area-map-ground: var(--ts-gray-850);
-			--ts-area-map-park: var(--ts-green-950);
-			--ts-area-map-water: var(--ts-blue-900);
-			--ts-area-map-building: var(--ts-gray-800);
-			--ts-area-map-road: var(--ts-gray-750);
-			--ts-area-map-road-edge: var(--ts-gray-850);
-			--ts-area-map-road-major: var(--ts-gray-650);
-			--ts-area-map-motorway: var(--ts-gray-600);
+			--ts-area-map-ground: var(--ts-gray-150);
+			--ts-area-map-park: var(--ts-green-a25);
+			--ts-area-map-water: var(--ts-blue-a50);
+			--ts-area-map-building: var(--ts-gray-200);
+			--ts-area-map-road: var(--ts-gray-250);
+			--ts-area-map-road-edge: var(--ts-gray-150);
+			--ts-area-map-road-major: var(--ts-gray-350);
+			--ts-area-map-motorway: var(--ts-gray-400);
 			--ts-area-map-road-name: var(--ts-text-secondary);
 			--ts-area-map-area-name: var(--ts-text);
 			--ts-area-map-accent: var(--ts-purple-300);
 			--ts-area-map-ring: var(--ts-purple-300);
+			--ts-area-map-gap-text: var(--ts-gray-1000);
 		}
 	}
 
@@ -184,7 +187,7 @@
 		padding-inline: var(--ts-space-3);
 		border-radius: var(--ts-radius-full);
 		background: var(--ts-green-700);
-		color: var(--ts-gray-0);
+		color: var(--ts-area-map-gap-text);
 		font-size: var(--ts-text-xs-font-size);
 		line-height: var(--ts-text-xs-line-height);
 		font-weight: 600;
@@ -229,9 +232,10 @@
 	}
 
 	[data-slot="area-map-pin"].ts-area-map__pin[data-dimmed] {
-		color: var(--ts-text-tertiary);
+		background: var(--ts-surface-secondary);
+		color: var(--ts-text-secondary);
 		border-color: var(--ts-border-strong);
-		opacity: 0.6;
+		box-shadow: none;
 		z-index: 2;
 	}
 
@@ -239,7 +243,6 @@
 		background: var(--ts-primary-solid);
 		color: var(--ts-text-inverse);
 		border-color: var(--ts-primary-solid);
-		opacity: 1;
 		z-index: 4;
 	}
 

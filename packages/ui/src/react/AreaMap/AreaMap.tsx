@@ -235,7 +235,7 @@ export function AreaMap({
 					} as CSSProperties
 				}
 			>
-				<div ref={host} className="ts-area-map__streets" dir="ltr" />
+				<div ref={host} className="ts-area-map__streets" dir="ltr" aria-hidden="true" />
 				<svg
 					className="ts-area-map__shapes"
 					viewBox={`-0.5 ${-0.5 / fit.aspect} 1 ${1 / fit.aspect}`}

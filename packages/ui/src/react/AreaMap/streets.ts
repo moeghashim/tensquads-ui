@@ -1,5 +1,5 @@
-import type { Map as MapLibreMap } from "maplibre-gl";
-import { type RefObject, useEffect, useState } from "react";
+import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import type { Camera, StreetsMap } from "./camera.js";
 import { loadMapLibre } from "./maplibre.js";
@@ -69,6 +69,15 @@ export function useStreets({
 	const theme = useThemeChanges();
 	const { tiles, glyphs } = source;
 	const points = JSON.stringify(keepClear);
+	// The style that the map has, so that a change of theme, language or places replaces it one time.
+	const styleKey = `${locale}|${theme}|${points}`;
+	const current = useRef({ key: styleKey, style: (_host: HTMLElement) => ({}) as StyleSpecification });
+	current.current = {
+		key: styleKey,
+		style: (node) =>
+			streetStyle({ colors: readColors(node), locale, source: { tiles, glyphs }, keepClear: JSON.parse(points) }),
+	};
+	const applied = useRef("");
 
 	useEffect(() => {
 		const node = host.current;
@@ -96,9 +105,10 @@ export function useStreets({
 					interactive: false,
 					attributionControl: false,
 					trackResize: false,
-					style: { version: 8, glyphs, sources: {}, layers: [] },
+					style: current.current.style(node),
 				});
-				made.on("styleimagemissing", ({ id }) => {
+				applied.current = current.current.key;
+				made.setMissingStyleImageResolver((id) => {
 					const size = KEEP_CLEAR_SIZE[id as keyof typeof KEEP_CLEAR_SIZE];
 					if (size && !made?.hasImage(id)) {
 						made?.addImage(id, { ...size, data: new Uint8Array(size.width * size.height * 4) });
@@ -129,17 +139,11 @@ export function useStreets({
 	}, [near, tiles, glyphs, host, map, camera]);
 
 	useEffect(() => {
-		if (!created || !host.current || map.current !== created) return;
-		created.setStyle(
-			streetStyle({
-				colors: readColors(host.current),
-				locale,
-				source: { tiles, glyphs },
-				keepClear: JSON.parse(points),
-			}),
-		);
+		if (!created || !host.current || map.current !== created || applied.current === styleKey) return;
+		applied.current = styleKey;
+		created.setStyle(current.current.style(host.current), { diff: created.isStyleLoaded() === true });
 		camera.apply();
-	}, [created, locale, theme, tiles, glyphs, points, host, map, camera]);
+	}, [created, styleKey, host, map, camera]);
 
 	return status;
 }
