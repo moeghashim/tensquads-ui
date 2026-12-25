@@ -2,6 +2,8 @@
 
 A stylised SVG area map with numbered competitor pins, a dashed radius, the owner's spot, and an optional selected place detail card.
 
+It is a schematic drawing for places without coordinates. Use [AreaMap](../AreaMap/AreaMap.md) for real places.
+
 ```tsx
 import { CompetitorMap, type CompetitorMapPlace } from "@tensquads/ui/react";
 

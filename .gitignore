@@ -3,6 +3,7 @@ dist/
 release/
 packages/ui/dist/
 packages/ui/src/squadmates/portraits/
+packages/ui/src/react/AreaMap/maplibre-worker.mjs
 .wrangler/
 playwright-report/
 test-results/

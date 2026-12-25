@@ -2,7 +2,7 @@
 
 import { Textarea as UiTextarea } from "@ui-sdk/react/textarea";
 import type { ComponentProps, FormEvent, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import { Button } from "../Button/Button.js";
 import { useChatDock } from "../internal/useChatDock.js";
@@ -36,16 +36,27 @@ export function ChatHeader({ children, onNewChat, newChatLabel, locale = "en", c
 }
 
 export type ChatLogProps = ComponentProps<"div"> & { children?: ReactNode };
-export function ChatLog({ children, className, ...props }: ChatLogProps) {
-	const ref = useRef<HTMLDivElement>(null);
+export function ChatLog({ children, className, ref: hostRef, ...props }: ChatLogProps) {
+	const logRef = useRef<HTMLDivElement>(null);
 	const contentRef = useRef<HTMLDivElement>(null);
 	const pinned = useRef(true);
+	const lastTop = useRef(0);
+	const setRef = useCallback(
+		(node: HTMLDivElement | null) => {
+			logRef.current = node;
+			if (typeof hostRef === "function") return hostRef(node);
+			if (hostRef) hostRef.current = node;
+		},
+		[hostRef],
+	);
 	useEffect(() => {
-		const log = ref.current;
+		const log = logRef.current;
 		const content = contentRef.current;
 		if (!log || !content) return;
 		const follow = () => {
 			if (pinned.current) log.scrollTop = log.scrollHeight;
+			// A clamp after shrinking content is not a move of the reader.
+			lastTop.current = log.scrollTop;
 		};
 		const observer = new ResizeObserver(follow);
 		observer.observe(content);
@@ -56,7 +67,7 @@ export function ChatLog({ children, className, ...props }: ChatLogProps) {
 	return (
 		<div
 			{...props}
-			ref={ref}
+			ref={setRef}
 			role="log"
 			aria-live="polite"
 			tabIndex={props.tabIndex ?? 0}
@@ -64,7 +75,10 @@ export function ChatLog({ children, className, ...props }: ChatLogProps) {
 			onScroll={(event) => {
 				props.onScroll?.(event);
 				const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
-				pinned.current = scrollHeight - scrollTop - clientHeight < 24;
+				// Only a move up unpins: the event of our own follow can arrive after the content grew again.
+				if (scrollHeight - scrollTop - clientHeight < 24) pinned.current = true;
+				else if (scrollTop < lastTop.current) pinned.current = false;
+				lastTop.current = scrollTop;
 			}}
 		>
 			<div ref={contentRef} className="ts-chat__log-content">

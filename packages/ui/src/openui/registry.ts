@@ -18,6 +18,7 @@ import "../react/Chip/Chip.openui.js";
 import "../react/Citation/Citation.openui.js";
 import "../react/CodeBlock/CodeBlock.openui.js";
 import "../react/Combobox/Combobox.openui.js";
+import "../react/AreaMap/AreaMap.openui.js";
 import "../react/CompetitorMap/CompetitorMap.openui.js";
 import "../react/CopyButton/CopyButton.openui.js";
 import "../react/CopyField/CopyField.openui.js";

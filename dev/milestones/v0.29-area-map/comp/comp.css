@@ -1,0 +1,35 @@
+.demo { background: var(--ts-surface); border: 1px solid var(--ts-border-subtle); border-radius: var(--ts-radius-xl); color: var(--ts-text); font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif; font-size: var(--ts-text-sm-font-size); line-height: var(--ts-text-sm-line-height); padding: 16px; display: grid; gap: 20px; min-inline-size: 0; }
+.demo[dir="rtl"] { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bar .push { margin-inline-start: auto; }
+.thread { display: flex; flex-direction: column; gap: 20px; min-inline-size: 0; }
+.face { inline-size: 32px; block-size: 32px; border-radius: 50%; display: block; object-fit: cover; }
+.face.sm { inline-size: 22px; block-size: 22px; }
+.reply { display: grid; gap: 14px; min-inline-size: 0; }
+.reply p { margin: 0; }
+.stage { position: relative; aspect-ratio: 16 / 10; min-block-size: 340px; inline-size: 100%; border-radius: var(--ts-radius-xl); overflow: hidden; border: 1px solid var(--ts-border); background: var(--ts-surface-secondary); }
+.stage .maplibregl-map { position: absolute; inset: 0; font: inherit; }
+.anchor { inline-size: 0; block-size: 0; }
+.anchor .ts-competitor-map__pin, .anchor .ts-competitor-map__spot { inset: 0 auto auto 0 !important; }
+.drop { animation: drop 420ms cubic-bezier(.2, 1.4, .4, 1) both; position: relative; }
+.pulse::before { content: ""; position: absolute; inset: -14px auto auto -14px; inline-size: 28px; block-size: 28px; border-radius: 50%; border: 2px solid var(--ts-competitor-map-accent); animation: pulse 900ms ease-out both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-22px) scale(.6); } }
+@keyframes pulse { from { opacity: .8; transform: scale(.6); } to { opacity: 0; transform: scale(2.4); } }
+.live { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; background: var(--ts-surface); color: var(--ts-text-emphasis); box-shadow: var(--ts-shadow-100); border: 1px solid var(--ts-border-subtle); font-weight: 500; font-size: 12px; line-height: 18px; z-index: 5; max-inline-size: calc(100% - 80px); }
+[dir="rtl"] .live { padding: 5px 6px 5px 12px; }
+.zoom { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; display: grid; z-index: 5; border-radius: var(--ts-radius-lg); overflow: hidden; background: var(--ts-surface); box-shadow: var(--ts-shadow-100); border: 1px solid var(--ts-border-subtle); }
+.zoom button { inline-size: 32px; block-size: 32px; border: 0; background: none; color: var(--ts-text-emphasis); font: 500 18px/1 inherit; font-family: inherit; font-size: 18px; cursor: pointer; }
+.zoom button + button { border-block-start: 1px solid var(--ts-border-subtle); }
+.zoom button:hover { background: var(--ts-alpha-05); }
+.zoom button:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: -2px; }
+.gap-tag { display: block; transform: translate(-50%, -50%); inline-size: max-content; padding: 5px 12px; border-radius: 999px; background: var(--ts-green-700); color: #fff; font-weight: 600; font-size: 12px; line-height: 18px; box-shadow: var(--ts-shadow-100); }
+.maplibregl-ctrl-attrib.maplibregl-ctrl { background: color-mix(in srgb, var(--ts-surface) 80%, transparent) !important; color: var(--ts-text-secondary); font-size: 10px; line-height: 14px; border-radius: 6px 0 0 0; }
+.maplibregl-ctrl-attrib a { color: inherit !important; }
+.card-in { animation: cardin 260ms ease-out both; }
+@keyframes cardin { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .drop, .card-in { animation: none; } .pulse::before { display: none; } }
+
+.dot { position: absolute; inset: -9px auto auto -9px; inline-size: 18px; block-size: 18px; box-sizing: border-box; border-radius: 50%; background: var(--ts-competitor-map-accent); border: 3px solid var(--ts-surface); box-shadow: var(--ts-shadow-100); }
+.under { position: absolute; inset: 26px auto auto 0; inline-size: 0; block-size: 0; }
+.still { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.zoom[hidden] { display: none; }

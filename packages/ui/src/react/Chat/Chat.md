@@ -54,7 +54,7 @@ export function SupportChat() {
 }
 ```
 
-`Chat` fills its container. `ChatHeader` accepts heading content as `children` and includes a ghost New chat button that calls `onNewChat`. The host resets the conversation. `ChatLog` scrolls and follows new entries and nested reply growth while the reader remains at the end. Scrolling up pauses following; returning to the end resumes it. `ChatUserMessage` is the only message bubble. `ChatAssistantMessage` renders plain content by default; pass optional `author`, `invokedBy`, `attributionLabel`, `avatar`, `timestamp`, `run`, and `locale` to show who invoked an agent (for example `Pisa` with a `via Moe` pill, or `بيزا` with `عبر مو` in Arabic) and attach an [AgentRun](../AgentRun/AgentRun.md). `attributionLabel` overrides the text derived from `invokedBy` on both message parts; `locale` defaults to `"en"`. Existing output does not change when these props are omitted. `ChatStep` requires `name` and accepts `invokedBy`, `attributionLabel`, `locale`, `glyph`, `status`, `statusVariant="default" | "danger"`, `responseId`, `running`, `reply`, and `run`. While `running`, a spinner replaces the glyph and honours reduced motion. `ChatEmptyState` accepts `glyph`, `title`, and `description`. `ChatWorking` is a status line for the time before reply text arrives; it accepts `glyph` and `label` (default Working, Arabic جارٍ العمل). Its label shimmers, except under reduced motion. `ChatError` shows a failed turn with a 2px danger rule. It accepts `title` (default Something went wrong, Arabic حدث خطأ), the message as `children`, and `onRetry` with `retryLabel`.
+`Chat` fills its container. `ChatHeader` accepts heading content as `children` and includes a ghost New chat button that calls `onNewChat`. The host resets the conversation. `ChatLog` scrolls and follows new entries and nested reply growth while the reader remains at the end. Scrolling up pauses following; returning to the end resumes it. A `ref` reaches the element that scrolls. `ChatUserMessage` is the only message bubble. `ChatAssistantMessage` renders plain content by default; pass optional `author`, `invokedBy`, `attributionLabel`, `avatar`, `timestamp`, `run`, and `locale` to show who invoked an agent (for example `Pisa` with a `via Moe` pill, or `بيزا` with `عبر مو` in Arabic) and attach an [AgentRun](../AgentRun/AgentRun.md). `attributionLabel` overrides the text derived from `invokedBy` on both message parts; `locale` defaults to `"en"`. Existing output does not change when these props are omitted. `ChatStep` requires `name` and accepts `invokedBy`, `attributionLabel`, `locale`, `glyph`, `status`, `statusVariant="default" | "danger"`, `responseId`, `running`, `reply`, and `run`. While `running`, a spinner replaces the glyph and honours reduced motion. `ChatEmptyState` accepts `glyph`, `title`, and `description`. `ChatWorking` is a status line for the time before reply text arrives; it accepts `glyph` and `label` (default Working, Arabic جارٍ العمل). Its label shimmers, except under reduced motion. `ChatError` shows a failed turn with a 2px danger rule. It accepts `title` (default Something went wrong, Arabic حدث خطأ), the message as `children`, and `onRetry` with `retryLabel`.
 
 The log content and the composer share a centred column of at most 48rem. `ChatUserMessage` is a solid primary pill. The composer is a floating pill with a round send button.
 
@@ -79,6 +79,61 @@ Unmounting aborts the active operation's `AbortSignal` and ignores pending actio
 `locked` is a set of consumed element IDs. Give each action a stable ID that includes its reply and OpenUI block. IDs stay locked across text turns and new replies until `reset()`. `ChatReply` supplies the block ID as the second callback argument and accepts a block predicate for `locked`. With this wiring, an accepted action disables its entire OpenUI block, including sibling controls, while keeping the displayed values.
 
 Motion recipes: Press on chat action buttons (`ChatHeader`, `ChatComposer`, `ChatError`, `ChatStep`), and Content resolve on streaming replies rendered with [ChatReply](../ChatReply/ChatReply.md). Reduced motion replaces movement and blur with fades. Motion recipes adapt ideas from UI Stacks.
+
+## A full-height page
+
+`Chat` takes the height of its container, and only `ChatLog` scrolls. Give the page a fixed height and give the chat the row that is left. `minmax(0, 1fr)` keeps the composer on the screen. Put [Suggestions](../Suggestions/Suggestions.md) directly before `ChatComposer`.
+
+```tsx
+import {
+	Chat,
+	ChatAssistantMessage,
+	ChatComposer,
+	ChatLog,
+	ChatUserMessage,
+	type ChatTransport,
+	PageHeader,
+	Suggestions,
+	useChat,
+} from "@tensquads/ui/react";
+
+const transport: ChatTransport = async function* () {
+	yield "Order #1044 is packed and waits for the courier.";
+};
+
+export function AssistantPage() {
+	const chat = useChat({ endpoint: "/api/chat", locale: "en", transport });
+
+	return (
+		<main
+			style={{
+				display: "grid",
+				gridTemplateColumns: "minmax(0, 1fr)",
+				gridTemplateRows: "auto minmax(0, 1fr)",
+				gap: "var(--ts-space-4)",
+				blockSize: "100dvh",
+				boxSizing: "border-box",
+				padding: "var(--ts-space-4)",
+			}}
+		>
+			<PageHeader title="Support" />
+			<Chat aria-label="Support chat">
+				<ChatLog>
+					{chat.turns.map((turn, index) =>
+						turn.role === "assistant" ? (
+							<ChatAssistantMessage key={index}>{turn.content}</ChatAssistantMessage>
+						) : (
+							<ChatUserMessage key={index}>{turn.role === "action" ? turn.action.summary : turn.content}</ChatUserMessage>
+						),
+					)}
+				</ChatLog>
+				<Suggestions items={["Where is order 1044?"]} disabled={chat.busy} onSelect={chat.send} />
+				<ChatComposer busy={chat.busy} onSend={chat.send} onStop={chat.stop} />
+			</Chat>
+		</main>
+	);
+}
+```
 
 ## Props
 

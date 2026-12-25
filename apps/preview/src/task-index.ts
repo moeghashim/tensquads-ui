@@ -87,6 +87,12 @@ const components = {
 	Bars: phrases("rank best sellers", "compare targets", "ترتيب المنتجات الأكثر مبيعًا", "مقارنة الأهداف"),
 	Distribution: phrases("show market share", "break down orders", "عرض الحصة السوقية", "تحليل توزيع الطلبات"),
 	ScatterPlot: phrases("compare price and rating", "plot two metrics", "مقارنة السعر والتقييم", "رسم مؤشرين"),
+	AreaMap: phrases(
+		"show places on a real map",
+		"find the gap near my spot",
+		"عرض الأماكن على خريطة حقيقية",
+		"إيجاد الفجوة قرب موقعي",
+	),
 	CompetitorMap: phrases(
 		"map competitors",
 		"compare market positions",

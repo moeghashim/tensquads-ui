@@ -1,12 +1,14 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
-import { useState } from "react";
+import { createRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AgentRun } from "../AgentRun/AgentRun.js";
 import {
+	Chat,
 	ChatAssistantMessage,
 	ChatComposer,
 	ChatEmptyState,
 	ChatError,
+	ChatHeader,
 	ChatLog,
 	ChatStep,
 	ChatUserMessage,
@@ -89,6 +91,76 @@ describe("Chat surface", () => {
 		expect(onScroll).toHaveBeenCalledTimes(3);
 		unmount();
 		expect(disconnect).toHaveBeenCalled();
+	});
+
+	// jsdom has no layout: a log that clamps scrollTop as a browser does.
+	function fakeLayout(log: HTMLElement, height: number) {
+		const size = { height, top: 0 };
+		const clamp = (top: number) => Math.min(top, size.height - 100);
+		Object.defineProperties(log, {
+			scrollHeight: { get: () => size.height },
+			clientHeight: { value: 100 },
+			scrollTop: { get: () => clamp(size.top), set: (top: number) => (size.top = clamp(top)) },
+		});
+		return size;
+	}
+
+	it("keeps following when content grows before the event of its own scroll", () => {
+		const { getByRole } = render(<ChatLog />);
+		const log = getByRole("log");
+		const size = fakeLayout(log, 400);
+		act(() => notifyResize());
+		expect(log.scrollTop).toBe(300);
+		size.height = 1000;
+		fireEvent.scroll(log);
+		act(() => notifyResize());
+		expect(log.scrollTop).toBe(900);
+	});
+
+	it("keeps following after shrinking content clamps the log", () => {
+		const { getByRole } = render(<ChatLog />);
+		const log = getByRole("log");
+		const size = fakeLayout(log, 1000);
+		act(() => notifyResize());
+		fireEvent.scroll(log);
+		size.height = 500;
+		act(() => notifyResize());
+		size.height = 900;
+		fireEvent.scroll(log);
+		act(() => notifyResize());
+		expect(log.scrollTop).toBe(800);
+	});
+
+	it("gives the log element to a ref of the host", () => {
+		const object = createRef<HTMLDivElement>();
+		const detach = vi.fn();
+		const callback = vi.fn(() => detach);
+		const first = render(<ChatLog ref={object} />);
+		expect(object.current).toBe(first.getByRole("log"));
+		first.unmount();
+		expect(object.current).toBeNull();
+		const second = render(<ChatLog ref={callback} />);
+		expect(callback).toHaveBeenCalledExactlyOnceWith(second.getByRole("log"));
+		second.unmount();
+		expect(detach).toHaveBeenCalledOnce();
+	});
+
+	it("gives each other part's element to a ref of the host", () => {
+		const refs = Array.from({ length: 9 }, () => createRef<never>());
+		const [chat, header, user, assistant, working, error, step, empty, composer] = refs;
+		render(
+			<Chat ref={chat}>
+				<ChatHeader ref={header} />
+				<ChatUserMessage ref={user} />
+				<ChatAssistantMessage ref={assistant} />
+				<ChatWorking ref={working} />
+				<ChatError ref={error} />
+				<ChatStep name="Planner" ref={step} />
+				<ChatEmptyState ref={empty} />
+				<ChatComposer ref={composer} onSend={() => undefined} />
+			</Chat>,
+		);
+		for (const ref of refs) expect(ref.current).toBeInstanceOf(HTMLElement);
 	});
 
 	it("shows running, status and response id states", () => {

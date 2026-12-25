@@ -7,7 +7,7 @@
 React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
 ```
 
 ## Styles
@@ -86,6 +86,7 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 | Live squad runs | `LiveRuns` |
 | Steps of one run, stages | `AgentRun`, `ActivityFeed`, `BuildStatus` |
 | Chat | `Chat`, `ChatReply` |
+| Places on a map | `AreaMap` |
 | Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
 | Navigation in the app shell | `Sidebar` |
 
@@ -182,6 +183,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 - Distribution: Show the parts of a whole.
 - ScatterPlot: Plot values across two numeric axes with an optional owner highlight.
 - CompetitorMap: Map numbered competitors around a planned spot on a stylised grid.
+- AreaMap: Show places on a real map with a distance ring, highlights and the gap.
 - DataTable: Display labelled columns and records.
 - HoursGrid: Compare hourly coverage across rows and mark an uncovered gap.
 - InsightCard: Present a research finding with neutral evidence, squadmate attribution, and a toggle action.

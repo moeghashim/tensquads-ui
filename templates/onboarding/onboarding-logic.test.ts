@@ -81,3 +81,23 @@ describe("resolveWebsiteSections gap-card mapping", () => {
 		expect(arStory?.appliedInsights[0]?.highlight).toContain("١٨ دقيقة");
 	});
 });
+
+/** Great-circle distance in metres. */
+function metres(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+	const rad = Math.PI / 180;
+	const h =
+		Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 +
+		Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lng - a.lng) * rad) / 2) ** 2;
+	return 2 * 6_371_008.8 * Math.asin(Math.sqrt(h));
+}
+
+describe.each(["burgers", "cafe", "cantina"] as const)("the %s places", (path) => {
+	const dataset = getPathDataset(path);
+
+	test("are as far from the spot on the map as in the data", () => {
+		for (const competitor of dataset.competitors) {
+			expect(Math.abs(metres(dataset.spot, competitor) - competitor.distanceKm * 1000), competitor.id).toBeLessThan(50);
+			expect(competitor.distanceKm, competitor.id).toBeLessThanOrEqual(dataset.radiusKm);
+		}
+	});
+});

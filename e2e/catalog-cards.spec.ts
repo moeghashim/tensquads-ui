@@ -168,3 +168,17 @@ test("a template card plays its miniature on hover and rests after it", async ({
 	await expect(settings.locator(".tpl-card__stage")).not.toHaveAttribute("data-play", { timeout: 1000 });
 	expect(await toggle.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
 });
+
+test("the AreaMap card downloads no map", async ({ page }) => {
+	test.skip(!isRouteSelected("/components"), "Route /components not in E2E_ROUTES");
+	const requests: string[] = [];
+	page.on("request", (request) => {
+		if (/openfreemap|maplibre-(gl|worker)/.test(request.url())) requests.push(request.url());
+	});
+	await openPreview(page, enLight, "/components");
+	const card = page.locator('.component-card__stage[data-component="AreaMap"]');
+	await card.scrollIntoViewIfNeeded();
+	await expect(card.locator("[data-slot=area-map]")).toHaveAttribute("data-streets", "plain");
+	await page.waitForLoadState("networkidle");
+	expect(requests).toEqual([]);
+});

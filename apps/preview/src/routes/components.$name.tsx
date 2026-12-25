@@ -105,6 +105,7 @@ import { AccessBarPreview } from "../components/access-bar-preview";
 import { ActivityFeedPreview } from "../components/activity-feed-preview";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
+import { AreaMapPreview } from "../components/area-map-preview";
 import { BarsPreview } from "../components/bars-preview";
 import { BuildStatusPreview } from "../components/build-status-preview";
 import { BulkGenerationPreview } from "../components/bulk-generation-preview";
@@ -1378,6 +1379,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	}
 	if (name === "EmptyState") {
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty />;
+	}
+	if (name === "AreaMap") {
+		return <AreaMapPreview locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "CompetitorMap") {
 		return <CompetitorMapPreview key={locale} locale={locale} stream={stream ?? null} />;

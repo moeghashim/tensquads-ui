@@ -38,6 +38,7 @@ The library ships these components today. Each row links to its reference and it
 | [AlertBanner](packages/ui/src/react/AlertBanner/AlertBanner.md) | An inline status or alert banner with tone, title, description, optional action, and optional dismiss. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AlertBanner) |
 | [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md) | A modal confirmation dialog that waits for an explicit answer before continuing. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AlertDialog) |
 | [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) | An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ApprovalCard) |
+| [AreaMap](packages/ui/src/react/AreaMap/AreaMap.md) | A map of real places around the owner's spot, with a distance ring, highlights and the gap. The host already has every coordinate: use only the place ids listed in your instructions, and never state a latitude, a longitude or an address. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AreaMap) |
 | [Autocomplete](packages/ui/src/react/Autocomplete/Autocomplete.md) | A free-text input with inline typeahead suggestions. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Autocomplete) |
 | [Avatar](packages/ui/src/react/Avatar/Avatar.md) | An image, squadmate, or initials badge for a person or agent, with optional presence. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Avatar) |
 | [AvatarStack](packages/ui/src/react/AvatarStack/AvatarStack.md) | An overlapping row of avatars with presence dots and an overflow count. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AvatarStack) |
@@ -188,7 +189,9 @@ The Stream to screen section pairs seven OpenUI statements with the components t
 
 Outside the builder, open site search with the header Search button, `⌘K` on Apple platforms, or `Ctrl+K` elsewhere. On mobile, the button shows only the search icon. To find a component or template, type its name or describe the task in English or Arabic. For example, “edit prices” or “تعديل الأسعار” finds RecordTable first. Use the arrow keys to preview a result and press Enter to open it. Choose Try it when a result offers a guided example. If nothing matches, choose a suggested component group or clear the search. Navigation keeps your language, direction and theme. Settings results change the site language or select Light, Dark or System. Escape or a backdrop click closes the palette. `/components/CommandPalette` has a separate demo with Pages, Actions and Help groups; its items close the demo without changing the site. See the [CommandPalette contract](packages/ui/src/react/CommandPalette/CommandPalette.md) for integration.
 
-Open `/chat` to see a scripted Petra conversation routed through squadmates. The page uses the full-width site gutters without a site sidebar. Approve plan submits the inline OpenUI form as an action turn and locks it. The follow-up uses the submitted values and trims the store name and update frequency. Missing, empty, or whitespace-only values fall back to “your store” and “Weekly” in English, or “متجرك” and “أسبوعي” in Arabic. Send back also creates an action turn and locks the form, then shows a fixed revision reply. The full-width hero offers language, Light or Dark, and the only Replay button. Use Replay to restart the conversation. Suggestion buttons fill and focus the composer. Typed messages receive a fixed reply because the site has no live model or API key.
+Open `/chat` to see a scripted Petra conversation routed through squadmates. The page uses the full-width site gutters without a site sidebar. Approve plan submits the inline OpenUI form as an action turn and locks it. The follow-up uses the submitted values and trims the store name and update frequency. Missing, empty, or whitespace-only values fall back to “your store” and “Weekly” in English, or “متجرك” and “أسبوعي” in Arabic. Send back also creates an action turn and locks the form, then shows a fixed revision reply. The full-width hero offers language, Light or Dark, and the only Replay button. Use Replay to restart the conversation.
+
+Suggestion buttons fill and focus the composer. Send “Who are my competitors nearby?” to see fictional restaurants on a map of Olaya in Riyadh. Once the map reply finishes, use the follow-up suggestions to highlight restaurants open after midnight or show the gap in coverage. Stopping a reply early keeps the previous suggestions. The demo matches the exact map questions whether you type them or use a suggestion. Other typed messages receive a fixed reply. The site uses no live model or API key.
 
 On desktop, the chat has a fixed-height window with a scrolling thread and a pinned composer. At 1440×900, the opening reply, plan and approval actions fit with the composer. Six numbered pins match the sticky “In this screen” guide, whose links open component pages. The guide marks Step rows while a reply is pending, OpenUI block when the opening plan appears, and ChatReply when a follow-up arrives. If you stop before the first reply, it marks Composer. Hover or focus a pin or guide item to highlight its matching part. The latest hover or focus takes priority; leaving it restores the other active target. Select a pin to keep its part highlighted until you select it again or press Escape. At 900 px and below, a horizontally scrolling chip row replaces the guide. Hover and focus on chips also highlight their parts. Select a chip or pin to show details and component links. Select it again, use Close details, or press Escape to close those details. A selected part takes priority over hover and focus. At phone widths up to 560 px, the chat grows with its content. Arabic mirrors the layout and uses Arabic-Indic pin numbers.
 
@@ -206,13 +209,13 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 Install the released package. The file is already built, so the install builds nothing:
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
 ```
 
 With pnpm:
 
 ```sh
-pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
 ```
 
 The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
@@ -653,7 +656,7 @@ After the version is on `main`, run these commands on a clean checkout of `main`
 
 ```sh
 mise exec -- pnpm run release:pack
-gh release create v0.27.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.27.0 --notes "tensquads UI 0.27.0"
+gh release create v0.29.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.29.0 --notes "tensquads UI 0.29.0"
 ```
 
 `release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.
@@ -732,7 +735,7 @@ State and keyboard assertions live in [e2e/switch-segmented-control.spec.ts](e2e
 - `mise exec -- pnpm run check:all` runs `check:static`, then root unit tests, then preview unit tests. Each stage requires the previous stage to pass. See the [CI workflow](.github/workflows/ci.yml) for job dependencies and test sharding.
 - `mise exec -- pnpm run check:git-install` checks git dependency installation with npm and pnpm 10. Set `GITHUB_WORKSPACE` to the repository root and `GIT_INSTALL_SHA` to the commit to test. The pnpm fixture places its store under `node_modules` and checks that installation builds the distribution. It runs pnpm 10.34.9 through `npx`, so the result does not depend on the local pnpm. Both fixtures also check that the final consumer `node_modules` contains no preview-only package.
 - `mise exec -- pnpm run check:use-client` checks the built modules that a Server Component loads. It fails if a module uses React client hooks or context without a `"use client"` boundary. It also fails if a directive is left outside `dist/react-server/`, because a Vite build would warn about it.
-- `mise exec -- pnpm run check:next` builds and runs `fixtures/consumer-next/` against the packed `@tensquads/ui` tarball. It adds every template with `tensquads-ui add` and builds the printed pages. It also checks Arabic RTL dark SSR of the Dashboard and onboarding menu, direct server-page rendering of Distribution, StatTile and WorkflowCard, copied portraits, `themeInitScript`, and an OpenUI `/api/chat` route handler with component names matching the client registry.
+- `mise exec -- pnpm run check:next` builds and runs `fixtures/consumer-next/` against the packed `@tensquads/ui` tarball. It adds every template with `tensquads-ui add` and builds the printed pages. It also checks Arabic RTL dark SSR of the Dashboard and onboarding menu, direct server-page rendering of AreaMap, Distribution, StatTile and WorkflowCard, copied portraits, `themeInitScript`, and an OpenUI `/api/chat` route handler with component names matching the client registry. It also fetches the MapLibre worker from the built app to check that Next.js serves it.
 - `mise exec -- pnpm run icons` regenerates the internal icon paths from the synced `design/agent-ui/components/bundle.js`. Do not edit `packages/ui/src/icons/icons.ts` by hand. `pnpm run icons:check` checks for drift and runs as part of `pnpm run check`.
 - `mise exec -- pnpm run verify` runs `check:all`, then browser tests if all checks pass.
 - `mise exec -- pnpm run e2e:gate` finds the nearest milestone or `main` base among local and `origin/*` refs and asks `scripts/e2e-select.mjs` for the change plan. In `none` mode it skips Playwright. In `selected` mode it runs the selected specs with the matching route and OpenUI filters.

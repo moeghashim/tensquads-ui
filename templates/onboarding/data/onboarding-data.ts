@@ -274,19 +274,19 @@ export const INTERVIEW_COPY: Record<Locale, InterviewCopy> = {
 			},
 			cafe: {
 				q2: "Great choice. Where will your café sit, and what is its daily rhythm?",
-				q2Chips: ["Cedar Quarter · open from 6 am"],
+				q2Chips: ["As Sulaymaniyah · open from 6 am"],
 				q3: "Last question before Machu scans the district: what price level fits your signature latte or matcha?",
 				q3Chips: ["Mid-range (SAR 20–24)"],
 				handoff:
-					"Got it. I've briefed Machu to scan cafés within 2 km of Cedar Quarter, compare specialty drink prices, and check early-morning opening hours.",
+					"Got it. I've briefed Machu to scan cafés within 2 km of As Sulaymaniyah, compare specialty drink prices, and check early-morning opening hours.",
 			},
 			cantina: {
 				q2: "Great choice. Where will your cantina open, and who are you cooking for?",
-				q2Chips: ["Palm Promenade · clear Halal & allergen labels"],
+				q2Chips: ["Hittin · clear Halal & allergen labels"],
 				q3: "Last question before Machu scans the district: what price level fits your signature main?",
 				q3Chips: ["Mid-range (SAR 44–50)"],
 				handoff:
-					"Got it. I've briefed Machu to scan cantina and grill spots within 2 km of Palm Promenade, compare dish prices, and review dietary clarity.",
+					"Got it. I've briefed Machu to scan cantina and grill spots within 2 km of Hittin, compare dish prices, and review dietary clarity.",
 			},
 		},
 	},
@@ -319,19 +319,19 @@ export const INTERVIEW_COPY: Record<Locale, InterviewCopy> = {
 			},
 			cafe: {
 				q2: "اختيار موفق. أين سيكون المقهى، وما إيقاع العمل اليومي الذي تستهدفه؟",
-				q2Chips: ["حي الأرز · يفتح من ٦ صباحاً"],
+				q2Chips: ["حي السليمانية · يفتح من ٦ صباحاً"],
 				q3: "سؤال أخير قبل أن يبدأ ماتشو مسح الحي: ما الفئة السعرية المناسبة للاتيه أو الماتشا؟",
 				q3Chips: ["متوسط (٢٠–٢٤ ر.س)"],
 				handoff:
-					"تم. أبلغت ماتشو بمسح المقاهي ضمن نطاق ٢ كم في حي الأرز، ومقارنة أسعار المشروبات المختصة وساعات الفتح الصباحية.",
+					"تم. أبلغت ماتشو بمسح المقاهي ضمن نطاق ٢ كم في حي السليمانية، ومقارنة أسعار المشروبات المختصة وساعات الفتح الصباحية.",
 			},
 			cantina: {
 				q2: "اختيار موفق. أين سيقع المطعم، وما الذي يهم ضيوفك أكثر؟",
-				q2Chips: ["ممشى النخيل · بطاقات حلال ومسببات حساسية واضحة"],
+				q2Chips: ["حي حطين · بطاقات حلال ومسببات حساسية واضحة"],
 				q3: "سؤال أخير قبل أن يبدأ ماتشو مسح الحي: ما الفئة السعرية المناسبة للطبق الرئيسي؟",
 				q3Chips: ["متوسط (٤٤–٥٠ ر.س)"],
 				handoff:
-					"تم. أبلغت ماتشو بمسح المطاعم المكسيكية والمشاوي ضمن نطاق ٢ كم في ممشى النخيل، ومقارنة الأسعار ووضوح البطاقات الغذائية.",
+					"تم. أبلغت ماتشو بمسح المطاعم المكسيكية والمشاوي ضمن نطاق ٢ كم في حي حطين، ومقارنة الأسعار ووضوح البطاقات الغذائية.",
 			},
 		},
 	},
@@ -340,8 +340,8 @@ export const INTERVIEW_COPY: Record<Locale, InterviewCopy> = {
 export interface CompetitorRecord {
 	readonly id: string;
 	readonly pin: number;
-	readonly x: number;
-	readonly y: number;
+	readonly lat: number;
+	readonly lng: number;
 	readonly distanceKm: number;
 	readonly rating: number;
 	readonly reviews: number;
@@ -444,6 +444,9 @@ export interface WebsiteSectionBase {
 export interface PathDataset {
 	readonly id: MenuKind;
 	readonly domain: string;
+	/** The owner's spot in the district. */
+	readonly spot: { readonly lat: number; readonly lng: number };
+	readonly radiusKm: number;
 	readonly radiusLabel: Record<Locale, string>;
 	readonly districtLabel: Record<Locale, string>;
 	readonly yourTargetPrice: number;
@@ -494,6 +497,7 @@ export interface PathDataset {
 			readonly filterOpenNow: string;
 			readonly mapTitle: string;
 			readonly mapSubtitle: string;
+			readonly mapLabel: string;
 			readonly yourSpot: string;
 			readonly tableTitle: string;
 			readonly tableCaption: string;
@@ -537,6 +541,8 @@ export interface PathDataset {
 const BURGERS_DATASET: PathDataset = {
 	id: "burgers",
 	domain: "nightgriddle.sa",
+	spot: { lat: 24.6935, lng: 46.685 },
+	radiusKm: 2,
 	radiusLabel: { en: "2 km", ar: "٢ كم" },
 	districtLabel: { en: "Olaya District", ar: "حي العليا" },
 	yourTargetPrice: 34,
@@ -556,8 +562,8 @@ const BURGERS_DATASET: PathDataset = {
 		{
 			id: "griddle",
 			pin: 1,
-			x: 35,
-			y: 32,
+			lat: 24.6953,
+			lng: 46.68157,
 			distanceKm: 0.4,
 			rating: 4.6,
 			reviews: 412,
@@ -586,8 +592,8 @@ const BURGERS_DATASET: PathDataset = {
 		{
 			id: "olaya-smash",
 			pin: 2,
-			x: 64,
-			y: 30,
+			lat: 24.69966,
+			lng: 46.68644,
 			distanceKm: 0.7,
 			rating: 4.4,
 			reviews: 288,
@@ -616,8 +622,8 @@ const BURGERS_DATASET: PathDataset = {
 		{
 			id: "stack-bun",
 			pin: 3,
-			x: 27,
-			y: 62,
+			lat: 24.68826,
+			lng: 46.67577,
 			distanceKm: 1.1,
 			rating: 4.2,
 			reviews: 195,
@@ -646,8 +652,8 @@ const BURGERS_DATASET: PathDataset = {
 		{
 			id: "copper-grill",
 			pin: 4,
-			x: 74,
-			y: 58,
+			lat: 24.70434,
+			lng: 46.68018,
 			distanceKm: 1.3,
 			rating: 4.7,
 			reviews: 164,
@@ -676,8 +682,8 @@ const BURGERS_DATASET: PathDataset = {
 		{
 			id: "lane-9",
 			pin: 5,
-			x: 22,
-			y: 28,
+			lat: 24.6955,
+			lng: 46.66932,
 			distanceKm: 1.6,
 			rating: 3.9,
 			reviews: 118,
@@ -706,8 +712,8 @@ const BURGERS_DATASET: PathDataset = {
 		{
 			id: "cedar-patty",
 			pin: 6,
-			x: 56,
-			y: 74,
+			lat: 24.67707,
+			lng: 46.67982,
 			distanceKm: 1.9,
 			rating: 4.5,
 			reviews: 63,
@@ -977,6 +983,7 @@ const BURGERS_DATASET: PathDataset = {
 			filterOpenNow: "Open now",
 			mapTitle: "Who the competitors are",
 			mapSubtitle: "Select a pin or row to inspect a competitor",
+			mapLabel: "Map of competitors",
 			yourSpot: "Your spot",
 			tableTitle: "Competitors",
 			tableCaption: "District burger competitors",
@@ -1036,6 +1043,7 @@ const BURGERS_DATASET: PathDataset = {
 			filterOpenNow: "مفتوح الآن",
 			mapTitle: "من هم المنافسون",
 			mapSubtitle: "اختر دبوساً أو صفاً لعرض تفاصيل المنافس",
+			mapLabel: "خريطة المنافسين",
 			yourSpot: "موقعك المقترح",
 			tableTitle: "المنافسون",
 			tableCaption: "منافسو البرجر في الحي",
@@ -1073,8 +1081,10 @@ const BURGERS_DATASET: PathDataset = {
 const CAFE_DATASET: PathDataset = {
 	id: "cafe",
 	domain: "dunesroastery.sa",
+	spot: { lat: 24.705, lng: 46.703 },
+	radiusKm: 2,
 	radiusLabel: { en: "2 km", ar: "٢ كم" },
-	districtLabel: { en: "Cedar Quarter", ar: "حي الأرز" },
+	districtLabel: { en: "As Sulaymaniyah", ar: "حي السليمانية" },
 	yourTargetPrice: 22,
 	yourTargetRating: 4.7,
 	areaAvgPrice: 26,
@@ -1092,8 +1102,8 @@ const CAFE_DATASET: PathDataset = {
 		{
 			id: "roast-loom",
 			pin: 1,
-			x: 34,
-			y: 34,
+			lat: 24.70691,
+			lng: 46.7009,
 			distanceKm: 0.3,
 			rating: 4.6,
 			reviews: 318,
@@ -1122,8 +1132,8 @@ const CAFE_DATASET: PathDataset = {
 		{
 			id: "amber-pour",
 			pin: 2,
-			x: 66,
-			y: 32,
+			lat: 24.70903,
+			lng: 46.70695,
 			distanceKm: 0.6,
 			rating: 4.5,
 			reviews: 242,
@@ -1152,8 +1162,8 @@ const CAFE_DATASET: PathDataset = {
 		{
 			id: "quiet-kettle",
 			pin: 3,
-			x: 28,
-			y: 66,
+			lat: 24.70387,
+			lng: 46.69418,
 			distanceKm: 0.9,
 			rating: 4.2,
 			reviews: 174,
@@ -1182,8 +1192,8 @@ const CAFE_DATASET: PathDataset = {
 		{
 			id: "cedar-matcha",
 			pin: 4,
-			x: 74,
-			y: 62,
+			lat: 24.70017,
+			lng: 46.71362,
 			distanceKm: 1.2,
 			rating: 4.7,
 			reviews: 126,
@@ -1212,8 +1222,8 @@ const CAFE_DATASET: PathDataset = {
 		{
 			id: "dawn-cup",
 			pin: 5,
-			x: 24,
-			y: 26,
+			lat: 24.71415,
+			lng: 46.69209,
 			distanceKm: 1.5,
 			rating: 4.0,
 			reviews: 78,
@@ -1242,8 +1252,8 @@ const CAFE_DATASET: PathDataset = {
 		{
 			id: "stone-steam",
 			pin: 6,
-			x: 58,
-			y: 74,
+			lat: 24.68964,
+			lng: 46.70863,
 			distanceKm: 1.8,
 			rating: 4.4,
 			reviews: 42,
@@ -1275,8 +1285,8 @@ const CAFE_DATASET: PathDataset = {
 			id: "s1",
 			sources: SEARCH_SOURCES.places,
 			count: 6,
-			en: { query: "specialty cafés near Cedar Quarter", text: "Mapping specialty cafés within 2 km of Cedar Quarter", unit: "places" },
-			ar: { query: "مقاهٍ مختصة قرب حي الأرز", text: "رصد مقاهٍ مختصة ضمن نطاق ٢ كم في حي الأرز", unit: "مقاهٍ" },
+			en: { query: "specialty cafés near As Sulaymaniyah", text: "Mapping specialty cafés within 2 km of As Sulaymaniyah", unit: "places" },
+			ar: { query: "مقاهٍ مختصة قرب حي السليمانية", text: "رصد مقاهٍ مختصة ضمن نطاق ٢ كم في حي السليمانية", unit: "مقاهٍ" },
 		},
 		{
 			id: "s2",
@@ -1318,20 +1328,20 @@ const CAFE_DATASET: PathDataset = {
 			en: {
 				badge: "Hours gap",
 				title: "Zero cafés open between 06:00 and 08:00",
-				body: "Every nearby café in Cedar Quarter opens at 08:00 or later. Opening at 06:00 wins the entire commuter coffee and karak window.",
-				websiteTag: "Open from 6 am — first cup in the quarter",
+				body: "Every nearby café in As Sulaymaniyah opens at 08:00 or later. Opening at 06:00 wins the entire commuter coffee and karak window.",
+				websiteTag: "Open from 6 am — first cup in the district",
 				websiteHighlight: "Serving from 06:00 daily while every nearby café opens at 08:00 or later.",
 				websiteWhy:
-					"Machu's hours grid found 0 of 6 Cedar Quarter cafés open before 08:00. Leading with 06:00 opening directly serves early commuters.",
+					"Machu's hours grid found 0 of 6 As Sulaymaniyah cafés open before 08:00. Leading with 06:00 opening directly serves early commuters.",
 			},
 			ar: {
 				badge: "فجوة الساعات",
 				title: "لا يوجد مقهى مفتوح بين ٠٦:٠٠ و٠٨:٠٠",
-				body: "جميع المقاهي القريبة في حي الأرز تفتح الساعة ٠٨:٠٠ أو بعدها. الفتح عند ٠٦:٠٠ يمنحك كامل ذروة الصباح.",
+				body: "جميع المقاهي القريبة في حي السليمانية تفتح الساعة ٠٨:٠٠ أو بعدها. الفتح عند ٠٦:٠٠ يمنحك كامل ذروة الصباح.",
 				websiteTag: "نفتح من ٦ صباحاً — أول كوب في الحي",
 				websiteHighlight: "نستقبلك من ٠٦:٠٠ يومياً بينما تفتح بقية مقاهي الحي عند ٠٨:٠٠ أو بعدها.",
 				websiteWhy:
-					"أظهر جدول الساعات لدى ماتشو أن ٠ من ٦ مقاهٍ في حي الأرز تفتح قبل ٠٨:٠٠. البدء بساعة الفتح المبكرة يخدم موظفي الصباح فوراً.",
+					"أظهر جدول الساعات لدى ماتشو أن ٠ من ٦ مقاهٍ في حي السليمانية تفتح قبل ٠٨:٠٠. البدء بساعة الفتح المبكرة يخدم موظفي الصباح فوراً.",
 			},
 		},
 		{
@@ -1341,20 +1351,20 @@ const CAFE_DATASET: PathDataset = {
 			en: {
 				badge: "Pricing",
 				title: "Area latte average SAR 26; your menu starts at SAR 16",
-				body: "Clear SAR 22 signature drinks with honest milk and sweetness options sit 15% under the Cedar Quarter average.",
-				websiteTag: "Honest pricing under the quarter average",
+				body: "Clear SAR 22 signature drinks with honest milk and sweetness options sit 15% under the As Sulaymaniyah average.",
+				websiteTag: "Honest pricing under the district average",
 				websiteHighlight: "Signature drinks around SAR 22 — 15% below the SAR 26 district average.",
 				websiteWhy:
-					"The average specialty drink in Cedar Quarter is SAR 26. Showing transparent prices and milk choices builds trust before ordering.",
+					"The average specialty drink in As Sulaymaniyah is SAR 26. Showing transparent prices and milk choices builds trust before ordering.",
 			},
 			ar: {
 				badge: "التسعير",
 				title: "متوسط اللاتيه ٢٦ ر.س؛ وقائمتك تبدأ من ١٦ ر.س",
-				body: "مشروبات مميزة بمتوسط ٢٢ ر.س مع خيارات واضحة للحليب والحلاوة أقل بنسبة ١٥٪ من متوسط حي الأرز.",
+				body: "مشروبات مميزة بمتوسط ٢٢ ر.س مع خيارات واضحة للحليب والحلاوة أقل بنسبة ١٥٪ من متوسط حي السليمانية.",
 				websiteTag: "تسعير واضح أقل من متوسط الحي",
 				websiteHighlight: "مشروبات مميزة حول ٢٢ ر.س — أقل بنسبة ١٥٪ من متوسط الحي البالغ ٢٦ ر.س.",
 				websiteWhy:
-					"متوسط المشروب المختص في حي الأرز ٢٦ ر.س. عرض الأسعار وخيارات الحليب بشفافية يشجّع على الطلب السريع.",
+					"متوسط المشروب المختص في حي السليمانية ٢٦ ر.س. عرض الأسعار وخيارات الحليب بشفافية يشجّع على الطلب السريع.",
 			},
 		},
 		{
@@ -1387,17 +1397,17 @@ const CAFE_DATASET: PathDataset = {
 			tagTone: "discovery",
 			en: {
 				label: "Hero & morning promise",
-				tag: "Cedar Quarter · Specialty café",
+				tag: "As Sulaymaniyah · Specialty café",
 				headline: "Small-batch coffee, matcha and karak from 6 am",
-				body: "Whisked matcha, cardamom karak, and balanced espresso poured fast for Cedar Quarter mornings.",
+				body: "Whisked matcha, cardamom karak, and balanced espresso poured fast for As Sulaymaniyah mornings.",
 				cta: "Order from interactive menu",
 				why: "Introduces Dunes Roastery with its signature drinks and a direct button into the interactive kiosk.",
 			},
 			ar: {
 				label: "الواجهة ووعد الصباح",
-				tag: "حي الأرز · مقهى مختص",
+				tag: "حي السليمانية · مقهى مختص",
 				headline: "قهوة مختصة وماتشا وكرك من ٦ صباحاً",
-				body: "ماتشا مخفوقة وكرك بالهيل وإسبريسو متوازن يُحضّر بسرعة لصباح حي الأرز.",
+				body: "ماتشا مخفوقة وكرك بالهيل وإسبريسو متوازن يُحضّر بسرعة لصباح حي السليمانية.",
 				cta: "اطلب من القائمة التفاعلية",
 				why: "يعرّف بمحمصة الكثبان ومشروباتها المميزة مع زر مباشر إلى القائمة التفاعلية.",
 			},
@@ -1410,14 +1420,14 @@ const CAFE_DATASET: PathDataset = {
 				tag: "4-minute pickup shelf",
 				headline: "Poured to your exact sweetness and milk",
 				body: "Dual espresso and matcha bars keep morning orders moving in under four minutes without rushing the cup.",
-				why: "Addresses the morning queue complaints found in Cedar Quarter reviews.",
+				why: "Addresses the morning queue complaints found in As Sulaymaniyah reviews.",
 			},
 			ar: {
 				label: "الحرفية والتخصيص",
 				tag: "رف استلام خلال ٤ دقائق",
 				headline: "يُحضّر بدرجة الحلاوة ونوع الحليب الذي تفضّله",
 				body: "محطتان منفصلتان للإسبريسو والماتشا تحافظان على سرعة التحضير خلال أربع دقائق دون التنازل عن الجودة.",
-				why: "يعالج شكاوى الطوابير الصباحية التي رصدها البحث في حي الأرز.",
+				why: "يعالج شكاوى الطوابير الصباحية التي رصدها البحث في حي السليمانية.",
 			},
 		},
 		{
@@ -1441,18 +1451,18 @@ const CAFE_DATASET: PathDataset = {
 			tagTone: "default",
 			en: {
 				label: "Location & hours",
-				tag: "Cedar Quarter · 06:00 – 22:00 daily",
-				headline: "Stop by Cedar Quarter",
-				address: "Cedar Lane & North Walk, Cedar Quarter",
+				tag: "As Sulaymaniyah · 06:00 – 22:00 daily",
+				headline: "Stop by As Sulaymaniyah",
+				address: "Courtyard Lane & North Walk, As Sulaymaniyah",
 				hours: "Daily · 06:00 – 22:00",
 				pickup: "Pickup shelf ready in 4 min · local delivery in 18 min",
 				why: "Highlights the 06:00 opening time and fast commuter pickup.",
 			},
 			ar: {
 				label: "الموقع وساعات العمل",
-				tag: "حي الأرز، ٠٦:٠٠ – ٢٢:٠٠ يومياً",
-				headline: "توقف لدينا في حي الأرز",
-				address: "شارع الأرز والممشى الشمالي، حي الأرز",
+				tag: "حي السليمانية، ٠٦:٠٠ – ٢٢:٠٠ يومياً",
+				headline: "توقف لدينا في حي السليمانية",
+				address: "ممر الفناء والممشى الشمالي، حي السليمانية",
 				hours: "يومياً، ٠٦:٠٠ – ٢٢:٠٠",
 				pickup: "رف الاستلام جاهز خلال ٤ دقائق · توصيل محلي خلال ١٨ دقيقة",
 				why: "يوضح ساعة الفتح المبكرة عند ٠٦:٠٠ وسرعة الاستلام للصباح.",
@@ -1461,9 +1471,9 @@ const CAFE_DATASET: PathDataset = {
 	],
 	copy: {
 		en: {
-			pageTitle: "Cedar Quarter café market research",
-			pageSubtitle: "Conducted by Machu · 2 km radius around Cedar Quarter",
-			liveTitle: "Researching Cedar Quarter café market",
+			pageTitle: "As Sulaymaniyah café market research",
+			pageSubtitle: "Conducted by Machu · 2 km radius around As Sulaymaniyah",
+			liveTitle: "Researching As Sulaymaniyah café market",
 			liveSubtitle: "Machu is scanning maps, delivery apps, social posts and public reviews",
 			liveFeedTitle: "Live research activity",
 			statLabels: {
@@ -1476,7 +1486,7 @@ const CAFE_DATASET: PathDataset = {
 				gapValue: "06:00 – 08:00",
 			},
 			liveStats: [
-				{ label: "Competitors found", target: 6, foot: "Maps · Cedar Quarter 2 km" },
+				{ label: "Competitors found", target: 6, foot: "Maps · As Sulaymaniyah 2 km" },
 				{ label: "Reviews read", target: 980, foot: "Streaming live" },
 				{ label: "Drinks compared", target: 42, foot: "Delivery apps" },
 				{ label: "Hours windows checked", target: 96, foot: "Detecting gaps…" },
@@ -1488,6 +1498,7 @@ const CAFE_DATASET: PathDataset = {
 			filterOpenNow: "Open now",
 			mapTitle: "Who the competitors are",
 			mapSubtitle: "Select a pin or row to inspect a competitor",
+			mapLabel: "Map of competitors",
 			yourSpot: "Your spot",
 			tableTitle: "Competitors",
 			tableCaption: "District café competitors",
@@ -1505,7 +1516,7 @@ const CAFE_DATASET: PathDataset = {
 			scatterYLabel: "Rating",
 			hoursTitle: "When they are open",
 			hoursSubtitle: "Hourly coverage from 06:00 to 22:00 · highlighted window has zero local competitors",
-			hoursCaption: "Competitor opening hours in Cedar Quarter",
+			hoursCaption: "Competitor opening hours in As Sulaymaniyah",
 			themesTitle: "What customers say",
 			themesSubtitle: "Most repeated themes across 980 public reviews",
 			praiseHeading: "Top praise",
@@ -1515,14 +1526,14 @@ const CAFE_DATASET: PathDataset = {
 			useThis: "Use this",
 			usedLabel: "Applied to website",
 			websiteBuildingTitle: "Building your website",
-			websiteBuildingSubtitle: "Angkor is assembling your one-page site from Machu's Cedar Quarter research",
+			websiteBuildingSubtitle: "Angkor is assembling your one-page site from Machu's As Sulaymaniyah research",
 			websiteDoneTitle: "Your website is ready",
 			websiteDoneSubtitle: "Click any section to inspect why Angkor built it that way",
 		},
 		ar: {
-			pageTitle: "دراسة سوق المقاهي في حي الأرز",
-			pageSubtitle: "أعدّها ماتشو · نطاق ٢ كم حول حي الأرز",
-			liveTitle: "جاري دراسة سوق المقاهي في حي الأرز",
+			pageTitle: "دراسة سوق المقاهي في حي السليمانية",
+			pageSubtitle: "أعدّها ماتشو · نطاق ٢ كم حول حي السليمانية",
+			liveTitle: "جاري دراسة سوق المقاهي في حي السليمانية",
 			liveSubtitle: "يفحص ماتشو الخرائط وتطبيقات التوصيل ومنشورات الشبكات والمراجعات",
 			liveFeedTitle: "نشاط البحث المباشر",
 			statLabels: {
@@ -1535,7 +1546,7 @@ const CAFE_DATASET: PathDataset = {
 				gapValue: "٠٦:٠٠ – ٠٨:٠٠",
 			},
 			liveStats: [
-				{ label: "المنافسون المرصودون", target: 6, foot: "الخرائط · حي الأرز ٢ كم" },
+				{ label: "المنافسون المرصودون", target: 6, foot: "الخرائط · حي السليمانية ٢ كم" },
 				{ label: "المراجعات المقروءة", target: 980, foot: "تحديث مباشر" },
 				{ label: "المشروبات المقارنة", target: 42, foot: "تطبيقات التوصيل" },
 				{ label: "فترات الساعات المفحوصة", target: 96, foot: "رصد الفجوات…" },
@@ -1547,6 +1558,7 @@ const CAFE_DATASET: PathDataset = {
 			filterOpenNow: "مفتوح الآن",
 			mapTitle: "من هم المنافسون",
 			mapSubtitle: "اختر دبوساً أو صفاً لعرض تفاصيل المنافس",
+			mapLabel: "خريطة المنافسين",
 			yourSpot: "موقعك المقترح",
 			tableTitle: "المنافسون",
 			tableCaption: "منافسو المقاهي في الحي",
@@ -1564,7 +1576,7 @@ const CAFE_DATASET: PathDataset = {
 			scatterYLabel: "التقييم",
 			hoursTitle: "ساعات عمل المنافسين",
 			hoursSubtitle: "التغطية بالساعة من ٠٦:٠٠ حتى ٢٢:٠٠، الفجوة المظللة بلا منافسين",
-			hoursCaption: "ساعات عمل المنافسين في حي الأرز",
+			hoursCaption: "ساعات عمل المنافسين في حي السليمانية",
 			themesTitle: "ماذا يقول العملاء",
 			themesSubtitle: "أكثر المواضيع تكراراً في ٩٨٠ مراجعة عامة",
 			praiseHeading: "أبرز الإشادات",
@@ -1574,7 +1586,7 @@ const CAFE_DATASET: PathDataset = {
 			useThis: "اعتماد هذه الميزة",
 			usedLabel: "معتمدة في الموقع",
 			websiteBuildingTitle: "بناء موقعك الإلكتروني",
-			websiteBuildingSubtitle: "يقوم أنغكور ببناء صفحة موقعك اعتماداً على نتائج بحث ماتشو في حي الأرز",
+			websiteBuildingSubtitle: "يقوم أنغكور ببناء صفحة موقعك اعتماداً على نتائج بحث ماتشو في حي السليمانية",
 			websiteDoneTitle: "موقعك الإلكتروني جاهز",
 			websiteDoneSubtitle: "اضغط على أي قسم لمعرفة سبب بنائه بهذا الشكل",
 		},
@@ -1584,8 +1596,10 @@ const CAFE_DATASET: PathDataset = {
 const CANTINA_DATASET: PathDataset = {
 	id: "cantina",
 	domain: "solcomal.sa",
+	spot: { lat: 24.764, lng: 46.601 },
+	radiusKm: 2,
 	radiusLabel: { en: "2 km", ar: "٢ كم" },
-	districtLabel: { en: "Palm Promenade", ar: "ممشى النخيل" },
+	districtLabel: { en: "Hittin", ar: "حي حطين" },
 	yourTargetPrice: 46,
 	yourTargetRating: 4.65,
 	areaAvgPrice: 52,
@@ -1603,8 +1617,8 @@ const CANTINA_DATASET: PathDataset = {
 		{
 			id: "mesa-verde",
 			pin: 1,
-			x: 36,
-			y: 34,
+			lat: 24.76671,
+			lng: 46.59839,
 			distanceKm: 0.4,
 			rating: 4.5,
 			reviews: 274,
@@ -1633,8 +1647,8 @@ const CANTINA_DATASET: PathDataset = {
 		{
 			id: "baja-ember",
 			pin: 2,
-			x: 64,
-			y: 32,
+			lat: 24.76968,
+			lng: 46.60586,
 			distanceKm: 0.8,
 			rating: 4.6,
 			reviews: 210,
@@ -1663,8 +1677,8 @@ const CANTINA_DATASET: PathDataset = {
 		{
 			id: "cactus-lime",
 			pin: 3,
-			x: 26,
-			y: 62,
+			lat: 24.76092,
+			lng: 46.59169,
 			distanceKm: 1.0,
 			rating: 4.1,
 			reviews: 152,
@@ -1693,8 +1707,8 @@ const CANTINA_DATASET: PathDataset = {
 		{
 			id: "comal-house",
 			pin: 4,
-			x: 74,
-			y: 58,
+			lat: 24.76002,
+			lng: 46.61415,
 			distanceKm: 1.4,
 			rating: 4.7,
 			reviews: 108,
@@ -1723,8 +1737,8 @@ const CANTINA_DATASET: PathDataset = {
 		{
 			id: "saffron-tortilla",
 			pin: 5,
-			x: 22,
-			y: 30,
+			lat: 24.77289,
+			lng: 46.5873,
 			distanceKm: 1.7,
 			rating: 4.0,
 			reviews: 68,
@@ -1753,8 +1767,8 @@ const CANTINA_DATASET: PathDataset = {
 		{
 			id: "norte-kitchen",
 			pin: 6,
-			x: 56,
-			y: 74,
+			lat: 24.74742,
+			lng: 46.60556,
 			distanceKm: 1.9,
 			rating: 4.4,
 			reviews: 48,
@@ -1786,8 +1800,8 @@ const CANTINA_DATASET: PathDataset = {
 			id: "s1",
 			sources: SEARCH_SOURCES.places,
 			count: 6,
-			en: { query: "Mexican spots near Palm Promenade", text: "Mapping cantina spots within 2 km of Palm Promenade", unit: "places" },
-			ar: { query: "مطاعم مكسيكية قرب ممشى النخيل", text: "رصد مطاعم مكسيكية ضمن نطاق ٢ كم في ممشى النخيل", unit: "مطاعم" },
+			en: { query: "Mexican spots near Hittin", text: "Mapping cantina spots within 2 km of Hittin", unit: "places" },
+			ar: { query: "مطاعم مكسيكية قرب حي حطين", text: "رصد مطاعم مكسيكية ضمن نطاق ٢ كم في حي حطين", unit: "مطاعم" },
 		},
 		{
 			id: "s2",
@@ -1831,7 +1845,7 @@ const CANTINA_DATASET: PathDataset = {
 				title: "No cantina open between 14:00 and 17:00",
 				body: "Five of six spots open only at dinner and the sixth closes at 14:00. All-day service from 12:00 captures late lunches.",
 				websiteTag: "All-day kitchen · 12:00 – 00:00",
-				websiteHighlight: "Open straight through 14:00–17:00 when every other Palm Promenade cantina is closed.",
+				websiteHighlight: "Open straight through 14:00–17:00 when every other Hittin cantina is closed.",
 				websiteWhy:
 					"Machu's hours grid found 0 of 6 cantina spots open between 14:00 and 17:00. All-day service fills the entire late-lunch window.",
 			},
@@ -1852,20 +1866,20 @@ const CANTINA_DATASET: PathDataset = {
 			en: {
 				badge: "Pricing",
 				title: "Area main average SAR 52; your Birria Tacos sit at SAR 46",
-				body: "Pricing signature plates around SAR 46 stays 12% under the Palm Promenade average without cutting portions.",
-				websiteTag: "12% below the promenade average",
+				body: "Pricing signature plates around SAR 46 stays 12% under the Hittin average without cutting portions.",
+				websiteTag: "12% below the Hittin average",
 				websiteHighlight: "Signature Birria Tacos at SAR 46 versus the SAR 52 district average.",
 				websiteWhy:
-					"Average main price in Palm Promenade is SAR 52. Leading with SAR 46 Birria Tacos highlights clear value for families and lunch guests.",
+					"Average main price in Hittin is SAR 52. Leading with SAR 46 Birria Tacos highlights clear value for families and lunch guests.",
 			},
 			ar: {
 				badge: "التسعير",
 				title: "متوسط الطبق ٥٢ ر.س؛ وتاكو البيريا لديك ٤٦ ر.س",
-				body: "تسعير الأطباق المميزة حول ٤٦ ر.س يضعك أقل بنسبة ١٢٪ من متوسط ممشى النخيل مع الحفاظ على الكمية.",
-				websiteTag: "أقل بنسبة ١٢٪ من متوسط الممشى",
+				body: "تسعير الأطباق المميزة حول ٤٦ ر.س يضعك أقل بنسبة ١٢٪ من متوسط حي حطين مع الحفاظ على الكمية.",
+				websiteTag: "أقل بنسبة ١٢٪ من متوسط حطين",
 				websiteHighlight: "تاكو البيريا المميز بسعر ٤٦ ر.س مقارنة بمتوسط الحي البالغ ٥٢ ر.س.",
 				websiteWhy:
-					"متوسط الطبق الرئيسي في ممشى النخيل ٥٢ ر.س. إبراز تاكو البيريا بسعر ٤٦ ر.س يوضّح القيمة مباشرة للضيوف.",
+					"متوسط الطبق الرئيسي في حي حطين ٥٢ ر.س. إبراز تاكو البيريا بسعر ٤٦ ر.س يوضّح القيمة مباشرة للضيوف.",
 			},
 		},
 		{
@@ -1898,17 +1912,17 @@ const CANTINA_DATASET: PathDataset = {
 			tagTone: "discovery",
 			en: {
 				label: "Hero & all-day promise",
-				tag: "Palm Promenade · Modern cantina",
+				tag: "Hittin · Modern cantina",
 				headline: "Hand-pressed tacos and slow-simmered mole, all day",
-				body: "Halal filter on by default on Palm Promenade with clear allergen badges on every dish. Birria Tacos at SAR 46.",
+				body: "Halal filter on by default in Hittin with clear allergen badges on every dish. Birria Tacos at SAR 46.",
 				cta: "Order from interactive menu",
 				why: "Introduces Sol & Comal Cantina with clear dietary confidence and direct entry into the interactive menu.",
 			},
 			ar: {
 				label: "الواجهة ووعد اليوم الكامل",
-				tag: "ممشى النخيل · مطعم مكسيكي حديث",
+				tag: "حي حطين · مطعم مكسيكي حديث",
 				headline: "تاكو طازج ومولي مطهو ببطء طوال اليوم",
-				body: "فلتر الحلال مفعّل افتراضيًا في ممشى النخيل مع بطاقات مسببات حساسية واضحة على كل طبق. تاكو البيريا بسعر ٤٦ ر.س.",
+				body: "فلتر الحلال مفعّل افتراضيًا في حي حطين مع بطاقات مسببات حساسية واضحة على كل طبق. تاكو البيريا بسعر ٤٦ ر.س.",
 				cta: "اطلب من القائمة التفاعلية",
 				why: "يعرّف بمطعم سول آند كومال مع ثقة غذائية واضحة ودخول مباشر إلى القائمة التفاعلية.",
 			},
@@ -1921,14 +1935,14 @@ const CANTINA_DATASET: PathDataset = {
 				tag: "Transparent ingredients",
 				headline: "Bold spices, zero guesswork on allergens",
 				body: "Every sauce lists nuts, dairy, gluten, egg, and sesame upfront, and guests pick mild, medium, or hot spice on every plate.",
-				why: "Responds directly to Palm Promenade reviews asking for clear ingredient notes and adjustable heat.",
+				why: "Responds directly to Hittin reviews asking for clear ingredient notes and adjustable heat.",
 			},
 			ar: {
 				label: "حرفية المطبخ والوضوح",
 				tag: "مكونات شفافة",
 				headline: "نكهات جريئة دون أي تخمين حول الحساسية",
 				body: "كل صلصة توضّح وجود المكسرات والألبان والغلوتين والبيض والسمسم مسبقاً مع اختيار درجة الحرارة لكل طبق.",
-				why: "يستجيب مباشرة لمراجعات ممشى النخيل التي طلبت توضيح المكونات والتحكم بالحرارة.",
+				why: "يستجيب مباشرة لمراجعات حي حطين التي طلبت توضيح المكونات والتحكم بالحرارة.",
 			},
 		},
 		{
@@ -1952,18 +1966,18 @@ const CANTINA_DATASET: PathDataset = {
 			tagTone: "default",
 			en: {
 				label: "Location & hours",
-				tag: "Palm Promenade · 12:00 – 00:00 daily",
-				headline: "Dine in or pick up on Palm Promenade",
-				address: "Palm Walk & Courtyard St., Palm Promenade",
+				tag: "Hittin · 12:00 – 00:00 daily",
+				headline: "Dine in or pick up in Hittin",
+				address: "Garden Walk & Courtyard St., Hittin",
 				hours: "Daily · 12:00 – 00:00",
 				pickup: "Counter pickup in 10 min · local delivery in 24 min",
 				why: "Confirms continuous midday-to-midnight hours and quick pickup.",
 			},
 			ar: {
 				label: "الموقع وساعات العمل",
-				tag: "ممشى النخيل، ١٢:٠٠ – ٠٠:٠٠ يومياً",
-				headline: "تفضل لدينا أو استلم طلبك في ممشى النخيل",
-				address: "ممر النخيل وشارع الفناء، ممشى النخيل",
+				tag: "حي حطين، ١٢:٠٠ – ٠٠:٠٠ يومياً",
+				headline: "تفضل لدينا أو استلم طلبك في حي حطين",
+				address: "ممر الحديقة وشارع الفناء، حي حطين",
 				hours: "يومياً، ١٢:٠٠ – ٠٠:٠٠",
 				pickup: "استلام من الفرع خلال ١٠ دقائق · توصيل محلي خلال ٢٤ دقيقة",
 				why: "يؤكد ساعات العمل المتواصلة من الظهر حتى منتصف الليل وسرعة الاستلام.",
@@ -1972,9 +1986,9 @@ const CANTINA_DATASET: PathDataset = {
 	],
 	copy: {
 		en: {
-			pageTitle: "Palm Promenade cantina market research",
-			pageSubtitle: "Conducted by Machu · 2 km radius around Palm Promenade",
-			liveTitle: "Researching Palm Promenade cantina market",
+			pageTitle: "Hittin cantina market research",
+			pageSubtitle: "Conducted by Machu · 2 km radius around Hittin",
+			liveTitle: "Researching Hittin cantina market",
 			liveSubtitle: "Machu is scanning maps, delivery apps, social posts and public reviews",
 			liveFeedTitle: "Live research activity",
 			statLabels: {
@@ -1987,7 +2001,7 @@ const CANTINA_DATASET: PathDataset = {
 				gapValue: "14:00 – 17:00",
 			},
 			liveStats: [
-				{ label: "Competitors found", target: 6, foot: "Maps · Palm Promenade 2 km" },
+				{ label: "Competitors found", target: 6, foot: "Maps · Hittin 2 km" },
 				{ label: "Reviews read", target: 860, foot: "Streaming live" },
 				{ label: "Dishes compared", target: 48, foot: "Delivery apps" },
 				{ label: "Hours windows checked", target: 72, foot: "Detecting gaps…" },
@@ -1999,6 +2013,7 @@ const CANTINA_DATASET: PathDataset = {
 			filterOpenNow: "Open now",
 			mapTitle: "Who the competitors are",
 			mapSubtitle: "Select a pin or row to inspect a competitor",
+			mapLabel: "Map of competitors",
 			yourSpot: "Your spot",
 			tableTitle: "Competitors",
 			tableCaption: "District cantina competitors",
@@ -2016,7 +2031,7 @@ const CANTINA_DATASET: PathDataset = {
 			scatterYLabel: "Rating",
 			hoursTitle: "When they are open",
 			hoursSubtitle: "Hourly coverage from 12:00 to 00:00 · highlighted window has zero local competitors",
-			hoursCaption: "Competitor opening hours in Palm Promenade",
+			hoursCaption: "Competitor opening hours in Hittin",
 			themesTitle: "What customers say",
 			themesSubtitle: "Most repeated themes across 860 public reviews",
 			praiseHeading: "Top praise",
@@ -2026,14 +2041,14 @@ const CANTINA_DATASET: PathDataset = {
 			useThis: "Use this",
 			usedLabel: "Applied to website",
 			websiteBuildingTitle: "Building your website",
-			websiteBuildingSubtitle: "Angkor is assembling your one-page site from Machu's Palm Promenade research",
+			websiteBuildingSubtitle: "Angkor is assembling your one-page site from Machu's Hittin research",
 			websiteDoneTitle: "Your website is ready",
 			websiteDoneSubtitle: "Click any section to inspect why Angkor built it that way",
 		},
 		ar: {
-			pageTitle: "دراسة سوق المطاعم المكسيكية في ممشى النخيل",
-			pageSubtitle: "أعدّها ماتشو · نطاق ٢ كم حول ممشى النخيل",
-			liveTitle: "جاري دراسة سوق المطاعم المكسيكية في ممشى النخيل",
+			pageTitle: "دراسة سوق المطاعم المكسيكية في حي حطين",
+			pageSubtitle: "أعدّها ماتشو · نطاق ٢ كم حول حي حطين",
+			liveTitle: "جاري دراسة سوق المطاعم المكسيكية في حي حطين",
 			liveSubtitle: "يفحص ماتشو الخرائط وتطبيقات التوصيل ومنشورات الشبكات والمراجعات",
 			liveFeedTitle: "نشاط البحث المباشر",
 			statLabels: {
@@ -2046,7 +2061,7 @@ const CANTINA_DATASET: PathDataset = {
 				gapValue: "١٤:٠٠ – ١٧:٠٠",
 			},
 			liveStats: [
-				{ label: "المنافسون المرصودون", target: 6, foot: "الخرائط · ممشى النخيل ٢ كم" },
+				{ label: "المنافسون المرصودون", target: 6, foot: "الخرائط · حي حطين ٢ كم" },
 				{ label: "المراجعات المقروءة", target: 860, foot: "تحديث مباشر" },
 				{ label: "الأطباق المقارنة", target: 48, foot: "تطبيقات التوصيل" },
 				{ label: "فترات الساعات المفحوصة", target: 72, foot: "رصد الفجوات…" },
@@ -2058,6 +2073,7 @@ const CANTINA_DATASET: PathDataset = {
 			filterOpenNow: "مفتوح الآن",
 			mapTitle: "من هم المنافسون",
 			mapSubtitle: "اختر دبوساً أو صفاً لعرض تفاصيل المنافس",
+			mapLabel: "خريطة المنافسين",
 			yourSpot: "موقعك المقترح",
 			tableTitle: "المنافسون",
 			tableCaption: "منافسو المطاعم المكسيكية في الحي",
@@ -2075,7 +2091,7 @@ const CANTINA_DATASET: PathDataset = {
 			scatterYLabel: "التقييم",
 			hoursTitle: "ساعات عمل المنافسين",
 			hoursSubtitle: "التغطية بالساعة من ١٢:٠٠ حتى ٠٠:٠٠، الفجوة المظللة بلا منافسين",
-			hoursCaption: "ساعات عمل المنافسين في ممشى النخيل",
+			hoursCaption: "ساعات عمل المنافسين في حي حطين",
 			themesTitle: "ماذا يقول العملاء",
 			themesSubtitle: "أكثر المواضيع تكراراً في ٨٦٠ مراجعة عامة",
 			praiseHeading: "أبرز الإشادات",
@@ -2085,7 +2101,7 @@ const CANTINA_DATASET: PathDataset = {
 			useThis: "اعتماد هذه الميزة",
 			usedLabel: "معتمدة في الموقع",
 			websiteBuildingTitle: "بناء موقعك الإلكتروني",
-			websiteBuildingSubtitle: "يقوم أنغكور ببناء صفحة موقعك اعتماداً على نتائج بحث ماتشو في ممشى النخيل",
+			websiteBuildingSubtitle: "يقوم أنغكور ببناء صفحة موقعك اعتماداً على نتائج بحث ماتشو في حي حطين",
 			websiteDoneTitle: "موقعك الإلكتروني جاهز",
 			websiteDoneSubtitle: "اضغط على أي قسم لمعرفة سبب بنائه بهذا الشكل",
 		},
