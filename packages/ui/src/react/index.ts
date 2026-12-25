@@ -1,4 +1,3 @@
-export { AreaMap } from "./AreaMap/AreaMap.js";
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
 export type { AccessBarMode, AccessBarProps } from "./AccessBar/AccessBar.js";
 export { AccessBar } from "./AccessBar/AccessBar.js";
@@ -66,6 +65,20 @@ export type {
 	ApprovalCardRisk,
 } from "./ApprovalCard/ApprovalCard.js";
 export { ApprovalCard } from "./ApprovalCard/ApprovalCard.js";
+export type { AreaMapProps } from "./AreaMap/AreaMap.js";
+export { AreaMap } from "./AreaMap/AreaMap.js";
+export type { AreaMapDataProviderProps, AreaMapSourceProviderProps } from "./AreaMap/context.js";
+export { AreaMapDataProvider, AreaMapSourceProvider } from "./AreaMap/context.js";
+export type { FindAreaGapOptions } from "./AreaMap/gap.js";
+export { findAreaGap } from "./AreaMap/gap.js";
+export type {
+	AreaMapDirection,
+	AreaMapGap,
+	AreaMapPlace,
+	AreaMapPoint,
+	AreaMapSource,
+	AreaMapSpot,
+} from "./AreaMap/types.js";
 export type {
 	AutocompleteArrowProps,
 	AutocompleteClearProps,

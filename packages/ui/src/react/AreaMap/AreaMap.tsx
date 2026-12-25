@@ -1,44 +1,47 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type HTMLAttributes, type ReactNode, useContext, useEffect, useRef } from "react";
+import type { Locale } from "../../schemas/index.js";
+import { SourceContext } from "./context.js";
 import { loadMapLibre } from "./maplibre.js";
+import type { AreaMapGap, AreaMapPlace, AreaMapSource, AreaMapSpot } from "./types.js";
 
-export function AreaMap() {
+export interface AreaMapProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+	spot: AreaMapSpot;
+	places: readonly AreaMapPlace[];
+	radiusKm?: number | null;
+	highlightIds?: readonly string[] | null;
+	gap?: AreaMapGap | null;
+	selectedId?: string | null;
+	defaultSelectedId?: string | null;
+	onSelectedChange?: (id: string | null) => void;
+	renderDetails?: ((place: AreaMapPlace) => ReactNode) | null;
+	status?: ReactNode;
+	label?: string;
+	locale?: Locale;
+	source?: AreaMapSource;
+}
+
+export function AreaMap({ spot, source }: AreaMapProps) {
 	const host = useRef<HTMLDivElement>(null);
+	const provided = useContext(SourceContext);
+	const { tiles } = source ?? provided;
 	useEffect(() => {
 		let off = false;
 		let map: { remove: () => void } | undefined;
 		void loadMapLibre().then((lib) => {
 			if (off || !host.current) return;
-			const next = new lib.Map({
+			map = new lib.Map({
 				container: host.current,
-				center: [46.685, 24.6935],
+				center: [spot.lng, spot.lat],
 				zoom: 13,
-				style: {
-					version: 8,
-					sources: {
-						line: {
-							type: "geojson",
-							data: {
-								type: "LineString",
-								coordinates: [
-									[46.67, 24.68],
-									[46.7, 24.71],
-								],
-							},
-						},
-					},
-					layers: [{ id: "line", type: "line", source: "line", paint: { "line-width": 6 } }],
-				},
+				style: { version: 8, sources: { streets: { type: "vector", url: tiles } }, layers: [] },
 			});
-			next.on("load", () => host.current?.setAttribute("data-loaded", ""));
-			next.on("error", (event) => host.current?.setAttribute("data-error", event.error.message));
-			map = next;
 		});
 		return () => {
 			off = true;
 			map?.remove();
 		};
-	}, []);
-	return <div ref={host} data-slot="area-map" style={{ width: 400, height: 300 }} />;
+	}, [spot, tiles]);
+	return <div ref={host} data-slot="area-map" />;
 }

@@ -3,6 +3,9 @@ import type { Locale } from "../../schemas/index.js";
 import { createServerLibrary, getServerComponentSpecs } from "./registry.js";
 import type { OpenUIStreamInput } from "./types.js";
 
+export type { FindAreaGapOptions } from "../../react/AreaMap/gap.js";
+export { findAreaGap } from "../../react/AreaMap/gap.js";
+export type { AreaMapDirection, AreaMapGap, AreaMapPoint } from "../../react/AreaMap/types.js";
 export type { ChatActionTurn, ChatTurn } from "../../schemas/index.js";
 export type { OpenUIRequest, OpenUIRequestTurn } from "./request.js";
 export { MAX_BODY_BYTES, MAX_TURNS, OpenUIServerError, readOpenUIRequest } from "./request.js";

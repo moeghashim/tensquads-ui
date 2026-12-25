@@ -265,7 +265,11 @@ export const count = () => Object.keys(createTensquadsLibrary("en").components).
 	for (const [name, dependency, control] of [
 		["OpenUI", /\/node_modules\/@openuidev\//, openui],
 		["three.js", /\/node_modules\/three\//, screen],
-		["MapLibre", /\/node_modules\/maplibre-gl\//, await bundle("map-control", 'export { Map } from "maplibre-gl";\n')],
+		[
+			"MapLibre",
+			/\/node_modules\/maplibre-gl\//,
+			await bundle("map-control", 'export { Map } from "maplibre-gl";\n'),
+		],
 	]) {
 		const contributes = (chunk) =>
 			chunk.moduleIds.some((id) => dependency.test(id) && chunk.modules[id].renderedLength > 0);
