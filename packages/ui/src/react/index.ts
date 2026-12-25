@@ -1,3 +1,4 @@
+export { AreaMap } from "./AreaMap/AreaMap.js";
 export type { ChatAction, ChatActionTurn, ChatTurn } from "../schemas/index.js";
 export type { AccessBarMode, AccessBarProps } from "./AccessBar/AccessBar.js";
 export { AccessBar } from "./AccessBar/AccessBar.js";

@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { addEveryTemplate } from "./add-templates.mjs";
+import { parseModule } from "./check-use-client.mjs";
 import { checkPackageContent } from "./package-content.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -186,6 +187,37 @@ export function renderAll() {
 	await verifyBundledCss("webpack 5", webpackOut);
 }
 
+// MapLibre loads with a dynamic import only: no module of the package imports it in a static way, so no entry
+// reaches it, and the entry script of an app that shows a map does not hold it either.
+async function proveLazyMap(fixtureDir, bundle) {
+	const dist = join(fixtureDir, "node_modules/@tensquads/ui/packages/ui/dist");
+	const modules = (await listFiles(dist)).filter((file) => file.endsWith(".js"));
+	for (const file of modules) {
+		const statics = parseModule(await readFile(file, "utf8")).body.filter((statement) =>
+			statement.source?.value.startsWith("maplibre-gl"),
+		);
+		if (statics.length > 0) throw new Error(`${relative(dist, file)} imports MapLibre in a static way.`);
+	}
+	const chunks = await bundle(
+		"map",
+		`import { AreaMap } from "@tensquads/ui/react";
+import { createRoot } from "react-dom/client";
+createRoot(document.body).render(<AreaMap />);
+`,
+	);
+	const holdsMap = (chunk) => chunk.moduleIds.some((id) => /\/node_modules\/maplibre-gl\//.test(id));
+	if (entryModules(chunks).some(holdsMap)) throw new Error("The entry script of a map screen contains MapLibre.");
+	if (!chunks.some(holdsMap)) throw new Error("A map screen has no MapLibre chunk.");
+}
+
+// The entry chunk and every chunk that it imports without a delay.
+function entryModules(chunks) {
+	const byName = new Map(chunks.map((chunk) => [chunk.fileName, chunk]));
+	const loaded = new Set(chunks.filter((chunk) => chunk.isEntry).map((chunk) => chunk.fileName));
+	for (const name of loaded) for (const next of byName.get(name).imports) if (byName.has(next)) loaded.add(next);
+	return chunks.filter((chunk) => loaded.has(chunk.fileName));
+}
+
 // A simple screen must not pay for OpenUI or three.js, and tree shaking must keep the OpenUI registry.
 async function proveTreeShaking(fixtureDir) {
 	const previewRequire = createRequire(join(root, "apps/preview/package.json"));
@@ -219,11 +251,7 @@ createRoot(document.body).render(
 );
 `,
 	);
-	// The entry script is the entry chunk and every chunk that it imports without a delay.
-	const byName = new Map(screen.map((chunk) => [chunk.fileName, chunk]));
-	const loaded = new Set(screen.filter((chunk) => chunk.isEntry).map((chunk) => chunk.fileName));
-	for (const name of loaded) for (const next of byName.get(name).imports) if (byName.has(next)) loaded.add(next);
-	const entryChunks = screen.filter((chunk) => loaded.has(chunk.fileName));
+	const entryChunks = entryModules(screen);
 
 	const openui = await bundle(
 		"openui",
@@ -237,12 +265,15 @@ export const count = () => Object.keys(createTensquadsLibrary("en").components).
 	for (const [name, dependency, control] of [
 		["OpenUI", /\/node_modules\/@openuidev\//, openui],
 		["three.js", /\/node_modules\/three\//, screen],
+		["MapLibre", /\/node_modules\/maplibre-gl\//, await bundle("map-control", 'export { Map } from "maplibre-gl";\n')],
 	]) {
 		const contributes = (chunk) =>
 			chunk.moduleIds.some((id) => dependency.test(id) && chunk.modules[id].renderedLength > 0);
 		if (entryChunks.some(contributes)) throw new Error(`The entry script of a simple screen contains ${name}.`);
 		if (!control.some(contributes)) throw new Error(`The control bundle contains no rendered ${name} modules.`);
 	}
+
+	await proveLazyMap(fixtureDir, bundle);
 
 	const installed = join(fixtureDir, "node_modules/@tensquads/ui/packages/ui/dist/react");
 	const expected = (await listFiles(installed)).filter((file) => file.endsWith(".openui.js")).length;
