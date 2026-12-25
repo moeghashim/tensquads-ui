@@ -451,7 +451,7 @@
     },
     {
       "id": "v0.27-super-admin",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-library-pieces",
@@ -472,6 +472,16 @@
         "004-reuse-evidence",
         "005-local-gate",
         "006-accept"
+      ]
+    },
+    {
+      "id": "v0.29-area-map",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-area-map",
+        "003-use-it",
+        "004-accept"
       ]
     }
   ]
