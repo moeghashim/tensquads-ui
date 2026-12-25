@@ -444,7 +444,7 @@ export interface WebsiteSectionBase {
 export interface PathDataset {
 	readonly id: MenuKind;
 	readonly domain: string;
-	/** The owner\'s spot in the district. */
+	/** The owner's spot in the district. */
 	readonly spot: { readonly lat: number; readonly lng: number };
 	readonly radiusKm: number;
 	readonly radiusLabel: Record<Locale, string>;
@@ -1162,8 +1162,8 @@ const CAFE_DATASET: PathDataset = {
 		{
 			id: "quiet-kettle",
 			pin: 3,
-			lat: 24.69854,
-			lng: 46.69764,
+			lat: 24.70387,
+			lng: 46.69418,
 			distanceKm: 0.9,
 			rating: 4.2,
 			reviews: 174,
@@ -1677,8 +1677,8 @@ const CANTINA_DATASET: PathDataset = {
 		{
 			id: "cactus-lime",
 			pin: 3,
-			lat: 24.75711,
-			lng: 46.59463,
+			lat: 24.76092,
+			lng: 46.59169,
 			distanceKm: 1.0,
 			rating: 4.1,
 			reviews: 152,

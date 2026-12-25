@@ -108,7 +108,7 @@ describe.each(["burgers", "cafe", "cantina"] as const)("the %s places", (path) =
 			places: dataset.competitors,
 			radiusKm: dataset.radiusKm,
 		})?.direction;
-		expect(direction ?? null).toBe({ burgers: "east", cafe: "west", cantina: null }[path]);
+		expect(direction ?? null).toBe({ burgers: "east", cafe: "southwest", cantina: null }[path]);
 		const text = JSON.stringify([dataset.copy, dataset.gaps, dataset.websiteSections]);
 		expect(text).not.toMatch(/(north|south|east|west)(ern)? side|to the (north|south|east|west)\b/i);
 		expect(text).not.toMatch(/الجهة (الشمالية|الجنوبية|الشرقية|الغربية)/);
