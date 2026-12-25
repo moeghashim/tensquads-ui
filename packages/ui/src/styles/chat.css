@@ -120,7 +120,7 @@
 	.ts-chat__empty p { color: var(--ts-text-secondary); margin: 0; }
 
 	/* Follow-up prompts between the log and the composer keep the chat's edges and do not touch the composer. */
-	.ts-chat > .ts-suggestions {
+	.ts-chat > .ts-suggestions:has(+ .ts-chat__composer) {
 		box-sizing: border-box;
 		flex: 0 0 auto;
 		padding-inline: var(--ts-space-4);

@@ -174,6 +174,7 @@ export function CompetitorChat() {
 					</ChatLog>
 					<Suggestions
 						items={["Show my competitors", "Which are open after midnight?", "Where is the gap?"]}
+						disabled={chat.busy}
 						onSelect={chat.send}
 					/>
 					<ChatComposer busy={chat.busy} onSend={chat.send} onStop={chat.stop} />

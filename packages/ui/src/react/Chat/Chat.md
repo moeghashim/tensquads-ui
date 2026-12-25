@@ -127,7 +127,7 @@ export function AssistantPage() {
 						),
 					)}
 				</ChatLog>
-				<Suggestions items={["Where is order 1044?"]} onSelect={chat.send} />
+				<Suggestions items={["Where is order 1044?"]} disabled={chat.busy} onSelect={chat.send} />
 				<ChatComposer busy={chat.busy} onSend={chat.send} onStop={chat.stop} />
 			</Chat>
 		</main>
