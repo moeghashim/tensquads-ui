@@ -2,6 +2,7 @@ import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useCamera } from "./camera.js";
 import { destination } from "./geo.js";
+import { useGestures } from "./gestures.js";
 import { type Fit, fitPoints } from "./project.js";
 
 const SPOT = { lat: 24.6935, lng: 46.685 };
@@ -103,27 +104,76 @@ describe("the camera with a new fit", () => {
 		expect(result.current.camera().zoom).toBeCloseTo(zoom + (factor > 1 ? -1 : 1));
 	});
 
-	it.each([
-		{ frame: "same", fit: NEAR },
-		{ frame: "new", fit: WIDE },
-	])("returns plain ground to the start with the $frame framing after the revealed pin disappears", ({ fit }) => {
+	it("resets plain ground only when the fit changes", () => {
 		const { result, node, rerender, finish } = setup(false);
-		const pin = document.createElement("button");
-		node.append(pin);
-		document.body.append(node);
-		try {
-			pin.focus();
-			act(() => result.current.reveal([3, -3]));
-			finish();
-			rerender({ fit: { ...NEAR } });
-			expect(node).toHaveAttribute("data-moved");
-			pin.remove();
-			rerender({ fit: { ...fit } });
-			finish();
-			expect(node).not.toHaveAttribute("data-moved");
-		} finally {
-			node.remove();
-		}
+		act(() => result.current.reveal([3, -3]));
+		finish();
+		rerender({ fit: { ...NEAR } });
+		expect(node).toHaveAttribute("data-moved");
+		rerender({ fit: WIDE });
+		finish();
+		expect(node).not.toHaveAttribute("data-moved");
+	});
+
+	it.each(["zoom", "status", "credit"])("centers a pin covered by the %s but leaves a clear pin alone", (part) => {
+		const { result, node, finish } = setup();
+		const control = document.createElement("div");
+		control.className = `ts-area-map__${part}`;
+		control.textContent = part;
+		node.append(control);
+		control.getBoundingClientRect = () => new DOMRect(30, 30, 40, 40);
+		act(() => {
+			result.current.zoom(1, { pan: [300, -170] });
+			result.current.reveal([0, 0]);
+		});
+		expect(frames).toHaveLength(0);
+		act(() => {
+			result.current.zoom(1, { pan: [-600, 0] });
+			result.current.reveal([0, 0]);
+		});
+		finish();
+		expect(node).not.toHaveAttribute("data-moved");
+	});
+
+	it("centers a pin in the edge margin on both axes", () => {
+		const { result, node, finish } = setup();
+		act(() => {
+			result.current.zoom(1, { pan: [340, 60] });
+			result.current.reveal([0, 0]);
+		});
+		finish();
+		expect(node).not.toHaveAttribute("data-moved");
+	});
+
+	it("lets a flight finish through stationary presses and interrupts it on a drag", () => {
+		const { result, node, finish } = setup();
+		const stage = { current: node };
+		renderHook(() => useGestures(stage, result.current, true));
+		const mouse = (type: string, clientX = 0) =>
+			node.dispatchEvent(new PointerEvent(type, { pointerType: "mouse", clientX }));
+		const touches = [
+			{ clientX: 10, clientY: 20 },
+			{ clientX: 60, clientY: 20 },
+		];
+		act(() => {
+			result.current.fly(400);
+			mouse("pointerdown");
+			mouse("pointermove", 1);
+			mouse("pointerup");
+			for (const type of ["touchstart", "touchmove", "touchend"]) {
+				node.dispatchEvent(Object.assign(new Event(type), { touches: type === "touchend" ? [] : touches }));
+			}
+		});
+		finish();
+		expect(node).not.toHaveAttribute("data-moved");
+		act(() => {
+			result.current.fly(400);
+			mouse("pointerdown");
+			mouse("pointermove", 20);
+			mouse("pointerup");
+		});
+		finish();
+		expect(node).toHaveAttribute("data-moved");
 	});
 
 	it("discards the old pan when the map empties and places return", () => {

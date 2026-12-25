@@ -90,10 +90,7 @@ export function useCamera({
 		}
 	}, [camera, scale, shapes, stage, streets]);
 
-	const stop = useCallback(() => {
-		cancelAnimationFrame(frame.current);
-		goal.current = view.current;
-	}, []);
+	const stop = useCallback(() => cancelAnimationFrame(frame.current), []);
 
 	const moveTo = useCallback(
 		(target: View, duration = 0) => {
@@ -166,14 +163,24 @@ export function useCamera({
 			const unit = scale() * k;
 			const px = width / 2 + x + unit * fx;
 			const py = height / 2 + (room.top - room.bottom) / 2 + y + unit * fy;
-			const dx = clamp(px, 24, width - 24) - px;
-			const dy = clamp(py, 24, height - 24) - py;
-			if (width && (dx || dy)) {
+			const node = stage.current;
+			if (!node || !width) return;
+			const rect = node.getBoundingClientRect();
+			const cx = rect.left + node.clientLeft + px;
+			const cy = rect.top + node.clientTop + py;
+			const controls = node.querySelectorAll(
+				".ts-area-map__zoom, .ts-area-map__status:not(:empty), .ts-area-map__credit",
+			);
+			const covered = Array.from(controls).some((control) => {
+				const box = control.getBoundingClientRect();
+				return cx >= box.left && cx <= box.right && cy >= box.top && cy <= box.bottom;
+			});
+			if (covered || px < 24 || px > width - 24 || py < 24 || py > height - 24) {
 				moved.current = true;
-				moveTo({ k, x: x + dx, y: y + dy }, 240);
+				moveTo({ k, x: x + width / 2 - px, y: y + height / 2 - py }, 240);
 			}
 		},
-		[moveTo, scale],
+		[moveTo, scale, stage],
 	);
 
 	/** A point of the page, from the anchor of the view. */
@@ -226,22 +233,21 @@ export function useCamera({
 		const next = { fit, padding };
 		framing.current = next;
 		if (fit.empty) return home();
-		const unchanged = sameFraming(before, next);
-		if (!streets.current && moved.current && (!unchanged || !stage.current?.matches(":focus-within"))) return home();
-		if (!size.current.width || before.fit.empty || unchanged) {
+		if (!size.current.width || before.fit.empty || sameFraming(before, next)) {
 			apply();
 			return;
 		}
+		if (!streets.current && moved.current) return home();
 		view.current = carryView(view.current, before, next, size.current);
 		goal.current = carryView(goal.current, before, next, size.current);
 		apply();
 		if (!moved.current) moveTo(HOME, REFIT_MS);
 		else if (!sameView(view.current, goal.current)) moveTo(goal.current, REFIT_MS);
-	}, [apply, home, moveTo, fit, padding, stage, streets]);
+	}, [apply, home, moveTo, fit, padding, streets]);
 
 	return useMemo(
-		() => ({ apply, camera, zoom, home, fly, stop, reveal, fromAnchor }),
-		[apply, camera, zoom, home, fly, stop, reveal, fromAnchor],
+		() => ({ apply, camera, zoom, home, fly, reveal, fromAnchor }),
+		[apply, camera, zoom, home, fly, reveal, fromAnchor],
 	);
 }
 
