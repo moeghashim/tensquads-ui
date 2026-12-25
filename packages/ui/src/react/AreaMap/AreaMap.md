@@ -49,14 +49,14 @@ The coordinates above are samples. Give the places that your research found.
 | `spot` | `AreaMapSpot` | Yes | — | The owner's spot: `lat`, `lng` and `label`. |
 | `places` | `readonly AreaMapPlace[]` | Yes | — | Numbered places, ordered by `number`. |
 | `radiusKm` | `number \| null` | No | — | A ring at this true distance on the ground. The camera fits the ring. Without it, the camera fits the spot, the places and any visible gap. |
-| `highlightIds` | `readonly string[] \| null` | No | — | The other pins dim. No value dims nothing. `[]` dims all. |
+| `highlightIds` | `readonly string[] \| null` | No | — | Pins outside the list dim. Omit the prop or pass `null` to use each place's `dimmed` flag alone. `[]` dims all. |
 | `gap` | `AreaMapGap \| null` | No | — | The shape from `findAreaGap`, with a "Gap" label. |
 | `selectedId` | `string \| null` | No | — | Selected place (controlled). |
 | `defaultSelectedId` | `string \| null` | No | `null` | Selected place at first render. |
 | `onSelectedChange` | `(id: string \| null) => void` | No | — | Called when a pin is selected. |
 | `renderDetails` | `((place: AreaMapPlace) => ReactNode) \| null` | No | — | Custom details card. `null` hides details. |
 | `status` | `ReactNode` | No | — | The pill at the block-start inline-start corner. It is a live region. |
-| `label` | `string` | No | — | Name of the map region. |
+| `label` | `string` | No | Localized "Map of places near your spot" | Name of the map region. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Numerals, names on the streets and the text of the map. |
 | `source` | `AreaMapSource \| null` | No | OpenFreeMap | The streets. `null` draws the plain ground and asks no service. |
 
@@ -85,7 +85,7 @@ Other `<div>` props, except `children`, are forwarded.
 | `number` | `number` | Yes | Pin number. |
 | `name` | `string` | Yes | Place name. |
 | `lat`, `lng` | `number` | Yes | Degrees. |
-| `dimmed` | `boolean` | No | Dims the pin. |
+| `dimmed` | `boolean` | No | Dims the pin even if its id is in `highlightIds`. |
 | `details` | `CompetitorMapPlaceDetails` | No | Details card, as in CompetitorMap. |
 
 ### Coordinates that are not possible
@@ -123,15 +123,17 @@ export function App({ children }: { children: React.ReactNode }) {
 }
 ```
 
-The tiles must be vector tiles in the OpenMapTiles schema, and the glyphs must hold "Noto Sans Regular". The source prop of one map wins over the provider.
+The tiles must be vector tiles in the OpenMapTiles schema, and the glyphs must hold "Noto Sans Regular".
 
 ### No outside request
 
 An app that must not contact an outside service sets `source={null}` on a map, or one time with `<AreaMapSourceProvider source={null}>`. The map is then the plain ground: it downloads no MapLibre, sends no request, shows no credit and has no zoom buttons. The source prop of one map still wins over the provider.
 
-Without WebGL or if no street tile loads during the first load, the pins, ring and gap appear on plain ground without zoom buttons. If some tiles load, a missing tile or a later network outage leaves the drawn streets, gestures and zoom buttons in place. If the browser loses the WebGL context, the map returns to plain ground without zoom buttons. The server HTML shows this ground too.
+Without WebGL 2 or if no street tile loads during the first load, the pins, ring and gap appear on plain ground without zoom buttons. If some tiles load, a missing tile or a later network outage leaves the drawn streets, gestures and zoom buttons in place. If the browser loses the WebGL context, the map returns to plain ground without zoom buttons. The server HTML shows this ground too.
 
 ## Moving the map
+
+Mouse and touch gestures, the hint and the zoom controls become available when the streets load. On plain ground, you can still select pins and move between them with the keyboard.
 
 - A wheel scrolls the page.
 - One finger scrolls the page. If it starts sideways, a short hint above the credit says to use two. A vertical scroll shows no hint.
@@ -151,7 +153,7 @@ When the places or the radius change what the map must show, the view eases to t
 
 ## Motion
 
-When the map first shows, the camera flies in, the ring grows, and the pins that are there at that moment land one after the other with one pulse. A later new pin lands at once with one pulse. The gap fades in. With `prefers-reduced-motion: reduce`, and in the server HTML, every part shows its end state at once.
+When the map first shows, the camera flies in unless a pin already has focus. A focused pin appears immediately, even while the streets load. The ring grows, and the pins that are there at that moment land one after the other with one pulse. A later new pin lands at once with one pulse. The gap fades in. With `prefers-reduced-motion: reduce`, and in the server HTML, every part shows its end state at once.
 
 ## OpenUI
 
@@ -178,4 +180,8 @@ ${places.map((place) => `- ${place.id}: ${place.name}`).join("\n")}`,
 });
 ```
 
-No `placeIds` shows every place. An id that the host does not know is left out. With no known id, or with no provider, a short message shows in place of the map. `gap` is a boolean: the component calls `findAreaGap` with the places that show. While streaming, the last valid map and the reader's selection stay. A new `selectedId` in the stream replaces the selection.
+Omit `placeIds` or pass `null` to show all places with valid coordinates. The map skips unknown ids. Set `gap` to `true` to call `findAreaGap` with the displayed places and `radiusKm`. Dimming a pin does not exclude it from the calculation.
+
+While a list is incomplete and has no valid place yet, the renderer keeps the last valid map if one exists. When the stream ends, an empty list, no matching places or a missing provider produces a short message in place of the map.
+
+A new `selectedId` replaces the reader's selection only when it names a displayed pin. Omitting it preserves the selection. A change to `null` clears the selection when the stream ends.
