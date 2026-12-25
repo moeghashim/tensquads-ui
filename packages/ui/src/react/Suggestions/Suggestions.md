@@ -1,6 +1,6 @@
 # Suggestions
 
-A row of follow-up prompt pills shown above a chat composer. Selecting a pill calls `onSelect` with the prompt text.
+A row of follow-up prompt pills shown above a chat composer. Selecting a pill calls `onSelect` with the prompt text. Inside [Chat](../Chat/Chat.md), put it directly before `ChatComposer`. The chat gives it its space.
 
 ```tsx
 import { Suggestions } from "@tensquads/ui/react";

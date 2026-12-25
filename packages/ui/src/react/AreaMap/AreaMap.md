@@ -95,6 +95,11 @@ A latitude must be from -85.0511 to 85.0511, the limit of Web Mercator. A longit
 ## The gap
 
 ```ts
+import { findAreaGap } from "@tensquads/ui/react";
+
+const spot = { lat: 24.6935, lng: 46.685 };
+const places = [{ lat: 24.6953, lng: 46.6816 }];
+
 const gap = findAreaGap({ spot, places, radiusKm: 2 });
 gap?.direction; // "southeast"
 ```
@@ -102,6 +107,124 @@ gap?.direction; // "southeast"
 `findAreaGap` returns the largest sector around the spot with no place in it: `direction` is one of eight compass directions, and `shape` is the closed outline on the ground. With `radiusKm`, only the places inside the ring count. A place on the spot has no direction and does not count. It returns `null` when no place counts, or when no sector is at least 90 degrees wide. Of two equal sectors, it takes the first clockwise from north. The same input always gives the same result. It is server-safe, and `@tensquads/ui/openui/server` also exports it.
 
 A gap is only as good as the list of places. A place that the research did not find leaves a false gap. Tell the owner where the list comes from.
+
+## In a chat
+
+The host gives the spot and the places to `AreaMapDataProvider`. The model writes only ids and options. These are the three usual lines:
+
+- All places: `root = AreaMap(null, 2)`
+- A highlight: `root = AreaMap(null, 2, ["stack"])`
+- The gap: `root = AreaMap(null, 2, null, true)`
+
+This example is a complete chat. Its `transport` answers in place of your server. Remove it and set `endpoint` to your server.
+
+```tsx
+import {
+	AreaMapDataProvider,
+	type AreaMapPlace,
+	Chat,
+	ChatAssistantMessage,
+	ChatComposer,
+	ChatError,
+	ChatLog,
+	ChatReply,
+	type ChatTransport,
+	ChatUserMessage,
+	ChatWorking,
+	Suggestions,
+	useChat,
+} from "@tensquads/ui/react";
+
+const spot = { lat: 24.6935, lng: 46.685, label: "Your spot" };
+const places: AreaMapPlace[] = [
+	{ id: "griddle", number: 1, name: "Griddle & Co.", lat: 24.6953, lng: 46.6816 },
+	{ id: "stack", number: 2, name: "Stack & Bun", lat: 24.6968, lng: 46.6874 },
+];
+
+const transport: ChatTransport = async function* ({ turns }) {
+	const last = turns.at(-1);
+	const question = last?.role === "user" ? last.content : "";
+	const line = question.includes("gap")
+		? "root = AreaMap(null, 2, null, true)"
+		: question.includes("midnight")
+			? 'root = AreaMap(null, 2, ["stack"])'
+			: "root = AreaMap(null, 2)";
+	yield `Here is the map.\n\n\`\`\`openui\n${line}\n\`\`\``;
+};
+
+export function CompetitorChat() {
+	const chat = useChat({ endpoint: "/api/chat", locale: "en", transport });
+
+	return (
+		<div style={{ blockSize: "100dvh" }}>
+			<AreaMapDataProvider spot={spot} places={places}>
+				<Chat aria-label="Competitor chat">
+					<ChatLog>
+						{chat.turns.map((turn, index) =>
+							turn.role === "assistant" ? (
+								<ChatAssistantMessage key={index} author="Petra">
+									<ChatReply reply={turn.content} isStreaming={chat.busy && index === chat.turns.length - 1} />
+								</ChatAssistantMessage>
+							) : (
+								<ChatUserMessage key={index}>{turn.role === "action" ? turn.action.summary : turn.content}</ChatUserMessage>
+							),
+						)}
+						{chat.busy && chat.turns.at(-1)?.role !== "assistant" && <ChatWorking />}
+						{chat.error && <ChatError onRetry={chat.retry}>{chat.error.message}</ChatError>}
+					</ChatLog>
+					<Suggestions
+						items={["Show my competitors", "Which are open after midnight?", "Where is the gap?"]}
+						onSelect={chat.send}
+					/>
+					<ChatComposer busy={chat.busy} onSend={chat.send} onStop={chat.stop} />
+				</Chat>
+			</AreaMapDataProvider>
+		</div>
+	);
+}
+```
+
+### The prompt
+
+The model can name only the ids in the prompt, and it knows only the facts in the prompt. Give it the id, the name and the opening hours of each place, and the direction from `findAreaGap`. Tell it to repeat the direction. A model cannot work it out from a list of names. `mode: "chat"` lets the reply hold text and maps.
+
+```ts
+import { buildSystemPrompt, findAreaGap } from "@tensquads/ui/openui/server";
+
+const spot = { lat: 24.6935, lng: 46.685 };
+const places = [
+	{ id: "griddle", name: "Griddle & Co.", hours: "12:00 – 23:00", lat: 24.6953, lng: 46.6816 },
+	{ id: "stack", name: "Stack & Bun", hours: "13:00 – 03:00", lat: 24.6968, lng: 46.6874 },
+];
+const gap = findAreaGap({ spot, places, radiusKm: 2 });
+
+export const system = buildSystemPrompt({
+	locale: "en",
+	mode: "chat",
+	extra: `Places on the map (use these ids in AreaMap, radius 2):
+${places.map((place) => `- ${place.id}: ${place.name}, open ${place.hours}`).join("\n")}
+Gap: ${gap ? `${gap.direction} of the spot` : "none"}.
+When you speak about the gap, repeat this direction. Do not work it out.`,
+});
+```
+
+### The language of the reader
+
+The library does not translate your data. Give the names, the spot label and the facts in the language of the reader. This map has one Arabic pin name:
+
+```tsx
+import { AreaMap } from "@tensquads/ui/react";
+
+export function ArabicMap() {
+	return (
+		<AreaMap
+			locale="ar"
+			spot={{ lat: 24.6935, lng: 46.685, label: "موقعك" }}
+			places={[{ id: "griddle", number: 1, name: "مطعم جريدل", lat: 24.6953, lng: 46.6816 }]}
+		/>
+	);
+}
+```
 
 ## Streets and their source
 
@@ -157,28 +280,7 @@ When the map first shows, the camera flies in unless a pin already has focus. A 
 
 ## OpenUI
 
-Use `AreaMap(placeIds?, radiusKm?, highlightIds?, gap?, selectedId?, label?)`. No argument is a coordinate. The host gives the coordinates with `AreaMapDataProvider` around the chat:
-
-```tsx
-import { AreaMapDataProvider } from "@tensquads/ui/react";
-import { TensquadsRenderer } from "@tensquads/ui/openui";
-
-<AreaMapDataProvider spot={spot} places={places}>
-	<TensquadsRenderer stream={stream} />
-</AreaMapDataProvider>;
-```
-
-The model can name only the ids that you list in the prompt:
-
-```ts
-import { buildSystemPrompt } from "@tensquads/ui/openui/server";
-
-const system = buildSystemPrompt({
-	locale: "en",
-	extra: `Places on the map (use these ids in AreaMap):
-${places.map((place) => `- ${place.id}: ${place.name}`).join("\n")}`,
-});
-```
+Use `AreaMap(placeIds?, radiusKm?, highlightIds?, gap?, selectedId?, label?)`. No argument is a coordinate. The host gives the coordinates with `AreaMapDataProvider` around the chat. The chat example below shows it.
 
 Omit `placeIds` or pass `null` to show all places with valid coordinates. The map skips unknown ids. Set `gap` to `true` to call `findAreaGap` with the displayed places and `radiusKm`. Dimming a pin does not exclude it from the calculation.
 

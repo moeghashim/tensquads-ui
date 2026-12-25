@@ -86,6 +86,7 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 | Live squad runs | `LiveRuns` |
 | Steps of one run, stages | `AgentRun`, `ActivityFeed`, `BuildStatus` |
 | Chat | `Chat`, `ChatReply` |
+| Places on a map | `AreaMap` |
 | Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
 | Navigation in the app shell | `Sidebar` |
 
