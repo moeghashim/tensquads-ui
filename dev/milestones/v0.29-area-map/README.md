@@ -42,4 +42,4 @@ The agent decides what goes on the map. The library draws it on real streets. Th
 
 ## Order
 
-002 first. 003 starts when the props of 002 are in its branch. 004 (orchestrator) accepts, last.
+002 first. 003 starts when the props of 002 are in its branch. 005 comes from the test with a fresh agent and is independent of 003. 004 (orchestrator) accepts, last.
