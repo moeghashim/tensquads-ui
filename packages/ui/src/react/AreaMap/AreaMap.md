@@ -1,0 +1,160 @@
+# AreaMap
+
+A map of real places around a spot: numbered pins, a distance ring, the gap and the streets under them. Competitors near a store are its first use. Use [CompetitorMap](../CompetitorMap/CompetitorMap.md) for places without coordinates.
+
+```tsx
+import { AreaMap, type AreaMapPlace, findAreaGap } from "@tensquads/ui/react";
+
+const spot = { lat: 24.6935, lng: 46.685, label: "Your spot" };
+
+const places: AreaMapPlace[] = [
+	{
+		id: "griddle",
+		number: 1,
+		name: "Griddle & Co.",
+		lat: 24.6953,
+		lng: 46.6816,
+		details: {
+			badge: "Mid",
+			facts: [
+				{ label: "Distance", value: "0.4 km away" },
+				{ label: "Reviews", value: "4.6 (412)" },
+				{ label: "Hours", value: "12:00 – 01:00" },
+			],
+			notes: [{ label: "Customers praise", value: "Crispy lacy edges.", tone: "success" }],
+		},
+	},
+];
+
+export function NearbyCompetitors() {
+	return (
+		<AreaMap
+			spot={spot}
+			places={places}
+			radiusKm={2}
+			gap={findAreaGap({ spot, places, radiusKm: 2 })}
+			status="6 competitors within 2 km"
+			label="Map of competitors near your spot"
+		/>
+	);
+}
+```
+
+The coordinates above are samples. Give the places that your research found.
+
+## Props
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `spot` | `AreaMapSpot` | Yes | — | The owner's spot: `lat`, `lng` and `label`. |
+| `places` | `readonly AreaMapPlace[]` | Yes | — | Numbered places, ordered by `number`. |
+| `radiusKm` | `number \| null` | No | — | A ring at this true distance on the ground. The camera fits the ring. Without it, the camera fits the spot and the places. |
+| `highlightIds` | `readonly string[] \| null` | No | — | The other pins dim. No value dims nothing. `[]` dims all. |
+| `gap` | `AreaMapGap \| null` | No | — | The shape from `findAreaGap`, with a "Gap" label. |
+| `selectedId` | `string \| null` | No | — | Selected place (controlled). |
+| `defaultSelectedId` | `string \| null` | No | `null` | Selected place at first render. |
+| `onSelectedChange` | `(id: string \| null) => void` | No | — | Called when a pin is selected. |
+| `renderDetails` | `((place: AreaMapPlace) => ReactNode) \| null` | No | — | Custom details card. `null` hides details. |
+| `status` | `ReactNode` | No | — | The pill at the block-start inline-start corner. It is a live region. |
+| `label` | `string` | No | — | Name of the map region. |
+| `locale` | `"en" \| "ar"` | No | `"en"` | Numerals, names on the streets and the text of the map. |
+| `source` | `AreaMapSource` | No | OpenFreeMap | The streets. |
+
+Other `<div>` props, except `children`, are forwarded.
+
+### AreaMapPlace
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Place ID. |
+| `number` | `number` | Yes | Pin number. |
+| `name` | `string` | Yes | Place name. |
+| `lat`, `lng` | `number` | Yes | Degrees. |
+| `dimmed` | `boolean` | No | Dims the pin. |
+| `details` | `CompetitorMapPlaceDetails` | No | Details card, as in CompetitorMap. |
+
+### Coordinates that are not possible
+
+A latitude must be from -85.0511 to 85.0511, the limit of Web Mercator. A longitude must be from -180 to 180. A place outside these limits, or with `NaN`, has no pin. With such a spot, the map has no spot, ring or gap, and fits the places. With nothing to show, the map is a plain ground. A `radiusKm` that is not a number above 0 draws no ring. The component does not throw.
+
+## The gap
+
+```ts
+const gap = findAreaGap({ spot, places, radiusKm: 2 });
+gap?.direction; // "east"
+```
+
+`findAreaGap` returns the largest sector around the spot with no place in it: `direction` is one of eight compass directions, and `shape` is the closed outline on the ground. With `radiusKm`, only the places inside the ring count. A place on the spot has no direction and does not count. It returns `null` when no place counts, or when no sector is at least 90 degrees wide. Of two equal sectors, it takes the first clockwise from north. The same input always gives the same result. It is server-safe, and `@tensquads/ui/openui/server` also exports it.
+
+A gap is only as good as the list of places. A place that the research did not find leaves a false gap. Tell the owner where the list comes from.
+
+## Streets and their source
+
+`AreaMap` uses [MapLibre GL JS](https://maplibre.org/) for the streets only. It loads when a map comes near the viewport, so a page without a map downloads none of it. The download is about 270 KB for the library and 145 KB for its worker (gzip). Vite 8 and Next.js need no step: the worker is a file of the package. The dev server of Vite 7 and older does not serve it, as with the squadmate portraits.
+
+The default source is [OpenFreeMap](https://openfreemap.org/), with data from [OpenStreetMap](https://www.openstreetmap.org/copyright). The credit always shows on the map. The service is free and has **no uptime promise**, and the browser of the reader asks it for the tiles, so it sees the address of the reader and the area of the map. For an app with real users, run your own copy of the data (OpenFreeMap publishes how to host it) and set it once:
+
+```tsx
+import { AreaMapSourceProvider, type AreaMapSource } from "@tensquads/ui/react";
+
+const source: AreaMapSource = {
+	tiles: "https://maps.example.com/planet", // TileJSON, or a template with {z}/{x}/{y}
+	glyphs: "https://maps.example.com/fonts/{fontstack}/{range}.pbf",
+	attribution: "© OpenStreetMap",
+};
+
+export function App({ children }: { children: React.ReactNode }) {
+	return <AreaMapSourceProvider source={source}>{children}</AreaMapSourceProvider>;
+}
+```
+
+The tiles must be vector tiles in the OpenMapTiles schema, and the glyphs must hold "Noto Sans Regular". The source prop of one map wins over the provider.
+
+Without WebGL, on an error of the source or offline, the same pins, ring and gap show on a plain ground at the same positions. The zoom buttons hide then. The server HTML shows this ground too.
+
+## Moving the map
+
+- A wheel scrolls the page.
+- One finger scrolls the page. A short hint says to use two.
+- Two fingers move and zoom the map.
+- A mouse drags the map.
+- "Zoom in", "Zoom out" and "Back to the start" are buttons at the block-start inline-end corner. The canvas is not a tab stop.
+
+## Keyboard and accessibility
+
+- The map is a named `region`.
+- Each pin is a `button` with its number, name and, when it is dimmed, the word "dimmed" (`"3, Stack & Bun, dimmed"`). `aria-pressed` says which pin is selected.
+- Pins form one roving tab stop in number order. `ArrowRight` and `ArrowDown` move to the next pin (`ArrowLeft` in RTL), `ArrowLeft` and `ArrowUp` to the previous one (`ArrowRight` in RTL), and `Home` and `End` to the first and last.
+- `Enter` or `Space` selects the focused pin. Focus on a pin outside the view moves the map to it.
+- A map does not mirror: east stays on the right in Arabic. Only the controls and the text follow the direction.
+
+## Motion
+
+When the map first shows, the camera flies in, the ring grows, and the pins land one after the other with one pulse. A later new pin lands with one pulse. The gap fades in. With `prefers-reduced-motion: reduce`, and in the server HTML, every part shows its end state at once.
+
+## OpenUI
+
+Use `AreaMap(placeIds?, radiusKm?, highlightIds?, gap?, selectedId?, label?)`. No argument is a coordinate. The host gives the coordinates with `AreaMapDataProvider` around the chat:
+
+```tsx
+import { AreaMapDataProvider } from "@tensquads/ui/react";
+import { TensquadsRenderer } from "@tensquads/ui/openui";
+
+<AreaMapDataProvider spot={spot} places={places}>
+	<TensquadsRenderer stream={stream} />
+</AreaMapDataProvider>;
+```
+
+The model can name only the ids that you list in the prompt:
+
+```ts
+import { buildSystemPrompt } from "@tensquads/ui/openui/server";
+
+const system = buildSystemPrompt({
+	locale: "en",
+	extra: `Places on the map (use these ids in AreaMap):
+${places.map((place) => `- ${place.id}: ${place.name}`).join("\n")}`,
+});
+```
+
+No `placeIds` shows every place. An id that the host does not know is left out. With no known id, or with no provider, a short message shows in place of the map. `gap` is a boolean: the component calls `findAreaGap` with the places that show. While streaming, the last valid map and the reader's selection stay. A new `selectedId` in the stream replaces the selection.

@@ -1,0 +1,59 @@
+// The camera of the map: Web Mercator with no rotation and no pitch. One world is 1 unit wide.
+import { destination, isPoint } from "./geo.js";
+import type { AreaMapPoint } from "./types.js";
+
+const EARTH_CIRCUMFERENCE_KM = 40030;
+/** A lone point still gets a neighborhood around it. */
+const MIN_SPAN_KM = 0.5;
+export const RING_STEPS = 96;
+
+export interface Fit {
+	/** The point that world positions are measured from, so that the 180 degree line does not split a map. */
+	origin: AreaMapPoint;
+	x: number;
+	y: number;
+	spanX: number;
+	aspect: number;
+}
+
+const mercatorY = (lat: number) => -Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / (2 * Math.PI);
+
+function world(origin: AreaMapPoint, point: AreaMapPoint): [number, number] {
+	const dLng = ((point.lng - origin.lng + 540) % 360) - 180;
+	return [dLng / 360, mercatorY(point.lat) - mercatorY(origin.lat)];
+}
+
+export function ringPoints(spot: AreaMapPoint, km: number): AreaMapPoint[] {
+	return Array.from({ length: RING_STEPS + 1 }, (_, step) => destination(spot, (step * 360) / RING_STEPS, km));
+}
+
+/** The camera that shows the ring, or without a ring the spot and the places. */
+export function fitPoints(points: readonly AreaMapPoint[]): Fit {
+	const usable = points.filter(isPoint);
+	const origin = usable[0] ?? { lat: 0, lng: 0 };
+	const positions = usable.length > 0 ? usable.map((point) => world(origin, point)) : [[0, 0] as [number, number]];
+	const xs = positions.map(([x]) => x);
+	const ys = positions.map(([, y]) => y);
+	const minSpan = MIN_SPAN_KM / (EARTH_CIRCUMFERENCE_KM * Math.max(0.05, Math.cos((origin.lat * Math.PI) / 180)));
+	const spanX = Math.max(Math.max(...xs) - Math.min(...xs), minSpan);
+	const spanY = Math.max(Math.max(...ys) - Math.min(...ys), minSpan * 0.6);
+	return {
+		origin,
+		x: (Math.max(...xs) + Math.min(...xs)) / 2,
+		y: (Math.max(...ys) + Math.min(...ys)) / 2,
+		spanX,
+		aspect: spanX / spanY,
+	};
+}
+
+/** A position as a fraction of the fitted width, from the middle of the fit. */
+export function place(fit: Fit, point: AreaMapPoint): [number, number] {
+	const [x, y] = world(fit.origin, point);
+	return [(x - fit.x) / fit.spanX, (y - fit.y) / fit.spanX];
+}
+
+/** The position of a world point, as the latitude and longitude that MapLibre reads. */
+export function unproject(fit: Fit, x: number, y: number): [number, number] {
+	const lat = (Math.atan(Math.exp(-(y + mercatorY(fit.origin.lat)) * 2 * Math.PI)) * 360) / Math.PI - 90;
+	return [fit.origin.lng + x * 360, lat];
+}

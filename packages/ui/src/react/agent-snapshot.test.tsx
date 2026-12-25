@@ -6,6 +6,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import "../openui/registry.js";
 import { TensquadsRenderer } from "../openui/TensquadsRenderer.js";
 import type { WorkflowGraph } from "../schemas/workflow.js";
+import { AreaMapDataProvider } from "./AreaMap/context.js";
 import { Canvas } from "./Canvas/Canvas.js";
 import { Chat, ChatComposer, ChatHeader, ChatLog } from "./Chat/Chat.js";
 import { ChatReply } from "./ChatReply/ChatReply.js";
@@ -21,6 +22,9 @@ import { RecordTable } from "./RecordTable/RecordTable.js";
 import { Sidebar, SidebarBrand, SidebarItem, SidebarSection } from "./Sidebar/Sidebar.js";
 import { ThemeToggle } from "./ThemeToggle/ThemeToggle.js";
 import { Toolbar } from "./Toolbar/Toolbar.js";
+
+// An AreaMap gets its places from the host, not from the stream.
+const AREA_PLACES = [{ id: "griddle", number: 1, name: "Griddle & Co.", lat: 24.695, lng: 46.682 }];
 
 const BARE_ID_PATTERN = /^(?:c\d+|r\d+|[a-z]+[-_]\d+|\d+)$/i;
 
@@ -57,6 +61,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	AlertBanner: ["button"],
 	AlertDialog: ["alert-dialog"],
 	ApprovalCard: ["button"],
+	AreaMap: ["area-map"],
 	Autocomplete: ["autocomplete"],
 	Avatar: ["avatar"],
 	AvatarStack: ["avatar"],
@@ -205,7 +210,11 @@ describe("Agent snapshot readability across OpenUI fixtures", () => {
 			const expected = fixtureControls[name];
 			expect(expected, `${name} needs an explicit control expectation`).toBeDefined();
 			const view = render(
-				name === "ChatReply" ? (
+				name === "AreaMap" ? (
+					<AreaMapDataProvider spot={{ lat: 24.6935, lng: 46.685, label: "Your spot" }} places={AREA_PLACES}>
+						<TensquadsRenderer stream={stream} locale={locale} onError={onError} />
+					</AreaMapDataProvider>
+				) : name === "ChatReply" ? (
 					<ChatReply reply={stream} locale={locale} onError={onError} />
 				) : (
 					<TensquadsRenderer stream={stream} locale={locale} onError={onError} />

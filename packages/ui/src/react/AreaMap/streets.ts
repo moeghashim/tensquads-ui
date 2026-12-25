@@ -1,0 +1,145 @@
+import type { Map as MapLibreMap } from "maplibre-gl";
+import { type RefObject, useEffect, useState } from "react";
+import type { Locale } from "../../schemas/index.js";
+import type { Camera, StreetsMap } from "./camera.js";
+import { loadMapLibre } from "./maplibre.js";
+import { KEEP_CLEAR_SIZE, type KeepClear, STREET_COLORS, type StreetColors, streetStyle } from "./style.js";
+import type { AreaMapSource } from "./types.js";
+
+/** "plain" is the ground without streets: no WebGL, no network or an error. */
+export type StreetsStatus = "loading" | "ready" | "plain";
+
+function hasWebGL(): boolean {
+	if (typeof window === "undefined" || !("WebGL2RenderingContext" in window)) return false;
+	const context = document.createElement("canvas").getContext("webgl2");
+	context?.getExtension("WEBGL_lose_context")?.loseContext();
+	return Boolean(context);
+}
+
+// MapLibre does not read CSS variables, so the browser resolves them to rgb first.
+function readColors(host: HTMLElement): StreetColors {
+	const probe = document.createElement("i");
+	host.append(probe);
+	const colors = Object.fromEntries(
+		STREET_COLORS.map((name) => {
+			probe.style.color = `var(--ts-area-map-${name})`;
+			return [name, getComputedStyle(probe).color];
+		}),
+	) as StreetColors;
+	probe.remove();
+	return colors;
+}
+
+/** Counts the changes of the theme, so that the streets take the new colors. */
+function useThemeChanges(): number {
+	const [changes, setChanges] = useState(0);
+	useEffect(() => {
+		const bump = () => setChanges((count) => count + 1);
+		const observer = new MutationObserver(bump);
+		observer.observe(document.documentElement, { attributeFilter: ["data-theme"], subtree: true });
+		const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+		media?.addEventListener("change", bump);
+		return () => {
+			observer.disconnect();
+			media?.removeEventListener("change", bump);
+		};
+	}, []);
+	return changes;
+}
+
+export function useStreets({
+	host,
+	map,
+	camera,
+	near,
+	source,
+	locale,
+	keepClear,
+}: {
+	host: RefObject<HTMLDivElement | null>;
+	map: RefObject<StreetsMap | null>;
+	camera: Camera;
+	near: boolean;
+	source: AreaMapSource;
+	locale: Locale;
+	keepClear: readonly KeepClear[];
+}): StreetsStatus {
+	const [status, setStatus] = useState<StreetsStatus>("loading");
+	const [created, setCreated] = useState<MapLibreMap | null>(null);
+	const theme = useThemeChanges();
+	const { tiles, glyphs } = source;
+	const points = JSON.stringify(keepClear);
+
+	useEffect(() => {
+		const node = host.current;
+		if (!near || !node) return;
+		if (!hasWebGL()) {
+			setStatus("plain");
+			return;
+		}
+		let off = false;
+		let made: MapLibreMap | null = null;
+		const fail = () => {
+			made?.remove();
+			made = null;
+			map.current = null;
+			setCreated(null);
+			setStatus("plain");
+		};
+		loadMapLibre()
+			.then((lib) => {
+				if (off) return;
+				let loaded = false;
+				made = new lib.Map({
+					container: node,
+					...camera.camera(),
+					interactive: false,
+					attributionControl: false,
+					trackResize: false,
+					style: { version: 8, glyphs, sources: {}, layers: [] },
+				});
+				made.on("styleimagemissing", ({ id }) => {
+					const size = KEEP_CLEAR_SIZE[id as keyof typeof KEEP_CLEAR_SIZE];
+					if (size && !made?.hasImage(id)) {
+						made?.addImage(id, { ...size, data: new Uint8Array(size.width * size.height * 4) });
+					}
+				});
+				// A tile or a glyph that fails leaves a hole. A style or a source that fails leaves nothing to show.
+				made.on("error", (event) => {
+					if (!loaded && !("tile" in event)) fail();
+				});
+				made.once("load", () => {
+					loaded = true;
+					if (!off) setStatus("ready");
+				});
+				map.current = made;
+				setCreated(made);
+			})
+			.catch(() => {
+				if (!off) fail();
+			});
+		return () => {
+			off = true;
+			made?.remove();
+			made = null;
+			map.current = null;
+			setCreated(null);
+			setStatus("loading");
+		};
+	}, [near, tiles, glyphs, host, map, camera]);
+
+	useEffect(() => {
+		if (!created || !host.current || map.current !== created) return;
+		created.setStyle(
+			streetStyle({
+				colors: readColors(host.current),
+				locale,
+				source: { tiles, glyphs },
+				keepClear: JSON.parse(points),
+			}),
+		);
+		camera.apply();
+	}, [created, locale, theme, tiles, glyphs, points, host, map, camera]);
+
+	return status;
+}
