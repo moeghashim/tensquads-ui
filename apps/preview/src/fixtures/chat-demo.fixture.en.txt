@@ -20,5 +20,19 @@
   "reply": "I have a plan ready. Update any details, then approve it to continue.\n\n```openui\nroot = Form(\"Store plan\", [Field(\"Store name\", \"storeName\", \"\", \"Bannaa Market\"), Switch(\"Email me when done\", true, false, \"emailUpdates\"), SegmentedControl(\"Update frequency\", [\"Weekly\", \"Monthly\"], \"Weekly\", false, \"frequency\"), Button(\"Send back\", \"soft\", \"md\", true, false, {type: \"ReviseStorePlan\", params: {planId: \"launch-01\"}})], \"Approve plan\", {type: \"ApproveStorePlan\", params: {planId: \"launch-01\"}})\n```",
   "followup": "Plan approved for **{store}**. I will send **{frequency}** updates. Email notifications are **{email}**.\n\n```openui\nroot = Badge(\"Plan approved\", \"success\")\n```",
   "freeReply": "This site has no live model. The chat demo uses a scripted reply.",
-  "revision": "The plan is back for revision. Share what should change."
+  "revision": "The plan is back for revision. Share what should change.",
+  "maps": {
+    "competitors": {
+      "ask": "Who are my competitors nearby?",
+      "reply": "Six burger places are within 2 km. Griddle & Co. is the closest, 400 m away.\n\n```openui\nroot = AreaMap(null, 2, null, false, \"griddle\", \"Competitors near your spot\")\n```\n\n```openui\nroot = Badge(\"Sample competitors\")\n```"
+    },
+    "late": {
+      "ask": "Only the ones open after midnight",
+      "reply": "Four stay open after midnight. All of them close by 01:00.\n\n```openui\nroot = AreaMap(null, 2, [\"griddle\", \"olaya\", \"copper\", \"cedar\"], false, \"griddle\", \"Competitors open after midnight\")\n```\n\n```openui\nroot = Badge(\"Sample competitors\")\n```"
+    },
+    "gap": {
+      "ask": "Where is the gap?",
+      "reply": "The east side. None of the six burger places is there.\n\n```openui\nroot = AreaMap(null, 2, null, true, null, \"The gap near your spot\")\n```\n\n```openui\nroot = Badge(\"Sample competitors\")\n```"
+    }
+  }
 }

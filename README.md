@@ -189,7 +189,9 @@ The Stream to screen section pairs seven OpenUI statements with the components t
 
 Outside the builder, open site search with the header Search button, `⌘K` on Apple platforms, or `Ctrl+K` elsewhere. On mobile, the button shows only the search icon. To find a component or template, type its name or describe the task in English or Arabic. For example, “edit prices” or “تعديل الأسعار” finds RecordTable first. Use the arrow keys to preview a result and press Enter to open it. Choose Try it when a result offers a guided example. If nothing matches, choose a suggested component group or clear the search. Navigation keeps your language, direction and theme. Settings results change the site language or select Light, Dark or System. Escape or a backdrop click closes the palette. `/components/CommandPalette` has a separate demo with Pages, Actions and Help groups; its items close the demo without changing the site. See the [CommandPalette contract](packages/ui/src/react/CommandPalette/CommandPalette.md) for integration.
 
-Open `/chat` to see a scripted Petra conversation routed through squadmates. The page uses the full-width site gutters without a site sidebar. Approve plan submits the inline OpenUI form as an action turn and locks it. The follow-up uses the submitted values and trims the store name and update frequency. Missing, empty, or whitespace-only values fall back to “your store” and “Weekly” in English, or “متجرك” and “أسبوعي” in Arabic. Send back also creates an action turn and locks the form, then shows a fixed revision reply. The full-width hero offers language, Light or Dark, and the only Replay button. Use Replay to restart the conversation. Suggestion buttons fill and focus the composer. Typed messages receive a fixed reply because the site has no live model or API key.
+Open `/chat` to see a scripted Petra conversation routed through squadmates. The page uses the full-width site gutters without a site sidebar. Approve plan submits the inline OpenUI form as an action turn and locks it. The follow-up uses the submitted values and trims the store name and update frequency. Missing, empty, or whitespace-only values fall back to “your store” and “Weekly” in English, or “متجرك” and “أسبوعي” in Arabic. Send back also creates an action turn and locks the form, then shows a fixed revision reply. The full-width hero offers language, Light or Dark, and the only Replay button. Use Replay to restart the conversation.
+
+Suggestion buttons fill and focus the composer. Send “Who are my competitors nearby?” to see fictional restaurants on a map of Olaya in Riyadh. Once the map reply finishes, use the follow-up suggestions to highlight restaurants open after midnight or show the gap in coverage. Stopping a reply early keeps the previous suggestions. The demo matches the exact map questions whether you type them or use a suggestion. Other typed messages receive a fixed reply. The site uses no live model or API key.
 
 On desktop, the chat has a fixed-height window with a scrolling thread and a pinned composer. At 1440×900, the opening reply, plan and approval actions fit with the composer. Six numbered pins match the sticky “In this screen” guide, whose links open component pages. The guide marks Step rows while a reply is pending, OpenUI block when the opening plan appears, and ChatReply when a follow-up arrives. If you stop before the first reply, it marks Composer. Hover or focus a pin or guide item to highlight its matching part. The latest hover or focus takes priority; leaving it restores the other active target. Select a pin to keep its part highlighted until you select it again or press Escape. At 900 px and below, a horizontally scrolling chip row replaces the guide. Hover and focus on chips also highlight their parts. Select a chip or pin to show details and component links. Select it again, use Close details, or press Escape to close those details. A selected part takes priority over hover and focus. At phone widths up to 560 px, the chat grows with its content. Arabic mirrors the layout and uses Arabic-Indic pin numbers.
 
@@ -207,13 +209,13 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 Install the released package. The file is already built, so the install builds nothing:
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
 ```
 
 With pnpm:
 
 ```sh
-pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.27.0/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
 ```
 
 The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
@@ -654,7 +656,7 @@ After the version is on `main`, run these commands on a clean checkout of `main`
 
 ```sh
 mise exec -- pnpm run release:pack
-gh release create v0.27.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.27.0 --notes "tensquads UI 0.27.0"
+gh release create v0.29.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.29.0 --notes "tensquads UI 0.29.0"
 ```
 
 `release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.

@@ -1324,13 +1324,13 @@ export const templates = {
 	onboarding: {
 		file: "OnboardingDemo.tsx",
 		group: "conversation",
-		highlightComponents: ["BuildStatus", "CompetitorMap", "WebsiteBuildFrame"],
+		highlightComponents: ["BuildStatus", "AreaMap", "WebsiteBuildFrame"],
 		components: [
 			{
-				name: "CompetitorMap",
+				name: "AreaMap",
 				role: {
-					en: "Interactive district map with numbered competitor pins synced with the competitor table and detail card.",
-					ar: "خريطة حي تفاعلية بدبابيس مرقمة للمنافسين متزامنة مع الجدول وبطاقة التفاصيل.",
+					en: "Real district streets with numbered competitor pins and a 2 km ring, synced with the competitor table and detail card.",
+					ar: "شوارع الحي الحقيقية بدبابيس مرقمة للمنافسين ونطاق ٢ كم، متزامنة مع الجدول وبطاقة التفاصيل.",
 				},
 			},
 			{
@@ -1518,7 +1518,7 @@ export const templates = {
 					],
 					[
 						"Right to left (ar)",
-						"Top bar, BuildStatus, ActivityFeed, CompetitorMap, DataTable, Bars, ScatterPlot, HoursGrid, InsightCard, WebsiteBuildFrame and MenuKiosk mirror automatically via logical CSS and Intl.",
+						"Top bar, BuildStatus, ActivityFeed, DataTable, Bars, ScatterPlot, HoursGrid, InsightCard, WebsiteBuildFrame and MenuKiosk mirror automatically via logical CSS and Intl. AreaMap does not mirror: east stays on the right.",
 					],
 				],
 				motionRows: [
@@ -1572,7 +1572,7 @@ export const templates = {
 					],
 					[
 						"من اليمين إلى اليسار (ar)",
-						"ينعكس الشريط العلوي وBuildStatus وActivityFeed وCompetitorMap وDataTable وBars وScatterPlot وHoursGrid وInsightCard وWebsiteBuildFrame وMenuKiosk تلقائيًا باستخدام CSS المنطقي وIntl.",
+						"ينعكس الشريط العلوي وBuildStatus وActivityFeed وDataTable وBars وScatterPlot وHoursGrid وInsightCard وWebsiteBuildFrame وMenuKiosk تلقائيًا باستخدام CSS المنطقي وIntl. أما AreaMap فلا تنعكس: يبقى الشرق على اليمين.",
 					],
 				],
 				motionRows: [
