@@ -1,19 +1,7 @@
 import { type RefObject, useCallback, useLayoutEffect, useMemo, useRef } from "react";
-import { type Fit, unproject } from "./project.js";
+import { carryView, type Fit, type Framing, fitWidth, type Padding, unproject, type View } from "./project.js";
 
-/** Room around the fitted area, in pixels: the status pill above, the credit and the spot label below. */
-export interface Padding {
-	x: number;
-	top: number;
-	bottom: number;
-}
-
-/** The camera as one scale and one translate from the fitted view. */
-export interface View {
-	k: number;
-	x: number;
-	y: number;
-}
+export type { Padding };
 
 export interface StreetsMap {
 	resize(): unknown;
@@ -24,10 +12,25 @@ export interface StreetsMap {
 const HOME: View = { k: 1, x: 0, y: 0 };
 const MIN_SCALE = 0.25;
 const MAX_SCALE = 8;
+/** A new fit eases to its start view. */
+const REFIT_MS = 400;
+const isHome = ({ k, x, y }: View) => k === 1 && x === 0 && y === 0;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 export const reducedMotion = () =>
 	typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+
+const sameView = (a: View, b: View) => a.k === b.k && a.x === b.x && a.y === b.y;
+
+// A render can make an equal fit again.
+const sameFraming = (a: Framing, b: Framing) =>
+	a.padding === b.padding &&
+	a.fit.spanX === b.fit.spanX &&
+	a.fit.aspect === b.fit.aspect &&
+	a.fit.x === b.fit.x &&
+	a.fit.y === b.fit.y &&
+	a.fit.origin.lat === b.fit.origin.lat &&
+	a.fit.origin.lng === b.fit.origin.lng;
 
 /**
  * Moves the overlay and the streets together. A move writes CSS variables and one SVG transform, and draws the
@@ -49,14 +52,13 @@ export function useCamera({
 	const view = useRef<View>(HOME);
 	const size = useRef({ width: 0, height: 0 });
 	const frame = useRef(0);
+	const goal = useRef<View>(HOME);
+	/** The reader has taken the camera. */
+	const moved = useRef(false);
 	const latest = useRef({ fit, padding });
 	latest.current = { fit, padding };
 
-	const scale = useCallback(() => {
-		const { fit: area, padding: room } = latest.current;
-		const { width, height } = size.current;
-		return Math.max(1, Math.min(width - 2 * room.x, (height - room.top - room.bottom) * area.aspect));
-	}, []);
+	const scale = useCallback(() => fitWidth(latest.current, size.current), []);
 
 	/** What MapLibre shows now. */
 	const camera = useCallback((): { center: [number, number]; zoom: number } => {
@@ -78,7 +80,7 @@ export function useCamera({
 		node.style.setProperty("--ts-map-tx", `${x}px`);
 		node.style.setProperty("--ts-map-ty", `${y}px`);
 		node.dataset.zoom = String(Math.round(k * 100) / 100);
-		node.toggleAttribute("data-moved", k !== 1 || x !== 0 || y !== 0);
+		node.toggleAttribute("data-moved", !isHome(view.current));
 		if (!size.current.width) return;
 		const unit = scale();
 		shapes.current?.setAttribute("transform", `translate(${x / unit} ${y / unit}) scale(${k})`);
@@ -93,6 +95,7 @@ export function useCamera({
 	const moveTo = useCallback(
 		(target: View, duration = 0) => {
 			stop();
+			goal.current = target;
 			const from = view.current;
 			if (duration <= 0 || reducedMotion()) {
 				view.current = target;
@@ -123,19 +126,24 @@ export function useCamera({
 			const { k, x, y } = view.current;
 			const next = clamp(k * factor, MIN_SCALE, MAX_SCALE);
 			const ratio = next / k;
-			moveTo(
-				{
-					k: next,
-					x: at[0]! - ratio * (at[0]! - x) + pan[0]!,
-					y: at[1]! - ratio * (at[1]! - y) + pan[1]!,
-				},
-				duration,
-			);
+			const target = {
+				k: next,
+				x: at[0]! - ratio * (at[0]! - x) + pan[0]!,
+				y: at[1]! - ratio * (at[1]! - y) + pan[1]!,
+			};
+			moved.current = !isHome(target);
+			moveTo(target, duration);
 		},
 		[moveTo],
 	);
 
-	const home = useCallback((duration = 0) => moveTo(HOME, duration), [moveTo]);
+	const home = useCallback(
+		(duration = 0) => {
+			moved.current = false;
+			moveTo(HOME, duration);
+		},
+		[moveTo],
+	);
 
 	/** The camera flies in from far away. */
 	const fly = useCallback(
@@ -157,7 +165,10 @@ export function useCamera({
 			const py = height / 2 + (room.top - room.bottom) / 2 + y + unit * fy;
 			const dx = clamp(px, 24, width - 24) - px;
 			const dy = clamp(py, 24, height - 24) - py;
-			if (width && (dx || dy)) moveTo({ k, x: x + dx, y: y + dy }, 240);
+			if (width && (dx || dy)) {
+				moved.current = true;
+				moveTo({ k, x: x + dx, y: y + dy }, 240);
+			}
 		},
 		[moveTo, scale],
 	);
@@ -201,8 +212,25 @@ export function useCamera({
 		};
 	}, [apply, scale, stage, stop, streets]);
 
-	// A new fit moves the streets too.
-	useLayoutEffect(apply, [apply, fit, padding]);
+	/**
+	 * A new fit first shows the same ground at the same pixels. Then it eases to its start view. A reader who has
+	 * moved the map keeps that ground.
+	 */
+	const framing = useRef<Framing>({ fit, padding });
+	useLayoutEffect(() => {
+		const before = framing.current;
+		const next = { fit, padding };
+		framing.current = next;
+		if (!size.current.width || before.fit.empty || sameFraming(before, next)) {
+			apply();
+			return;
+		}
+		view.current = carryView(view.current, before, next, size.current);
+		goal.current = carryView(goal.current, before, next, size.current);
+		apply();
+		if (!moved.current) moveTo(HOME, REFIT_MS);
+		else if (!sameView(view.current, goal.current)) moveTo(goal.current, REFIT_MS);
+	}, [apply, moveTo, fit, padding]);
 
 	return useMemo(
 		() => ({ apply, camera, zoom, home, fly, stop, reveal, fromAnchor }),

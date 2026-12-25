@@ -14,6 +14,37 @@ export interface Fit {
 	y: number;
 	spanX: number;
 	aspect: number;
+	/** There was no point to fit. */
+	empty: boolean;
+}
+
+/** Room around the fitted area, in pixels: the status pill above, the credit and the spot label below. */
+export interface Padding {
+	x: number;
+	top: number;
+	bottom: number;
+}
+
+/** The camera as one scale and one translate from the fitted view. */
+export interface View {
+	k: number;
+	x: number;
+	y: number;
+}
+
+export interface Framing {
+	fit: Fit;
+	padding: Padding;
+}
+
+export interface Size {
+	width: number;
+	height: number;
+}
+
+/** The pixels that the fitted width takes. */
+export function fitWidth({ fit, padding }: Framing, { width, height }: Size): number {
+	return Math.max(1, Math.min(width - 2 * padding.x, (height - padding.top - padding.bottom) * fit.aspect));
 }
 
 // Math differs in the last digits between a server and a browser, and server HTML must match.
@@ -46,6 +77,7 @@ export function fitPoints(points: readonly AreaMapPoint[]): Fit {
 		y: (Math.max(...ys) + Math.min(...ys)) / 2,
 		spanX,
 		aspect: stable(spanX / spanY),
+		empty: usable.length === 0,
 	};
 }
 
@@ -53,6 +85,24 @@ export function fitPoints(points: readonly AreaMapPoint[]): Fit {
 export function place(fit: Fit, point: AreaMapPoint): [number, number] {
 	const [x, y] = world(fit.origin, point);
 	return [stable((x - fit.x) / fit.spanX), stable((y - fit.y) / fit.spanX)];
+}
+
+/** The view of a new fit that shows each ground point at the pixel where the old fit and view show it. */
+export function carryView(view: View, from: Framing, to: Framing, size: Size): View {
+	const pixels = (view.k * fitWidth(from, size)) / from.fit.spanX;
+	const middle = ({ fit }: Framing) => ({
+		x: fit.origin.lng / 360 + fit.x,
+		y: mercatorY(fit.origin.lat) + fit.y,
+	});
+	const [before, after] = [middle(from), middle(to)];
+	// The short way around the earth.
+	const east = after.x - before.x - Math.round(after.x - before.x);
+	const offset = ({ padding }: Framing) => (padding.top - padding.bottom) / 2;
+	return {
+		k: (pixels * to.fit.spanX) / fitWidth(to, size),
+		x: view.x + pixels * east,
+		y: view.y + offset(from) - offset(to) + pixels * (after.y - before.y),
+	};
 }
 
 /** The position of a world point, as the latitude and longitude that MapLibre reads. */
