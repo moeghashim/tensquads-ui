@@ -298,6 +298,13 @@ for (const locale of ["en", "ar"] as const) {
 				).toHaveAttribute("aria-pressed", "false");
 			} else if (component.name === "RecordTable") {
 				await expect(fixtureRegion.getByRole("grid")).toBeVisible();
+			} else if (component.name === "AreaMap") {
+				const map = fixtureRegion.getByRole("region", {
+					name: locale === "en" ? "Burger places near your spot" : "مطاعم البرجر قرب موقعك",
+				});
+				await map.scrollIntoViewIfNeeded();
+				await expect(map.locator('[data-slot="area-map-pin"]')).toHaveCount(6);
+				await expect(map.locator('[data-slot="area-map-pin"][aria-pressed="true"]')).toHaveCount(1);
 			} else if (component.name === "CompetitorMap") {
 				await expect(
 					fixtureRegion.getByRole("region", {
