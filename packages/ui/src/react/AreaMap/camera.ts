@@ -123,7 +123,7 @@ export function useCamera({
 	/** Scales around a point given from the anchor of the view, and then pans. */
 	const zoom = useCallback(
 		(factor: number, { at = [0, 0], pan = [0, 0], duration = 0 } = {}) => {
-			const { k, x, y } = view.current;
+			const { k, x, y } = duration > 0 ? goal.current : view.current;
 			const next = clamp(k * factor, Math.min(MIN_SCALE, k), Math.max(MAX_SCALE, k));
 			const ratio = next / k;
 			const target = {

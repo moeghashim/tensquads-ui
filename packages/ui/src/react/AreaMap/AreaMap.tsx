@@ -183,7 +183,9 @@ export function AreaMap({
 	// The server HTML and reduced motion show the end state. Otherwise the parts wait for the streets and then land.
 	const [motion, setMotion] = useState<"wait" | "play" | undefined>(undefined);
 	// The places that are there when the motion starts land one after the other. A later place lands at once.
-	const [landing, setLanding] = useState<readonly string[]>([]);
+	const [landing, setLanding] = useState<readonly (string | null)[]>([]);
+	const removed = (id: string | null) => id !== null && !placeIds.includes(id);
+	if (landing.some(removed)) setLanding(landing.map((id) => (removed(id) ? null : id)));
 	const latestIds = useRef(placeIds);
 	latestIds.current = placeIds;
 	useLayoutEffect(() => {

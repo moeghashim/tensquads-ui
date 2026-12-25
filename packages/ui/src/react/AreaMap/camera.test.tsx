@@ -62,6 +62,30 @@ describe("the camera with a new fit", () => {
 		expect(node).not.toHaveAttribute("data-moved");
 	});
 
+	it.each([
+		{ factor: 2, expected: "4" },
+		{ factor: 0.5, expected: "0.25" },
+	])("accumulates two rapid $factor× zoom commands", ({ factor, expected }) => {
+		const { result, node, finish } = setup();
+		act(() => {
+			result.current.zoom(factor, { duration: 300 });
+			result.current.zoom(factor, { duration: 300 });
+		});
+		finish();
+		expect(node.dataset.zoom).toBe(expected);
+	});
+
+	it("pans from the displayed frame during a button zoom", () => {
+		const { result, node, finish } = setup();
+		act(() => {
+			result.current.zoom(2, { duration: 300 });
+			result.current.zoom(1, { pan: [10, 20] });
+		});
+		finish();
+		expect(node.dataset.zoom).toBe("1");
+		expect(node).toHaveAttribute("data-moved");
+	});
+
 	it("does not move for a reader who has moved the map", () => {
 		const { result, rerender, node, view } = setup();
 		act(() => result.current.zoom(2, { pan: [40, 0] }));

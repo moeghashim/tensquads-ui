@@ -32,6 +32,7 @@ const PLACES: AreaMapPlace[] = [
 ];
 const pins = () => screen.getAllByRole("button").map((button) => button.getAttribute("aria-label"));
 const pin = (name: string) => screen.getByRole("button", { name });
+const delay = (name: string) => pin(name).style.getPropertyValue("--ts-map-delay");
 const credit = () => document.querySelector(".ts-area-map__credit");
 
 describe("AreaMap", () => {
@@ -134,13 +135,23 @@ describe("AreaMap", () => {
 	});
 
 	it("lands the first places one after the other and a later place at once", () => {
-		const delay = (name: string) => pin(name).style.getPropertyValue("--ts-map-delay");
 		const { rerender } = render(<AreaMap spot={SPOT} places={PLACES.slice(0, 2)} radiusKm={2} />);
 		expect(screen.getByRole("region")).toHaveAttribute("data-motion", "play");
 		expect([delay("1, Griddle & Co."), delay("3, Stack & Bun")]).toEqual(["900ms", "1120ms"]);
 		rerender(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
 		expect(delay("2, Olaya Smash House, dimmed")).toBe("0ms");
 		expect(delay("3, Stack & Bun")).toBe("1120ms");
+	});
+
+	it("lands a returning pin immediately without changing the other pins' delays", () => {
+		const { rerender } = render(<AreaMap spot={SPOT} places={PLACES} />);
+		const last = delay("3, Stack & Bun");
+		expect(delay("1, Griddle & Co.")).toBe("900ms");
+		rerender(<AreaMap spot={SPOT} places={PLACES.filter((place) => place.id !== "griddle")} />);
+		expect(delay("3, Stack & Bun")).toBe(last);
+		rerender(<AreaMap spot={SPOT} places={PLACES} />);
+		expect(delay("1, Griddle & Co.")).toBe("0ms");
+		expect(delay("3, Stack & Bun")).toBe(last);
 	});
 
 	it("asks no service with a null source, from the prop or the provider", () => {

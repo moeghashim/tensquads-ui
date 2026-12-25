@@ -399,6 +399,12 @@
 			backwards;
 	}
 
+	.ts-area-map[data-motion] .ts-area-map__pin:focus {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none;
+	}
+
 	.ts-area-map[data-motion="play"] .ts-area-map__pin::before {
 		content: "";
 		position: absolute;
