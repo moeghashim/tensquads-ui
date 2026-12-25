@@ -62,6 +62,21 @@ The coordinates above are samples. Give the places that your research found.
 
 Other `<div>` props, except `children`, are forwarded.
 
+### AreaMapDataProvider
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `spot` | `AreaMapSpot` | Yes | — | The spot of the maps from an OpenUI stream. |
+| `places` | `readonly AreaMapPlace[]` | Yes | — | The places that the stream can name by id. |
+| `children` | `ReactNode` | No | — | The chat or the renderer. |
+
+### AreaMapSourceProvider
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `source` | `AreaMapSource` | Yes | — | The streets of every map inside. |
+| `children` | `ReactNode` | No | — | The app or the part of it with maps. |
+
 ### AreaMapPlace
 
 | Field | Type | Required | Meaning |

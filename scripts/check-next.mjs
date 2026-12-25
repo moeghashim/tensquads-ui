@@ -206,7 +206,7 @@ try {
 		throw new Error("Server HTML is missing the copied onboarding menu.");
 	}
 
-	for (const slot of ["distribution", "stat-tile", "workflow-card"]) {
+	for (const slot of ["area-map", "area-map-pin", "distribution", "stat-tile", "workflow-card"]) {
 		if (!html.includes(`data-slot="${slot}"`)) {
 			throw new Error(`Server HTML is missing the directly rendered ${slot} component.`);
 		}
@@ -216,6 +216,13 @@ try {
 			throw new Error(`Server HTML is missing the direct component label: ${label}.`);
 		}
 	}
+
+	// The build takes the MapLibre worker along and serves it. A browser proves the streets; this check has none.
+	const media = await readdir(join(workdir, ".next/static/media"));
+	const worker = media.find((file) => /^maplibre-worker.*\.mjs$/.test(file));
+	if (!worker) throw new Error("Next.js output has no MapLibre worker file.");
+	const workerResponse = await fetch(`${baseUrl}/_next/static/media/${worker}`);
+	if (!workerResponse.ok) throw new Error(`The MapLibre worker returned status ${workerResponse.status}.`);
 
 	const shell = await fetch(`${baseUrl}/screens/app-shell-0`);
 	if (!shell.ok) throw new Error(`App shell returned status ${shell.status}.`);

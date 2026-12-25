@@ -208,6 +208,11 @@ createRoot(document.body).render(<AreaMap />);
 	const holdsMap = (chunk) => chunk.moduleIds.some((id) => /\/node_modules\/maplibre-gl\//.test(id));
 	if (entryModules(chunks).some(holdsMap)) throw new Error("The entry script of a map screen contains MapLibre.");
 	if (!chunks.some(holdsMap)) throw new Error("A map screen has no MapLibre chunk.");
+	// The build of the app takes the worker file along, with no step from the app.
+	const built = await listFiles(join(fixtureDir, "dist-map"));
+	if (!built.some((file) => /maplibre-worker[^/]*\.mjs$/.test(file))) {
+		throw new Error("A map screen build has no MapLibre worker file.");
+	}
 }
 
 // The entry chunk and every chunk that it imports without a delay.
