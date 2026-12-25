@@ -188,6 +188,10 @@ test("AreaMap keeps streets after one missing tile and a later outage", async ({
 	await openDemo(page);
 	const map = demoMap(page);
 	await expect(map).toHaveAttribute("data-streets", "ready");
+	// Both maps share the request counters. Finish the lazy OpenUI load before the outage.
+	const fixture = page.getByRole("region", { name: "OpenUI fixture" }).locator("[data-slot=area-map]");
+	await fixture.scrollIntoViewIfNeeded();
+	await expect(fixture).toHaveAttribute("data-streets", "ready");
 	expect(requests).toBeGreaterThan(1);
 	const sources = () => served.filter((path) => path === "/planet").length;
 	const initial = sources();
