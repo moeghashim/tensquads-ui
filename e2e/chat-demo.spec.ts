@@ -1,10 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
 import { expectAccessible, expectNoHorizontalScroll, expectThemeFocusRing, openPreview } from "./helpers/preview";
-import { blockStreets } from "./helpers/streets";
-
-test.beforeEach(async ({ page }) => {
-	await blockStreets(page);
-});
 
 const enState = {
 	locale: "en" as const,

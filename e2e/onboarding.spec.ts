@@ -1,10 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
 import { expectAccessible } from "./helpers/preview";
-import { blockStreets } from "./helpers/streets";
-
-test.beforeEach(async ({ page }) => {
-	await blockStreets(page);
-});
 
 test.describe("onboarding demo", () => {
 	test("walks the Burgers path end to end with synced map/table, gap card, why note, and checkout", async ({
