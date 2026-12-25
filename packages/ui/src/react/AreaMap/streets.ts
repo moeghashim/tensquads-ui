@@ -106,6 +106,7 @@ export function useStreets({
 			.then((lib) => {
 				if (off) return;
 				let loaded = false;
+				let hasStreets = false;
 				made = new lib.Map({
 					container: node,
 					...camera.camera(),
@@ -121,13 +122,18 @@ export function useStreets({
 						made?.addImage(id, { ...size, data: new Uint8Array(size.width * size.height * 4) });
 					}
 				});
-				// A tile or a glyph that fails leaves a hole. A style or a source that fails leaves nothing to show.
+				const tilesLoaded = made.on("sourcedata", (event) => {
+					if (event.sourceId === "streets" && event.tile?.latestRawTileData) hasStreets = true;
+				});
 				made.on("error", (event) => {
 					if (!loaded && !("tile" in event)) fail();
 				});
 				made.once("load", () => {
+					if (off || !made) return;
+					tilesLoaded.unsubscribe();
+					if (!hasStreets) return fail();
 					loaded = true;
-					if (!off) setStatus("ready");
+					setStatus("ready");
 				});
 				map.current = made;
 				setCreated(made);

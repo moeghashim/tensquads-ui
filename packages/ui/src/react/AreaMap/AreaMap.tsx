@@ -142,7 +142,11 @@ export function AreaMap({
 		() => (radius !== null && isPoint({ lat, lng }) ? ringPoints({ lat, lng }, radius) : null),
 		[lat, lng, radius],
 	);
-	const fit = useMemo(() => fitPoints(ring ?? (center ? [center, ...sorted] : sorted)), [ring, center, sorted]);
+	const gapShape = center && gap && gap.shape.length > 2 && gap.shape.every(isPoint) ? gap.shape : null;
+	const fit = useMemo(
+		() => fitPoints(ring ?? (center ? [center, ...sorted, ...(gapShape ?? [])] : sorted)),
+		[ring, center, sorted, gapShape],
+	);
 	const padding = ring ? RING_PADDING : PLACES_PADDING;
 
 	const [uncontrolled, setUncontrolled] = useState<string | null>(defaultSelectedId);
@@ -167,7 +171,7 @@ export function AreaMap({
 		map,
 		camera,
 		near,
-		source: streetsSource,
+		source: fit.empty ? null : streetsSource,
 		locale,
 		keepClear,
 	});
@@ -209,7 +213,6 @@ export function AreaMap({
 	const spotAt = center ? place(fit, center) : null;
 	const path = (points: readonly { lat: number; lng: number }[]) =>
 		`M${points.map((point) => place(fit, point).join(" ")).join("L")}Z`;
-	const gapShape = center && gap && gap.shape.length > 2 && gap.shape.every(isPoint) ? gap.shape : null;
 	// The label sits between the middle of the outer arc and the middle of the inner arc.
 	const gapAt = gapShape
 		? (() => {

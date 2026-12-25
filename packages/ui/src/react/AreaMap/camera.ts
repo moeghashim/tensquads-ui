@@ -84,7 +84,7 @@ export function useCamera({
 		if (!size.current.width) return;
 		const unit = scale();
 		shapes.current?.setAttribute("transform", `translate(${x / unit} ${y / unit}) scale(${k})`);
-		if (streets.current) {
+		if (streets.current && !latest.current.fit.empty) {
 			streets.current.jumpTo(camera());
 			streets.current.redraw();
 		}
@@ -221,6 +221,7 @@ export function useCamera({
 		const before = framing.current;
 		const next = { fit, padding };
 		framing.current = next;
+		if (fit.empty) return home();
 		if (!size.current.width || before.fit.empty || sameFraming(before, next)) {
 			apply();
 			return;
@@ -230,7 +231,7 @@ export function useCamera({
 		apply();
 		if (!moved.current) moveTo(HOME, REFIT_MS);
 		else if (!sameView(view.current, goal.current)) moveTo(goal.current, REFIT_MS);
-	}, [apply, moveTo, fit, padding]);
+	}, [apply, home, moveTo, fit, padding]);
 
 	return useMemo(
 		() => ({ apply, camera, zoom, home, fly, stop, reveal, fromAnchor }),

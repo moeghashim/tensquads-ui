@@ -33,7 +33,7 @@ export function NearbyCompetitors() {
 			places={places}
 			radiusKm={2}
 			gap={findAreaGap({ spot, places, radiusKm: 2 })}
-			status="6 competitors within 2 km"
+			status="1 competitor within 2 km"
 			label="Map of competitors near your spot"
 		/>
 	);
@@ -48,7 +48,7 @@ The coordinates above are samples. Give the places that your research found.
 | --- | --- | --- | --- | --- |
 | `spot` | `AreaMapSpot` | Yes | — | The owner's spot: `lat`, `lng` and `label`. |
 | `places` | `readonly AreaMapPlace[]` | Yes | — | Numbered places, ordered by `number`. |
-| `radiusKm` | `number \| null` | No | — | A ring at this true distance on the ground. The camera fits the ring. Without it, the camera fits the spot and the places. |
+| `radiusKm` | `number \| null` | No | — | A ring at this true distance on the ground. The camera fits the ring. Without it, the camera fits the spot, the places and any visible gap. |
 | `highlightIds` | `readonly string[] \| null` | No | — | The other pins dim. No value dims nothing. `[]` dims all. |
 | `gap` | `AreaMapGap \| null` | No | — | The shape from `findAreaGap`, with a "Gap" label. |
 | `selectedId` | `string \| null` | No | — | Selected place (controlled). |
@@ -96,7 +96,7 @@ A latitude must be from -85.0511 to 85.0511, the limit of Web Mercator. A longit
 
 ```ts
 const gap = findAreaGap({ spot, places, radiusKm: 2 });
-gap?.direction; // "east"
+gap?.direction; // "southeast"
 ```
 
 `findAreaGap` returns the largest sector around the spot with no place in it: `direction` is one of eight compass directions, and `shape` is the closed outline on the ground. With `radiusKm`, only the places inside the ring count. A place on the spot has no direction and does not count. It returns `null` when no place counts, or when no sector is at least 90 degrees wide. Of two equal sectors, it takes the first clockwise from north. The same input always gives the same result. It is server-safe, and `@tensquads/ui/openui/server` also exports it.
@@ -129,7 +129,7 @@ The tiles must be vector tiles in the OpenMapTiles schema, and the glyphs must h
 
 An app that must not contact an outside service sets `source={null}` on a map, or one time with `<AreaMapSourceProvider source={null}>`. The map is then the plain ground: it downloads no MapLibre, sends no request, shows no credit and has no zoom buttons. The source prop of one map still wins over the provider.
 
-Without WebGL, on an error of the source or offline, the same pins, ring and gap show on a plain ground at the same positions. The zoom buttons hide then. The server HTML shows this ground too.
+Without WebGL or if no street tile loads during the first load, the pins, ring and gap appear on plain ground without zoom buttons. If some tiles load, a missing tile or a later network outage leaves the drawn streets, gestures and zoom buttons in place. The server HTML shows this ground too.
 
 ## Moving the map
 

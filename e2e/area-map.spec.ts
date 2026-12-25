@@ -7,7 +7,7 @@ type GetContext = (this: HTMLCanvasElement, type: string, ...args: unknown[]) =>
 const EN = { locale: "en", direction: "ltr", theme: "light" } as const;
 
 /** Answers the map requests from a small local fixture: a TileJSON document, and empty tiles and glyphs. */
-async function streetFixture(page: Page) {
+async function streetFixture(page: Page, tileStatus = () => 200) {
 	const served: string[] = [];
 	await page.context().route("https://tiles.openfreemap.org/**", async (route) => {
 		const { pathname } = new URL(route.request().url());
@@ -25,6 +25,7 @@ async function streetFixture(page: Page) {
 			return;
 		}
 		await route.fulfill({
+			status: pathname.startsWith("/fixture/") ? tileStatus() : 200,
 			body: "",
 			contentType: "application/x-protobuf",
 			headers: { "access-control-allow-origin": "*" },
@@ -77,10 +78,12 @@ test("AreaMap selects, highlights, shows the gap, moves and returns to the start
 	await expect(pin(page, "3, Stack & Bun, dimmed")).toHaveAttribute("data-dimmed", "");
 	await expect(pin(page, "5, Lane 9 Burgers, dimmed")).toBeVisible();
 	await expect(map.getByRole("status")).toHaveText("4 open after midnight");
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 
 	await page.getByRole("button", { name: "Where is the gap?" }).click();
 	await expect(map.getByText("Gap", { exact: true })).toBeVisible();
 	await expect(map.getByRole("status")).toHaveText("Gap: east side");
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 
 	const stage = map.locator("[data-slot=area-map-canvas]");
 	await expect(stage).toHaveAttribute("data-zoom", "1");
@@ -145,6 +148,7 @@ test("AreaMap shows the same map on a plain ground without WebGL, with reduced m
 	await page.setViewportSize({ width: 320, height: 800 });
 	await expectNoHorizontalScroll(page);
 	await expect(map.getByRole("link", { name: "OpenStreetMap" })).toBeInViewport();
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
 test("AreaMap shows the plain ground when the source fails", async ({ page }) => {
@@ -159,6 +163,37 @@ test("AreaMap shows the plain ground when the source fails", async ({ page }) =>
 	await expect(map.getByRole("button", { name: "Zoom in" })).toHaveCount(0);
 	await expect(map.locator("canvas")).toHaveCount(0);
 	expect(thrown).toEqual([]);
+});
+
+test("AreaMap falls back when every street tile fails after TileJSON loads", async ({ page }) => {
+	const served = await streetFixture(page, () => 503);
+	await openDemo(page);
+	const map = demoMap(page);
+	await expect(map).toHaveAttribute("data-streets", "plain");
+	expect(served.some((path) => path.startsWith("/fixture/"))).toBe(true);
+	await expect(map.getByRole("button", { name: "Zoom in" })).toHaveCount(0);
+	await expect(map.locator("canvas")).toHaveCount(0);
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
+});
+
+test("AreaMap keeps streets after one missing tile and a later outage", async ({ page }) => {
+	let requests = 0;
+	let offline = false;
+	await streetFixture(page, () => {
+		requests += 1;
+		return offline || requests === 1 ? 503 : 200;
+	});
+	await openDemo(page);
+	const map = demoMap(page);
+	await expect(map).toHaveAttribute("data-streets", "ready");
+	expect(requests).toBeGreaterThan(1);
+	offline = true;
+	const before = requests;
+	await map.getByRole("button", { name: "Zoom in" }).click();
+	await expect.poll(() => requests).toBeGreaterThan(before);
+	await expect(map.locator("[data-slot=area-map-canvas]")).toHaveAttribute("data-zoom", "2");
+	await expect(map).toHaveAttribute("data-streets", "ready");
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
 test("AreaMap in the gallery counts the pins as they land, and opens the closest one last", async ({ page }) => {
@@ -248,6 +283,7 @@ test("AreaMap does not mirror in Arabic", async ({ page }) => {
 	await expect
 		.poll(async () => (await centerX(pin(page, "٢، بيت سماش العليا"))) - (await centerX(spot)))
 		.toBeGreaterThan(0);
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
 test("AreaMap leaves no WebGL context behind after ten mounts", async ({ page }) => {

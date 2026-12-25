@@ -87,6 +87,44 @@ describe("AreaMap", () => {
 		expect(screen.getByRole("link", { name: "OpenStreetMap" })).toBeInTheDocument();
 	});
 
+	it.each([0, 90, 180, 270])("fits the entire gap opposite a place at %i degrees without a ring", (bearing) => {
+		const places = [{ ...PLACES[0]!, ...at(bearing, 2) }];
+		const gap = findAreaGap({ spot: SPOT, places });
+		const { container } = render(<AreaMap spot={SPOT} places={places} gap={gap} />);
+		const shape = container.querySelector(".ts-area-map__gap")!;
+		const [left, top, width, height] = shape.closest("svg")!.getAttribute("viewBox")!.split(" ").map(Number);
+		const vertices = shape.getAttribute("d")!.slice(1, -1).split("L");
+		expect(vertices.length).toBeGreaterThan(2);
+		for (const vertex of vertices) {
+			const [x, y] = vertex.split(" ").map(Number);
+			expect(x).toBeGreaterThanOrEqual(left! - 0.000001);
+			expect(x).toBeLessThanOrEqual(left! + width! + 0.000001);
+			expect(y).toBeGreaterThanOrEqual(top! - 0.000001);
+			expect(y).toBeLessThanOrEqual(top! + height! + 0.000001);
+		}
+	});
+
+	it("skips WebGL on empty maps and resumes when valid places return", () => {
+		vi.stubGlobal("WebGL2RenderingContext", class {});
+		const probe = vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+		try {
+			const map = (places: AreaMapPlace[]) => <AreaMap spot={{ ...SPOT, lat: Number.NaN }} places={places} />;
+			const { rerender } = render(map([]));
+			expect(screen.getByRole("region")).toHaveAttribute("data-streets", "plain");
+			expect(probe).not.toHaveBeenCalled();
+			rerender(map(PLACES));
+			expect(probe).toHaveBeenCalledWith("webgl2");
+			probe.mockClear();
+			rerender(map([]));
+			expect(probe).not.toHaveBeenCalled();
+			rerender(map(PLACES));
+			expect(probe).toHaveBeenCalledWith("webgl2");
+		} finally {
+			probe.mockRestore();
+			vi.unstubAllGlobals();
+		}
+	});
+
 	// Math differs in the last digits between a server and a browser. Long decimals would not hydrate.
 	it("draws the ring with rounded positions", () => {
 		render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
@@ -199,6 +237,19 @@ describe("AreaMap in OpenUI", () => {
 		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "true");
 		rerender(data('root = AreaMap(["griddle", "stack"], 2, ["stack"], false, "griddle")'));
 		expect(pin("1, Griddle & Co., dimmed")).toHaveAttribute("aria-pressed", "true");
+	});
+
+	it("keeps the reader's selection until a shown id or a completed null arrives", () => {
+		const { rerender } = render(data("root = AreaMap()", true));
+		fireEvent.click(pin("3, Stack & Bun"));
+		rerender(data('root = AreaMap(null, 2, null, false, "gri', true));
+		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "true");
+		rerender(data('root = AreaMap(["stack"], 2, null, false, "griddle")', true));
+		expect(pin("3, Stack & Bun")).toHaveAttribute("aria-pressed", "true");
+		rerender(data('root = AreaMap(null, 2, null, false, "griddle")', true));
+		expect(pin("1, Griddle & Co.")).toHaveAttribute("aria-pressed", "true");
+		rerender(data("root = AreaMap(null, 2, null, false, null)"));
+		expect(pin("1, Griddle & Co.")).toHaveAttribute("aria-pressed", "false");
 	});
 
 	it("renders the English and Arabic fixtures", () => {

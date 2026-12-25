@@ -70,6 +70,15 @@ describe("the camera with a new fit", () => {
 		expect(view()).toEqual(after);
 	});
 
+	it("discards the old pan when the map empties and places return", () => {
+		const { result, rerender, node } = setup();
+		act(() => result.current.zoom(2, { pan: [40, 0] }));
+		rerender({ fit: fitPoints([]) });
+		rerender({ fit: WIDE });
+		expect(node).not.toHaveAttribute("data-moved");
+		expect(result.current.camera().center[0]).toBeCloseTo(SPOT.lng, 1);
+	});
+
 	it("changes at once with reduced motion", () => {
 		vi.stubGlobal("matchMedia", () => ({ matches: true }));
 		const { rerender, node } = setup();
