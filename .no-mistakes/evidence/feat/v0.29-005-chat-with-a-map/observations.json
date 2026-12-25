@@ -1,0 +1,69 @@
+{
+  "prompt": "Places on the map (use these ids in AreaMap, radius 2):\n- griddle: Griddle & Co., open 12:00 – 23:00\n- stack: Stack & Bun, open 13:00 – 03:00\nGap: south of the spot.\nWhen you speak about the gap, repeat this direction. Do not work it out.",
+  "map": [
+    {
+      "turn": 1,
+      "gapAboveComposer": 20,
+      "pins": [
+        "1, Griddle & Co.",
+        "2, Stack & Bun"
+      ]
+    },
+    {
+      "turn": 2,
+      "gapAboveComposer": 20,
+      "pins": [
+        "1, Griddle & Co., dimmed",
+        "2, Stack & Bun"
+      ]
+    },
+    {
+      "turn": 3,
+      "gapAboveComposer": 20,
+      "pins": [
+        "1, Griddle & Co.",
+        "2, Stack & Bun"
+      ]
+    }
+  ],
+  "ar": "١، مطعم جريدل",
+  "page": [
+    844,
+    844,
+    390,
+    618
+  ],
+  "object": {
+    "hostMatchedLog": true,
+    "paused": [
+      3702,
+      3702,
+      4462
+    ],
+    "resumed": [
+      4462,
+      4822,
+      4822
+    ],
+    "detached": true
+  },
+  "callback": {
+    "hostMatchedLog": true,
+    "paused": [
+      3702,
+      3702,
+      4462
+    ],
+    "resumed": [
+      4462,
+      4822,
+      4822
+    ],
+    "detached": true
+  },
+  "edges": {
+    "solo": 0,
+    "other": 0,
+    "adjacent": 16
+  }
+}
