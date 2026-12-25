@@ -58,6 +58,7 @@ export const catalogGroups = {
 		"Distribution",
 		"ScatterPlot",
 		"CompetitorMap",
+		"AreaMap",
 		"DataTable",
 		"HoursGrid",
 		"InsightCard",

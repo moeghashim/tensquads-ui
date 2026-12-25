@@ -1,0 +1,30 @@
+.area-demo {
+	display: grid;
+	gap: var(--ts-space-5);
+	min-inline-size: 0;
+}
+
+.area-demo__bar {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.area-demo__reply {
+	display: grid;
+	gap: var(--ts-space-3);
+	min-inline-size: 0;
+}
+
+.area-demo__reply > p {
+	margin: 0;
+}
+
+.area-demo__reply > .ts-badge {
+	justify-self: start;
+}
+
+.area-demo__chip {
+	display: flex;
+	align-items: center;
+	gap: var(--ts-space-2);
+}
