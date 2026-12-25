@@ -294,6 +294,29 @@ test("AreaMap does not mirror in Arabic", async ({ page }) => {
 	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
+test("AreaMap returns to plain ground when the browser loses its WebGL context", async ({ page }) => {
+	await streetFixture(page);
+	await openDemo(page);
+	const map = demoMap(page);
+	await expect(map).toHaveAttribute("data-streets", "ready");
+	await map.getByRole("button", { name: "Zoom in" }).click();
+	const stage = map.locator("[data-slot=area-map-canvas]");
+	await expect(stage).toHaveAttribute("data-zoom", "2");
+	const focused = pin(page, "1, Griddle & Co.");
+	await focused.focus();
+	await map.locator(".ts-area-map__streets canvas").evaluate((canvas: HTMLCanvasElement) => {
+		canvas.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext();
+	});
+	await expect(map).toHaveAttribute("data-streets", "plain");
+	await expect(map.locator("canvas")).toHaveCount(0);
+	await expect(map.getByRole("button", { name: "Zoom in" })).toHaveCount(0);
+	await expect(stage).toHaveAttribute("data-zoom", "1");
+	await expect(focused).toBeFocused();
+	await expect(focused).toBeInViewport();
+	await expect(map.getByRole("link", { name: "OpenStreetMap" })).toBeVisible();
+	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
+});
+
 test("AreaMap leaves no WebGL context behind after ten mounts", async ({ page }) => {
 	await page.addInitScript(() => {
 		const contexts: WebGL2RenderingContext[] = [];

@@ -7,6 +7,7 @@ import {
 	type ReactNode,
 	useContext,
 	useEffect,
+	useEffectEvent,
 	useLayoutEffect,
 	useMemo,
 	useRef,
@@ -175,9 +176,16 @@ export function AreaMap({
 		locale,
 		keepClear,
 	});
+	const positionCamera = useEffectEvent((transition: "play" | "plain" | "ready") => {
+		const id = stage.current?.querySelector<HTMLElement>(".ts-area-map__pin:focus")?.dataset.placeId;
+		const focused = sorted.find((item) => item.id === id);
+		if (transition === "play" && !focused) return camera.fly(FLY_MS);
+		if (transition !== "ready") camera.home();
+		if (focused) camera.reveal(place(fit, focused));
+	});
 	useLayoutEffect(() => {
-		if (streets === "plain") camera.home();
-	}, [camera, streets]);
+		if (streets !== "loading") positionCamera(streets);
+	}, [streets]);
 	const hint = useGestures(stage, camera, streets === "ready");
 
 	// The server HTML and reduced motion show the end state. Otherwise the parts wait for the streets and then land.
@@ -204,8 +212,8 @@ export function AreaMap({
 		play();
 	}, [motion, near, streets]);
 	useLayoutEffect(() => {
-		if (motion === "play") camera.fly(FLY_MS);
-	}, [motion, camera]);
+		if (motion === "play") positionCamera("play");
+	}, [motion]);
 
 	const selected = sorted.find((item) => item.id === activeId) ?? null;
 	const details =
@@ -286,6 +294,7 @@ export function AreaMap({
 							<Parts.Pin
 								key={item.id}
 								value={item.id}
+								data-place-id={item.id}
 								label={[number, item.name, ...(dimmed ? [text.dimmed] : [])].join(text.separator)}
 								selected={isSelected}
 								dimmed={dimmed}

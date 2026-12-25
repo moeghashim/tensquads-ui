@@ -129,7 +129,7 @@ The tiles must be vector tiles in the OpenMapTiles schema, and the glyphs must h
 
 An app that must not contact an outside service sets `source={null}` on a map, or one time with `<AreaMapSourceProvider source={null}>`. The map is then the plain ground: it downloads no MapLibre, sends no request, shows no credit and has no zoom buttons. The source prop of one map still wins over the provider.
 
-Without WebGL or if no street tile loads during the first load, the pins, ring and gap appear on plain ground without zoom buttons. If some tiles load, a missing tile or a later network outage leaves the drawn streets, gestures and zoom buttons in place. The server HTML shows this ground too.
+Without WebGL or if no street tile loads during the first load, the pins, ring and gap appear on plain ground without zoom buttons. If some tiles load, a missing tile or a later network outage leaves the drawn streets, gestures and zoom buttons in place. If the browser loses the WebGL context, the map returns to plain ground without zoom buttons. The server HTML shows this ground too.
 
 ## Moving the map
 

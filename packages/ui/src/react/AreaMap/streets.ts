@@ -125,6 +125,7 @@ export function useStreets({
 				const tilesLoaded = made.on("sourcedata", (event) => {
 					if (event.sourceId === "streets" && event.tile?.latestRawTileData) hasStreets = true;
 				});
+				made.once("webglcontextlost", fail);
 				made.on("error", (event) => {
 					if (!loaded && !("tile" in event)) fail();
 				});
