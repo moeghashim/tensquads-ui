@@ -174,3 +174,24 @@ Declined gate findings:
 9. Task 004: fail a pull request when only the lookup of `git-install` or `check:next` timed out. The path rule of today then decides, and on `main` both always run.
 
 **Status**: answered — the orchestrator decided all of them during the gates.
+
+## Q12 — Decisions during v0.29-area-map
+
+**Context**: D81 asked for a map that an agent can fill in. The task gates (#373, #374 and #375) needed more decisions. Claude Opus 5.6 made them as the orchestrator on 2026-12-25.
+
+1. Public API: `source` of `AreaMap` and of `AreaMapSourceProvider` also takes `null`. The map then draws the plain ground and asks no outside service. An app that must not contact another host needs this.
+2. `findAreaGap` returns `null` when there is no place. A gap in an empty list says nothing.
+3. The dev server of Vite 7 and older does not serve the worker file of MapLibre. The map then shows the plain ground. The squadmate portraits have the same limit. Builds and Vite 8 work.
+4. An app that uses the library without a map still has the worker file in its build output. No page downloads it.
+5. The hint for two fingers shows only when one finger starts sideways. A vertical scroll shows no hint.
+6. The card in the catalog uses the plain ground, so the catalog page asks no map service.
+7. After streets have been drawn, a network outage keeps them. A lost WebGL context gives the plain ground, because a browser drops the oldest context when a page has many maps.
+8. Two sample districts have new names, because a real map needs real places: As Sulaymaniyah (was Cedar Quarter) and Hittin (was Palm Promenade).
+
+Declined gate findings:
+9. Task 002: give a direction to a place closer than one metre. It is on the spot.
+10. Task 002: a camera case after the host removes a focused place on plain ground. The next focus corrects it.
+11. Task 002: the view starts from the old area when the source and the spot change together, or inside a suspended transition. The host changes both by itself, and `null` still asks for nothing.
+12. Task 002: a fit for two places on one longitude about 200 km apart. The map is for a few kilometres.
+
+**Status**: answered — the orchestrator decided all of them during the gates.
