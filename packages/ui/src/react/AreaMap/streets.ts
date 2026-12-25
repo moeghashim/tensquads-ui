@@ -1,5 +1,5 @@
 import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "../../schemas/index.js";
 import type { Camera, StreetsMap } from "./camera.js";
 import { loadMapLibre } from "./maplibre.js";
@@ -86,7 +86,7 @@ export function useStreets({
 	};
 	const applied = useRef("");
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const node = host.current;
 		if (!near || !node || !tiles) return;
 		if (!hasWebGL()) {
