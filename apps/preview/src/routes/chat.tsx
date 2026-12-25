@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
+	AreaMapDataProvider,
 	Button,
 	Chat,
 	ChatAssistantMessage,
@@ -20,7 +21,8 @@ import {
 } from "@tensquads/ui/react";
 import type { ChatActionTurn, ChatTurn, Direction, Locale } from "@tensquads/ui/schemas";
 import { Squadmate } from "@tensquads/ui/squadmates";
-import { type CSSProperties, Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { type CSSProperties, Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { chatMapPlaces, chatMapSpot } from "../chat-map";
 import { partPages } from "../chat-parts";
 import { siteCopy } from "../copy";
 import { getPreviewState, readerSearch, type Theme } from "../state";
@@ -29,6 +31,7 @@ type PartId = keyof typeof partPages;
 type ActivationSource = "hover" | "focus";
 type PartActivation = { partId: PartId; sequence: number; pin?: HTMLButtonElement };
 type DemoStep = { agent: "pisa" | "angkor" | "petra"; responseId: string; seconds: number };
+type MapQuestion = "competitors" | "late" | "gap";
 type ChatFixture = {
 	request: string;
 	steps: DemoStep[];
@@ -36,6 +39,7 @@ type ChatFixture = {
 	followup: string;
 	revision: string;
 	freeReply: string;
+	maps: Record<MapQuestion, { ask: string; reply: string }>;
 };
 
 const partEntries = Object.entries(partPages) as [PartId, readonly string[]][];
@@ -80,6 +84,7 @@ function ChatExperience({
 	const navigate = useNavigate();
 	const copy = siteCopy[locale].chat;
 	const fixture = scripts[locale];
+	const mapData = useMemo(() => ({ spot: chatMapSpot(locale), places: chatMapPlaces(locale) }), [locale]);
 	const [replayNumber, setReplayNumber] = useState(0);
 	const [draft, setDraft] = useState("");
 	const [hoveredPart, setHoveredPart] = useState<PartActivation | null>(null);
@@ -197,6 +202,14 @@ function ChatExperience({
 				? "plan"
 				: "reply";
 	const guidePart = activePart ?? currentPart;
+	// Before the first map, the chips offer the question that draws it. After it, they offer the follow-ups.
+	const askedMap = chat.turns.reduce<MapQuestion | null>(
+		(asked, turn) => (turn.role === "user" ? (mapQuestion(turn.content, fixture) ?? asked) : asked),
+		null,
+	);
+	const suggestions = askedMap
+		? MAP_QUESTIONS.filter((question) => question !== askedMap).map((question) => fixture.maps[question].ask)
+		: [...copy.suggestions, fixture.maps.competitors.ask];
 	const renderPin = (partId: PartId, className?: string) => {
 		const num = formatNumber(partNumbers[partId], locale);
 		const title = copy.parts[partId].title;
@@ -309,139 +322,141 @@ function ChatExperience({
 						</div>
 						<span className="chat-demo__scripted">{copy.scripted}</span>
 					</header>
-					<ChatLog>
-						{chat.turns.map((turn, position) => {
-							const requestTurn = turn.role === "assistant" ? chat.turns[position - 1]! : turn;
-							let requestId = turnIds.current.get(requestTurn);
-							if (requestId === undefined) {
-								requestId = nextTurnId.current++;
-								turnIds.current.set(requestTurn, requestId);
-							}
-							const turnId = `${turn.role}-${requestId}`;
-							if (turn.role === "action")
-								return <ChatUserMessage key={turnId}>{turn.action.summary}</ChatUserMessage>;
-							if (turn.role === "user") {
-								return <ChatUserMessage key={turnId}>{turn.content}</ChatUserMessage>;
-							}
-							if (!turn.content) return null;
-							const isReplyTarget = turn === reply;
-							if (position === 1) {
+					<AreaMapDataProvider spot={mapData.spot} places={mapData.places}>
+						<ChatLog>
+							{chat.turns.map((turn, position) => {
+								const requestTurn = turn.role === "assistant" ? chat.turns[position - 1]! : turn;
+								let requestId = turnIds.current.get(requestTurn);
+								if (requestId === undefined) {
+									requestId = nextTurnId.current++;
+									turnIds.current.set(requestTurn, requestId);
+								}
+								const turnId = `${turn.role}-${requestId}`;
+								if (turn.role === "action")
+									return <ChatUserMessage key={turnId}>{turn.action.summary}</ChatUserMessage>;
+								if (turn.role === "user") {
+									return <ChatUserMessage key={turnId}>{turn.content}</ChatUserMessage>;
+								}
+								if (!turn.content) return null;
+								const isReplyTarget = turn === reply;
+								if (position === 1) {
+									return (
+										<ChatAssistantMessage
+											key={turnId}
+											className="chat-demo__turn chat-demo__turn--opening chat-annotated"
+											data-part-target={isReplyTarget ? "reply" : undefined}
+											data-highlighted={isReplyTarget && activePart === "reply" ? "true" : undefined}
+										>
+											<div className="chat-demo__turn-rail">
+												<span className="chat-demo__turn-avatar" aria-hidden="true">
+													<Squadmate agent="petra" state="idle" size={30} locale={locale} />
+												</span>
+												{isReplyTarget && renderPin("reply", "chat-pin--inline")}
+											</div>
+											<div className="chat-demo__turn-body">
+												<RoutedSteps
+													steps={fixture.steps}
+													locale={locale}
+													isTarget={!waiting}
+													highlighted={!waiting && activePart === "steps"}
+													pin={!waiting && renderPin("steps")}
+												/>
+												{plan && (
+													<ChatReply
+														reply={plan.prose}
+														locale={locale}
+														isStreaming={chat.busy && position === chat.turns.length - 1}
+													/>
+												)}
+												{plan?.stream && (
+													<section
+														className="chat-demo__plan chat-annotated"
+														data-part-target="plan"
+														data-highlighted={activePart === "plan" ? "true" : undefined}
+														data-fields-highlighted={activePart === "fields" ? "true" : undefined}
+														data-approval-highlighted={activePart === "approval" ? "true" : undefined}
+														aria-labelledby="chat-plan-title"
+														style={
+															{ "--chat-cadence-label": JSON.stringify(copy.frequency) } as CSSProperties
+														}
+													>
+														{renderPin("plan", "chat-pin--plan")}
+														{renderPin("fields", "chat-pin--fields")}
+														{renderPin("approval", "chat-pin--approval")}
+														<header>
+															<h2 id="chat-plan-title">{copy.launchPlan}</h2>
+															<span lang="en">OpenUI</span>
+														</header>
+														<ChatReply
+															reply={plan.stream}
+															locale={locale}
+															isStreaming={chat.busy && position === chat.turns.length - 1}
+															onAction={(event, blockId) => chat.act(event, `${turnId}/${blockId}`)}
+															locked={(blockId) => chat.locked.has(`${turnId}/${blockId}`)}
+														/>
+													</section>
+												)}
+											</div>
+										</ChatAssistantMessage>
+									);
+								}
 								return (
-									<ChatAssistantMessage
+									<div
+										className="chat-demo__turn chat-annotated"
 										key={turnId}
-										className="chat-demo__turn chat-demo__turn--opening chat-annotated"
 										data-part-target={isReplyTarget ? "reply" : undefined}
 										data-highlighted={isReplyTarget && activePart === "reply" ? "true" : undefined}
 									>
 										<div className="chat-demo__turn-rail">
 											<span className="chat-demo__turn-avatar" aria-hidden="true">
-												<Squadmate agent="petra" state="idle" size={30} locale={locale} />
+												<Squadmate agent="petra" state="done" size={30} locale={locale} />
 											</span>
 											{isReplyTarget && renderPin("reply", "chat-pin--inline")}
 										</div>
-										<div className="chat-demo__turn-body">
-											<RoutedSteps
-												steps={fixture.steps}
+										{turn.content === fixture.freeReply ? (
+											<OwnerMessageView
 												locale={locale}
-												isTarget={!waiting}
-												highlighted={!waiting && activePart === "steps"}
-												pin={!waiting && renderPin("steps")}
+												messages={[
+													{
+														type: "reply",
+														seq: position,
+														at: "2026-11-24T00:00:00.000Z",
+														text: turn.content,
+													},
+												]}
 											/>
-											{plan && (
+										) : (
+											<ChatAssistantMessage>
 												<ChatReply
-													reply={plan.prose}
+													reply={turn.content}
 													locale={locale}
 													isStreaming={chat.busy && position === chat.turns.length - 1}
 												/>
-											)}
-											{plan?.stream && (
-												<section
-													className="chat-demo__plan chat-annotated"
-													data-part-target="plan"
-													data-highlighted={activePart === "plan" ? "true" : undefined}
-													data-fields-highlighted={activePart === "fields" ? "true" : undefined}
-													data-approval-highlighted={activePart === "approval" ? "true" : undefined}
-													aria-labelledby="chat-plan-title"
-													style={
-														{ "--chat-cadence-label": JSON.stringify(copy.frequency) } as CSSProperties
-													}
-												>
-													{renderPin("plan", "chat-pin--plan")}
-													{renderPin("fields", "chat-pin--fields")}
-													{renderPin("approval", "chat-pin--approval")}
-													<header>
-														<h2 id="chat-plan-title">{copy.launchPlan}</h2>
-														<span lang="en">OpenUI</span>
-													</header>
-													<ChatReply
-														reply={plan.stream}
-														locale={locale}
-														isStreaming={chat.busy && position === chat.turns.length - 1}
-														onAction={(event, blockId) => chat.act(event, `${turnId}/${blockId}`)}
-														locked={(blockId) => chat.locked.has(`${turnId}/${blockId}`)}
-													/>
-												</section>
-											)}
-										</div>
-									</ChatAssistantMessage>
-								);
-							}
-							return (
-								<div
-									className="chat-demo__turn chat-annotated"
-									key={turnId}
-									data-part-target={isReplyTarget ? "reply" : undefined}
-									data-highlighted={isReplyTarget && activePart === "reply" ? "true" : undefined}
-								>
-									<div className="chat-demo__turn-rail">
-										<span className="chat-demo__turn-avatar" aria-hidden="true">
-											<Squadmate agent="petra" state="done" size={30} locale={locale} />
-										</span>
-										{isReplyTarget && renderPin("reply", "chat-pin--inline")}
+											</ChatAssistantMessage>
+										)}
 									</div>
-									{turn.content === fixture.freeReply ? (
-										<OwnerMessageView
-											locale={locale}
-											messages={[
-												{
-													type: "reply",
-													seq: position,
-													at: "2026-11-24T00:00:00.000Z",
-													text: turn.content,
-												},
-											]}
-										/>
-									) : (
-										<ChatAssistantMessage>
-											<ChatReply
-												reply={turn.content}
-												locale={locale}
-												isStreaming={chat.busy && position === chat.turns.length - 1}
-											/>
-										</ChatAssistantMessage>
-									)}
+								);
+							})}
+							{waiting && (
+								<div
+									className="chat-annotated"
+									data-part-target="steps"
+									data-highlighted={activePart === "steps" ? "true" : undefined}
+								>
+									<ChatWorking
+										locale={locale}
+										glyph={<Squadmate agent="petra" state="planning" size={24} locale={locale} animated />}
+									/>
+									{renderPin("steps")}
 								</div>
-							);
-						})}
-						{waiting && (
-							<div
-								className="chat-annotated"
-								data-part-target="steps"
-								data-highlighted={activePart === "steps" ? "true" : undefined}
-							>
-								<ChatWorking
-									locale={locale}
-									glyph={<Squadmate agent="petra" state="planning" size={24} locale={locale} animated />}
-								/>
-								{renderPin("steps")}
-							</div>
-						)}
-						{chat.error && (
-							<ChatError locale={locale} onRetry={() => void chat.retry()}>
-								{chat.error.message}
-							</ChatError>
-						)}
-					</ChatLog>
+							)}
+							{chat.error && (
+								<ChatError locale={locale} onRetry={() => void chat.retry()}>
+									{chat.error.message}
+								</ChatError>
+							)}
+						</ChatLog>
+					</AreaMapDataProvider>
 					<div
 						className="chat-demo__compose chat-annotated"
 						data-part-target="composer"
@@ -449,7 +464,7 @@ function ChatExperience({
 					>
 						{renderPin("composer", "chat-pin--composer")}
 						<fieldset className="chat-demo__suggestions" aria-label={copy.suggestionsLabel}>
-							{copy.suggestions.map((suggestion) => (
+							{suggestions.map((suggestion) => (
 								<Button
 									key={suggestion}
 									variant="outline"
@@ -750,7 +765,10 @@ function scriptedTransport(turns: ChatTurn[], locale: Locale, signal: AbortSigna
 		if (signal.aborted) return;
 		const fixture = scripts[locale];
 		const last = turns.at(-1);
-		if (last?.role === "action") {
+		const map = last?.role === "user" ? mapQuestion(last.content, fixture) : null;
+		if (map) {
+			yield* streamReply(fixture.maps[map].reply, signal);
+		} else if (last?.role === "action") {
 			const reply =
 				last.action.name === "ReviseStorePlan" ? fixture.revision : fillFollowup(fixture.followup, last, locale);
 			yield* streamReply(reply, signal);
@@ -760,6 +778,12 @@ function scriptedTransport(turns: ChatTurn[], locale: Locale, signal: AbortSigna
 			yield fixture.freeReply;
 		}
 	})();
+}
+
+const MAP_QUESTIONS: readonly MapQuestion[] = ["competitors", "late", "gap"];
+
+function mapQuestion(message: string, fixture: ChatFixture): MapQuestion | null {
+	return MAP_QUESTIONS.find((question) => fixture.maps[question].ask === message.trim()) ?? null;
 }
 
 async function* streamReply(reply: string, signal: AbortSignal) {

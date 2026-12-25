@@ -57,6 +57,29 @@ Sample conversation turns, inline OpenUI form markup, suggestions and squad hand
 
 Replace the scripted transport in `useChat` inside `ChatPage.tsx` with your live chat endpoint to stream real replies and handle submitted action turns.
 
+### Maps in a reply
+
+`ChatReply` draws an [AreaMap](../../packages/ui/src/react/AreaMap/AreaMap.md) when the reply holds `root = AreaMap(...)` in an `openui` block. The reply names places by id only. Your app gives the coordinates:
+
+```tsx
+import { AreaMapDataProvider, type AreaMapPlace, type AreaMapSpot } from "@tensquads/ui/react";
+import { ChatPage } from "./ChatPage";
+
+export function ChatWithMaps({ spot, places }: { spot: AreaMapSpot; places: readonly AreaMapPlace[] }) {
+	return (
+		<AreaMapDataProvider spot={spot} places={places}>
+			<ChatPage locale="en" />
+		</AreaMapDataProvider>
+	);
+}
+```
+
+- `spot`: the owner's `lat`, `lng` and `label`.
+- `places`: each place that your research found, with `id`, `number`, `name`, `lat` and `lng`. List the ids in the system prompt of your model.
+- A street source. The default is [OpenFreeMap](https://openfreemap.org/), an outside service with no uptime promise that sees the address of the reader and the area of the map. For an app with real users, set your own with `AreaMapSourceProvider`.
+
+The gallery's [chat demo](https://tensquads-ui-preview.moe-678.workers.dev/chat) shows this with sample places.
+
 ## Components used
 
 - `Chat`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatStep`, `ChatWorking`, `ChatError`, `ChatComposer`, `useChat` — conversation surface, step progress, inline OpenUI forms, working/error states and message input.

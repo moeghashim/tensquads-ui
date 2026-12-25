@@ -20,5 +20,19 @@
   "reply": "أعددت الخطة. يمكن تعديل التفاصيل ثم اعتمادها للمتابعة.\n\n```openui\nroot = Form(\"خطة المتجر\", [Field(\"اسم المتجر\", \"storeName\", \"\", \"متجر بنّاء\"), Switch(\"أرسل إليّ إشعاراً عند الانتهاء\", true, false, \"emailUpdates\"), SegmentedControl(\"وتيرة التحديثات\", [\"أسبوعي\", \"شهري\"], \"أسبوعي\", false, \"frequency\"), Button(\"إعادة للمراجعة\", \"soft\", \"md\", true, false, {type: \"ReviseStorePlan\", params: {planId: \"launch-01\"}})], \"اعتماد الخطة\", {type: \"ApproveStorePlan\", params: {planId: \"launch-01\"}})\n```",
   "followup": "تم اعتماد خطة **{store}**. سأرسل تحديثات **{frequency}**. إشعارات البريد **{email}**.\n\n```openui\nroot = Badge(\"تم اعتماد الخطة\", \"success\")\n```",
   "freeReply": "لا يتصل هذا الموقع بنموذج مباشر. تستخدم المحادثة رداً معدّاً مسبقاً.",
-  "revision": "أُعيدت الخطة للمراجعة. يمكن تحديد التعديلات المطلوبة."
+  "revision": "أُعيدت الخطة للمراجعة. يمكن تحديد التعديلات المطلوبة.",
+  "maps": {
+    "competitors": {
+      "ask": "من المنافسون القريبون مني؟",
+      "reply": "هناك ستة مطاعم برجر ضمن ٢ كم. الأقرب غريدل آند كو، على بُعد ٤٠٠ متر.\n\n```openui\nroot = AreaMap(null, 2, null, false, \"griddle\", \"المنافسون قرب موقعك\")\n```\n\n```openui\nroot = Badge(\"منافسون للتجربة\")\n```"
+    },
+    "late": {
+      "ask": "فقط ما يفتح بعد منتصف الليل",
+      "reply": "أربعة تفتح بعد منتصف الليل، وتغلق كلها بحلول الواحدة.\n\n```openui\nroot = AreaMap(null, 2, [\"griddle\", \"olaya\", \"copper\", \"cedar\"], false, \"griddle\", \"المنافسون المفتوحون بعد منتصف الليل\")\n```\n\n```openui\nroot = Badge(\"منافسون للتجربة\")\n```"
+    },
+    "gap": {
+      "ask": "أين الفجوة؟",
+      "reply": "الجهة الشرقية. لا يوجد فيها أي من المطاعم الستة.\n\n```openui\nroot = AreaMap(null, 2, null, true, null, \"الفجوة قرب موقعك\")\n```\n\n```openui\nroot = Badge(\"منافسون للتجربة\")\n```"
+    }
+  }
 }
