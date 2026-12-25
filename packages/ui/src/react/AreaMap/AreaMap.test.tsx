@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TensquadsRenderer } from "../../openui/index.js";
 import { AreaMap } from "./AreaMap.js";
 import { AreaMapDataProvider, AreaMapSourceProvider } from "./context.js";
 import { findAreaGap } from "./gap.js";
 import { destination } from "./geo.js";
+import * as maplibre from "./maplibre.js";
 import { carryView, type Framing, fitPoints, fitWidth, place, type View } from "./project.js";
 import type { AreaMapPlace } from "./types.js";
 
@@ -166,6 +167,52 @@ describe("AreaMap", () => {
 			expect(credit()).toBeNull();
 			expect(screen.queryByRole("button", { name: "Zoom in" })).toBeNull();
 			cleanup();
+		}
+	});
+
+	it("removes the old map before it can request the new spot when source becomes null", async () => {
+		const jumpTo = vi.fn();
+		const remove = vi.fn();
+		class StreetMap {
+			jumpTo = jumpTo;
+			remove = remove;
+			redraw = vi.fn();
+			setMissingStyleImageResolver = vi.fn();
+			on(event: string, listener: (data: unknown) => void) {
+				if (event === "sourcedata") listener({ sourceId: "streets", tile: { latestRawTileData: true } });
+				return { unsubscribe: vi.fn() };
+			}
+			once(event: string, listener: () => void) {
+				if (event === "load") listener();
+			}
+		}
+
+		vi.stubGlobal("WebGL2RenderingContext", class {});
+		vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+			getExtension: () => null,
+		} as unknown as WebGL2RenderingContext);
+		vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(700);
+		vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(440);
+		vi.spyOn(maplibre, "loadMapLibre").mockResolvedValue({
+			Map: StreetMap,
+		} as unknown as Awaited<ReturnType<typeof maplibre.loadMapLibre>>);
+		try {
+			const { rerender } = render(<AreaMap spot={SPOT} places={[]} radiusKm={2} />);
+			const map = screen.getByRole("region");
+			await waitFor(() => expect(map).toHaveAttribute("data-streets", "ready"));
+			fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+			await waitFor(() => expect(jumpTo).toHaveBeenCalled());
+			jumpTo.mockClear();
+
+			const london = { lat: 51.5, lng: -0.12, label: "London" };
+			rerender(<AreaMap spot={london} places={[]} radiusKm={2} source={null} />);
+			expect(map).toHaveAttribute("data-streets", "plain");
+			expect(screen.getByText("London")).toBeVisible();
+			expect(remove).toHaveBeenCalledOnce();
+			expect(jumpTo).not.toHaveBeenCalled();
+		} finally {
+			vi.restoreAllMocks();
+			vi.unstubAllGlobals();
 		}
 	});
 

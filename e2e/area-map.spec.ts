@@ -1,8 +1,6 @@
-import { createRequire } from "node:module";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
 import { axeBuilder } from "./helpers/axe";
-import { expectNoHorizontalScroll, openPreview } from "./helpers/preview";
+import { expectNoHorizontalScroll, openPreview, waitForAnimationsToSettle } from "./helpers/preview";
 
 type GetContext = (this: HTMLCanvasElement, type: string, ...args: unknown[]) => unknown;
 
@@ -153,36 +151,6 @@ test("AreaMap shows the same map on a plain ground without WebGL, with reduced m
 	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 });
 
-test("AreaMap requests no tiles when the spot changes and the source becomes null", async ({ page }, info) => {
-	const previewRequire = createRequire(new URL("../apps/preview/package.json", import.meta.url));
-	const { createServer } = await import(pathToFileURL(previewRequire.resolve("vite")).href);
-	const server = await createServer({
-		configFile: false,
-		root: fileURLToPath(new URL("./fixtures/area-map", import.meta.url)),
-		cacheDir: info.outputPath("vite-cache"),
-		server: { host: "127.0.0.1", port: 0, fs: { allow: [process.cwd()] } },
-	});
-	try {
-		await server.listen();
-		const served = await streetFixture(page);
-		await page.emulateMedia({ reducedMotion: "reduce" });
-		await page.goto(server.resolvedUrls.local[0]);
-		const map = page.getByRole("region");
-		await expect(map).toHaveAttribute("data-streets", "ready");
-		await expect(map.getByText("Riyadh")).toBeVisible();
-		expect(served.some((path) => path.startsWith("/fixture/"))).toBe(true);
-		served.length = 0;
-		await page.getByRole("button", { name: "Show London without streets" }).click();
-		await expect(map).toHaveAttribute("data-streets", "plain");
-		await expect(map.getByText("London")).toBeVisible();
-		await expect(map.locator("canvas")).toHaveCount(0);
-		expect((await axeBuilder(page).analyze()).violations).toEqual([]);
-		expect(served).toEqual([]);
-	} finally {
-		await server.close();
-	}
-});
-
 test("AreaMap shows the plain ground when the source fails", async ({ page }) => {
 	await page.context().route("https://tiles.openfreemap.org/**", (route) => route.fulfill({ status: 503, body: "" }));
 	const thrown: string[] = [];
@@ -232,6 +200,7 @@ test("AreaMap keeps streets after one missing tile and a later outage", async ({
 	outage.resolve(503);
 	await expect(map.locator("[data-slot=area-map-canvas]")).toHaveAttribute("data-zoom", "2");
 	await expect(map).toHaveAttribute("data-streets", "ready");
+	await waitForAnimationsToSettle(page);
 	expect((await axeBuilder(page).include(".area-demo").analyze()).violations).toEqual([]);
 	expect(sources()).toBe(initial);
 });
