@@ -476,7 +476,7 @@
     },
     {
       "id": "v0.29-area-map",
-      "status": "active",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-area-map",
