@@ -119,6 +119,14 @@
 	.ts-chat__empty strong { color: var(--ts-text-emphasis); font-weight: 500; }
 	.ts-chat__empty p { color: var(--ts-text-secondary); margin: 0; }
 
+	/* Follow-up prompts between the log and the composer keep the chat's edges and do not touch the composer. */
+	.ts-chat > .ts-suggestions:has(+ .ts-chat__composer) {
+		box-sizing: border-box;
+		flex: 0 0 auto;
+		padding-inline: var(--ts-space-4);
+	}
+	.ts-chat > .ts-suggestions + .ts-chat__composer { margin-block-start: var(--ts-space-5); }
+
 	/* A floating pill: the message grows, the actions sit at its end on the last line. */
 	.ts-chat__composer {
 		align-items: flex-end;
