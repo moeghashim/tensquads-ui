@@ -83,111 +83,116 @@ interface PinSlotProps {
 	dimmed: boolean;
 }
 
-const CompetitorMapPrimitive = definePrimitive({
-	name: "competitor-map",
-	options: {
-		selectedId: "string",
-		defaultSelectedId: "string",
-		placeIds: "list",
-		onSelectedIdChange: "callback",
-		onSelectedChange: "callback",
-	},
-	controlled: ["selectedId"],
-	state: (options: CompetitorMapOptions): CompetitorMapState => ({
-		selectedId: options.selectedId !== undefined ? options.selectedId : (options.defaultSelectedId ?? null),
-		focused: null,
-	}),
-	sync: (options: CompetitorMapOptions) => ({
-		...(options.selectedId !== undefined ? { selectedId: options.selectedId } : {}),
-	}),
-	api: (context) => {
-		const change = createChange(context);
-		const roving = createRovingFocus<CompetitorMapState, PinSlotProps>(context, {
-			slot: "pin",
-			key: "focused",
-			orientation: () => "both",
-			loop: () => true,
-			preferred: (item) => item.key === context.store.get().selectedId,
-			claims: (state, item) => state.selectedId === null || item.key === state.selectedId,
-		});
-		const recovery = createFocusRecovery<PinSlotProps>({
-			fallback: () => roving.items()[0]?.el ?? null,
-		});
+/** The roving pins of a map. AreaMap draws its own map with the same behavior. */
+export function definePinMapPrimitive(name: string) {
+	return definePrimitive({
+		name,
+		options: {
+			selectedId: "string",
+			defaultSelectedId: "string",
+			placeIds: "list",
+			onSelectedIdChange: "callback",
+			onSelectedChange: "callback",
+		},
+		controlled: ["selectedId"],
+		state: (options: CompetitorMapOptions): CompetitorMapState => ({
+			selectedId: options.selectedId !== undefined ? options.selectedId : (options.defaultSelectedId ?? null),
+			focused: null,
+		}),
+		sync: (options: CompetitorMapOptions) => ({
+			...(options.selectedId !== undefined ? { selectedId: options.selectedId } : {}),
+		}),
+		api: (context) => {
+			const change = createChange(context);
+			const roving = createRovingFocus<CompetitorMapState, PinSlotProps>(context, {
+				slot: "pin",
+				key: "focused",
+				orientation: () => "both",
+				loop: () => true,
+				preferred: (item) => item.key === context.store.get().selectedId,
+				claims: (state, item) => state.selectedId === null || item.key === state.selectedId,
+			});
+			const recovery = createFocusRecovery<PinSlotProps>({
+				fallback: () => roving.items()[0]?.el ?? null,
+			});
 
-		const select = (id: string | null, details?: Partial<ChangeDetails>) => {
-			if (id !== null && !context.options().placeIds.includes(id)) return false;
-			const ok = change("selectedId", id, { reason: "imperative", ...details });
-			if (ok) context.options().onSelectedChange?.(id);
-			return ok;
-		};
+			const select = (id: string | null, details?: Partial<ChangeDetails>) => {
+				if (id !== null && !context.options().placeIds.includes(id)) return false;
+				const ok = change("selectedId", id, { reason: "imperative", ...details });
+				if (ok) context.options().onSelectedChange?.(id);
+				return ok;
+			};
 
-		return {
-			roving,
-			recovery,
-			select,
-		};
-	},
-	slots: (slot) => ({
-		root: slot<{ label: string }>({
-			props: { label: "string" },
-			role: "region",
-			attrs: (_state, { props }) => ({
-				"aria-label": props.label,
+			return {
+				roving,
+				recovery,
+				select,
+			};
+		},
+		slots: (slot) => ({
+			root: slot<{ label: string }>({
+				props: { label: "string" },
+				role: "region",
+				attrs: (_state, { props }) => ({
+					"aria-label": props.label,
+				}),
 			}),
-		}),
-		canvas: slot({
-			attrs: () => ({}),
-		}),
-		spot: slot({
-			attrs: () => ({}),
-		}),
-		caption: slot({
-			attrs: () => ({}),
-		}),
-		pin: slot<PinSlotProps>({
-			role: "button",
-			focus: "roving",
-			props: {
-				value: "string",
-				label: "string",
-				selected: "boolean",
-				dimmed: "boolean",
-			},
-			keys: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "Enter", "Space"],
-			selects: selects({ focused: ({ key }) => [key, null] }),
-			attrs: (state, part) => ({
-				type: "button",
-				tabindex: part.api.roving.tabIndex(state, part),
-				"aria-label": part.props.label,
-				"aria-pressed": String(part.props.selected),
-				"data-selected": part.props.selected ? "" : undefined,
-				"data-dimmed": part.props.dimmed ? "" : undefined,
+			canvas: slot({
+				attrs: () => ({}),
 			}),
-			press: ({ props, api }, event) => {
-				api.select(props.value, { reason: "item-press", event });
-			},
-			on: {
-				keydown: (event, { el, api }) => {
-					if (el) api.roving.keydown(event, el);
+			spot: slot({
+				attrs: () => ({}),
+			}),
+			caption: slot({
+				attrs: () => ({}),
+			}),
+			pin: slot<PinSlotProps>({
+				role: "button",
+				focus: "roving",
+				props: {
+					value: "string",
+					label: "string",
+					selected: "boolean",
+					dimmed: "boolean",
 				},
-			},
-			bind: (el, part) => {
-				const offRoving = part.api.roving.bind(el, part);
-				const offRecovery = part.api.recovery.bind(el, part);
-				return () => {
-					offRecovery();
-					offRoving();
-				};
-			},
+				keys: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "Enter", "Space"],
+				selects: selects({ focused: ({ key }) => [key, null] }),
+				attrs: (state, part) => ({
+					type: "button",
+					tabindex: part.api.roving.tabIndex(state, part),
+					"aria-label": part.props.label,
+					"aria-pressed": String(part.props.selected),
+					"data-selected": part.props.selected ? "" : undefined,
+					"data-dimmed": part.props.dimmed ? "" : undefined,
+				}),
+				press: ({ props, api }, event) => {
+					api.select(props.value, { reason: "item-press", event });
+				},
+				on: {
+					keydown: (event, { el, api }) => {
+						if (el) api.roving.keydown(event, el);
+					},
+				},
+				bind: (el, part) => {
+					const offRoving = part.api.roving.bind(el, part);
+					const offRecovery = part.api.recovery.bind(el, part);
+					return () => {
+						offRecovery();
+						offRoving();
+					};
+				},
+			}),
+			details: slot({
+				attrs: () => ({}),
+			}),
 		}),
-		details: slot({
-			attrs: () => ({}),
-		}),
-	}),
-	agent: {
-		actions: ["select"],
-	},
-});
+		agent: {
+			actions: ["select"],
+		},
+	});
+}
+
+const CompetitorMapPrimitive = definePinMapPrimitive("competitor-map");
 
 const Parts = createParts(CompetitorMapPrimitive, {
 	root: "div",
@@ -229,7 +234,13 @@ function resolveSvgRadius(radius: number | string | null | undefined): number | 
 	return 118;
 }
 
-function DefaultPlaceDetails({ place, locale }: { place: CompetitorMapPlace; locale: Locale }) {
+export function DefaultPlaceDetails({
+	place,
+	locale,
+}: {
+	place: Pick<CompetitorMapPlace, "number" | "name" | "details">;
+	locale: Locale;
+}) {
 	const details = place.details;
 	if (!details) return null;
 	const formattedNum = formatNumber(place.number, locale);

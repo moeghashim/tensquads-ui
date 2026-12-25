@@ -1,0 +1,1 @@
+root = AreaMap(null, 2, null, true, "griddle", "مطاعم البرجر قرب موقعك")

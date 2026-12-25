@@ -19,7 +19,12 @@ export default defineConfig({
 		locale: "en-US",
 		colorScheme: "light",
 		launchOptions: {
-			args: ["--disable-lcd-text", "--font-render-hinting=none"],
+			// No test asks an outside map server. A spec that needs streets answers these requests itself.
+			args: [
+				"--disable-lcd-text",
+				"--font-render-hinting=none",
+				"--host-resolver-rules=MAP tiles.openfreemap.org ~NOTFOUND",
+			],
 		},
 	},
 	webServer: {

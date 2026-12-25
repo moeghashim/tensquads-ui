@@ -3,6 +3,7 @@ import {
 	AccessBar,
 	ActivityFeed,
 	AgentRun,
+	AreaMap,
 	Avatar,
 	AvatarStack,
 	Badge,
@@ -505,6 +506,21 @@ function Specimen({
 							id: "support-triage",
 							cells: { company: locale === "ar" ? "فرز الدعم" : "Support triage", plan: copy.starter },
 						},
+					]}
+				/>
+			);
+		case "AreaMap":
+			return (
+				<AreaMap
+					locale={locale}
+					radiusKm={2}
+					source={null}
+					spot={{ lat: 24.6935, lng: 46.685, label: locale === "ar" ? "موقعك" : "Your spot" }}
+					renderDetails={null}
+					places={[
+						{ id: "griddle", number: 1, name: "Griddle & Co.", lat: 24.6953, lng: 46.68157 },
+						{ id: "olaya", number: 2, name: "Olaya Smash House", lat: 24.69966, lng: 46.68644 },
+						{ id: "stack", number: 3, name: "Stack & Bun", lat: 24.68826, lng: 46.67577 },
 					]}
 				/>
 			);

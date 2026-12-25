@@ -6,6 +6,7 @@ import { AgentRunOpenUISpec } from "../../react/AgentRun/AgentRun.openui.schema.
 import { AlertBannerOpenUISpec } from "../../react/AlertBanner/AlertBanner.openui.schema.js";
 import { AlertDialogOpenUISpec } from "../../react/AlertDialog/AlertDialog.openui.schema.js";
 import { ApprovalCardOpenUISpec } from "../../react/ApprovalCard/ApprovalCard.openui.schema.js";
+import { AreaMapOpenUISpec } from "../../react/AreaMap/AreaMap.openui.schema.js";
 import { AutocompleteOpenUISpec } from "../../react/Autocomplete/Autocomplete.openui.schema.js";
 import { AvatarOpenUISpec } from "../../react/Avatar/Avatar.openui.schema.js";
 import { AvatarStackOpenUISpec } from "../../react/AvatarStack/AvatarStack.openui.schema.js";
@@ -113,6 +114,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	CitationOpenUISpec,
 	CodeBlockOpenUISpec,
 	ComboboxOpenUISpec,
+	AreaMapOpenUISpec,
 	CompetitorMapOpenUISpec,
 	CopyButtonOpenUISpec,
 	CopyFieldOpenUISpec,

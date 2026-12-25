@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { chmod, cp, mkdir, rm } from "node:fs/promises";
+import { chmod, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { addClientBoundaries } from "./client-boundaries.mjs";
 
@@ -30,4 +31,10 @@ await rm(srcPortraits, { recursive: true, force: true });
 await mkdir(srcPortraits, { recursive: true });
 await cp(avatarPortraits, srcPortraits, { recursive: true });
 await cp(avatarPortraits, new URL("squadmates/portraits/", dist), { recursive: true });
+// MapLibre runs its worker from a separate module file. The pattern is that of the portraits: a copy next to the
+// module that points at it with a static new URL(..., import.meta.url).
+const maplibre = createRequire(import.meta.url).resolve("maplibre-gl/dist/maplibre-gl-worker.mjs");
+const worker = (await readFile(maplibre, "utf8")).replace(/\n\/\/# sourceMappingURL=\S+\s*$/, "\n");
+await writeFile(new URL("../packages/ui/src/react/AreaMap/maplibre-worker.mjs", import.meta.url), worker);
+await writeFile(new URL("react/AreaMap/maplibre-worker.mjs", dist), worker);
 await addClientBoundaries(fileURLToPath(dist));
