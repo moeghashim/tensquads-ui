@@ -22,7 +22,8 @@ import {
 import type { ChatActionTurn, ChatTurn, Direction, Locale } from "@tensquads/ui/schemas";
 import { Squadmate } from "@tensquads/ui/squadmates";
 import { type CSSProperties, Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { chatMapPlaces, chatMapSpot } from "../chat-map";
+import { sampleMapPlaces, sampleMapSpot } from "../area-map-samples";
+import { type MapScripts, mapSuggestions } from "../chat-map";
 import { partPages } from "../chat-parts";
 import { siteCopy } from "../copy";
 import { getPreviewState, readerSearch, type Theme } from "../state";
@@ -31,7 +32,6 @@ type PartId = keyof typeof partPages;
 type ActivationSource = "hover" | "focus";
 type PartActivation = { partId: PartId; sequence: number; pin?: HTMLButtonElement };
 type DemoStep = { agent: "pisa" | "angkor" | "petra"; responseId: string; seconds: number };
-type MapQuestion = "competitors" | "late" | "gap";
 type ChatFixture = {
 	request: string;
 	steps: DemoStep[];
@@ -39,7 +39,7 @@ type ChatFixture = {
 	followup: string;
 	revision: string;
 	freeReply: string;
-	maps: Record<MapQuestion, { ask: string; reply: string }>;
+	maps: MapScripts;
 };
 
 const partEntries = Object.entries(partPages) as [PartId, readonly string[]][];
@@ -84,7 +84,7 @@ function ChatExperience({
 	const navigate = useNavigate();
 	const copy = siteCopy[locale].chat;
 	const fixture = scripts[locale];
-	const mapData = useMemo(() => ({ spot: chatMapSpot(locale), places: chatMapPlaces(locale) }), [locale]);
+	const mapData = useMemo(() => ({ spot: sampleMapSpot(locale), places: sampleMapPlaces(locale) }), [locale]);
 	const [replayNumber, setReplayNumber] = useState(0);
 	const [draft, setDraft] = useState("");
 	const [hoveredPart, setHoveredPart] = useState<PartActivation | null>(null);
@@ -202,14 +202,7 @@ function ChatExperience({
 				? "plan"
 				: "reply";
 	const guidePart = activePart ?? currentPart;
-	// Before the first map, the chips offer the question that draws it. After it, they offer the follow-ups.
-	const askedMap = chat.turns.reduce<MapQuestion | null>(
-		(asked, turn) => (turn.role === "user" ? (mapQuestion(turn.content, fixture) ?? asked) : asked),
-		null,
-	);
-	const suggestions = askedMap
-		? MAP_QUESTIONS.filter((question) => question !== askedMap).map((question) => fixture.maps[question].ask)
-		: [...copy.suggestions, fixture.maps.competitors.ask];
+	const suggestions = mapSuggestions(chat.turns, fixture.maps, copy.suggestions);
 	const renderPin = (partId: PartId, className?: string) => {
 		const num = formatNumber(partNumbers[partId], locale);
 		const title = copy.parts[partId].title;
@@ -765,9 +758,9 @@ function scriptedTransport(turns: ChatTurn[], locale: Locale, signal: AbortSigna
 		if (signal.aborted) return;
 		const fixture = scripts[locale];
 		const last = turns.at(-1);
-		const map = last?.role === "user" ? mapQuestion(last.content, fixture) : null;
+		const map = last?.role === "user" ? Object.values(fixture.maps).find(({ ask }) => ask === last.content) : null;
 		if (map) {
-			yield* streamReply(fixture.maps[map].reply, signal);
+			yield* streamReply(map.reply, signal);
 		} else if (last?.role === "action") {
 			const reply =
 				last.action.name === "ReviseStorePlan" ? fixture.revision : fillFollowup(fixture.followup, last, locale);
@@ -778,12 +771,6 @@ function scriptedTransport(turns: ChatTurn[], locale: Locale, signal: AbortSigna
 			yield fixture.freeReply;
 		}
 	})();
-}
-
-const MAP_QUESTIONS: readonly MapQuestion[] = ["competitors", "late", "gap"];
-
-function mapQuestion(message: string, fixture: ChatFixture): MapQuestion | null {
-	return MAP_QUESTIONS.find((question) => fixture.maps[question].ask === message.trim()) ?? null;
 }
 
 async function* streamReply(reply: string, signal: AbortSignal) {

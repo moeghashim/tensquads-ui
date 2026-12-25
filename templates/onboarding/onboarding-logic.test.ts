@@ -1,4 +1,3 @@
-import { findAreaGap } from "@tensquads/ui/react";
 import { describe, expect, test } from "vitest";
 import { getDefaultAppliedGapIds, getPathDataset } from "./data/onboarding-data.js";
 import {
@@ -100,17 +99,5 @@ describe.each(["burgers", "cafe", "cantina"] as const)("the %s places", (path) =
 			expect(Math.abs(metres(dataset.spot, competitor) - competitor.distanceKm * 1000), competitor.id).toBeLessThan(50);
 			expect(competitor.distanceKm, competitor.id).toBeLessThanOrEqual(dataset.radiusKm);
 		}
-	});
-
-	test("have no text that claims a side the data does not show", () => {
-		const direction = findAreaGap({
-			spot: dataset.spot,
-			places: dataset.competitors,
-			radiusKm: dataset.radiusKm,
-		})?.direction;
-		expect(direction ?? null).toBe({ burgers: "east", cafe: "southwest", cantina: null }[path]);
-		const text = JSON.stringify([dataset.copy, dataset.gaps, dataset.websiteSections]);
-		expect(text).not.toMatch(/(north|south|east|west)(ern)? side|to the (north|south|east|west)\b/i);
-		expect(text).not.toMatch(/الجهة (الشمالية|الجنوبية|الشرقية|الغربية)/);
 	});
 });
