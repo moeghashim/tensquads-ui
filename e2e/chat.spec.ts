@@ -31,3 +31,39 @@ test("Chat action advances a turn and locks its control", async ({ page }) => {
 	await expect(page.getByRole("button", { name: "Approved" })).toBeDisabled();
 	await expectAccessible(page);
 });
+
+test("Chat log follows content that grows before the event of its own scroll", async ({ page }) => {
+	await openPreview(page, enLight, "/components/Chat");
+	await page.getByRole("log").evaluate(async (log) => {
+		const content = log.firstElementChild;
+		if (!content) throw new Error("The log has no content element.");
+		const add = (text: string) => {
+			const block = document.createElement("div");
+			block.style.minBlockSize = `${log.clientHeight}px`;
+			block.textContent = text;
+			content.append(block);
+		};
+		add("First tall reply");
+		// This observer is newer than the log's own, so it runs after the follow and before the scroll event.
+		await new Promise<void>((resolve) => {
+			const observer = new ResizeObserver(() => {
+				observer.disconnect();
+				add("Second tall reply");
+				resolve();
+			});
+			observer.observe(content);
+		});
+	});
+	await expect(page.getByText("Second tall reply")).toBeInViewport();
+
+	await page.getByRole("log").evaluate(async (log) => {
+		const scrolled = new Promise((resolve) => log.addEventListener("scroll", resolve, { once: true }));
+		log.scrollTop = 0;
+		await scrolled;
+		const block = document.createElement("div");
+		block.textContent = "Reply below the reader";
+		log.firstElementChild?.append(block);
+	});
+	await expect(page.getByText("Reply below the reader")).not.toBeInViewport();
+	await expect(page.getByText("Help me plan the project")).toBeInViewport();
+});
