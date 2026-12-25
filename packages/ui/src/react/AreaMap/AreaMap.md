@@ -280,7 +280,7 @@ When the map first shows, the camera flies in unless a pin already has focus. A 
 
 ## OpenUI
 
-Use `AreaMap(placeIds?, radiusKm?, highlightIds?, gap?, selectedId?, label?)`. No argument is a coordinate. The host gives the coordinates with `AreaMapDataProvider` around the chat. The chat example below shows it.
+Use `AreaMap(placeIds?, radiusKm?, highlightIds?, gap?, selectedId?, label?)`. No argument is a coordinate. The host gives the coordinates with `AreaMapDataProvider` around the chat. The section [In a chat](#in-a-chat) shows it.
 
 Omit `placeIds` or pass `null` to show all places with valid coordinates. The map skips unknown ids. Set `gap` to `true` to call `findAreaGap` with the displayed places and `radiusKm`. Dimming a pin does not exclude it from the calculation.
 

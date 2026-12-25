@@ -66,4 +66,5 @@ test("Chat log follows content that grows before the event of its own scroll", a
 	});
 	await expect(page.getByText("Reply below the reader")).not.toBeInViewport();
 	await expect(page.getByText("Help me plan the project")).toBeInViewport();
+	await expectAccessible(page);
 });
