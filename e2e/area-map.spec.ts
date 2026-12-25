@@ -146,6 +146,20 @@ test("AreaMap shows the same map on a plain ground without WebGL, with reduced m
 	await expect(map.getByRole("link", { name: "OpenStreetMap" })).toBeInViewport();
 });
 
+test("AreaMap shows the plain ground when the source fails", async ({ page }) => {
+	await page.context().route("https://tiles.openfreemap.org/**", (route) => route.fulfill({ status: 503, body: "" }));
+	const thrown: string[] = [];
+	page.on("pageerror", (error) => thrown.push(error.message));
+	await openDemo(page);
+	const map = demoMap(page);
+
+	await expect(map).toHaveAttribute("data-streets", "plain");
+	await expect(map.locator("[data-slot=area-map-pin]")).toHaveCount(6);
+	await expect(map.getByRole("button", { name: "Zoom in" })).toHaveCount(0);
+	await expect(map.locator("canvas")).toHaveCount(0);
+	expect(thrown).toEqual([]);
+});
+
 test("AreaMap does not mirror in Arabic", async ({ page }) => {
 	await streetFixture(page);
 	await openDemo(page, { locale: "ar", direction: "rtl", theme: "light" });
