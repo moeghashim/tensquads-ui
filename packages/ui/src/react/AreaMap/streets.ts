@@ -60,14 +60,16 @@ export function useStreets({
 	map: RefObject<StreetsMap | null>;
 	camera: Camera;
 	near: boolean;
-	source: AreaMapSource;
+	source: AreaMapSource | null;
 	locale: Locale;
 	keepClear: readonly KeepClear[];
 }): StreetsStatus {
 	const [status, setStatus] = useState<StreetsStatus>("loading");
 	const [created, setCreated] = useState<MapLibreMap | null>(null);
 	const theme = useThemeChanges();
-	const { tiles, glyphs } = source;
+	// With no source there is no download and no request.
+	const tiles = source?.tiles;
+	const glyphs = source?.glyphs;
 	const points = JSON.stringify(keepClear);
 	// The style that the map has, so that a change of theme, language or places replaces it one time.
 	const styleKey = `${locale}|${theme}|${points}`;
@@ -75,13 +77,18 @@ export function useStreets({
 	current.current = {
 		key: styleKey,
 		style: (node) =>
-			streetStyle({ colors: readColors(node), locale, source: { tiles, glyphs }, keepClear: JSON.parse(points) }),
+			streetStyle({
+				colors: readColors(node),
+				locale,
+				source: { tiles: tiles!, glyphs: glyphs! },
+				keepClear: JSON.parse(points),
+			}),
 	};
 	const applied = useRef("");
 
 	useEffect(() => {
 		const node = host.current;
-		if (!near || !node) return;
+		if (!near || !node || !tiles) return;
 		if (!hasWebGL()) {
 			setStatus("plain");
 			return;
@@ -145,5 +152,5 @@ export function useStreets({
 		camera.apply();
 	}, [created, styleKey, host, map, camera]);
 
-	return status;
+	return tiles ? status : "plain";
 }

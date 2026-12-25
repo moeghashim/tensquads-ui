@@ -36,7 +36,9 @@ async function streetFixture(page: Page) {
 const demoMap = (page: Page) => page.locator(".area-demo [data-slot=area-map]");
 const pin = (page: Page, name: string) => demoMap(page).getByRole("button", { name, exact: true });
 
-async function openDemo(page: Page, state: Parameters<typeof openPreview>[1] = EN) {
+/** Reduced motion shows every place at once. The test of the intro turns the motion on. */
+async function openDemo(page: Page, state: Parameters<typeof openPreview>[1] = EN, motion = false) {
+	if (!motion) await page.emulateMedia({ reducedMotion: "reduce" });
 	await openPreview(page, state, "/components/AreaMap");
 	await demoMap(page).scrollIntoViewIfNeeded();
 }
@@ -124,7 +126,6 @@ test("AreaMap shows the same map on a plain ground without WebGL, with reduced m
 	page.on("console", (message) => {
 		if (message.type() === "error") errors.push(message.text());
 	});
-	await page.emulateMedia({ reducedMotion: "reduce" });
 	await openDemo(page);
 	const map = demoMap(page);
 
@@ -158,6 +159,76 @@ test("AreaMap shows the plain ground when the source fails", async ({ page }) =>
 	await expect(map.getByRole("button", { name: "Zoom in" })).toHaveCount(0);
 	await expect(map.locator("canvas")).toHaveCount(0);
 	expect(thrown).toEqual([]);
+});
+
+test("AreaMap in the gallery counts the pins as they land, and opens the closest one last", async ({ page }) => {
+	await page.addInitScript(() => {
+		const log = { steps: [] as string[], early: null as boolean | null };
+		Object.assign(window, { intro: log });
+		new MutationObserver(() => {
+			const map = document.querySelector(".area-demo [data-slot=area-map]");
+			const status = map?.querySelector('[role="status"]')?.textContent;
+			if (!map || !status) return;
+			const pins = [...map.querySelectorAll("[data-slot=area-map-pin]")];
+			const count = /found (\d)/.exec(status)?.[1] ?? (status.includes("looking") ? "0" : "6");
+			const step = `${count}:${pins.length}`;
+			if (log.steps.at(-1) !== step) log.steps.push(step);
+			if (log.early === null && map.querySelector('[aria-pressed="true"]')) {
+				log.early = pins.some((pin) =>
+					pin
+						.getAnimations()
+						.some((a) => (a as CSSAnimation).animationName === "ts-area-map-land" && a.playState !== "finished"),
+				);
+			}
+		}).observe(document, { subtree: true, childList: true, characterData: true, attributes: true });
+	});
+	await streetFixture(page);
+	await openDemo(page, EN, true);
+	const map = demoMap(page);
+	const pins = map.locator("[data-slot=area-map-pin]");
+
+	await expect(map).toHaveAttribute("data-motion", "play");
+	await expect(pins).not.toHaveCount(0);
+	await expect(pins).toHaveCount(6);
+	await expect(pin(page, "1, Griddle & Co.")).toHaveAttribute("aria-pressed", "true");
+
+	const { steps, early } = await page.evaluate(
+		() => (window as unknown as { intro: { steps: string[]; early: boolean | null } }).intro,
+	);
+	// The server HTML shows all six. Then the search starts from none.
+	expect(steps.slice(steps.indexOf("0:0"))).toEqual(["0:0", "1:1", "2:2", "3:3", "4:4", "5:5", "6:6"]);
+	expect(early).toBe(false);
+});
+
+test("AreaMap keeps its zoom, position and selection over a change of theme and language", async ({ page }) => {
+	await streetFixture(page);
+	await openDemo(page);
+	const map = demoMap(page);
+	const stage = map.locator("[data-slot=area-map-canvas]");
+	await expect(map).toHaveAttribute("data-streets", "ready");
+	await pin(page, "4, Copper Grill").click();
+	await map.getByRole("button", { name: "Zoom in" }).click();
+	await expect(stage).toHaveAttribute("data-zoom", "2");
+
+	// The place of the selected pin on the map.
+	const offset = () =>
+		stage.evaluate((node) => {
+			const pin = node.querySelector('[aria-pressed="true"]')!.getBoundingClientRect();
+			const box = node.getBoundingClientRect();
+			return [Math.round(pin.x - box.x), Math.round(pin.y - box.y)];
+		});
+	const before = await offset();
+
+	await page.getByRole("banner").getByRole("radio", { name: "Dark" }).click();
+	await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+	await expect(stage).toHaveAttribute("data-zoom", "2");
+	await expect.poll(offset).toEqual(before);
+
+	await page.getByRole("banner").getByRole("button", { name: "العربية", exact: true }).click();
+	await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+	await expect(stage).toHaveAttribute("data-zoom", "2");
+	await expect(pin(page, "٤، كوبر غريل")).toHaveAttribute("aria-pressed", "true");
+	await expect.poll(offset).toEqual(before);
 });
 
 test("AreaMap does not mirror in Arabic", async ({ page }) => {
@@ -208,7 +279,7 @@ test("AreaMap leaves no WebGL context behind after ten mounts", async ({ page })
 	expect(live).toBeLessThanOrEqual(2);
 });
 
-test("AreaMap takes two fingers, and shows a hint for one", async ({ browser, baseURL }) => {
+test("AreaMap takes two fingers, and shows a hint for a sideways finger", async ({ browser, baseURL }) => {
 	const context = await browser.newContext({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
 	const page = await context.newPage();
 	await streetFixture(page);
@@ -237,9 +308,12 @@ test("AreaMap takes two fingers, and shows a hint for one", async ({ browser, ba
 			return results;
 		}, points);
 
-	// One finger scrolls the page: the map does not take the move, and says how to move it.
-	expect(await touch([[{ x: 100, y: 100 }], [{ x: 100, y: 180 }]])).toEqual([false, false]);
+	// One finger scrolls the page: the map never takes the move. A vertical scroll shows nothing.
 	const hint = map.getByText("Use two fingers to move the map");
+	expect(await touch([[{ x: 100, y: 100 }], [{ x: 110, y: 180 }]])).toEqual([false, false]);
+	await expect(hint).not.toHaveAttribute("data-show");
+	// A finger that starts sideways tries to move the map.
+	expect(await touch([[{ x: 100, y: 100 }], [{ x: 180, y: 110 }]])).toEqual([false, false]);
 	await expect(hint).toHaveAttribute("data-show", "");
 	await expect(map.locator("[data-slot=area-map-canvas]")).not.toHaveAttribute("data-moved");
 

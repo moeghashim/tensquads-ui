@@ -20,7 +20,7 @@ export const DEFAULT_SOURCE: AreaMapSource = {
 	),
 };
 
-export const SourceContext = createContext<AreaMapSource>(DEFAULT_SOURCE);
+export const SourceContext = createContext<AreaMapSource | null>(DEFAULT_SOURCE);
 
 export interface AreaMapData {
 	spot: AreaMapSpot;
@@ -30,11 +30,11 @@ export interface AreaMapData {
 export const DataContext = createContext<AreaMapData | null>(null);
 
 export interface AreaMapSourceProviderProps {
-	source: AreaMapSource;
+	source: AreaMapSource | null;
 	children?: ReactNode;
 }
 
-/** Sets the streets of every AreaMap below it. */
+/** Sets the streets of every AreaMap below it. `null` draws the plain ground and asks no service. */
 export function AreaMapSourceProvider({ source, children }: AreaMapSourceProviderProps) {
 	return <SourceContext value={source}>{children}</SourceContext>;
 }

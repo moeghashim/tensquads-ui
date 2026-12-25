@@ -5,7 +5,7 @@ const HINT_MS = 1600;
 
 /**
  * A mouse drags the map. A wheel and one finger scroll the page. Two fingers move and zoom the map. Returns true
- * while the hint for one finger shows.
+ * while the hint shows: one finger started sideways, so the person tries to move the map.
  */
 export function useGestures(stage: RefObject<HTMLDivElement | null>, camera: Camera, enabled: boolean): boolean {
 	const [hint, setHint] = useState(false);
@@ -64,8 +64,12 @@ export function useGestures(stage: RefObject<HTMLDivElement | null>, camera: Cam
 					pan: [next.x - fingers.x, next.y - fingers.y],
 				});
 				fingers = next;
-			} else if (single && first && Math.hypot(first.clientX - single.x, first.clientY - single.y) > 10) {
+			} else if (single && first) {
+				const [across, down] = [Math.abs(first.clientX - single.x), Math.abs(first.clientY - single.y)];
+				if (Math.hypot(across, down) < 10) return;
 				single = null;
+				// A vertical move scrolls the page, and that needs no hint.
+				if (across <= down) return;
 				setHint(true);
 				clearTimeout(timer);
 				timer = setTimeout(() => setHint(false), HINT_MS);

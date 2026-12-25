@@ -7,6 +7,7 @@ import { AreaMap } from "./AreaMap.js";
 import { AreaMapDataProvider, AreaMapSourceProvider } from "./context.js";
 import { findAreaGap } from "./gap.js";
 import { destination } from "./geo.js";
+import { carryView, type Framing, fitPoints, fitWidth, place, type View } from "./project.js";
 import type { AreaMapPlace } from "./types.js";
 
 declare global {
@@ -92,6 +93,31 @@ describe("AreaMap", () => {
 		const path = document.querySelector(".ts-area-map__ring")?.getAttribute("d");
 		expect(path).toMatch(/^M/);
 		expect(path).not.toMatch(/\.\d{8,}/);
+	});
+
+	it("lands the first places one after the other and a later place at once", () => {
+		const delay = (name: string) => pin(name).style.getPropertyValue("--ts-map-delay");
+		const { rerender } = render(<AreaMap spot={SPOT} places={PLACES.slice(0, 2)} radiusKm={2} />);
+		expect(screen.getByRole("region")).toHaveAttribute("data-motion", "play");
+		expect([delay("1, Griddle & Co."), delay("3, Stack & Bun")]).toEqual(["900ms", "1120ms"]);
+		rerender(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
+		expect(delay("2, Olaya Smash House, dimmed")).toBe("0ms");
+		expect(delay("3, Stack & Bun")).toBe("1120ms");
+	});
+
+	it("asks no service with a null source, from the prop or the provider", () => {
+		for (const map of [
+			<AreaMap key="prop" spot={SPOT} places={PLACES} source={null} />,
+			<AreaMapSourceProvider key="provider" source={null}>
+				<AreaMap spot={SPOT} places={PLACES} />
+			</AreaMapSourceProvider>,
+		]) {
+			render(map);
+			expect(screen.getByRole("region")).toHaveAttribute("data-streets", "plain");
+			expect(credit()).toBeNull();
+			expect(screen.queryByRole("button", { name: "Zoom in" })).toBeNull();
+			cleanup();
+		}
 	});
 
 	it("takes the source from the provider, and the prop wins", () => {
@@ -190,5 +216,40 @@ describe("AreaMap in OpenUI", () => {
 		rerender(view("ar"));
 		expect(screen.getByRole("region", { name: "مطاعم البرجر قرب موقعك" })).toBeInTheDocument();
 		expect(onError.mock.calls.flatMap((call) => call[0] ?? [])).toEqual([]);
+	});
+});
+
+describe("a new fit", () => {
+	const size = { width: 700, height: 440 };
+	const around: Framing = { fit: fitPoints([SPOT, at(300, 0.4)]), padding: { x: 32, top: 56, bottom: 56 } };
+	const wider: Framing = { fit: fitPoints([SPOT, at(300, 0.4), at(120, 3)]), padding: { x: 16, top: 40, bottom: 20 } };
+	const pixel = ({ fit, padding }: Framing, view: View, point: { lat: number; lng: number }) => {
+		const unit = fitWidth({ fit, padding }, size) * view.k;
+		const [x, y] = place(fit, point);
+		return [
+			size.width / 2 + view.x + unit * x,
+			size.height / 2 + (padding.top - padding.bottom) / 2 + view.y + unit * y,
+		];
+	};
+
+	it("shows each ground point at the same pixel in the first frame", () => {
+		for (const view of [
+			{ k: 1, x: 0, y: 0 },
+			{ k: 2.5, x: 90, y: -40 },
+		]) {
+			const carried = carryView(view, around, wider, size);
+			for (const point of [SPOT, at(45, 0.8), at(200, 2)]) {
+				const [x, y] = pixel(around, view, point);
+				const [nextX, nextY] = pixel(wider, carried, point);
+				expect(nextX).toBeCloseTo(x!, 1);
+				expect(nextY).toBeCloseTo(y!, 1);
+			}
+		}
+	});
+
+	it("goes the short way across the 180 degree line", () => {
+		const west: Framing = { ...around, fit: fitPoints([{ lat: 0, lng: 179.99 }]) };
+		const east: Framing = { ...around, fit: fitPoints([{ lat: 0, lng: -179.99 }]) };
+		expect(Math.abs(carryView({ k: 1, x: 0, y: 0 }, west, east, size).x)).toBeLessThan(size.width * 10);
 	});
 });

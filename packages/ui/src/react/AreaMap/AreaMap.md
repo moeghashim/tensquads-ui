@@ -58,7 +58,7 @@ The coordinates above are samples. Give the places that your research found.
 | `status` | `ReactNode` | No | — | The pill at the block-start inline-start corner. It is a live region. |
 | `label` | `string` | No | — | Name of the map region. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Numerals, names on the streets and the text of the map. |
-| `source` | `AreaMapSource` | No | OpenFreeMap | The streets. |
+| `source` | `AreaMapSource \| null` | No | OpenFreeMap | The streets. `null` draws the plain ground and asks no service. |
 
 Other `<div>` props, except `children`, are forwarded.
 
@@ -74,7 +74,7 @@ Other `<div>` props, except `children`, are forwarded.
 
 | Prop | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- |
-| `source` | `AreaMapSource` | Yes | — | The streets of every map inside. |
+| `source` | `AreaMapSource \| null` | Yes | — | The streets of every map inside. `null` for the plain ground. |
 | `children` | `ReactNode` | No | — | The app or the part of it with maps. |
 
 ### AreaMapPlace
@@ -125,15 +125,21 @@ export function App({ children }: { children: React.ReactNode }) {
 
 The tiles must be vector tiles in the OpenMapTiles schema, and the glyphs must hold "Noto Sans Regular". The source prop of one map wins over the provider.
 
+### No outside request
+
+An app that must not contact an outside service sets `source={null}` on a map, or one time with `<AreaMapSourceProvider source={null}>`. The map is then the plain ground: it downloads no MapLibre, sends no request, shows no credit and has no zoom buttons. The source prop of one map still wins over the provider.
+
 Without WebGL, on an error of the source or offline, the same pins, ring and gap show on a plain ground at the same positions. The zoom buttons hide then. The server HTML shows this ground too.
 
 ## Moving the map
 
 - A wheel scrolls the page.
-- One finger scrolls the page. A short hint says to use two.
+- One finger scrolls the page. If it starts sideways, a short hint above the credit says to use two. A vertical scroll shows no hint.
 - Two fingers move and zoom the map.
 - A mouse drags the map.
 - "Zoom in", "Zoom out" and "Back to the start" are buttons at the block-start inline-end corner. The canvas is not a tab stop.
+
+When the places or the radius change what the map must show, the view eases to the new start view in 400 ms. A reader who has moved the map keeps the same ground in view.
 
 ## Keyboard and accessibility
 
@@ -145,7 +151,7 @@ Without WebGL, on an error of the source or offline, the same pins, ring and gap
 
 ## Motion
 
-When the map first shows, the camera flies in, the ring grows, and the pins land one after the other with one pulse. A later new pin lands with one pulse. The gap fades in. With `prefers-reduced-motion: reduce`, and in the server HTML, every part shows its end state at once.
+When the map first shows, the camera flies in, the ring grows, and the pins that are there at that moment land one after the other with one pulse. A later new pin lands at once with one pulse. The gap fades in. With `prefers-reduced-motion: reduce`, and in the server HTML, every part shows its end state at once.
 
 ## OpenUI
 

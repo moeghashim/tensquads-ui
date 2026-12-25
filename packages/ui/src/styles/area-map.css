@@ -308,23 +308,34 @@
 		outline-offset: -2px;
 	}
 
-	.ts-area-map__hint {
+	/* The hint lies above the credit, also when the credit takes two lines. */
+	.ts-area-map__foot {
 		position: absolute;
-		inset: 0;
+		inset-block-end: 0;
+		inset-inline: 0;
 		display: grid;
-		place-items: center;
-		margin: 0;
-		padding: var(--ts-space-6);
-		text-align: center;
-		background: color-mix(in srgb, var(--ts-surface) 70%, transparent);
-		color: var(--ts-text-emphasis);
-		font-size: var(--ts-text-md-font-size);
-		line-height: var(--ts-text-md-line-height);
-		font-weight: 600;
-		opacity: 0;
+		justify-items: center;
+		gap: var(--ts-space-2);
 		pointer-events: none;
-		transition: opacity var(--ts-duration-basic) var(--ts-ease-basic);
 		z-index: 7;
+	}
+
+	.ts-area-map__hint {
+		max-inline-size: calc(100% - 2 * var(--ts-space-3));
+		margin: 0;
+		padding-block: 5px;
+		padding-inline: var(--ts-space-3);
+		border-radius: var(--ts-radius-full);
+		border: 1px solid var(--ts-border-subtle);
+		background: var(--ts-surface);
+		color: var(--ts-text-emphasis);
+		box-shadow: var(--ts-shadow-100);
+		font-size: var(--ts-text-xs-font-size);
+		line-height: var(--ts-text-xs-line-height);
+		font-weight: 500;
+		text-align: center;
+		opacity: 0;
+		transition: opacity var(--ts-duration-basic) var(--ts-ease-basic);
 	}
 
 	.ts-area-map__hint[data-show] {
@@ -332,9 +343,8 @@
 	}
 
 	.ts-area-map__credit {
-		position: absolute;
-		inset-block-end: 0;
-		inset-inline-end: 0;
+		justify-self: end;
+		pointer-events: auto;
 		max-inline-size: 100%;
 		padding-block: 1px;
 		padding-inline: 6px;
@@ -343,7 +353,6 @@
 		font-size: var(--ts-text-2xs-font-size);
 		line-height: var(--ts-text-2xs-line-height);
 		text-align: end;
-		z-index: 6;
 	}
 
 	.ts-area-map__credit a {

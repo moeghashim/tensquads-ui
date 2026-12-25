@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TensquadsRenderer } from "../../../../packages/ui/src/openui/index";
 import { AreaMap } from "../../../../packages/ui/src/react/AreaMap/AreaMap";
 import { AreaMapDataProvider } from "../../../../packages/ui/src/react/AreaMap/context";
@@ -175,6 +175,8 @@ const COPY = {
 };
 
 const FIND_STEP_MS = 520;
+/** The ring grows before the first place. */
+const FIND_AFTER_MS = 600;
 
 function placesFor(locale: Locale): AreaMapPlace[] {
 	const index = locale === "ar" ? 1 : 0;
@@ -212,25 +214,49 @@ function Conversation({ locale, onReplay }: { locale: Locale; onReplay: () => vo
 	const [asked, setAsked] = useState<View | null>(null);
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 
+	const reply = useRef<HTMLDivElement>(null);
+	const searched = useRef(false);
+
 	// Machu finds the places one after the other. Reduced motion shows all of them at once.
 	useEffect(() => {
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		const map = reply.current?.querySelector<HTMLElement>("[data-slot=area-map]");
+		if (!map || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			setFound(SAMPLES.length);
 			setSelectedId("griddle");
 			return;
 		}
 		setFound(0);
 		let count = 0;
-		const timer = setInterval(() => {
+		let timer: ReturnType<typeof setTimeout>;
+		const find = () => {
 			count += 1;
 			setFound(count);
-			if (count === SAMPLES.length) {
-				setSelectedId("griddle");
-				clearInterval(timer);
-			}
-		}, FIND_STEP_MS);
-		return () => clearInterval(timer);
+			if (count < SAMPLES.length) timer = setTimeout(find, FIND_STEP_MS);
+			else searched.current = true;
+		};
+		// The search starts when the map starts its motion, so each place lands as Machu finds it.
+		const observer = new MutationObserver(() => {
+			if (map.dataset.motion !== "play") return;
+			observer.disconnect();
+			timer = setTimeout(find, FIND_AFTER_MS);
+		});
+		observer.observe(map, { attributeFilter: ["data-motion"] });
+		return () => {
+			observer.disconnect();
+			clearTimeout(timer);
+		};
 	}, []);
+
+	// The closest place opens after the last pin has landed.
+	useEffect(() => {
+		if (!searched.current || found !== SAMPLES.length) return;
+		searched.current = false;
+		const pins = reply.current?.querySelectorAll("[data-slot=area-map-pin]");
+		const landing = pins?.[pins.length - 1]?.getAnimations?.() ?? [];
+		void Promise.allSettled(landing.map((animation) => animation.finished)).then(() =>
+			setSelectedId((current) => current ?? "griddle"),
+		);
+	}, [found]);
 
 	const done = found === places.length;
 	const status = !done
@@ -262,7 +288,7 @@ function Conversation({ locale, onReplay }: { locale: Locale; onReplay: () => vo
 			</div>
 			<ChatUserMessage>{copy.ask}</ChatUserMessage>
 			<ChatAssistantMessage author={copy.petra} locale={locale} avatar={petra}>
-				<div className="area-demo__reply">
+				<div className="area-demo__reply" ref={reply}>
 					<p>{done ? copy.done : copy.intro}</p>
 					<AreaMap
 						locale={locale}
