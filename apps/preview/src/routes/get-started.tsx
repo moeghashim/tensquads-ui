@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { Button, SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@tensquads/ui/react";
 import { useState } from "react";
-import { agentPrompt } from "../agent-prompt";
+import { addCommand, agentPrompt } from "../agent-prompt";
 import { NewAppPrompt } from "../components/agent-handoff";
 import { CopyableCode, type CopyLabels } from "../components/copyable-code";
 import { DocsLayout } from "../components/docs-layout";
@@ -55,6 +55,7 @@ function GetStartedPage() {
 		{ id: "skills-heading", label: copy.skillsTitle },
 		{ id: "react-heading", label: copy.reactTitle },
 		{ id: "vite-heading", label: viteRecipeCopy[locale].title },
+		{ id: "live-chat-heading", label: copy.liveChatTitle },
 		{ id: "openui-client-heading", label: copy.openuiClientTitle },
 		{ id: "server-heading", label: copy.serverTitle },
 		{ id: "nextjs-heading", label: copy.nextjsTitle },
@@ -196,9 +197,15 @@ function GetStartedPage() {
 
 			<ViteRecipe locale={locale} copy={copy} />
 
+			<section className="get-started-section" aria-labelledby="live-chat-heading">
+				<StepHeading step={6} id="live-chat-heading" title={copy.liveChatTitle} lead={copy.liveChatLead} />
+				<CopyableCode code={addCommand("live-chat")} label={copy.liveChatLabel} copy={copy} language="sh" />
+				<p className="get-started-note">{copy.liveChatNote}</p>
+			</section>
+
 			<section className="get-started-section" aria-labelledby="openui-client-heading">
 				<StepHeading
-					step={6}
+					step={7}
 					id="openui-client-heading"
 					title={copy.openuiClientTitle}
 					lead={copy.openuiClientLead}
@@ -215,14 +222,14 @@ function GetStartedPage() {
 			</section>
 
 			<section className="get-started-section" aria-labelledby="server-heading">
-				<StepHeading step={7} id="server-heading" title={copy.serverTitle} lead={copy.serverLead} />
+				<StepHeading step={8} id="server-heading" title={copy.serverTitle} lead={copy.serverLead} />
 				<CopyableCode code={workerExample} label={copy.workerCodeLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.sdkNote}</p>
 				<p className="get-started-note">{copy.serverNote}</p>
 			</section>
 
 			<section className="get-started-section" aria-labelledby="nextjs-heading">
-				<StepHeading step={8} id="nextjs-heading" title={copy.nextjsTitle} lead={copy.nextjsLead} />
+				<StepHeading step={9} id="nextjs-heading" title={copy.nextjsTitle} lead={copy.nextjsLead} />
 				<CopyableCode code={styleExample} label="app/globals.css" copy={copy} language="css" />
 				<CopyableCode code={nextLayoutExample} label={copy.nextLayoutLabel} copy={copy} language="tsx" />
 				<CopyableCode code={nextRouteExample} label={copy.nextRouteLabel} copy={copy} language="ts" />
@@ -231,7 +238,7 @@ function GetStartedPage() {
 			</section>
 
 			<section className="get-started-section" aria-labelledby="agent-heading">
-				<StepHeading step={9} id="agent-heading" title={copy.agentTitle} lead={copy.agentLead(uiSdkVersion)} />
+				<StepHeading step={10} id="agent-heading" title={copy.agentTitle} lead={copy.agentLead(uiSdkVersion)} />
 				<CopyableCode code={agentInstallExample} label={copy.agentInstallLabel} copy={copy} language="sh" />
 				<CopyableCode code={agentBridgeExample} label={copy.agentBridgeLabel} copy={copy} language="ts" />
 				<p className="get-started-note">{copy.agentConfirmNote}</p>

@@ -7,7 +7,7 @@
 React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz
 ```
 
 ## Styles
@@ -32,9 +32,17 @@ A page sets `lang` and `dir` on `<html>`. Without `data-theme`, the system theme
 npx tensquads-ui add owner-home
 ```
 
-This is enough for an owner's dashboard: a header with Ask Petra, language and theme buttons, four stat tiles, an approval, a 7-day sales chart and a task queue, in English and Arabic. Its README shows how to pass your data, so skip the component pages. It brings its own page padding and sets `lang` and `dir` from its `locale` prop: pass only that.
+This is enough for an owner's dashboard: a header with Ask Petra, language and theme buttons, four stat tiles, an approval, a 7-day sales chart and a task queue, in English and Arabic. Its README shows how to pass your data: skip the component pages. It has its own page padding and sets `lang` and `dir` from its `locale` prop: pass only that.
 
-`npx tensquads-ui list` says what each other template contains.
+`npx tensquads-ui list` shows the other templates.
+
+## A chat that draws UI
+
+```sh
+npx tensquads-ui add live-chat
+```
+
+Charts, tables, approvals and forms in a chat, with its server route. Do what the command prints: it shows samples without a key. Put `ANTHROPIC_API_KEY` in `.env.local` and your data in `live-chat/data.ts`.
 
 ## By hand: `src/Today.tsx`
 
@@ -85,7 +93,7 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 | Tasks with progress | `TaskQueue` |
 | Live squad runs | `LiveRuns` |
 | Steps of one run, stages | `AgentRun`, `ActivityFeed`, `BuildStatus` |
-| Chat | `Chat`, `ChatReply` |
+| Chat | `add live-chat`; `Chat`, `ChatReply` |
 | Places on a map | `AreaMap` |
 | Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
 | Navigation in the app shell | `Sidebar` |
@@ -93,12 +101,11 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 ## Commands
 
 ```sh
-npx tensquads-ui list
 npx tensquads-ui add dashboard src/tensquads
 npx tensquads-ui docs ApprovalCard
 ```
 
-`add` writes a screen with a README and prints how to use it. `docs` prints one component page.
+`add` writes a screen with a README and prints how to use it.
 
 ## Five rules
 
@@ -114,7 +121,7 @@ npx tensquads-ui docs ApprovalCard
 - Setup, Next.js, OpenUI: https://tensquads-ui-preview.moe-678.workers.dev/get-started.md
 - Templates: https://tensquads-ui-preview.moe-678.workers.dev/templates.md
 
-Long, skip for one screen: the design guide, https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide.md, all text, https://tensquads-ui-preview.moe-678.workers.dev/llms-full.txt.
+Long, skip for one screen: https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide.md (design), https://tensquads-ui-preview.moe-678.workers.dev/llms-full.txt (all).
 
 ## Components
 
@@ -252,6 +259,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 - [Dashboard](https://tensquads-ui-preview.moe-678.workers.dev/templates/dashboard.md): Show store metrics, a revenue trend, work by squad and recent activity.
 - [List and detail](https://tensquads-ui-preview.moe-678.workers.dev/templates/list-detail.md): Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones.
 - [List and table](https://tensquads-ui-preview.moe-678.workers.dev/templates/list.md): Show a company table with search, a status filter and an empty state.
+- [Live chat](https://tensquads-ui-preview.moe-678.workers.dev/templates/live-chat.md): A full-height chat that draws charts, tables, approvals and forms, with its server route.
 - [Onboarding demo](https://tensquads-ui-preview.moe-678.workers.dev/templates/onboarding.md): Guided five-stage onboarding demo showing how Petra and the squad research a local market, assemble a website and launch a menu with tap and simulated voice ordering in English and Arabic.
 - [Products](https://tensquads-ui-preview.moe-678.workers.dev/templates/products.md): Edit a product catalog in one grid with typed columns, inline editing, filters, selection actions and a squadmate-driven description column.
 - [Settings](https://tensquads-ui-preview.moe-678.workers.dev/templates/settings.md): Show existing workspace rules, an edit form and operating limits.

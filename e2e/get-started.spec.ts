@@ -16,12 +16,14 @@ test("getting started covers agent setup", async ({ page }) => {
 		"href",
 		"https://github.com/moeghashim/tensquads-ui/blob/main/llms.txt",
 	);
+	await expect(page.getByRole("heading", { name: "A chat that draws UI" })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Render streamed UI" })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Agent-ready screens" })).toBeVisible();
 	const samples = page.locator(".get-started-section .get-started-code code");
 	for (const snippet of [
 		"@tensquads/ui/layer.css",
 		"@tensquads/ui/base.css",
+		"npx tensquads-ui add live-chat",
 		"vercel-labs/ui --skill ui-sdk",
 		"TensquadsRenderer",
 		'root = Card("Store summary"',
