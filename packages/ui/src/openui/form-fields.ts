@@ -20,15 +20,12 @@ export function createFieldTracker() {
 				else shown.delete(field);
 			};
 		},
-		filter(state: ActionEvent["formState"]): ActionEvent["formState"] {
+		filter(state: ActionEvent["formState"], form: ActionEvent["formName"]): ActionEvent["formState"] {
 			if (!state) return state;
-			return Object.fromEntries(
-				Object.entries(state).flatMap(([form, fields]) => {
-					if (!fields || typeof fields !== "object" || Array.isArray(fields)) return [];
-					const mounted = Object.entries(fields).filter(([name]) => shown.has(key(form, name)));
-					return mounted.length ? [[form, Object.fromEntries(mounted)]] : [];
-				}),
-			);
+			const fields = form && state[form];
+			if (!form || !fields || typeof fields !== "object" || Array.isArray(fields)) return {};
+			const mounted = Object.entries(fields).filter(([name]) => shown.has(key(form, name)));
+			return mounted.length ? { [form]: Object.fromEntries(mounted) } : {};
 		},
 	};
 }

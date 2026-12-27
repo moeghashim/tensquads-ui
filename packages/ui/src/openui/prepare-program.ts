@@ -294,8 +294,11 @@ function createPreparer(schema: LibraryJSONSchema) {
 			const sure = place(params, count, open, fit(false));
 			const possible = place(params, count, open, fit(true));
 			if (typeof sure === "string" || String(sure) !== String(possible)) return;
-			for (const [argument, nulls] of sure.entries()) {
-				if (nulls) insertions.push([values[argument]!.item.start, nulls]);
+			for (let argument = sure.length - 1; argument >= 0; argument--) {
+				const nulls = sure[argument]!;
+				if (!nulls) continue;
+				insertions.push([values[argument]!.item.start, nulls]);
+				args.splice(argument, 0, ...Array<ASTNode>(nulls).fill({ k: "Null" }));
 			}
 		}
 
@@ -380,17 +383,14 @@ function createPreparer(schema: LibraryJSONSchema) {
 		if (streaming) return { program: prepared, damaged: false, undefinedNames: [], root: null };
 		const { root, meta } = parser.set(prepared, true);
 		const { lost, undefinedNames } = inspect(statements, (name) =>
-			(components.get(name)?.params ?? []).map((param) => !param.skippable),
+			(components.get(name)?.params ?? []).map(
+				(param) => !param.skippable && options(param.schema).some((option) => option["type"] === "array"),
+			),
 		);
 		return {
 			program: prepared,
 			damaged:
-				scanned.damaged ||
-				lost ||
-				open ||
-				meta.incomplete ||
-				meta.unresolved.length > 0 ||
-				meta.errors.some((error) => error.code !== "excess-args"),
+				scanned.damaged || lost || open || meta.incomplete || meta.unresolved.length > 0 || meta.errors.length > 0,
 			undefinedNames,
 			root,
 		};

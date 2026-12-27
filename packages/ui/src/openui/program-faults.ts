@@ -3,11 +3,7 @@ import type { Statement } from "./program-text.js";
 
 const NOT_ELEMENTS = new Set(["Action", "Query", "Mutation"]);
 
-export function inspect(
-	statements: Statement[],
-	/** For each argument of a component, whether it is required. */
-	required: (component: string) => boolean[],
-) {
+export function inspect(statements: Statement[], requiredLists: (component: string) => boolean[]) {
 	const parsed = new Map<string, ASTNode>();
 	const names = new Set(statements.map(({ name }) => name));
 	let lost = false;
@@ -56,13 +52,14 @@ export function inspect(
 				return;
 			case "Comp": {
 				if (node.fn || NOT_ELEMENTS.has(node.name)) return;
-				const needed = required(node.name);
+				const needed = requiredLists(node.name);
 				for (const [index, argument] of node.args.entries()) {
 					if (index >= needed.length) break;
 					visit(argument);
+					if (!needed[index]) continue;
 					const value = follow(argument);
 					if (!value) {
-						if (needed[index] && argument.k === "Ref") undefinedNames.add(argument.n);
+						if (argument.k === "Ref") undefinedNames.add(argument.n);
 					} else if (value.k === "Arr" && value.els.length && value.els.every((element) => !follow(element))) {
 						for (const element of value.els) if (element.k === "Ref") undefinedNames.add(element.n);
 					}

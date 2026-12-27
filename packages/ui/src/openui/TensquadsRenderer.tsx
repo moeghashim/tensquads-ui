@@ -54,7 +54,7 @@ export function ProgramRenderer({
 		onAction &&
 		((event) => {
 			if (locked || streaming || damaged) return false;
-			return onAction({ ...event, formState: fields.filter(event.formState) });
+			return onAction({ ...event, formState: fields.filter(event.formState, event.formName) });
 		});
 	const { undefinedNames } = prepared;
 	const onError = useRef(props.onError);

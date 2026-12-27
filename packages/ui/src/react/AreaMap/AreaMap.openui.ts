@@ -6,6 +6,7 @@ import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useHideEmpty } from "../../openui/unfinished.js";
 import { AreaMap } from "./AreaMap.js";
 import { AreaMapOpenUISpec, areaMapPropsSchema } from "./AreaMap.openui.schema.js";
 import { type AreaMapData, DataContext } from "./context.js";
@@ -59,8 +60,9 @@ function AreaMapOpenUIView({ props }: { props: AreaMapOpenUIProps }) {
 		setSelection({ streamed, id: streamed === undefined ? selection.id : streamed });
 	}
 
+	if (useHideEmpty(places.length === 0)) return null;
 	if (!data || !value || places.length === 0) {
-		return streaming ? null : createElement("p", { "data-slot": "area-map-empty" }, EMPTY[locale]);
+		return createElement("p", { "data-slot": "area-map-empty" }, EMPTY[locale]);
 	}
 	return createElement(AreaMap, {
 		spot: data.spot,

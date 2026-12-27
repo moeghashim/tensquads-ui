@@ -51,6 +51,22 @@ describe("the fields of a submitted form", () => {
 		},
 	);
 
+	it("keeps an edited field with its own form when other actions use the store snapshot", async () => {
+		const onAction = vi.fn(() => false);
+		const stream =
+			'root = Card("Order", null, null, [Form("F", [], "Save", {type:"Save"}), Form("G", [Input("B")], "Send", {type:"Send"}), Button("Pay", "solid", "md", false, false, {type:"Pay"})])';
+		render(<TensquadsRenderer stream={stream} onAction={onAction} />);
+		fireEvent.input(screen.getByRole("textbox", { name: "B" }), { target: { value: "edited" } });
+		await press(onAction);
+		for (const name of ["Pay", "Send"]) fireEvent.click(screen.getByRole("button", { name }));
+		expect(onAction).toHaveBeenNthCalledWith(1, expect.objectContaining({ formState: {} }));
+		expect(onAction).toHaveBeenNthCalledWith(2, expect.objectContaining({ formState: {} }));
+		expect(onAction).toHaveBeenNthCalledWith(
+			3,
+			expect.objectContaining({ formState: { G: { B: expect.objectContaining({ value: "edited" }) } } }),
+		);
+	});
+
 	it("omits a restored field that was never on the page", async () => {
 		const onAction = vi.fn();
 		const initialState = {

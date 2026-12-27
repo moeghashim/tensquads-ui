@@ -10,6 +10,7 @@ function parseSource(source: string): ASTNode | undefined {
 		if (!statement || extra) return undefined;
 		const { tokens } = statement;
 		let reachedEnd = false;
+		// parseExpression returns no cursor, so the getter detects whether it reached the end.
 		Object.defineProperty(tokens, tokens.length, {
 			get() {
 				reachedEnd = true;
@@ -129,7 +130,7 @@ function readItem(text: string, from: number, top: boolean): { item: Item; stop:
 		const character = text[index]!;
 		if (character === " " || character === "\t" || character === "\r") continue;
 		if (character === "\n") {
-			if (top && start >= 0) break;
+			if (top) break;
 			continue;
 		}
 		if (!top && (character === "," || character === ")" || character === "]" || character === "}")) break;

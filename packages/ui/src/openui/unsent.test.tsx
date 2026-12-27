@@ -74,11 +74,11 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 				for (const props of [{ isStreaming: false }, {}]) {
 					const onAction = vi.fn();
 					const view = render(<TensquadsRenderer stream={program + cut} onAction={onAction} {...props} />);
-					await pressAll(view.container);
-					expect(onAction, cut).not.toHaveBeenCalled();
 					if (name !== "Form" && name !== "ApprovalCard") {
 						expect(screen.getByText("This part is not complete. Ask for it again.")).toBeInTheDocument();
 					}
+					await pressAll(view.container);
+					expect(onAction, cut).not.toHaveBeenCalled();
 					view.unmount();
 				}
 			}
@@ -208,7 +208,7 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 			expect(screen.queryByText(line)).toBeNull();
 		});
 
-		it.each(["Card(]", "[1}", "{a:1]", "(1}", "Card([1})", 'Card("ok"))', "Card(])", ""])(
+		it.each(["Card(]", "[1}", "{a:1]", "(1}", "Card([1})", 'Card("ok"))', "Card(])", "", '\nInput("Fee")'])(
 			"holds Pay when the next expression is %j",
 			(tail) => {
 				const onAction = vi.fn();
@@ -247,13 +247,26 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 			expect(screen.queryByText(line)).toBeNull();
 		});
 
-		it("sends after repair when only a trailing argument is ignored", async () => {
+		it.each(['StatTile(missing, "1")', 'StatTile("Ok", "1", null, null, null, null, [missing])'])(
+			"keeps healthy siblings beside %s",
+			(tile) => {
+				const stream = `root = Card("Summary", null, null, [Badge("Ready"), ${tile}, ${pay}])`;
+				render(<TensquadsRenderer stream={stream} />);
+				expect(screen.getByText("Ready")).toBeVisible();
+				const button = screen.getByRole("button", { name: "Pay" });
+				expect(button).toBeDisabled();
+				expect(button).toHaveAccessibleDescription(line);
+			},
+		);
+
+		it("holds Pay when the parser drops a trailing argument after repair", () => {
 			const onAction = vi.fn();
 			const stream = `root = Card("Order", [${pay.slice(0, -1)}, "extra")])`;
 			render(<TensquadsRenderer stream={stream} onAction={onAction} />);
-			await waitFor(() => expect(screen.getByRole("button", { name: "Pay" })).toBeEnabled());
-			fireEvent.click(screen.getByRole("button", { name: "Pay" }));
-			expect(onAction).toHaveBeenCalledOnce();
+			const button = screen.getByRole("button", { name: "Pay" });
+			expect(button).toBeDisabled();
+			fireEvent.click(button);
+			expect(onAction).not.toHaveBeenCalled();
 		});
 	});
 
@@ -267,6 +280,36 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 			expect(screen.getByRole("textbox", { name: "B" })).toBe(node);
 			expect(node).toHaveValue("typed");
 		});
+	});
+
+	it.each([
+		...["needs", "mine"].map(
+			(filter) =>
+				[
+					`LiveRuns([a,b], null, "${filter}")`,
+					'{id:"a",agent:"zurich",title:"First",state:"running"}',
+					'{id:"b",agent:"giza",title:"Second",state:"needs",mine:true}',
+					"No runs right now",
+					"live-runs-item",
+				] as const,
+		),
+		[
+			'GenerationQueue("Studio", [a,b], "video")',
+			'{id:"a",type:"image",prompt:"First",status:"failed"}',
+			'{id:"b",type:"video",prompt:"Second",status:"failed"}',
+			"No generations yet",
+			"generation-queue-grid",
+		] as const,
+	])("waits for matching items in %s", (call, first, second, empty, slot) => {
+		const stream = `root = ${call}\na = ${first}\n`;
+		const { container, rerender } = render(<TensquadsRenderer stream={stream} isStreaming />);
+		expect(container.textContent).toBe("");
+		rerender(<TensquadsRenderer stream={stream} />);
+		expect(container.textContent).toBe("");
+		rerender(<TensquadsRenderer stream={stream + "b = " + second} />);
+		expect(container.querySelector(`[data-slot="${slot}"]`)).toBeTruthy();
+		rerender(<TensquadsRenderer stream={stream.replace("[a,b]", "[a]")} />);
+		expect(screen.getByText(empty)).toBeVisible();
 	});
 
 	const LISTS = [

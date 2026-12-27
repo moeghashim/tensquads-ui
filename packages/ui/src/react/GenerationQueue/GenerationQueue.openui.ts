@@ -6,8 +6,8 @@ import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
-import { type GenerationJob, GenerationQueueContent } from "./GenerationQueue.js";
+import { useControlsDisabled, useHideEmpty, useUnsent } from "../../openui/unfinished.js";
+import { filterJobs, type GenerationFilter, type GenerationJob, GenerationQueueContent } from "./GenerationQueue.js";
 import { GenerationQueueOpenUISpec, propsSchema } from "./GenerationQueue.openui.schema.js";
 
 export const GenerationQueueOpenUI: OpenUIComponentDefinition = defineComponent({
@@ -21,11 +21,16 @@ export const GenerationQueueOpenUI: OpenUIComponentDefinition = defineComponent(
 		const [locked, setLocked] = useState<ReadonlySet<string>>(new Set());
 
 		const parsed = propsSchema.safeParse(props);
-		const unsent = useUnsent(parsed.success && parsed.data.jobs.length > 0);
+		const [selected, onFilterChange] = useState<GenerationFilter>();
+		const filter = selected ?? parsed.data?.defaultFilter ?? "all";
+		const visible = filterJobs(parsed.data?.jobs ?? [], filter);
+		const hidden = useHideEmpty(!visible.length);
+		const unsent = useUnsent(visible.length > 0);
 		if (!parsed.success) {
 			if (streaming) return null;
 			throw parsed.error;
 		}
+		if (hidden) return null;
 
 		const sendAction = async (type: "cancel" | "retry" | "open", job: GenerationJob) => {
 			if (controlsDisabled || locks.current.has(job.id)) return;
@@ -60,7 +65,8 @@ export const GenerationQueueOpenUI: OpenUIComponentDefinition = defineComponent(
 		return createElement(GenerationQueueContent, {
 			title: parsed.data.title,
 			jobs: parsed.data.jobs,
-			defaultFilter: parsed.data.defaultFilter,
+			filter,
+			onFilterChange,
 			locale,
 			disabled: controlsDisabled || unsent,
 			lockedJobIds: locked,

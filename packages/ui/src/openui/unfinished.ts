@@ -14,6 +14,12 @@ export function useProgramNote(damaged: boolean, locked: boolean) {
 
 export const UnsentContext = createContext<ReturnType<typeof useProgramNote> | null>(null);
 
+export function useHideEmpty(empty: boolean) {
+	const streaming = useIsStreaming();
+	const context = useContext(UnsentContext);
+	return empty && (streaming || Boolean(context?.damaged));
+}
+
 export function useControlsDisabled() {
 	const streaming = useIsStreaming();
 	const context = useContext(UnsentContext);
