@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { AnthropicProviderConfigError, createAnthropicProvider } from "./anthropic.js";
+import { AnthropicProviderConfigError, AnthropicProviderRefusalError, createAnthropicProvider } from "./anthropic.js";
 
 const fake = vi.hoisted(() => ({ construct: vi.fn(), stream: vi.fn() }));
 
@@ -11,6 +11,21 @@ vi.mock("@anthropic-ai/sdk", () => ({
 		messages = { stream: fake.stream };
 	},
 }));
+
+function replay(events: object[]) {
+	return Object.assign(
+		(async function* () {
+			yield* events;
+		})(),
+		{ abort: vi.fn() },
+	);
+}
+
+async function collect(stream: AsyncIterable<string>) {
+	const chunks: string[] = [];
+	for await (const chunk of stream) chunks.push(chunk);
+	return chunks;
+}
 
 describe("Anthropic provider", () => {
 	beforeEach(() => {
@@ -49,13 +64,13 @@ describe("Anthropic provider", () => {
 		expect(fake.stream).toHaveBeenCalledExactlyOnceWith(
 			{
 				model: model ?? "claude-haiku-5-5",
-				max_tokens: 1024,
-				system: "System instructions",
+				max_tokens: 8192,
+				system: [{ type: "text", text: "System instructions", cache_control: { type: "ephemeral" } }],
 				messages: [
 					{ role: "user", content: "Hello" },
 					{ role: "assistant", content: "Welcome" },
 				],
-				thinking: { type: "disabled" },
+				...(model ? {} : { thinking: { type: "disabled" } }),
 				output_config: { effort: "low" },
 			},
 			{ signal },
@@ -90,6 +105,52 @@ describe("Anthropic provider", () => {
 			}),
 			{ signal: undefined },
 		);
+	});
+
+	it.each([
+		["claude-haiku-5-5", undefined, { type: "disabled" }, "low"],
+		["claude-haiku-5-5", "high", { type: "disabled" }, "high"],
+		["claude-haiku-5-5", "max", undefined, "max"],
+		["claude-sonnet-5-6", undefined, undefined, "low"],
+		["claude-opus-5-6", "medium", undefined, "medium"],
+	] as const)("sets thinking and effort for %s at %s", async (model, effort, thinking, sent) => {
+		fake.stream.mockReturnValue(replay([]));
+		await collect(createAnthropicProvider("test-key", model, { effort }).stream({ system: "s", turns: [] }));
+		const [request] = fake.stream.mock.calls[0] ?? [];
+		expect(request.thinking).toEqual(thinking);
+		expect("thinking" in request).toBe(thinking !== undefined);
+		expect(request.output_config).toEqual({ effort: sent });
+	});
+
+	it("caches the fixed text and sends the data after it", async () => {
+		fake.stream.mockReturnValue(replay([]));
+		await collect(
+			createAnthropicProvider("test-key").stream({ system: "fixed data", systemPrefix: "fixed", turns: [] }),
+		);
+		expect(fake.stream.mock.calls[0]?.[0].system).toEqual([
+			{ type: "text", text: "fixed", cache_control: { type: "ephemeral" } },
+			{ type: "text", text: " data" },
+		]);
+	});
+
+	it("ends a refusal without text with a typed error", async () => {
+		fake.stream.mockReturnValue(replay([{ type: "message_delta", delta: { stop_reason: "refusal" } }]));
+		const reply = collect(createAnthropicProvider("test-key").stream({ system: "s", turns: [] }));
+		await expect(reply).rejects.toBeInstanceOf(AnthropicProviderRefusalError);
+		await expect(reply).rejects.toMatchObject({ code: "refusal" });
+	});
+
+	it("keeps the text of a refusal that has text, and an empty reply that is not one", async () => {
+		fake.stream.mockReturnValue(
+			replay([
+				{ type: "content_block_delta", delta: { type: "text_delta", text: "No." } },
+				{ type: "message_delta", delta: { stop_reason: "refusal" } },
+			]),
+		);
+		const provider = createAnthropicProvider("test-key");
+		await expect(collect(provider.stream({ system: "s", turns: [] }))).resolves.toEqual(["No."]);
+		fake.stream.mockReturnValue(replay([{ type: "message_delta", delta: { stop_reason: "end_turn" } }]));
+		await expect(collect(provider.stream({ system: "s", turns: [] }))).resolves.toEqual([]);
 	});
 
 	it.each([0, -1, -100, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
