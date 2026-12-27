@@ -27,7 +27,7 @@ test("getting started covers agent setup", async ({ page }) => {
 		'root = Card("Store summary"',
 		"createAnthropicProvider(env.ANTHROPIC_API_KEY)",
 		"SquadmatePortraits",
-		"createAnthropicProvider(apiKey",
+		"export const POST = createChatHandler(",
 		`@ui-sdk/react@${uiSdkVersion}`,
 		"allow: (step) => !step.confirm",
 	]) {
@@ -98,7 +98,9 @@ test("getting started code blocks copy their content", async ({ page }) => {
 	await codeBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(codeBlock.getByRole("status")).toHaveText("Copied");
 	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toContain(releaseCommand);
-	const workerBlock = page.locator(".get-started-code").filter({ hasText: "createAnthropicProvider(apiKey" });
+	const workerBlock = page
+		.locator(".get-started-code")
+		.filter({ hasText: "createAnthropicProvider(env.ANTHROPIC_API_KEY)" });
 	await workerBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(workerBlock.getByRole("status")).toHaveText("Copied");
 	const workerCode = await page.evaluate(() => sessionStorage.getItem("copied-code"));

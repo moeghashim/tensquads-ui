@@ -19,6 +19,7 @@ export const radioProps = z
 
 export const RadioOpenUISpec = {
 	name: "Radio",
-	description: "An accessible single-choice radio group. Inside a Form it submits the selected option by name.",
+	description:
+		"An accessible single-choice radio group. Inside a Form it submits the selected option by name. 2 to 6 distinct options; value must be one of them.",
 	props: radioProps,
 };

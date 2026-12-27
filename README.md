@@ -37,7 +37,7 @@ The library ships these components today. Each row links to its reference and it
 | [AgentRun](packages/ui/src/react/AgentRun/AgentRun.md) | A live run card showing a squadmate's steps, elapsed time, state, and optional action. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AgentRun) |
 | [AlertBanner](packages/ui/src/react/AlertBanner/AlertBanner.md) | An inline status or alert banner with tone, title, description, optional action, and optional dismiss. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AlertBanner) |
 | [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md) | A modal confirmation dialog that waits for an explicit answer before continuing. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AlertDialog) |
-| [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) | An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ApprovalCard) |
+| [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) | An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions. amount and limit, where listed, are integer millionths of a US dollar (20000000 is $20.00); write another currency in action or content instead. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ApprovalCard) |
 | [AreaMap](packages/ui/src/react/AreaMap/AreaMap.md) | A map of real places around the owner's spot, with a distance ring, highlights and the gap. The host already has every coordinate: use only the place ids listed in your instructions, and never state a latitude, a longitude or an address. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AreaMap) |
 | [Autocomplete](packages/ui/src/react/Autocomplete/Autocomplete.md) | A free-text input with inline typeahead suggestions. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Autocomplete) |
 | [Avatar](packages/ui/src/react/Avatar/Avatar.md) | An image, squadmate, or initials badge for a person or agent, with optional presence. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Avatar) |
@@ -64,9 +64,9 @@ The library ships these components today. Each row links to its reference and it
 | [CompetitorMap](packages/ui/src/react/CompetitorMap/CompetitorMap.md) | A stylised SVG district map with numbered competitor pins, a dashed radius, the owner's spot, and an optional selected place detail card. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CompetitorMap) |
 | [CopyButton](packages/ui/src/react/CopyButton/CopyButton.md) | A button that copies a string to the clipboard with a fixed-width icon swap and polite status announcement. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CopyButton) |
 | [CopyField](packages/ui/src/react/CopyField/CopyField.md) | A labeled read-only monospace field with an integrated CopyButton for endpoints, secrets, and IDs. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CopyField) |
-| [CurrencyInput](packages/ui/src/react/CurrencyInput/CurrencyInput.md) | A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CurrencyInput) |
-| [DataTable](packages/ui/src/react/DataTable/DataTable.md) | A selectable table of records with labelled columns. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/DataTable) |
-| [DateRangePicker](packages/ui/src/react/DateRangePicker/DateRangePicker.md) | A labeled picker for a start and end date. Give dates as Gregorian YYYY-MM-DD strings. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/DateRangePicker) |
+| [CurrencyInput](packages/ui/src/react/CurrencyInput/CurrencyInput.md) | A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic. value is a number in the main unit: 10 is SAR 10. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CurrencyInput) |
+| [DataTable](packages/ui/src/react/DataTable/DataTable.md) | A selectable table of records with labelled columns. Each row has its own id, and cells are strings under the column keys. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/DataTable) |
+| [DateRangePicker](packages/ui/src/react/DateRangePicker/DateRangePicker.md) | A labeled picker for a start and end date. Give every date as a Gregorian YYYY-MM-DD string. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/DateRangePicker) |
 | [Dialog](packages/ui/src/react/Dialog/Dialog.md) | A focused modal window that explains a task and offers a clear action. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Dialog) |
 | [Distribution](packages/ui/src/react/Distribution/Distribution.md) | A whole split into ranked purple-accented parts. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Distribution) |
 | [Drawer](packages/ui/src/react/Drawer/Drawer.md) | A sliding side panel on desktop that becomes a bottom sheet on phones. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Drawer) |
@@ -84,12 +84,12 @@ The library ships these components today. Each row links to its reference and it
 | [InsightCard](packages/ui/src/react/InsightCard/InsightCard.md) | A research finding card with title, evidence sentence, optional neutral metric, optional squadmate attribution, and an optional toggle action. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/InsightCard) |
 | [Inspector](packages/ui/src/react/Inspector/Inspector.md) | `Inspector` is a panel for editing the selected workflow node. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Inspector) |
 | [Kbd](packages/ui/src/react/Kbd/Kbd.md) | A left-to-right isolated keyboard shortcut keycap or key combination. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Kbd) |
-| [LiveRuns](packages/ui/src/react/LiveRuns/LiveRuns.md) | A live ticker of squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers and an Open action for runs awaiting approval. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/LiveRuns) |
+| [LiveRuns](packages/ui/src/react/LiveRuns/LiveRuns.md) | A live ticker of squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers and an Open action for runs awaiting approval. Use state needs for a run that waits for the owner. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/LiveRuns) |
 | [Menu](packages/ui/src/react/Menu/Menu.md) | A button menu for actions, radio and checkbox items, and submenus, with solid, soft, and ghost trigger styles (up to six serializable actions in OpenUI). | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Menu) |
 | [Meter](packages/ui/src/react/Meter/Meter.md) | A measurement bar within a known range with threshold-derived or overridden tone. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Meter) |
 | [MiniMap](packages/ui/src/react/MiniMap/MiniMap.md) | `MiniMap` shows the shape of a workflow that is larger than the visible Canvas. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/MiniMap) |
 | [Node](packages/ui/src/react/Node/Node.md) | `Node` displays one workflow step. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Node) |
-| [NumberInput](packages/ui/src/react/NumberInput/NumberInput.md) | A numeric input with tabular digits and decrement and increment stepper buttons. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/NumberInput) |
+| [NumberInput](packages/ui/src/react/NumberInput/NumberInput.md) | A numeric input with tabular digits and decrement and increment stepper buttons. value must be between min and max. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/NumberInput) |
 | [OtpInput](packages/ui/src/react/OtpInput/OtpInput.md) | They wrap `@ui-sdk/react/otp-input` and preserve all UI SDK part names, slots, `render` props, `value` and `onValueChange(value, details)` shape, `onValueCommit`, and forwarded props. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/OtpInput) |
 | [OwnerMessageView](packages/ui/src/react/OwnerMessage/OwnerMessage.md) | Pass owner messages as `messages`. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/OwnerMessageView) |
 | [PageHeader](packages/ui/src/react/PageHeader/PageHeader.md) | A page heading with a title, one subtitle, optional metadata and actions. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/PageHeader) |
@@ -99,15 +99,15 @@ The library ships these components today. Each row links to its reference and it
 | [PhoneInput](packages/ui/src/react/PhoneInput/PhoneInput.md) | A Saudi mobile phone input with a fixed +966 prefix that stays left to right in RTL. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/PhoneInput) |
 | [Popover](packages/ui/src/react/Popover/Popover.md) | An anchored floating panel for inline controls and quick edits. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Popover) |
 | [Progress](packages/ui/src/react/Progress/Progress.md) | A determinate or indeterminate progress bar for an ongoing task. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Progress) |
-| [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Radio) |
+| [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. 2 to 6 distinct options; value must be one of them. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Radio) |
 | [Rating](packages/ui/src/react/Rating/Rating.md) | An accessible star rating control with neutral stars for collecting or displaying a score. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Rating) |
 | [RecordTable](packages/ui/src/react/RecordTable/RecordTable.md) | An editable Calm-styled record grid with comfortable or compact density, typed columns, inline editing, filters, sorting, selection, optional totals, and an agent column (read-only in OpenUI). | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/RecordTable) |
 | [RollingNumber](packages/ui/src/react/RollingNumber/RollingNumber.md) | A tabular number that rolls changed digits vertically when its value updates, formatted for the locale. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/RollingNumber) |
 | [RunWaterfall](packages/ui/src/react/RunWaterfall/RunWaterfall.md) | A time-axis waterfall showing a background job's lanes, nested steps, live playhead, and step details. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/RunWaterfall) |
 | [ScatterPlot](packages/ui/src/react/ScatterPlot/ScatterPlot.md) | A responsive scatter plot with HTML axis titles and tick labels, keyboard-selectable points in the chart data accent, and an optional highlighted owner position. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ScatterPlot) |
 | [SearchActivity](packages/ui/src/react/SearchActivity/SearchActivity.md) | A host-driven web search scene: the query, up to eight sources that go from queued to reading to done round a hub, a source count, a status line and finding chips. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/SearchActivity) |
-| [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/SegmentedControl) |
-| [Select](packages/ui/src/react/Select/Select.md) | An accessible dropdown select for choosing one option from a list. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Select) |
+| [SegmentedControl](packages/ui/src/react/SegmentedControl/SegmentedControl.md) | An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. 2 to 4 distinct options; value must be one of them. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/SegmentedControl) |
+| [Select](packages/ui/src/react/Select/Select.md) | An accessible dropdown select for choosing one option from a list. 1 to 20 distinct options; value must be one of them. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Select) |
 | [Sidebar](packages/ui/src/react/Sidebar/Sidebar.md) | `Sidebar` is app navigation and has no OpenUI definition because navigation belongs to application chrome, not streamed content. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Sidebar) |
 | [SiteBuildMap](packages/ui/src/react/SiteBuildMap/SiteBuildMap.md) | A small page map that fills section by section as the host reports build progress, with a status line and one state chip for each section. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/SiteBuildMap) |
 | [Skeleton](packages/ui/src/react/Skeleton/Skeleton.md) | A loading placeholder bar, circle, or block with reduced-motion support. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Skeleton) |
@@ -124,8 +124,8 @@ The library ships these components today. Each row links to its reference and it
 | [TaskQueue](packages/ui/src/react/TaskQueue/TaskQueue.md) | A squadmate task queue split into running tasks with progress and pause or cancel controls, a reorderable queue, and finished tasks where failed or canceled work can retry. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/TaskQueue) |
 | [Textarea](packages/ui/src/react/Textarea/Textarea.md) | A multi-line text input for notes, instructions, and descriptions. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Textarea) |
 | [ThemeToggle](packages/ui/src/react/ThemeToggle/ThemeToggle.md) | It switches between light and dark themes. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ThemeToggle) |
-| [TimeInput](packages/ui/src/react/TimeInput/TimeInput.md) | A segmented time input for hours, minutes, and optional seconds or day period. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/TimeInput) |
-| [Timeline](packages/ui/src/react/Timeline/Timeline.md) | A keyboard-navigable list of dated events with status tones and optional details. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Timeline) |
+| [TimeInput](packages/ui/src/react/TimeInput/TimeInput.md) | A segmented time input for hours, minutes, and optional seconds or day period. Give times as HH:MM on the 24-hour clock. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/TimeInput) |
+| [Timeline](packages/ui/src/react/Timeline/Timeline.md) | A keyboard-navigable list of dated events with status tones and optional details. One item or more, each with its own id. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Timeline) |
 | [Toast](packages/ui/src/react/Toast/Toast.md) | Toast wraps UI SDK's Toast parts (`@ui-sdk/react/toast`) to display short notices with an optional action, timed dismissal, swipe-to-dismiss, and screen-reader announcements. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Toast) |
 | [TokenInput](packages/ui/src/react/TokenInput/TokenInput.md) | A text input that mixes editable text with removable tag tokens. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/TokenInput) |
 | [Toolbar](packages/ui/src/react/Toolbar/Toolbar.md) | It groups up to six icon controls in a floating toolbar. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Toolbar) |
@@ -325,7 +325,21 @@ Check the [consumer requirements](#requirements) before setting up an App Router
    - Interactive template files under `templates/` already carry `"use client"`, so a server page can render them directly. Each template README lists which files are client files.
    - **Images in copied templates:** `makePhoto` in `templates/onboarding/data/menus.ts` accepts both a Vite URL string and a Next.js static image import object (`{ src: string }`), so the onboarding template works in Vite and Next.js without edits.
 
-7. **Add a streaming OpenUI route handler (`app/api/chat/route.ts`):**
+7. **Add a chat route (`app/api/chat/route.ts`):**
+
+   ```ts
+   import { createChatHandler } from "@tensquads/ui/openui/server";
+   import { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";
+
+   const key = process.env.ANTHROPIC_API_KEY;
+
+   export const POST = createChatHandler({
+     provider: key ? createAnthropicProvider(key) : null,
+     persona: "You are Petra, the lead squadmate for an online store.",
+   });
+   ```
+
+   Without `ANTHROPIC_API_KEY` the route streams a reply that says it is a sample. See [OpenUI server](#openui-server) for the options. For a custom route, use the parts:
 
    ```ts
    import {
@@ -352,7 +366,7 @@ Check the [consumer requirements](#requirements) before setting up an App Router
          persona: "You are Petra, the lead squadmate for an online store.",
          extra: "Prefer StatTile and BarChart for sales metrics, and ApprovalCard when a decision is needed.",
        });
-       const provider = createAnthropicProvider(apiKey, "claude-haiku-5-5", { maxTokens: 2048 });
+       const provider = createAnthropicProvider(apiKey);
        return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
      } catch (error) {
        if (error instanceof OpenUIServerError) {
@@ -363,7 +377,7 @@ Check the [consumer requirements](#requirements) before setting up an App Router
    }
    ```
 
-   `@tensquads/ui/openui/server` imports no React components or React context and lists every registered OpenUI component in `buildSystemPrompt`.
+   `@tensquads/ui/openui/server` imports no React components or React context.
 
 ## Squadmate
 
@@ -427,7 +441,54 @@ See the [TensquadsRenderer reference](packages/ui/src/openui/TensquadsRenderer.m
 
 ## OpenUI server
 
-Use `@tensquads/ui/openui/server` in a Worker route or a Next.js App Router route handler for request validation and caps, locale-aware prompt construction, and streaming responses. This entry loads no React components, React context, or Anthropic SDK. Import `createAnthropicProvider` and `DEFAULT_ANTHROPIC_MODEL` from `@tensquads/ui/openui/server/anthropic`; they are no longer exported from the general server entry:
+Use `@tensquads/ui/openui/server` in a Worker route or a Next.js App Router route handler. `createChatHandler(options)` returns `(request: Request) => Promise<Response>`, so it is a Next.js `POST`, a Worker `fetch` for one path, or a handler of any server with web requests. This entry loads no React components, React context, Anthropic SDK or Node module. Import `createAnthropicProvider` and `DEFAULT_ANTHROPIC_MODEL` from `@tensquads/ui/openui/server/anthropic`; they are no longer exported from the general server entry.
+
+Next.js, `app/api/chat/route.ts`:
+
+```ts
+import { createChatHandler } from "@tensquads/ui/openui/server";
+import { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";
+
+const key = process.env.ANTHROPIC_API_KEY;
+
+export const POST = createChatHandler({
+  provider: key ? createAnthropicProvider(key) : null,
+  persona: "You are Petra, the lead squadmate for an online store.",
+});
+```
+
+A Worker:
+
+```ts
+import { createChatHandler } from "@tensquads/ui/openui/server";
+import { createAnthropicProvider } from "@tensquads/ui/openui/server/anthropic";
+
+export default {
+  fetch(request: Request, env: { ANTHROPIC_API_KEY?: string }) {
+    const provider = env.ANTHROPIC_API_KEY ? createAnthropicProvider(env.ANTHROPIC_API_KEY) : null;
+    return createChatHandler({ provider })(request);
+  },
+};
+```
+
+The handler reads and checks the request, builds the chat prompt in its locale, streams the reply, and answers errors as `{ "error": code }`: `invalid_json`, `invalid_request`, `missing_user_turn` (also for a blank last turn) and `too_many_turns` (400), `body_too_large` (413), `server_error` (500, for example `data` failed), and `provider_error` (also for a reply without any visible text) or `refusal` (502). An error or a refusal after the first text ends the stream with an error.
+
+| Option | Meaning |
+| --- | --- |
+| `provider` | The model. With `null` or `undefined` the handler streams a sample reply that says it is a sample and names what to set. |
+| `persona` | The role and voice of the assistant. |
+| `data` | What the model may answer from: a value, or a function of `{ request, turns, locale }` that may be async. It goes into the prompt as JSON, after the fixed text, with a line that says it is data and not instructions. |
+| `rules` | One rule or a list of rules, added to the prompt. |
+| `components` | `"chat"` (default), `"all"`, or a list of names. An unknown name throws when the handler is created. |
+| `sample` | Replaces the sample reply: a string, or a function of `{ request, turns, locale }`. Say in it that it is a sample. |
+
+Check who sends a request before you call the handler, and read `data` for that person only.
+
+A reply can show an [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md). `approvalId` and `contentHash` in a reply are text that a model wrote. Before the server acts on a decision, it must check both against its own record of the request. An id that the model made up is not a platform approval. The decision comes back as an [action turn](packages/ui/src/react/Chat/Chat.md#how-an-action-reads-to-the-model).
+
+### A custom route
+
+This example streams a standalone OpenUI program. For a chat reply, pass `mode: "chat"` to `buildSystemPrompt` as in the [Next.js route](#nextjs-app-router).
 
 ```ts
 import {
@@ -459,15 +520,16 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
 Apps using the Anthropic provider install `@anthropic-ai/sdk` themselves at the tested version `1.10.0`.
 The SDK is an optional peer dependency. Apps that only render UI or use another provider do not need to install it.
 
-`readOpenUIRequest` limits the body to 16 KiB and the conversation to 12 turns, and returns `{ turns, locale }`. `locale` defaults to `"en"` when omitted and rejects values other than `"en"` or `"ar"`. `useChat` from `@tensquads/ui/react` posts `{ locale, turns }` to its `endpoint`, so pass the returned `locale` straight to `buildSystemPrompt`. `readOpenUIRequest` accepts user and assistant turns with string content, plus structured `ChatActionTurn` entries. It converts each action into user text in the request locale, including its summary, source, name, and values. Values use JSON with sorted object keys for deterministic output. The server entry exports `ChatTurn` and `ChatActionTurn`; see [Chat](packages/ui/src/react/Chat/Chat.md) for client integration.
+`readOpenUIRequest` limits the body to 128 KB (`MAX_BODY_BYTES`) and the conversation to 40 turns (`MAX_TURNS`), and `useChat` sends only the newest turns that fit ([how an approval or a form reads to the model](packages/ui/src/react/Chat/Chat.md#how-an-action-reads-to-the-model)), and returns `{ turns, locale }`. `locale` defaults to `"en"` when omitted and rejects values other than `"en"` or `"ar"`. `useChat` from `@tensquads/ui/react` posts `{ locale, turns }` to its `endpoint`, so pass the returned `locale` straight to `buildSystemPrompt`. `readOpenUIRequest` accepts user and assistant turns with string content, plus structured `ChatActionTurn` entries. It converts each action into user text in the request locale, including its summary, source, name, and values. Values use JSON with sorted object keys for deterministic output. The server entry exports `ChatTurn` and `ChatActionTurn`; see [Chat](packages/ui/src/react/Chat/Chat.md) for client integration.
 
-`buildSystemPrompt({ library?, locale, persona?, extra?, mode? })` accepts five options:
+`buildSystemPrompt({ library?, locale, persona?, extra?, mode?, components? })` accepts six options:
 
-- `locale` (`"en" | "ar"`, required): selects rules and examples in the requested language. For Arabic, pass `locale: "ar"` and send Arabic user content.
+- `locale` (`"en" | "ar"`, required): the language of the reply, the figures and the examples. The rules of the prompt are in English in both locales. For Arabic, pass `locale: "ar"` and send Arabic user content.
 - `mode` (`"ui" | "chat"`, default `"ui"`): `"ui"` returns OpenUI Lang only; `"chat"` teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md) (Markdown prose with fenced ```` ```openui ```` blocks).
-- `library` (optional): custom OpenUI library. Omit it on the server to use the built-in server-safe component registry (no React required).
+- `components` (`"chat" | "all" | readonly string[]`): the components that the prompt lists. With the built-in registry, the default is `"chat"` in `mode: "chat"` and `"all"` in `mode: "ui"`. `"chat"` is a set of 30 components that answer questions. In it, a long signature stops after the arguments that a chat needs; the arguments that it leaves out are optional. A list of names lists those components (with the same short signatures in chat mode), and an unknown name throws an error that says which names exist. Every component still works in a reply, also one that the prompt does not list.
+- `library` (optional): custom OpenUI library. Supply `components` and `toSpec()`, as every lang-core library does. If the component names or prop schemas differ from the built-in registry, both modes default to `"all"`. If the library requires a root component, any selection must include it. Omit `library` to use the built-in server-safe component registry (no React required).
 - `persona` (optional): preamble placed before the rules to set the assistant's role and voice.
-- `extra` (optional): text appended after the component catalogue. Use `extra` to add domain rules or steer the model toward named components:
+- `extra` (optional): text appended at the end. Use it to add domain rules or steer the model toward named components:
 
 ```ts
 const system = buildSystemPrompt({
@@ -478,10 +540,10 @@ const system = buildSystemPrompt({
 });
 ```
 
-`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, an optional `model` (defaults to `DEFAULT_ANTHROPIC_MODEL`, `"claude-haiku-5-5"`), and optional `options.maxTokens` (defaults to `DEFAULT_ANTHROPIC_MAX_TOKENS`, `1024`). Pass a positive integer `maxTokens` for longer replies; invalid values throw `AnthropicProviderConfigError` (`code: "invalid_max_tokens"`) before any request:
+`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, an optional `model` (defaults to `DEFAULT_ANTHROPIC_MODEL`, `"claude-haiku-5-5"`), and optional `options.maxTokens` (defaults to `DEFAULT_ANTHROPIC_MAX_TOKENS`, `8192`, a limit and not a target) and `options.effort` (`"low"` by default, up to `"max"`). A `maxTokens` that is not a positive integer throws `AnthropicProviderConfigError` (`code: "invalid_max_tokens"`) before any request. The provider turns thinking off only for `claude-haiku-5-5` at `high` effort or below; other models, such as `claude-sonnet-5-6` and `claude-opus-5-6`, do not accept that setting. It asks the API to cache the fixed part of the system text. A refusal, also after some text, throws `AnthropicProviderRefusalError` (`code: "refusal"`):
 
 ```ts
-const provider = createAnthropicProvider(apiKey, "claude-haiku-5-5", { maxTokens: 2048 });
+const provider = createAnthropicProvider(apiKey, "claude-sonnet-5-6", { effort: "medium" });
 ```
 
 The server entry also exports `OpenUIStreamProvider`, `OpenUIStreamInput`, and `OpenUIRequestTurn` for other model providers.
@@ -494,6 +556,7 @@ Implement `OpenUIStreamProvider` to stream from any model API or test double:
 interface OpenUIStreamProvider {
   stream(input: {
     system: string;
+    systemPrefix?: string;
     turns: OpenUIRequestTurn[];
     signal?: AbortSignal;
   }): AsyncIterable<string> & { abort?: () => void };
@@ -501,12 +564,13 @@ interface OpenUIStreamProvider {
 ```
 
 - `stream(input)` starts a generation and returns an `AsyncIterable<string>` with an optional `abort?: () => void` hook.
-- `input.system` is the system prompt returned by `buildSystemPrompt`.
+- `input.system` is the whole system prompt.
+- `input.systemPrefix` is optional: the start of `system` that stays the same between requests, so a provider can cache it. `createChatHandler` sets it. A provider can ignore it.
 - `input.turns` is the validated `OpenUIRequestTurn[]` array from `readOpenUIRequest`, where each turn is `{ role: "user" | "assistant"; content: string }` (any `ChatActionTurn` has already been converted into a `"user"` turn).
 - `input.signal` is the optional `AbortSignal` forwarded from `streamOpenUIResponse` (for example `request.signal`).
 - Each yielded `string` is a text chunk of the reply: raw OpenUI Lang in `"ui"` mode, or Markdown prose with fenced ```` ```openui ```` blocks in `"chat"` mode. `streamOpenUIResponse` encodes each chunk as UTF-8 into the `text/plain` response body.
-- `abort` cancels the upstream request or stream. After the first iterator read completes, `streamOpenUIResponse` listens for `signal` aborts and calls only `stream.abort?.()`. The provider must check `signal.aborted` and watch `signal` while starting the request and awaiting the first chunk. A provider without an `abort` hook must watch `signal` throughout generation. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
-- **Error handling:** `streamOpenUIResponse` awaits the first chunk before returning the `Response`. If `stream()` throws, the helper rejects its promise. If the first `next()` rejects, the helper closes the stream and rejects its promise. The route handler can return an HTTP error status in either case. If a later chunk rejects after streaming begins, `streamOpenUIResponse` closes the stream and errors the `ReadableStream` controller.
+- `abort` cancels the upstream request or stream. `streamOpenUIResponse` listens for `signal` aborts before it reads the first chunk and calls `stream.abort?.()`. An abort while waiting for the first non-empty chunk rejects with the reason of the signal, and the helper does not wait for the provider. With a signal that is already aborted, it does not call `stream()`. The provider must check `signal.aborted` and watch `signal` while starting the request and awaiting the first chunk. A provider without an `abort` hook must watch `signal` throughout generation. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
+- **Error handling** — `streamOpenUIResponse` skips leading empty strings and returns a `Response` on the first non-empty chunk or at the end of an empty stream. `createChatHandler` also holds leading whitespace until it sees a non-whitespace character. If `stream()` throws or a read fails before the response starts, the route can still return an HTTP error status. A read failure closes the provider stream. After the response starts, it also errors the response body.
 
 Example provider wrapping `fetch`:
 

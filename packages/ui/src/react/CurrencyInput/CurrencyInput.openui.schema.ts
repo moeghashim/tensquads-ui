@@ -18,6 +18,7 @@ const propsSchema = z.object({
 
 export const CurrencyInputOpenUISpec = {
 	name: "CurrencyInput",
-	description: "A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic.",
+	description:
+		"A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic. value is a number in the main unit: 10 is SAR 10.",
 	props: propsSchema,
 };

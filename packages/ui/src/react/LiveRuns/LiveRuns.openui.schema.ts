@@ -34,6 +34,6 @@ export const propsSchema = z.object({
 export const LiveRunsOpenUISpec = {
 	name: "LiveRuns",
 	description:
-		"A live ticker of squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers and an Open action for runs awaiting approval.",
+		"A live ticker of squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers and an Open action for runs awaiting approval. Use state needs for a run that waits for the owner.",
 	props: propsSchema,
 };

@@ -19,7 +19,7 @@ export async function POST(request: Request): Promise<Response> {
 			return Response.json({ error: "missing_user_turn" }, { status: 400 });
 		}
 		const system = buildSystemPrompt({ locale });
-		const componentNames = [...system.matchAll(/^### (\w+)$/gm)].map((match) => match[1]).sort();
+		const componentNames = [...system.matchAll(/^([A-Z]\w*)\(/gm)].map((match) => match[1]).sort();
 		const response = await streamOpenUIResponse({
 			provider: fakeProvider,
 			system,

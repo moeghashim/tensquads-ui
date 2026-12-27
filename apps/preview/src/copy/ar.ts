@@ -460,12 +460,12 @@ const ar = {
 			"ضع كل عبارة OpenUI Lang في سطر مستقل ومرّر العبارات المسمّاة داخل مصفوفة children للحاوية. اكتب root أولاً ليظهر الهيكل الخارجي أثناء تدفق العبارات اللاحقة.",
 		serverTitle: "إرسال الواجهة من Worker",
 		serverLead:
-			"يتحقق وكيل الخادم من الرسائل عبر readOpenUIRequest (التي تعيد قيمة locale التي يرسلها useChat)، ويبني التعليمات عبر buildSystemPrompt، ويرسل OpenUI Lang كنص عادي.",
+			"createChatHandler مسار محادثة كامل في استدعاء واحد. يتحقق من الرسائل التي يرسلها useChat، ويبني التعليمات بلغتها، ويرسل الرد كنص عادي. ومن دون مزوّد يرسل ردًا يوضح أنه تجريبي.",
 		workerCodeLabel: "مدخل Worker",
 		sdkNote:
 			"تثبّت التطبيقات التي تستخدم مزوّد Anthropic الحزمة @anthropic-ai/sdk بنفسها. يستخدم هذا المثال الإصدار 1.10.0. مرّر model و{ maxTokens } إلى createAnthropicProvider عند الحاجة إلى ردود أطول.",
 		serverNote:
-			"تقبل buildSystemPrompt الخيارات locale وmode (ui أو chat) وlibrary وpersona وextra (استخدم extra لتوجيه النموذج نحو مكوّنات مسمّاة). يُخزّن ANTHROPIC_API_KEY كسرّ في Worker وتبقى بيانات الاعتماد خارج شيفرة المتصفح.",
+			"تقبل createChatHandler أيضًا data وrules وcomponents وsample. وللمسار المخصص استخدم readOpenUIRequest وbuildSystemPrompt وstreamOpenUIResponse، وتجد مثالًا في README. تبقى جميع المكوّنات صالحة داخل الرد، حتى التي لا تذكرها التعليمات. يُخزّن ANTHROPIC_API_KEY كسرّ في Worker وتبقى بيانات الاعتماد خارج شيفرة المتصفح.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
 			"ثبّت الإصدار المحدد، وضع أسطر ‎@import الخمسة التالية في app/globals.css، وشغّل npx tensquads-ui copy-portraits public/squadmates/portraits، ثم أضف themeInitScript وSquadmatePortraits في app/layout.tsx. تضبط themeInitScript قيمة data-theme من الاختيار المحفوظ أو سمة النظام. لسمة ثابتة، اضبط data-theme على html واحذف themeInitScript وThemeToggle.",
