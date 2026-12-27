@@ -500,8 +500,8 @@ describe("SearchActivity", () => {
 
 		const complete = `${second} cafés"}])`;
 		rerender(<TensquadsRenderer stream={complete} locale="en" isStreaming />);
-		expect(chips()).toEqual(["657 reviews"]);
-		expect(status).toHaveTextContent(/^Found: 657 reviews$/);
+		expect(chips()).toEqual(["657 reviews", "9 cafés"]);
+		expect(status).toHaveTextContent(/^Found: 9 cafés$/);
 
 		rerender(<TensquadsRenderer stream={complete} locale="en" />);
 		expect(chips()).toEqual(["657 reviews", "9 cafés"]);

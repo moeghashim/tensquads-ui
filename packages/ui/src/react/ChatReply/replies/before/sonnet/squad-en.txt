@@ -1,0 +1,11 @@
+Rio and Kyoto are working, Zurich has finished, and **Giza is waiting for your approval** to order buns from the supplier.
+
+```openui
+root = TaskQueue([t1, t2, t3, t4], 2, 3, "Squad right now")
+t1 = {id: "rio", agent: "rio", title: "Answering 3 Google reviews", state: "running", progress: 60}
+t2 = {id: "kyoto", agent: "kyoto", title: "Photos for 2 new dishes", state: "running", progress: 25}
+t3 = {id: "giza", agent: "giza", title: "Order buns from supplier", step: "Waiting for your approval", state: "paused"}
+t4 = {id: "zurich", agent: "zurich", title: "Weekly cost check", state: "done"}
+```
+
+Also waiting on you: order #1042 from Noura has a **142 SAR refund request** (arrived cold, photo attached). It's above the 100 SAR limit, so it needs your decision.

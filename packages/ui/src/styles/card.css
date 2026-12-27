@@ -20,4 +20,22 @@
 	.ts-card[data-variant="inset"] .ts-card__body { padding-block-start: var(--ts-space-3); }
 	.ts-card[data-variant="inset"] .ts-card__footer { padding-inline: 0; }
 	@media (max-width: 40rem) { .ts-card__header { flex-direction: column; gap: var(--ts-space-3); } .ts-card__head-end { justify-content: flex-start; } }
+	/* The cards of an OpenUI reply. A card and what it holds are one surface; its tiles are areas inside it. */
+	.ts-card.ts-card--openui > .ts-card__body { background: transparent; }
+	.ts-card--openui:not(.ts-card--group) .ts-stat-tile { border-color: transparent; background: var(--ts-surface-secondary); box-shadow: none; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > :is(.ts-card__header, .ts-card__body, .ts-card__footer) { padding-inline: 0; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > :first-child { padding-block-start: 0; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > .ts-card__body { padding-block-end: 0; }
+	.ts-card--openui:not(.ts-card--group) > .ts-card__body > :is(.ts-stat-tile, .ts-card) + *, .ts-card--openui:not(.ts-card--group) > .ts-card__body > * + :is(.ts-stat-tile, .ts-card) { margin-block-start: var(--ts-space-3); }
+	/* The stat-grid layout is a titled group on the page: no surface of its own, and no hole after the last tile. */
+	.ts-card.ts-card--openui.ts-card--group { overflow: visible; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+	.ts-card.ts-card--group > :is(.ts-card__header, .ts-card__body, .ts-card__footer) { padding-inline: 0; }
+	.ts-card.ts-card--group > .ts-card__header { padding-block-start: 0; }
+	.ts-card.ts-card--group > .ts-card__body { padding-block: var(--ts-space-3) 0; }
+	.ts-card--group > .ts-card__body > .ts-stat-grid { display: flex; flex-wrap: wrap; gap: var(--ts-space-3); }
+	.ts-card--group > .ts-card__body > .ts-stat-grid > .ts-stat-tile { box-sizing: border-box; flex: 1 1 8rem; grid-row: auto; grid-template-rows: auto 1fr auto; }
+	.ts-card__row { flex: 0 0 100%; min-inline-size: 0; }
+	.ts-card__row[data-surface] { box-sizing: border-box; padding: var(--ts-space-5); border: 1px solid var(--ts-border-subtle); border-radius: var(--ts-radius-2xl); background: var(--ts-surface); box-shadow: var(--ts-shadow-100); }
+	.ts-card--openui:not(.ts-card--group) .ts-card__row[data-surface] { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 }

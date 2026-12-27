@@ -83,7 +83,7 @@ Unmounting aborts the active operation's `AbortSignal` and ignores pending actio
 The server turns each action turn into a user message in the locale of the request. The values are JSON with sorted keys. An approval reads:
 
 ```text
-The user chose the action “Approve” in the “ApprovalCard” component. Action name: ApprovalDecision. Values: {"approvalId":"refund-881","contentHash":"refund-881","decision":"approve"}
+The user chose the action “Approve: Refund order 881” in the “ApprovalCard” component. Action name: ApprovalDecision. Values: {"approvalId":"refund-881","contentHash":"refund-881","decision":"approve"}
 ```
 
 A form reads like this. The values sit under the form name, then under each field name, or the label when the field has no name:

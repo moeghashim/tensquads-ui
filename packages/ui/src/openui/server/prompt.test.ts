@@ -365,6 +365,7 @@ describe("the prompt text", () => {
 		for (const text of [
 			"```openui",
 			"write null",
+			"Use each name that you define. Define each name that you use. Write the final values at once, never a placeholder.",
 			"| The answer is | Use |",
 			"Never make up a figure",
 			"Card in a Card",
@@ -373,6 +374,17 @@ describe("the prompt text", () => {
 			expect(prompt).toContain(text);
 		expect(prompt).toContain(locale === "ar" ? "Arabic-Indic digits" : '"SAR 40,310"');
 		if (locale === "ar") expect(prompt).toContain("plain digits");
+	});
+
+	it.each([
+		["en", "Wed"],
+		["ar", "الأربعاء"],
+	] as const)("highlights the bar that a reply talks about, by its label (%s)", (locale, day) => {
+		const prompt = buildSystemPrompt({ locale, mode: "chat" });
+		expect(prompt).toContain(`null, "${day}", "`);
+		expect(prompt).toContain("| BarChart. Name the bar that your text is about in `highlight` |");
+		expect(prompt).toContain("highlight?: [number, number] | number | string");
+		expect(prompt).toContain("highlightLabel is a word such as You or Best, not the name of the row");
 	});
 
 	it.each(locales)("keeps the chat prompt at 14 KB or less (%s)", (locale) => {

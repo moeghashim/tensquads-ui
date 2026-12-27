@@ -44,7 +44,7 @@ The library ships these components today. Each row links to its reference and it
 | [AvatarStack](packages/ui/src/react/AvatarStack/AvatarStack.md) | An overlapping row of avatars with presence dots and an overflow count. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AvatarStack) |
 | [Badge](packages/ui/src/react/Badge/Badge.md) | A non-interactive label that names a state. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Badge) |
 | [BarChart](packages/ui/src/react/BarChart/BarChart.md) | A vertical chart of values over time, with optional stacked series. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/BarChart) |
-| [Bars](packages/ui/src/react/Bars/Bars.md) | Ranked horizontal bars or compact progress rows, with optional highlighted row and target marker. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Bars) |
+| [Bars](packages/ui/src/react/Bars/Bars.md) | Ranked horizontal bars or compact progress rows, with optional highlighted row and target marker. highlightLabel is a word such as You or Best, not the name of the row. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Bars) |
 | [BranchSwitcher](packages/ui/src/react/BranchSwitcher/BranchSwitcher.md) | Previous and next version controls with a localized counter (`2 of 3` / `٢ من ٣`) for switching between reply branches. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/BranchSwitcher) |
 | [Breadcrumbs](packages/ui/src/react/Breadcrumbs/Breadcrumbs.md) | Hierarchical page trail with aria-current on the active page and RTL-mirrored separators. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Breadcrumbs) |
 | [BuildStatus](packages/ui/src/react/BuildStatus/BuildStatus.md) | A read-only build status panel: step count, stage meter, a Now card with the working squadmate, title, status, progress and an optional work scene, then Done and Next lists. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/BuildStatus) |
@@ -406,10 +406,11 @@ Render an OpenUI Lang text stream with `TensquadsRenderer` from `@tensquads/ui/o
 ```tsx
 import { TensquadsRenderer } from "@tensquads/ui/openui";
 
-export function GeneratedPanel({ stream }: { stream: string | null }) {
+export function GeneratedPanel({ stream, isStreaming }: { stream: string | null; isStreaming: boolean }) {
   return (
     <TensquadsRenderer
       stream={stream}
+      isStreaming={isStreaming}
       locale="en"
       onError={(errors) => {
         if (errors.length > 0) console.error(errors);
@@ -421,7 +422,7 @@ export function GeneratedPanel({ stream }: { stream: string | null }) {
 
 The entry also exports `defineComponent`, `getRegisteredComponents`, and `createTensquadsLibrary(locale)`. Components register typed, serializable props. The renderer creates its library lazily and reports parse and render errors through `onError` (calling it with `[]` when a render has no errors or errors clear).
 
-Pass the chat's active locale to the renderer. See the [renderer locale contract](packages/ui/src/openui/TensquadsRenderer.md) for built-in copy and component overrides.
+Pass the chat's active locale and set `isStreaming` to `true` until the reply ends. See the [renderer reference](packages/ui/src/openui/TensquadsRenderer.md) for locale overrides, argument repair and action handling.
 
 OpenUI Lang calls take positional arguments in the exact order of each component's signature in its `X.md` doc (matching its `X.openui.schema.ts` declaration order). Trailing optional arguments (marked with `?`) may be omitted. Pass `null` to skip a non-nullable optional argument before a later argument; if it has a default, `null` applies that default. For a nullable argument, `null` is a value with the meaning given in the component doc. For example, CompetitorMap uses `null` to hide its radius or clear its selection. Check the component doc before passing `null`. Passing `null` for a non-nullable required parameter without a default fails validation.
 

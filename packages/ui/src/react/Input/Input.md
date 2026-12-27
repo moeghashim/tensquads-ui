@@ -19,6 +19,8 @@ export function WebsiteField() {
 
 Use `Input(label, placeholder?, value?, variant?, disabled?, readOnly?, name?)`. The OpenUI definition accepts a required accessible `label`, `placeholder`, `value`, `variant`, `disabled`, and `readOnly`, plus an optional `name` as its last positional prop. Inside [Form](../Form/Form.md), its name defaults to the accessible label and its current value is included in action events. Streaming and locked renderers disable edits. This definition does not accept event handlers or arbitrary React nodes.
 
+The OpenUI definition draws the label above the input, inside and outside a form.
+
 `InputGroup` and `InputClear`, with `InputGroupProps` and `InputClearProps`, wrap the remaining public input parts. Put `Input` and a named `InputClear` inside `InputGroup`. The clear button appears when text can be cleared. Pressing it clears the value, reports `clear-press`, and focuses the input. All parts preserve SDK slots, `render`, class callbacks, and native props.
 
 OpenUI values update as the stream grows. The input remains editable after generation. Use React for group compositions; this OpenUI definition exposes only a single input.

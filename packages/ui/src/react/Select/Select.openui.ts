@@ -37,7 +37,7 @@ function StreamedSelect({ props }: { props: z.infer<typeof selectProps> }) {
 	const name = props.name ?? props.label;
 	const options = props.options;
 	const field = useFormValue(name, props.value ?? "", "Select", true);
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	return createElement(
 		"div",
 		{ className: "ts-select-field" },

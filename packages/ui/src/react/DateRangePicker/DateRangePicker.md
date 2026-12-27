@@ -65,4 +65,6 @@ The picker also forwards other UI SDK DatePicker props, such as `name`, `require
 
 Use `DateRangePicker(label, defaultValue?, min?, max?, presets?, disabled?, invalid?)`. Dates are Gregorian ISO strings. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Use the React component when the host needs to handle changes.
 
+The OpenUI definition draws the label above the control, inside and outside a form.
+
 Motion recipe: Enter and exit on the calendar popup (`--ts-duration-enter`, `--ts-ease-enter` on entry; `--ts-duration-exit`, `--ts-ease-exit` on exit). Reduced motion replaces movement with a fade. Motion recipes adapt ideas from UI Stacks.

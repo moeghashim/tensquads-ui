@@ -7,6 +7,7 @@ import { type ActionHandler, ActionHandlerContext } from "../../openui/action-ha
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import type { Locale } from "../../schemas/index.js";
 import { TaskQueue } from "./TaskQueue.js";
 import { propsSchema, TaskQueueOpenUISpec } from "./TaskQueue.openui.schema.js";
@@ -57,12 +58,19 @@ export const TaskQueueOpenUI: OpenUIComponentDefinition = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const parsed = propsSchema.safeParse(props);
+		const unsent = useUnsent(parsed.success && parsed.data.tasks.some((task) => task.state !== "done"));
 		if (!parsed.success) {
 			if (streaming) return null;
 			throw parsed.error;
 		}
-		return createElement(SyncedTaskQueue, { data: parsed.data, locale, onAction, disabled: streaming });
+		return createElement(
+			"div",
+			// The title comes after the tasks. Until then the default title is not shown.
+			{ "data-title-pending": streaming && parsed.data.title === undefined ? "" : undefined },
+			createElement(SyncedTaskQueue, { data: parsed.data, locale, onAction, disabled: controlsDisabled || unsent }),
+		);
 	},
 });
 

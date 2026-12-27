@@ -1,0 +1,15 @@
+Sales were **SAR 40,310** over the last 7 days, **up 9.2%** (SAR 3,410) on the 7 days before. Friday was your strongest day.
+
+```openui
+root = Card("Sales, last 7 days", "Monday to Sunday", "", [stats, chart, dishes], "", false, "default", "default")
+stats = Card("This week", "", "", [total, orders, avg], "", true, "inset", "stat-grid")
+total = StatTile("Sales", "40,310", "", "SAR", "vs SAR 36,900 before", {text: "+9.2%", tone: "positive"})
+orders = StatTile("Orders", "612")
+avg = StatTile("Average order", "65.90", "", "SAR")
+chart = BarChart([{label: "Mon", value: 4210}, {label: "Tue", value: 3980}, {label: "Wed", value: 4550}, {label: "Thu", value: 6120}, {label: "Fri", value: 8240}, {label: "Sat", value: 7900}, {label: "Sun", value: 5310}], [], [4, 5], "Daily sales in SAR")
+dishes = Bars([{label: "Smash classic", value: 214, display: "214", highlight: true}, {label: "Truffle double", value: 131, display: "131"}, {label: "Chicken crisp", value: 118, display: "118"}, {label: "Loaded fries", value: 97, display: "97"}, {label: "Halloumi stack", value: 52, display: "52"}], "ranked", "Top dishes")
+```
+
+**Needs you:**
+- **Refund:** Noura's order #1042 (SAR 142) arrived cold, with a photo attached. It's above SAR 100, so you need to decide.
+- **Supplier order:** Giza is waiting for your approval to order buns.

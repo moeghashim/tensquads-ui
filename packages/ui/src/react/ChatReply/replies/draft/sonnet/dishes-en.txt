@@ -1,0 +1,16 @@
+Your Smash classic leads with **214 sold**, well ahead of Truffle double at 131. The figures are units sold; the data doesn't give a period or revenue per dish.
+
+```openui
+root = Bars([a, b, c, d, e], "ranked", "Units sold, top five dishes")
+a = {label: "Smash classic", value: 214, display: "214", highlight: true}
+b = {label: "Truffle double", value: 131, display: "131"}
+c = {label: "Chicken crisp", value: 118, display: "118"}
+d = {label: "Loaded fries", value: 97, display: "97"}
+e = {label: "Halloumi stack", value: 52, display: "52"}
+```
+
+Halloumi stack sells about a quarter as many as Smash classic. Recent price and menu changes: Smash classic went from SAR 29 to SAR 31 on 11 Dec, and Truffle double was added at SAR 48 on 3 Dec.
+
+```openui
+root = Suggestions([{label: "Sales this week", prompt: "How did sales do this week?"}, {label: "Busiest hours", prompt: "When are we busiest?"}])
+```

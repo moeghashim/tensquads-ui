@@ -27,6 +27,8 @@ Numeric values announce changes politely by default. In React, pass `aria-live="
 
 Motion recipes: Rolling digits (`--ts-ease-move`, `--ts-stagger`) on numeric `value` updates (Latin and Arabic-Indic digits) and Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`) on the sparkline along the inline direction. Reduced motion replaces rolling and growing with fades. Motion recipes adapt ideas from UI Stacks.
 
+In a reply, the footer wraps to more lines, so that its number is not cut.
+
 ## Props
 
 `StatTile` also forwards native `<article>` attributes, `className` and `style`. `aria-live="off"` turns off the value's live region.

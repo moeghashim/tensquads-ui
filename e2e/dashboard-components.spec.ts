@@ -18,10 +18,13 @@ for (const name of ["Card", "PageHeader", "StatTile"] as const) {
 			await page.setViewportSize({ width, height: 900 });
 			if (name === "Card" || name === "StatTile") {
 				const grid = examples.locator(".ts-stat-grid").first();
-				await expect(grid).toHaveCSS("display", "grid");
-				expect(
-					await grid.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length),
-				).toBe(columns);
+				// The Card preview is the OpenUI stat-grid group, which wraps its tiles. The tile places below say how.
+				if (name === "StatTile") {
+					await expect(grid).toHaveCSS("display", "grid");
+					expect(
+						await grid.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length),
+					).toBe(columns);
+				}
 				const tiles = grid.locator('[data-slot="stat-tile"]');
 				const first = await tiles.nth(0).boundingBox();
 				const second = await tiles.nth(1).boundingBox();

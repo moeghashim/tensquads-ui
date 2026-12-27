@@ -10,12 +10,16 @@ import { BarsOpenUISpec, BarsPropsSchema } from "./Bars.openui.schema.js";
 
 function BarsOpenUIView({ props }: { props: z.infer<typeof BarsPropsSchema> }) {
 	const contextLocale = useContext(OpenUILocaleContext);
+	const badge = props.highlightLabel?.trim() ?? "";
+	// A badge that repeats the name of its row says nothing.
+	const repeats = props.rows.some((row) => row.highlight && row.label.trim() === badge);
 	return createElement(Bars, {
 		rows: props.rows,
 		style: props.style ?? undefined,
 		caption: props.caption ?? undefined,
 		target: props.target ?? undefined,
-		highlightLabel: props.highlightLabel ?? undefined,
+		// No badge unless the stream names one: a highlighted dish is not "You".
+		highlightLabel: repeats ? "" : badge,
 		locale: props.locale ?? contextLocale,
 	});
 }

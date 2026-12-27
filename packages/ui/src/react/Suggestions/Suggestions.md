@@ -44,6 +44,8 @@ Each pill is a UI SDK `Button` reachable with Tab and activated with Enter or Sp
 
 Use `Suggestions(items, label?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Selecting a pill sends the prompt as a chat action turn (D23). Pills disable while streaming or locked.
 
+Inside a `ChatReply` OpenUI block, suggestions start at the start edge of the reply.
+
 ## Credits
 
 Takes the follow-up suggestion pills idea from UI Stacks (MIT), rebuilt on UI SDK `Button` and Agent-UI tokens.

@@ -1,0 +1,10 @@
+أضفتُ نموذج منتج جديد. أكمل البيانات وأرسله لأضيف المنتج إلى القائمة.
+
+```openui
+root = Form("add-product", [name, category, price, description, available], "إضافة المنتج", {type: "add-product"})
+name = Field("اسم المنتج", "name", "مثال: برجر الجبن المدخن")
+category = Select("التصنيف", ["برجر", "دجاج", "مقبلات", "مشروبات", "حلويات"], null, "اختر التصنيف")
+price = CurrencyInput("السعر", "SAR", null, "٣٥")
+description = Textarea("الوصف", "المكونات أو ما يميز المنتج")
+available = Switch("متاح للبيع الآن", true)
+```

@@ -1,0 +1,8 @@
+Sales this week were **SAR 40,310**, up about **9%** on the previous 7 days (SAR 36,900). You took 612 orders at an average of SAR 65.90.
+
+Friday was the strongest day at SAR 8,240, and Saturday and Sunday together brought in SAR 13,210. Thursday also rose sharply to SAR 6,120. Monday was the quietest day at SAR 4,210.
+
+```openui
+root = BarChart(days, [], [4, 4], "Sales by day, SAR", "en")
+days = [{"label": "Mon", "value": 4210}, {"label": "Tue", "value": 3980}, {"label": "Wed", "value": 4550}, {"label": "Thu", "value": 6120}, {"label": "Fri", "value": 8240}, {"label": "Sat", "value": 7900}, {"label": "Sun", "value": 5310}]
+```

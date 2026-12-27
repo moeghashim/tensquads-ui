@@ -1,0 +1,12 @@
+This month you made three menu changes:
+
+- **3 Dec:** Added Truffle double at 48 SAR. It has sold 131 orders so far, third-best among your dishes.
+- **11 Dec:** Smash classic went from 29 to 31 SAR. It's still your top seller at 214 orders.
+- **20 Dec:** Removed Beet burger.
+
+```openui
+root = Timeline("Menu changes in December", [e1, e2, e3], "vertical")
+e1 = {id: "truffle-double", title: "Truffle double added", time: "3 Dec", description: "Added at 48 SAR", tone: "success"}
+e2 = {id: "smash-classic", title: "Smash classic price raised", time: "11 Dec", description: "From 29 to 31 SAR", tone: "info"}
+e3 = {id: "beet-burger", title: "Beet burger removed", time: "20 Dec", description: "Taken off the menu", tone: "warning"}
+```

@@ -116,4 +116,9 @@
 	[data-slot="time-input-segment"].ts-time-input__segment[data-readonly] {
 		color: var(--ts-text-secondary);
 	}
+
+	/* AM and PM are wider than two digits. */
+	input[data-slot="time-input-segment"].ts-time-input__segment[data-type="dayPeriod"] {
+		inline-size: calc(3ch + var(--ts-space-2));
+	}
 }

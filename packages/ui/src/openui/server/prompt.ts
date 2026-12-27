@@ -79,7 +79,7 @@ const CHOICES: readonly (readonly [
 				? 'StatTile, 2 to 4 in a Card with layout "stat-grid" that holds only the tiles'
 				: "StatTile, 2 to 4",
 	],
-	["BarChart", "A change over days or hours", () => "BarChart"],
+	["BarChart", "A change over days or hours", () => "BarChart. Name the bar that your text is about in `highlight`"],
 	["Bars", "A ranking or comparison of amounts", () => "Bars"],
 	["Distribution", "Parts of a whole", () => "Distribution"],
 	["DataTable", "Records or options with several facts", () => "DataTable"],
@@ -128,10 +128,10 @@ const EXAMPLES: readonly Example[] = [
 		components: ["BarChart"],
 		code: {
 			en: [
-				'root = BarChart([{label: "Mon", value: 1510}, {label: "Tue", value: 1820}, {label: "Wed", value: 2240}], null, null, "Sales by day in SAR")',
+				'root = BarChart([{label: "Mon", value: 1510}, {label: "Tue", value: 1820}, {label: "Wed", value: 2240}], null, "Wed", "Sales by day in SAR")',
 			],
 			ar: [
-				'root = BarChart([{label: "الاثنين", value: 1510}, {label: "الثلاثاء", value: 1820}, {label: "الأربعاء", value: 2240}], null, null, "المبيعات اليومية بالريال")',
+				'root = BarChart([{label: "الاثنين", value: 1510}, {label: "الثلاثاء", value: 1820}, {label: "الأربعاء", value: 2240}], null, "الأربعاء", "المبيعات اليومية بالريال")',
 			],
 		},
 	},
@@ -410,7 +410,7 @@ export function buildSystemPrompt({
 		`## ${chat ? "Block syntax" : "Syntax"}`,
 		`- One statement on each line: \`name = ComponentName(first, second)\`. The first line is \`root = ...\`${spec.root ? `, and it is a ${spec.root}` : ""}. Later lines define the names that it uses.`,
 		'- Arguments go by position. `?` marks an optional argument. Leave out optional arguments at the end. To skip one in the middle, write null. Never write "" for an empty argument and never write argument names.',
-		'- Values: "text", 12.5, true, null, [list], {key: value}. Use each name that you define.',
+		'- Values: "text", 12.5, true, null, [list], {key: value}. Use each name that you define. Define each name that you use. Write the final values at once, never a placeholder.',
 	];
 	const choices = CHOICES.flatMap(([component, answer, use]) => {
 		const advice = ours.has(component) ? use(ours) : undefined;

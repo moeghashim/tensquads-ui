@@ -12,7 +12,7 @@ export const FieldOpenUI: OpenUIComponentDefinition = defineComponent({
 	...FieldOpenUISpec,
 	component: ({ props }) => {
 		const field = useTextField(props.name, props.value ?? "", "Field");
-		const disabled = props.disabled || field.isStreaming;
+		const disabled = props.disabled || field.disabled;
 		return createElement(
 			Field,
 			{ name: props.name, disabled, invalid: Boolean(props.error) },

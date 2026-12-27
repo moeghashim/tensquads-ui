@@ -25,6 +25,7 @@ export const BarsPropsSchema = z.object({
 
 export const BarsOpenUISpec = {
 	name: "Bars",
-	description: "Ranked horizontal bars or compact progress rows, with optional highlighted row and target marker.",
+	description:
+		"Ranked horizontal bars or compact progress rows, with optional highlighted row and target marker. highlightLabel is a word such as You or Best, not the name of the row.",
 	props: BarsPropsSchema,
 };

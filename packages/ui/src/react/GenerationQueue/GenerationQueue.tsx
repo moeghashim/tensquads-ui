@@ -48,6 +48,10 @@ export type GenerationJob = {
 	meta?: string;
 };
 
+export function filterJobs(jobs: readonly GenerationJob[], filter: GenerationFilter) {
+	return filter === "all" ? jobs : jobs.filter((job) => job.type === filter);
+}
+
 export type GenerationQueueLabels = {
 	title: string;
 	filterLabel: string;
@@ -681,7 +685,7 @@ export function GenerationQueueContent({
 		else if (job.status === "failed") failedCount += 1;
 	}
 
-	const visibleJobs = activeFilter === "all" ? jobs : jobs.filter((job) => job.type === activeFilter);
+	const visibleJobs = filterJobs(jobs, activeFilter);
 	const liveSummary = formatLiveSummary(runningCount, queuedCount, failedCount, locale);
 
 	const filterOptions: readonly { value: GenerationFilter; label: string; count: number }[] = [
