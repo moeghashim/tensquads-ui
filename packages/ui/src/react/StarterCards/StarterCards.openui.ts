@@ -14,7 +14,7 @@ export const StarterCardsOpenUI: OpenUIComponentDefinition = defineComponent({
 	component: function OpenUIStarterCards({ props }) {
 		const locale = useContext(OpenUILocaleContext);
 		const isStreaming = useIsStreaming();
-		const unsent = useUnsent();
+		const unsent = useUnsent(Boolean(props.items?.length));
 		const triggerAction = useTriggerAction();
 		return createElement(StarterCards, {
 			items: props.items,

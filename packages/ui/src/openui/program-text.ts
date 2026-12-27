@@ -61,32 +61,37 @@ export function blankComments(text: string): string {
 export function readStatements(text: string): Statement[] {
 	const statements: Statement[] = [];
 	let line = 0;
+	let damaged = false;
 	while (line < text.length) {
 		STATEMENT.lastIndex = line;
 		const match = STATEMENT.exec(text);
 		if (!match) {
 			const next = text.indexOf("\n", line);
+			const rest = text.slice(line, next < 0 ? text.length : next).trim();
+			if (rest && !/^```(?:openui)?$/i.test(rest)) damaged = true;
 			line = next < 0 ? text.length : next + 1;
 			continue;
 		}
 		const expression = readItem(text, STATEMENT.lastIndex, true);
 		const end = expression.stop;
+		if (expression.item.start === expression.item.end || expression.damaged) damaged = true;
 		statements.push({ name: match[1]!, start: line, expression: expression.item, terminated: text[end] === "\n" });
 		line = end + 1;
 	}
-	return statements;
+	return { statements, damaged };
 }
 
 const WORD = /[$@\w.-]+/y;
 const BEFORE_BRACKET = /[ \t]*\(/y;
 
 /** Reads one expression up to a comma or closing bracket or, at the top level, a newline. */
-function readItem(text: string, from: number, top: boolean): { item: Item; stop: number } {
+function readItem(text: string, from: number, top: boolean): { item: Item; stop: number; damaged: boolean } {
 	let start = -1;
 	let end = from;
 	let index = from;
 	let parts = 0;
 	let closed = false;
+	let damaged = false;
 	let callName = "";
 	const nodes: Node[] = [];
 	for (; index < text.length; index += 1) {
@@ -97,12 +102,14 @@ function readItem(text: string, from: number, top: boolean): { item: Item; stop:
 			continue;
 		}
 		if (!top && (character === "," || character === ")" || character === "]" || character === "}")) break;
+		if (top && ")]}".includes(character)) damaged = true;
 		if (start < 0) start = index;
 		closed = false;
 		if (character === '"' || character === "'") {
 			let cursor = index + 1;
 			while (cursor < text.length && text[cursor] !== character) cursor += text[cursor] === "\\" ? 2 : 1;
 			closed = cursor < text.length;
+			if (!closed) damaged = true;
 			index = Math.min(cursor, text.length - 1);
 			parts += 1;
 		} else if (CLOSERS[character]) {
@@ -138,6 +145,7 @@ function readItem(text: string, from: number, top: boolean): { item: Item; stop:
 			nodes,
 		},
 		stop: index,
+		damaged,
 	};
 }
 
@@ -154,7 +162,7 @@ function readNode(text: string, open: number, callName: string): Node {
 			index = stop + 1;
 			continue;
 		}
-		node.end = stop + 1;
+		if (text[stop] === CLOSERS[bracket]) node.end = stop + 1;
 		break;
 	}
 	return node;

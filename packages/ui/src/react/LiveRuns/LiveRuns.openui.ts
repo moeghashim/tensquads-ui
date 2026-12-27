@@ -16,8 +16,8 @@ export const LiveRunsOpenUI: OpenUIComponentDefinition = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
-		const unsent = useUnsent();
 		const parsed = propsSchema.safeParse(props);
+		const unsent = useUnsent(parsed.success && parsed.data.runs.some((run) => run.state === "needs"));
 		if (!parsed.success) {
 			if (streaming) return null;
 			throw parsed.error;

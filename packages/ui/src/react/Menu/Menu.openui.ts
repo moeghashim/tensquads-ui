@@ -1,17 +1,22 @@
 "use client";
 
-import { createElement } from "react";
+import { useIsStreaming } from "@openuidev/react-lang";
+import { createElement, useContext } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { useUnsent } from "../../openui/unfinished.js";
+import { UnsentContext, useUnsent } from "../../openui/unfinished.js";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "./Menu.js";
 import { MenuOpenUISpec, menuPropsSchema } from "./Menu.openui.schema.js";
 
 export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
 	...MenuOpenUISpec,
 	component: function OpenUIMenu({ props }) {
-		const unsent = useUnsent();
+		const streaming = useIsStreaming();
+		const noteId = useContext(UnsentContext)?.noteId;
 		const { label, items: actions } = menuPropsSchema.parse(props);
+		const available = actions.some((item) => !item.disabled);
+		const unsent = useUnsent(available);
+		const disabled = streaming || unsent;
 		const dangerItems = actions.filter((item) => item.danger);
 		if (dangerItems.length > 1) throw new Error("Menu supports one destructive item");
 		const dangerItem = dangerItems[0];
@@ -41,11 +46,15 @@ export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
 			Menu,
 			{
 				onAction: (value) => {
-					if (unsent) return;
+					if (disabled) return;
 					document.dispatchEvent(new CustomEvent("tensquads:menu-action", { detail: { value } }));
 				},
 			},
-			createElement(MenuTrigger, { "aria-label": label, disabled: unsent }, label),
+			createElement(
+				MenuTrigger,
+				{ "aria-label": label, disabled, "aria-describedby": available ? noteId : undefined },
+				label,
+			),
 			createElement(MenuContent, { side: "bottom", align: "start" }, ...children),
 		);
 	},

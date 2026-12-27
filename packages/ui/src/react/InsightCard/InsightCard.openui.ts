@@ -15,7 +15,7 @@ function InsightCardOpenUIView({ props }: { props: z.infer<typeof InsightCardPro
 	const contextLocale = useContext(OpenUILocaleContext);
 	const onAction = useContext(ActionHandlerContext);
 	const isStreaming = useIsStreaming();
-	const unsent = useUnsent();
+	const unsent = useUnsent(Boolean(props.actionLabel));
 	const locale = props.locale ?? contextLocale;
 
 	return createElement(InsightCard, {

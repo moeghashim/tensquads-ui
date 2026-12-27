@@ -33,12 +33,12 @@ export const BarChartOpenUI: OpenUIComponentDefinition = defineComponent({
 			locale,
 			formatValue: locale === "ar" ? undefined : groupThousands,
 		});
-		if (!props.label) return chart;
 		// The chart has the label as its name already, so the caption that shows it is not read again.
 		return createElement(
 			"div",
 			{ className: "ts-titled-chart" },
-			createElement("span", { className: "ts-titled-chart__title", "aria-hidden": true }, props.label),
+			props.label &&
+				createElement("span", { className: "ts-titled-chart__title", "aria-hidden": true }, props.label),
 			chart,
 		);
 	},

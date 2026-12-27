@@ -74,6 +74,8 @@ for (const width of [390, 720]) {
 				.evaluateAll((controls) => controls.map((control) => control.getBoundingClientRect().height));
 			expect(heights).toHaveLength(5);
 			expect(new Set(heights).size).toBe(1);
+			const results = await axeBuilder(page).include("main .ts-chat-reply").analyze();
+			expect(results.violations).toEqual([]);
 		});
 	}
 }

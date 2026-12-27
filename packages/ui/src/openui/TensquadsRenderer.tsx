@@ -4,11 +4,12 @@ import { Renderer, type RendererProps } from "@openuidev/react-lang";
 import { type JSX, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../schemas/index.js";
 import { type ActionHandler, ActionHandlerContext } from "./action-handler.js";
+import { hasRejectedComponent } from "./define-component.js";
 import { createFieldTracker, FieldTrackerContext } from "./form-fields.js";
 import { createTensquadsLibrary } from "./library.js";
 import { OpenUILocaleContext } from "./locale.js";
 import { preparer } from "./prepare-program.js";
-import { isUnsent, NOTHING_UNSENT, UnsentContext } from "./unfinished.js";
+import { UNSENT_LINES, UnsentContext, useProgramNote } from "./unfinished.js";
 
 export type TensquadsRendererProps = Omit<RendererProps, "response" | "library" | "onAction"> & {
 	stream: string | null;
@@ -22,20 +23,25 @@ export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }:
 	const library = createTensquadsLibrary(locale);
 	const streaming = Boolean(props.isStreaming);
 	const prepared = useMemo(() => {
-		if (stream === null) return { program: null, unsent: NOTHING_UNSENT, undefinedNames: [] };
+		if (stream === null) return { program: null, damaged: false, undefinedNames: [] };
 		let schema = schemas.get(library);
 		if (!schema) {
 			schema = library.toJSONSchema();
 			schemas.set(library, schema);
 		}
-		return preparer(schema).read(stream, { streaming });
+		const result = preparer(schema).read(stream, { streaming });
+		return {
+			...result,
+			damaged: result.damaged || hasRejectedComponent(result.root, library.components),
+		};
 	}, [stream, library, streaming]);
+	const note = useProgramNote(prepared.damaged);
 	const [fields] = useState(createFieldTracker);
 	// The one guard: every component sends through this.
 	const send: ActionHandler | undefined =
 		onAction &&
 		((event) => {
-			if (isUnsent(prepared.unsent, event.formName)) return false;
+			if (streaming || prepared.damaged) return false;
 			return onAction({ ...event, formState: fields.filter(event.formState) });
 		});
 	const { undefinedNames } = prepared;
@@ -57,8 +63,13 @@ export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }:
 		<ActionHandlerContext value={send}>
 			<FieldTrackerContext value={fields}>
 				<OpenUILocaleContext value={locale}>
-					<UnsentContext value={prepared.unsent}>
+					<UnsentContext value={note}>
 						<Renderer {...props} onAction={send} response={prepared.program} library={library} />
+						{note.noteId && (
+							<p id={note.noteId} className="ts-form__unsent">
+								{UNSENT_LINES.part[locale]}
+							</p>
+						)}
 					</UnsentContext>
 				</OpenUILocaleContext>
 			</FieldTrackerContext>

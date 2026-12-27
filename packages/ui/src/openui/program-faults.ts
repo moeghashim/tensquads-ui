@@ -1,19 +1,11 @@
-// What a finished program lost: forms without all their children, and calls whose content nothing defines. The parser
-// drops these without a trace in what it draws, so this compares the text of the program with the parsed result.
-
 import { type ASTNode, parseExpression, tokenize } from "@openuidev/lang-core";
 import type { Statement } from "./program-text.js";
 
 const NOT_ELEMENTS = new Set(["Action", "Query", "Mutation"]);
 
-type Element = { type: "element"; typeName: string; props: Record<string, unknown> };
-
-const isElement = (value: unknown): value is Element => (value as Element | null)?.type === "element";
-
 export function inspect(
 	source: string,
 	statements: Statement[],
-	root: unknown,
 	/** For each argument of a component, whether it is required. */
 	required: (component: string) => boolean[],
 ) {
@@ -45,30 +37,32 @@ export function inspect(
 	}
 
 	const undefinedNames = new Set<string>();
-	const forms: { name: string; children: number }[] = [];
-	const counts = new Map<string, number>();
-
-	/** The number of components that a node names. A name is counted once, so that repeated names stay cheap. */
-	function count(node: ASTNode): number {
+	const visited = new Set<string>();
+	let lost = false;
+	function visit(node: ASTNode) {
 		switch (node.k) {
 			case "Ref": {
-				let found = counts.get(node.n);
-				if (found === undefined) {
-					counts.set(node.n, 0);
-					const target = expression(node.n);
-					found = target ? count(target) : 0;
-					counts.set(node.n, found);
-				}
-				return found;
+				if (visited.has(node.n)) return;
+				visited.add(node.n);
+				const target = expression(node.n);
+				if (target) visit(target);
+				return;
 			}
 			case "Arr":
-				return node.els.reduce((sum, element) => sum + count(element), 0);
+				for (const element of node.els) {
+					if (element.k === "Ref" && follow(element)?.k === "Null") lost = true;
+					visit(element);
+				}
+				return;
 			case "Obj":
-				return node.entries.reduce((sum, [, value]) => sum + count(value), 0);
+				for (const [, value] of node.entries) visit(value);
+				return;
 			case "Comp": {
-				if (node.fn || NOT_ELEMENTS.has(node.name)) return 0;
+				if (node.fn || NOT_ELEMENTS.has(node.name)) return;
 				const needed = required(node.name);
 				for (const [index, argument] of node.args.entries()) {
+					if (index >= needed.length) break;
+					visit(argument);
 					const value = follow(argument);
 					if (!value) {
 						if (needed[index] && argument.k === "Ref") undefinedNames.add(argument.n);
@@ -76,39 +70,11 @@ export function inspect(
 						for (const element of value.els) if (element.k === "Ref") undefinedNames.add(element.n);
 					}
 				}
-				const inner = node.args.map(count);
-				const [name, children] = node.args;
-				const formName = node.name === "Form" && name ? follow(name) : undefined;
-				if (formName?.k === "Str") forms.push({ name: formName.v, children: children ? count(children) : 0 });
-				return 1 + inner.reduce((sum, value) => sum + value, 0);
 			}
-			default:
-				return 0;
 		}
 	}
 
 	const entry = named.has("root") ? "root" : statements[0]?.name;
-	if (entry) count({ k: "Ref", n: entry });
-
-	/** For each form of the parsed program, the fewest components that one with its name drew. */
-	const drawn = new Map<string, number>();
-	function elements(value: unknown): number {
-		if (isElement(value)) {
-			const inner = elements(Object.values(value.props));
-			if (value.typeName === "Form") {
-				const name = String(value.props["name"]);
-				const children = elements(value.props["children"]);
-				drawn.set(name, Math.min(children, drawn.get(name) ?? children));
-			}
-			return 1 + inner;
-		}
-		if (Array.isArray(value)) return value.reduce<number>((sum, item) => sum + elements(item), 0);
-		return value && typeof value === "object" ? elements(Object.values(value)) : 0;
-	}
-	elements(root);
-
-	const brokenForms = new Set(
-		forms.filter((form) => (drawn.get(form.name) ?? form.children) < form.children).map((form) => form.name),
-	);
-	return { brokenForms, undefinedNames: [...undefinedNames] };
+	if (entry) visit({ k: "Ref", n: entry });
+	return { lost, undefinedNames: [...undefinedNames] };
 }

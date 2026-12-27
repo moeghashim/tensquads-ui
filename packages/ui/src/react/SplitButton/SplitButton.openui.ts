@@ -15,7 +15,7 @@ function OpenUISplitButton({ props }: { props: z.infer<typeof propsSchema> }) {
 	const triggerAction = useTriggerAction();
 	const formName = useFormName();
 	const isStreaming = useIsStreaming();
-	const unsent = useUnsent();
+	const unsent = useUnsent(!props.disabled);
 	const { label, items, variant, menuLabel, disabled } = propsSchema.parse(props);
 
 	return createElement(SplitButton, {

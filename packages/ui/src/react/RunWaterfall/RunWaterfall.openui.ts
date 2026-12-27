@@ -82,8 +82,20 @@ function RunWaterfallOpenUIView({ props }: { props: z.infer<typeof runWaterfallP
 	const locale = props.locale ?? rendererLocale;
 	const onAction = useContext(ActionHandlerContext);
 	const streaming = useIsStreaming();
-	const unsent = useUnsent();
 	const [locked, setLocked] = useState(false);
+	const unsent = useUnsent(
+		Boolean(
+			!locked &&
+				onAction &&
+				(props.state !== "done" ||
+					props.steps.some(
+						(step) =>
+							step.status === "failed" ||
+							step.detail?.retryable ||
+							step.children?.some((child) => child.status === "failed" || child.detail?.retryable),
+					)),
+		),
+	);
 
 	return createElement(RunWaterfall, {
 		title: props.title,

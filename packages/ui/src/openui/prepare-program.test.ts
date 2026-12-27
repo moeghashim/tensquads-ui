@@ -142,7 +142,7 @@ describe("a repair only when the value is proved to fit", () => {
 		expect(repair(`root = BarChart(${points}, h)\nh = [0,0]`)).toBe(`root = BarChart(${points}, null, h)\nh = [0,0]`);
 	});
 
-	it.each(["[true]", '[{key:"x"}]', '["a", "b"]', "[1, 2, 3]", "[0]", "[$x, 1]"])(
+	it.each(["[true]", '[{key:"x"}]', '["a", "b"]', "[1, 2, 3]", "[0]", "[$x, 1]", "[0, missing, 1]", "[0, missing]"])(
 		"leaves a call with %s where keys go",
 		(value) => {
 			for (const program of [
@@ -153,6 +153,16 @@ describe("a repair only when the value is proved to fit", () => {
 			}
 		},
 	);
+
+	it("does not turn an unknown object entry into a nullable value", () => {
+		const data = { type: "object", properties: { value: { anyOf: [{ type: "number" }, { type: "null" }] } } };
+		const widget = { properties: { label: { type: "string" }, data }, required: ["data"] };
+		const prepare = preparer({ $defs: { Widget: widget } }).prepare;
+		for (const program of ["root = Widget({value: missing})", "root = Widget(d)\nd = {value: missing}"]) {
+			expect(prepare(program)).toBe(program);
+		}
+		expect(prepare("root = Widget({value: null})")).toBe("root = Widget(null, {value: null})");
+	});
 
 	it.each([16, 40])("bounds the work for names that double %i times", (depth) => {
 		const names = Array.from({ length: depth }, (_, i) => `x${i + 1} = [x${i}, x${i}]`);

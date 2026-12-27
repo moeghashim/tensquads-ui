@@ -2,10 +2,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { ChatReply } from "../react/ChatReply/ChatReply.js";
 import { TensquadsRenderer } from "./TensquadsRenderer.js";
 
 afterEach(cleanup);
 beforeAll(() => {
+	Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
 	Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
 });
 
@@ -54,7 +56,7 @@ const CUTS = [
 ] as const;
 
 describe("a program that stopped early sends nothing", () => {
-	it.each(SENDERS)("%s", async (_, program) => {
+	it.each(SENDERS)("%s", async (name, program) => {
 		const complete = vi.fn(() => false);
 		const whole = render(<TensquadsRenderer stream={program} onAction={complete} />);
 		await pressAll(whole.container);
@@ -67,6 +69,9 @@ describe("a program that stopped early sends nothing", () => {
 				const view = render(<TensquadsRenderer stream={program + cut} onAction={onAction} {...props} />);
 				await pressAll(view.container);
 				expect(onAction, cut).not.toHaveBeenCalled();
+				if (name !== "Form" && name !== "ApprovalCard") {
+					expect(screen.getByText("This part is not complete. Ask for it again.")).toBeInTheDocument();
+				}
 				view.unmount();
 			}
 		}
@@ -84,13 +89,33 @@ describe("a program that stopped early sends nothing", () => {
 		expect(onAction).not.toHaveBeenCalled();
 	});
 
-	it("does not send a menu action", async () => {
+	it.each(["streaming", "locked", "damaged"] as const)("blocks an open menu when %s", (state) => {
 		const sent = vi.fn();
 		document.addEventListener("tensquads:menu-action", sent);
-		render(<TensquadsRenderer stream={`${fixture("Menu")}\nzz = Card(`} isStreaming={false} />);
-		await settle();
-		expect(screen.getAllByRole("button")[0]).toBeDisabled();
-		document.removeEventListener("tensquads:menu-action", sent);
+		try {
+			const program = fixture("Menu");
+			const reply = (tail = "") => ["```openui", program + tail, "```"].join("\n");
+			const { rerender } = render(<ChatReply reply={reply()} />);
+			const trigger = () => screen.getByRole("button", { name: "Actions" });
+			fireEvent.click(trigger());
+			rerender(
+				<ChatReply
+					reply={reply(state === "locked" ? "" : "\nzz = Card(")}
+					locked={state === "locked"}
+					isStreaming={state === "streaming"}
+				/>,
+			);
+			expect(trigger()).toBeDisabled();
+			fireEvent.click(screen.getByText("Open project"));
+			expect(sent).not.toHaveBeenCalled();
+			cleanup();
+			render(<ChatReply reply={reply()} />);
+			fireEvent.click(trigger());
+			fireEvent.click(screen.getByText("Open project"));
+			expect(sent).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ detail: { value: "open" } }));
+		} finally {
+			document.removeEventListener("tensquads:menu-action", sent);
+		}
 	});
 });
 
@@ -123,16 +148,71 @@ describe("a form that cannot be sent", () => {
 		["a named call of an unknown component", "[a, b]", 'a = Input("A")\nb = Unknown("Fee")\n'],
 		["a named field with a wrong value", "[a, b]", 'a = Input("A")\nb = Input({x:1})\n'],
 		["a field lost inside a container", '[Input("A"), c]', 'c = Card("x", null, null, [Unknown("Fee")])\n'],
-	])("is one with %s, and the others still send", async (_, children, rest) => {
+		["an invalid selection", '[Input("A"), Select("Size", ["S"], "XL")]', ""],
+		["a number outside its bounds", '[Input("A"), NumberInput("Count", 9, 1, 5)]', ""],
+	])("holds every form after losing %s", async (_, children, rest) => {
 		const onAction = vi.fn();
 		const stream = `root = Card("t", null, null, [f, g])\nf = Form("F", ${children}, "Save", {type:"S"})\ng = Form("G", [Input("B")], "Go", {type:"G"})\n${rest}`;
 		render(<TensquadsRenderer stream={stream} isStreaming={false} onAction={onAction} />);
 		await settle();
 		expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
 		expect(screen.getByRole("button", { name: "Save" })).toHaveAccessibleDescription(lines.en[0]);
-		await waitFor(() => expect(screen.getByRole("button", { name: "Go" })).toBeEnabled());
+		expect(screen.getByRole("button", { name: "Go" })).toBeDisabled();
 		fireEvent.click(screen.getByRole("button", { name: "Go" }));
-		expect(onAction).toHaveBeenCalledTimes(1);
+		expect(onAction).not.toHaveBeenCalled();
+	});
+});
+
+describe("actions in a damaged program", () => {
+	const pay = 'Button("Pay", "solid", "md", false, false, {type:"Pay"})';
+	const line = "This part is not complete. Ask for it again.";
+
+	it.each(["Card(]", "[1}", "{a:1]", "(1}", "Card([1})", 'Card("ok"))', "Card(])", ""])(
+		"holds Pay when the next expression is %j",
+		(tail) => {
+			const onAction = vi.fn();
+			render(<TensquadsRenderer stream={`root = ${pay}\nzz = ${tail}`} onAction={onAction} />);
+			const button = screen.getByRole("button", { name: "Pay" });
+			expect(button).toBeDisabled();
+			expect(button).toHaveAccessibleDescription(line);
+			fireEvent.click(button);
+			expect(onAction).not.toHaveBeenCalled();
+		},
+	);
+
+	it.each(["en", "ar"] as const)("explains a lost input once for both actions in %s", (locale) => {
+		const message = locale === "en" ? line : "هذا الجزء غير مكتمل. اطلبه مرة أخرى.";
+		const stream = `root = Card("Order", null, null, [Input({x:1}), ${pay}, ${pay}])`;
+		const { rerender } = render(<TensquadsRenderer stream={stream} locale={locale} />);
+		expect(screen.getByText(message)).toBeInTheDocument();
+		for (const button of screen.getAllByRole("button", { name: "Pay" })) {
+			expect(button).toBeDisabled();
+			expect(button).toHaveAccessibleDescription(message);
+		}
+		rerender(<TensquadsRenderer stream={'root = Button("View")\nzz = Card('} locale={locale} />);
+		expect(screen.queryByText(message)).toBeNull();
+	});
+
+	it("holds a sibling action when the parser omits a named null in a list", () => {
+		const stream = `root = Card("Order", null, null, [field, ${pay}])\nfield = null`;
+		render(<TensquadsRenderer stream={stream} />);
+		expect(screen.getByRole("button", { name: "Pay" })).toBeDisabled();
+	});
+
+	it("uses the existing form note when another action is held", () => {
+		const stream = `root = Card("Order", null, null, [${pay}, Form("F", [Input("A")], "Save", {type:"S"})])\nzz = Card(`;
+		render(<TensquadsRenderer stream={stream} />);
+		expect(screen.getByText("This form is not complete. Ask for it again.")).toBeInTheDocument();
+		expect(screen.queryByText(line)).toBeNull();
+	});
+
+	it("sends after repair when only a trailing argument is ignored", async () => {
+		const onAction = vi.fn();
+		const stream = `root = Card("Order", [${pay.slice(0, -1)}, "extra")])`;
+		render(<TensquadsRenderer stream={stream} onAction={onAction} />);
+		await waitFor(() => expect(screen.getByRole("button", { name: "Pay" })).toBeEnabled());
+		fireEvent.click(screen.getByRole("button", { name: "Pay" }));
+		expect(onAction).toHaveBeenCalledOnce();
 	});
 });
 

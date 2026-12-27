@@ -61,6 +61,16 @@ describe("the fields of a submitted form", () => {
 });
 
 describe("the bars while the highlight streams in", () => {
+	it("keeps the focused column when the caption arrives", () => {
+		const start = 'root = BarChart([{label:"Mon",value:1}], [], null, "Ord';
+		const { rerender } = render(<TensquadsRenderer stream={start} isStreaming />);
+		const column = screen.getByRole("button", { name: "Mon: 1" });
+		column.focus();
+		rerender(<TensquadsRenderer stream={start + 'ers")'} isStreaming />);
+		expect(screen.getByText("Orders")).toBeInTheDocument();
+		expect(column).toHaveFocus();
+	});
+
 	it("highlights nothing until the range is complete", () => {
 		const points = '[{label:"Mon",value:1},{label:"Tue",value:2},{label:"Wed",value:3}]';
 		const program = `root = BarChart(${points}, [], [0, 1])`;

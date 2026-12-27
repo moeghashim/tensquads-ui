@@ -58,8 +58,8 @@ export const TaskQueueOpenUI: OpenUIComponentDefinition = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
-		const unsent = useUnsent();
 		const parsed = propsSchema.safeParse(props);
+		const unsent = useUnsent(parsed.success && parsed.data.tasks.some((task) => task.state !== "done"));
 		if (!parsed.success) {
 			if (streaming) return null;
 			throw parsed.error;

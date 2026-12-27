@@ -18,7 +18,7 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 		const contextLocale = useContext(OpenUILocaleContext);
 		const locale = props.locale ?? contextLocale ?? "en";
 		const streaming = useIsStreaming();
-		const unsent = useUnsent();
+		const unsent = useUnsent("local");
 		const upgraded = props.risk !== undefined || props.expiresAt !== undefined || props.allowAlways !== undefined;
 		const card = createElement(ApprovalCard, {
 			request: {

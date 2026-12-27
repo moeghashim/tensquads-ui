@@ -14,7 +14,7 @@ export const SuggestionsOpenUI: OpenUIComponentDefinition = defineComponent({
 	component: function OpenUISuggestions({ props }) {
 		const locale = useContext(OpenUILocaleContext);
 		const isStreaming = useIsStreaming();
-		const unsent = useUnsent();
+		const unsent = useUnsent(Boolean(props.items?.length));
 		const triggerAction = useTriggerAction();
 		return createElement(Suggestions, {
 			items: props.items,

@@ -46,7 +46,7 @@ A line that holds only `<br>` draws nothing.
 
 - An argument that sits right after skipped optional arguments moves to its own place. `Card("Setup", [form])` reads as `Card("Setup", null, null, [form])`. A name counts as what it points to. The renderer does this only when the parser reports a fault in the call and exactly one way, with the fewest inserted `null`s, removes it. It does not change a value, the order, or a call without a fault. `onError` still gets the faults that remain.
 - While a reply streams, a component gets no half text, object, or call. Finished statements show at once, a long list grows by whole items, and a form control appears when its call is complete.
-- A program that stops early can lack fields. Its forms cannot be submitted: a bracket or quote is still open, or a name has no statement. In a program with a `Form` or an `ApprovalCard`, an unfinished statement is left out, also without `isStreaming`.
+- Only `isStreaming={true}` trims unfinished statements. With the flag omitted or false, the renderer keeps the unfinished text. A streaming or damaged program cannot send any action. An unmatched bracket or quote, an undefined name, a dropped value or a rejected component holds every action in that program.
 - A field keeps what the reader typed when another field arrives before it.
 - Empty text for an optional text argument counts as absent.
 - A form submits only the fields that are on the page.

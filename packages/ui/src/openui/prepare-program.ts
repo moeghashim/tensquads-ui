@@ -12,7 +12,6 @@ import {
 } from "@openuidev/lang-core";
 import { inspect } from "./program-faults.js";
 import { blankComments, type Item, type Node, readStatements, type Statement } from "./program-text.js";
-import { NOTHING_UNSENT } from "./unfinished.js";
 
 export type PrepareOptions = { streaming?: boolean };
 
@@ -214,11 +213,11 @@ function createPreparer(schema: LibraryJSONSchema) {
 				case "Null":
 					return node;
 				case "Arr":
-					return { k: "Arr", els: node.els.flatMap((element) => resolve(element, seen) ?? []) };
+					return { k: "Arr", els: node.els.map((element) => resolve(element, seen) ?? UNKNOWN) };
 				case "Obj":
 					return {
 						k: "Obj",
-						entries: node.entries.map(([key, value]) => [key, resolve(value, seen) ?? { k: "Null" }]),
+						entries: node.entries.map(([key, value]) => [key, resolve(value, seen) ?? UNKNOWN]),
 					};
 				case "Comp":
 					return node.fn || ["Action", "Query", "Mutation"].includes(node.name) ? UNKNOWN : node;
@@ -343,7 +342,8 @@ function createPreparer(schema: LibraryJSONSchema) {
 	function read(text: string, { streaming = false }: PrepareOptions = {}) {
 		let program = text;
 		let source = blankComments(program);
-		let statements = readStatements(source);
+		const scanned = readStatements(source);
+		let { statements } = scanned;
 		let cutCall: Node | undefined;
 		const last = statements.at(-1);
 		// An open bracket or quote at the end means that the program stopped early.
@@ -355,7 +355,7 @@ function createPreparer(schema: LibraryJSONSchema) {
 			const kept = cut(program, last);
 			program = program.slice(0, last.start) + kept;
 			source = blankComments(program);
-			statements = readStatements(source);
+			statements = readStatements(source).statements;
 			if (kept) cutCall = statements.at(-1)?.expression.node;
 		}
 		let repaired = "";
@@ -365,18 +365,23 @@ function createPreparer(schema: LibraryJSONSchema) {
 			copied = offset;
 		}
 		const prepared = repaired + program.slice(copied);
-		let unsent = NOTHING_UNSENT;
-		let undefinedNames: string[] = [];
-		if (!streaming) {
-			const { root, meta } = parser.set(prepared, true);
-			const faults = inspect(source, statements, root, (name) =>
-				(components.get(name)?.params ?? []).map((param) => !param.skippable),
-			);
-			// A program that stopped early has an open end, or a name that nothing defines.
-			unsent = { all: open || meta.unresolved.length > 0, forms: faults.brokenForms };
-			undefinedNames = faults.undefinedNames;
-		}
-		return { program: prepared, unsent, undefinedNames };
+		if (streaming) return { program: prepared, damaged: false, undefinedNames: [], root: null };
+		const { root, meta } = parser.set(prepared, true);
+		const { lost, undefinedNames } = inspect(source, statements, (name) =>
+			(components.get(name)?.params ?? []).map((param) => !param.skippable),
+		);
+		return {
+			program: prepared,
+			damaged:
+				scanned.damaged ||
+				lost ||
+				open ||
+				meta.incomplete ||
+				meta.unresolved.length > 0 ||
+				meta.errors.some((error) => error.code !== "excess-args"),
+			undefinedNames,
+			root,
+		};
 	}
 
 	const prepare = (text: string, options?: PrepareOptions) => read(text, options).program;

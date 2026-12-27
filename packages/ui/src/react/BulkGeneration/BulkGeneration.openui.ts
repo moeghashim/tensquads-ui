@@ -16,7 +16,6 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 		const onAction = useContext(ActionHandlerContext);
 		const contextLocale = useContext(OpenUILocaleContext);
 		const streaming = useIsStreaming();
-		const unsent = useUnsent();
 		const parsed = propsSchema.safeParse(props);
 		const incomingStatus = parsed.success ? parsed.data.status : "review";
 		const incomingExcluded = parsed.success ? (parsed.data.excludedIds ?? []) : [];
@@ -27,6 +26,17 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 		const lock = useRef(false);
 		const [locked, setLocked] = useState(false);
 
+		const status = localStatus.incoming === incomingStatus ? localStatus.value : incomingStatus;
+		const excluded = localExcluded.signature === excludedSignature ? localExcluded.value : incomingExcluded;
+		const unsent = useUnsent(
+			parsed.success &&
+				!locked &&
+				status !== "applying" &&
+				(status !== "review" ||
+					parsed.data.rows.some(
+						(row) => row.status === "failed" || (row.status === "done" && !excluded.includes(row.id)),
+					)),
+		);
 		if (!parsed.success) {
 			if (streaming) return null;
 			throw parsed.error;
@@ -58,14 +68,14 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 			title: data.title,
 			instruction: data.instruction,
 			rows: data.rows,
-			status: localStatus.incoming === incomingStatus ? localStatus.value : incomingStatus,
+			status,
 			onStatusChange: (status) => {
 				if (currentStatus.current === incomingStatus) setLocalStatus({ incoming: incomingStatus, value: status });
 			},
 			costPerRow: data.costPerRow,
 			agent: data.agent,
 			locale,
-			excludedIds: localExcluded.signature === excludedSignature ? localExcluded.value : incomingExcluded,
+			excludedIds: excluded,
 			onExcludedIdsChange: (value) => setLocalExcluded({ signature: excludedSignature, value }),
 			applyProgress: data.applyProgress,
 			appliedSummary: data.appliedSummary,

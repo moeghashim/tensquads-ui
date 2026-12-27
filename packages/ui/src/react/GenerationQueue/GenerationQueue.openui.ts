@@ -16,11 +16,11 @@ export const GenerationQueueOpenUI: OpenUIComponentDefinition = defineComponent(
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
-		const unsent = useUnsent();
 		const locks = useRef(new Set<string>());
 		const [locked, setLocked] = useState<ReadonlySet<string>>(new Set());
 
 		const parsed = propsSchema.safeParse(props);
+		const unsent = useUnsent(parsed.success && parsed.data.jobs.length > 0);
 		if (!parsed.success) {
 			if (streaming) return null;
 			throw parsed.error;

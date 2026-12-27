@@ -1,28 +1,33 @@
 "use client";
 
-import { FormNameContext } from "@openuidev/react-lang";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useId, useLayoutEffect, useState } from "react";
 
-/**
- * What a finished program cannot send: everything when it stopped early, else the forms that lost a child. While it
- * streams nothing is held, because the controls wait for the end anyway.
- */
-export type Unsent = { all: boolean; forms: ReadonlySet<string> };
+type Notes = { shared: number; local: number };
 
-export const NOTHING_UNSENT: Unsent = { all: false, forms: new Set() };
-
-export const UnsentContext = createContext(NOTHING_UNSENT);
-
-export function isUnsent({ all, forms }: Unsent, formName: string | undefined): boolean {
-	return all || (formName !== undefined && forms.has(formName));
+export function useProgramNote(damaged: boolean) {
+	const id = useId();
+	const [notes, setNotes] = useState<Notes>({ shared: 0, local: 0 });
+	const noteId = damaged && notes.shared > 0 && !notes.local ? id : undefined;
+	return { damaged, noteId, setNotes };
 }
 
-/** True when a control in this place must not send. */
-export function useUnsent(): boolean {
-	return isUnsent(useContext(UnsentContext), useContext(FormNameContext));
+export const UnsentContext = createContext<ReturnType<typeof useProgramNote> | null>(null);
+
+export function useUnsent(action: boolean | "local"): boolean {
+	const context = useContext(UnsentContext);
+	const damaged = Boolean(context?.damaged);
+	const setNotes = context?.setNotes;
+	useLayoutEffect(() => {
+		if (!damaged || !action || !setNotes) return;
+		const kind = action === "local" ? "local" : "shared";
+		setNotes((notes) => ({ ...notes, [kind]: notes[kind] + 1 }));
+		return () => setNotes((notes) => ({ ...notes, [kind]: notes[kind] - 1 }));
+	}, [action, damaged, setNotes]);
+	return damaged;
 }
 
 export const UNSENT_LINES = {
+	part: { en: "This part is not complete. Ask for it again.", ar: "هذا الجزء غير مكتمل. اطلبه مرة أخرى." },
 	form: { en: "This form is not complete. Ask for it again.", ar: "هذا النموذج غير مكتمل. اطلبه مرة أخرى." },
 	request: { en: "This request is not complete. Ask for it again.", ar: "هذا الطلب غير مكتمل. اطلبه مرة أخرى." },
 } as const;

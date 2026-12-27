@@ -15,7 +15,7 @@ function AgentRunOpenUIView({ props }: { props: z.infer<typeof agentRunPropsSche
 	const locale = useContext(OpenUILocaleContext);
 	const onAction = useContext(ActionHandlerContext);
 	const streaming = useIsStreaming();
-	const unsent = useUnsent();
+	const unsent = useUnsent(Boolean(props.action || props.secondaryAction));
 
 	return createElement(AgentRun, {
 		agent: props.agent,

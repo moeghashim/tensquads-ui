@@ -1,5 +1,6 @@
 "use client";
 
+import { isElementNode } from "@openuidev/lang-core";
 import {
 	type ComponentRenderer,
 	type DefinedComponent,
@@ -11,6 +12,34 @@ import { z } from "zod/v4";
 
 // biome-ignore lint/suspicious/noExplicitAny: OpenUI definitions carry heterogeneous zod prop schemas.
 export type OpenUIComponentDefinition = DefinedComponent<any>;
+
+function normalize(definition: z.ZodObject, props: Record<string, unknown>) {
+	const normalized: Record<string, unknown> = { ...props };
+	const shape: z.core.$ZodShape = definition.shape;
+	for (const [key, schema] of Object.entries(shape)) {
+		const empty = normalized[key] === "";
+		const skipped = normalized[key] === null && !z.safeParse(schema, null).success;
+		if ((empty || skipped) && z.safeParse(schema, undefined).success) {
+			delete normalized[key];
+		}
+	}
+	return normalized;
+}
+
+export function hasRejectedComponent(root: unknown, components: Record<string, OpenUIComponentDefinition>): boolean {
+	const seen = new Set<object>();
+	function rejected(value: unknown): boolean {
+		if (!value || typeof value !== "object" || seen.has(value)) return false;
+		seen.add(value);
+		if (isElementNode(value)) {
+			const schema: z.ZodObject | undefined = components[value.typeName]?.props;
+			if (schema && !schema.safeParse(normalize(schema, value.props)).success) return true;
+			return rejected(value.props);
+		}
+		return Object.values(value).some(rejected);
+	}
+	return rejected(root);
+}
 
 export function defineComponent<T extends z.ZodObject>(definition: {
 	name: string;
@@ -27,15 +56,7 @@ export function defineComponent<T extends z.ZodObject>(definition: {
 		component: function OpenUIComponent({ props, ...context }) {
 			const streaming = useIsStreaming();
 			const drawn = useRef(false);
-			const normalized: Record<string, unknown> = { ...props };
-			const shape: z.core.$ZodShape = definition.props.shape;
-			for (const [key, schema] of Object.entries(shape)) {
-				const empty = normalized[key] === "";
-				const skipped = normalized[key] === null && !z.safeParse(schema, null).success;
-				if ((empty || skipped) && z.safeParse(schema, undefined).success) {
-					delete normalized[key];
-				}
-			}
+			const normalized = normalize(definition.props, props);
 			// Before the first item of a list arrives, its empty state would say something false.
 			const waiting = lists.some((key) => Array.isArray(normalized[key]) && !(normalized[key] as unknown[]).length);
 			if (streaming && waiting && !drawn.current) return null;
