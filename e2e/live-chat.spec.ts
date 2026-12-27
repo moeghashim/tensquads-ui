@@ -11,8 +11,9 @@ const route = "/templates/live-chat";
 test("the README check of the live chat passes", async ({ page }, testInfo) => {
 	test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
 	const readme = readFileSync(join(process.cwd(), "templates/live-chat/README.md"), "utf8");
-	const code = readme.match(/### Check it with Playwright\n\n```ts\n([\s\S]*?)```/)?.[1] ?? "";
-	expect(code.trim().split("\n").length).toBeLessThanOrEqual(12);
+	const code = readme.match(/### Check it with Playwright\n\n```ts\n([\s\S]*?)```/)?.[1]?.trim();
+	if (!code) throw new Error("The live chat README must include a nonempty Playwright example.");
+	expect(code.split("\n").length).toBeLessThanOrEqual(12);
 	const run = code
 		.replace('"/"', JSON.stringify(`${route}?locale=en&theme=light&frame=true`))
 		.replace('"chat.png"', JSON.stringify(testInfo.outputPath("chat.png")));
