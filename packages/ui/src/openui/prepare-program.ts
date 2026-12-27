@@ -340,16 +340,18 @@ function createPreparer(schema: LibraryJSONSchema) {
 			const items = list(node);
 			return items ? head + items : "";
 		}
-		if (components.get(node.name!)?.control) return "";
+		const component = components.get(node.name!);
+		if (component?.control) return "";
 		const items = complete(node.items);
 		const parts = items.length ? [program.slice(items[0]!.start, items.at(-1)!.end)] : [];
 		const last = node.items.at(-1);
 		if (last && !items.includes(last) && last.node?.kind === "list") {
 			const open = list(last.node);
 			if (open) parts.push(open);
-			// Without it, a call with no argument could mean "everything", as for the places of a map.
-			else if (!parts.length) parts.push("[]");
 		}
+		const first = component?.params[0];
+		if (!parts.length && first && options(first.schema).some((option) => option["type"] === "array"))
+			parts.push("[]");
 		// A call with no parts yet stays, so that a component that keeps its last good state is not removed.
 		return `${head}(${parts.join(", ")})`;
 	}

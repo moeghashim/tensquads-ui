@@ -43,6 +43,7 @@ export type Node = {
 	/** Offset after the closing bracket, or undefined while the node is open. */
 	end?: number;
 	items: Item[];
+	damaged?: boolean;
 };
 
 export type Statement = {
@@ -147,6 +148,7 @@ function readItem(text: string, from: number, top: boolean): { item: Item; stop:
 		} else if (CLOSERS[character]) {
 			const node = readNode(text, index, callName);
 			nodes.push(node);
+			if (node.damaged) damaged = true;
 			closed = node.end !== undefined;
 			index = (node.end ?? text.length) - 1;
 			parts += 1;
@@ -187,8 +189,10 @@ function readNode(text: string, open: number, callName: string): Node {
 	const node: Node = { kind, open, items: [], ...(kind === "call" ? { name: callName } : {}) };
 	let index = open + 1;
 	while (index < text.length) {
-		const { item, stop } = readItem(text, index, false);
+		const { item, stop, damaged } = readItem(text, index, false);
+		if (damaged || (kind === "object" && text[item.end - 1] === ":")) node.damaged = true;
 		if (item.end > item.start) node.items.push(item);
+		else if (text[stop] === ",") node.damaged = true;
 		if (stop >= text.length) break;
 		if (text[stop] === ",") {
 			index = stop + 1;

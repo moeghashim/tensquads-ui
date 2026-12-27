@@ -229,18 +229,47 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 			expect(screen.queryByText(line)).toBeNull();
 		});
 
-		it.each(["Card(]", "[1}", "{a:1]", "(1}", "Card([1})", 'Card("ok"))', "Card(])", "", '\nInput("Fee")'])(
-			"holds Pay when the next expression is %j",
-			(tail) => {
-				const onAction = vi.fn();
-				render(<TensquadsRenderer stream={`root = ${pay}\nzz = ${tail}`} onAction={onAction} />);
-				const button = screen.getByRole("button", { name: "Pay" });
-				expect(button).toBeDisabled();
-				expect(button).toHaveAccessibleDescription(line);
-				fireEvent.click(button);
-				expect(onAction).not.toHaveBeenCalled();
+		it.each(['Form("F", [], "Refund", action)', 'Button("Refund", "solid", "md", false, false, action)'])(
+			"holds inline and named refunds with a missing amount in %s",
+			(call) => {
+				const action = '{type:"Refund", params:{amount:, order:1042}}';
+				for (const stream of [`root = ${call.replace("action", action)}`, `root = ${call}\naction = ${action}`]) {
+					const onAction = vi.fn();
+					const view = render(<TensquadsRenderer stream={stream} onAction={onAction} />);
+					const refund = screen.getByRole("button", { name: "Refund" });
+					expect(refund).toBeDisabled();
+					fireEvent.click(refund);
+					expect(onAction).not.toHaveBeenCalled();
+					view.rerender(<TensquadsRenderer stream={stream.replace("amount:", "amount:50")} onAction={onAction} />);
+					expect(screen.getByRole("button", { name: "Refund" })).toBeEnabled();
+					view.unmount();
+				}
 			},
 		);
+
+		it.each([
+			"[1,,2]",
+			"{a:1,,b:2}",
+			'Input("Fee",,"5")',
+			"{a:{amount:}}",
+			"Card(]",
+			"[1}",
+			"{a:1]",
+			"(1}",
+			"Card([1})",
+			'Card("ok"))',
+			"Card(])",
+			"",
+			'\nInput("Fee")',
+		])("holds Pay when the next expression is %j", (tail) => {
+			const onAction = vi.fn();
+			render(<TensquadsRenderer stream={`root = ${pay}\nzz = ${tail}`} onAction={onAction} />);
+			const button = screen.getByRole("button", { name: "Pay" });
+			expect(button).toBeDisabled();
+			expect(button).toHaveAccessibleDescription(line);
+			fireEvent.click(button);
+			expect(onAction).not.toHaveBeenCalled();
+		});
 
 		it.each(["en", "ar"] as const)("explains a lost input once for both actions in %s", (locale) => {
 			const message = locale === "en" ? line : "هذا الجزء غير مكتمل. اطلبه مرة أخرى.";
