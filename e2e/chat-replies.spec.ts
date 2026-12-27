@@ -48,29 +48,33 @@ test("the sales chart reaches Sunday without errors when streamed one character 
 	expect(errors).toEqual([]);
 });
 
-test("every evidence reply fits a phone, logs no error and passes axe", async ({ page }) => {
-	const errors = collectErrors(page);
-	await page.setViewportSize({ width: 390, height: 844 });
-	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.goto(url);
-	await expect(page.getByRole("article", { name: /^(before|draft) / })).toHaveCount(56);
-	await page.evaluate(() => document.fonts.ready);
+// Keep all replies on one page, but split the per-reply axe scans across tests.
+const replyCount = 56;
+const batchSize = 14;
+for (let first = 1; first <= replyCount; first += batchSize) {
+	const last = Math.min(first + batchSize - 1, replyCount);
+	test(`evidence replies ${first}–${last} fit a phone, log no error and pass axe`, async ({ page }) => {
+		const errors = collectErrors(page);
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.goto(url);
+		await expect(page.getByRole("article", { name: /^(before|draft) / })).toHaveCount(replyCount);
+		await page.evaluate(() => document.fonts.ready);
 
-	const overflow = await page.evaluate(
-		() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-	);
-	expect(overflow).toBe(0);
-	// One scan for each reply. The page repeats the same store data, so across replies the landmarks share names.
-	const violations: string[] = [];
-	for (let index = 0; index < 56; index += 1) {
-		const results = await axeBuilder(page)
-			.include(`main > article:nth-of-type(${index + 1})`)
-			.analyze();
-		for (const { id, nodes } of results.violations) violations.push(`reply ${index + 1}: ${id} ${nodes[0]?.html}`);
-	}
-	expect(violations).toEqual([]);
-	expect(errors).toEqual([]);
-});
+		const overflow = await page.evaluate(
+			() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+		);
+		expect(overflow).toBe(0);
+		// One scan for each reply. The page repeats the same store data, so across replies the landmarks share names.
+		const violations: string[] = [];
+		for (let index = first; index <= last; index += 1) {
+			const results = await axeBuilder(page).include(`main > article:nth-of-type(${index})`).analyze();
+			for (const { id, nodes } of results.violations) violations.push(`reply ${index}: ${id} ${nodes[0]?.html}`);
+		}
+		expect(violations).toEqual([]);
+		expect(errors).toEqual([]);
+	});
+}
 
 for (const width of [390, 720]) {
 	for (const locale of ["en", "ar"]) {
