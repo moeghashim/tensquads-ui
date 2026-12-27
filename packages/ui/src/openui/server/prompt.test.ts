@@ -87,20 +87,45 @@ describe("the component list", () => {
 		}
 	});
 
-	it("gives a component that only shares a name no advice that needs others", () => {
+	it("emits recursive children as references to their registered component", () => {
+		const props = z.object({
+			label: z.string(),
+			get children(): z.ZodArray<typeof props> {
+				return z.array(props);
+			},
+		});
+		const library = createLibrary({
+			components: [defineComponent({ name: "Tree", description: "A tree.", props, component: null })],
+		});
+		expect(signatures(buildSystemPrompt({ locale: "en", library }))).toEqual([
+			["Tree", "label: string, children: Tree[]"],
+		]);
+	});
+
+	it("omits built-in advice for unrelated components with the same names", () => {
+		const custom = ["StatTile", "Card", "ApprovalCard", "Form", "DataTable", "Select"].map((name) =>
+			defineComponent({ name, description: "Ours.", props: z.object({ text: z.string() }), component: null }),
+		);
 		const prompt = buildSystemPrompt({
 			locale: "en",
 			mode: "chat",
-			library: createLibrary({
-				components: ["StatTile", "Card", "ApprovalCard", "Form"].map((name) =>
-					defineComponent({ name, description: "Ours.", props: z.object({ text: z.string() }), component: null }),
-				),
-			}),
+			library: createLibrary({ components: custom }),
 		});
-		expect(prompt).not.toContain("stat-grid");
+		expect(prompt).not.toContain("## Choose");
+		expect(prompt).not.toContain("use DataTable");
 		expect(prompt).not.toContain("approvalId");
-		expect(prompt).not.toContain("Form with fields");
-		expect(prompt).not.toContain("Form in a Card");
+		expect(prompt).not.toContain("Card in a Card");
+
+		for (const name of ["Card", "Form"]) {
+			const { description, props } = specs.get(name)!;
+			const components = [
+				...custom.filter((component) => component.name !== name),
+				defineComponent({ name, description, props, component: null }),
+			];
+			const mixed = buildSystemPrompt({ locale: "en", mode: "chat", library: createLibrary({ components }) });
+			expect(mixed).not.toContain("## Choose");
+			expect(mixed).not.toContain("Form in a Card");
+		}
 	});
 
 	it("tells the model to copy approval ids from the data", () => {
