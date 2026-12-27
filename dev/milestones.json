@@ -484,6 +484,17 @@
         "004-accept",
         "005-chat-with-a-map"
       ]
+    },
+    {
+      "id": "v0.30-chat-ui",
+      "status": "active",
+      "tasks": [
+        "001-plan",
+        "002-short-prompt",
+        "003-reply-that-holds",
+        "004-live-chat-template",
+        "005-accept"
+      ]
     }
   ]
 }

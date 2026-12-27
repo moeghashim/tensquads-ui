@@ -1,0 +1,18 @@
+Order 1042 is a **SAR 142 refund** request from Noura, who says the food arrived cold. She attached a photo. Your store rule says refunds above SAR 100 need you, so I haven't processed anything.
+
+| Detail | Value |
+|---|---|
+| Order | 1042, 3 items |
+| Amount | SAR 142 |
+| Reason | Arrived cold, photo attached |
+| Current status | Refund asked, 12 min ago |
+
+Your options:
+- **Approve** a full refund of SAR 142
+- **Decline** and reply to Noura
+- **Partial refund** for some of the amount, if you'd rather split the difference
+
+
+```openui
+root = AlertBanner("warning", "Your decision: refund order 1042?", "Noura asks for SAR 142 back because the food arrived cold. She attached a photo. Refunds above SAR 100 need you.", null, false)
+```

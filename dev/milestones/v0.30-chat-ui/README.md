@@ -1,0 +1,60 @@
+# v0.30-chat-ui
+
+PLAN.md D83. Moe, 2026-12-27: "make this project extremely easy for ai agents to use and generate ui. If the tech gets complex ask Astra 6.3 medium to review before making a PR", then: "Most importantly is to generate ui elements in the chat."
+
+## What the test found (2026-12-27)
+
+14 questions of a store owner (`evidence/cases.mjs`), 7 kinds in English and Arabic, one try each, with `buildSystemPrompt({ mode: "chat" })` of v0.29.0. Models: Claude Haiku 5.5 (the default of the library) and Claude Sonnet 5.6, both at low effort, through the Claude command line tool. The replies are in `evidence/replies-before/`.
+
+| # | Finding | Evidence |
+|---|---|---|
+| P1 | One question costs about 49,000 input tokens before the model writes. The prompt is 121 KB. It lists every component two times: as a signature (27 KB) and as a JSON schema (92 KB) | `buildSystemPrompt` |
+| P2 | The prompt never says how to skip an optional argument. A model puts a list where the subtitle goes, and the reader sees nothing | Sonnet `delivery-en` |
+| P3 | The prompt does not say which component answers which question. A decision became a banner | Haiku `refund-en` |
+| P4 | The signature of `BarChart` says `highlight?: any`. The value is a pair of numbers. A model cannot know it | Our own first draft had the fault 6 times |
+| P5 | The examples of the prompt name `Example`, which is not a component | `PROMPT_TEXT` |
+| P6 | `createAnthropicProvider` always sends `thinking: disabled`. The API rejects it for Claude Sonnet 5.6 and Opus 5.6 | Claude API reference, 2026-12 |
+| P7 | A reply stops at 1,024 tokens. A morning report needs more | Size of the replies |
+| R1 | A Markdown table shows as raw text with bars | Haiku `refund-en`, Sonnet `report-en` |
+| R2 | A block with a fault disappears. The reader gets no sign of it | Sonnet `delivery-en` |
+| R3 | A chart in a `stat-grid` Card shares a row with a tile. The tile grows, the chart is cut | Sonnet `report-ar`, draft Haiku `sales-en` |
+| R4 | A Card with tiles looks torn in a chat: a white header over a grey body | every `sales` reply |
+| R5 | `CurrencyInput` has no visible label. Labels in a form sit beside some fields and above others | every `delivery` and `product` reply |
+| R6 | A highlighted row of `Bars` says "You", also for a dish | `dishes-en` |
+| R7 | An empty text as an argument draws an empty grey pill | Sonnet `sales-en`, `report-en` |
+| R8 | The axis of `BarChart` says 10000, not 10,000 | every chart |
+
+A first draft of a short prompt (`evidence/draft-prompt-*.txt`) took the input to about 5,400 tokens, and both models then chose the right component for all 14 questions. The drawing faults stay. They are task 003.
+
+## Targets (same 14 questions, same two models, new replies, `005-accept.md`)
+
+| Measure | Before | Target |
+|---|---|---|
+| Input tokens for a question, with the store data | about 49,000 | 7,000 or less |
+| Replies with a block that has a parse or schema fault after the repair of task 003 | 2 of 28 | 0 |
+| Replies in which a part disappears without a sign | 1 of 28 | 0 |
+| Decisions shown as something else than an approval | 1 of 2 | 0 |
+| Fields without a visible label | all price fields | 0 |
+| Code for a server route of a chat | about 35 lines | 10 or less |
+| A fresh agent builds a live chat: faults to fix by hand | see `005-accept.md` | 0 |
+
+## Shared rules for every task
+
+- Read AGENTS.md, PLAN.md (§7, §8, §11, §12, D8, D15, D20, D22, D23, D39, D47, D49, D61, D63, D74, D76, D81 and D83 in full), DESIGN.md sections 1 to 4.5, this README and the task file.
+- The builder is Claude Sonnet 5.6 at medium effort (D74). Work only in the worktree that the orchestrator gives you (D39).
+- Do not push and do not run `no-mistakes`. Sign off every commit. Do not amend or rebase.
+- Never edit PLAN.md, AGENTS.md, `dev/**`, `design/**`, `.claude/**` or `.agents/skills/ui-sdk/**`.
+- No new dependency. The only new public API is what D83 names. Report `BLOCKED` with the question if a criterion needs more.
+- A stream that works today works after the change. No signature loses or moves an argument.
+- One source for each fact: signatures come from the schemas, never from a second list by hand.
+- Tokens only, logical CSS properties, English and Arabic, light and dark. Tests follow D47 and D49. No pixel baselines (D20). No test calls a model.
+- GPT-6.3 Astra at medium effort reviews 002 and 003 before their pull requests (Moe).
+
+## Order
+
+002 and 003 change different files and run at the same time. 004 follows both. 005 (orchestrator) accepts and releases.
+
+## Not in scope
+
+- A component for a whole generated page. A program has one root, and no component stacks other components without a card. A chat does not need it, because a reply can hold many blocks. It is a question for Moe after this milestone.
+- The TenSquads app. It needs its own yes from Moe.

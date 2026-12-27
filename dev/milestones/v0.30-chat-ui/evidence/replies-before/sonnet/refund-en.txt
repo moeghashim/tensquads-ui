@@ -1,0 +1,5 @@
+Yes, it's your call. Refunds above SAR 100 need your approval, and this one is SAR 142. Noura says the order arrived cold and attached a photo. I only have the note that a photo exists, so check it before you decide.
+
+```openui
+root = ApprovalCard("refund-1042", "Refund SAR 142 to Noura for order 1042", "Order 1042, 3 items, SAR 142. Reason: arrived cold, photo attached. Status: refund asked, 12 min ago.", "order-1042-refund-142-sar", "Refunds above SAR 100 need the owner")
+```

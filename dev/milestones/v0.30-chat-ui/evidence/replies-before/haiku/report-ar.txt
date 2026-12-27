@@ -1,0 +1,45 @@
+**تقرير الصباح، الأحد 27 ديسمبر 2026**
+
+الإيرادات هذا الأسبوع 40,310 SAR، بزيادة 9.2% عن الأسبوع السابق. الجمعة كانت أعلى يوم بـ 8,240 SAR، وأكثر الساعات ازدحاماً من 20:00 إلى 23:00.
+
+```openui
+root = Card("المبيعات هذا الأسبوع", "آخر 7 أيام", "", [t1, t2, t3, t4], "", false, "default", "stat-grid")
+t1 = StatTile("إجمالي المبيعات", "40,310", "", "SAR", "الأسبوع السابق 36,900 SAR", {"text": "+9.2%", "tone": "positive"}, [4210, 3980, 4550, 6120, 8240, 7900, 5310])
+t2 = StatTile("الطلبات", "612", "", "طلب", "متوسط الطلب 65.9 SAR", null, null)
+t3 = StatTile("التقييم", "4.6", "", "من 5", "1,284 تقييم، و23 جديداً هذا الأسبوع", null, null)
+t4 = StatTile("ذروة الطلب", "248", "", "طلب", "من 20:00 إلى 23:00", null, null)
+```
+
+```openui
+root = BarChart([{"label": "الاثنين", "value": 4210}, {"label": "الثلاثاء", "value": 3980}, {"label": "الأربعاء", "value": 4550}, {"label": "الخميس", "value": 6120}, {"label": "الجمعة", "value": 8240}, {"label": "السبت", "value": 7900}, {"label": "الأحد", "value": 5310}], [], [4, 4], "المبيعات اليومية بالريال", "ar")
+```
+
+```openui
+root = Bars([{"label": "12 إلى 14", "value": 74, "display": "74"}, {"label": "14 إلى 17", "value": 41, "display": "41"}, {"label": "17 إلى 20", "value": 160, "display": "160"}, {"label": "20 إلى 23", "value": 248, "display": "248", "highlight": true}, {"label": "23 إلى 2", "value": 89, "display": "89"}], "ranked", "الطلبات حسب الفترة", null, "أعلى فترة", "ar")
+```
+
+```openui
+root = Bars([{"label": "Smash classic", "value": 214, "display": "214", "highlight": true}, {"label": "Truffle double", "value": 131, "display": "131"}, {"label": "Chicken crisp", "value": 118, "display": "118"}, {"label": "Loaded fries", "value": 97, "display": "97"}, {"label": "Halloumi stack", "value": 52, "display": "52"}], "ranked", "أكثر الأطباق مبيعاً", null, null, "ar")
+```
+
+```openui
+root = DataTable("الطلبات المفتوحة الآن", [{"key": "id", "label": "رقم"}, {"key": "customer", "label": "العميل"}, {"key": "items", "label": "الأصناف", "align": "end"}, {"key": "total", "label": "المجموع SAR", "align": "end"}, {"key": "status", "label": "الحالة"}, {"key": "since", "label": "منذ"}], [{"id": "1042", "cells": {"id": "1042", "customer": "نورة", "items": "3", "total": "142", "status": "طلب استرداد", "since": "12 دقيقة"}}, {"id": "1044", "cells": {"id": "1044", "customer": "فهد", "items": "1", "total": "39", "status": "قيد التحضير", "since": "6 دقائق"}}, {"id": "1045", "cells": {"id": "1045", "customer": "سارة", "items": "5", "total": "231", "status": "قيد التحضير", "since": "4 دقائق"}}, {"id": "1046", "cells": {"id": "1046", "customer": "عمر", "items": "2", "total": "88", "status": "جديد", "since": "دقيقة"}}])
+```
+
+```openui
+root = Card("يحتاج قرارك", "", "2", [d1, b1, d2, b2], "", false, "default", "default")
+d1 = AlertBanner("warning", "استرداد 142 SAR للطلب 1042", "نورة قالت إن الطلب وصل بارداً ومعها صورة. القاعدة: الاسترداد فوق 100 SAR يحتاج قرار المالك.", null, false)
+b1 = Button("اعتماد الاسترداد", "solid", "md", false, false, {"type": "approve_refund", "params": {"order": 1042}})
+d2 = AlertBanner("info", "جيزا تطلب الخبز من المورد", "الطلب بانتظار موافقتك قبل الإرسال.", null, false)
+b2 = Button("الموافقة على الطلب", "solid", "md", false, false, {"type": "approve_buns_order", "params": {}})
+```
+
+```openui
+root = TaskQueue([{"id": "rio-reviews", "agent": "rio", "title": "الرد على 3 تقييمات Google", "state": "running", "progress": 60}, {"id": "kyoto-photos", "agent": "kyoto", "title": "صور لطبقين جديدين", "state": "running", "progress": 25}, {"id": "giza-buns", "agent": "giza", "title": "طلب الخبز من المورد", "state": "paused", "meta": "بانتظار موافقتك"}, {"id": "zurich-cost", "agent": "zurich", "title": "فحص التكلفة الأسبوعي", "state": "done"}], 2, 3, "فريقك الآن")
+```
+
+**ما يحتاج قرارك:**
+- **استرداد 142 SAR للطلب 1042:** القاعدة تشترط موافقتك لأن المبلغ فوق 100 SAR.
+- **طلب الخبز من المورد:** جيزا تنتظر موافقتك قبل الإرسال.
+
+**ملاحظة للمتابعة:** شكوى التأخير في التوصيل بعد 21:00 تتكرر في التقييمات، وهي تتزامن مع ذروة الطلب. لم أحسب تأثيرها على التقييم بعد.
