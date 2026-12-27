@@ -2,6 +2,7 @@
 export const copy = {
 	en: {
 		title: "Petra",
+		conversation: "Conversation",
 		emptyTitle: "Ask about your store",
 		emptyText: "Answers come with charts, tables, approvals and forms.",
 		error: "The reply did not load.",
@@ -15,6 +16,7 @@ export const copy = {
 	},
 	ar: {
 		title: "بترا",
+		conversation: "المحادثة",
 		emptyTitle: "اسأل عن متجرك",
 		emptyText: "تأتي الإجابات مع رسوم بيانية وجداول وموافقات ونماذج.",
 		error: "تعذّر تحميل الرد.",
