@@ -34,7 +34,7 @@
 	.ts-card.ts-card--group > .ts-card__header { padding-block-start: 0; }
 	.ts-card.ts-card--group > .ts-card__body { padding-block: var(--ts-space-3) 0; }
 	.ts-card--group > .ts-card__body > .ts-stat-grid { display: flex; flex-wrap: wrap; gap: var(--ts-space-3); }
-	.ts-card--group > .ts-card__body > .ts-stat-grid > .ts-stat-tile { box-sizing: border-box; flex: 1 1 9rem; grid-row: auto; grid-template-rows: auto 1fr auto; }
+	.ts-card--group > .ts-card__body > .ts-stat-grid > .ts-stat-tile { box-sizing: border-box; flex: 1 1 8rem; grid-row: auto; grid-template-rows: auto 1fr auto; }
 	.ts-card__row { flex: 0 0 100%; min-inline-size: 0; }
 	.ts-card__row[data-surface] { box-sizing: border-box; padding: var(--ts-space-5); border: 1px solid var(--ts-border-subtle); border-radius: var(--ts-radius-2xl); background: var(--ts-surface); box-shadow: var(--ts-shadow-100); }
 	.ts-card--openui:not(.ts-card--group) .ts-card__row[data-surface] { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
