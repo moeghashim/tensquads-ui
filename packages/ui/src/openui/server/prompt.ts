@@ -79,7 +79,7 @@ const CHOICES: readonly (readonly [
 				? 'StatTile, 2 to 4 in a Card with layout "stat-grid" that holds only the tiles'
 				: "StatTile, 2 to 4",
 	],
-	["BarChart", "A change over days or hours", () => "BarChart"],
+	["BarChart", "A change over days or hours", () => "BarChart. Name the bar that your text is about in `highlight`"],
 	["Bars", "A ranking or comparison of amounts", () => "Bars"],
 	["Distribution", "Parts of a whole", () => "Distribution"],
 	["DataTable", "Records or options with several facts", () => "DataTable"],
@@ -128,10 +128,10 @@ const EXAMPLES: readonly Example[] = [
 		components: ["BarChart"],
 		code: {
 			en: [
-				'root = BarChart([{label: "Mon", value: 1510}, {label: "Tue", value: 1820}, {label: "Wed", value: 2240}], null, null, "Sales by day in SAR")',
+				'root = BarChart([{label: "Mon", value: 1510}, {label: "Tue", value: 1820}, {label: "Wed", value: 2240}], null, "Wed", "Sales by day in SAR")',
 			],
 			ar: [
-				'root = BarChart([{label: "الاثنين", value: 1510}, {label: "الثلاثاء", value: 1820}, {label: "الأربعاء", value: 2240}], null, null, "المبيعات اليومية بالريال")',
+				'root = BarChart([{label: "الاثنين", value: 1510}, {label: "الثلاثاء", value: 1820}, {label: "الأربعاء", value: 2240}], null, "الأربعاء", "المبيعات اليومية بالريال")',
 			],
 		},
 	},

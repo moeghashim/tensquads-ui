@@ -375,6 +375,17 @@ describe("the prompt text", () => {
 		if (locale === "ar") expect(prompt).toContain("plain digits");
 	});
 
+	it.each([
+		["en", "Wed"],
+		["ar", "الأربعاء"],
+	] as const)("highlights the bar that a reply talks about, by its label (%s)", (locale, day) => {
+		const prompt = buildSystemPrompt({ locale, mode: "chat" });
+		expect(prompt).toContain(`null, "${day}", "`);
+		expect(prompt).toContain("| BarChart. Name the bar that your text is about in `highlight` |");
+		expect(prompt).toContain("highlight?: [number, number] | number | string");
+		expect(prompt).toContain('highlightLabel is a word such as "You" or "Best", not the name of the row');
+	});
+
 	it.each(locales)("keeps the chat prompt at 14 KB or less (%s)", (locale) => {
 		expect(new TextEncoder().encode(buildSystemPrompt({ locale, mode: "chat" })).length).toBeLessThanOrEqual(
 			14 * 1024,

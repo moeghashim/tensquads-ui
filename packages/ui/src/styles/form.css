@@ -8,7 +8,6 @@
 	.ts-form--openui [data-slot="field"] :is([data-slot="field-description"], [data-slot="field-error"]) { grid-column: 1; }
 	.ts-form--openui .ts-labelled-control { justify-items: stretch; }
 	.ts-form--openui .ts-date-range-picker, .ts-form--openui .ts-date-range-picker__field { inline-size: 100%; }
-	.ts-form--openui [data-slot="select-value"][data-placeholder] { color: var(--ts-text-secondary); }
 	.ts-form--openui [data-slot="segmented-control"] { justify-self: stretch; }
 	.ts-form--openui [data-slot="segmented-control-item"] { flex: 1 1 0; }
 	/* The controls of a reply form have one height and one text weight. */
