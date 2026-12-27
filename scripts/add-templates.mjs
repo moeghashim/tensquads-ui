@@ -10,7 +10,7 @@ export function addEveryTemplate(cwd) {
 	return templates.map(({ name }) => {
 		const output = run("add", name);
 		// A Next.js app gets CSS @import lines. A page file imports the same stylesheets.
-		const styles = (output.match(/^@?import "[^"]+\.css";$/gm) ?? []).map((line) => line.replace("@", ""));
+		const styles = (output.match(/^@?import "[^"]+\.css";$/gm) ?? []).map((line) => line.replace(/^@/, ""));
 		const pages = output.match(/^import \{[\s\S]*?^export default function Page\(\) \{[\s\S]*?^\}$/gm) ?? [];
 		if (styles.length < 5 || pages.length === 0) {
 			throw new Error(`tensquads-ui add ${name} did not print its style lines and page:\n${output}`);
