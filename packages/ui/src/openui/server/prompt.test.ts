@@ -19,9 +19,16 @@ function signatures(prompt: string): [string, string][] {
 	return [...prompt.matchAll(/^([A-Z]\w*)\((.*)\)(?: — .*)?$/gm)].map((match) => [match[1] ?? "", match[2] ?? ""]);
 }
 
-function programs(prompt: string): string[] {
-	const section = prompt.slice(prompt.indexOf("\n## Examples"));
-	return section.match(/(?:^\w+ = \w+\(.*\)$\n?)+/gm) ?? [];
+function programs(prompt: string, mode: "chat" | "ui"): string[] {
+	const section = prompt.split("\n## Examples\n")[1];
+	if (section === undefined) return [];
+	return section.split(/\n\n(?=[^\n]+:\n)/).map((example) => {
+		const body = example.slice(example.indexOf("\n") + 1);
+		if (mode === "ui") return body;
+		const block = body.match(/^```openui\n([\s\S]*)\n```$/);
+		expect(block, example).not.toBeNull();
+		return block![1]!;
+	});
 }
 
 function elements(value: unknown): ElementNode[] {
@@ -102,6 +109,18 @@ describe("the component list", () => {
 		]);
 	});
 
+	it.each([
+		["Squad", "A team."],
+		["Team", "A Squad of people."],
+	])("does not define an agent enum for a custom %s label", (name, description) => {
+		const library = createLibrary({
+			components: [defineComponent({ name, description, props: z.object({ label: z.string() }), component: null })],
+		});
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", library });
+		expect(signatures(prompt)).toEqual([[name, "label: string"]]);
+		expect(prompt).not.toContain("Squad is one of:");
+	});
+
 	it("omits built-in advice for unrelated components with the same names", () => {
 		const custom = ["StatTile", "Card", "ApprovalCard", "Form", "DataTable", "Select"].map((name) =>
 			defineComponent({ name, description: "Ours.", props: z.object({ text: z.string() }), component: null }),
@@ -137,7 +156,7 @@ describe("the component list", () => {
 	it("lists only the named components and their examples", () => {
 		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", components: ["StatTile", "Card", "Badge"] });
 		expect(signatures(prompt).map(([name]) => name)).toEqual(["StatTile", "Card", "Badge"]);
-		expect(programs(prompt)).toHaveLength(1);
+		expect(programs(prompt, "chat")).toHaveLength(1);
 		expect(prompt).not.toContain("BarChart");
 		expect(prompt).not.toContain("ApprovalCard");
 	});
@@ -194,7 +213,7 @@ describe("the component list", () => {
 		expect(signatures(prompt).map(([name]) => name)).toEqual(["Price", "Dashboard"]);
 		expect(prompt).toContain("### Sales\nPrice(");
 		expect(prompt).toContain("### Summary\nDashboard(");
-		expect(programs(prompt)).toEqual([]);
+		expect(programs(prompt, "chat")).toEqual([]);
 		expect(prompt).toContain("span?: [number, number] | string");
 	});
 
@@ -207,8 +226,11 @@ describe("the component list", () => {
 		});
 		const parser = createParser(library.toJSONSchema());
 		for (const mode of modes) {
-			const examples = programs(buildSystemPrompt({ locale, mode, library }));
-			expect(examples.map((code) => parser.parse(code).root?.typeName)).toEqual(["Card"]);
+			const examples = programs(buildSystemPrompt({ locale, mode, library }), mode);
+			expect(examples).toHaveLength(1);
+			const parsed = parser.parse(examples[0]!);
+			expect(parsed.meta.errors).toEqual([]);
+			expect(parsed.root?.typeName).toBe("Card");
 		}
 	});
 
@@ -259,7 +281,7 @@ describe("the prompt text", () => {
 		(mode, locale) => {
 			const prompt = buildSystemPrompt({ locale, mode });
 			const listed = new Set(signatures(prompt).map(([name]) => name));
-			const found = programs(prompt);
+			const found = programs(prompt, mode);
 			expect(found.length).toBeGreaterThanOrEqual(mode === "ui" ? 5 : 4);
 			const parser = createParser(createServerLibrary(locale).toJSONSchema());
 			for (const program of found) {

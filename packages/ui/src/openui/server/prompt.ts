@@ -285,19 +285,23 @@ function componentSections(
 		? CHAT_GROUPS.map(([title, members]) => [title, members.map(([name]) => name)] as const)
 		: (spec.componentGroups ?? []).map((group) => [group.name, group.components] as const);
 	const remaining = new Set(names);
-	return [...groups, [groups.length > 0 ? "More" : "All", names] as const]
+	let usesSquad = false;
+	const catalogue = [...groups, [groups.length > 0 ? "More" : "All", names] as const]
 		.map(([title, members]) => {
 			const lines = members
 				.filter((name) => remaining.delete(name))
 				.map((name) => {
 					const entry = short[name] ?? spec.components[name];
-					const signature = entry?.signature.replaceAll(SQUAD_UNION, "Squad") ?? name;
+					const original = entry?.signature ?? name;
+					const signature = original.replaceAll(SQUAD_UNION, "Squad");
+					usesSquad ||= signature !== original;
 					return entry?.description ? `${signature} — ${entry.description}` : signature;
 				});
 			return lines.length > 0 ? `### ${title}\n${lines.join("\n")}` : "";
 		})
 		.filter(Boolean)
 		.join("\n\n");
+	return usesSquad ? `Squad is one of: ${SQUAD_UNION.replaceAll(" | ", " ")}.\n\n${catalogue}` : catalogue;
 }
 
 /** Custom libraries can define actions and functions, which need more syntax. */
@@ -396,16 +400,13 @@ export function buildSystemPrompt({
 		const code = example.code[locale].join("\n");
 		return `${example.title}:\n${chat ? `\`\`\`openui\n${code}\n\`\`\`` : code}`;
 	});
-	const squad = catalogue.includes("Squad")
-		? `Squad is one of: ${AgentSlugSchema.options.map((slug) => `"${slug}"`).join(" ")}.\n\n`
-		: "";
 
 	return [
 		persona,
 		format.join("\n"),
 		syntax.join("\n"),
 		table.join("\n"),
-		`## Components\n${squad}${catalogue}`,
+		`## Components\n${catalogue}`,
 		actionSection(spec),
 		rules.join("\n"),
 		examples.length > 0 ? `## Examples\n${examples.join("\n\n")}` : undefined,
