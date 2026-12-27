@@ -11,6 +11,7 @@ import { createTensquadsLibrary, TensquadsRenderer } from "../../../../packages/
 import { createAnthropicProvider } from "../../../../packages/ui/src/openui/server/anthropic";
 import {
 	buildSystemPrompt,
+	createChatHandler,
 	OpenUIServerError,
 	readOpenUIRequest,
 	streamOpenUIResponse,
@@ -90,6 +91,7 @@ describe("getting started example exports", () => {
 				createTensquadsLibrary,
 				buildSystemPrompt,
 				createAnthropicProvider,
+				createChatHandler,
 				OpenUIServerError,
 				readOpenUIRequest,
 				streamOpenUIResponse,
