@@ -493,7 +493,7 @@ A reply can show an [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCa
 
 ### A custom route
 
-This example streams a standalone OpenUI program. For a chat reply, pass `mode: "chat"` to `buildSystemPrompt` as in the [Next.js route](#nextjs-app-router).
+This example answers a chat: `mode: "chat"` asks for Markdown with fenced `openui` blocks. For a standalone OpenUI program, leave out `mode`.
 
 ```ts
 import {
@@ -510,7 +510,7 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
     if (turns.length === 0 || turns.at(-1)?.role !== "user") {
       return new Response("A user turn is required.", { status: 400 });
     }
-    const system = buildSystemPrompt({ locale });
+    const system = buildSystemPrompt({ locale, mode: "chat" });
     const provider = createAnthropicProvider(apiKey);
     return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
   } catch (error) {

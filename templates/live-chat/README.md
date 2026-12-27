@@ -69,6 +69,11 @@ For a Cloudflare Worker, `server/worker.ts` is the whole route. Set `ANTHROPIC_A
 
 `LiveChat` takes `locale`, `endpoint`, `theme` and `onThemeChange`. Before you go live, check who is asking: every answer costs you money, and each person may see only their own data. Check an approval against your own record before you act on it (see [OpenUI server](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#openui-server)).
 
+- **Model:** `claude-haiku-5-5` at `low` effort. For another, change `providerFor`: `createAnthropicProvider(apiKey, "claude-sonnet-5-6", { effort: "medium" })`.
+- **What the model is told about the UI:** the chat format and the components that it can draw, then your persona and data ([OpenUI server](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#openui-server)).
+- **An approval or a form** reaches the model as the next user turn, for example: `The user chose the action “Approve: Refund SAR 142 for order 1042” in the “ApprovalCard” component. Action name: ApprovalDecision. Values: {"approvalId":"refund-1042","contentHash":"refund-1042","decision":"approve"}`
+- **The store is invented.** `data.ts` and the sample replies in `server/samples.ts` hold the same one. Replace both together.
+
 ## Components used
 
 `Chat`, `ChatHeader`, `ChatLog`, `ChatReply`, `Suggestions`, `ChatComposer`, `ChatEmptyState`, `ChatWorking`, `ChatError`, `ThemeToggle`, `Button`, `useChat`.
@@ -88,3 +93,14 @@ The language button changes `locale`. The page sets `lang` and `dir` on `<html>`
 ## Accessibility
 
 The log is scrollable with the keyboard and announces new replies. A locked block shows a Sent note.
+
+### Check it with Playwright
+
+```ts
+await page.goto("/");
+await page.getByRole("button", { name: "How did sales go this week?" }).click();
+await page.getByRole("region", { name: "Sales by day in SAR" }).scrollIntoViewIfNeeded();
+const tile = page.getByRole("article").filter({ hasText: "Week before" }).last();
+await expect(tile).toMatchAriaSnapshot("- article: /SAR 40,310/");
+await page.screenshot({ path: "chat.png" });
+```
