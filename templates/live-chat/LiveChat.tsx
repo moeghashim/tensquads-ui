@@ -48,11 +48,10 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 	const chat = useChat({ endpoint, locale: language });
 	const last = chat.turns.at(-1);
 	const hydrated = useHydrated();
-	// Every first question before the first turn. After it, only those not asked yet: typed, taken from the row, or
-	// taken from a suggestion in a reply, in either language.
+	// Count questions typed or selected from the row in either language. Only Suggestions actions count in replies.
 	const asked = new Set(
 		chat.turns.flatMap((turn) => {
-			if (turn.role === "action") return [turn.action.summary];
+			if (turn.role === "action" && turn.action.source === "Suggestions") return [turn.action.summary];
 			return turn.role === "user" ? [turn.content] : [];
 		}),
 	);

@@ -236,7 +236,7 @@ async function nextSteps({ template, closure, cwd, target, targetArg, route }) {
 	lines.push(
 		"",
 		entry.next
-			? `${entry.layout} imports ./globals.css. In a new app, remove starter rules that override the library styles.`
+			? `Add import "./globals.css"; to ${entry.layout} if missing. In a new app, remove starter rules that override the library styles.`
 			: `In a new Vite app, put these lines in ${entry.styles} in place of the index.css import. Keep your own styles.`,
 	);
 	// The theme button sets data-theme before React starts, and Next.js reports that difference.

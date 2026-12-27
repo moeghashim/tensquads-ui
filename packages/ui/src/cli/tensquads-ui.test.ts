@@ -298,7 +298,7 @@ describe("tensquads-ui add", () => {
 		expect(out).toContain('@import "@tensquads/ui/layer.css";');
 		expect(out).toContain(`@import "${path}/dashboard/dashboard.css";`);
 		expect(out).not.toMatch(/^import "[^"]+\.css";$/m);
-		expect(out).toContain(`${folder}/layout.${ext} imports ./globals.css.`);
+		expect(out).toContain(`Add import "./globals.css"; to ${folder}/layout.${ext} if missing.`);
 		expect(out).toContain(`The page, for ${folder}/page.${ext}:`);
 		expect(out).toContain(`import { Dashboard } from "${path}/dashboard/Dashboard";`);
 	});

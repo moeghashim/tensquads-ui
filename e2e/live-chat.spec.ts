@@ -44,6 +44,7 @@ test("the server page offers no dead button or field", async ({ browser, baseURL
 	const ready = after.getByRole("button", { name: "How did sales go this week?" });
 	await expect(ready).toBeEnabled();
 	await expect.poll(() => place(ready)).toEqual(before);
+	await expectAccessible(after);
 	await live.close();
 });
 
