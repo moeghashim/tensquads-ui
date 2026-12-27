@@ -98,7 +98,9 @@ test("getting started code blocks copy their content", async ({ page }) => {
 	await codeBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(codeBlock.getByRole("status")).toHaveText("Copied");
 	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toContain(releaseCommand);
-	const workerBlock = page.locator(".get-started-code").filter({ hasText: "createAnthropicProvider(env.ANTHROPIC_API_KEY)" });
+	const workerBlock = page
+		.locator(".get-started-code")
+		.filter({ hasText: "createAnthropicProvider(env.ANTHROPIC_API_KEY)" });
 	await workerBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(workerBlock.getByRole("status")).toHaveText("Copied");
 	const workerCode = await page.evaluate(() => sessionStorage.getItem("copied-code"));
