@@ -113,8 +113,29 @@ describe("a program that streams in", () => {
 		expect(result).toBe(output);
 	});
 
+	it.each([
+		["root = AreaMap(ids)", "ids"],
+		['root = Card("Map", null, null, [AreaMap(ids)])\nids = places', "places"],
+	])("waits for a named place list in %s only while streaming", (program, name) => {
+		const pending = program + "\n";
+		const partial = pending + name + ' = ["gri';
+		const complete = partial + 'ddle"]';
+		expect(stream(partial)).toBe(pending.replace("AreaMap(ids)", "AreaMap([])"));
+		expect(stream(complete)).toBe(complete);
+		expect(repair(partial)).toBe(partial);
+	});
+
 	it("keeps finished statements and closed calls as they are", () => {
-		for (const program of ['a = StatTile("a", "1")', "a = [x, y]", 'a = "b"', `x = ${stat}\n`]) {
+		for (const program of [
+			"root = AreaMap()",
+			"root = AreaMap(null)",
+			"root = AreaMap(ids)\nids = null\n",
+			"root = LiveRuns(ids)",
+			'a = StatTile("a", "1")',
+			"a = [x, y]",
+			'a = "b"',
+			`x = ${stat}\n`,
+		]) {
 			expect(stream(program)).toBe(program);
 		}
 	});

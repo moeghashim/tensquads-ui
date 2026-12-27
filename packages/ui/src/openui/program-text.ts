@@ -98,7 +98,7 @@ export function readStatements(text: string): Statement[] {
 			line = next < 0 ? text.length : next + 1;
 			continue;
 		}
-		const expression = readItem(text, STATEMENT.lastIndex, true);
+		const expression = readItem(text, STATEMENT.lastIndex);
 		const end = expression.stop;
 		if (expression.item.start === expression.item.end || expression.damaged) damaged = true;
 		const ast = parseSource(text.slice(expression.item.start, expression.item.end));
@@ -118,7 +118,8 @@ const WORD = /[$@\w.-]+/y;
 const BEFORE_BRACKET = /[ \t]*\(/y;
 
 /** Reads one expression up to a comma or closing bracket or, at the top level, a newline. */
-function readItem(text: string, from: number, top: boolean): { item: Item; stop: number; damaged: boolean } {
+function readItem(text: string, from: number, parent?: Node["kind"]): { item: Item; stop: number; damaged: boolean } {
+	const top = parent === undefined;
 	let start = -1;
 	let end = from;
 	let index = from;
@@ -179,7 +180,7 @@ function readItem(text: string, from: number, top: boolean): { item: Item; stop:
 			nodes,
 		},
 		stop: index,
-		damaged,
+		damaged: damaged || (parent === "object" && (parts === 1 || text[end - 1] === ":")),
 	};
 }
 
@@ -189,8 +190,8 @@ function readNode(text: string, open: number, callName: string): Node {
 	const node: Node = { kind, open, items: [], ...(kind === "call" ? { name: callName } : {}) };
 	let index = open + 1;
 	while (index < text.length) {
-		const { item, stop, damaged } = readItem(text, index, false);
-		if (damaged || (kind === "object" && text[item.end - 1] === ":")) node.damaged = true;
+		const { item, stop, damaged } = readItem(text, index, kind);
+		if (damaged) node.damaged = true;
 		if (item.end > item.start) node.items.push(item);
 		else if (text[stop] === ",") node.damaged = true;
 		if (stop >= text.length) break;

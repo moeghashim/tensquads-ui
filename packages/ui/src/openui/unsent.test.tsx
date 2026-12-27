@@ -232,17 +232,22 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 		it.each(['Form("F", [], "Refund", action)', 'Button("Refund", "solid", "md", false, false, action)'])(
 			"holds inline and named refunds with a missing amount in %s",
 			(call) => {
-				const action = '{type:"Refund", params:{amount:, order:1042}}';
-				for (const stream of [`root = ${call.replace("action", action)}`, `root = ${call}\naction = ${action}`]) {
-					const onAction = vi.fn();
-					const view = render(<TensquadsRenderer stream={stream} onAction={onAction} />);
-					const refund = screen.getByRole("button", { name: "Refund" });
-					expect(refund).toBeDisabled();
-					fireEvent.click(refund);
-					expect(onAction).not.toHaveBeenCalled();
-					view.rerender(<TensquadsRenderer stream={stream.replace("amount:", "amount:50")} onAction={onAction} />);
-					expect(screen.getByRole("button", { name: "Refund" })).toBeEnabled();
-					view.unmount();
+				for (const key of ["amount:", "amount", '"amount"', '"amount:due"']) {
+					const action = `{type:"Refund", params:{${key}, order:1042}}`;
+					for (const stream of [
+						`root = ${call.replace("action", action)}`,
+						`root = ${call}\naction = ${action}`,
+					]) {
+						const onAction = vi.fn();
+						const view = render(<TensquadsRenderer stream={stream} onAction={onAction} />);
+						const refund = screen.getByRole("button", { name: "Refund" });
+						expect(refund).toBeDisabled();
+						fireEvent.click(refund);
+						expect(onAction).not.toHaveBeenCalled();
+						view.rerender(<TensquadsRenderer stream={stream.replace(key, "amount:50")} onAction={onAction} />);
+						expect(screen.getByRole("button", { name: "Refund" })).toBeEnabled();
+						view.unmount();
+					}
 				}
 			},
 		);

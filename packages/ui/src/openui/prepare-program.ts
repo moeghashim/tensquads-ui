@@ -1,5 +1,5 @@
 // The text step before the parser: it cuts an unfinished program to its complete parts, and it reads a call with
-// skipped optional arguments in the one way that fits. It only drops an unfinished end and inserts `null`.
+// skipped optional arguments in the one way that fits.
 // It never changes a value or an order. The parser says that a call is at fault, and a value moves to another
 // argument only when the schema of that argument proves that it fits. A wrong repair is worse than none.
 
@@ -10,7 +10,7 @@ import { blankComments, type Item, type Node, readStatements, type Statement } f
 export type PrepareOptions = { streaming?: boolean };
 
 type Schema = { [key: string]: unknown };
-type Param = { name: string; schema: Schema; skippable: boolean };
+type Param = { name: string; schema: Schema; list: boolean; skippable: boolean };
 type Component = { params: Param[]; control: boolean };
 
 const CACHE_LIMIT = 4000;
@@ -30,6 +30,7 @@ function readComponents(schema: LibraryJSONSchema): Map<string, Component> {
 			params: Object.entries(properties).map(([key, property]) => ({
 				name: key,
 				schema: property,
+				list: options(property).some((option) => option["type"] === "array"),
 				skippable: !required.includes(key) || property["default"] !== undefined,
 			})),
 			// A control registers a form field under its name or label, so it needs its whole call.
@@ -198,12 +199,11 @@ function createPreparer(schema: LibraryJSONSchema) {
 		return "none";
 	}
 
-	/** Offsets and texts to insert, for all calls of a program. */
-	function repair(statements: Statement[], cutCall: Node | undefined): [number, number][] {
+	function repair(statements: Statement[], cutCall: Node | undefined, streaming: boolean) {
 		const named = new Map(statements.map((statement) => [statement.name, statement]));
 		const resolvedNames = new Map<string, ASTNode | undefined>();
 		const written = new Map<ASTNode, string | undefined>();
-		const insertions: [number, number][] = [];
+		const edits: [start: number, end: number, text: string][] = [];
 
 		/** The node with its names replaced by what they point to. The nodes of a name are shared, not copied. */
 		function resolve(node: ASTNode): ASTNode | undefined {
@@ -268,9 +268,17 @@ function createPreparer(schema: LibraryJSONSchema) {
 			if (!component) return;
 			const values: { item: Item; node: ASTNode; text: string }[] = [];
 			for (const [index, item] of call.items.entries()) {
-				const node = resolve(args[index]!);
-				const text = node && write(node);
-				if (!node || text === undefined) return;
+				const arg = args[index]!;
+				const node = resolve(arg);
+				if (!node) {
+					const first = component.params[0];
+					if (streaming && index === 0 && arg.k === "Ref" && first?.skippable && first.list) {
+						edits.push([item.start, item.end, "[]"]);
+					}
+					return;
+				}
+				const text = write(node);
+				if (text === undefined) return;
 				values.push({ item, node, text });
 			}
 			const { params } = component;
@@ -297,7 +305,8 @@ function createPreparer(schema: LibraryJSONSchema) {
 			for (let argument = sure.length - 1; argument >= 0; argument--) {
 				const nulls = sure[argument]!;
 				if (!nulls) continue;
-				insertions.push([values[argument]!.item.start, nulls]);
+				const offset = values[argument]!.item.start;
+				edits.push([offset, offset, "null, ".repeat(nulls)]);
 				args.splice(argument, 0, ...Array<ASTNode>(nulls).fill({ k: "Null" }));
 			}
 		}
@@ -320,7 +329,7 @@ function createPreparer(schema: LibraryJSONSchema) {
 				if (call?.name === node.name && call.items.length === node.args.length) visit(call, node.args);
 			});
 		}
-		return insertions.sort((left, right) => left[0] - right[0]);
+		return edits.sort((left, right) => left[0] - right[0]);
 	}
 
 	/** The unfinished last statement cut back to its complete parts, or nothing when no part can show yet. */
@@ -349,9 +358,7 @@ function createPreparer(schema: LibraryJSONSchema) {
 			const open = list(last.node);
 			if (open) parts.push(open);
 		}
-		const first = component?.params[0];
-		if (!parts.length && first && options(first.schema).some((option) => option["type"] === "array"))
-			parts.push("[]");
+		if (!parts.length && component?.params[0]?.list) parts.push("[]");
 		// A call with no parts yet stays, so that a component that keeps its last good state is not removed.
 		return `${head}(${parts.join(", ")})`;
 	}
@@ -377,17 +384,15 @@ function createPreparer(schema: LibraryJSONSchema) {
 		}
 		let repaired = "";
 		let copied = 0;
-		for (const [offset, nulls] of repair(statements, cutCall)) {
-			repaired += program.slice(copied, offset) + "null, ".repeat(nulls);
-			copied = offset;
+		for (const [start, end, replacement] of repair(statements, cutCall, streaming)) {
+			repaired += program.slice(copied, start) + replacement;
+			copied = end;
 		}
 		const prepared = repaired + program.slice(copied);
 		if (streaming) return { program: prepared, damaged: false, undefinedNames: [], root: null };
 		const { root, meta } = parser.set(prepared, true);
 		const { lost, undefinedNames } = inspect(statements, (name) =>
-			(components.get(name)?.params ?? []).map(
-				(param) => !param.skippable && options(param.schema).some((option) => option["type"] === "array"),
-			),
+			(components.get(name)?.params ?? []).map((param) => !param.skippable && param.list),
 		);
 		return {
 			program: prepared,
