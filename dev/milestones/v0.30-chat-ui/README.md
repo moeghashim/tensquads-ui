@@ -24,6 +24,15 @@ PLAN.md D83. Moe, 2026-12-27: "make this project extremely easy for ai agents to
 | R7 | An empty text as an argument draws an empty grey pill | Sonnet `sales-en`, `report-en` |
 | R8 | The axis of `BarChart` says 10000, not 10,000 | every chart |
 
+A fresh agent (Claude Sonnet 5.6, medium) also built a live chat from the public pages alone (`evidence/fresh-agent-before.md`). It had a first correct render after about 4 minutes, opened 10 files of the package in `node_modules`, and found more:
+
+| # | Finding |
+|---|---|
+| F1 | A chat stops after about six exchanges. `useChat` sends the whole history, and `readOpenUIRequest` rejects more than 12 turns or 16 KB |
+| F2 | A form that streams in registers fields under half names, and submits them |
+| F3 | `BarChart` throws many times while its points stream in |
+| F4 | After an approval the user turn says only "Approve", not what was approved |
+
 A first draft of a short prompt (`evidence/draft-prompt-*.txt`) took the input to about 5,400 tokens, and both models then chose the right component for all 14 questions. The drawing faults stay. They are task 003.
 
 ## Targets (same 14 questions, same two models, new replies, `005-accept.md`)
@@ -36,7 +45,9 @@ A first draft of a short prompt (`evidence/draft-prompt-*.txt`) took the input t
 | Decisions shown as something else than an approval | 1 of 2 | 0 |
 | Fields without a visible label | all price fields | 0 |
 | Code for a server route of a chat | about 35 lines | 10 or less |
-| A fresh agent builds a live chat: faults to fix by hand | see `005-accept.md` | 0 |
+| Exchanges before a chat with the documented wiring stops | about 6 | no limit |
+| A fresh agent builds a live chat: faults of the library that it works around | 4 | 0 |
+| The same: files that it opens in `node_modules` | 10 | 0 |
 
 ## Shared rules for every task
 

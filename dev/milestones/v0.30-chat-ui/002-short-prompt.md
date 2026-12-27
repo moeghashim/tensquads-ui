@@ -33,4 +33,6 @@ files: ["packages/ui/src/openui/server/**", "packages/ui/src/react/*/*.openui.sc
 - [ ] Without a provider the handler streams a sample reply that says that it is a sample and names what to set. `sample` replaces it. A missing key is never silent in production: the reply says it.
 - [ ] `createChatHandler` imports no React, no Anthropic SDK and nothing of Node.
 - [ ] README and Get started show the new route in 10 lines or less, for Next.js and for a Worker, and keep the parts for a custom route.
+- [ ] A long chat goes on (F1). `MAX_TURNS` is 40 and `MAX_BODY_BYTES` is 128 KB. `useChat` sends the newest turns that fit in both limits, starts them with a user or an action turn, and keeps the whole conversation on the screen. Both sides use the same constants. A test holds a chat of 60 turns in Arabic with long replies.
+- [ ] The docs say what the limits are and how an approval or a form reads to the model.
 - [ ] Unit tests for each line above. `pnpm run check` passes.
