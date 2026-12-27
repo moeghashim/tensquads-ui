@@ -72,6 +72,37 @@ describe("the component list", () => {
 		expect(signatures(buildSystemPrompt({ locale: "en", components: "chat" })).map(([name]) => name)).toEqual(chat);
 	});
 
+	it.each(chatNames)("names no component outside a list of %s", (name) => {
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", components: [name] });
+		const part = (title: string) => prompt.split(`\n## ${title}\n`)[1]?.split("\n## ")[0] ?? "";
+		const advice = `${part("Reply format")}\n${part("Choose")}\n${part("Rules")}`;
+		for (const other of specs.keys()) {
+			if (other !== name) expect(advice, other).not.toMatch(new RegExp(`\\b${other}\\b`));
+		}
+	});
+
+	it("gives a component that only shares a name no advice that needs others", () => {
+		const prompt = buildSystemPrompt({
+			locale: "en",
+			mode: "chat",
+			library: createLibrary({
+				components: ["StatTile", "Card", "ApprovalCard", "Form"].map((name) =>
+					defineComponent({ name, description: "Ours.", props: z.object({ text: z.string() }), component: null }),
+				),
+			}),
+		});
+		expect(prompt).not.toContain("stat-grid");
+		expect(prompt).not.toContain("approvalId");
+		expect(prompt).not.toContain("Form with fields");
+		expect(prompt).not.toContain("Form in a Card");
+	});
+
+	it("tells the model to copy approval ids from the data", () => {
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat" });
+		expect(prompt).toContain("Copy approvalId and contentHash from the data without change.");
+		expect(prompt).toContain("Only when the data has neither");
+	});
+
 	it("lists only the named components and their examples", () => {
 		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", components: ["StatTile", "Card", "Badge"] });
 		expect(signatures(prompt).map(([name]) => name)).toEqual(["StatTile", "Card", "Badge"]);
