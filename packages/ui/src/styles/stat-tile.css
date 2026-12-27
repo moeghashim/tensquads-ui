@@ -48,4 +48,7 @@
 	@media (max-width: 73.75rem) { .ts-stat-grid { --ts-stat-grid-columns: 3; } }
 	@media (max-width: 47.5rem) { .ts-stat-grid { --ts-stat-grid-columns: 2; } }
 	@media (max-width: 21.1875rem) { .ts-stat-grid { --ts-stat-grid-columns: 1; } }
+	/* In a reply the footer wraps: its number is the useful part. */
+	.ts-stat-tile--openui .ts-stat-tile__footer { flex-wrap: wrap; }
+	.ts-stat-tile--openui :is(.ts-stat-tile__delta, .ts-stat-tile__foot) { min-inline-size: 0; overflow: visible; overflow-wrap: anywhere; white-space: normal; }
 }

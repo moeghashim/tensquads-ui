@@ -12,7 +12,7 @@ import { TextareaOpenUISpec, textareaProps } from "./Textarea.openui.schema.js";
 function StreamedTextarea({ props }: { props: z.infer<typeof textareaProps> }) {
 	const name = props.name ?? props.label;
 	const field = useFormValue(name, props.value ?? "", "Textarea", true);
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	return createElement(
 		Field,
 		{ name, disabled },

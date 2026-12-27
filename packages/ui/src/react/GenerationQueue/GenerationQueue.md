@@ -97,6 +97,8 @@ Pass any subset of these strings.
 
 ## OpenUI
 
+If the initial filter matches no jobs, the adapter hides the empty view while the program streams or if the renderer detects a fault. A filter the reader selects can still show an empty result.
+
 Use `GenerationQueue(title?, jobs, defaultFilter?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Cancel, Retry, and Open emit chat actions (`"cancel"`, `"retry"`, `"open"`) with `{ id, type, status, prompt }` and lock that tile immediately while pending and after acceptance; a veto or failure unlocks it.
 
 Credits: UI Stacks (MIT; idea only, no code copied).

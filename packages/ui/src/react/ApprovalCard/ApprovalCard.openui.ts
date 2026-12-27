@@ -1,13 +1,14 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { UNSENT_LINES, useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { ApprovalCard } from "./ApprovalCard.js";
 import { ApprovalCardOpenUISpec } from "./ApprovalCard.openui.schema.js";
+import { ApprovalNoteContext } from "./note.js";
 
 export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 	...ApprovalCardOpenUISpec,
@@ -15,9 +16,10 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 		const onAction = useContext(ActionHandlerContext);
 		const contextLocale = useContext(OpenUILocaleContext);
 		const locale = props.locale ?? contextLocale ?? "en";
-		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
+		const unsent = useUnsent("local");
 		const upgraded = props.risk !== undefined || props.expiresAt !== undefined || props.allowAlways !== undefined;
-		return createElement(ApprovalCard, {
+		const card = createElement(ApprovalCard, {
 			request: {
 				approvalId: props.approvalId,
 				action: props.action,
@@ -37,7 +39,7 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 			expiresAt: props.expiresAt,
 			allowAlways: props.allowAlways,
 			alwaysAllowHint: props.alwaysAllowHint,
-			disabled: streaming,
+			disabled: controlsDisabled || unsent,
 			onDecision: ({ type, approvalId, contentHash, decision }, details) => {
 				const scope = details?.scope;
 				const label =
@@ -57,12 +59,15 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 				return onAction?.({
 					type,
 					params,
-					humanFriendlyMessage: label,
+					// The user turn names the subject, not only the button.
+					humanFriendlyMessage: `${label}: ${props.actionLabels?.[props.action] ?? props.action}`,
 					formName: "ApprovalCard",
 					formState: {},
 				});
 			},
 		});
+		const note = unsent ? UNSENT_LINES.request[locale] : undefined;
+		return createElement(ApprovalNoteContext, { value: note }, card);
 	},
 });
 

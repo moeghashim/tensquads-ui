@@ -1,0 +1,5 @@
+أنت حاليًا على باقة **Growth**. **Scale** توفر أكبر عدد من الفروع وأعضاء الفريق، و**Starter** هي الأرخص لكنها تقتصر على فرع واحد.
+
+```openui
+root = DataTable("مقارنة الباقات", [{key: "name", label: "الباقة"}, {key: "price", label: "السعر", align: "end"}, {key: "bots", label: "أعضاء الفريق", align: "end"}, {key: "branches", label: "الفروع", align: "end"}, {key: "status", label: "الحالة"}], [{id: "starter", cells: {name: "Starter", price: "١٩٩ ر.س", bots: "٣", branches: "١", status: "—"}}, {id: "growth", cells: {name: "Growth", price: "٤٩٩ ر.س", bots: "٨", branches: "٣", status: "الباقة الحالية"}}, {id: "scale", cells: {name: "Scale", price: "١٬١٩٩ ر.س", bots: "١٣", branches: "١٠", status: "—"}}])
+```

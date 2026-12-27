@@ -83,6 +83,7 @@ function useTickLayout(points: BarChartPoint[]) {
 	const measureRef = useRef<HTMLDivElement>(null);
 	const dates = useMemo(() => points.map((point) => compactDateLabel(point.label)), [points]);
 	const [layout, setLayout] = useState<TickLayout>({ compact: false, minPlotWidth: null });
+	const requestedLayout = useRef(layout);
 	// The plot starts at the newest point and stays there until the reader scrolls away.
 	const atNewest = useRef(true);
 	useEffect(() => {
@@ -138,9 +139,11 @@ function useTickLayout(points: BarChartPoint[]) {
 				compactLabelWidth: widest("[data-compact]"),
 				canCompact: dates.every(Boolean),
 			});
-			setLayout((previous) =>
-				previous.compact === next.compact && previous.minPlotWidth === next.minPlotWidth ? previous : next,
-			);
+			// A streamed reply can remeasure on every character, before a queued layout update commits.
+			const previous = requestedLayout.current;
+			if (previous.compact === next.compact && previous.minPlotWidth === next.minPlotWidth) return;
+			requestedLayout.current = next;
+			setLayout(next);
 		};
 		const observer = new ResizeObserver(update);
 		observer.observe(scroll);

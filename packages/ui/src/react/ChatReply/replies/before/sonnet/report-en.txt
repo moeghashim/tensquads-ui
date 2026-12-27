@@ -1,0 +1,40 @@
+Good morning. **Sales are up 9.2% on the previous 7 days, and two things need your approval:** a refund and a bun order.
+
+```openui
+root = Card("Last 7 days", "Sidra Burgers, Riyadh", "", [sales, orders, avg, rating], "Busiest time: Friday 20:00 to 23:00", false, "default", "stat-grid")
+sales = StatTile("Sales", "40,310", "", "SAR", "Previous 7 days: SAR 36,900", {text: "+9.2%", tone: "positive"}, [4210, 3980, 4550, 6120, 8240, 7900, 5310])
+orders = StatTile("Orders", "612", "", "", "248 between 20:00 and 23:00")
+avg = StatTile("Average order", "65.90", "", "SAR")
+rating = StatTile("Review rating", "4.6", "", "", "1,284 reviews, 23 new this week")
+```
+
+**Needs you**
+
+Noura's refund has been waiting 12 minutes. It's above SAR 100, so only you can decide.
+
+```openui
+root = ApprovalCard("refund-1042", "Refund SAR 142 to Noura, order #1042", "Reason: arrived cold, photo attached. Refunds above SAR 100 need the owner.", "order-1042-sar-142")
+```
+
+Giza is also waiting for your approval to order buns from the supplier. I don't have the quantity or cost, so check those before you approve.
+
+**Open orders**
+
+```openui
+root = DataTable("Orders waiting", [{key: "id", label: "Order"}, {key: "who", label: "Customer"}, {key: "items", label: "Items", align: "end"}, {key: "total", label: "SAR", align: "end"}, {key: "status", label: "Status"}, {key: "since", label: "Waiting"}], [{id: "1042", cells: {id: "#1042", who: "Noura", items: "3", total: "142", status: "Refund asked", since: "12 min"}}, {id: "1044", cells: {id: "#1044", who: "Fahad", items: "1", total: "39", status: "Preparing", since: "6 min"}}, {id: "1045", cells: {id: "#1045", who: "Sara", items: "5", total: "231", status: "Preparing", since: "4 min"}}, {id: "1046", cells: {id: "#1046", who: "Omar", items: "2", total: "88", status: "New", since: "1 min"}}])
+```
+
+**The squad**
+
+| Who | Task | Status |
+|---|---|---|
+| Rio | Answering 3 Google reviews | Working, 60% |
+| Kyoto | Photos for 2 new dishes | Working, 25% |
+| Zurich | Weekly cost check | Done |
+| Giza | Bun order from supplier | **Waiting for you** |
+
+**Worth watching:** reviews complain that delivery is slow after 21:00. That falls within the 20:00 to 23:00 window, your biggest for orders. Your top dish was Smash classic with 214, followed by Truffle double with 131.
+
+```openui
+root = Suggestions([{label: "Show the bun order", prompt: "Show me the details of Giza's bun order before I approve it"}, {label: "Fix late deliveries", prompt: "What can we do about slow delivery after 21:00?"}])
+```

@@ -123,6 +123,8 @@ The OpenUI definition uses the same React card. Use `ApprovalCard(approvalId, ac
 
 The host saves any standing rule before accepting an Always allow decision. The card only reports the scope and displays the outcome; it does not persist rules. Expiry locks the card without emitting a decision or cancellation command. The host handles any platform cancellation.
 
+In an OpenUI reply, the user turn after a decision names the button and the card title, for example "Approve: Refund SAR 142 for order 1042".
+
 ## Keyboard and agent confirmation
 
 Use Tab to move between decision buttons and press Enter or Space to decide. Every decision button carries `data-agent-confirm` naming the action, amount, and task so agent bridges require a person's confirmation (PLAN.md D31). Once decided or expired, all buttons are disabled.

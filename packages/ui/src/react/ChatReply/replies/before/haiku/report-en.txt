@@ -1,0 +1,40 @@
+Good morning. Sales are up 9% on last week, and you have one refund and one order approval waiting.
+
+```openui
+root = Card("Last 7 days", "Sidra Burgers, Riyadh", "7 days", [s1, s2, s3], "Sales were strongest Friday and Saturday", false, "default", "stat-grid")
+s1 = StatTile("Sales", "SAR 40,310", "", "", "Previous 7 days: SAR 36,900", {text: "+9.2%", tone: "positive"}, [4210, 3980, 4550, 6120, 8240, 7900, 5310])
+s2 = StatTile("Orders", "612", "", "", "Average order SAR 65.90", {text: "Steady", tone: "neutral"}, null)
+s3 = StatTile("Reviews", "4.6", "", "", "1,284 reviews in total", {text: "+23 this week", tone: "positive"}, null)
+```
+
+**Needs you**
+
+```openui
+root = AlertBanner("warning", "Refund for order 1042 needs your approval", "SAR 142. The customer says it arrived cold and attached a photo. Refunds above SAR 100 need you.", "Review refund", false)
+```
+
+**Orders waiting now**
+
+```openui
+root = DataTable("Orders waiting now", [{key: "order", label: "Order"}, {key: "customer", label: "Customer"}, {key: "total", label: "Total", align: "end"}, {key: "status", label: "Status"}, {key: "since", label: "Waiting", align: "end"}], [r1, r2, r3, r4])
+r1 = {id: "1042", cells: {order: "1042", customer: "Noura", total: "SAR 142", status: "Refund asked", since: "12 min"}}
+r2 = {id: "1044", cells: {order: "1044", customer: "Fahad", total: "SAR 39", status: "Preparing", since: "6 min"}}
+r3 = {id: "1045", cells: {order: "1045", customer: "Sara", total: "SAR 231", status: "Preparing", since: "4 min"}}
+r4 = {id: "1046", cells: {order: "1046", customer: "Omar", total: "SAR 88", status: "New", since: "1 min"}}
+```
+
+**The squad**
+
+```openui
+root = TaskQueue([t1, t2, t3, t4], 3, 5, "Squad now")
+t1 = {id: "rio-reviews", agent: "rio", title: "Answering 3 Google reviews", state: "running", progress: 60}
+t2 = {id: "kyoto-photos", agent: "kyoto", title: "Photos for 2 new dishes", state: "running", progress: 25}
+t3 = {id: "giza-buns", agent: "giza", title: "Order buns from supplier", state: "paused", step: "Waiting for your approval"}
+t4 = {id: "zurich-costs", agent: "zurich", title: "Weekly cost check", state: "done"}
+```
+
+**What to know**
+
+- **Best dishes:** Smash classic leads with 214 orders, followed by Truffle double (131) and Chicken crisp (118).
+- **Busiest time:** Friday 20:00 to 23:00 is your peak. The 20:00 to 23:00 window took 248 orders this week.
+- **Review complaint:** Customers say delivery is slow after 21:00. That lines up with your evening rush, so it may be worth checking the late-shift staffing.

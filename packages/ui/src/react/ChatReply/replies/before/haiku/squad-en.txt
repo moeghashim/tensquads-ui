@@ -1,0 +1,12 @@
+The squad has four tasks in motion. Rio and Kyoto are working, Zurich has finished, and Giza is waiting on you.
+
+```openui
+root = LiveRuns(runs, null, "all", "Squad right now")
+runs = [r1, r2, r3, r4]
+r1 = {id: "rio-reviews", agent: "rio", title: "Answering 3 Google reviews", meta: "60% done", state: "running"}
+r2 = {id: "kyoto-photos", agent: "kyoto", title: "Photos for 2 new dishes", meta: "25% done", state: "running"}
+r3 = {id: "zurich-costs", agent: "zurich", title: "Weekly cost check", meta: "Finished", state: "done"}
+r4 = {id: "giza-buns", agent: "giza", title: "Order buns from supplier", meta: "Waiting for your approval", state: "needs"}
+```
+
+Giza's bun order needs your approval before it goes out.

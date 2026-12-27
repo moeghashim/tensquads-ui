@@ -6,6 +6,7 @@ import { type ActionHandler, ActionHandlerContext } from "../../openui/action-ha
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { GoalCard } from "./GoalCard.js";
 import { GoalCardOpenUISpec, propsSchema } from "./GoalCard.openui.schema.js";
 
@@ -15,18 +16,21 @@ export const GoalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const lock = useRef(false);
 		const [locked, setLocked] = useState(false);
 		const parsed = propsSchema.safeParse(props);
+		const canRun = parsed.success && parsed.data.nextStep && parsed.data.allowRun !== false && onAction;
+		const canSkip = parsed.success && parsed.data.nextStep && parsed.data.allowSkip !== false && onAction;
+		const canResolve = parsed.success && parsed.data.blockers?.length && onAction;
+		const unsent = useUnsent(!locked && Boolean(canRun || canSkip || canResolve));
 		if (!parsed.success) {
 			if (streaming) return null;
 			throw parsed.error;
 		}
 		const data = parsed.data;
-		const allowRun = data.allowRun !== false;
-		const allowSkip = data.allowSkip !== false;
 		const dispatch = async (event: Parameters<ActionHandler>[0]) => {
-			if (streaming || lock.current || !onAction) return false;
+			if (controlsDisabled || lock.current || !onAction) return false;
 			lock.current = true;
 			setLocked(true);
 			try {
@@ -46,47 +50,44 @@ export const GoalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 			blockers: data.blockers,
 			completedText: data.completedText,
 			locale,
-			disabled: streaming || locked,
-			onRunNow:
-				data.nextStep && allowRun && onAction
-					? (step) =>
-							dispatch({
-								type: "GoalCardRunNow",
-								params: { agent: data.agent, goal: data.goal, step: step.label },
-								humanFriendlyMessage: locale === "ar" ? `تشغيل الآن: ${step.label}` : `Run now: ${step.label}`,
-								formName: "GoalCard",
-								formState: {},
-							})
-					: undefined,
-			onSkip:
-				data.nextStep && allowSkip && onAction
-					? (step) =>
-							dispatch({
-								type: "GoalCardSkip",
-								params: { agent: data.agent, goal: data.goal, step: step.label },
-								humanFriendlyMessage: locale === "ar" ? `تخطي: ${step.label}` : `Skip: ${step.label}`,
-								formName: "GoalCard",
-								formState: {},
-							})
-					: undefined,
-			onResolve:
-				data.blockers?.length && onAction
-					? (blocker) =>
-							dispatch({
-								type: "GoalCardResolveBlocker",
-								params: {
-									agent: data.agent,
-									goal: data.goal,
-									blockerId: blocker.id,
-									title: blocker.title,
-								},
-								humanFriendlyMessage:
-									blocker.actionLabel ??
-									(locale === "ar" ? `مراجعة: ${blocker.title}` : `Review: ${blocker.title}`),
-								formName: "GoalCard",
-								formState: {},
-							})
-					: undefined,
+			disabled: controlsDisabled || locked || unsent,
+			onRunNow: canRun
+				? (step) =>
+						dispatch({
+							type: "GoalCardRunNow",
+							params: { agent: data.agent, goal: data.goal, step: step.label },
+							humanFriendlyMessage: locale === "ar" ? `تشغيل الآن: ${step.label}` : `Run now: ${step.label}`,
+							formName: "GoalCard",
+							formState: {},
+						})
+				: undefined,
+			onSkip: canSkip
+				? (step) =>
+						dispatch({
+							type: "GoalCardSkip",
+							params: { agent: data.agent, goal: data.goal, step: step.label },
+							humanFriendlyMessage: locale === "ar" ? `تخطي: ${step.label}` : `Skip: ${step.label}`,
+							formName: "GoalCard",
+							formState: {},
+						})
+				: undefined,
+			onResolve: canResolve
+				? (blocker) =>
+						dispatch({
+							type: "GoalCardResolveBlocker",
+							params: {
+								agent: data.agent,
+								goal: data.goal,
+								blockerId: blocker.id,
+								title: blocker.title,
+							},
+							humanFriendlyMessage:
+								blocker.actionLabel ??
+								(locale === "ar" ? `مراجعة: ${blocker.title}` : `Review: ${blocker.title}`),
+							formName: "GoalCard",
+							formState: {},
+						})
+				: undefined,
 		});
 	},
 });

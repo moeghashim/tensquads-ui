@@ -1,0 +1,10 @@
+I can set up delivery for Sidra Burgers. First I need a few details: the area you deliver to, the fee, the minimum order, and who drives.
+
+```openui
+root = Form("setup-delivery", [area, drivers, fee, minimum, hours], "Set up delivery", {type: "setup-delivery"})
+area = Textarea("Delivery area", "Neighborhoods or districts in Riyadh you deliver to")
+drivers = Radio("Who delivers", ["Our own riders", "Third-party delivery app"], "Our own riders")
+fee = CurrencyInput("Delivery fee", "SAR", 10)
+minimum = CurrencyInput("Minimum order", "SAR", 40)
+hours = Field("Delivery hours", "hours", "12:00 to 23:00")
+```

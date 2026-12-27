@@ -57,7 +57,7 @@ function StreamedFileInput({ props }: { props: z.infer<typeof fileInputProps> })
 	const ar = locale === "ar";
 	const name = props.name ?? props.label;
 	const field = useFormValue<string>(name, "", "FileInput", true);
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	const dropText = ar ? "أفلت الملفات هنا، أو اختر ملفًا" : "Drop files here, or browse";
 	const buttonText = props.buttonLabel ?? (ar ? "اختيار ملف" : "Choose file");
 	return createElement(

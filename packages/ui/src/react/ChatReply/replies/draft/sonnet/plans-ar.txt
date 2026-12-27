@@ -1,0 +1,9 @@
+أنت على باقة **Growth** بسعر ٤٩٩ ر.س، وتقع بين Starter الأرخص وScale الأوسع في عدد البوتات والفروع.
+
+```openui
+root = DataTable("الباقات المتاحة", [{key: "plan", label: "الباقة"}, {key: "price", label: "السعر", align: "end"}, {key: "bots", label: "البوتات", align: "end"}, {key: "branches", label: "الفروع", align: "end"}, {key: "diff", label: "الفرق عن باقتك"}], [{id: "starter", cells: {plan: "Starter", price: "١٩٩ ر.س", bots: "٣", branches: "١", diff: "أقل بـ٣٠٠ ر.س"}}, {id: "growth", cells: {plan: "Growth (الحالية)", price: "٤٩٩ ر.س", bots: "٨", branches: "٣", diff: "—"}}, {id: "scale", cells: {plan: "Scale", price: "١٬١٩٩ ر.س", bots: "١٣", branches: "١٠", diff: "أكثر بـ٧٠٠ ر.س"}}])
+```
+
+```openui
+root = Suggestions([{label: "متى أحتاج باقة Scale؟"}, {label: "ماذا أخسر لو انتقلت إلى Starter؟"}])
+```

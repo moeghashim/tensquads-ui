@@ -1,0 +1,22 @@
+Smash classic is your clear leader, with 214 sold. That is 83 more than Truffle double in second place.
+
+```openui
+root = Card("Top five dishes", "Ranked by number sold", "612 sold", [bars], "Shares are of these five dishes only, not the whole menu.")
+bars = Bars([r1, r2, r3, r4, r5], "ranked")
+r1 = {label: "Smash classic", value: 214, display: "214 · 35%", tone: "info", highlight: true}
+r2 = {label: "Truffle double", value: 131, display: "131 · 21%"}
+r3 = {label: "Chicken crisp", value: 118, display: "118 · 19%"}
+r4 = {label: "Loaded fries", value: 97, display: "97 · 16%"}
+r5 = {label: "Halloumi stack", value: 52, display: "52 · 8%"}
+```
+
+- **Smash classic:** it sells about 4 times as many as Halloumi stack. Its price went from 29 to 31 SAR on 11 December.
+- **Truffle double:** it was added on 3 December at 48 SAR and already ranks second.
+- **Chicken crisp:** it is only 13 behind Truffle double.
+- **Halloumi stack:** it is the weakest of the five, with 45 fewer sales than Loaded fries.
+
+The data doesn't give the time period for these dish counts, dish costs or earlier dish sales. So I can't say which dish makes the most profit, or whether the price change affected Smash classic.
+
+```openui
+root = Suggestions([{label: "Sales this week", prompt: "How did sales this week compare with the previous week?"}, {label: "Busiest hours", prompt: "When are my busiest hours?"}])
+```

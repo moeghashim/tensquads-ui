@@ -285,6 +285,6 @@ Use `AreaMap(placeIds?, radiusKm?, highlightIds?, gap?, selectedId?, label?)`. N
 
 Omit `placeIds` or pass `null` to show all places with valid coordinates. The map skips unknown ids. Set `gap` to `true` to call `findAreaGap` with the displayed places and `radiusKm`. Dimming a pin does not exclude it from the calculation.
 
-While a list is incomplete and has no valid place yet, the renderer keeps the last valid map if one exists. When the stream ends, an empty list, no matching places or a missing provider produces a short message in place of the map.
+While a list is incomplete and has no valid place yet, the renderer keeps the last valid map if one exists. A finished, valid program shows a short message for an empty list, no matching places or a missing provider. The adapter hides this message while streaming or when the renderer detects a damaged program.
 
 A new `selectedId` replaces the reader's selection only when it names a displayed pin. Omitting it preserves the selection. A change to `null` clears the selection when the stream ends.

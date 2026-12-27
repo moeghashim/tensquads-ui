@@ -46,7 +46,8 @@ export function Bars({ rows, style = "ranked", caption, target, highlightLabel, 
 	const visibleRows = sortedRows.slice(0, 8);
 	const hasHighlight = visibleRows.some((row) => row.highlight);
 	const hasTarget = target !== undefined;
-	const hasLegend = hasHighlight || hasTarget;
+	const hasBadge = hasHighlight && resolvedHighlightLabel !== "";
+	const hasLegend = hasBadge || hasTarget;
 	const max = Math.max(0, ...sortedRows.map(({ value }) => value), target?.value ?? 0) || 1;
 	const targetPct = target !== undefined ? Math.min(100, Math.max(0, (target.value / max) * 100)) : null;
 
@@ -54,7 +55,8 @@ export function Bars({ rows, style = "ranked", caption, target, highlightLabel, 
 		<div ref={rootRef} className={`ts-bars ts-bars--${style}`} data-slot="bars">
 			<ol ref={ref} className="ts-bars__list">
 				{visibleRows.map((row, index) => {
-					const rowAriaLabel = row.highlight
+					const badge = row.highlight && resolvedHighlightLabel !== "";
+					const rowAriaLabel = badge
 						? `${row.label} (${resolvedHighlightLabel}): ${row.display}`
 						: `${row.label}: ${row.display}`;
 					const fillClass = row.highlight
@@ -66,7 +68,7 @@ export function Bars({ rows, style = "ranked", caption, target, highlightLabel, 
 					return (
 						<li className="ts-bars__row" data-highlight={row.highlight ? "true" : undefined} key={row.label}>
 							<div className="ts-bars__labels">
-								{row.highlight ? (
+								{badge ? (
 									<span className="ts-bars__label-group">
 										<span>{row.label}</span>
 										<span className="ts-bars__highlight-tag" data-slot="bars-highlight-label">
@@ -114,7 +116,7 @@ export function Bars({ rows, style = "ranked", caption, target, highlightLabel, 
 			</ol>
 			{hasLegend && (
 				<ul className="ts-bars__legend" data-slot="bars-legend">
-					{hasHighlight && (
+					{hasBadge && (
 						<li>
 							<span className="ts-bars__swatch ts-bars__swatch--highlight" aria-hidden="true" />
 							<span>{resolvedHighlightLabel}</span>

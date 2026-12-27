@@ -1,0 +1,16 @@
+مبيعات هذا الأسبوع **ارتفعت ٩٫٢٪** عن الأسبوع السابق، وكان الجمعة أقوى يوم.
+
+```openui
+root = Card("مبيعات آخر ٧ أيام", "من الاثنين إلى الأحد", null, [total, orders, avg], null, null, null, "stat-grid")
+total = StatTile("المبيعات", "٤٠٬٣١٠ ر.س", null, null, "الأسبوع السابق: ٣٦٬٩٠٠ ر.س", {text: "+٩٫٢٪", tone: "positive"})
+orders = StatTile("الطلبات", "٦١٢")
+avg = StatTile("متوسط الطلب", "٦٥٫٩ ر.س")
+```
+
+```openui
+root = BarChart([{label: "الاثنين", value: 4210}, {label: "الثلاثاء", value: 3980}, {label: "الأربعاء", value: 4550}, {label: "الخميس", value: 6120}, {label: "الجمعة", value: 8240}, {label: "السبت", value: 7900}, {label: "الأحد", value: 5310}], null, 4, "المبيعات حسب اليوم بالريال")
+```
+
+```openui
+root = Suggestions([{label: "أكثر الأطباق مبيعًا"}, {label: "ساعات الذروة"}, {label: "الطلبات المنتظرة"}])
+```

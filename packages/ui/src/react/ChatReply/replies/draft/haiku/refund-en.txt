@@ -1,0 +1,5 @@
+Order 1042 is Noura's, SAR 142, and she asks for a refund because it arrived cold. The rule says refunds above SAR 100 need you, so the decision is yours.
+
+```openui
+root = ApprovalCard("refund-1042", "Refund SAR 142 for order 1042", "Noura says the order arrived cold and attached a photo. Order: 3 items, SAR 142.", "refund-1042", "Refunds above SAR 100 need you")
+```

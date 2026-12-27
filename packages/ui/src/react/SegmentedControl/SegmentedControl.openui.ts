@@ -17,7 +17,7 @@ export const SegmentedControlOpenUI: OpenUIComponentDefinition = defineComponent
 		const field = useFormValue(name, initialValue, "SegmentedControl", true);
 		const [userSlot, setUserSlot] = useState<string | null>(null);
 		const [focusedSlot, setFocusedSlot] = useState<string | null>(null);
-		const disabled = props.disabled || field.isStreaming;
+		const disabled = props.disabled || field.disabled;
 		const options = optionSlots.flatMap((id, position) => {
 			const label = props.options?.[position];
 			if (!label) return [];
@@ -38,7 +38,7 @@ export const SegmentedControlOpenUI: OpenUIComponentDefinition = defineComponent
 				duplicates[0];
 			return { ...option, disabled: owner?.id !== option.id };
 		});
-		return createElement(
+		const control = createElement(
 			SegmentedControl,
 			{
 				"aria-label": props.label,
@@ -72,6 +72,12 @@ export const SegmentedControlOpenUI: OpenUIComponentDefinition = defineComponent
 					label,
 				),
 			),
+		);
+		return createElement(
+			"div",
+			{ className: "ts-labelled-control" },
+			createElement("span", { className: "ts-field__label", "aria-hidden": true }, props.label),
+			control,
 		);
 	},
 });
