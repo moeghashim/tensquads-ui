@@ -4,7 +4,7 @@ PLAN.md D83. Moe, 2026-12-27: "make this project extremely easy for ai agents to
 
 ## What the test found (2026-12-27)
 
-14 questions of a store owner (`evidence/cases.mjs`), 7 kinds in English and Arabic, one try each, with `buildSystemPrompt({ mode: "chat" })` of v0.29.0. Models: Claude Haiku 5.5 (the default of the library) and Claude Sonnet 5.6, both at low effort, through the Claude command line tool. The replies are in `evidence/replies-before/`.
+14 questions of a store owner (`evidence/cases.mjs`), 9 in English and 5 in Arabic, one try each, with `buildSystemPrompt({ mode: "chat" })` of v0.29.0. Models: Claude Haiku 5.5 (the default of the library) and Claude Sonnet 5.6, both at low effort, through the Claude command line tool. The replies are in `evidence/replies-before/`.
 
 | # | Finding | Evidence |
 |---|---|---|
