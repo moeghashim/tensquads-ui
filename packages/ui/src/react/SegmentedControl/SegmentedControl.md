@@ -23,6 +23,8 @@ UI SDK provides radio-group semantics, one tab stop, focus management, and arrow
 
 Use `SegmentedControl(label, options, value?, disabled?, name?)`. The OpenUI definition accepts `label`, two to four distinct text `options`, an optional initial `value` from those options, `disabled`, and an optional `name` as its last positional prop. See [Form](../Form/Form.md) for naming and submission behavior. Streaming and locked renderers disable interaction. Its schema rejects duplicate options and values outside the option set. During streaming, each option keeps its identity as its text grows. Duplicate labels keep their item nodes. Only one copy is selectable: the focused copy, then the user-selected copy, then the first copy. Other copies are disabled until their text becomes distinct. An unmatched initial value is deferred, with the first available option selected until it matches. A user selection takes precedence over the initial value. Consumers can provide icon content through React children and must give icon-only items accessible names.
 
+The OpenUI definition draws the label above the control, inside and outside a form.
+
 ## Props
 
 Every part also forwards the other UI SDK and native HTML props of its element, including `render` and `className`.

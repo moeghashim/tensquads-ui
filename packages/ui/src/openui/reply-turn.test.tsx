@@ -99,7 +99,9 @@ describe("the cards of a reply", () => {
 	it("gives the children of a stat-grid group that are not tiles a row of their own", () => {
 		const { container } = render(
 			<TensquadsRenderer
-				stream={'root = Card("Week", null, null, [StatTile("Sales", "1"), Badge("New"), Card("Inner", null, null, [])], null, false, "default", "stat-grid")'}
+				stream={
+					'root = Card("Week", null, null, [StatTile("Sales", "1"), Badge("New"), Card("Inner", null, null, [])], null, false, "default", "stat-grid")'
+				}
 			/>,
 		);
 		const rows = Array.from(container.querySelectorAll(".ts-stat-grid > *"), (row) => [

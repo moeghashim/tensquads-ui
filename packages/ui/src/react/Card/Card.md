@@ -30,6 +30,8 @@ export function OrdersCard() {
 }
 ```
 
+In an OpenUI reply a card and what it holds are one surface: its body keeps the card fill, its stat tiles are inset areas, and a card inside it draws no second border. The `stat-grid` layout is a titled group: title and subtitle on the page, tiles below. Tiles share rows and fill them. Any other child takes a full row, on its own card surface when it has none. React cards and dashboards do not change.
+
 ## Props
 
 | Prop | Type | Required | Default | Meaning |

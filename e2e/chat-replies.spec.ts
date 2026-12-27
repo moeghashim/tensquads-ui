@@ -44,7 +44,9 @@ test("every evidence reply fits a phone, logs no error and passes axe", async ({
 	// One scan for each reply. The page repeats the same store data, so across replies the landmarks share names.
 	const violations: string[] = [];
 	for (let index = 0; index < 56; index += 1) {
-		const results = await axeBuilder(page).include(`main > article:nth-of-type(${index + 1})`).analyze();
+		const results = await axeBuilder(page)
+			.include(`main > article:nth-of-type(${index + 1})`)
+			.analyze();
 		for (const { id, nodes } of results.violations) violations.push(`reply ${index + 1}: ${id} ${nodes[0]?.html}`);
 	}
 	expect(violations).toEqual([]);

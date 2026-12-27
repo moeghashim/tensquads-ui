@@ -31,6 +31,10 @@ export function OrdersByDay() {
 }
 ```
 
+## OpenUI
+
+In a reply, `highlight` takes an inclusive index range, one index, or the label of one point. Without it the last bar is highlighted. No bar is highlighted when the labels are days, months, dates, hours, or years that are not in time order. The English axis groups thousands, as in 10,000.
+
 ## Props
 
 | Prop | Type | Required | Default | Meaning |

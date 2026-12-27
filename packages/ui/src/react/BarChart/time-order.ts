@@ -74,7 +74,9 @@ export function inTimeOrder(labels: readonly string[]): boolean | undefined {
 		if (!cycle) return steps.every((step) => step > 0);
 		// Time goes forward in steps of at most half a cycle, and it passes the end of the cycle one time at most.
 		const forward = steps.map((step) => (step + cycle) % cycle);
-		return forward.every((step) => step > 0 && step <= cycle / 2) && forward.reduce((sum, step) => sum + step, 0) < cycle;
+		return (
+			forward.every((step) => step > 0 && step <= cycle / 2) && forward.reduce((sum, step) => sum + step, 0) < cycle
+		);
 	}
 	return undefined;
 }

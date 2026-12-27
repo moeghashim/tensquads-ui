@@ -58,9 +58,7 @@ describe("ChatReply fault line", () => {
 		["en", "This part could not be shown."],
 		["ar", "تعذّر عرض هذا الجزء."],
 	] as const)("says so in %s when a finished block draws nothing", (locale, line) => {
-		render(
-			<ChatReply reply={block('root = StatTile({a: 1}, "2")')} locale={locale} onError={() => {}} />,
-		);
+		render(<ChatReply reply={block('root = StatTile({a: 1}, "2")')} locale={locale} onError={() => {}} />);
 		expect(screen.getByText(line)).toBeInTheDocument();
 	});
 
