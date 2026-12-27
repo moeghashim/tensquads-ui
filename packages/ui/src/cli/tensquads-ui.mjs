@@ -196,7 +196,7 @@ function dotted(path) {
 	return path.startsWith("../") ? path : `./${path}`;
 }
 
-// Where the printed lines go. A Next.js app imports global styles in its root layout.
+// Where the printed lines go. A Next.js app keeps global styles in globals.css, which its root layout imports.
 const appFolders = ["app", "src/app"];
 function entryPoint(cwd) {
 	for (const folder of appFolders) {
@@ -205,7 +205,8 @@ function entryPoint(cwd) {
 		const layout = extensions.find((ext) => existsSync(join(base, `layout.${ext}`)));
 		if (layout) {
 			const page = extensions.find((ext) => existsSync(join(base, `page.${ext}`))) ?? layout;
-			return { base, styles: `${folder}/layout.${layout}`, page: `${folder}/page.${page}`, next: true };
+			const styles = `${folder}/globals.css`;
+			return { base, styles, layout: `${folder}/layout.${layout}`, page: `${folder}/page.${page}`, next: true };
 		}
 	}
 	return { base: join(cwd, "src"), styles: "src/main.tsx", page: "src/App.tsx" };
@@ -228,18 +229,19 @@ async function nextSteps({ template, closure, cwd, target, targetArg, route }) {
 	const imports = [
 		...libraryStyles.map(([, path]) => path),
 		...new Set(templateStyles.map((path) => specifier(path))),
-	].map((path) => `import "${path}";`);
+	].map((path) => (entry.next ? `@import "${path}";` : `import "${path}";`));
 
-	const lines = ["", `1. Styles. Add these lines to ${entry.styles}, in this order:`, "", ...imports];
+	const where = entry.next ? `at the top of ${entry.styles}` : `to ${entry.styles}`;
+	const lines = ["", `1. Styles. Add these lines ${where}, in this order:`, "", ...imports];
 	lines.push(
 		"",
 		entry.next
-			? "In a new app, remove starter rules that override the library styles. Keep your own styles."
+			? `${entry.layout} imports ./globals.css. In a new app, remove starter rules that override the library styles.`
 			: `In a new Vite app, put these lines in ${entry.styles} in place of the index.css import. Keep your own styles.`,
 	);
 	// The theme button sets data-theme before React starts, and Next.js reports that difference.
 	if (entry.next && template.name === "live-chat") {
-		lines.push("", "Add suppressHydrationWarning to <html> in that file: the theme button sets data-theme on it.");
+		lines.push("", `Add suppressHydrationWarning to <html> in ${entry.layout}: the theme button sets data-theme on it.`);
 	}
 	// The live chat draws no squadmate, so an agent has no portrait step before the first reply.
 	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);

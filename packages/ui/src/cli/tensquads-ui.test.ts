@@ -293,7 +293,12 @@ describe("tensquads-ui add", () => {
 		await writeFile(join(cwd, folder, `layout.${ext}`), "");
 		const { out } = await run(["add", "dashboard"], cwd);
 		const path = folder === "app" ? "../src/tensquads" : "../tensquads";
-		expect(out).toContain(`Add these lines to ${folder}/layout.${ext}`);
+		// The same place and form as the README and Get started.
+		expect(out).toContain(`Add these lines at the top of ${folder}/globals.css, in this order:`);
+		expect(out).toContain('@import "@tensquads/ui/layer.css";');
+		expect(out).toContain(`@import "${path}/dashboard/dashboard.css";`);
+		expect(out).not.toMatch(/^import "[^"]+\.css";$/m);
+		expect(out).toContain(`${folder}/layout.${ext} imports ./globals.css.`);
 		expect(out).toContain(`The page, for ${folder}/page.${ext}:`);
 		expect(out).toContain(`import { Dashboard } from "${path}/dashboard/Dashboard";`);
 	});
