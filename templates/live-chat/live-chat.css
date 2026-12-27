@@ -11,3 +11,17 @@
 	font-size: var(--ts-text-sm-font-size);
 	line-height: var(--ts-text-sm-line-height);
 }
+
+/* After the first turn the questions that are left take one line. It scrolls sideways, and a focused one comes into view. */
+.live-chat .live-chat__next {
+	flex-wrap: nowrap;
+	justify-content: safe center;
+	overflow-x: auto;
+	/* Room for the focus ring, which the scroll box would cut off. */
+	padding-block: var(--ts-space-1);
+	scroll-padding-inline: var(--ts-space-4);
+}
+
+.live-chat .live-chat__next > * {
+	flex: 0 0 auto;
+}

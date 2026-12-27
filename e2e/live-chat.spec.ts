@@ -16,6 +16,15 @@ test("the live chat draws UI, locks an approval and a form, and retries after an
 	await ask("How did sales go this week?");
 	await expect(log.getByText("Sales by day in SAR").first()).toBeVisible();
 	await expect(log.getByText("These are sample replies.")).toBeVisible();
+	// The asked question leaves the suggestions.
+	const suggestions = page.getByRole("group", { name: "Suggestions" });
+	await expect(suggestions.getByRole("button")).toHaveCount(3);
+	// The row scrolls sideways, and the keyboard brings its last question fully into view.
+	await suggestions.getByRole("button").first().focus();
+	await page.keyboard.press("Tab");
+	await page.keyboard.press("Tab");
+	await expect(suggestions.getByRole("button").last()).toBeFocused();
+	await expect(suggestions.getByRole("button").last()).toBeInViewport({ ratio: 1 });
 
 	await ask("Can we refund order 1042? Let me decide.");
 	await log.getByRole("button", { name: "Approve" }).click();
@@ -43,8 +52,11 @@ test("the live chat draws UI, locks an approval and a form, and retries after an
 	await error.getByRole("button", { name: "Retry" }).click();
 	await expect(log.getByRole("table")).toBeVisible();
 	await expect(error).toHaveCount(0);
+	await expect(log.getByText("These are sample replies.")).toHaveCount(1);
+	await expect(suggestions).toHaveCount(0);
 	await expectAccessible(page);
 
 	await page.getByRole("button", { name: "New chat" }).click();
 	await expect(page.getByText("Ask about your store")).toBeVisible();
+	await expect(suggestions.getByRole("button")).toHaveCount(4);
 });

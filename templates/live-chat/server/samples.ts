@@ -69,7 +69,7 @@ root = ApprovalCard("refund-1042", "استرداد ١٤٢ ر.س للطلب ١٠�
 \`\`\`openui
 root = Form("add-product", [name, category, price, description, available], "إضافة المنتج", {type: "add-product"})
 name = Field("اسم المنتج", "name", "مثال: برجر ترافل")
-category = Select("التصنيف", ["برغر", "وجبات جانبية", "مشروبات"], null, "اختر التصنيف")
+category = Select("التصنيف", ["برجر", "وجبات جانبية", "مشروبات"], null, "اختر التصنيف")
 price = CurrencyInput("السعر", "SAR", null, "٠٫٠٠")
 description = Textarea("الوصف", "مكونات المنتج باختصار")
 available = Switch("متاح للبيع الآن", true)
@@ -97,11 +97,13 @@ const words = {
 /** The route gives an approval or a form to the model as a sentence that starts like this. */
 const ACTION = /^(The user chose the action|اختار المستخدم الإجراء) /;
 
-export function sampleReply(turns: readonly { content: string }[], locale: Locale): string {
+export function sampleReply(turns: readonly { role: string; content: string }[], locale: Locale): string {
 	const said = turns.at(-1)?.content.trim() ?? "";
 	const text = words[locale];
 	const reply = recorded[locale][copy[locale].questions.indexOf(said)];
-	if (reply !== undefined) return `${reply}\n\n${text.note}`;
+	// The line about the key shows once, under the first answer of a chat.
+	const first = !turns.some((turn) => turn.role === "assistant");
+	if (reply !== undefined) return first ? `${reply}\n\n${text.note}` : reply;
 	if (!ACTION.test(said)) return text.other;
 	if (said.includes('"decision":"approve"')) return text.approved;
 	return said.includes('"decision":"reject"') ? text.declined : text.form;

@@ -33,6 +33,15 @@ describe("live chat route without a key", () => {
 		expect(text).toContain("ANTHROPIC_API_KEY");
 	});
 
+	test.each(locales)("says the line about the key only under the first %s answer", async (locale) => {
+		const { text } = await ask(locale, [
+			{ role: "user", content: copy[locale].questions[0] },
+			{ role: "assistant", content: recorded[locale][0] },
+			{ role: "user", content: copy[locale].questions[1] },
+		]);
+		expect(text).toBe(recorded[locale][1]);
+	});
+
 	test.each([
 		["en", "approve", "noted your approval, but no money moved"],
 		["en", "reject", "noted your refusal, and nothing changed"],
@@ -63,7 +72,7 @@ describe("live chat route without a key", () => {
 		const { text } = await ask("en", [{ role: "user", content: "Who are you?" }]);
 		expect(text).toContain("only the first questions");
 		expect(text).toContain("ANTHROPIC_API_KEY");
-		expect(sampleReply([{ content: "من أنت؟" }], "ar")).toContain("ANTHROPIC_API_KEY");
+		expect(sampleReply([{ role: "user", content: "من أنت؟" }], "ar")).toContain("ANTHROPIC_API_KEY");
 	});
 
 	test("has no provider without a key", () => {

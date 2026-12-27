@@ -36,6 +36,9 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 	const words = copy[language];
 	const chat = useChat({ endpoint, locale: language });
 	const last = chat.turns.at(-1);
+	// Every first question before the first turn. After it, only those not asked yet, in either language.
+	const asked = new Set(chat.turns.flatMap((turn) => (turn.role === "user" ? [turn.content] : [])));
+	const open = words.questions.filter((_, i) => !Object.values(copy).some((c) => asked.has(c.questions[i] ?? "")));
 
 	useEffect(() => {
 		document.documentElement.lang = language;
@@ -88,7 +91,20 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 						</ChatError>
 					)}
 				</ChatLog>
-				<Suggestions locale={language} items={words.questions} disabled={chat.busy} onSelect={chat.send} />
+				{open.length > 0 && (
+					<Suggestions
+						className={chat.turns.length > 0 ? "live-chat__next" : undefined}
+						locale={language}
+						items={open}
+						disabled={chat.busy}
+						onSelect={chat.send}
+						// A browser leaves a half-hidden button as it is. Only for the keyboard: a tap must not move.
+						onFocus={({ target }) => {
+							if (target.matches(":focus-visible"))
+								target.scrollIntoView({ block: "nearest", inline: "nearest" });
+						}}
+					/>
+				)}
 				<ChatComposer locale={language} busy={chat.busy} onSend={chat.send} onStop={chat.stop} />
 			</Chat>
 		</main>
