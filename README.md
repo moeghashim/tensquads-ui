@@ -14,6 +14,8 @@ npx tensquads-ui add dashboard        # writes src/tensquads/dashboard/, then pr
 npx tensquads-ui docs StatTile        # one component page; `docs` alone prints the index
 ```
 
+`npx tensquads-ui add live-chat` copies the [chat page and server route](templates/live-chat/README.md#copy-it). Follow the printed steps, start the dev server and select a starter question. The sample replies show UI without a model key. Put `ANTHROPIC_API_KEY` in `.env.local` and your store data in `live-chat/data.ts`. Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.
+
 `add <template> [dir]` also writes each sibling folder that the template imports. It never replaces a changed file without `--force`, and `--dry-run` writes nothing.
 
 For one screen from a template in Vite, follow [start.md](https://tensquads-ui-preview.moe-678.workers.dev/start.md) and the instructions printed by `add`. For multiple screens, a new layout or a new component, use this reading order:
@@ -209,13 +211,13 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 Install the released package. The file is already built, so the install builds nothing:
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz
 ```
 
 With pnpm:
 
 ```sh
-pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz
 ```
 
 The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
@@ -326,6 +328,8 @@ Check the [consumer requirements](#requirements) before setting up an App Router
    - **Images in copied templates:** `makePhoto` in `templates/onboarding/data/menus.ts` accepts both a Vite URL string and a Next.js static image import object (`{ src: string }`), so the onboarding template works in Vite and Next.js without edits.
 
 7. **Add a chat route (`app/api/chat/route.ts`):**
+
+   If you ran `add live-chat`, follow its printed route instructions and skip this step. The examples below are for a custom chat.
 
    ```ts
    import { createChatHandler } from "@tensquads/ui/openui/server";
@@ -573,57 +577,43 @@ interface OpenUIStreamProvider {
 - `abort` cancels the upstream request or stream. `streamOpenUIResponse` listens for `signal` aborts before it reads the first chunk and calls `stream.abort?.()`. An abort while waiting for the first non-empty chunk rejects with the reason of the signal, and the helper does not wait for the provider. With a signal that is already aborted, it does not call `stream()`. The provider must check `signal.aborted` and watch `signal` while starting the request and awaiting the first chunk. A provider without an `abort` hook must watch `signal` throughout generation. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
 - **Error handling** — `streamOpenUIResponse` skips leading empty strings and returns a `Response` on the first non-empty chunk or at the end of an empty stream. `createChatHandler` also holds leading whitespace until it sees a non-whitespace character. If `stream()` throws or a read fails before the response starts, the route can still return an HTTP error status. A read failure closes the provider stream. After the response starts, it also errors the response body.
 
-Example provider wrapping `fetch`:
+A provider for another model, here one with an OpenAI-compatible streaming API. Give it to the route with `createChatHandler({ provider: createCompatibleProvider(url, apiKey, model) })`:
 
 ```ts
-import type { OpenUIRequestTurn, OpenUIStreamProvider } from "@tensquads/ui/openui/server";
+import type { OpenUIStreamProvider } from "@tensquads/ui/openui/server";
 
-export function createFetchProvider(endpoint: string, apiKey: string): OpenUIStreamProvider {
+export function createCompatibleProvider(url: string, apiKey: string, model: string): OpenUIStreamProvider {
   return {
-    stream({ system, turns, signal }: { system: string; turns: OpenUIRequestTurn[]; signal?: AbortSignal }) {
-      const controller = new AbortController();
-      const abort = () => controller.abort();
-      if (signal?.aborted) abort();
-      signal?.addEventListener("abort", abort, { once: true });
-
-      async function* chunks(): AsyncGenerator<string> {
-        try {
-          if (controller.signal.aborted) return;
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-              authorization: `Bearer ${apiKey}`,
-              "content-type": "application/json",
-            },
-            body: JSON.stringify({ system, turns }),
-            signal: controller.signal,
-          });
-          if (!response.ok || !response.body) {
-            throw new Error(`Provider request failed (${response.status}).`);
+    async *stream({ system, turns, signal }) {
+      if (signal?.aborted) return;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
+        body: JSON.stringify({ model, stream: true, messages: [{ role: "system", content: system }, ...turns] }),
+        signal,
+      });
+      if (!response.ok || !response.body) throw new Error(`The model answered ${response.status}.`);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let rest = "";
+      try {
+        for (let part = await reader.read(); !part.done; part = await reader.read()) {
+          const lines = (rest + decoder.decode(part.value, { stream: true })).split("\n");
+          rest = lines.pop() ?? "";
+          for (const line of lines) {
+            const data = line.startsWith("data:") ? line.slice(5).trim() : "";
+            if (data === "[DONE]") return;
+            if (!data) continue;
+            const event = JSON.parse(data);
+            if (event.error) throw new Error(event.error.message);
+            const text: unknown = event.choices?.[0]?.delta?.content;
+            if (typeof text === "string") yield text;
           }
-          const reader = response.body.getReader();
-          const decoder = new TextDecoder();
-          try {
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              yield decoder.decode(value, { stream: true });
-            }
-            const tail = decoder.decode();
-            if (tail) yield tail;
-          } finally {
-            reader.releaseLock();
-          }
-        } finally {
-          signal?.removeEventListener("abort", abort);
         }
+        throw new Error("The stream ended before [DONE].");
+      } finally {
+        await reader.cancel();
       }
-
-      const iterable = chunks();
-      return {
-        [Symbol.asyncIterator]: () => iterable,
-        abort,
-      };
     },
   };
 }
@@ -721,7 +711,7 @@ After the version is on `main`, run these commands on a clean checkout of `main`
 
 ```sh
 mise exec -- pnpm run release:pack
-gh release create v0.29.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.29.0 --notes "tensquads UI 0.29.0"
+gh release create v0.30.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.30.0 --notes "tensquads UI 0.30.0"
 ```
 
 `release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.

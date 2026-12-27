@@ -1,9 +1,9 @@
 "use client";
 
-import { FormNameContext, useRenderNode, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, type ReactNode, useContext, useId } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { FormNameContext, useRenderNode, useTriggerAction } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { renderKeyed } from "../../openui/render-keyed.js";
 import { UNSENT_LINES, useControlsDisabled, useUnsent } from "../../openui/unfinished.js";

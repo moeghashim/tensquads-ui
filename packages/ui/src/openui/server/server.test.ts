@@ -401,7 +401,7 @@ describe("OpenUI server helpers", () => {
 		const root = process.cwd();
 		const readme = readFileSync(join(root, "README.md"), "utf8");
 		const skill = readFileSync(join(root, ".agents/skills/tensquads-ui/SKILL.md"), "utf8");
-		const readmeMatch = readme.match(/Example provider wrapping `fetch`:\s*\n\s*```ts\n([\s\S]*?)\n```/);
+		const readmeMatch = readme.match(/A provider for another model[^\n]*\n\s*```ts\n([\s\S]*?)\n```/);
 		const skillMatch = skill.match(
 			/```ts\n(import type \{ OpenUIRequestTurn, OpenUIStreamProvider \} from "@tensquads\/ui\/openui\/server";[\s\S]*?)\n```/,
 		);
@@ -421,6 +421,7 @@ describe("OpenUI server helpers", () => {
 						target: "ES2022",
 						module: "ESNext",
 						moduleResolution: "Bundler",
+						jsx: "react-jsx",
 						lib: ["ES2022", "DOM", "DOM.Iterable"],
 						strict: true,
 						noEmit: true,
@@ -440,7 +441,7 @@ describe("OpenUI server helpers", () => {
 				join(tempDir, "verify-providers.mjs"),
 				`
 import assert from "node:assert/strict";
-import { createFetchProvider } from "./readme-provider.ts";
+import { createCompatibleProvider } from "./readme-provider.ts";
 import { createScriptedProvider } from "./skill-provider.ts";
 
 async function collect(stream) {
@@ -450,20 +451,41 @@ async function collect(stream) {
 }
 
 let requests = 0;
+let cancelled = false;
 globalThis.fetch = async () => {
   requests++;
-  return new Response("reply");
+  const event = (content) => "data: " + JSON.stringify({ choices: [{ delta: { content } }] });
+  return new Response(new ReadableStream({
+    start(controller) {
+      const lines = [event("re"), "", event("ply"), "data: [DONE]", "", event("ignored"), ""];
+      controller.enqueue(new TextEncoder().encode(lines.join("\\r\\n")));
+    },
+    cancel() { cancelled = true; },
+  }));
 };
 const controller = new AbortController();
 controller.abort();
 const input = { system: "prompt", turns: [], signal: controller.signal };
-const fetched = createFetchProvider("https://provider.test", "test-key");
+const fetched = createCompatibleProvider("https://provider.test", "test-key", "test-model");
 const scripted = createScriptedProvider(["first", "second"]);
 assert.deepEqual(await collect(fetched.stream(input)), []);
 assert.equal(requests, 0);
 assert.deepEqual(await collect(scripted.stream(input)), []);
-assert.deepEqual(await collect(fetched.stream({ system: "prompt", turns: [] })), ["reply"]);
+assert.deepEqual(await collect(fetched.stream({ system: "prompt", turns: [] })), ["re", "ply"]);
 assert.equal(requests, 1);
+assert.equal(cancelled, true);
+const failure = 'data: {"error":{"message":"Model unavailable"}}';
+const partial = 'data: {"choices":[{"delta":{"content":"partial"}}]}';
+for (const prefix of ["", partial + "\\n\\n"]) {
+  globalThis.fetch = async () => new Response(prefix + failure + "\\n\\n");
+  const stream = fetched.stream({ system: "prompt", turns: [] })[Symbol.asyncIterator]();
+  if (prefix) assert.deepEqual(await stream.next(), { value: "partial", done: false });
+  await assert.rejects(stream.next(), /Model unavailable/);
+}
+for (const body of ["", partial + "\\n\\n"]) {
+  globalThis.fetch = async () => new Response(body);
+  await assert.rejects(collect(fetched.stream({ system: "prompt", turns: [] })), /ended before/);
+}
 assert.deepEqual(await collect(scripted.stream({ system: "prompt", turns: [] })), ["first", "second"]);
 const later = new AbortController();
 const iterator = scripted.stream({ system: "prompt", turns: [], signal: later.signal })[Symbol.asyncIterator]();

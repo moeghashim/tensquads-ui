@@ -37,6 +37,43 @@ describe("skipped optional arguments", () => {
 		expect(repair(`root = Card("Setup", ${args}`)).toBe(`root = Card("Setup", null, null, ${args}`);
 	});
 
+	// A null that is inserted before an explicit null gives the same call as one after it: that is one way.
+	it.each([
+		[
+			'root = Card("T", "S", null, [a], null, null, "stat-grid")',
+			'root = Card("T", "S", null, [a], null, null, null, "stat-grid")',
+		],
+		[
+			'root = Card("T", "S", nothing, [a], nothing, nothing, "stat-grid")\nnothing = null',
+			'root = Card("T", "S", nothing, [a], nothing, nothing, null, "stat-grid")\nnothing = null',
+		],
+		// Two nulls too few, after a run of explicit ones.
+		[
+			'root = Card("T", "S", null, [a], null, "stat-grid")',
+			'root = Card("T", "S", null, [a], null, null, null, "stat-grid")',
+		],
+		// Real replies of Claude Haiku.
+		[
+			'root = Card("This week", "Sidra Burgers, Riyadh · Sunday 27 December 2026", null, [sales, orders, reviews, busiest], null, null, "stat-grid")',
+			'root = Card("This week", "Sidra Burgers, Riyadh · Sunday 27 December 2026", null, [sales, orders, reviews, busiest], null, null, null, "stat-grid")',
+		],
+		[
+			'root = Card("أرقام الأسبوع", "من الاثنين إلى الأحد", null, [total, orders, reviews], null, null, "stat-grid")',
+			'root = Card("أرقام الأسبوع", "من الاثنين إلى الأحد", null, [total, orders, reviews], null, null, null, "stat-grid")',
+		],
+	])("counts the places beside an explicit null once: %s", (input, output) => {
+		expect(repair(input)).toBe(output);
+	});
+
+	it("leaves a call with an explicit null when two calls fit", () => {
+		const text = { type: "string" };
+		const properties = { flag: { type: "boolean" }, first: text, second: text, count: { type: "number" } };
+		const widgets = { $defs: { Widget: { properties, required: [] } } };
+		// The text fits two places before the number.
+		const program = 'root = Widget(null, "a", 5)';
+		expect(prepare(program, false, widgets)).toBe(program);
+	});
+
 	it("repairs two faults in one call", () => {
 		const program = 'root = StageTrack([{id: "a", label: "A"}], "a", "Petra · Planning")';
 		expect(repair(program)).toBe(program);

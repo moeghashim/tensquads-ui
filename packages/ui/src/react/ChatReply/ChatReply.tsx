@@ -19,6 +19,7 @@ export type ChatReplyProps = {
 	plainText?: boolean;
 	onError?: TensquadsRendererProps["onError"];
 	onAction?: (event: ActionEvent, blockId: string) => ReturnType<NonNullable<TensquadsRendererProps["onAction"]>>;
+	disabled?: boolean;
 	locked?: boolean | ((blockId: string) => boolean);
 } & Omit<TensquadsRendererProps, "stream" | "locale" | "onError" | "onAction">;
 
@@ -28,6 +29,7 @@ export function ChatReply({
 	plainText = false,
 	onError,
 	onAction,
+	disabled = false,
 	locked = false,
 	...rendererProps
 }: ChatReplyProps) {
@@ -71,7 +73,7 @@ export function ChatReply({
 						<ProgramRenderer
 							{...rendererProps}
 							closed={closed}
-							locked={isLocked}
+							locked={disabled || isLocked}
 							stream={stream}
 							locale={locale}
 							onError={onError}

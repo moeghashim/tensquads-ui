@@ -1,9 +1,9 @@
 "use client";
 
-import { useTriggerAction } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useTriggerAction } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { Suggestions } from "./Suggestions.js";

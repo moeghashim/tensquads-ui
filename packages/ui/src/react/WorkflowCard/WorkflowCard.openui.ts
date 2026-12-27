@@ -1,9 +1,9 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useIsStreaming } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { WorkflowCard } from "./WorkflowCard.js";
 import { propsSchema, WorkflowCardOpenUISpec } from "./WorkflowCard.openui.schema.js";

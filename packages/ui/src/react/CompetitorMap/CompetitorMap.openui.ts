@@ -1,10 +1,10 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useRef } from "react";
 import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useIsStreaming } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { CompetitorMap } from "./CompetitorMap.js";
 import { CompetitorMapOpenUISpec, competitorMapPropsSchema } from "./CompetitorMap.openui.schema.js";

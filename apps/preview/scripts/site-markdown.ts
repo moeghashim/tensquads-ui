@@ -37,7 +37,7 @@ import {
 	viteStyleExample,
 	workerExample,
 } from "../src/get-started-examples";
-import { agentPrompt, handoffCopy } from "../src/agent-prompt";
+import { addCommand, agentPrompt, handoffCopy } from "../src/agent-prompt";
 import { taskJumps, taskParams, taskText } from "../src/task-index";
 import { rewriteMarkdownRepoLinks } from "../src/markdown-links";
 import { markdownPath } from "../src/markdown-path";
@@ -111,6 +111,7 @@ function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { 
 	const rawReadme = source(`${path}/README.md`);
 	const codeFiles = parseTemplateReadmeFiles(rawReadme);
 	const languageFor = (relPath: string) => {
+		if (relPath.endsWith(".js")) return "js";
 		if (relPath.endsWith(".css")) return "css";
 		if (relPath.endsWith(".tsx")) return "tsx";
 		return "ts";
@@ -463,6 +464,10 @@ function routePages(locale: Locale): RoutePages {
 					heading(2, viteRecipeCopy[locale].title),
 					viteRecipeCopy[locale].lead,
 					fence("tsx", viteRuntimeExample),
+					heading(2, gettingStarted.liveChatTitle),
+					gettingStarted.liveChatLead,
+					fence("sh", addCommand("live-chat")),
+					gettingStarted.liveChatNote,
 					heading(2, gettingStarted.openuiClientTitle),
 					gettingStarted.openuiClientLead,
 					fence("tsx", openuiClientExample),

@@ -36,7 +36,8 @@ export function SupportChat() {
 						<ChatAssistantMessage key={index} author="Kyoto">
 							<ChatReply
 								reply={turn.content}
-								isStreaming={chat.busy && index === chat.turns.length - 1}
+								isStreaming={chat.busy && turn === last}
+								disabled={chat.busy && turn !== last}
 								onAction={(event, blockId) => chat.act(event, `${index}/${blockId}`)}
 								locked={(blockId) => chat.locked.has(`${index}/${blockId}`)}
 							/>

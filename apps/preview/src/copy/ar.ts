@@ -449,6 +449,11 @@ const ar = {
 		reactLead: "استورد المكوّنات من مدخل React العام وركّبها في الشاشة.",
 		newReactLead: "استبدل محتوى src/App.tsx بهذا النموذج.",
 		runLabel: "شغّل تطبيق Vite",
+		liveChatTitle: "محادثة ترسم الواجهة",
+		liveChatLead: "رسوم وجداول وموافقات ونماذج داخل المحادثة، مع مسار الخادم.",
+		liveChatLabel: "أضف المحادثة الحية",
+		liveChatNote:
+			"نفّذ ما يطبعه الأمر: تظهر ردود تجريبية دون مفتاح. ضع ANTHROPIC_API_KEY في .env.local وبياناتك في live-chat/data.ts.",
 		openuiClientTitle: "عرض الواجهة المتدفقة",
 		openuiClientLead:
 			"اعرض تدفق OpenUI Lang مستقل عبر TensquadsRenderer من @tensquads/ui/openui، أو اعرض ردود المحادثة التي تجمع Markdown وكتل openui عبر ChatReply وuseChat من @tensquads/ui/react.",

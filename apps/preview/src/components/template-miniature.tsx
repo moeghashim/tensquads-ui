@@ -386,6 +386,33 @@ export function TemplateMiniature({ id, locale }: { id: TemplateName; locale: Lo
 				</div>
 			);
 
+		case "live-chat":
+			return (
+				<div className="mini-chat" aria-hidden="true">
+					<div className="mini-chat__main">
+						<div className="mini-chat__head">
+							<span className="mini-line is-head" />
+						</div>
+						<div className="mini-chat__log">
+							<div className="mini-bubble is-user">
+								<span />
+							</div>
+							<div className="mini-turn__body">
+								<span className="mini-line is-head" />
+								<div className="mini-inline-form">
+									<span className="mini-input" />
+									<span className="mini-btn is-solid" />
+								</div>
+							</div>
+						</div>
+						<div className="mini-composer">
+							<span />
+							<i />
+						</div>
+					</div>
+				</div>
+			);
+
 		case "onboarding":
 			return (
 				<div className="mini-ob" aria-hidden="true">

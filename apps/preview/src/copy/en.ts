@@ -439,6 +439,11 @@ const en = {
 		reactLead: "Import components from the public React entry and compose them in your screen.",
 		newReactLead: "Replace src/App.tsx with this form.",
 		runLabel: "Start the Vite app",
+		liveChatTitle: "A chat that draws UI",
+		liveChatLead: "Charts, tables, approvals and forms in a chat, with its server route.",
+		liveChatLabel: "Add the live chat",
+		liveChatNote:
+			"Do what the command prints: it shows sample replies without a key. Put ANTHROPIC_API_KEY in .env.local and your data in live-chat/data.ts.",
 		openuiClientTitle: "Render streamed UI",
 		openuiClientLead:
 			"Render a standalone OpenUI Lang stream with TensquadsRenderer from @tensquads/ui/openui, or render mixed Markdown and fenced openui chat replies with ChatReply and useChat from @tensquads/ui/react.",

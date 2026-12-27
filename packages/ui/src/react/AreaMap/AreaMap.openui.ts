@@ -1,10 +1,10 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useMemo, useRef, useState } from "react";
 import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useIsStreaming } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useHideEmpty } from "../../openui/unfinished.js";
 import { AreaMap } from "./AreaMap.js";

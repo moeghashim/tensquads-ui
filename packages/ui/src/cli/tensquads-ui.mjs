@@ -197,8 +197,9 @@ function dotted(path) {
 }
 
 // Where the printed lines go. A Next.js app imports global styles in its root layout.
+const appFolders = ["app", "src/app"];
 function entryPoint(cwd) {
-	for (const folder of ["app", "src/app"]) {
+	for (const folder of appFolders) {
 		const base = join(cwd, folder);
 		const extensions = ["tsx", "jsx", "js"];
 		const layout = extensions.find((ext) => existsSync(join(base, `layout.${ext}`)));
@@ -210,7 +211,7 @@ function entryPoint(cwd) {
 	return { base: join(cwd, "src"), styles: "src/main.tsx", page: "src/App.tsx" };
 }
 
-async function nextSteps({ template, closure, cwd, target, targetArg }) {
+async function nextSteps({ template, closure, cwd, target, targetArg, route }) {
 	const entry = entryPoint(cwd);
 	// `path` is relative to the templates folder, as in "dashboard/Dashboard".
 	const specifier = (path) => dotted(toPosix(relative(entry.base, join(target, path))));
@@ -218,7 +219,7 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	const readme = await readReadme(PACKAGE_ROOT);
 	const styles = section(readme, "Styles, locale, and theme");
 	const libraryStyles = [...(fences(styles, "css")[0]?.code ?? "").matchAll(/@import "(@tensquads\/ui\/[^"]+)";/g)];
-	const portraits = styles.match(/^\*\*Portraits:\*\*.*$/m)?.[0];
+	const portraits = template.name !== "live-chat" && styles.match(/^\*\*Portraits:\*\*.*$/m)?.[0];
 	const copyIt = section(template.readme, "Copy it");
 	const templateStyles = fences(copyIt, "css")
 		.flatMap(({ code }) => [...code.matchAll(/@import "(\.[^"]+)";/g)])
@@ -236,10 +237,15 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 			? "In a new app, remove starter rules that override the library styles. Keep your own styles."
 			: `In a new Vite app, put these lines in ${entry.styles} in place of the index.css import. Keep your own styles.`,
 	);
+	// The theme button sets data-theme before React starts, and Next.js reports that difference.
+	if (entry.next && template.name === "live-chat") {
+		lines.push("", "Add suppressHydrationWarning to <html> in that file: the theme button sets data-theme on it.");
+	}
+	// The live chat draws no squadmate, so an agent has no portrait step before the first reply.
 	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
 	const pages = fences(copyIt, "tsx");
 	for (const [index, { code, lead }] of pages.entries()) {
-		let title = index === 0 ? `3. The page, for ${entry.page}:` : lead.replace(/`/g, "");
+		let title = index === 0 ? `${portraits ? 3 : 2}. The page, for ${entry.page}:` : lead.replace(/`/g, "");
 		if (index && targetArg) {
 			const folder = /^[\w./-]+$/.test(targetArg) ? targetArg : `'${targetArg.replaceAll("'", "'\\''")}'`;
 			title = title.replace("add app-shell", (command) => `${command} ${folder}`);
@@ -256,23 +262,74 @@ async function nextSteps({ template, closure, cwd, target, targetArg }) {
 	for (const { sources } of closure.values()) {
 		for (const source of sources) {
 			for (const [, name] of source.matchAll(/\bfrom\s*["'](@ui-sdk\/[^/"']+)/g)) extra.add(name);
+			if (source.includes('from "@tensquads/ui/openui/server/anthropic"')) extra.add("@anthropic-ai/sdk");
 		}
 	}
 	if (extra.size > 0) {
-		const packages = [...extra].sort().map((name) => `${name}@${manifest.dependencies[name]}`);
+		const versions = { ...manifest.peerDependencies, ...manifest.dependencies };
+		const packages = [...extra].sort().map((name) => `${name}@${versions[name]}`);
 		lines.push("", `Also install: npm install ${packages.join(" ")}`);
 	}
-	const ownerHome = template.name === "owner-home";
-	if (ownerHome || template.name === "app-shell") {
+	// These set lang and dir from their locale prop.
+	const setsLanguage = template.name === "owner-home" || template.name === "live-chat";
+	if (setsLanguage || template.name === "app-shell") {
 		lines.push("", "The template brings its own page padding. Add none.");
 	}
 	lines.push(
 		"",
-		ownerHome
+		setsLanguage
 			? 'Arabic: change locale="en" to locale="ar". The template sets lang and dir on <html> itself.'
 			: 'Arabic: set lang="ar" dir="rtl" on <html> and change every locale prop or constant from "en" to "ar".',
 		"One screen needs no template page and no Get started.",
 		"Component pages: npx tensquads-ui docs <Component>",
+	);
+	lines.push(...routeSteps({ template, closure, cwd, target, entry, route }));
+	return lines;
+}
+
+// The route of a chat is a file that Next.js finds by its path, so `add` writes it. A route of your own stays.
+async function nextRoute({ name, cwd, target }) {
+	const entry = entryPoint(cwd);
+	if (!entry.next || !existsSync(join(PACKAGE_ROOT, "templates", name, "server/next.ts"))) return;
+	const existing = appFolders
+		.flatMap((folder) => ["ts", "tsx", "js", "jsx", "mjs"].map((ext) => join(cwd, folder, `api/chat/route.${ext}`)))
+		.find((file) => existsSync(file));
+	const destination = existing ?? join(entry.base, "api/chat/route.ts");
+	const from = toPosix(relative(dirname(destination), join(target, name, "server/next")));
+	const content = Buffer.from(`export { POST } from "${dotted(from)}";\n`);
+	const state = !existing
+		? "new"
+		: content.equals(await readFile(destination))
+			? "unchanged"
+			: "yours";
+	return { destination, content, state };
+}
+
+// What the server of a template needs after the page: its route, and how to start it.
+function routeSteps({ template, closure, cwd, target, entry, route }) {
+	const { files } = closure.get(template.name);
+	if (!files.includes("server/next.ts")) return [];
+	const lines = [""];
+	if (entry.next) {
+		const shown = toPosix(relative(cwd, route.destination));
+		lines.push(
+			route.state === "yours"
+				? `3. Route. ${shown} is yours and stays. For this chat it needs only this line:\n\n${route.content}`
+				: `3. Route. ${shown} is ready.`,
+		);
+	} else {
+		const from = dotted(toPosix(relative(cwd, join(target, template.name, "server/vite.js"))));
+		lines.push(
+			"3. Route. In vite.config.ts add chatRoute() to the plugins, with this import:",
+			"",
+			`import { chatRoute } from "${from}";`,
+		);
+	}
+	lines.push(
+		"",
+		"4. Run the dev server. Without a key each first question shows a sample reply with UI.",
+		"For real answers put ANTHROPIC_API_KEY=your-key in .env.local and start the server again.",
+		"Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.",
 	);
 	return lines;
 }
@@ -310,6 +367,9 @@ async function addTemplate({ name, targetArg, force, dryRun, cwd, stdout, stderr
 		}
 	}
 
+	const route = await nextRoute({ name, cwd, target });
+	if (route && route.state !== "yours") plan.push(route);
+
 	const changed = plan.filter((file) => file.state === "changed");
 	if (changed.length > 0 && !force && !dryRun) {
 		stderr("Nothing was written. These files exist and are different from the template:");
@@ -327,6 +387,7 @@ async function addTemplate({ name, targetArg, force, dryRun, cwd, stdout, stderr
 	}
 
 	const folders = [...closure.keys()].map((folder) => `${shown(join(target, folder))}/`);
+	if (route?.state === "new") folders.push(toPosix(relative(cwd, route.destination)));
 	stdout(
 		dryRun
 			? `Dry run. Nothing was written. add ${name} uses ${folders.join(" and ")}:`
@@ -345,7 +406,7 @@ async function addTemplate({ name, targetArg, force, dryRun, cwd, stdout, stderr
 		stdout(`  ${shown(file.destination)} (${state})`);
 	}
 	for (const [key, count] of images) stdout(`  ${count} images in ${key}`);
-	for (const line of await nextSteps({ template, closure, cwd, target, targetArg })) stdout(line);
+	for (const line of await nextSteps({ template, closure, cwd, target, targetArg, route })) stdout(line);
 	return 0;
 }
 

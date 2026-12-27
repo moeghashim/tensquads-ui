@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import files, { htmlPaths as pages } from "virtual:agent-docs";
 import start, { createServerEntry } from "@tanstack/react-start/server-entry";
+import { createChat } from "../../../templates/live-chat/server/chat";
 import { prerenderedPage, untrackedRedirect } from "./prerendered";
 
 const types: Record<string, string> = {
@@ -103,10 +104,14 @@ function textResponse(request: Request, body: string, type: string, headers?: Re
 	return new Response(request.method === "HEAD" ? null : body, { headers: { "Content-Type": type, ...headers } });
 }
 
+// The live chat of the gallery: the route of the template without a model, so it streams the sample replies.
+const sampleChat = createChat(null);
+
 export default createServerEntry({
 	async fetch(request, ...args) {
 		const url = new URL(request.url);
 		const path = url.pathname;
+		if (path === "/api/chat" && request.method === "POST") return sampleChat(request);
 		const arabic = url.searchParams.get("locale") === "ar";
 		const markdown = path.endsWith(".md");
 		const reading = request.method === "GET" || request.method === "HEAD";

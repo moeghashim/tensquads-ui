@@ -1,8 +1,8 @@
 "use client";
 
-import { useRenderNode } from "@openuidev/react-lang";
 import { createElement, type ReactNode } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
+import { useRenderNode } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { renderKeyed } from "../../openui/render-keyed.js";
 import { Card } from "./Card.js";
