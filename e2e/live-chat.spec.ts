@@ -77,6 +77,18 @@ test("a pending reply pauses earlier approvals and forms without losing a draft"
 	const decline = log.getByRole("button", { name: "Decline" });
 	const areas = log.getByRole("textbox", { name: "Delivery areas" });
 	const submit = log.getByRole("button", { name: "Send delivery details" });
+	await page.route(
+		"**/api/chat",
+		(request) =>
+			request.fulfill({
+				contentType: "text/plain",
+				body: "```openui\nroot = LiveRuns([])\n```",
+			}),
+		{ times: 1 },
+	);
+	await page.getByRole("button", { name: "Which orders are waiting?" }).click();
+	const empty = log.getByText("No runs right now");
+	await expect(empty).toBeVisible();
 	await page.getByRole("button", { name: "Can we refund order 1042? Let me decide." }).click();
 	await expect(approve).toBeEnabled();
 	await page.getByRole("button", { name: "Set up delivery for me. Ask me what you need to know." }).click();
@@ -89,6 +101,7 @@ test("a pending reply pauses earlier approvals and forms without losing a draft"
 	const controls = [approve, decline, areas, submit];
 	for (const control of controls) await expect(control).toBeDisabled();
 	await expect(log.getByText("Sent", { exact: true })).toHaveCount(0);
+	await expect(empty).toBeVisible();
 	await request.continue();
 	await expect(log.getByText("Sales by day in SAR").first()).toBeVisible();
 	for (const control of controls) await expect(control).toBeEnabled();

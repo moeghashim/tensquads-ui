@@ -32,6 +32,18 @@ Set `plainText` to preserve whitespace and render Markdown, HTML, and OpenUI fen
 
 `onAction(event, blockId)` returns the host acceptance result (`false` vetoes; promises are supported). Return `chat.act(event, blockId)` when using `useChat`. It receives the upstream `ActionEvent` and the stable block ID within this reply, including nested list blocks. When omitted, the nested renderer receives no action handler; each component applies its documented behavior for an absent handler. Pass `locked={(blockId) => consumed.has(blockId)}` after accepting an action to keep its form state visible while disabling that block. A boolean locks all blocks. A locked block shows a Sent note (Arabic أُرسلت) below its content, keeps its values in normal text, and uses the default cursor so it reads as a record rather than a broken field. See [Chat](../Chat/Chat.md) for wiring these callbacks to `useChat`, rendering action turns, transport, and retry usage.
 
+Inside `chat.turns.map((turn, index) => …)`, render each assistant turn like this:
+
+```tsx
+<ChatReply
+	reply={turn.content}
+	isStreaming={chat.busy && turn === chat.turns.at(-1)}
+	disabled={chat.busy && turn !== chat.turns.at(-1)}
+	onAction={(event, blockId) => chat.act(event, `${index}/${blockId}`)}
+	locked={(blockId) => chat.locked.has(`${index}/${blockId}`)}
+/>
+```
+
 Use [Form](../Form/Form.md) inside an OpenUI block to submit its supported controls as the next action turn. Its contract lists the supported controls and submitted value types.
 
 ## Tables and line breaks
@@ -56,6 +68,7 @@ An unclosed OpenUI fence hides its markers and cannot send actions. If a block d
 | `plainText` | `boolean` | No | `false` | Shows Markdown, HTML and fences as literal text. |
 | `onError` | `(errors: OpenUIError[]) => void` | No | — | Renderer errors of each OpenUI block, also empty arrays. |
 | `onAction` | `(event: ActionEvent, blockId: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Action handler. `false` vetoes. |
+| `disabled` | `boolean` | No | `false` | Pauses controls and actions in every block without changing drafts, streaming state or Sent notes. |
 | `locked` | `boolean \| ((blockId: string) => boolean)` | No | `false` | Disables blocks and shows a Sent note. |
 
 The other [TensquadsRenderer](../../openui/TensquadsRenderer.md) props pass to each block.

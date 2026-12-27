@@ -63,9 +63,9 @@ For a Cloudflare Worker, `server/worker.ts` is the whole route. Set `ANTHROPIC_A
 | Who the model is | `persona` in `server/chat.ts`. |
 | The first questions and words | `copy.ts`. A sample reply belongs to the question with the same ID in `server/samples.ts`. |
 | The model key | `ANTHROPIC_API_KEY` in `.env.local`, then start the server again. |
-| Another model | `providerFor` in `server/chat.ts`. See [custom providers](../../README.md#custom-providers-openuistreamprovider). |
+| Another model | `providerFor` in `server/chat.ts`. See [custom providers](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#custom-providers-openuistreamprovider). |
 
-`LiveChat` takes `locale`, `endpoint`, `theme` and `onThemeChange`. Before you go live, check who is asking: every answer costs you money, and each person may see only their own data. Check an approval against your own record before you act on it (see [OpenUI server](../../README.md#openui-server)).
+`LiveChat` takes `locale`, `endpoint`, `theme` and `onThemeChange`. Before you go live, check who is asking: every answer costs you money, and each person may see only their own data. Check an approval against your own record before you act on it (see [OpenUI server](https://github.com/moeghashim/tensquads-ui/blob/main/README.md#openui-server)).
 
 ## Components used
 
