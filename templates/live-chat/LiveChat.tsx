@@ -19,7 +19,7 @@ import {
 	useChat,
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { copy } from "./copy";
 
 export type LiveChatProps = {
@@ -29,6 +29,16 @@ export type LiveChatProps = {
 	onThemeChange?: ThemeToggleProps["onValueChange"];
 };
 
+// False in the server HTML and until React takes it over, because a click would be lost. An app without a server
+// reads true in its first render.
+const subscribe = () => () => {};
+const useHydrated = () =>
+	useSyncExternalStore(
+		subscribe,
+		() => true,
+		() => false,
+	);
+
 /** A full-height chat that draws the UI in each reply. The route behind `endpoint` is in `server/`. */
 export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onThemeChange }: LiveChatProps) {
 	const [chosen, setChosen] = useState<Locale>();
@@ -37,15 +47,18 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 	const logHeading = useId();
 	const chat = useChat({ endpoint, locale: language });
 	const last = chat.turns.at(-1);
-	// Every first question before the first turn. After it, only those not asked yet, in either language.
-	const asked = new Set(chat.turns.flatMap((turn) => (turn.role === "user" ? [turn.content] : [])));
-	const askedIds = new Set<string>();
-	for (const { questions } of Object.values(copy)) {
-		for (const [id, text] of Object.entries(questions)) {
-			if (asked.has(text)) askedIds.add(id);
-		}
-	}
-	const open = Object.entries(words.questions).flatMap(([id, text]) => (askedIds.has(id) ? [] : [text]));
+	const hydrated = useHydrated();
+	// Every first question before the first turn. After it, only those not asked yet: typed, taken from the row, or
+	// taken from a suggestion in a reply, in either language.
+	const asked = new Set(
+		chat.turns.flatMap((turn) => {
+			if (turn.role === "action") return [turn.action.summary];
+			return turn.role === "user" ? [turn.content] : [];
+		}),
+	);
+	const open = (Object.keys(words.questions) as (keyof typeof words.questions)[])
+		.filter((id) => !Object.values(copy).some(({ questions }) => asked.has(questions[id])))
+		.map((id) => words.questions[id]);
 
 	useEffect(() => {
 		document.documentElement.lang = language;
@@ -57,7 +70,12 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 			<Chat aria-label={words.title}>
 				<ChatHeader locale={language} onNewChat={chat.reset}>
 					<h1>{words.title}</h1>
-					<Button variant="ghost" size="sm" onClick={() => setChosen(language === "en" ? "ar" : "en")}>
+					<Button
+						variant="ghost"
+						size="sm"
+						disabled={!hydrated}
+						onClick={() => setChosen(language === "en" ? "ar" : "en")}
+					>
 						{words.otherLanguage}
 					</Button>
 					<ThemeToggle locale={language} value={theme} onValueChange={onThemeChange} />
@@ -109,7 +127,7 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 						className={chat.turns.length > 0 ? "live-chat__next" : undefined}
 						locale={language}
 						items={open}
-						disabled={chat.busy}
+						disabled={chat.busy || !hydrated}
 						onSelect={chat.send}
 						// A browser leaves a half-hidden button as it is. Only for the keyboard: a tap must not move.
 						onFocus={({ target }) => {
@@ -118,7 +136,13 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 						}}
 					/>
 				)}
-				<ChatComposer locale={language} busy={chat.busy} onSend={chat.send} onStop={chat.stop} />
+				<ChatComposer
+					locale={language}
+					busy={chat.busy}
+					onSend={chat.send}
+					onStop={chat.stop}
+					textareaProps={{ disabled: !hydrated }}
+				/>
 			</Chat>
 		</main>
 	);
