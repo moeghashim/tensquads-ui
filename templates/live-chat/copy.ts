@@ -11,7 +11,7 @@ export const copy = {
 			sales: "How did sales go this week?",
 			orders: "Which orders are waiting?",
 			refund: "Can we refund order 1042? Let me decide.",
-			delivery: "Set up delivery for me. Ask me what you need to know.",
+			product: "I want to add a new product to the menu. Show me the form.",
 		},
 	},
 	ar: {
