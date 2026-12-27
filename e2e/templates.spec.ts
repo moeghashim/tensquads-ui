@@ -303,7 +303,7 @@ test("templates index renders featured card and three-column grid", async ({ pag
 	await expect(featured).toHaveAttribute("href", /^\/templates\/team-board(?:\?|$)/);
 
 	const cards = main.locator(".tpl-grid .tpl-card");
-	await expect(cards).toHaveCount(10);
+	await expect(cards).toHaveCount(11);
 	await expect
 		.poll(() =>
 			cards.evaluateAll((items) => items.map((item) => new URL((item as HTMLAnchorElement).href).pathname).sort()),
@@ -732,7 +732,7 @@ test("templates are discoverable from the site navigation and the agent index", 
 	const index = page.getByRole("main");
 	await expect(index.getByRole("heading", { name: "Templates" })).toBeVisible();
 	await expect(index.locator(".tpl-featured")).toBeVisible();
-	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(10);
+	await expect(index.locator(".tpl-grid .tpl-card")).toHaveCount(11);
 	await index.getByRole("link", { name: /Dashboard/ }).click();
 	await expect(page.locator(".doc-head h1")).toHaveText("Dashboard");
 	await expect(
