@@ -47,9 +47,9 @@ A first draft of a short prompt (`evidence/draft-prompt-*.txt`) took the input t
 | Code for a server route of a chat | about 35 lines | 10 or less | 10 or less |
 | Exchanges before a chat with the documented wiring stops | about 6 | no limit | no limit |
 | A fresh agent builds a live chat: faults of the library that it works around | 4 | 0 | 0 |
-| The same: files that it opens in `node_modules` | 10 | 0 | **7, missed.** Claude Haiku 5.5 opened 0 |
+| The same: files that it opens in `node_modules` | 10 | 0 | **6 of this library, missed** |
 
-The fresh agent (Claude Sonnet 5.6) needed 177 seconds instead of 312, and had its first correct render after about 1:45 instead of 3:15 minutes. Its seven files answered questions that the template README now answers (006). The test was not repeated after 006.
+The fresh agent (Claude Sonnet 5.6) ran two times after the change. After 004 it needed 177 seconds instead of 312, and opened 7 files. With the final package it needed 162 seconds and had its first correct render after about 1:30 instead of 3:15 minutes. It had no wrong prop, and still opened 6 files of this library to check the default model, the text for the model and the options of the route. Claude Haiku 5.5 needed 298 seconds instead of 530, and opened 5. Their notes are in `evidence/fresh-agent-final-*.md`.
 
 Two weak spots stay. Claude Haiku 5.5 wrote its delivery questions as a text list and not as a form in 1 of 3 runs. One of its Arabic reports had one English sentence. No test called the API through `createAnthropicProvider`, because this machine has no key.
 
@@ -73,3 +73,11 @@ Two weak spots stay. Claude Haiku 5.5 wrote its delivery questions as a text lis
 
 - A component for a whole generated page. A program has one root, and no component stacks other components without a card. A chat does not need it, because a reply can hold many blocks. It is a question for Moe after this milestone.
 - The TenSquads app. It needs its own yes from Moe.
+
+## For a later task (from the final fresh agents)
+
+- The answers of a form are keyed by the label for some fields and by the name for others, so an Arabic form has Arabic keys. A server cannot rely on them.
+- `amount` of `ApprovalCard` is only in US dollars.
+- The docs do not say that the live chat needs no portraits, and do not give the type of `rules`.
+- `create-next-app` can leave a Tailwind rule in `next.config.ts` that breaks the CSS of the map. The error does not name the cause.
+- The server page of `ChatComposer` draws two rows and then one.
