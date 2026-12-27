@@ -92,19 +92,24 @@ describe("live chat route in Vite", () => {
 		expect(next).toHaveBeenCalled();
 
 		const sent: Uint8Array[] = [];
-		const done = Promise.withResolvers<void>();
+		let end = () => {};
+		let fail = () => {};
+		const done = new Promise<void>((resolve, reject) => {
+			end = resolve;
+			fail = () => reject(new Error("destroyed"));
+		});
 		const response = {
 			statusCode: 0,
 			setHeader() {},
 			on() {},
 			write: (chunk: Uint8Array) => sent.push(chunk),
-			end: () => done.resolve(),
-			destroy: () => done.reject(new Error("destroyed")),
+			end: () => end(),
+			destroy: () => fail(),
 		};
 		const body = JSON.stringify({ locale: "en", turns: [{ role: "user", content: copy.en.questions[0] }] });
 		const request = Object.assign([new TextEncoder().encode(body)], { method: "POST" });
 		routes.get("/api/chat")?.(request, response, next);
-		await done.promise;
+		await done;
 		expect(response.statusCode).toBe(200);
 		expect(Buffer.concat(sent).toString()).toContain("BarChart");
 		vi.unstubAllEnvs();
