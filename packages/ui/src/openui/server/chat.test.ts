@@ -1,9 +1,16 @@
 import { createParser } from "@openuidev/lang-core";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildSystemPrompt, createChatHandler, MAX_BODY_BYTES, MAX_TURNS, type OpenUIStreamProvider } from "./index.js";
 import { createServerLibrary } from "./registry.js";
 
 type Input = Parameters<OpenUIStreamProvider["stream"]>[0];
+
+/** The whole body, without a real wait between the pieces of a sample. Fake timers must be on. */
+async function drain(response: Response) {
+	const text = response.text();
+	await vi.runAllTimersAsync();
+	return text;
+}
 
 function recorder(reply = "Hello") {
 	const inputs: Input[] = [];
@@ -26,7 +33,10 @@ function post(body: unknown) {
 const ask = (locale: "en" | "ar" = "en") => post({ locale, turns: [{ role: "user", content: "Sales?" }] });
 
 describe("createChatHandler", () => {
-	afterEach(() => vi.restoreAllMocks());
+	afterEach(() => {
+		vi.useRealTimers();
+		vi.restoreAllMocks();
+	});
 
 	it("reads, builds the chat prompt and streams the reply", async () => {
 		const { inputs, provider } = recorder();
@@ -84,11 +94,12 @@ describe("createChatHandler", () => {
 	});
 
 	it.each([null, undefined])("streams a sample reply without a provider (%s)", async (provider) => {
+		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
 		const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 		const handler = createChatHandler({ provider });
 		for (const locale of ["en", "ar"] as const) {
 			const response = await handler(ask(locale));
-			const text = await response.text();
+			const text = await drain(response);
 			expect(response.status).toBe(200);
 			expect(text).toContain(locale === "en" ? "sample reply" : "رد تجريبي");
 			expect(text).toContain("ANTHROPIC_API_KEY");
@@ -102,10 +113,11 @@ describe("createChatHandler", () => {
 	});
 
 	it("lets sample replace the sample reply", async () => {
+		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
 		vi.spyOn(console, "warn").mockImplementation(() => {});
-		await expect((await createChatHandler({ sample: "Demo only" })(ask())).text()).resolves.toBe("Demo only");
+		await expect(drain(await createChatHandler({ sample: "Demo only" })(ask()))).resolves.toBe("Demo only");
 		const handler = createChatHandler({ sample: ({ locale }) => `Demo ${locale}` });
-		await expect((await handler(ask("ar"))).text()).resolves.toBe("Demo ar");
+		await expect(drain(await handler(ask("ar")))).resolves.toBe("Demo ar");
 	});
 
 	it.each([
@@ -231,5 +243,62 @@ describe("createChatHandler", () => {
 		const { provider, inputs } = recorder();
 		await (await createChatHandler({ provider, data: () => undefined })(ask())).text();
 		expect(inputs[0]?.system).toBe(inputs[0]?.systemPrefix);
+	});
+});
+
+describe("the sample reply without a provider", () => {
+	// An emoji is a surrogate pair, and the Arabic marks join the letter before them.
+	const reply = `**مُسْبَق** 🍔\n\n\`\`\`openui\nroot = Badge("جاهز 🍟")\n\`\`\`\n${"🍔".repeat(60)}`;
+	const decoder = new TextDecoder("utf-8", { fatal: true });
+
+	beforeEach(() => {
+		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
+		vi.spyOn(console, "warn").mockImplementation(() => {});
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	async function pieces(response: Response) {
+		const all: string[] = [];
+		const reading = (async () => {
+			for await (const chunk of response.body as unknown as AsyncIterable<Uint8Array>)
+				all.push(decoder.decode(chunk));
+		})();
+		await vi.runAllTimersAsync();
+		await reading;
+		return all;
+	}
+
+	it("sends the first piece at once and the rest over about a second, byte for byte", async () => {
+		const start = Date.now();
+		const response = await createChatHandler({ sample: reply })(ask());
+		expect(Date.now()).toBe(start);
+		const all = await pieces(response);
+		expect(all.join("")).toBe(reply);
+		expect(all.length).toBeGreaterThan(10);
+		expect(Date.now() - start).toBeGreaterThan(400);
+		expect(Date.now() - start).toBeLessThanOrEqual(1000);
+	});
+
+	it("stops when the request ends", async () => {
+		const controller = new AbortController();
+		const response = await createChatHandler({ sample: reply })(new Request(ask(), { signal: controller.signal }));
+		const reader = (response.body as ReadableStream<Uint8Array>).getReader();
+		const first = decoder.decode((await reader.read()).value);
+		controller.abort();
+		let rest = "";
+		for (let next = await reader.read(); !next.done; next = await reader.read()) rest += decoder.decode(next.value);
+		expect(first.length + rest.length).toBeLessThan(reply.length / 4);
+		expect(vi.getTimerCount()).toBe(0);
+	});
+
+	it("says that it streams a sample once for each handler", async () => {
+		const handler = createChatHandler({ sample: "Demo" });
+		await pieces(await handler(ask()));
+		await pieces(await handler(ask()));
+		expect(console.warn).toHaveBeenCalledTimes(1);
+		await pieces(await createChatHandler({ sample: "Demo" })(ask()));
+		expect(console.warn).toHaveBeenCalledTimes(2);
 	});
 });
