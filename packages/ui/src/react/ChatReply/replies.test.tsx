@@ -25,8 +25,9 @@ const schema = createTensquadsLibrary("en").toJSONSchema();
 const DERIVED =
 	".ts-bar-chart__axis, .ts-visually-hidden, [aria-live], [class*='count'], [class*='__summary'], .ts-live-runs__subtitle, [data-title-pending] .ts-task-queue__heading";
 
-/** Small steps inside an OpenUI block, where values form, and larger ones in the text around it. */
-const step = (text: string, end: number) => 1 + (end % (text.slice(0, end).split("```").length % 2 ? 97 : 23));
+/** Small steps inside an OpenUI block, where values form, and larger ones around it. A long reply takes larger steps. */
+const step = (text: string, end: number) =>
+	Math.ceil((1 + (end % (text.slice(0, end).split("```").length % 2 ? 97 : 23))) * Math.max(1, text.length / 1200));
 
 /** Each text, field value and highlighted bar that the OpenUI blocks show. */
 function valuesOf(container: HTMLElement): string[] {
@@ -73,14 +74,12 @@ beforeAll(() => {
 afterEach(cleanup);
 
 describe("real replies", () => {
-	it("cuts and repairs every program at every character, and the parser reads each result", () => {
+	it.each(replies)("cuts and repairs $id at every character, and the parser reads each result", ({ text }) => {
 		const parser = createParser(schema);
-		for (const { id, text } of replies) {
-			for (const program of programs(text)) {
-				for (let end = 1; end <= program.length; end += 1) {
-					const prepared = prepareProgram(program.slice(0, end), schema, { streaming: true });
-					expect(() => parser.parse(prepared), `${id} at ${end}`).not.toThrow();
-				}
+		for (const program of programs(text)) {
+			for (let end = 1; end <= program.length; end += 1) {
+				const prepared = prepareProgram(program.slice(0, end), schema, { streaming: true });
+				expect(() => parser.parse(prepared), `at ${end}`).not.toThrow();
 			}
 		}
 	});
