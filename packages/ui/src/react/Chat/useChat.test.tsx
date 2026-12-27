@@ -402,3 +402,83 @@ describe("useChat history limits", () => {
 		expect(result.current.error?.message).toBe("body_too_large");
 	});
 });
+
+describe("useChat failed replies", () => {
+	function scripted(...replies: { text?: string; fail?: boolean }[]) {
+		const sent: ChatTurn[][] = [];
+		const transport: ChatTransport = ({ turns }) => {
+			sent.push(turns);
+			const reply = replies.shift() ?? { text: "ok" };
+			return (async function* () {
+				if (reply.text) yield reply.text;
+				if (reply.fail) throw new Error("refusal");
+			})();
+		};
+		const view = renderHook(() => useChat({ endpoint: "/chat", transport }));
+		return { sent, result: view.result };
+	}
+
+	it("shows the error of a refusal before text", async () => {
+		const { sent, result } = scripted({ fail: true });
+		await act(() => result.current.send("first"));
+		expect(result.current.error?.message).toBe("refusal");
+		expect(result.current.turns).toEqual([{ role: "user", content: "first" }]);
+		await act(() => result.current.send("second"));
+		expect(sent[1]).toEqual([
+			{ role: "user", content: "first" },
+			{ role: "user", content: "second" },
+		]);
+	});
+
+	it("keeps a partial reply on the screen and never sends it", async () => {
+		const { sent, result } = scripted({ text: "Half", fail: true });
+		await act(() => result.current.send("first"));
+		expect(result.current.turns.at(-1)).toEqual({ role: "assistant", content: "Half" });
+		expect(result.current.error).not.toBeNull();
+		await act(() => result.current.send("unrelated"));
+		await act(() => result.current.send("third"));
+		for (const turns of sent.slice(1)) expect(JSON.stringify(turns)).not.toContain("Half");
+		expect(sent[1]).toEqual([
+			{ role: "user", content: "first" },
+			{ role: "user", content: "unrelated" },
+		]);
+		expect(result.current.turns[1]).toEqual({ role: "assistant", content: "Half" });
+	});
+
+	it("replaces a partial reply on retry", async () => {
+		const { sent, result } = scripted({ text: "Half", fail: true }, { text: "Whole" });
+		await act(() => result.current.send("first"));
+		await act(() => result.current.retry());
+		expect(sent[1]).toEqual([{ role: "user", content: "first" }]);
+		expect(result.current.turns).toEqual([
+			{ role: "user", content: "first" },
+			{ role: "assistant", content: "Whole" },
+		]);
+		expect(result.current.error).toBeNull();
+	});
+
+	it("sends a reply that the user stopped", async () => {
+		const sent: ChatTurn[][] = [];
+		const transport: ChatTransport = ({ turns }, { signal }) => {
+			sent.push(turns);
+			return (async function* () {
+				yield "Half";
+				if (sent.length === 1) {
+					await new Promise((_, reject) => signal.addEventListener("abort", () => reject(new Error("aborted"))));
+				}
+			})();
+		};
+		const { result } = renderHook(() => useChat({ endpoint: "/chat", transport }));
+		let pending: Promise<void> | undefined;
+		act(() => {
+			pending = result.current.send("first");
+		});
+		await waitFor(() => expect(result.current.turns).toHaveLength(2));
+		await act(async () => {
+			result.current.stop();
+			await pending;
+		});
+		await act(() => result.current.send("second"));
+		expect(sent[1]?.[1]).toEqual({ role: "assistant", content: "Half" });
+	});
+});

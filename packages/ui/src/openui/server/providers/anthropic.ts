@@ -61,12 +61,10 @@ export function createAnthropicProvider(
 				{ signal },
 			);
 			const text = (async function* () {
-				let answered = false;
 				for await (const event of stream) {
 					if (event.type === "content_block_delta" && event.delta.type === "text_delta" && event.delta.text) {
-						answered = true;
 						yield event.delta.text;
-					} else if (event.type === "message_delta" && event.delta.stop_reason === "refusal" && !answered) {
+					} else if (event.type === "message_delta" && event.delta.stop_reason === "refusal") {
 						throw new AnthropicProviderRefusalError();
 					}
 				}

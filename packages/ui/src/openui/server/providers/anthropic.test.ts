@@ -133,24 +133,35 @@ describe("Anthropic provider", () => {
 		]);
 	});
 
-	it("ends a refusal without text with a typed error", async () => {
+	it("ends a refusal before text with a typed error", async () => {
 		fake.stream.mockReturnValue(replay([{ type: "message_delta", delta: { stop_reason: "refusal" } }]));
 		const reply = collect(createAnthropicProvider("test-key").stream({ system: "s", turns: [] }));
 		await expect(reply).rejects.toBeInstanceOf(AnthropicProviderRefusalError);
 		await expect(reply).rejects.toMatchObject({ code: "refusal" });
 	});
 
-	it("keeps the text of a refusal that has text, and an empty reply that is not one", async () => {
+	it("ends a refusal after text with the same error", async () => {
 		fake.stream.mockReturnValue(
 			replay([
 				{ type: "content_block_delta", delta: { type: "text_delta", text: "No." } },
 				{ type: "message_delta", delta: { stop_reason: "refusal" } },
 			]),
 		);
-		const provider = createAnthropicProvider("test-key");
-		await expect(collect(provider.stream({ system: "s", turns: [] }))).resolves.toEqual(["No."]);
+		const chunks: string[] = [];
+		const read = async () => {
+			for await (const chunk of createAnthropicProvider("test-key").stream({ system: "s", turns: [] })) {
+				chunks.push(chunk);
+			}
+		};
+		await expect(read()).rejects.toBeInstanceOf(AnthropicProviderRefusalError);
+		expect(chunks).toEqual(["No."]);
+	});
+
+	it("leaves an empty reply that is not a refusal empty", async () => {
 		fake.stream.mockReturnValue(replay([{ type: "message_delta", delta: { stop_reason: "end_turn" } }]));
-		await expect(collect(provider.stream({ system: "s", turns: [] }))).resolves.toEqual([]);
+		await expect(collect(createAnthropicProvider("test-key").stream({ system: "s", turns: [] }))).resolves.toEqual(
+			[],
+		);
 	});
 
 	it.each([0, -1, -100, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
