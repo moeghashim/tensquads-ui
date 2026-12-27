@@ -401,7 +401,7 @@ describe("OpenUI server helpers", () => {
 		const root = process.cwd();
 		const readme = readFileSync(join(root, "README.md"), "utf8");
 		const skill = readFileSync(join(root, ".agents/skills/tensquads-ui/SKILL.md"), "utf8");
-		const readmeMatch = readme.match(/Example provider wrapping `fetch`:\s*\n\s*```ts\n([\s\S]*?)\n```/);
+		const readmeMatch = readme.match(/A provider for another model[^\n]*\n\s*```ts\n([\s\S]*?)\n```/);
 		const skillMatch = skill.match(
 			/```ts\n(import type \{ OpenUIRequestTurn, OpenUIStreamProvider \} from "@tensquads\/ui\/openui\/server";[\s\S]*?)\n```/,
 		);
@@ -440,7 +440,7 @@ describe("OpenUI server helpers", () => {
 				join(tempDir, "verify-providers.mjs"),
 				`
 import assert from "node:assert/strict";
-import { createFetchProvider } from "./readme-provider.ts";
+import { createCompatibleProvider } from "./readme-provider.ts";
 import { createScriptedProvider } from "./skill-provider.ts";
 
 async function collect(stream) {
@@ -452,17 +452,18 @@ async function collect(stream) {
 let requests = 0;
 globalThis.fetch = async () => {
   requests++;
-  return new Response("reply");
+  const event = (content) => "data: " + JSON.stringify({ choices: [{ delta: { content } }] });
+  return new Response([event("re"), "", event("ply"), "data: [DONE]", ""].join("\\r\\n"));
 };
 const controller = new AbortController();
 controller.abort();
 const input = { system: "prompt", turns: [], signal: controller.signal };
-const fetched = createFetchProvider("https://provider.test", "test-key");
+const fetched = createCompatibleProvider("https://provider.test", "test-key", "test-model");
 const scripted = createScriptedProvider(["first", "second"]);
 assert.deepEqual(await collect(fetched.stream(input)), []);
 assert.equal(requests, 0);
 assert.deepEqual(await collect(scripted.stream(input)), []);
-assert.deepEqual(await collect(fetched.stream({ system: "prompt", turns: [] })), ["reply"]);
+assert.deepEqual(await collect(fetched.stream({ system: "prompt", turns: [] })), ["re", "ply"]);
 assert.equal(requests, 1);
 assert.deepEqual(await collect(scripted.stream({ system: "prompt", turns: [] })), ["first", "second"]);
 const later = new AbortController();

@@ -209,13 +209,13 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 Install the released package. The file is already built, so the install builds nothing:
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz
 ```
 
 With pnpm:
 
 ```sh
-pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.29.0/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz
 ```
 
 The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
@@ -572,57 +572,35 @@ interface OpenUIStreamProvider {
 - `abort` cancels the upstream request or stream. `streamOpenUIResponse` listens for `signal` aborts before it reads the first chunk and calls `stream.abort?.()`. An abort while waiting for the first non-empty chunk rejects with the reason of the signal, and the helper does not wait for the provider. With a signal that is already aborted, it does not call `stream()`. The provider must check `signal.aborted` and watch `signal` while starting the request and awaiting the first chunk. A provider without an `abort` hook must watch `signal` throughout generation. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
 - **Error handling** — `streamOpenUIResponse` skips leading empty strings and returns a `Response` on the first non-empty chunk or at the end of an empty stream. `createChatHandler` also holds leading whitespace until it sees a non-whitespace character. If `stream()` throws or a read fails before the response starts, the route can still return an HTTP error status. A read failure closes the provider stream. After the response starts, it also errors the response body.
 
-Example provider wrapping `fetch`:
+A provider for another model, here one with an OpenAI-compatible streaming API. Give it to the route with `createChatHandler({ provider: createCompatibleProvider(url, apiKey, model) })`:
 
 ```ts
-import type { OpenUIRequestTurn, OpenUIStreamProvider } from "@tensquads/ui/openui/server";
+import type { OpenUIStreamProvider } from "@tensquads/ui/openui/server";
 
-export function createFetchProvider(endpoint: string, apiKey: string): OpenUIStreamProvider {
+export function createCompatibleProvider(url: string, apiKey: string, model: string): OpenUIStreamProvider {
   return {
-    stream({ system, turns, signal }: { system: string; turns: OpenUIRequestTurn[]; signal?: AbortSignal }) {
-      const controller = new AbortController();
-      const abort = () => controller.abort();
-      if (signal?.aborted) abort();
-      signal?.addEventListener("abort", abort, { once: true });
-
-      async function* chunks(): AsyncGenerator<string> {
-        try {
-          if (controller.signal.aborted) return;
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-              authorization: `Bearer ${apiKey}`,
-              "content-type": "application/json",
-            },
-            body: JSON.stringify({ system, turns }),
-            signal: controller.signal,
-          });
-          if (!response.ok || !response.body) {
-            throw new Error(`Provider request failed (${response.status}).`);
-          }
-          const reader = response.body.getReader();
-          const decoder = new TextDecoder();
-          try {
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              yield decoder.decode(value, { stream: true });
-            }
-            const tail = decoder.decode();
-            if (tail) yield tail;
-          } finally {
-            reader.releaseLock();
-          }
-        } finally {
-          signal?.removeEventListener("abort", abort);
+    async *stream({ system, turns, signal }) {
+      if (signal?.aborted) return;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
+        body: JSON.stringify({ model, stream: true, messages: [{ role: "system", content: system }, ...turns] }),
+        signal,
+      });
+      if (!response.ok || !response.body) throw new Error(`The model answered ${response.status}.`);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let rest = "";
+      for (let part = await reader.read(); !part.done; part = await reader.read()) {
+        const lines = (rest + decoder.decode(part.value, { stream: true })).split("\n");
+        rest = lines.pop() ?? "";
+        for (const line of lines) {
+          const data = line.startsWith("data:") ? line.slice(5).trim() : "";
+          if (!data || data === "[DONE]") continue;
+          const text: unknown = JSON.parse(data).choices?.[0]?.delta?.content;
+          if (typeof text === "string") yield text;
         }
       }
-
-      const iterable = chunks();
-      return {
-        [Symbol.asyncIterator]: () => iterable,
-        abort,
-      };
     },
   };
 }
@@ -720,7 +698,7 @@ After the version is on `main`, run these commands on a clean checkout of `main`
 
 ```sh
 mise exec -- pnpm run release:pack
-gh release create v0.29.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.29.0 --notes "tensquads UI 0.29.0"
+gh release create v0.30.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.30.0 --notes "tensquads UI 0.30.0"
 ```
 
 `release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.
