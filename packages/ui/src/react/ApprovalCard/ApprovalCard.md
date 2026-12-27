@@ -117,9 +117,13 @@ In `labels`, each field is optional.
 
 See the [OwnerMessageView platform contract](../OwnerMessage/OwnerMessage.md#platform-contract) for the schema version, required request fields, `approval_decided` and `question_answered` messages, and command builders. Both `amount` and `limit` are integer millionths of a US dollar (for example `20000000` formats as `$20.00`). The card formats both with `formatMillionths` as US dollars with two decimal places and tabular figures (`en-US` or `ar-EG-u-nu-arab`). The host maps `details.scope` to the platform without changing the `ApprovalDecision` command shape.
 
+`approvalId` and `contentHash` in a reply are text that a model wrote. Before the server acts on a decision, it must check both against its own record of the request. An id that the model made up is not a platform approval.
+
 The OpenUI definition uses the same React card. Use `ApprovalCard(approvalId, action, content, contentHash, rule?, limit?, actionLabels?, locale?, labels?, ruleLabels?, amount?, bot?, taskId?, risk?, expiresAt?, allowAlways?, alwaysAllowHint?)`. It accepts `approvalId`, `action`, `content`, and `contentHash` directly, followed in positional order by optional nullable `rule` and `limit`, optional `actionLabels`, `locale`, `labels`, and `ruleLabels`, optional nullable `amount`, optional `bot` and `taskId`, and optional `risk`, nullable `expiresAt`, `allowAlways`, and `alwaysAllowHint`. Pass `limit` and `amount` as integer millionths of a US dollar (for example `20000000` renders as `$20.00`). When `locale` is omitted, the adapter uses `OpenUILocaleContext`, then `"en"`. OpenUI `expiresAt` accepts a nonempty date string or null; it does not accept epoch numbers or `Date` objects. The adapter does not expose `now`, `decision`, or `decisionScope`. It has no `squadmates` map, so it shows no agent even when `bot` is supplied. A missing task id omits the task line. Its controls emit actions named `ApprovalDecision` with params `{ approvalId, contentHash, decision }`, adding `scope` on upgraded approvals. Decline and Deny send `"reject"`. Controls are disabled while streaming. The OpenUI adapter receives acceptance from `TensquadsRenderer.onAction`; return `chat.act(event, blockId)` from a `ChatReply.onAction` handler so a host veto reaches the card.
 
 The host saves any standing rule before accepting an Always allow decision. The card only reports the scope and displays the outcome; it does not persist rules. Expiry locks the card without emitting a decision or cancellation command. The host handles any platform cancellation.
+
+In an OpenUI reply, the user turn after a decision names the button and the card title, for example "Approve: Refund SAR 142 for order 1042".
 
 ## Keyboard and agent confirmation
 

@@ -32,6 +32,12 @@ export type LiveRun = {
 	mine?: boolean;
 };
 
+export function filterRuns(runs: readonly LiveRun[], filter: LiveRunsFilter) {
+	if (filter === "mine") return runs.filter((run) => run.mine);
+	if (filter === "needs") return runs.filter((run) => run.state === "needs");
+	return runs;
+}
+
 export type LiveRunsProps = Omit<ComponentProps<"section">, "title"> & {
 	runs: readonly LiveRun[];
 	now?: string | number;
@@ -243,11 +249,7 @@ function LiveRunsContent({
 		[sortedRuns],
 	);
 
-	const visibleRuns = useMemo(() => {
-		if (activeFilter === "mine") return sortedRuns.filter((run) => Boolean(run.mine));
-		if (activeFilter === "needs") return sortedRuns.filter((run) => run.state === "needs");
-		return sortedRuns;
-	}, [activeFilter, sortedRuns]);
+	const visibleRuns = useMemo(() => filterRuns(sortedRuns, activeFilter), [activeFilter, sortedRuns]);
 
 	const stateLabels: Record<LiveRunState, string> = {
 		running: copy.running,

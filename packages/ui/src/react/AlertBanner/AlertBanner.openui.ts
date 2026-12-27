@@ -1,12 +1,13 @@
 "use client";
 
-import { useFormName, useGetFieldValue, useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
 import type { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useFormName, useGetFieldValue, useTriggerAction } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { UnsentContext, useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { Button } from "../Button/Button.js";
 import { AlertBanner } from "./AlertBanner.js";
 import { AlertBannerOpenUISpec, alertBannerPropsSchema } from "./AlertBanner.openui.schema.js";
@@ -17,10 +18,12 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 	const triggerAction = useTriggerAction();
 	const formName = useFormName();
 	const getFieldValue = useGetFieldValue();
-	const isStreaming = useIsStreaming();
+	const controlsDisabled = useControlsDisabled();
+	const noteId = useContext(UnsentContext)?.noteId;
 	const [open, setOpen] = useState(true);
 	const pendingRef = useRef(false);
 	const label = props.actionLabel;
+	const unsent = useUnsent(open && Boolean(label || props.dismissible));
 	return createElement(AlertBanner, {
 		tone: props.tone,
 		title: props.title,
@@ -32,7 +35,8 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 						variant: "soft",
 						size: "sm",
 						type: "button",
-						disabled: isStreaming,
+						"aria-describedby": noteId,
+						disabled: controlsDisabled || unsent,
 						onClick: () => {
 							triggerAction(label, formName ?? "AlertBanner", {
 								type: "AlertBannerAction",
@@ -44,7 +48,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 				)
 			: undefined,
 		open,
-		dismissible: props.dismissible && !isStreaming,
+		dismissible: props.dismissible && !controlsDisabled && !unsent,
 		onDismiss: () => {
 			if (pendingRef.current || !open) return;
 			const event = {

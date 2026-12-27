@@ -4,7 +4,7 @@ const range = z.object({ start: z.iso.date(), end: z.iso.date() });
 
 export const DateRangePickerOpenUISpec = {
 	name: "DateRangePicker",
-	description: "A labeled picker for a start and end date. Give dates as Gregorian YYYY-MM-DD strings.",
+	description: "A labeled picker for a start and end date. Give every date as a Gregorian YYYY-MM-DD string.",
 	props: z.object({
 		label: z.string().min(1),
 		defaultValue: range.nullable().optional(),

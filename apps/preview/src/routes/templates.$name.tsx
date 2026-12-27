@@ -20,6 +20,7 @@ import { ChatPage } from "../../../../templates/chat/ChatPage";
 import { Dashboard } from "../../../../templates/dashboard/Dashboard";
 import { List, type ListProps } from "../../../../templates/list/List";
 import { ListDetail, type ListDetailProps, type Order } from "../../../../templates/list-detail/ListDetail";
+import { LiveChat } from "../../../../templates/live-chat/LiveChat";
 import { OnboardingDemo } from "../../../../templates/onboarding/OnboardingDemo";
 import { OwnerHome } from "../../../../templates/owner-home/OwnerHome";
 import { Products } from "../../../../templates/products/Products";
@@ -64,6 +65,7 @@ import "../../../../templates/chat/chat.css";
 import "../../../../templates/dashboard/dashboard.css";
 import "../../../../templates/list/list.css";
 import "../../../../templates/list-detail/list-detail.css";
+import "../../../../templates/live-chat/live-chat.css";
 import "../../../../templates/onboarding/menu/menu-kiosk.css";
 import "../../../../templates/onboarding/onboarding.css";
 import "../../../../templates/owner-home/owner-home.css";
@@ -75,7 +77,7 @@ import "../styles/components-index.css";
 import "../styles/templates.css";
 
 const sources = import.meta.glob<string>(
-	["../../../../templates/**/*.{ts,tsx,css}", "!../../../../templates/**/*.test.{ts,tsx}"],
+	["../../../../templates/**/*.{ts,tsx,js,css}", "!../../../../templates/**/*.test.{ts,tsx,js}"],
 	{
 		query: "?raw",
 		import: "default",
@@ -179,6 +181,21 @@ function OwnerHomePreview({
 		<OwnerHome
 			locale={language}
 			onLocaleChange={setLanguage}
+			theme={chosen ?? theme}
+			onThemeChange={(next) => {
+				document.documentElement.dataset.theme = next;
+				setChosen(next);
+			}}
+		/>
+	);
+}
+
+// The preview keeps the theme on the page only. Its server answers /api/chat with the sample replies.
+function LiveChatPreview({ locale, theme }: { locale: Locale; theme: "light" | "dark" }) {
+	const [chosen, setChosen] = useState<"light" | "dark">();
+	return (
+		<LiveChat
+			locale={locale}
 			theme={chosen ?? theme}
 			onThemeChange={(next) => {
 				document.documentElement.dataset.theme = next;
@@ -548,6 +565,7 @@ function TemplatePage() {
 		name === "list-detail" ||
 		name === "products" ||
 		name === "team-board" ||
+		name === "live-chat" ||
 		name === "onboarding" ||
 		name === "owner-home" ||
 		name === "super-admin"
@@ -671,6 +689,9 @@ function TemplatePage() {
 		}
 		if (name === "owner-home") {
 			return <OwnerHomePreview key={locale} locale={locale} theme={previewThemeValue} dir={explicitDir} />;
+		}
+		if (name === "live-chat") {
+			return <LiveChatPreview key={locale} locale={locale} theme={previewThemeValue} />;
 		}
 		if (name === "super-admin") {
 			return <SuperAdmin key={locale} locale={locale} />;

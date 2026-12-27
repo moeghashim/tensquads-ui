@@ -1,0 +1,11 @@
+أدخل بيانات المنتج الجديد، ثم اضغط **إضافة المنتج**.
+
+```openui
+root = Form("add-product", [name, price, category, desc, photo, available], "إضافة المنتج", {type: "add-product"})
+name = Field("اسم المنتج", "name", "مثال: برجر دجاج حار")
+price = CurrencyInput("السعر", "SAR")
+category = Select("الفئة", ["برجر", "أطباق جانبية", "مشروبات", "حلويات"], null, "اختر الفئة")
+desc = Textarea("الوصف", "المكونات وما يميّز المنتج")
+photo = FileInput("صورة المنتج", "اختياري", "اختر صورة", ["image/*"])
+available = Switch("متاح للطلب", true)
+```

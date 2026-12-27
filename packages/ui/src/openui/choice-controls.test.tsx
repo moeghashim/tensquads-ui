@@ -52,9 +52,10 @@ describe("OpenUI choice constraints", () => {
 				onAction={onAction}
 			/>,
 		);
-		fireEvent.click(screen.getByRole("button", { name: "Save" }));
-		expect(onAction).toHaveBeenCalledOnce();
-		expect(onAction.mock.calls[0]?.[0].formState?.Test?.Choice).toBeUndefined();
+		const save = screen.getByRole("button", { name: "Save" });
+		expect(save).toBeDisabled();
+		fireEvent.click(save);
+		expect(onAction).not.toHaveBeenCalled();
 	});
 
 	it.each(["en", "ar"] as const)("submits valid defaults and edited choices in %s", (locale) => {

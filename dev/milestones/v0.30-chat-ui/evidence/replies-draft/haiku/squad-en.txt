@@ -1,0 +1,9 @@
+Rio and Kyoto are working, and Giza is waiting for your approval on a bun order. Zurich has finished its weekly cost check.
+
+```openui
+root = TaskQueue([rio, kyoto, giza, zurich], 2, 5, "Squad now")
+rio = {id: "rio-reviews", agent: "rio", title: "Answering 3 Google reviews", state: "running", progress: 60}
+kyoto = {id: "kyoto-photos", agent: "kyoto", title: "Photos for 2 new dishes", state: "running", progress: 25}
+giza = {id: "giza-buns", agent: "giza", title: "Order buns from supplier", state: "queued", meta: "Waiting for your approval"}
+zurich = {id: "zurich-costs", agent: "zurich", title: "Weekly cost check", state: "done"}
+```

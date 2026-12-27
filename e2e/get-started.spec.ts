@@ -16,18 +16,20 @@ test("getting started covers agent setup", async ({ page }) => {
 		"href",
 		"https://github.com/moeghashim/tensquads-ui/blob/main/llms.txt",
 	);
+	await expect(page.getByRole("heading", { name: "A chat that draws UI" })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Render streamed UI" })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Agent-ready screens" })).toBeVisible();
 	const samples = page.locator(".get-started-section .get-started-code code");
 	for (const snippet of [
 		"@tensquads/ui/layer.css",
 		"@tensquads/ui/base.css",
+		"npx tensquads-ui add live-chat",
 		"vercel-labs/ui --skill ui-sdk",
 		"TensquadsRenderer",
 		'root = Card("Store summary"',
 		"createAnthropicProvider(env.ANTHROPIC_API_KEY)",
 		"SquadmatePortraits",
-		"createAnthropicProvider(apiKey",
+		"export const POST = createChatHandler(",
 		`@ui-sdk/react@${uiSdkVersion}`,
 		"allow: (step) => !step.confirm",
 	]) {
@@ -98,7 +100,9 @@ test("getting started code blocks copy their content", async ({ page }) => {
 	await codeBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(codeBlock.getByRole("status")).toHaveText("Copied");
 	expect(await page.evaluate(() => sessionStorage.getItem("copied-code"))).toContain(releaseCommand);
-	const workerBlock = page.locator(".get-started-code").filter({ hasText: "createAnthropicProvider(apiKey" });
+	const workerBlock = page
+		.locator(".get-started-code")
+		.filter({ hasText: "createAnthropicProvider(env.ANTHROPIC_API_KEY)" });
 	await workerBlock.getByRole("button", { name: "Copy" }).click();
 	await expect(workerBlock.getByRole("status")).toHaveText("Copied");
 	const workerCode = await page.evaluate(() => sessionStorage.getItem("copied-code"));

@@ -52,6 +52,8 @@ Use ArrowUp and ArrowDown to step by `step`, Shift with arrows or Page Up and Pa
 
 Use `CurrencyInput(label, currency?, value?, placeholder?, min?, max?, disabled?, readOnly?, name?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). The OpenUI definition accepts a required accessible `label`, optional `currency` (defaults to `"SAR"`), `value`, `placeholder`, `min`, `max`, `disabled`, `readOnly`, and optional `name`. See [Form](../Form/Form.md) for submission values and streaming or locked states.
 
+The OpenUI definition draws the label above the input, inside and outside a form.
+
 ## Credits
 
 Takes the locale-aware currency input idea from UI Stacks (MIT), rebuilt on UI SDK `NumberInput` and Agent-UI tokens.

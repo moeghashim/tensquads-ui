@@ -195,3 +195,14 @@ Declined gate findings:
 12. Task 002: a fit for two places on one longitude about 200 km apart. The map is for a few kilometres.
 
 **Status**: answered — the orchestrator decided all of them during the gates.
+
+## Q13 — v0.30 gate decisions
+
+1. An app that wants the OpenUI Inspect tool mounts `<OpenUIDevtools />` itself. The tool no longer starts alone, because it could stop every click of a Next.js page in development.
+2. The language button of the live chat is disabled before hydration too, for the same reason as the first questions.
+3. The template sets one row for the composer. The server page of `ChatComposer` draws two rows and then one; the fix in the component is a follow-up.
+
+Declined gate finding:
+4. Task 006: a custom sample reply that starts with a line break and an indent shows its first visible text after about 200 ms. It is not a real case.
+
+**Status**: answered — the orchestrator decided all of them during the gates.

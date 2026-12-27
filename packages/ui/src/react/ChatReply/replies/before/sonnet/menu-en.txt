@@ -1,0 +1,10 @@
+Three menu changes are on record for December:
+
+```openui
+root = Timeline("Menu changes, December 2026", [a, b, c])
+a = {id: "1", title: "Added Truffle double at 48 SAR", time: "3 Dec", dateTime: "2026-12-03", tone: "success"}
+b = {id: "2", title: "Smash classic price up from 29 to 31 SAR", time: "11 Dec", dateTime: "2026-12-11", description: "Up 2 SAR", tone: "info"}
+c = {id: "3", title: "Removed Beet burger", time: "20 Dec", dateTime: "2026-12-20", tone: "default"}
+```
+
+In this week's top dishes, **Smash classic** is first with 214 and **Truffle double** is second with 131. I don't have sales from before the price change or the Truffle double launch, so I can't say what effect either change had.

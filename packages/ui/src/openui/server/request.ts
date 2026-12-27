@@ -1,7 +1,7 @@
+import { MAX_BODY_BYTES, MAX_TURNS } from "../../schemas/chat-limits.js";
 import type { ChatActionTurn, Locale } from "../../schemas/index.js";
 
-export const MAX_BODY_BYTES = 16 * 1024;
-export const MAX_TURNS = 12;
+export { MAX_BODY_BYTES, MAX_TURNS };
 
 export interface OpenUIRequestTurn {
 	role: "user" | "assistant";

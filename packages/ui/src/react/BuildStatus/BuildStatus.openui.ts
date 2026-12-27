@@ -1,10 +1,10 @@
 "use client";
 
-import { useIsStreaming, useRenderNode } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useIsStreaming, useRenderNode } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { BuildStatus } from "./BuildStatus.js";
 import { BuildStatusOpenUISpec, buildStatusPropsSchema } from "./BuildStatus.openui.schema.js";

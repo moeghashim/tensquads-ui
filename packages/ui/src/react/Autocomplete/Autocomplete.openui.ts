@@ -23,7 +23,7 @@ export const AutocompleteOpenUI: OpenUIComponentDefinition = defineComponent({
 		const name = props.name ?? props.label;
 		const suggestions = props.suggestions ?? [];
 		const field = useFormValue(name, props.value ?? "", "Autocomplete", true);
-		const disabled = props.disabled || field.isStreaming;
+		const disabled = props.disabled || field.disabled;
 		return createElement(
 			"div",
 			{ className: "ts-autocomplete-field" },

@@ -8,7 +8,8 @@ import { StatTileOpenUISpec } from "./StatTile.openui.schema.js";
 
 export const StatTileOpenUI: OpenUIComponentDefinition = defineComponent({
 	...StatTileOpenUISpec,
-	component: ({ props }) => createElement(StatTile, props),
+	// In a reply the footer wraps: its number is the useful part.
+	component: ({ props }) => createElement(StatTile, { ...props, className: "ts-stat-tile--openui" }),
 });
 
 registerComponent(StatTileOpenUI);

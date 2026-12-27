@@ -1,0 +1,13 @@
+Smash classic is the clear leader, with 214 orders, about 35% of the week's 612. Truffle double is second at 131 (21%), followed by Chicken crisp at 118 (19%) and Loaded fries at 97 (16%). Halloumi stack trails at 52 (9%). Together these five account for all 612 orders.
+
+Truffle double is the most interesting comparison. It sells well for a dish added on 3 Dec, and at 48 SAR it costs more than Smash classic at 31 SAR. At list prices, that puts its rough revenue at about 6,300 SAR against about 6,600 SAR for Smash classic. Your data doesn't include per-dish sales or prices for the other three, so I can't compare them on revenue.
+
+```openui
+root = Card("Top five dishes", "Orders this week", "612 orders", [dishBars], "Counts are orders this week", false, "default", "default")
+dishBars = Bars([smash, truffle, chicken, fries, halloumi], "ranked", "Orders this week", null, "Top seller", "en")
+smash = {"label": "Smash classic", "value": 214, "display": "214 · 35%", "highlight": true}
+truffle = {"label": "Truffle double", "value": 131, "display": "131 · 21%"}
+chicken = {"label": "Chicken crisp", "value": 118, "display": "118 · 19%"}
+fries = {"label": "Loaded fries", "value": 97, "display": "97 · 16%"}
+halloumi = {"label": "Halloumi stack", "value": 52, "display": "52 · 9%"}
+```

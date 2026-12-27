@@ -17,6 +17,7 @@ export const timelinePropsSchema = z.object({
 
 export const TimelineOpenUISpec = {
 	name: "Timeline",
-	description: "A keyboard-navigable list of dated events with status tones and optional details.",
+	description:
+		"A keyboard-navigable list of dated events with status tones and optional details. One item or more, each with its own id.",
 	props: timelinePropsSchema,
 };

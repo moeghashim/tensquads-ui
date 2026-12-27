@@ -1321,6 +1321,75 @@ export const templates = {
 			},
 		},
 	},
+	"live-chat": {
+		file: "LiveChat.tsx",
+		group: "conversation",
+		highlightComponents: ["ChatReply", "ApprovalCard", "BarChart"],
+		components: [
+			{ name: "Chat", role: { en: "The log, the messages and the composer.", ar: "السجل والرسائل ومربع الكتابة." } },
+			{ name: "ChatReply", role: { en: "Draws the text and the UI of each reply.", ar: "يرسم نص كل رد وواجهته." } },
+			{ name: "Suggestions", role: { en: "The first questions.", ar: "الأسئلة الأولى." } },
+			{ name: "ThemeToggle", role: { en: "Light and dark.", ar: "الفاتح والداكن." } },
+			{ name: "Button", role: { en: "Changes the language.", ar: "يغيّر اللغة." } },
+			{
+				name: "StatTile",
+				role: { en: "Headline numbers in a sales reply.", ar: "الأرقام الرئيسية في رد المبيعات." },
+			},
+			{ name: "BarChart", role: { en: "Sales by day in a reply.", ar: "المبيعات اليومية في الرد." } },
+			{ name: "DataTable", role: { en: "Waiting orders in a reply.", ar: "الطلبات المنتظرة في الرد." } },
+			{ name: "ApprovalCard", role: { en: "A refund that the owner decides.", ar: "استرداد يقرره المالك." } },
+			{
+				name: "Form",
+				role: { en: "Questions that the reader answers in the chat.", ar: "أسئلة يجيب عنها القارئ في المحادثة." },
+			},
+		],
+		en: {
+			title: "Live chat",
+			description: "A full-height chat that draws charts, tables, approvals and forms, with its server route.",
+			docs: {
+				whenToUse: [
+					"Adding a working chat that draws UI to an app, before and after you have a model key.",
+					"Letting a model answer from your own data, with approvals and forms in the reply.",
+				],
+				whenNotToUse: [
+					{
+						text: "For a chat beside a squad hand-off panel with a scripted demo, use Chat instead.",
+						alternative: "Chat",
+					},
+				],
+				layoutRows: [
+					["All widths", "The page takes the whole height; only the log scrolls, so the composer stays in view."],
+					["Phone (< 640 px)", "The first questions wrap above the composer."],
+					["Right to left (ar)", "Messages, composer and reply blocks mirror automatically."],
+				],
+				motionRows: [["Stream", "--ts-spring-gentle", "New blocks enter and the reply grows smoothly."]],
+				motionNote: "Under prefers-reduced-motion: reduce, blocks fade in without movement.",
+			},
+		},
+		ar: {
+			title: "محادثة حية",
+			description: "محادثة بكامل الارتفاع ترسم الرسوم والجداول والموافقات والنماذج، مع مسار الخادم.",
+			docs: {
+				whenToUse: [
+					"لإضافة محادثة ترسم الواجهة إلى تطبيقك، قبل الحصول على مفتاح النموذج وبعده.",
+					"ليجيب النموذج من بياناتك، مع موافقات ونماذج داخل الرد.",
+				],
+				whenNotToUse: [
+					{
+						text: "لمحادثة تجاور لوحة المهام المحالة مع عرض جاهز، استخدم قالب المحادثة.",
+						alternative: "المحادثة",
+					},
+				],
+				layoutRows: [
+					["كل المقاسات", "تأخذ الصفحة كامل الارتفاع ويتمرر السجل وحده، فيبقى مربع الكتابة ظاهرًا."],
+					["الهاتف (< ٦٤٠ بكسل)", "تلتف الأسئلة الأولى فوق مربع الكتابة."],
+					["من اليمين إلى اليسار (ar)", "تنعكس الرسائل ومربع الكتابة وعناصر الرد تلقائيًا."],
+				],
+				motionRows: [["البث", "--ts-spring-gentle", "تدخل العناصر الجديدة ويكبر الرد بسلاسة."]],
+				motionNote: "عند تفعيل prefers-reduced-motion: reduce تظهر العناصر بتلاشي دون حركة.",
+			},
+		},
+	},
 	onboarding: {
 		file: "OnboardingDemo.tsx",
 		group: "conversation",

@@ -1,0 +1,39 @@
+صباح الخير. مبيعات آخر ٧ أيام **٤٠٬٣١٠ ر.س** بزيادة **٩٫٢٪** عن الأسبوع السابق، وأمامك **قراران**: استرداد الطلب ١٠٤٢ وطلب الخبز من المورّد.
+
+```openui
+root = Card("المبيعات والطلبات", "آخر ٧ أيام", null, [sales, orders, avg, rating], null, null, null, "stat-grid")
+sales = StatTile("المبيعات", "٤٠٬٣١٠ ر.س", null, null, "الأسبوع السابق: ٣٦٬٩٠٠ ر.س", {text: "+٩٫٢٪", tone: "positive"})
+orders = StatTile("الطلبات", "٦١٢")
+avg = StatTile("متوسط الطلب", "٦٥٫٩ ر.س")
+rating = StatTile("التقييم", "٤٫٦", null, null, "١٬٢٨٤ تقييمًا، منها ٢٣ هذا الأسبوع")
+```
+
+```openui
+root = BarChart([{label: "الاثنين", value: 4210}, {label: "الثلاثاء", value: 3980}, {label: "الأربعاء", value: 4550}, {label: "الخميس", value: 6120}, {label: "الجمعة", value: 8240}, {label: "السبت", value: 7900}, {label: "الأحد", value: 5310}], null, 4, "المبيعات اليومية بالريال")
+```
+
+**يحتاج قرارك:**
+
+```openui
+root = ApprovalCard("refund-1042", "استرداد ١٤٢ ر.س للطلب ١٠٤٢ (نورة)", "وصل الطلب باردًا، ومرفق صورة. الطلب ٣ أصناف.", "refund-1042", "الاسترداد فوق ١٠٠ ر.س يحتاج موافقة المالك")
+```
+
+```openui
+root = ApprovalCard("purchase-1", "طلب خبز البرجر من المورّد", "جهّزت Giza الطلب وتنتظر موافقتك. الكمية والمبلغ غير مذكورين في البيانات.", "purchase-1")
+```
+
+```openui
+root = DataTable("الطلبات المفتوحة", [{key: "id", label: "الطلب"}, {key: "customer", label: "العميل"}, {key: "total", label: "المبلغ", align: "end"}, {key: "status", label: "الحالة"}, {key: "since", label: "منذ"}], [{id: "1042", cells: {id: "١٠٤٢", customer: "نورة", total: "١٤٢ ر.س", status: "طلب استرداد", since: "١٢ دقيقة"}}, {id: "1044", cells: {id: "١٠٤٤", customer: "فهد", total: "٣٩ ر.س", status: "قيد التحضير", since: "٦ دقائق"}}, {id: "1045", cells: {id: "١٠٤٥", customer: "سارة", total: "٢٣١ ر.س", status: "قيد التحضير", since: "٤ دقائق"}}, {id: "1046", cells: {id: "١٠٤٦", customer: "عمر", total: "٨٨ ر.س", status: "جديد", since: "دقيقة"}}])
+```
+
+```openui
+root = TaskQueue([{id: "rio-reviews", agent: "rio", title: "الرد على ٣ تقييمات في Google", state: "running", progress: 60}, {id: "kyoto-photos", agent: "kyoto", title: "صور طبقين جديدين", state: "running", progress: 25}, {id: "giza-buns", agent: "giza", title: "طلب الخبز من المورّد", step: "بانتظار موافقتك", state: "paused"}, {id: "zurich-costs", agent: "zurich", title: "مراجعة التكاليف الأسبوعية", state: "done"}], null, null, "الفريق الآن")
+```
+
+```openui
+root = AlertBanner("warning", "شكوى في التقييمات", "بطء التوصيل بعد الساعة ٩ مساءً. وفترة ٨ إلى ١١ مساءً هي الأعلى في عدد الطلبات (٢٤٨ طلبًا).")
+```
+
+```openui
+root = Suggestions([{label: "أكثر الأطباق مبيعًا", prompt: "ما أكثر الأطباق مبيعًا هذا الأسبوع؟"}, {label: "بطء التوصيل", prompt: "كيف نعالج بطء التوصيل بعد ٩ مساءً؟"}, {label: "الطلبات حسب الساعة", prompt: "اعرض الطلبات حسب ساعات اليوم"}])
+```

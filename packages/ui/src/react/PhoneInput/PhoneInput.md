@@ -54,6 +54,8 @@ Standard native `<input type="tel">` keyboard editing and selection apply. Press
 
 Use `PhoneInput(label, value?, placeholder?, defaultCountry?, disabled?, readOnly?, name?)`. The OpenUI definition accepts a required accessible `label`, optional `value`, `placeholder`, `defaultCountry` (`"SA"`), `disabled`, `readOnly`, and optional `name`. See [Form](../Form/Form.md) for submission values and streaming or locked states.
 
+The OpenUI definition draws the label above the input, inside and outside a form.
+
 ## Credits
 
 Takes the structured phone input idea from UI Stacks (MIT), rebuilt on UI SDK `Input` and Agent-UI tokens.

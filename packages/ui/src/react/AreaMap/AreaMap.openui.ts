@@ -1,11 +1,12 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useMemo, useRef, useState } from "react";
 import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useIsStreaming } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useHideEmpty } from "../../openui/unfinished.js";
 import { AreaMap } from "./AreaMap.js";
 import { AreaMapOpenUISpec, areaMapPropsSchema } from "./AreaMap.openui.schema.js";
 import { type AreaMapData, DataContext } from "./context.js";
@@ -59,8 +60,10 @@ function AreaMapOpenUIView({ props }: { props: AreaMapOpenUIProps }) {
 		setSelection({ streamed, id: streamed === undefined ? selection.id : streamed });
 	}
 
-	if (!data || !value || places.length === 0) {
-		return streaming ? null : createElement("p", { "data-slot": "area-map-empty" }, EMPTY[locale]);
+	const empty = !data || !value || places.length === 0;
+	if (useHideEmpty(empty)) return null;
+	if (empty) {
+		return createElement("p", { "data-slot": "area-map-empty" }, EMPTY[locale]);
 	}
 	return createElement(AreaMap, {
 		spot: data.spot,

@@ -20,6 +20,7 @@ export const selectProps = z
 
 export const SelectOpenUISpec = {
 	name: "Select",
-	description: "An accessible dropdown select for choosing one option from a list.",
+	description:
+		"An accessible dropdown select for choosing one option from a list. 1 to 20 distinct options; value must be one of them.",
 	props: selectProps,
 };

@@ -1,0 +1,14 @@
+هذا نموذج إضافة منتج جديد. عبّئ الحقول ثم اضغط «إضافة المنتج».
+
+```openui
+root = Card("منتج جديد", "يا صاحب المتجر، أنا بترا. أدخل بيانات المنتج.", null, [form])
+form = Form("newProduct", [name, price, category, desc, photo, available], "إضافة المنتج", {type: "add_product"})
+name = Field("اسم المنتج", "productName", "مثال: برجر الفطر")
+price = CurrencyInput("السعر", "SAR", null, "مثال: 35", 0, null, false, false, "price")
+category = Select("الفئة", ["برجر", "دجاج", "أطباق جانبية", "مشروبات", "حلويات"], null, "اختر الفئة", false, "category")
+desc = Textarea("الوصف", "المكونات أو ما يميز المنتج", null, 200, 3, false, false, "description")
+photo = FileInput("صورة المنتج", "اختياري", "اختر صورة", ["image/*"], false, false, "photo")
+available = Switch("متاح للطلب فوراً", true, false, "available")
+```
+
+الفئات في القائمة اقتراح مني، فأخبرني إن كانت فئاتك مختلفة.

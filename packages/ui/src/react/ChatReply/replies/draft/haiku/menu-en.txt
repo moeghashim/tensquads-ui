@@ -1,0 +1,8 @@
+Three menu changes this month: one dish added, one price raised, and one dish removed.
+
+```openui
+root = Timeline("Menu changes, December", [t1, t2, t3])
+t1 = {id: "add-truffle", title: "Added Truffle double at SAR 48", time: "3 Dec", tone: "success", status: "complete"}
+t2 = {id: "price-smash", title: "Smash classic from SAR 29 to SAR 31", time: "11 Dec", tone: "info", status: "complete"}
+t3 = {id: "remove-beet", title: "Removed Beet burger", time: "20 Dec", tone: "warning", status: "complete"}
+```

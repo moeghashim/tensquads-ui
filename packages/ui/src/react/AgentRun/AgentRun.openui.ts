@@ -1,19 +1,20 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import type { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { AgentRun } from "./AgentRun.js";
 import { AgentRunOpenUISpec, type agentRunPropsSchema } from "./AgentRun.openui.schema.js";
 
 function AgentRunOpenUIView({ props }: { props: z.infer<typeof agentRunPropsSchema> }) {
 	const locale = useContext(OpenUILocaleContext);
 	const onAction = useContext(ActionHandlerContext);
-	const streaming = useIsStreaming();
+	const controlsDisabled = useControlsDisabled();
+	const unsent = useUnsent(Boolean(props.action || props.secondaryAction));
 
 	return createElement(AgentRun, {
 		agent: props.agent,
@@ -29,7 +30,7 @@ function AgentRunOpenUIView({ props }: { props: z.infer<typeof agentRunPropsSche
 		progressLabel: props.progressLabel ?? undefined,
 		statusLabel: props.statusLabel ?? undefined,
 		compact: props.compact ?? undefined,
-		disabled: streaming,
+		disabled: controlsDisabled || unsent,
 		locale,
 		onAction: ({ name, label, state, title }) => {
 			onAction?.({

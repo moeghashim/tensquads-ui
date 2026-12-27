@@ -283,6 +283,18 @@ describe("AreaMap in OpenUI", () => {
 		expect(screen.getByText("لا توجد أماكن لعرضها على هذه الخريطة.")).toBeInTheDocument();
 	});
 
+	it("waits for the first complete place id before showing the map", () => {
+		const { container, rerender } = render(data("root = AreaMap(", true));
+		expect(screen.queryByRole("region")).toBeNull();
+		for (const prefix of ["placeI", '["gri']) {
+			rerender(data("root = AreaMap(" + prefix, true));
+			expect(container.textContent).toBe("");
+			expect(screen.queryByRole("region")).toBeNull();
+		}
+		rerender(data('root = AreaMap(["griddle"])', true));
+		expect(pins()).toEqual(["1, Griddle & Co."]);
+	});
+
 	it("keeps the last valid map and the reader's selection while streaming", () => {
 		const { rerender } = render(data('root = AreaMap(["griddle", "stack"], 2', true));
 		const region = screen.getByRole("region");

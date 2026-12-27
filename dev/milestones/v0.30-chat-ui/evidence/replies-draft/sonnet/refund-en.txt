@@ -1,0 +1,5 @@
+Yes, you can. It's SAR 142, which is above the SAR 100 limit, so it needs your approval. Noura says the order arrived cold and attached a photo.
+
+```openui
+root = ApprovalCard("1042", "Refund SAR 142 for order 1042", "Noura: arrived cold, photo attached. 3 items.", "1042", "Refunds above SAR 100 need the owner")
+```

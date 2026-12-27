@@ -439,6 +439,11 @@ const en = {
 		reactLead: "Import components from the public React entry and compose them in your screen.",
 		newReactLead: "Replace src/App.tsx with this form.",
 		runLabel: "Start the Vite app",
+		liveChatTitle: "A chat that draws UI",
+		liveChatLead: "Charts, tables, approvals and forms in a chat, with its server route.",
+		liveChatLabel: "Add the live chat",
+		liveChatNote:
+			"Do what the command prints: it shows sample replies without a key. Put ANTHROPIC_API_KEY in .env.local and your data in live-chat/data.ts.",
 		openuiClientTitle: "Render streamed UI",
 		openuiClientLead:
 			"Render a standalone OpenUI Lang stream with TensquadsRenderer from @tensquads/ui/openui, or render mixed Markdown and fenced openui chat replies with ChatReply and useChat from @tensquads/ui/react.",
@@ -450,12 +455,12 @@ const en = {
 			"Put each OpenUI Lang statement on its own line and pass named statements in a container's children array. Write root first so the outer shell renders while later statements stream in.",
 		serverTitle: "Stream UI from a Worker",
 		serverLead:
-			"A server agent validates turns with readOpenUIRequest (which returns locale posted by useChat), builds the prompt with buildSystemPrompt, and streams OpenUI Lang as plain text.",
+			"createChatHandler is a chat route in one call. It checks the turns that useChat posts, builds the prompt in their locale, and streams the reply as plain text. Without a provider it streams a reply that says it is a sample.",
 		workerCodeLabel: "Worker entry",
 		sdkNote:
 			"Apps that use the Anthropic provider install @anthropic-ai/sdk themselves. This example uses version 1.10.0. Pass model and { maxTokens } to createAnthropicProvider when you need longer replies.",
 		serverNote:
-			"buildSystemPrompt accepts locale, mode (ui or chat), library, persona, and extra (use extra to steer the model toward named components). Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
+			"createChatHandler also takes data, rules, components and sample. For a custom route, use readOpenUIRequest, buildSystemPrompt and streamOpenUIResponse; the README shows one. Every component still works in a reply, also one that the prompt does not list. Store ANTHROPIC_API_KEY as a Worker secret and keep credentials out of browser code.",
 		nextjsTitle: "Next.js App Router",
 		nextjsLead:
 			"Install the package, put the five CSS @import lines below in app/globals.css, run npx tensquads-ui copy-portraits public/squadmates/portraits, and wire themeInitScript and SquadmatePortraits in app/layout.tsx. themeInitScript sets data-theme from the stored choice or the system preference. For a fixed theme, set data-theme on html and omit themeInitScript and ThemeToggle.",

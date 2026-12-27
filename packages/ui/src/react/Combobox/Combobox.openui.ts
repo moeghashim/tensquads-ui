@@ -41,7 +41,7 @@ function StreamedCombobox({ props }: { props: z.infer<typeof comboboxProps> }) {
 	const name = props.name ?? props.label;
 	const options = props.options;
 	const field = useFormValue(name, props.value ?? "", "Combobox", true);
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	return createElement(
 		"div",
 		{ className: "ts-combobox-field" },

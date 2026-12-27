@@ -15,7 +15,7 @@ function StreamedTimeInput({ props }: { props: z.infer<typeof timeInputProps> })
 	const ar = locale === "ar";
 	const name = props.name ?? props.label;
 	const field = useFormValue(name, props.value ?? "", "TimeInput", true);
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	return createElement(
 		Field,
 		{ name, disabled },

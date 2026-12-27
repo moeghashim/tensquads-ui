@@ -1,12 +1,13 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
-import { createElement, useContext } from "react";
+import { createElement, useContext, useState } from "react";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useIsStreaming } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { LiveRuns } from "./LiveRuns.js";
+import { useControlsDisabled, useHideEmpty, useUnsent } from "../../openui/unfinished.js";
+import { filterRuns, LiveRuns, type LiveRunsFilter } from "./LiveRuns.js";
 import { LiveRunsOpenUISpec, propsSchema } from "./LiveRuns.openui.schema.js";
 
 export const LiveRunsOpenUI: OpenUIComponentDefinition = defineComponent({
@@ -15,17 +16,26 @@ export const LiveRunsOpenUI: OpenUIComponentDefinition = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const parsed = propsSchema.safeParse(props);
+		const [selected, onFilterChange] = useState<LiveRunsFilter>();
+		const filter = selected ?? parsed.data?.defaultFilter ?? "all";
+		const visible = filterRuns(parsed.data?.runs ?? [], filter);
+		const hidden = useHideEmpty(selected === undefined && !visible.length);
+		const unsent = useUnsent(visible.some((run) => run.state === "needs"));
 		if (!parsed.success) {
 			if (streaming) return null;
 			throw parsed.error;
 		}
+		if (hidden) return null;
 		return createElement(LiveRuns, {
 			...parsed.data,
+			filter,
+			onFilterChange,
 			locale,
-			disabled: streaming,
+			disabled: controlsDisabled || unsent,
 			onOpen: async (run) => {
-				if (streaming) return;
+				if (controlsDisabled) return;
 				try {
 					await onAction?.({
 						type: "OpenRun",

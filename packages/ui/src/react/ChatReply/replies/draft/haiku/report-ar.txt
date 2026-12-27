@@ -1,0 +1,33 @@
+صباح الخير. مبيعات الأسبوع وصلت إلى ٤٠٬٣١٠ ر.س، بزيادة ٩٫٢٪ عن الأسبوع السابق، والطلبات ٦١٢ بمتوسط ٦٥٫٩ ر.س. يحتاج قرارك طلبان: استرداد لطلب نورة وطلب خبز من جيزا.
+
+```openui
+root = Card("أرقام الأسبوع", "من الاثنين إلى الأحد", null, [sales, orders, avg], null, null, null, "stat-grid")
+sales = StatTile("المبيعات", "٤٠٬٣١٠ ر.س", null, null, "الأسبوع السابق: ٣٦٬٩٠០ ر.س", {text: "+٩٫٢٪", tone: "positive"})
+orders = StatTile("الطلبات", "٦١٢")
+avg = StatTile("متوسط الطلب", "٦٥٫٩ ر.س")
+```
+
+```openui
+root = BarChart([{label: "الاثنين", value: 4210}, {label: "الثلاثاء", value: 3980}, {label: "الأربعاء", value: 4550}, {label: "الخميس", value: 6120}, {label: "الجمعة", value: 8240}, {label: "السبت", value: 7900}, {label: "الأحد", value: 5310}], null, 4, "المبيعات حسب اليوم بالريال")
+```
+
+```openui
+root = TaskQueue([rio, kyoto, zurich, giza], 3, 5, "الفريق الآن")
+rio = {id: "rio-reviews", agent: "rio", title: "الرد على ٣ تقييمات في خرائط جوجل", state: "running", progress: 60}
+kyoto = {id: "kyoto-photos", agent: "kyoto", title: "صور لصنفين جديدين", state: "running", progress: 25}
+zurich = {id: "zurich-cost", agent: "zurich", title: "فحص التكاليف الأسبوعي", state: "done"}
+giza = {id: "giza-buns", agent: "giza", title: "طلب الخبز من المورد", state: "paused", meta: "بانتظار موافقتك"}
+```
+
+```openui
+root = ApprovalCard("refund-1042", "استرداد ١٤٢ ر.س للطلب ١٠٤٢", "نورة تقول إن الطلب وصل بارداً، والصورة مرفقة.", "refund-1042", "كل استرداد فوق ١٠٠ ر.س يحتاج موافقتك")
+```
+
+```openui
+root = ApprovalCard("giza-buns", "طلب خبز من المورد", "جيزا تجهز طلب الخبز وتنتظر موافقتك لإرساله.", "giza-buns")
+```
+
+ملاحظات أخرى لا تحتاج قرارك: التقييم العام ٤٫٦ من ١٬٢٨٤ تقييماً، وأضيف ٢٣ تقييماً هذا الأسبوع. الشكوى المتكررة أن التوصيل يتأخر بعد ٩ مساءً. وذروة الطلبات يوم الجمعة من ٨ إلى ١١ مساءً.
+
+
+<br>

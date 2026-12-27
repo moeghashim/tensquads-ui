@@ -39,6 +39,36 @@ describe("ChatReply", () => {
 		expect(container.textContent).toBe(reply);
 	});
 
+	it("pauses actions without hiding finished empty states or damage notices", async () => {
+		const reply = [
+			"LiveRuns([])",
+			'Form("F", [Input("A")], "Save", {type:"S"})\nzz = Card(',
+			'Button("Continue", "solid", "md", false, false, {type: "Continue"})',
+		]
+			.map((program) => ["```openui", "root = " + program, "```"].join("\n"))
+			.join("\n\n");
+		const onAction = vi.fn();
+		const view = (disabled: boolean) => (
+			<ChatReply reply={reply} isStreaming={false} disabled={disabled} onAction={onAction} />
+		);
+		const { rerender } = render(view(false));
+		const empty = await screen.findByText("No runs right now");
+		const note = await screen.findByText("This form is not complete. Ask for it again.");
+		const button = screen.getByRole("button", { name: "Continue" });
+		expect(button).toBeEnabled();
+		rerender(view(true));
+		expect(empty).toBeVisible();
+		expect(note).toBeVisible();
+		expect(button).toBeDisabled();
+		fireEvent.click(button);
+		expect(onAction).not.toHaveBeenCalled();
+		expect(screen.queryByText("Sent")).toBeNull();
+		rerender(view(false));
+		expect(button).toBeEnabled();
+		fireEvent.click(button);
+		expect(onAction).toHaveBeenCalledTimes(1);
+	});
+
 	it("forwards OpenUI action events and keeps locked blocks mounted", () => {
 		const onAction = vi.fn();
 		const reply =
