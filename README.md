@@ -488,6 +488,8 @@ A reply can show an [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCa
 
 ### A custom route
 
+This example streams a standalone OpenUI program. For a chat reply, pass `mode: "chat"` to `buildSystemPrompt` as in the [Next.js route](#nextjs-app-router).
+
 ```ts
 import {
   buildSystemPrompt,
@@ -524,8 +526,8 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 
 - `locale` (`"en" | "ar"`, required): the language of the reply, the figures and the examples. The rules of the prompt are in English in both locales. For Arabic, pass `locale: "ar"` and send Arabic user content.
 - `mode` (`"ui" | "chat"`, default `"ui"`): `"ui"` returns OpenUI Lang only; `"chat"` teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md) (Markdown prose with fenced ```` ```openui ```` blocks).
-- `components` (`"chat" | "all" | readonly string[]`): the components that the prompt lists. The default is `"chat"` in `mode: "chat"` and `"all"` in `mode: "ui"`. `"chat"` is a set of 30 components that answer questions. In it, a long signature stops after the arguments that a chat needs; the arguments that it leaves out are optional. A list of names lists those components (with the same short signatures in chat mode), and an unknown name throws an error that says which names exist. Every component still works in a reply, also one that the prompt does not list.
-- `library` (optional): custom OpenUI library. The prompt lists its own components. It must have `components` and `toSpec()`, as every lang-core library does. Omit it on the server to use the built-in server-safe component registry (no React required).
+- `components` (`"chat" | "all" | readonly string[]`): the components that the prompt lists. With the built-in registry, the default is `"chat"` in `mode: "chat"` and `"all"` in `mode: "ui"`. `"chat"` is a set of 30 components that answer questions. In it, a long signature stops after the arguments that a chat needs; the arguments that it leaves out are optional. A list of names lists those components (with the same short signatures in chat mode), and an unknown name throws an error that says which names exist. Every component still works in a reply, also one that the prompt does not list.
+- `library` (optional): custom OpenUI library. Supply `components` and `toSpec()`, as every lang-core library does. If the component names or prop schemas differ from the built-in registry, both modes default to `"all"`. If the library requires a root component, any selection must include it. Omit `library` to use the built-in server-safe component registry (no React required).
 - `persona` (optional): preamble placed before the rules to set the assistant's role and voice.
 - `extra` (optional): text appended at the end. Use it to add domain rules or steer the model toward named components:
 
@@ -567,8 +569,8 @@ interface OpenUIStreamProvider {
 - `input.turns` is the validated `OpenUIRequestTurn[]` array from `readOpenUIRequest`, where each turn is `{ role: "user" | "assistant"; content: string }` (any `ChatActionTurn` has already been converted into a `"user"` turn).
 - `input.signal` is the optional `AbortSignal` forwarded from `streamOpenUIResponse` (for example `request.signal`).
 - Each yielded `string` is a text chunk of the reply: raw OpenUI Lang in `"ui"` mode, or Markdown prose with fenced ```` ```openui ```` blocks in `"chat"` mode. `streamOpenUIResponse` encodes each chunk as UTF-8 into the `text/plain` response body.
-- `abort` cancels the upstream request or stream. `streamOpenUIResponse` listens for `signal` aborts before it reads the first chunk and calls `stream.abort?.()`. An abort before the first chunk rejects with the reason of the signal, and the helper does not wait for the provider. With a signal that is already aborted, it does not call `stream()`. The provider must check `signal.aborted` and watch `signal` while starting the request and awaiting the first chunk. A provider without an `abort` hook must watch `signal` throughout generation. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
-- **Error handling:** `streamOpenUIResponse` awaits the first chunk before returning the `Response`. If `stream()` throws, the helper rejects its promise. If the first `next()` rejects, the helper closes the stream and rejects its promise. The route handler can return an HTTP error status in either case. If a later chunk rejects after streaming begins, `streamOpenUIResponse` closes the stream and errors the `ReadableStream` controller.
+- `abort` cancels the upstream request or stream. `streamOpenUIResponse` listens for `signal` aborts before it reads the first chunk and calls `stream.abort?.()`. An abort while waiting for the first non-empty chunk rejects with the reason of the signal, and the helper does not wait for the provider. With a signal that is already aborted, it does not call `stream()`. The provider must check `signal.aborted` and watch `signal` while starting the request and awaiting the first chunk. A provider without an `abort` hook must watch `signal` throughout generation. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
+- **Error handling** — `streamOpenUIResponse` skips leading empty strings and returns a `Response` on the first non-empty chunk or at the end of an empty stream. `createChatHandler` also holds leading whitespace until it sees a non-whitespace character. If `stream()` throws or a read fails before the response starts, the route can still return an HTTP error status. A read failure closes the provider stream. After the response starts, it also errors the response body.
 
 Example provider wrapping `fetch`:
 
