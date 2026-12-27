@@ -82,7 +82,7 @@ export function blankComments(text: string): string {
 	return out + text.slice(copied);
 }
 
-export function readStatements(text: string): Statement[] {
+export function readStatements(text: string): { statements: Statement[]; damaged: boolean } {
 	const statements: Statement[] = [];
 	let line = 0;
 	let fenced = false;

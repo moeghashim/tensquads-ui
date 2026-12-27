@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { ChatReply } from "../../../packages/ui/src/react/index.js";
 import "../../../packages/ui/src/styles/layer.css";
@@ -54,6 +55,20 @@ function Replies() {
 	);
 }
 
-createRoot(document.getElementById("root")!).render(
-	new URLSearchParams(location.search).has("layout") ? <Layout /> : <Replies />,
-);
+const root = createRoot(document.getElementById("root")!);
+const query = new URLSearchParams(location.search);
+if (query.has("stream")) {
+	const sales = replies["../../../packages/ui/src/react/ChatReply/replies/before/haiku/sales-en.txt"]!;
+	// Commit every prefix so React cannot batch the stream into a single finished chart.
+	for (let end = 1; end <= sales.length; end++) {
+		flushSync(() =>
+			root.render(
+				<main>
+					<ChatReply reply={sales.slice(0, end)} isStreaming={end < sales.length} />
+				</main>,
+			),
+		);
+	}
+} else {
+	root.render(query.has("layout") ? <Layout /> : <Replies />);
+}

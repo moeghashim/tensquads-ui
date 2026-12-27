@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { axeBuilder } from "./helpers/axe";
 
 const previewRequire = createRequire(new URL("../apps/preview/package.json", import.meta.url));
@@ -25,12 +25,31 @@ test.afterAll(async () => {
 	await server?.close();
 });
 
-test("every evidence reply fits a phone, logs no error and passes axe", async ({ page }) => {
+function collectErrors(page: Page) {
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
 	page.on("console", (message) => {
 		if (message.type() === "error") errors.push(message.text());
 	});
+	return errors;
+}
+
+test("the sales chart reaches Sunday without errors when streamed one character at a time", async ({ page }) => {
+	const errors = collectErrors(page);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto(`${url}?stream`);
+	await expect(page.getByRole("button", { name: "Sun: 5,310" })).toBeVisible();
+	await page.evaluate(async () => {
+		await document.fonts.ready;
+		await Promise.allSettled(document.getAnimations().map((animation) => animation.finished));
+	});
+	const results = await axeBuilder(page).include("main").analyze();
+	expect(results.violations).toEqual([]);
+	expect(errors).toEqual([]);
+});
+
+test("every evidence reply fits a phone, logs no error and passes axe", async ({ page }) => {
+	const errors = collectErrors(page);
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto(url);
