@@ -31,48 +31,21 @@ describe("OpenUI server helpers", () => {
 	it.each(["en", "ar"] as const)("teaches the %s chat reply format", (locale) => {
 		const prompt = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale, mode: "chat" });
 		expect(prompt).toContain("```openui");
-		expect(prompt).toContain(locale === "en" ? "each UI moment" : "كتلة لكل لحظة واجهة");
-		expect(prompt).toContain(locale === "en" ? "Here is the current status." : "هذه هي الحالة الحالية.");
+		expect(prompt).toContain("Use one block for each thing.");
+		expect(prompt).toContain(locale === "en" ? "short text in English" : "short text in Arabic");
 	});
 
 	it.each(["en", "ar"] as const)("builds a live %s catalogue and locale example", (locale) => {
 		const prompt = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale, persona: "Persona" });
 		for (const component of getRegisteredComponents()) {
-			expect(prompt).toContain(component.name);
+			expect(prompt).toContain(`\n${component.name}(`);
 			expect(prompt).toContain(component.description);
 			const shape = (component.props as unknown as { shape: Record<string, unknown> }).shape;
 			for (const prop of Object.keys(shape)) expect(prompt).toContain(prop);
 		}
-		if (locale === "ar") {
-			expect(prompt).toContain("مرحباً بك");
-			expect(prompt).toContain("أعد برنامج OpenUI Lang فقط");
-		} else {
-			expect(prompt).toContain("Hello, welcome.");
-			expect(prompt).toContain("Return only an OpenUI Lang program.");
-		}
+		expect(prompt).toContain(locale === "ar" ? "إضافة الفرع" : "Add branch");
+		expect(prompt).toContain("Return only an OpenUI Lang program.");
 		expect(prompt).toContain("Persona");
-	});
-
-	it.each([
-		["en", "ui"],
-		["en", "chat"],
-		["ar", "ui"],
-		["ar", "chat"],
-	] as const)("never tells the model to emit Root(...) in %s %s mode", (locale, mode) => {
-		const prompt = buildSystemPrompt({ locale, mode });
-		expect(prompt).not.toContain("Root(");
-		expect(prompt).toContain(
-			"2. `root` is the entry point — every program must define `root = <Component>(...)` where `<Component>` is any registered component in the library",
-		);
-		expect(prompt).toContain(
-			"1. `root = <Component>(...)` (any registered component) — UI shell appears immediately",
-		);
-		expect(prompt).toContain(
-			"Always write the `root = <Component>(...)` statement first (using any registered component)",
-		);
-		expect(prompt).toContain(
-			"1. `root = <Component>(...)` (any registered component) is the FIRST line (for optimal streaming).",
-		);
 	});
 
 	it("parses and renders programs whose root is any registered component", () => {
@@ -311,9 +284,6 @@ describe("OpenUI server helpers", () => {
 			const serverPrompt = buildSystemPrompt({ locale });
 			const clientLibraryPrompt = buildSystemPrompt({ library: createTensquadsLibrary(locale), locale });
 			expect(serverPrompt).toBe(clientLibraryPrompt);
-
-			const headingNames = [...serverPrompt.matchAll(/^### (\w+)$/gm)].map((match) => match[1]);
-			expect(headingNames).toEqual(clientNames);
 		},
 	);
 
@@ -354,6 +324,11 @@ describe("OpenUI server helpers", () => {
 				: [],
 		);
 		expect(modules.length).toBeGreaterThan(0);
+		const imports = bundles.flatMap((bundle) =>
+			"output" in bundle ? bundle.output.flatMap((output) => (output.type === "chunk" ? output.imports : [])) : [],
+		);
+		expect(imports.filter(isBuiltin)).toEqual([]);
+		expect(modules.some((id) => id.endsWith("openui/server/chat.ts"))).toBe(true);
 		expect(modules.filter((id) => /node_modules\/react(?:-dom)?\//.test(id))).toEqual([]);
 		expect(modules.filter((id) => /node_modules\/@openuidev\/react-lang\//.test(id))).toEqual([]);
 		expect(modules.filter((id) => /packages\/ui\/src\/react\/[^/]+\/[^/]+\.tsx$/.test(id))).toEqual([]);
@@ -464,15 +439,8 @@ assert.equal((await iterator.next()).done, true);
 		}
 	});
 
-	it("includes ApprovalCard money unit descriptions in the system prompt schema", () => {
-		const prompt = buildSystemPrompt({ locale: "en" });
-		const match = prompt.match(/### ApprovalCard\n[^\n]+\nProps schema: (\{[^\n]+\})/);
-		expect(match?.[1]).toBeDefined();
-		const parsed = JSON.parse(match?.[1] ?? "{}") as {
-			properties?: Record<string, { description?: string }>;
-		};
-		expect(parsed.properties?.amount?.description).toContain("millionths");
-		expect(parsed.properties?.limit?.description).toContain("millionths");
+	it("states the money unit of ApprovalCard in the system prompt", () => {
+		expect(buildSystemPrompt({ locale: "en" })).toContain("integer millionths of a US dollar");
 	});
 });
 

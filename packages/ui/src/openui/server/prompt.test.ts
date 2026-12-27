@@ -1,0 +1,198 @@
+import { createLibrary, createParser, defineComponent, type ElementNode, isElementNode } from "@openuidev/lang-core";
+import { render } from "@testing-library/react";
+import { createElement } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { z } from "zod/v4";
+import { createTensquadsLibrary } from "../library.js";
+import { TensquadsRenderer } from "../TensquadsRenderer.js";
+import { buildSystemPrompt } from "./index.js";
+import { CHAT_GROUPS } from "./prompt.js";
+import { createServerLibrary, getServerComponentSpecs } from "./registry.js";
+
+const locales = ["en", "ar"] as const;
+const modes = ["chat", "ui"] as const;
+const specs = new Map(getServerComponentSpecs().map((spec) => [spec.name, spec]));
+const chatNames = CHAT_GROUPS.flatMap(([, members]) => members.map(([name]) => name));
+
+/** Component lines of the prompt as [name, signature]. */
+function signatures(prompt: string): [string, string][] {
+	return [...prompt.matchAll(/^([A-Z]\w*)\((.*)\)(?: — .*)?$/gm)].map((match) => [match[1] ?? "", match[2] ?? ""]);
+}
+
+function programs(prompt: string): string[] {
+	const section = prompt.slice(prompt.indexOf("\n## Examples"));
+	return section.match(/(?:^\w+ = \w+\(.*\)$\n?)+/gm) ?? [];
+}
+
+function elements(value: unknown): ElementNode[] {
+	if (Array.isArray(value)) return value.flatMap(elements);
+	if (isElementNode(value)) return [value, ...elements(Object.values(value.props))];
+	if (value && typeof value === "object") return elements(Object.values(value));
+	return [];
+}
+
+function createCustomLibrary() {
+	return createLibrary({
+		components: [
+			defineComponent({
+				name: "Price",
+				description: "A price or a range of prices.",
+				props: z.object({
+					label: z.string(),
+					span: z.union([z.tuple([z.number(), z.number()]), z.string()]).optional(),
+				}),
+				component: null,
+			}),
+		],
+	});
+}
+
+describe("the component list", () => {
+	it.each(locales)("lists each component one time and no JSON schema (%s)", (locale) => {
+		for (const mode of modes) {
+			const prompt = buildSystemPrompt({ locale, mode });
+			const names = signatures(prompt).map(([name]) => name);
+			expect(new Set(names).size).toBe(names.length);
+			expect(prompt).not.toContain("Props schema");
+			expect(prompt).not.toContain('"$schema"');
+		}
+	});
+
+	it("uses the chat set in chat mode and every component in ui mode", () => {
+		const chat = signatures(buildSystemPrompt({ locale: "en", mode: "chat" })).map(([name]) => name);
+		const ui = signatures(buildSystemPrompt({ locale: "en" })).map(([name]) => name);
+		expect(chat).toEqual(chatNames);
+		expect(chat).toHaveLength(30);
+		expect(chat).toContain("LiveRuns");
+		expect(chat).not.toContain("TaskQueue");
+		expect([...ui].sort()).toEqual([...specs.keys()].sort());
+		expect(
+			signatures(buildSystemPrompt({ locale: "en", mode: "chat", components: "all" })).map(([name]) => name),
+		).toEqual(ui);
+		expect(signatures(buildSystemPrompt({ locale: "en", components: "chat" })).map(([name]) => name)).toEqual(chat);
+	});
+
+	it("lists only the named components and their examples", () => {
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", components: ["StatTile", "Card", "Badge"] });
+		expect(signatures(prompt).map(([name]) => name)).toEqual(["StatTile", "Card", "Badge"]);
+		expect(programs(prompt)).toHaveLength(1);
+		expect(prompt).not.toContain("BarChart");
+		expect(prompt).not.toContain("ApprovalCard");
+	});
+
+	it("rejects an unknown name and says which names exist", () => {
+		expect(() => buildSystemPrompt({ locale: "en", components: ["Statile"] })).toThrow(
+			/Unknown component "Statile".*StatTile/s,
+		);
+	});
+
+	it.each(["all", "chat"] as const)("never says any except for child components (%s)", (components) => {
+		for (const [name, signature] of signatures(buildSystemPrompt({ locale: "en", components }))) {
+			expect(signature.replaceAll(/children\??: any\[\]/g, ""), name).not.toMatch(/\bany\b/);
+		}
+	});
+
+	it("types a pair of numbers, names the squad once and keeps limits in the text", () => {
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat" });
+		expect(prompt).toContain("highlight?: [number, number]");
+		expect(prompt).toContain("squadmate?: Squad");
+		expect(prompt.match(/"petra" \| "pisa"/g) ?? []).toHaveLength(0);
+		expect(prompt.match(/"petra" "pisa"/g)).toHaveLength(1);
+		expect(prompt).toContain("2 to 6 distinct options");
+		expect(prompt).toContain("YYYY-MM-DD");
+	});
+
+	it("shortens only by optional arguments at the end", () => {
+		for (const [, members] of CHAT_GROUPS) {
+			for (const [name, last] of members) {
+				const spec = specs.get(name);
+				expect(spec, name).toBeDefined();
+				const entries = Object.entries(spec?.props.shape ?? {}) as [string, z.ZodType][];
+				if (!last) continue;
+				const index = entries.findIndex(([key]) => key === last);
+				expect(index, `${name}.${last}`).toBeGreaterThanOrEqual(0);
+				for (const [key, schema] of entries.slice(index + 1)) {
+					expect(schema.safeParse(undefined).success, `${name}.${key}`).toBe(true);
+				}
+			}
+		}
+	});
+
+	it("lists a custom library's own components", () => {
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", library: createCustomLibrary() });
+		expect(signatures(prompt).map(([name]) => name)).toEqual(["Price"]);
+		expect(programs(prompt)).toEqual([]);
+		expect(prompt).toContain("span?: [number, number] | string");
+	});
+});
+
+describe("the prompt text", () => {
+	it.each(locales)("does not call a chat reply code, and names no Example component (%s)", (locale) => {
+		expect(buildSystemPrompt({ locale, mode: "chat" })).not.toMatch(/Return only|entire (response|output)/i);
+		expect(buildSystemPrompt({ locale, mode: "ui" })).not.toMatch(/\bExample\(/);
+	});
+
+	it.each(locales)("tells the model how to answer (%s)", (locale) => {
+		const prompt = buildSystemPrompt({ locale, mode: "chat" });
+		for (const text of [
+			"```openui",
+			"write null",
+			"| The answer is | Use |",
+			"Never make up a figure",
+			"Card in a Card",
+			"No Markdown tables",
+		])
+			expect(prompt).toContain(text);
+		expect(prompt).toContain(locale === "ar" ? "Arabic-Indic digits" : '"SAR 40,310"');
+		if (locale === "ar") expect(prompt).toContain("plain digits");
+	});
+
+	it.each(locales)("keeps the chat prompt at 14 KB or less (%s)", (locale) => {
+		expect(new TextEncoder().encode(buildSystemPrompt({ locale, mode: "chat" })).length).toBeLessThanOrEqual(
+			14 * 1024,
+		);
+	});
+
+	it("keeps persona first and extra last", () => {
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", persona: "You are Petra.", extra: "Be brief." });
+		expect(prompt.startsWith("You are Petra.\n\n")).toBe(true);
+		expect(prompt.endsWith("\n\nBe brief.")).toBe(true);
+	});
+
+	it.each(modes.flatMap((mode) => locales.map((locale) => [mode, locale] as const)))(
+		"has only valid examples in %s mode (%s)",
+		(mode, locale) => {
+			const prompt = buildSystemPrompt({ locale, mode });
+			const listed = new Set(signatures(prompt).map(([name]) => name));
+			const found = programs(prompt);
+			expect(found.length).toBeGreaterThanOrEqual(mode === "ui" ? 5 : 4);
+			const parser = createParser(createServerLibrary(locale).toJSONSchema());
+			for (const program of found) {
+				const parsed = parser.parse(program);
+				expect(parsed.meta.errors, program).toEqual([]);
+				expect(parsed.meta.unresolved, program).toEqual([]);
+				expect(parsed.meta.orphaned, program).toEqual([]);
+				const used = elements(parsed.root);
+				expect(used.length).toBeGreaterThan(0);
+				for (const element of used) {
+					expect(listed, element.typeName).toContain(element.typeName);
+					const props = Object.fromEntries(Object.entries(element.props).filter(([, value]) => value !== null));
+					const result = specs.get(element.typeName)?.props.safeParse(props);
+					expect(result?.error, program).toBeUndefined();
+				}
+				const onError = vi.fn();
+				const view = render(createElement(TensquadsRenderer, { stream: program, locale, onError }));
+				expect(onError, program).toHaveBeenLastCalledWith([]);
+				view.unmount();
+			}
+		},
+	);
+
+	it.each(locales)("builds the same prompt from the client library (%s)", (locale) => {
+		for (const mode of modes) {
+			expect(buildSystemPrompt({ locale, mode, library: createTensquadsLibrary(locale) })).toBe(
+				buildSystemPrompt({ locale, mode }),
+			);
+		}
+	});
+});

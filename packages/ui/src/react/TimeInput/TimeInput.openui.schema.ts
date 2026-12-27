@@ -15,6 +15,7 @@ export const timeInputProps = z.object({
 
 export const TimeInputOpenUISpec = {
 	name: "TimeInput",
-	description: "A segmented time input for hours, minutes, and optional seconds or day period.",
+	description:
+		"A segmented time input for hours, minutes, and optional seconds or day period. Give times as HH:MM on the 24-hour clock.",
 	props: timeInputProps,
 };

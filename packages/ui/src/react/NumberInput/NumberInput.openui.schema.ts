@@ -22,6 +22,7 @@ export const numberInputProps = z
 
 export const NumberInputOpenUISpec = {
 	name: "NumberInput",
-	description: "A numeric input with tabular digits and decrement and increment stepper buttons.",
+	description:
+		"A numeric input with tabular digits and decrement and increment stepper buttons. value must be between min and max.",
 	props: numberInputProps,
 };
