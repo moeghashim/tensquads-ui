@@ -1,0 +1,37 @@
+{
+  "observations": [
+    {
+      "prefix": "```openui\nroot = AreaMap(ids)\nids = [\"gri",
+      "pins": []
+    },
+    [
+      "1, Griddle"
+    ],
+    {
+      "prefix": "```openui\nroot = AreaMap(ids)\nids = places\nplaces = [\"gri",
+      "pins": []
+    },
+    [
+      "1, Griddle"
+    ],
+    {
+      "arg": "",
+      "pins": [
+        "1, Griddle",
+        "2, Stack"
+      ]
+    },
+    {
+      "arg": "null",
+      "pins": [
+        "1, Griddle",
+        "2, Stack"
+      ]
+    }
+  ],
+  "rendered": "Store\n1\n2\n\nUse two fingers to move the map",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

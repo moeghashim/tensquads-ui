@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "before/sonnet/product-ar.txt",
+      "prefixes": 867,
+      "finalText": "هذا نموذج إضافة منتج جديد. عبّئ الحقول ثم اضغط «إضافة المنتج».\n\nمنتج جديد\n\nيا صاحب المتجر، أنا بترا."
+    },
+    {
+      "file": "before/sonnet/refund-en.txt",
+      "prefixes": 482,
+      "finalText": "Yes, it's your call. Refunds above SAR 100 need your approval, and this one is SAR 142. Noura says t"
+    },
+    {
+      "file": "before/sonnet/report-ar.txt",
+      "prefixes": 3024,
+      "finalText": "صباح الخير، معك بيترا. هذا تقرير الأحد 27 ديسمبر 2026 عن سدرة برجر، الرياض.\n\nيحتاج قرارك\n\n1. استرجاع"
+    },
+    {
+      "file": "before/sonnet/report-en.txt",
+      "prefixes": 2537,
+      "finalText": "Good morning. Sales are up 9.2% on the previous 7 days, and two things need your approval: a refund "
+    }
+  ],
+  "rendered": "Good morning. Sales are up 9.2% on the previous 7 days, and two things need your approval: a refund and a bun order.\n\nLast 7 days\n\nSidra Burgers, Riyadh\n\nSales\n40,310\nSAR\n+9.2%\nPrevious 7 days: SAR 36,900\nOrders\n612\n248 between 20:00 and 23:00\nAverage order\n65.90\nSAR\nReview rating\n4.6\n1,284 reviews, 23 new this week\nBusiest time: Friday 20:00 to 23:00\n\nNeeds you\n\nNoura's refund has been waiting 12 minutes. It's above SAR 100, so only you can decide.\n\nRefund SAR 142 to Noura, order #1042\n\nReason: arrived cold, photo attached. Refunds above SAR 100 need the owner.\n\nApprove\nDecline\n\nGiza is also waiting for your approval to order buns from the supplier. I don't have the quantity or cost, so check those before you approve.\n\nOpen orders\n\nOrders waiting\nOrder\tCustomer\tItems\tSAR\tStatus\tWaiting\n#1042\tNoura\t3\t142\tRefund asked\t12 min\n#1044\tFahad\t1\t39\tPreparing\t6 min\n#1045\tSara\t5\t231\tPreparing\t4 min\n#1046\tOmar\t2\t88\tNew\t1 min\n\nThe squad\n\nWho\tTask\tStatus\nRio\tAnswering 3 Google reviews\tWorking, 60%\nKyoto\tPhotos for 2 new dishes\tWorking, 25%\nZurich\tWeekly cost check\tDone\nGiza\tBun order from supplier\tWaiting for you\n\nWorth watching: reviews complain that delivery is slow after 21:00. That falls within the 20:00 to 23:00 window, your biggest for orders. Your top dish was Smash classic with 214, followed by Truffle double with 131.\n\nShow the bun order\nFix late deliveries",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

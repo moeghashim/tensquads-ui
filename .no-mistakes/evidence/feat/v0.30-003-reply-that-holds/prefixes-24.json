@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "before/sonnet/sales-ar.txt",
+      "prefixes": 1177,
+      "finalText": "مبيعات الأيام السبعة الماضية 40,310 ريال، بزيادة 3,410 ريال (نحو 9.2%) عن الأيام السبعة التي قبلها ("
+    },
+    {
+      "file": "before/sonnet/sales-en.txt",
+      "prefixes": 1326,
+      "finalText": "Sales were SAR 40,310 over the last 7 days, up 9.2% (SAR 3,410) on the 7 days before. Friday was you"
+    },
+    {
+      "file": "before/sonnet/squad-en.txt",
+      "prefixes": 765,
+      "finalText": "Rio and Kyoto are working, Zurich has finished, and Giza is waiting for your approval to order buns "
+    },
+    {
+      "file": "before/sonnet/thanks-en.txt",
+      "prefixes": 193,
+      "finalText": "You're welcome. Before you go: Noura's refund on order 1042 (142 SAR, arrived cold, photo attached) "
+    }
+  ],
+  "rendered": "You're welcome. Before you go: Noura's refund on order 1042 (142 SAR, arrived cold, photo attached) still needs your approval, and Giza's bun order from the supplier is waiting for your OK too.",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

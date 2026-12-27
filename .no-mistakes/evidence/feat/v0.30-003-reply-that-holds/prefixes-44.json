@@ -1,0 +1,31 @@
+{
+  "observations": [
+    {
+      "file": "draft/sonnet/dishes-en.txt",
+      "prefixes": 901,
+      "finalText": "Your Smash classic leads with 214 sold, well ahead of Truffle double at 131. The figures are units s"
+    },
+    {
+      "file": "draft/sonnet/menu-en.txt",
+      "prefixes": 591,
+      "finalText": "This month you added one dish, raised one price and removed one item.\n\nAdded Truffle double\n3 Dec\nPr"
+    },
+    {
+      "file": "draft/sonnet/orders-en.txt",
+      "prefixes": 1066,
+      "finalText": "Four orders are waiting, and #1042 (Noura) has asked for a refund that needs your approval.\n\nOrders "
+    },
+    {
+      "file": "draft/sonnet/plans-ar.txt",
+      "prefixes": 811,
+      "finalText": "أنت على باقة Growth بسعر ٤٩٩ ر.س، وتقع بين Starter الأرخص وScale الأوسع في عدد البوتات والفروع.\n\nالب"
+    }
+  ],
+  "rendered": "أنت على باقة Growth بسعر ٤٩٩ ر.س، وتقع بين Starter الأرخص وScale الأوسع في عدد البوتات والفروع.\n\nالباقات المتاحة\nالباقة\tالسعر\tالبوتات\tالفروع\tالفرق عن باقتك\nStarter\t١٩٩ ر.س\t٣\t١\tأقل بـ٣٠٠ ر.س\nGrowth (الحالية)\t٤٩٩ ر.س\t٨\t٣\t—\nScale\t١٬١٩٩ ر.س\t١٣\t١٠\tأكثر بـ٧٠٠ ر.س\nمتى أحتاج باقة Scale؟\nماذا أخسر لو انتقلت إلى Starter؟",
+  "actions": [],
+  "errors": [
+    "Nothing defines a, b, c."
+  ],
+  "console": [],
+  "axe": []
+}

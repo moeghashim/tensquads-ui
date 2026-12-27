@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "draft/sonnet/product-ar.txt",
+      "prefixes": 535,
+      "finalText": "أدخل بيانات المنتج الجديد، ثم اضغط إضافة المنتج.\n\nاسم المنتج\nالسعر\nر.س.\nالفئة\nاختر الفئة\nالوصف\nصورة "
+    },
+    {
+      "file": "draft/sonnet/refund-en.txt",
+      "prefixes": 317,
+      "finalText": "Yes, you can. It's SAR 142, which is above the SAR 100 limit, so it needs your approval. Noura says "
+    },
+    {
+      "file": "draft/sonnet/report-ar.txt",
+      "prefixes": 2776,
+      "finalText": "صباح الخير. مبيعات آخر ٧ أيام ٤٠٬٣١٠ ر.س بزيادة ٩٫٢٪ عن الأسبوع السابق، وأمامك قراران: استرداد الطلب"
+    },
+    {
+      "file": "draft/sonnet/report-en.txt",
+      "prefixes": 2014,
+      "finalText": "Sales were SAR 40,310 over the last 7 days, up 9.2%, and two things need your approval: a refund and"
+    }
+  ],
+  "rendered": "Sales were SAR 40,310 over the last 7 days, up 9.2%, and two things need your approval: a refund and a bun order.\n\nLast 7 days\n\nMon to Sun, 27 December\n\nSales\nSAR 40,310\n+9.2%\nWeek before: SAR 36,900\nOrders this week\n612\nAverage order\nSAR 65.90\nSales today\nSAR 5,310\nSunday\nSales by day in SAR\n\nSales by day in SAR: Mon: 4,210, Tue: 3,980, Wed: 4,550, Thu: 6,120, Fri: 8,240, Sat: 7,900, Sun: 5,310\n\n10,000\n5,000\n0\nMon\nTue\nWed\nThu\nFri\nSat\nSun\nRefund SAR 142 for order 1042\n\nNoura says it arrived cold, photo attached. 3 items, asked for a refund 12 min ago.\n\nApprove\nDecline\nOrder buns from supplier\n\nGiza is waiting for your approval. I don't have the quantity, price or supplier name, so check those before you allow it.\n\nApprove\nDecline\nThe squad now\n2 running · 0 queued · 1 done\nRunning\n3\n\nAnswering 3 Google reviews\n\n60%\n\nPhotos for 2 new dishes\n\n25%\n\nOrder buns from supplier\n\nWaiting for your approval\n\nPaused\nFinished\n1\n\nWeekly cost check\n\nTop dishes\nOrders waiting\nReview complaints",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "before/haiku/orders-en.txt",
+      "prefixes": 908,
+      "finalText": "Four orders are waiting. Order #1042 needs your decision: Noura asked for a refund of 142 SAR becaus"
+    },
+    {
+      "file": "before/haiku/plans-ar.txt",
+      "prefixes": 1216,
+      "finalText": "مقارنة الباقات الثلاث، والباقة الحالية لديك هي Growth:\n\nمقارنة باقات سدرة برجرز\nالباقة\tالسعر الشهري\t"
+    },
+    {
+      "file": "before/haiku/product-ar.txt",
+      "prefixes": 657,
+      "finalText": "سأعرض لك نموذج إضافة المنتج الجديد. املأ الحقول ثم اضغط «إضافة المنتج».\n\nاسم المنتج\nالسعر\nر.س.\nالفئة"
+    },
+    {
+      "file": "before/haiku/refund-en.txt",
+      "prefixes": 740,
+      "finalText": "Order 1042 is a SAR 142 refund request from Noura, who says the food arrived cold. She attached a ph"
+    }
+  ],
+  "rendered": "Order 1042 is a SAR 142 refund request from Noura, who says the food arrived cold. She attached a photo. Your store rule says refunds above SAR 100 need you, so I haven't processed anything.\n\nDetail\tValue\nOrder\t1042, 3 items\nAmount\tSAR 142\nReason\tArrived cold, photo attached\nCurrent status\tRefund asked, 12 min ago\n\nYour options:\n\nApprove a full refund of SAR 142\n\nDecline and reply to Noura\n\nPartial refund for some of the amount, if you'd rather split the difference\n\nYour decision: refund order 1042?\n\nNoura asks for SAR 142 back because the food arrived cold. She attached a photo. Refunds above SAR 100 need you.",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "before/haiku/squad-en.txt",
+      "prefixes": 714,
+      "finalText": "The squad has four tasks in motion. Rio and Kyoto are working, Zurich has finished, and Giza is wait"
+    },
+    {
+      "file": "before/haiku/thanks-en.txt",
+      "prefixes": 409,
+      "finalText": "Glad the numbers helped. Sidra Burgers is in good shape this week: sales are up on the previous seve"
+    },
+    {
+      "file": "before/sonnet/busy-ar.txt",
+      "prefixes": 683,
+      "finalText": "أكثر وقت ازدحام هو الجمعة من 20:00 إلى 23:00. وعلى مستوى ساعات اليوم، فترة 20–23 هي الذروة بـ248 طلب"
+    },
+    {
+      "file": "before/sonnet/delivery-en.txt",
+      "prefixes": 1397,
+      "finalText": "Happy to. One thing to plan for: reviews say delivery is slow after 21:00, and 20:00–23:00 is your b"
+    }
+  ],
+  "rendered": "Happy to. One thing to plan for: reviews say delivery is slow after 21:00, and 20:00–23:00 is your biggest window in the hourly figures (248 orders). Tell me how you want it to work, and I'll draft the setup for you to check.\n\nDelivery setup\nWho will deliver?\nOur own drivers\nDelivery apps\nBoth\nNot sure yet\nHow far should we deliver? (km)\nDelivery fee per order\nSAR\nMinimum order\nSAR\nDelivery hours\nIf orders pile up after 21:00, what should happen?\nShow a longer delivery time\nShrink the delivery area\nPause new delivery orders\nAsk me each time\nAnything else?\nSend answers\nYou can change any of these later\n\nIf you're not sure about something, leave it blank and I'll suggest an option.",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

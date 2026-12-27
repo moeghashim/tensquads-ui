@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "draft/haiku/orders-en.txt",
+      "prefixes": 1271,
+      "finalText": "Four orders are waiting: order 1042 has a refund request, and the other three are in the kitchen or "
+    },
+    {
+      "file": "draft/haiku/plans-ar.txt",
+      "prefixes": 708,
+      "finalText": "أنت حاليًا على باقة Growth. Scale توفر أكبر عدد من الفروع وأعضاء الفريق، وStarter هي الأرخص لكنها تق"
+    },
+    {
+      "file": "draft/haiku/product-ar.txt",
+      "prefixes": 517,
+      "finalText": "أضفتُ نموذج منتج جديد. أكمل البيانات وأرسله لأضيف المنتج إلى القائمة.\n\nاسم المنتج\nالتصنيف\nاختر التصن"
+    },
+    {
+      "file": "draft/haiku/refund-en.txt",
+      "prefixes": 370,
+      "finalText": "Order 1042 is Noura's, SAR 142, and she asks for a refund because it arrived cold. The rule says ref"
+    }
+  ],
+  "rendered": "Order 1042 is Noura's, SAR 142, and she asks for a refund because it arrived cold. The rule says refunds above SAR 100 need you, so the decision is yours.\n\nRefund SAR 142 for order 1042\n\nNoura says the order arrived cold and attached a photo. Order: 3 items, SAR 142.\n\nApprove\nDecline",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

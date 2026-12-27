@@ -1,0 +1,31 @@
+{
+  "text": "استرداد ١٤٢ ر.س للطلب ١٠٤٢\n\nArrived cold.\n\nموافقة\nرفض",
+  "actions": [
+    {
+      "type": "ApprovalDecision",
+      "params": {
+        "approvalId": "a1",
+        "contentHash": "sha256:1",
+        "decision": "approve"
+      },
+      "humanFriendlyMessage": "Approve: Refund SAR 142 for order 1042",
+      "formName": "ApprovalCard",
+      "formState": {}
+    },
+    {
+      "type": "ApprovalDecision",
+      "params": {
+        "approvalId": "a1",
+        "contentHash": "sha256:1",
+        "decision": "approve"
+      },
+      "humanFriendlyMessage": "موافقة: استرداد ١٤٢ ر.س للطلب ١٠٤٢",
+      "formName": "ApprovalCard",
+      "formState": {}
+    }
+  ],
+  "errors": [
+    [],
+    []
+  ]
+}

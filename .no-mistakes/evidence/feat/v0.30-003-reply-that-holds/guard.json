@@ -1,0 +1,49 @@
+{
+  "observations": [
+    {
+      "blocked": [
+        "Pay",
+        "Save",
+        "Approve"
+      ],
+      "text": "Decision\nPay\nAmount\nSave\nRefund SAR 142 for order 1042\n\nArrived cold.\n\nApprove\nDecline",
+      "sent": []
+    },
+    {
+      "blocked": [
+        "Pay",
+        "Save",
+        "Approve"
+      ],
+      "text": "Decision\nPay\nAmount\nSave\n\nThis form is not complete. Ask for it again.\n\nRefund SAR 142 for order 1042\n\nArrived cold.\n\nApprove\nDecline\n\nThis request is not complete. Ask for it again.",
+      "sent": []
+    },
+    {
+      "blocked": [
+        "Refund"
+      ],
+      "text": "Refund\n\nThis form is not complete. Ask for it again.",
+      "sent": []
+    },
+    {
+      "blocked": [
+        "Pay"
+      ],
+      "text": "Pay\n\nThis part is not complete. Ask for it again.",
+      "sent": []
+    }
+  ],
+  "rendered": "Pay",
+  "actions": [
+    {
+      "type": "Pay",
+      "params": {},
+      "humanFriendlyMessage": "Pay",
+      "formState": {},
+      "formName": "Button"
+    }
+  ],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

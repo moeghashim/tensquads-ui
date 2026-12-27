@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "draft/haiku/report-ar.txt",
+      "prefixes": 1799,
+      "finalText": "صباح الخير. مبيعات الأسبوع وصلت إلى ٤٠٬٣١٠ ر.س، بزيادة ٩٫٢٪ عن الأسبوع السابق، والطلبات ٦١٢ بمتوسط ٦"
+    },
+    {
+      "file": "draft/haiku/report-en.txt",
+      "prefixes": 1497,
+      "finalText": "Sales are up 9.2% this week to SAR 40,310, from 612 orders. Two things need you: a refund for order "
+    },
+    {
+      "file": "draft/haiku/sales-ar.txt",
+      "prefixes": 727,
+      "finalText": "مبيعات الأسبوع بلغت ٤٠٬٣١٠ ر.س، أي أعلى من الأسبوع السابق بنحو ٩٫٢٪. وكان الجمعة أقوى يوم.\n\nمبيعات ه"
+    },
+    {
+      "file": "draft/haiku/sales-en.txt",
+      "prefixes": 693,
+      "finalText": "Sales were SAR 40,310 this week, up 9.2% on the week before (SAR 36,900). Friday was the best day at"
+    }
+  ],
+  "rendered": "Sales were SAR 40,310 this week, up 9.2% on the week before (SAR 36,900). Friday was the best day at SAR 8,240.\n\nSales, last 7 days\n\nMon to Sun\n\nSales\nSAR 40,310\n+9.2%\nWeek before: SAR 36,900\nOrders\n612\nAverage order\nSAR 65.90\nSales by day in SAR\n\nSales by day in SAR: Mon: 4,210, Tue: 3,980, Wed: 4,550, Thu: 6,120, Fri: 8,240, Sat: 7,900, Sun: 5,310\n\n10,000\n5,000\n0\nMon\nTue\nWed\nThu\nFri\nSat\nSun",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

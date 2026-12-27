@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "before/haiku/busy-ar.txt",
+      "prefixes": 813,
+      "finalText": "أكثر أوقات الازدحام هو يوم الجمعة من 8 مساءً حتى 11 مساءً، وهو أعلى وقت طلب في الأسبوع.\n\nمن 8 إلى 11"
+    },
+    {
+      "file": "before/haiku/delivery-en.txt",
+      "prefixes": 1201,
+      "finalText": "Before I set up delivery, I need a few answers. Reviews flag slow delivery after 21:00, and Friday 2"
+    },
+    {
+      "file": "before/haiku/dishes-en.txt",
+      "prefixes": 1290,
+      "finalText": "Smash classic is the clear leader, with 214 orders, about 35% of the week's 612. Truffle double is s"
+    },
+    {
+      "file": "before/haiku/menu-en.txt",
+      "prefixes": 734,
+      "finalText": "This month you made three menu changes:\n\n3 Dec: Added Truffle double at 48 SAR. It has sold 131 orde"
+    }
+  ],
+  "rendered": "This month you made three menu changes:\n\n3 Dec: Added Truffle double at 48 SAR. It has sold 131 orders so far, third-best among your dishes.\n\n11 Dec: Smash classic went from 29 to 31 SAR. It's still your top seller at 214 orders.\n\n20 Dec: Removed Beet burger.\n\nTruffle double added\n3 Dec\nAdded at 48 SAR\nSmash classic price raised\n11 Dec\nFrom 29 to 31 SAR\nBeet burger removed\n20 Dec\nTaken off the menu",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

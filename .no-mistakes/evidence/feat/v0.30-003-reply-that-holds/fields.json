@@ -1,0 +1,44 @@
+{
+  "observations": [],
+  "rendered": "Order\nArea\nSave\nNote\nSend\nPay",
+  "actions": [
+    {
+      "type": "Save",
+      "params": {},
+      "humanFriendlyMessage": "Save",
+      "formState": {
+        "Delivery": {
+          "Area": {
+            "value": "Olaya",
+            "componentType": "Input"
+          }
+        }
+      },
+      "formName": "Delivery"
+    },
+    {
+      "type": "Pay",
+      "params": {},
+      "humanFriendlyMessage": "Pay",
+      "formState": {},
+      "formName": "Button"
+    },
+    {
+      "type": "Send",
+      "params": {},
+      "humanFriendlyMessage": "Send",
+      "formState": {
+        "Other": {
+          "Note": {
+            "value": "private",
+            "componentType": "Input"
+          }
+        }
+      },
+      "formName": "Other"
+    }
+  ],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

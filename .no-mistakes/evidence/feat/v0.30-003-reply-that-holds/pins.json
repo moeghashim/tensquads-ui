@@ -1,0 +1,50 @@
+[
+  {
+    "key": "direct",
+    "tail": "",
+    "labels": []
+  },
+  {
+    "key": "direct",
+    "tail": "[\"gri",
+    "labels": []
+  },
+  {
+    "key": "direct",
+    "tail": "[\"griddle\"]",
+    "labels": [
+      "1, Griddle"
+    ]
+  },
+  {
+    "key": "alias",
+    "tail": "",
+    "labels": []
+  },
+  {
+    "key": "alias",
+    "tail": "[\"gri",
+    "labels": []
+  },
+  {
+    "key": "alias",
+    "tail": "[\"griddle\"]",
+    "labels": [
+      "1, Griddle"
+    ]
+  },
+  {
+    "arg": "",
+    "labels": [
+      "1, Griddle",
+      "2, Stack"
+    ]
+  },
+  {
+    "arg": "null",
+    "labels": [
+      "1, Griddle",
+      "2, Stack"
+    ]
+  }
+]

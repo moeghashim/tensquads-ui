@@ -1,0 +1,38 @@
+{
+  "result": [
+    {
+      "title": "Open fence",
+      "body": "Pay\n\nThis part is not complete. Ask for it again.",
+      "actions": 0
+    },
+    {
+      "title": "Missing reference",
+      "body": "Order\nPay\nRefund\n\nNote\n\nApprove\nDecline\n\nThis request is not complete. Ask for it again.\n\nSave\n\nThis form is not complete. Ask for it again.",
+      "actions": 0
+    },
+    {
+      "title": "Missing value",
+      "body": "Refund\n\nThis form is not complete. Ask for it again.",
+      "actions": 0
+    },
+    {
+      "title": "Incomplete approval",
+      "body": "Refund\n\nNote\n\nApprove\nDecline\n\nThis request is not complete. Ask for it again.",
+      "actions": 0
+    },
+    {
+      "title": "Open call",
+      "body": "Pay\n\nThis part is not complete. Ask for it again.",
+      "actions": 0
+    }
+  ],
+  "valid": [
+    {
+      "type": "Pay",
+      "params": {},
+      "humanFriendlyMessage": "Pay",
+      "formState": {},
+      "formName": "Button"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "before/sonnet/dishes-en.txt",
+      "prefixes": 1394,
+      "finalText": "Smash classic is your clear leader, with 214 sold. That is 83 more than Truffle double in second pla"
+    },
+    {
+      "file": "before/sonnet/menu-en.txt",
+      "prefixes": 706,
+      "finalText": "Three menu changes are on record for December:\n\nAdded Truffle double at 48 SAR\n3 Dec\nSmash classic p"
+    },
+    {
+      "file": "before/sonnet/orders-en.txt",
+      "prefixes": 999,
+      "finalText": "Four orders are waiting. Order 1042 needs you: Noura has asked for a refund of 142 SAR because the f"
+    },
+    {
+      "file": "before/sonnet/plans-ar.txt",
+      "prefixes": 1109,
+      "finalText": "هذه باقاتك الثلاث. أنت الآن على Growth.\n\nمقارنة الباقات\n3 باقات\n\nالأسعار بالريال السعودي\n\nمقارنة الب"
+    }
+  ],
+  "rendered": "هذه باقاتك الثلاث. أنت الآن على Growth.\n\nمقارنة الباقات\n3 باقات\n\nالأسعار بالريال السعودي\n\nمقارنة الباقات المتاحة\nالباقة\tالسعر (ر.س)\tالبوتات\tالفروع\tالحالة\nStarter\t199\t3\t1\tأقل بـ 300 ر.س من باقتك\nGrowth\t499\t8\t3\tباقتك الحالية\nScale\t1,199\t13\t10\tأعلى بـ 700 ر.س من باقتك\n\nStarter: توفّر 300 ر.س، لكنك تنزل إلى 3 بوتات وفرع واحد.\n\nGrowth: 8 بوتات وحتى 3 فروع.\n\nScale: تضيف 5 بوتات و7 فروع مقابل 700 ر.س إضافية.\n\nرأيي: ابقَ على Growth ما لم تكن تخطط لأكثر من 3 فروع أو تحتاج أكثر من 8 بوتات. بيانات المتجر لا توضّح عدد فروعك أو البوتات التي تستخدمها فعلياً، ولا مدة الفوترة لهذه الأسعار، فتأكد منها قبل أي تغيير.",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

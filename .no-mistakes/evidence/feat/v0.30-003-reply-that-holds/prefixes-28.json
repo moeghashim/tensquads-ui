@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "draft/haiku/busy-ar.txt",
+      "prefixes": 345,
+      "finalText": "الذروة بين ٨ و١١ مساءً، وأكثر يوم ازدحاماً هو الجمعة في الفترة نفسها. في هذه الساعات الثلاث وصلت الط"
+    },
+    {
+      "file": "draft/haiku/delivery-en.txt",
+      "prefixes": 609,
+      "finalText": "I can set up delivery for Sidra Burgers. First I need a few details: the area you deliver to, the fe"
+    },
+    {
+      "file": "draft/haiku/dishes-en.txt",
+      "prefixes": 645,
+      "finalText": "Smash classic leads with 214 sold, about 35% of the five. Halloumi stack is last at 52, a quarter of"
+    },
+    {
+      "file": "draft/haiku/menu-en.txt",
+      "prefixes": 504,
+      "finalText": "Three menu changes this month: one dish added, one price raised, and one dish removed.\n\nAdded Truffl"
+    }
+  ],
+  "rendered": "Three menu changes this month: one dish added, one price raised, and one dish removed.\n\nAdded Truffle double at SAR 48\n3 Dec\nSmash classic from SAR 29 to SAR 31\n11 Dec\nRemoved Beet burger\n20 Dec",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

@@ -1,0 +1,24 @@
+{
+  "text": "Setup\nArea\nSave\nOrder 1042",
+  "actions": [
+    {
+      "type": "Save",
+      "params": {
+        "order": 1042
+      },
+      "humanFriendlyMessage": "Save",
+      "formState": {
+        "Delivery": {
+          "Area": {
+            "value": "North",
+            "componentType": "Input"
+          }
+        }
+      },
+      "formName": "Delivery"
+    }
+  ],
+  "errors": [
+    []
+  ]
+}

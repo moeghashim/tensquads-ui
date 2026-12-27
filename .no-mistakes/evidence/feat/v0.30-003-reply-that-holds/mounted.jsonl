@@ -1,0 +1,56 @@
+{"file":"before/haiku/busy-ar.txt","characters":813,"rendered":"أكثر أوقات الازدحام هو يوم الجمعة من 8 مساءً حتى 11 مساءً، وهو أعلى وقت طلب في الأسبوع.\n\nمن 8 إ","errors":[]}
+{"file":"before/haiku/delivery-en.txt","characters":1201,"rendered":"Before I set up delivery, I need a few answers. Reviews flag slow delivery after 21:00, and Fri","errors":[]}
+{"file":"before/haiku/dishes-en.txt","characters":1290,"rendered":"Smash classic is the clear leader, with 214 orders, about 35% of the week's 612. Truffle double","errors":[]}
+{"file":"before/haiku/menu-en.txt","characters":734,"rendered":"This month you made three menu changes:\n\n3 Dec: Added Truffle double at 48 SAR. It has sold 131","errors":[]}
+{"file":"before/haiku/orders-en.txt","characters":908,"rendered":"Four orders are waiting. Order #1042 needs your decision: Noura asked for a refund of 142 SAR b","errors":[]}
+{"file":"before/haiku/plans-ar.txt","characters":1216,"rendered":"مقارنة الباقات الثلاث، والباقة الحالية لديك هي Growth:\n\nمقارنة باقات سدرة برجرز\nالباقة\tالسعر ال","errors":[]}
+{"file":"before/haiku/product-ar.txt","characters":657,"rendered":"سأعرض لك نموذج إضافة المنتج الجديد. املأ الحقول ثم اضغط «إضافة المنتج».\n\nاسم المنتج\nالسعر\nر.س.\n","errors":[]}
+{"file":"before/haiku/refund-en.txt","characters":740,"rendered":"Order 1042 is a SAR 142 refund request from Noura, who says the food arrived cold. She attached","errors":[]}
+{"file":"before/haiku/report-ar.txt","characters":4056,"rendered":"تقرير الصباح، الأحد 27 ديسمبر 2026\n\nالإيرادات هذا الأسبوع 40,310 SAR، بزيادة 9.2% عن الأسبوع ال","errors":[]}
+{"file":"before/haiku/report-en.txt","characters":2537,"rendered":"Good morning. Sales are up 9% on last week, and you have one refund and one order approval wait","errors":[]}
+{"file":"before/haiku/sales-ar.txt","characters":1038,"rendered":"مبيعات الأسبوع\n\nبلغت المبيعات 40,310 ريال هذا الأسبوع، بزيادة 3,410 ريال (9.2%) عن الأسبوع السا","errors":[]}
+{"file":"before/haiku/sales-en.txt","characters":635,"rendered":"Sales this week were SAR 40,310, up about 9% on the previous 7 days (SAR 36,900). You took 612 ","errors":[]}
+{"file":"before/haiku/squad-en.txt","characters":714,"rendered":"The squad has four tasks in motion. Rio and Kyoto are working, Zurich has finished, and Giza is","errors":[]}
+{"file":"before/haiku/thanks-en.txt","characters":409,"rendered":"Glad the numbers helped. Sidra Burgers is in good shape this week: sales are up on the previous","errors":[]}
+{"file":"before/sonnet/busy-ar.txt","characters":683,"rendered":"أكثر وقت ازدحام هو الجمعة من 20:00 إلى 23:00. وعلى مستوى ساعات اليوم، فترة 20–23 هي الذروة بـ24","errors":["Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render. Error\n    at console.error (eval at evaluate (:370:30), <anonymous>:6:43)\n    at getRootForUpdatedFiber (http://127.0.0.1:53145/@fs{run-worktree}/.local-reply/async/cache3/deps/react-dom_client.js?v=6ee74832:2634:138)\n    at enqueueConcurrentHookUpdate (http://127.0.0.1:53145/@fs{run-worktree}/.local-reply/async/cache3/deps/react-dom_client.js?v=6ee74832:2619:11)\n    at dispatchSetStateInternal (http://127.0.0.1:53145/@fs{run-worktree}/.local-reply/async/cache3/deps/react-dom_client.js?v=6ee74832:5160:14)\n    at dispatchSetState (http://127.0.0.1:53145/@fs{run-worktree}/.local-reply/async/cache3/deps/react-dom_client.js?v=6ee74832:5133:4)\n    at update (http://127.0.0.1:53145/@fs{run-worktree}/packages/ui/src/react/BarChart/BarChart.tsx:120:4)"]}
+{"file":"before/sonnet/delivery-en.txt","characters":1397,"rendered":"Happy to. One thing to plan for: reviews say delivery is slow after 21:00, and 20:00–23:00 is y","errors":[]}
+{"file":"before/sonnet/dishes-en.txt","characters":1394,"rendered":"Smash classic is your clear leader, with 214 sold. That is 83 more than Truffle double in secon","errors":[]}
+{"file":"before/sonnet/menu-en.txt","characters":706,"rendered":"Three menu changes are on record for December:\n\nAdded Truffle double at 48 SAR\n3 Dec\nSmash clas","errors":[]}
+{"file":"before/sonnet/orders-en.txt","characters":999,"rendered":"Four orders are waiting. Order 1042 needs you: Noura has asked for a refund of 142 SAR because ","errors":[]}
+{"file":"before/sonnet/plans-ar.txt","characters":1109,"rendered":"هذه باقاتك الثلاث. أنت الآن على Growth.\n\nمقارنة الباقات\n3 باقات\n\nالأسعار بالريال السعودي\n\nمقارن","errors":[]}
+{"file":"before/sonnet/product-ar.txt","characters":867,"rendered":"هذا نموذج إضافة منتج جديد. عبّئ الحقول ثم اضغط «إضافة المنتج».\n\nمنتج جديد\n\nيا صاحب المتجر، أنا ","errors":[]}
+{"file":"before/sonnet/refund-en.txt","characters":482,"rendered":"Yes, it's your call. Refunds above SAR 100 need your approval, and this one is SAR 142. Noura s","errors":[]}
+{"file":"before/sonnet/report-ar.txt","characters":3024,"rendered":"صباح الخير، معك بيترا. هذا تقرير الأحد 27 ديسمبر 2026 عن سدرة برجر، الرياض.\n\nيحتاج قرارك\n\n1. اس","errors":[]}
+{"file":"before/sonnet/report-en.txt","characters":2537,"rendered":"Good morning. Sales are up 9.2% on the previous 7 days, and two things need your approval: a re","errors":[]}
+{"file":"before/sonnet/sales-ar.txt","characters":1177,"rendered":"مبيعات الأيام السبعة الماضية 40,310 ريال، بزيادة 3,410 ريال (نحو 9.2%) عن الأيام السبعة التي قب","errors":[]}
+{"file":"before/sonnet/sales-en.txt","characters":1326,"rendered":"Sales were SAR 40,310 over the last 7 days, up 9.2% (SAR 3,410) on the 7 days before. Friday wa","errors":[]}
+{"file":"before/sonnet/squad-en.txt","characters":765,"rendered":"Rio and Kyoto are working, Zurich has finished, and Giza is waiting for your approval to order ","errors":[]}
+{"file":"before/sonnet/thanks-en.txt","characters":193,"rendered":"You're welcome. Before you go: Noura's refund on order 1042 (142 SAR, arrived cold, photo attac","errors":[]}
+{"file":"draft/haiku/busy-ar.txt","characters":345,"rendered":"الذروة بين ٨ و١١ مساءً، وأكثر يوم ازدحاماً هو الجمعة في الفترة نفسها. في هذه الساعات الثلاث وصل","errors":[]}
+{"file":"draft/haiku/delivery-en.txt","characters":609,"rendered":"I can set up delivery for Sidra Burgers. First I need a few details: the area you deliver to, t","errors":[]}
+{"file":"draft/haiku/dishes-en.txt","characters":645,"rendered":"Smash classic leads with 214 sold, about 35% of the five. Halloumi stack is last at 52, a quart","errors":[]}
+{"file":"draft/haiku/menu-en.txt","characters":504,"rendered":"Three menu changes this month: one dish added, one price raised, and one dish removed.\n\nAdded T","errors":[]}
+{"file":"draft/haiku/orders-en.txt","characters":1271,"rendered":"Four orders are waiting: order 1042 has a refund request, and the other three are in the kitche","errors":[]}
+{"file":"draft/haiku/plans-ar.txt","characters":708,"rendered":"أنت حاليًا على باقة Growth. Scale توفر أكبر عدد من الفروع وأعضاء الفريق، وStarter هي الأرخص لكن","errors":[]}
+{"file":"draft/haiku/product-ar.txt","characters":517,"rendered":"أضفتُ نموذج منتج جديد. أكمل البيانات وأرسله لأضيف المنتج إلى القائمة.\n\nاسم المنتج\nالتصنيف\nاختر ","errors":[]}
+{"file":"draft/haiku/refund-en.txt","characters":370,"rendered":"Order 1042 is Noura's, SAR 142, and she asks for a refund because it arrived cold. The rule say","errors":[]}
+{"file":"draft/haiku/report-ar.txt","characters":1799,"rendered":"صباح الخير. مبيعات الأسبوع وصلت إلى ٤٠٬٣١٠ ر.س، بزيادة ٩٫٢٪ عن الأسبوع السابق، والطلبات ٦١٢ بمت","errors":[]}
+{"file":"draft/haiku/report-en.txt","characters":1497,"rendered":"Sales are up 9.2% this week to SAR 40,310, from 612 orders. Two things need you: a refund for o","errors":[]}
+{"file":"draft/haiku/sales-ar.txt","characters":727,"rendered":"مبيعات الأسبوع بلغت ٤٠٬٣١٠ ر.س، أي أعلى من الأسبوع السابق بنحو ٩٫٢٪. وكان الجمعة أقوى يوم.\n\nمبي","errors":[]}
+{"file":"draft/haiku/sales-en.txt","characters":693,"rendered":"Sales were SAR 40,310 this week, up 9.2% on the week before (SAR 36,900). Friday was the best d","errors":[]}
+{"file":"draft/haiku/squad-en.txt","characters":639,"rendered":"Rio and Kyoto are working, and Giza is waiting for your approval on a bun order. Zurich has fin","errors":[]}
+{"file":"draft/haiku/thanks-en.txt","characters":69,"rendered":"Glad I could help. Good luck with the week ahead, Sidra Burgers team.","errors":[]}
+{"file":"draft/sonnet/busy-ar.txt","characters":569,"rendered":"أكثر وقت ازدحاماً هو الجمعة من ٨ إلى ١١ مساءً. وعلى مستوى ساعات اليوم، تتصدر فترة ٢٠:٠٠–٢٣:٠٠ ا","errors":[]}
+{"file":"draft/sonnet/delivery-en.txt","characters":654,"rendered":"I can set up delivery once I have a few details. Reviews mention slow delivery after 21:00, so ","errors":[]}
+{"file":"draft/sonnet/dishes-en.txt","characters":901,"rendered":"Your Smash classic leads with 214 sold, well ahead of Truffle double at 131. The figures are un","errors":[]}
+{"file":"draft/sonnet/menu-en.txt","characters":591,"rendered":"This month you added one dish, raised one price and removed one item.\n\nAdded Truffle double\n3 D","errors":[]}
+{"file":"draft/sonnet/orders-en.txt","characters":1066,"rendered":"Four orders are waiting, and #1042 (Noura) has asked for a refund that needs your approval.\n\nOr","errors":[]}
+{"file":"draft/sonnet/plans-ar.txt","characters":811,"rendered":"أنت على باقة Growth بسعر ٤٩٩ ر.س، وتقع بين Starter الأرخص وScale الأوسع في عدد البوتات والفروع.","errors":[]}
+{"file":"draft/sonnet/product-ar.txt","characters":535,"rendered":"أدخل بيانات المنتج الجديد، ثم اضغط إضافة المنتج.\n\nاسم المنتج\nالسعر\nر.س.\nالفئة\nاختر الفئة\nالوصف\n","errors":[]}
+{"file":"draft/sonnet/refund-en.txt","characters":317,"rendered":"Yes, you can. It's SAR 142, which is above the SAR 100 limit, so it needs your approval. Noura ","errors":[]}
+{"file":"draft/sonnet/report-ar.txt","characters":2776,"rendered":"صباح الخير. مبيعات آخر ٧ أيام ٤٠٬٣١٠ ر.س بزيادة ٩٫٢٪ عن الأسبوع السابق، وأمامك قراران: استرداد ","errors":[]}
+{"file":"draft/sonnet/report-en.txt","characters":2014,"rendered":"Sales were SAR 40,310 over the last 7 days, up 9.2%, and two things need your approval: a refun","errors":[]}
+{"file":"draft/sonnet/sales-ar.txt","characters":825,"rendered":"مبيعات هذا الأسبوع ارتفعت ٩٫٢٪ عن الأسبوع السابق، وكان الجمعة أقوى يوم.\n\nمبيعات آخر ٧ أيام\n\nمن ","errors":[]}
+{"file":"draft/sonnet/sales-en.txt","characters":923,"rendered":"Sales were SAR 40,310 over the last 7 days, up 9.2% on the 7 days before. Friday was the strong","errors":[]}
+{"file":"draft/sonnet/squad-en.txt","characters":861,"rendered":"Two squadmates are working, one has finished, and Giza is waiting for your approval to order bu","errors":[]}
+{"file":"draft/sonnet/thanks-en.txt","characters":122,"rendered":"You're welcome. Just note that the SAR 142 refund for order 1042 and Giza's bun order are still","errors":[]}

@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "before/haiku/report-ar.txt",
+      "prefixes": 4056,
+      "finalText": "تقرير الصباح، الأحد 27 ديسمبر 2026\n\nالإيرادات هذا الأسبوع 40,310 SAR، بزيادة 9.2% عن الأسبوع السابق."
+    },
+    {
+      "file": "before/haiku/report-en.txt",
+      "prefixes": 2537,
+      "finalText": "Good morning. Sales are up 9% on last week, and you have one refund and one order approval waiting.\n"
+    },
+    {
+      "file": "before/haiku/sales-ar.txt",
+      "prefixes": 1038,
+      "finalText": "مبيعات الأسبوع\n\nبلغت المبيعات 40,310 ريال هذا الأسبوع، بزيادة 3,410 ريال (9.2%) عن الأسبوع السابق. ا"
+    },
+    {
+      "file": "before/haiku/sales-en.txt",
+      "prefixes": 635,
+      "finalText": "Sales this week were SAR 40,310, up about 9% on the previous 7 days (SAR 36,900). You took 612 order"
+    }
+  ],
+  "rendered": "Sales this week were SAR 40,310, up about 9% on the previous 7 days (SAR 36,900). You took 612 orders at an average of SAR 65.90.\n\nFriday was the strongest day at SAR 8,240, and Saturday and Sunday together brought in SAR 13,210. Thursday also rose sharply to SAR 6,120. Monday was the quietest day at SAR 4,210.\n\nSales by day, SAR\n\nSales by day, SAR: Mon: 4,210, Tue: 3,980, Wed: 4,550, Thu: 6,120, Fri: 8,240, Sat: 7,900, Sun: 5,310\n\n10,000\n5,000\n0\nMon\nTue\nWed\nThu\nFri\nSat\nSun",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

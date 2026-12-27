@@ -1,0 +1,30 @@
+{
+  "text": "Chart: Tue: 1\n\n2\n1\n0\nTue",
+  "actions": [],
+  "errors": [
+    [
+      {
+        "source": "parser",
+        "code": "parse-failed",
+        "message": "Nothing defines lost, other."
+      }
+    ],
+    [
+      {
+        "source": "parser",
+        "code": "parse-failed",
+        "message": "Nothing defines lost, other."
+      }
+    ],
+    [
+      {
+        "source": "parser",
+        "code": "type-mismatch",
+        "message": "field \"/keys\" expects array but got string",
+        "component": "BarChart",
+        "path": "/keys",
+        "statementId": "root"
+      }
+    ]
+  ]
+}

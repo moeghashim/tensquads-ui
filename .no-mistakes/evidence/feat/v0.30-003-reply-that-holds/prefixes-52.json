@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "draft/sonnet/sales-ar.txt",
+      "prefixes": 825,
+      "finalText": "مبيعات هذا الأسبوع ارتفعت ٩٫٢٪ عن الأسبوع السابق، وكان الجمعة أقوى يوم.\n\nمبيعات آخر ٧ أيام\n\nمن الاثن"
+    },
+    {
+      "file": "draft/sonnet/sales-en.txt",
+      "prefixes": 923,
+      "finalText": "Sales were SAR 40,310 over the last 7 days, up 9.2% on the 7 days before. Friday was the strongest d"
+    },
+    {
+      "file": "draft/sonnet/squad-en.txt",
+      "prefixes": 861,
+      "finalText": "Two squadmates are working, one has finished, and Giza is waiting for your approval to order buns.\n\n"
+    },
+    {
+      "file": "draft/sonnet/thanks-en.txt",
+      "prefixes": 122,
+      "finalText": "You're welcome. Just note that the SAR 142 refund for order 1042 and Giza's bun order are still wait"
+    }
+  ],
+  "rendered": "You're welcome. Just note that the SAR 142 refund for order 1042 and Giza's bun order are still waiting for your approval.",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

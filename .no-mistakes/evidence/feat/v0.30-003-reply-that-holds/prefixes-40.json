@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "file": "draft/haiku/squad-en.txt",
+      "prefixes": 639,
+      "finalText": "Rio and Kyoto are working, and Giza is waiting for your approval on a bun order. Zurich has finished"
+    },
+    {
+      "file": "draft/haiku/thanks-en.txt",
+      "prefixes": 69,
+      "finalText": "Glad I could help. Good luck with the week ahead, Sidra Burgers team."
+    },
+    {
+      "file": "draft/sonnet/busy-ar.txt",
+      "prefixes": 569,
+      "finalText": "أكثر وقت ازدحاماً هو الجمعة من ٨ إلى ١١ مساءً. وعلى مستوى ساعات اليوم، تتصدر فترة ٢٠:٠٠–٢٣:٠٠ الطلبا"
+    },
+    {
+      "file": "draft/sonnet/delivery-en.txt",
+      "prefixes": 654,
+      "finalText": "I can set up delivery once I have a few details. Reviews mention slow delivery after 21:00, so check"
+    }
+  ],
+  "rendered": "I can set up delivery once I have a few details. Reviews mention slow delivery after 21:00, so check the hours and delivery time with that in mind.\n\nWho delivers?\nOur own drivers\nDelivery apps\nBoth\nDelivery radius (km)\nDelivery fee\nSAR\nMinimum order\nSAR\nDelivery starts\n:\nDelivery ends\n:\nPromised delivery time (minutes)\nSet up delivery",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}

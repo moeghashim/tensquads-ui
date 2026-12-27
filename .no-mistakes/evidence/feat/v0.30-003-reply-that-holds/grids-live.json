@@ -1,0 +1,197 @@
+{
+  "observations": [
+    {
+      "width": 320,
+      "data": [
+        {
+          "count": 1,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 2,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 3,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 4,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 5,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 6,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "data": [
+        {
+          "count": 1,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 2,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 3,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 4,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 5,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 6,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "width": 720,
+      "data": [
+        {
+          "count": 1,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 2,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 3,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 4,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 5,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 6,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "width": 1040,
+      "data": [
+        {
+          "count": 1,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 2,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 3,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 4,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 5,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        },
+        {
+          "count": 6,
+          "hole": 0,
+          "rowGap": 0,
+          "overlap": false,
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "rendered": "Week 1\n\nOrders\n\nDay 1\n100\nSales week 1\n\nSales week 1: Mon: 10,000, Tue: 6,000, Wed: 4,000\n\n10,000\n5,000\n0\nMon\nTue\nWed\nWeek 2\n\nOrders\n\nDay 1\n100\nDay 2\n101\nSales week 2\n\nSales week 2: Mon: 10,000, Tue: 6,000, Wed: 4,000\n\n10,000\n5,000\n0\nMon\nTue\nWed\nWeek 3\n\nOrders\n\nDay 1\n100\nDay 2\n101\nDay 3\n102\nSales week 3\n\nSales week 3: Mon: 10,000, Tue: 6,000, Wed: 4,000\n\n10,000\n5,000\n0\nMon\nTue\nWed\nWeek 4\n\nOrders\n\nDay 1\n100\nDay 2\n101\nDay 3\n102\nDay 4\n103\nSales week 4\n\nSales week 4: Mon: 10,000, Tue: 6,000, Wed: 4,000\n\n10,000\n5,000\n0\nMon\nTue\nWed\nWeek 5\n\nOrders\n\nDay 1\n100\nDay 2\n101\nDay 3\n102\nDay 4\n103\nDay 5\n104\nSales week 5\n\nSales week 5: Mon: 10,000, Tue: 6,000, Wed: 4,000\n\n10,000\n5,000\n0\nMon\nTue\nWed\nWeek 6\n\nOrders\n\nDay 1\n100\nDay 2\n101\nDay 3\n102\nDay 4\n103\nDay 5\n104\nDay 6\n105\nSales week 6\n\nSales week 6: Mon: 10,000, Tue: 6,000, Wed: 4,000\n\n10,000\n5,000\n0\nMon\nTue\nWed",
+  "actions": [],
+  "errors": [],
+  "console": [],
+  "axe": []
+}
