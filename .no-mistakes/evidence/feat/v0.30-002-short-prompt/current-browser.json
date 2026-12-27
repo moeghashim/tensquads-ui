@@ -1,0 +1,701 @@
+{
+  "log": [
+    {
+      "k": "enchat",
+      "examples": 4,
+      "city": "Choose a city",
+      "violations": []
+    },
+    {
+      "k": "enui",
+      "examples": 5,
+      "city": "Choose a city",
+      "violations": []
+    },
+    {
+      "k": "archat",
+      "examples": 4,
+      "city": "اختر المدينة",
+      "violations": []
+    },
+    {
+      "k": "arui",
+      "examples": 5,
+      "city": "اختر المدينة",
+      "violations": []
+    },
+    {
+      "kind": "short",
+      "visible": 2,
+      "status": 200,
+      "bytes": 64,
+      "count": 1,
+      "first": "سؤال 0",
+      "last": "سؤال 0"
+    },
+    {
+      "kind": "short",
+      "visible": 4,
+      "status": 200,
+      "bytes": 150,
+      "count": 3,
+      "first": "سؤال 0",
+      "last": "سؤال 2"
+    },
+    {
+      "kind": "short",
+      "visible": 6,
+      "status": 200,
+      "bytes": 236,
+      "count": 5,
+      "first": "سؤال 0",
+      "last": "سؤال 4"
+    },
+    {
+      "kind": "short",
+      "visible": 8,
+      "status": 200,
+      "bytes": 322,
+      "count": 7,
+      "first": "سؤال 0",
+      "last": "سؤال 6"
+    },
+    {
+      "kind": "short",
+      "visible": 10,
+      "status": 200,
+      "bytes": 408,
+      "count": 9,
+      "first": "سؤال 0",
+      "last": "سؤال 8"
+    },
+    {
+      "kind": "short",
+      "visible": 12,
+      "status": 200,
+      "bytes": 495,
+      "count": 11,
+      "first": "سؤال 0",
+      "last": "سؤال 10"
+    },
+    {
+      "kind": "short",
+      "visible": 14,
+      "status": 200,
+      "bytes": 583,
+      "count": 13,
+      "first": "سؤال 0",
+      "last": "سؤال 12"
+    },
+    {
+      "kind": "short",
+      "visible": 16,
+      "status": 200,
+      "bytes": 671,
+      "count": 15,
+      "first": "سؤال 0",
+      "last": "سؤال 14"
+    },
+    {
+      "kind": "short",
+      "visible": 18,
+      "status": 200,
+      "bytes": 759,
+      "count": 17,
+      "first": "سؤال 0",
+      "last": "سؤال 16"
+    },
+    {
+      "kind": "short",
+      "visible": 20,
+      "status": 200,
+      "bytes": 847,
+      "count": 19,
+      "first": "سؤال 0",
+      "last": "سؤال 18"
+    },
+    {
+      "kind": "short",
+      "visible": 22,
+      "status": 200,
+      "bytes": 935,
+      "count": 21,
+      "first": "سؤال 0",
+      "last": "سؤال 20"
+    },
+    {
+      "kind": "short",
+      "visible": 24,
+      "status": 200,
+      "bytes": 1023,
+      "count": 23,
+      "first": "سؤال 0",
+      "last": "سؤال 22"
+    },
+    {
+      "kind": "short",
+      "visible": 26,
+      "status": 200,
+      "bytes": 1111,
+      "count": 25,
+      "first": "سؤال 0",
+      "last": "سؤال 24"
+    },
+    {
+      "kind": "short",
+      "visible": 28,
+      "status": 200,
+      "bytes": 1199,
+      "count": 27,
+      "first": "سؤال 0",
+      "last": "سؤال 26"
+    },
+    {
+      "kind": "short",
+      "visible": 30,
+      "status": 200,
+      "bytes": 1287,
+      "count": 29,
+      "first": "سؤال 0",
+      "last": "سؤال 28"
+    },
+    {
+      "kind": "short",
+      "visible": 32,
+      "status": 200,
+      "bytes": 1375,
+      "count": 31,
+      "first": "سؤال 0",
+      "last": "سؤال 30"
+    },
+    {
+      "kind": "short",
+      "visible": 34,
+      "status": 200,
+      "bytes": 1463,
+      "count": 33,
+      "first": "سؤال 0",
+      "last": "سؤال 32"
+    },
+    {
+      "kind": "short",
+      "visible": 36,
+      "status": 200,
+      "bytes": 1551,
+      "count": 35,
+      "first": "سؤال 0",
+      "last": "سؤال 34"
+    },
+    {
+      "kind": "short",
+      "visible": 38,
+      "status": 200,
+      "bytes": 1639,
+      "count": 37,
+      "first": "سؤال 0",
+      "last": "سؤال 36"
+    },
+    {
+      "kind": "short",
+      "visible": 40,
+      "status": 200,
+      "bytes": 1727,
+      "count": 39,
+      "first": "سؤال 0",
+      "last": "سؤال 38"
+    },
+    {
+      "kind": "short",
+      "visible": 42,
+      "status": 200,
+      "bytes": 1729,
+      "count": 39,
+      "first": "سؤال 2",
+      "last": "سؤال 40",
+      "withPrevious": 1815
+    },
+    {
+      "kind": "short",
+      "visible": 44,
+      "status": 200,
+      "bytes": 1731,
+      "count": 39,
+      "first": "سؤال 4",
+      "last": "سؤال 42",
+      "withPrevious": 1817
+    },
+    {
+      "kind": "short",
+      "visible": 46,
+      "status": 200,
+      "bytes": 1733,
+      "count": 39,
+      "first": "سؤال 6",
+      "last": "سؤال 44",
+      "withPrevious": 1819
+    },
+    {
+      "kind": "short",
+      "visible": 48,
+      "status": 200,
+      "bytes": 1735,
+      "count": 39,
+      "first": "سؤال 8",
+      "last": "سؤال 46",
+      "withPrevious": 1821
+    },
+    {
+      "kind": "short",
+      "visible": 50,
+      "status": 200,
+      "bytes": 1737,
+      "count": 39,
+      "first": "سؤال 10",
+      "last": "سؤال 48",
+      "withPrevious": 1823
+    },
+    {
+      "kind": "short",
+      "visible": 52,
+      "status": 200,
+      "bytes": 1737,
+      "count": 39,
+      "first": "سؤال 12",
+      "last": "سؤال 50",
+      "withPrevious": 1825
+    },
+    {
+      "kind": "short",
+      "visible": 54,
+      "status": 200,
+      "bytes": 1737,
+      "count": 39,
+      "first": "سؤال 14",
+      "last": "سؤال 52",
+      "withPrevious": 1825
+    },
+    {
+      "kind": "short",
+      "visible": 56,
+      "status": 200,
+      "bytes": 1737,
+      "count": 39,
+      "first": "سؤال 16",
+      "last": "سؤال 54",
+      "withPrevious": 1825
+    },
+    {
+      "kind": "short",
+      "visible": 58,
+      "status": 200,
+      "bytes": 1737,
+      "count": 39,
+      "first": "سؤال 18",
+      "last": "سؤال 56",
+      "withPrevious": 1825
+    },
+    {
+      "kind": "short",
+      "visible": 60,
+      "status": 200,
+      "bytes": 1737,
+      "count": 39,
+      "first": "سؤال 20",
+      "last": "سؤال 58",
+      "withPrevious": 1825
+    },
+    {
+      "kind": "long",
+      "visible": 2,
+      "status": 200,
+      "bytes": 64,
+      "count": 1,
+      "first": "سؤال 0",
+      "last": "سؤال 0"
+    },
+    {
+      "kind": "long",
+      "visible": 4,
+      "status": 200,
+      "bytes": 10477,
+      "count": 3,
+      "first": "سؤال 0",
+      "last": "سؤال 2"
+    },
+    {
+      "kind": "long",
+      "visible": 6,
+      "status": 200,
+      "bytes": 20890,
+      "count": 5,
+      "first": "سؤال 0",
+      "last": "سؤال 4"
+    },
+    {
+      "kind": "long",
+      "visible": 8,
+      "status": 200,
+      "bytes": 31303,
+      "count": 7,
+      "first": "سؤال 0",
+      "last": "سؤال 6"
+    },
+    {
+      "kind": "long",
+      "visible": 10,
+      "status": 200,
+      "bytes": 41716,
+      "count": 9,
+      "first": "سؤال 0",
+      "last": "سؤال 8"
+    },
+    {
+      "kind": "long",
+      "visible": 12,
+      "status": 200,
+      "bytes": 52130,
+      "count": 11,
+      "first": "سؤال 0",
+      "last": "سؤال 10"
+    },
+    {
+      "kind": "long",
+      "visible": 14,
+      "status": 200,
+      "bytes": 62544,
+      "count": 13,
+      "first": "سؤال 0",
+      "last": "سؤال 12"
+    },
+    {
+      "kind": "long",
+      "visible": 16,
+      "status": 200,
+      "bytes": 72958,
+      "count": 15,
+      "first": "سؤال 0",
+      "last": "سؤال 14"
+    },
+    {
+      "kind": "long",
+      "visible": 18,
+      "status": 200,
+      "bytes": 83372,
+      "count": 17,
+      "first": "سؤال 0",
+      "last": "سؤال 16"
+    },
+    {
+      "kind": "long",
+      "visible": 20,
+      "status": 200,
+      "bytes": 93786,
+      "count": 19,
+      "first": "سؤال 0",
+      "last": "سؤال 18"
+    },
+    {
+      "kind": "long",
+      "visible": 22,
+      "status": 200,
+      "bytes": 104200,
+      "count": 21,
+      "first": "سؤال 0",
+      "last": "سؤال 20"
+    },
+    {
+      "kind": "long",
+      "visible": 24,
+      "status": 200,
+      "bytes": 114614,
+      "count": 23,
+      "first": "سؤال 0",
+      "last": "سؤال 22"
+    },
+    {
+      "kind": "long",
+      "visible": 26,
+      "status": 200,
+      "bytes": 125028,
+      "count": 25,
+      "first": "سؤال 0",
+      "last": "سؤال 24"
+    },
+    {
+      "kind": "long",
+      "visible": 28,
+      "status": 200,
+      "bytes": 125029,
+      "count": 25,
+      "first": "سؤال 2",
+      "last": "سؤال 26",
+      "withPrevious": 135442
+    },
+    {
+      "kind": "long",
+      "visible": 30,
+      "status": 200,
+      "bytes": 125030,
+      "count": 25,
+      "first": "سؤال 4",
+      "last": "سؤال 28",
+      "withPrevious": 135443
+    },
+    {
+      "kind": "long",
+      "visible": 32,
+      "status": 200,
+      "bytes": 125031,
+      "count": 25,
+      "first": "سؤال 6",
+      "last": "سؤال 30",
+      "withPrevious": 135444
+    },
+    {
+      "kind": "long",
+      "visible": 34,
+      "status": 200,
+      "bytes": 125032,
+      "count": 25,
+      "first": "سؤال 8",
+      "last": "سؤال 32",
+      "withPrevious": 135445
+    },
+    {
+      "kind": "long",
+      "visible": 36,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 10",
+      "last": "سؤال 34",
+      "withPrevious": 135446
+    },
+    {
+      "kind": "long",
+      "visible": 38,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 12",
+      "last": "سؤال 36",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 40,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 14",
+      "last": "سؤال 38",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 42,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 16",
+      "last": "سؤال 40",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 44,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 18",
+      "last": "سؤال 42",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 46,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 20",
+      "last": "سؤال 44",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 48,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 22",
+      "last": "سؤال 46",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 50,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 24",
+      "last": "سؤال 48",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 52,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 26",
+      "last": "سؤال 50",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 54,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 28",
+      "last": "سؤال 52",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 56,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 30",
+      "last": "سؤال 54",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 58,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 32",
+      "last": "سؤال 56",
+      "withPrevious": 135447
+    },
+    {
+      "kind": "long",
+      "visible": 60,
+      "status": 200,
+      "bytes": 125033,
+      "count": 25,
+      "first": "سؤال 34",
+      "last": "سؤال 58",
+      "withPrevious": 135447
+    },
+    {
+      "requests": [
+        {
+          "bytes": 64,
+          "body": {
+            "turns": [
+              {
+                "role": "user",
+                "content": "سؤال 0"
+              }
+            ],
+            "locale": "en"
+          },
+          "status": 200
+        },
+        {
+          "bytes": 170,
+          "body": {
+            "turns": [
+              {
+                "role": "user",
+                "content": "سؤال 0"
+              },
+              {
+                "role": "action",
+                "action": {
+                  "name": "Approve",
+                  "source": "OpenUI",
+                  "values": {
+                    "order": 17
+                  },
+                  "summary": "Approve"
+                }
+              }
+            ],
+            "locale": "en"
+          },
+          "status": 200
+        },
+        {
+          "bytes": 170,
+          "body": {
+            "turns": [
+              {
+                "role": "user",
+                "content": "سؤال 0"
+              },
+              {
+                "role": "action",
+                "action": {
+                  "name": "Approve",
+                  "source": "OpenUI",
+                  "values": {
+                    "order": 17
+                  },
+                  "summary": "Approve"
+                }
+              }
+            ],
+            "locale": "en"
+          },
+          "status": 200
+        },
+        {
+          "bytes": 361,
+          "body": {
+            "turns": [
+              {
+                "role": "user",
+                "content": "سؤال 0"
+              },
+              {
+                "role": "action",
+                "action": {
+                  "name": "Approve",
+                  "source": "OpenUI",
+                  "values": {
+                    "order": 17
+                  },
+                  "summary": "Approve"
+                }
+              },
+              {
+                "role": "assistant",
+                "content": "OK The user chose the action “Approve” in the “OpenUI” component. Action name: Approve. Values: {\"order\":17}"
+              },
+              {
+                "role": "user",
+                "content": "سؤال 4"
+              }
+            ],
+            "locale": "en"
+          },
+          "status": 200
+        }
+      ],
+      "visible": [
+        "سؤال 0",
+        "Incomplete text",
+        "Approve",
+        "OK The user chose the action “Approve” in the “OpenUI” component. Action name: Approve. Values: {\"order\":17}",
+        "سؤال 4",
+        "OK سؤال 4"
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,1083 @@
+[
+  {
+    "word": "قصير",
+    "i": 1,
+    "status": 200,
+    "size": 64,
+    "kept": 1,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "withPrevious": 64,
+    "displayed": 2
+  },
+  {
+    "word": "قصير",
+    "i": 2,
+    "status": 200,
+    "size": 167,
+    "kept": 3,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 2"
+    },
+    "withPrevious": 167,
+    "displayed": 4
+  },
+  {
+    "word": "قصير",
+    "i": 3,
+    "status": 200,
+    "size": 270,
+    "kept": 5,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 3"
+    },
+    "withPrevious": 270,
+    "displayed": 6
+  },
+  {
+    "word": "قصير",
+    "i": 4,
+    "status": 200,
+    "size": 373,
+    "kept": 7,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 4"
+    },
+    "withPrevious": 373,
+    "displayed": 8
+  },
+  {
+    "word": "قصير",
+    "i": 5,
+    "status": 200,
+    "size": 476,
+    "kept": 9,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 5"
+    },
+    "withPrevious": 476,
+    "displayed": 10
+  },
+  {
+    "word": "قصير",
+    "i": 6,
+    "status": 200,
+    "size": 579,
+    "kept": 11,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 6"
+    },
+    "withPrevious": 579,
+    "displayed": 12
+  },
+  {
+    "word": "قصير",
+    "i": 7,
+    "status": 200,
+    "size": 682,
+    "kept": 13,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 7"
+    },
+    "withPrevious": 682,
+    "displayed": 14
+  },
+  {
+    "word": "قصير",
+    "i": 8,
+    "status": 200,
+    "size": 785,
+    "kept": 15,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 8"
+    },
+    "withPrevious": 785,
+    "displayed": 16
+  },
+  {
+    "word": "قصير",
+    "i": 9,
+    "status": 200,
+    "size": 888,
+    "kept": 17,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 9"
+    },
+    "withPrevious": 888,
+    "displayed": 18
+  },
+  {
+    "word": "قصير",
+    "i": 10,
+    "status": 200,
+    "size": 992,
+    "kept": 19,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 10"
+    },
+    "withPrevious": 992,
+    "displayed": 20
+  },
+  {
+    "word": "قصير",
+    "i": 11,
+    "status": 200,
+    "size": 1174,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "action",
+      "action": {
+        "name": "approve",
+        "source": "ApprovalCard",
+        "values": {
+          "id": 12
+        },
+        "summary": "الموافقة"
+      }
+    },
+    "withPrevious": 1174,
+    "displayed": 22
+  },
+  {
+    "word": "قصير",
+    "i": 12,
+    "status": 200,
+    "size": 1278,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 12"
+    },
+    "withPrevious": 1278,
+    "displayed": 24
+  },
+  {
+    "word": "قصير",
+    "i": 13,
+    "status": 200,
+    "size": 1382,
+    "kept": 25,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 13"
+    },
+    "withPrevious": 1382,
+    "displayed": 26
+  },
+  {
+    "word": "قصير",
+    "i": 14,
+    "status": 200,
+    "size": 1486,
+    "kept": 27,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 14"
+    },
+    "withPrevious": 1486,
+    "displayed": 28
+  },
+  {
+    "word": "قصير",
+    "i": 15,
+    "status": 200,
+    "size": 1590,
+    "kept": 29,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 15"
+    },
+    "withPrevious": 1590,
+    "displayed": 30
+  },
+  {
+    "word": "قصير",
+    "i": 16,
+    "status": 200,
+    "size": 1694,
+    "kept": 31,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 16"
+    },
+    "withPrevious": 1694,
+    "displayed": 32
+  },
+  {
+    "word": "قصير",
+    "i": 17,
+    "status": 200,
+    "size": 1798,
+    "kept": 33,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 17"
+    },
+    "withPrevious": 1798,
+    "displayed": 34
+  },
+  {
+    "word": "قصير",
+    "i": 18,
+    "status": 200,
+    "size": 1902,
+    "kept": 35,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 18"
+    },
+    "withPrevious": 1902,
+    "displayed": 36
+  },
+  {
+    "word": "قصير",
+    "i": 19,
+    "status": 200,
+    "size": 2006,
+    "kept": 37,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 19"
+    },
+    "withPrevious": 2006,
+    "displayed": 38
+  },
+  {
+    "word": "قصير",
+    "i": 20,
+    "status": 200,
+    "size": 2110,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 20"
+    },
+    "withPrevious": 2110,
+    "displayed": 40
+  },
+  {
+    "word": "قصير",
+    "i": 21,
+    "status": 200,
+    "size": 2111,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 2"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 21"
+    },
+    "withPrevious": 2214,
+    "displayed": 42
+  },
+  {
+    "word": "قصير",
+    "i": 22,
+    "status": 200,
+    "size": 2112,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 3"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 22"
+    },
+    "withPrevious": 2215,
+    "displayed": 44
+  },
+  {
+    "word": "قصير",
+    "i": 23,
+    "status": 200,
+    "size": 2113,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 4"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 23"
+    },
+    "withPrevious": 2216,
+    "displayed": 46
+  },
+  {
+    "word": "قصير",
+    "i": 24,
+    "status": 200,
+    "size": 2114,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 5"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 24"
+    },
+    "withPrevious": 2217,
+    "displayed": 48
+  },
+  {
+    "word": "قصير",
+    "i": 25,
+    "status": 200,
+    "size": 2115,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 6"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 25"
+    },
+    "withPrevious": 2218,
+    "displayed": 50
+  },
+  {
+    "word": "قصير",
+    "i": 26,
+    "status": 200,
+    "size": 2116,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 7"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 26"
+    },
+    "withPrevious": 2219,
+    "displayed": 52
+  },
+  {
+    "word": "قصير",
+    "i": 27,
+    "status": 200,
+    "size": 2117,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 8"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 27"
+    },
+    "withPrevious": 2220,
+    "displayed": 54
+  },
+  {
+    "word": "قصير",
+    "i": 28,
+    "status": 200,
+    "size": 2118,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 9"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 28"
+    },
+    "withPrevious": 2221,
+    "displayed": 56
+  },
+  {
+    "word": "قصير",
+    "i": 29,
+    "status": 200,
+    "size": 2119,
+    "kept": 39,
+    "first": {
+      "role": "user",
+      "content": "قصير 10"
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 29"
+    },
+    "withPrevious": 2222,
+    "displayed": 58
+  },
+  {
+    "word": "قصير",
+    "i": 30,
+    "status": 200,
+    "size": 2119,
+    "kept": 39,
+    "first": {
+      "role": "action",
+      "action": {
+        "name": "approve",
+        "source": "ApprovalCard",
+        "values": {
+          "id": 12
+        },
+        "summary": "الموافقة"
+      }
+    },
+    "last": {
+      "role": "user",
+      "content": "قصير 30"
+    },
+    "withPrevious": 2223,
+    "displayed": 60
+  },
+  {
+    "word": "طويل",
+    "i": 1,
+    "status": 200,
+    "size": 64,
+    "kept": 1,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "withPrevious": 64,
+    "displayed": 2
+  },
+  {
+    "word": "طويل",
+    "i": 2,
+    "status": 200,
+    "size": 12137,
+    "kept": 3,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 2"
+    },
+    "withPrevious": 12137,
+    "displayed": 4
+  },
+  {
+    "word": "طويل",
+    "i": 3,
+    "status": 200,
+    "size": 24210,
+    "kept": 5,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 3"
+    },
+    "withPrevious": 24210,
+    "displayed": 6
+  },
+  {
+    "word": "طويل",
+    "i": 4,
+    "status": 200,
+    "size": 36283,
+    "kept": 7,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 4"
+    },
+    "withPrevious": 36283,
+    "displayed": 8
+  },
+  {
+    "word": "طويل",
+    "i": 5,
+    "status": 200,
+    "size": 48356,
+    "kept": 9,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 5"
+    },
+    "withPrevious": 48356,
+    "displayed": 10
+  },
+  {
+    "word": "طويل",
+    "i": 6,
+    "status": 200,
+    "size": 60429,
+    "kept": 11,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 6"
+    },
+    "withPrevious": 60429,
+    "displayed": 12
+  },
+  {
+    "word": "طويل",
+    "i": 7,
+    "status": 200,
+    "size": 72502,
+    "kept": 13,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 7"
+    },
+    "withPrevious": 72502,
+    "displayed": 14
+  },
+  {
+    "word": "طويل",
+    "i": 8,
+    "status": 200,
+    "size": 84575,
+    "kept": 15,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 8"
+    },
+    "withPrevious": 84575,
+    "displayed": 16
+  },
+  {
+    "word": "طويل",
+    "i": 9,
+    "status": 200,
+    "size": 96648,
+    "kept": 17,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 9"
+    },
+    "withPrevious": 96648,
+    "displayed": 18
+  },
+  {
+    "word": "طويل",
+    "i": 10,
+    "status": 200,
+    "size": 108722,
+    "kept": 19,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 10"
+    },
+    "withPrevious": 108722,
+    "displayed": 20
+  },
+  {
+    "word": "طويل",
+    "i": 11,
+    "status": 200,
+    "size": 120874,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "action",
+      "action": {
+        "name": "approve",
+        "source": "ApprovalCard",
+        "values": {
+          "id": 12
+        },
+        "summary": "الموافقة"
+      }
+    },
+    "withPrevious": 120874,
+    "displayed": 22
+  },
+  {
+    "word": "طويل",
+    "i": 12,
+    "status": 200,
+    "size": 120978,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 1"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 12"
+    },
+    "withPrevious": 120978,
+    "displayed": 24
+  },
+  {
+    "word": "طويل",
+    "i": 13,
+    "status": 200,
+    "size": 120979,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 2"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 13"
+    },
+    "withPrevious": 133052,
+    "displayed": 26
+  },
+  {
+    "word": "طويل",
+    "i": 14,
+    "status": 200,
+    "size": 120980,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 3"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 14"
+    },
+    "withPrevious": 133053,
+    "displayed": 28
+  },
+  {
+    "word": "طويل",
+    "i": 15,
+    "status": 200,
+    "size": 120981,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 4"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 15"
+    },
+    "withPrevious": 133054,
+    "displayed": 30
+  },
+  {
+    "word": "طويل",
+    "i": 16,
+    "status": 200,
+    "size": 120982,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 5"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 16"
+    },
+    "withPrevious": 133055,
+    "displayed": 32
+  },
+  {
+    "word": "طويل",
+    "i": 17,
+    "status": 200,
+    "size": 120983,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 6"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 17"
+    },
+    "withPrevious": 133056,
+    "displayed": 34
+  },
+  {
+    "word": "طويل",
+    "i": 18,
+    "status": 200,
+    "size": 120984,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 7"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 18"
+    },
+    "withPrevious": 133057,
+    "displayed": 36
+  },
+  {
+    "word": "طويل",
+    "i": 19,
+    "status": 200,
+    "size": 120985,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 8"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 19"
+    },
+    "withPrevious": 133058,
+    "displayed": 38
+  },
+  {
+    "word": "طويل",
+    "i": 20,
+    "status": 200,
+    "size": 120986,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 9"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 20"
+    },
+    "withPrevious": 133059,
+    "displayed": 40
+  },
+  {
+    "word": "طويل",
+    "i": 21,
+    "status": 200,
+    "size": 120987,
+    "kept": 23,
+    "first": {
+      "role": "user",
+      "content": "طويل 10"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 21"
+    },
+    "withPrevious": 133060,
+    "displayed": 42
+  },
+  {
+    "word": "طويل",
+    "i": 22,
+    "status": 200,
+    "size": 120987,
+    "kept": 23,
+    "first": {
+      "role": "action",
+      "action": {
+        "name": "approve",
+        "source": "ApprovalCard",
+        "values": {
+          "id": 12
+        },
+        "summary": "الموافقة"
+      }
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 22"
+    },
+    "withPrevious": 133061,
+    "displayed": 44
+  },
+  {
+    "word": "طويل",
+    "i": 23,
+    "status": 200,
+    "size": 120805,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 13"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 23"
+    },
+    "withPrevious": 132879,
+    "displayed": 46
+  },
+  {
+    "word": "طويل",
+    "i": 24,
+    "status": 200,
+    "size": 120805,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 14"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 24"
+    },
+    "withPrevious": 132879,
+    "displayed": 48
+  },
+  {
+    "word": "طويل",
+    "i": 25,
+    "status": 200,
+    "size": 120805,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 15"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 25"
+    },
+    "withPrevious": 132879,
+    "displayed": 50
+  },
+  {
+    "word": "طويل",
+    "i": 26,
+    "status": 200,
+    "size": 120805,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 16"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 26"
+    },
+    "withPrevious": 132879,
+    "displayed": 52
+  },
+  {
+    "word": "طويل",
+    "i": 27,
+    "status": 200,
+    "size": 120805,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 17"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 27"
+    },
+    "withPrevious": 132879,
+    "displayed": 54
+  },
+  {
+    "word": "طويل",
+    "i": 28,
+    "status": 200,
+    "size": 120805,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 18"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 28"
+    },
+    "withPrevious": 132879,
+    "displayed": 56
+  },
+  {
+    "word": "طويل",
+    "i": 29,
+    "status": 200,
+    "size": 120805,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 19"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 29"
+    },
+    "withPrevious": 132879,
+    "displayed": 58
+  },
+  {
+    "word": "طويل",
+    "i": 30,
+    "status": 200,
+    "size": 120805,
+    "kept": 21,
+    "first": {
+      "role": "user",
+      "content": "طويل 20"
+    },
+    "last": {
+      "role": "user",
+      "content": "طويل 30"
+    },
+    "withPrevious": 132879,
+    "displayed": 60
+  },
+  {
+    "displayed": [
+      {
+        "role": "user",
+        "content": "انقطاع"
+      },
+      {
+        "role": "assistant",
+        "content": "جواب جزئي"
+      },
+      {
+        "role": "user",
+        "content": "متابعة"
+      },
+      {
+        "role": "assistant",
+        "content": "تم استلام السؤال"
+      }
+    ],
+    "next": {
+      "turns": [
+        {
+          "role": "user",
+          "content": "انقطاع"
+        },
+        {
+          "role": "user",
+          "content": "متابعة"
+        }
+      ],
+      "locale": "ar"
+    }
+  }
+]
