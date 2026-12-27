@@ -60,3 +60,18 @@ test("the live chat draws UI, locks an approval and a form, and retries after an
 	await expect(page.getByText("Ask about your store")).toBeVisible();
 	await expect(suggestions.getByRole("button")).toHaveCount(4);
 });
+
+test("on a phone the suggestion row starts at its start again after each turn", async ({ page }) => {
+	test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto(`${route}?locale=en&theme=light&frame=true`);
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const suggestions = page.getByRole("group", { name: "Suggestions" }).getByRole("button");
+	await page.getByRole("button", { name: "How did sales go this week?", exact: true }).click();
+	await expect(suggestions).toHaveCount(3);
+	// The last one is off the edge, so choosing it scrolls the row.
+	await suggestions.last().click();
+	await expect(suggestions).toHaveCount(2);
+	await expect(page.getByRole("textbox", { name: "Delivery areas" })).toBeVisible();
+	await expect(suggestions.first()).toBeInViewport({ ratio: 1 });
+});

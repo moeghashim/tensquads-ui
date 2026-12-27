@@ -93,6 +93,8 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 				</ChatLog>
 				{open.length > 0 && (
 					<Suggestions
+						// A new row for each turn, so that it starts at its start edge again.
+						key={chat.turns.length}
 						className={chat.turns.length > 0 ? "live-chat__next" : undefined}
 						locale={language}
 						items={open}
