@@ -52,3 +52,28 @@ test("every evidence reply fits a phone, logs no error and passes axe", async ({
 	expect(violations).toEqual([]);
 	expect(errors).toEqual([]);
 });
+
+for (const width of [390, 720]) {
+	for (const locale of ["en", "ar"]) {
+		// Arabic has its own day period text, so the cut time is checked in both languages.
+		test(`a reply cuts no footer or time and draws equal controls: ${locale}, ${width}`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 844 });
+			await page.goto(`${url}?layout&locale=${locale}`);
+			await expect(page.getByRole("form")).toBeVisible();
+			await page.evaluate(() => document.fonts.ready);
+			const cut = await page
+				.locator('.ts-stat-tile__foot, .ts-stat-tile__delta, [data-slot="time-input-segment"]')
+				.evaluateAll((parts) =>
+					parts.filter((part) => part.scrollWidth > part.clientWidth + 0.5).map((part) => part.textContent),
+				);
+			expect(cut).toEqual([]);
+			const heights = await page
+				.locator(
+					'.ts-form :is([data-slot="field"] > [data-slot="input"], [data-slot="select-trigger"], [data-slot="time-input"], .ts-currency-input, .ts-phone-input)',
+				)
+				.evaluateAll((controls) => controls.map((control) => control.getBoundingClientRect().height));
+			expect(heights).toHaveLength(5);
+			expect(new Set(heights).size).toBe(1);
+		});
+	}
+}

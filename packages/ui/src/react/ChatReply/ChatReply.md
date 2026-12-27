@@ -46,8 +46,10 @@ A line that holds only `<br>` draws nothing.
 
 - An argument that sits right after skipped optional arguments moves to its own place. `Card("Setup", [form])` reads as `Card("Setup", null, null, [form])`. A name counts as what it points to. The renderer does this only when the parser reports a fault in the call and exactly one way, with the fewest inserted `null`s, removes it. It does not change a value, the order, or a call without a fault. `onError` still gets the faults that remain.
 - While a reply streams, a component gets no half text, object, or call. Finished statements show at once, a long list grows by whole items, and a form control appears when its call is complete.
+- A program that stops early can lack fields. Its forms cannot be submitted: a bracket or quote is still open, or a name has no statement. In a program with a `Form` or an `ApprovalCard`, an unfinished statement is left out, also without `isStreaming`.
+- A field keeps what the reader typed when another field arrives before it.
 - Empty text for an optional text argument counts as absent.
-- A form submits only the fields that the finished form shows.
+- A form submits only the fields that are on the page.
 
 A finished OpenUI block that draws nothing shows "This part could not be shown." or "تعذّر عرض هذا الجزء.". The line does not show while the reply streams.
 

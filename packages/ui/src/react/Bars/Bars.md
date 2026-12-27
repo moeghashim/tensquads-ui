@@ -30,6 +30,8 @@ export function ComparablePricesCard() {
 - A legend renders only when at least one of the eight visible rows uses `highlight` or when `target` is set. It contains the highlight label and target label when present; ordinary rows have no legend entry.
 - `locale` (`"en" | "ar"`) sets the default highlight label when `highlightLabel` is omitted.
 
+In a reply, a `highlightLabel` that repeats the name of a highlighted row shows no badge and no legend.
+
 ## Props
 
 | Prop | Type | Required | Default | Meaning |

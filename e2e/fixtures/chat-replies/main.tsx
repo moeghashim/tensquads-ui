@@ -13,6 +13,29 @@ const replies = import.meta.glob<string>("../../../packages/ui/src/react/ChatRep
 	eager: true,
 });
 
+// One reply with the parts whose text must not be cut, and the controls that must match.
+const layout = `\`\`\`openui
+root = Card("Layout", null, null, [tiles, form])
+tiles = Card("Week", null, null, [s1, s2], null, false, "default", "stat-grid")
+s1 = StatTile("Sales", "SAR 40,310", null, "Previous 7 days: SAR 36,900", "+9.2%")
+s2 = StatTile("Orders", "612", null, "Week before: SAR 36,900 in total")
+form = Form("delivery", [f, sel, at, fee, phone], "Save", {type: "Save"})
+f = Field("Area", "area", "", "Olaya")
+sel = Select("Driver", ["Own", "App"], "Own")
+at = TimeInput("Stops at", "23:00")
+fee = CurrencyInput("Fee", "SAR", 10)
+phone = PhoneInput("Mobile", "551234567")
+\`\`\``;
+
+function Layout() {
+	const locale = new URLSearchParams(location.search).get("locale") === "ar" ? "ar" : "en";
+	return (
+		<main lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} style={{ padding: "var(--ts-space-4)" }}>
+			<ChatReply locale={locale} reply={layout} onAction={() => {}} />
+		</main>
+	);
+}
+
 function Replies() {
 	return (
 		<main style={{ padding: "var(--ts-space-4)" }}>
@@ -31,4 +54,6 @@ function Replies() {
 	);
 }
 
-createRoot(document.getElementById("root")!).render(<Replies />);
+createRoot(document.getElementById("root")!).render(
+	new URLSearchParams(location.search).has("layout") ? <Layout /> : <Replies />,
+);
