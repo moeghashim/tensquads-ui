@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Route, test } from "@playwright/test";
+import { expect, type Locator, type Route, test } from "@playwright/test";
 import { isRouteSelected } from "./helpers/e2e-filters";
 import { expectAccessible } from "./helpers/preview";
 
@@ -26,9 +26,25 @@ test("the server page offers no dead button or field", async ({ browser, baseURL
 	const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
 	const page = await context.newPage();
 	await page.goto(`${route}?locale=en&theme=light&frame=true`);
-	await expect(page.getByRole("button", { name: "How did sales go this week?" })).toBeDisabled();
+	const first = page.getByRole("button", { name: "How did sales go this week?" });
+	await expect(first).toBeDisabled();
 	await expect(page.getByRole("textbox", { name: "Message" })).toBeDisabled();
+	// Its place down the page. The width changes when the web font arrives.
+	const place = async (button: Locator) => {
+		const box = await button.boundingBox();
+		return [box?.y, box?.height];
+	};
+	const before = await place(first);
 	await context.close();
+
+	// Nothing moves when React takes the page over.
+	const live = await browser.newContext({ baseURL });
+	const after = await live.newPage();
+	await after.goto(`${route}?locale=en&theme=light&frame=true`);
+	const ready = after.getByRole("button", { name: "How did sales go this week?" });
+	await expect(ready).toBeEnabled();
+	await expect.poll(() => place(ready)).toEqual(before);
+	await live.close();
 });
 
 // The preview Worker answers /api/chat with the route of the template and no model, so no test calls one.

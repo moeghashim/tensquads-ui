@@ -66,7 +66,8 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 	}, [language]);
 
 	return (
-		<main className="live-chat">
+		// The direction is in the server HTML too. The effect above only reaches the page after React takes it over.
+		<main className="live-chat" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
 			<Chat aria-label={words.title}>
 				<ChatHeader locale={language} onNewChat={chat.reset}>
 					<h1>{words.title}</h1>
@@ -141,7 +142,8 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 					busy={chat.busy}
 					onSend={chat.send}
 					onStop={chat.stop}
-					textareaProps={{ disabled: !hydrated }}
+					// One row from the start: the server HTML would else draw two, and the page would jump.
+					textareaProps={{ disabled: !hydrated, rows: 1 }}
 				/>
 			</Chat>
 		</main>
