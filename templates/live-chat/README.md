@@ -10,7 +10,7 @@ Without a model key the route streams a sample reply for each first question, so
 
 ## Files
 
-- `LiveChat.tsx` — The chat page and its controls.
+- `LiveChat.tsx` — The chat page and its controls (a client component).
 - `copy.ts` — The words of the page and the first questions, in English and Arabic.
 - `data.ts` — The store data that the model answers from.
 - `live-chat.css` — Full height.
@@ -23,7 +23,7 @@ Without a model key the route streams a sample reply for each first question, so
 
 ## Copy it
 
-`npx tensquads-ui add live-chat` writes this folder. It also writes `app/api/chat/route.ts` in a Next.js app. After library styles add
+`npx tensquads-ui add live-chat` writes this folder. Follow the printed steps for your app. The command leaves your existing page and styles in place. After the library styles, add
 
 ```css
 @import "./live-chat.css";
@@ -47,7 +47,9 @@ In a Vite app, add `chatRoute()` to the plugins in `vite.config.ts`:
 import { chatRoute } from "./src/tensquads/live-chat/server/vite.js";
 ```
 
-In Next.js, add `suppressHydrationWarning` to `<html>` in `app/layout.tsx`: the theme button sets `data-theme` on it. `app/api/chat/route.ts` is one line:
+In Next.js, add `suppressHydrationWarning` to `<html>` in the root layout because the theme button sets `data-theme` on it.
+
+The command creates `api/chat/route.ts` under `app/` or `src/app/` if it finds a root layout. If you already have a chat route, the command leaves it in place and prints the export to use. With `app/` and the default template folder, the export is
 
 ```ts
 export { POST } from "../../../src/tensquads/live-chat/server/next";
@@ -73,7 +75,7 @@ For a Cloudflare Worker, `server/worker.ts` is the whole route. Set `ANTHROPIC_A
 
 ## Layout
 
-The page takes the whole height of the window. Only the log scrolls, so the composer stays on the screen, also on a phone. The column is at most 48rem.
+The page takes the whole height of the window. Only the log scrolls vertically, so the composer stays visible on a phone. After the first turn, the remaining questions scroll horizontally in one row. The column is at most 48rem.
 
 ## Motion and reduced motion
 

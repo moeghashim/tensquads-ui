@@ -14,7 +14,7 @@ npx tensquads-ui add dashboard        # writes src/tensquads/dashboard/, then pr
 npx tensquads-ui docs StatTile        # one component page; `docs` alone prints the index
 ```
 
-`npx tensquads-ui add live-chat` adds a chat that draws UI, with its server route: after the command you see sample answers with UI, without a model key. Put `ANTHROPIC_API_KEY` in `.env.local` and your store data in `live-chat/data.ts`. Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.
+`npx tensquads-ui add live-chat` copies the [chat page and server route](templates/live-chat/README.md#copy-it). Follow the printed steps, start the dev server and select a starter question. The sample replies show UI without a model key. Put `ANTHROPIC_API_KEY` in `.env.local` and your store data in `live-chat/data.ts`. Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.
 
 `add <template> [dir]` also writes each sibling folder that the template imports. It never replaces a changed file without `--force`, and `--dry-run` writes nothing.
 
@@ -328,6 +328,8 @@ Check the [consumer requirements](#requirements) before setting up an App Router
    - **Images in copied templates:** `makePhoto` in `templates/onboarding/data/menus.ts` accepts both a Vite URL string and a Next.js static image import object (`{ src: string }`), so the onboarding template works in Vite and Next.js without edits.
 
 7. **Add a chat route (`app/api/chat/route.ts`):**
+
+   If you ran `add live-chat`, follow its printed route instructions and skip this step. The examples below are for a custom chat.
 
    ```ts
    import { createChatHandler } from "@tensquads/ui/openui/server";
