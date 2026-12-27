@@ -74,16 +74,19 @@ export function createChatHandler({
 		try {
 			context = { request, ...(await readOpenUIRequest(request)) };
 			const { locale, turns } = context;
-			if (turns.at(-1)?.role !== "user") return failure("missing_user_turn", 400);
+			const last = turns.at(-1);
+			if (last?.role !== "user" || !last.content.trim()) return failure("missing_user_turn", 400);
 			if (active) {
 				prompts[locale] ??= buildSystemPrompt({ locale, mode: "chat", persona, components, extra });
 				systemPrefix = prompts[locale];
 				const value =
 					typeof data === "function" ? await (data as (c: ChatHandlerContext) => unknown)(context) : data;
-				system =
-					value === undefined || value === null
-						? systemPrefix
-						: `${systemPrefix}\n\n${DATA_LINE[locale]}\n${JSON.stringify(value)}`;
+				system = systemPrefix ?? "";
+				if (value !== undefined && value !== null) {
+					const json: string | undefined = JSON.stringify(value);
+					if (json === undefined) throw new Error("data cannot be written as JSON.");
+					system = `${system}\n\n${DATA_LINE[locale]}\n${json}`;
+				}
 			} else {
 				console.warn("createChatHandler has no provider, so it streams a sample reply.");
 				const reply = typeof sample === "function" ? await sample(context) : (sample ?? SAMPLE[locale]);
@@ -100,17 +103,40 @@ export function createChatHandler({
 		}
 		try {
 			return await streamOpenUIResponse({
-				provider: active,
+				provider: withText(active),
 				system,
 				systemPrefix,
 				turns: context.turns,
 				signal: request.signal,
 			});
 		} catch (error) {
-			console.error(error);
+			if (!request.signal.aborted) console.error(error);
 			const refused = (error as { code?: unknown } | null)?.code === "refusal";
 			return failure(refused ? "refusal" : "provider_error", 502);
 		}
+	};
+}
+
+/** Holds back blank text, and fails a reply that has nothing else, so that the error is still JSON. */
+function withText(provider: OpenUIStreamProvider): OpenUIStreamProvider {
+	return {
+		stream(input) {
+			const source = provider.stream(input);
+			async function* text() {
+				let held = "";
+				let visible = false;
+				for await (const chunk of source) {
+					if (visible) yield chunk;
+					else {
+						held += chunk;
+						visible = held.trim() !== "";
+						if (visible) yield held;
+					}
+				}
+				if (!visible) throw new Error("The provider ended without any text.");
+			}
+			return Object.assign(text(), { abort: () => source.abort?.() });
+		},
 	};
 }
 

@@ -471,7 +471,7 @@ export default {
 };
 ```
 
-The handler reads and checks the request, builds the chat prompt in its locale, streams the reply, and answers errors as `{ "error": code }`: `invalid_json`, `invalid_request`, `missing_user_turn` and `too_many_turns` (400), `body_too_large` (413), `server_error` (500, for example `data` failed), and `provider_error` or `refusal` (502). An error after the first text ends the stream with an error.
+The handler reads and checks the request, builds the chat prompt in its locale, streams the reply, and answers errors as `{ "error": code }`: `invalid_json`, `invalid_request`, `missing_user_turn` (also for a blank last turn) and `too_many_turns` (400), `body_too_large` (413), `server_error` (500, for example `data` failed), and `provider_error` (also for a reply without any visible text) or `refusal` (502). An error or a refusal after the first text ends the stream with an error.
 
 | Option | Meaning |
 | --- | --- |
@@ -483,6 +483,8 @@ The handler reads and checks the request, builds the chat prompt in its locale, 
 | `sample` | Replaces the sample reply: a string, or a function of `{ request, turns, locale }`. Say in it that it is a sample. |
 
 Check who sends a request before you call the handler, and read `data` for that person only.
+
+A reply can show an [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md). `approvalId` and `contentHash` in a reply are text that a model wrote. Before the server acts on a decision, it must check both against its own record of the request. An id that the model made up is not a platform approval. The decision comes back as an [action turn](packages/ui/src/react/Chat/Chat.md#how-an-action-reads-to-the-model).
 
 ### A custom route
 
@@ -523,7 +525,7 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 - `locale` (`"en" | "ar"`, required): the language of the reply, the figures and the examples. The rules of the prompt are in English in both locales. For Arabic, pass `locale: "ar"` and send Arabic user content.
 - `mode` (`"ui" | "chat"`, default `"ui"`): `"ui"` returns OpenUI Lang only; `"chat"` teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md) (Markdown prose with fenced ```` ```openui ```` blocks).
 - `components` (`"chat" | "all" | readonly string[]`): the components that the prompt lists. The default is `"chat"` in `mode: "chat"` and `"all"` in `mode: "ui"`. `"chat"` is a set of 30 components that answer questions. In it, a long signature stops after the arguments that a chat needs; the arguments that it leaves out are optional. A list of names lists those components (with the same short signatures in chat mode), and an unknown name throws an error that says which names exist. Every component still works in a reply, also one that the prompt does not list.
-- `library` (optional): custom OpenUI library. The prompt lists its own components. Omit it on the server to use the built-in server-safe component registry (no React required).
+- `library` (optional): custom OpenUI library. The prompt lists its own components. It must have `components` and `toSpec()`, as every lang-core library does. Omit it on the server to use the built-in server-safe component registry (no React required).
 - `persona` (optional): preamble placed before the rules to set the assistant's role and voice.
 - `extra` (optional): text appended at the end. Use it to add domain rules or steer the model toward named components:
 
@@ -536,7 +538,7 @@ const system = buildSystemPrompt({
 });
 ```
 
-`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, an optional `model` (defaults to `DEFAULT_ANTHROPIC_MODEL`, `"claude-haiku-5-5"`), and optional `options.maxTokens` (defaults to `DEFAULT_ANTHROPIC_MAX_TOKENS`, `8192`, a limit and not a target) and `options.effort` (`"low"` by default, up to `"max"`). A `maxTokens` that is not a positive integer throws `AnthropicProviderConfigError` (`code: "invalid_max_tokens"`) before any request. The provider turns thinking off only for `claude-haiku-5-5` at `high` effort or below; other models, such as `claude-sonnet-5-6` and `claude-opus-5-6`, do not accept that setting. It asks the API to cache the fixed part of the system text. A refusal without text throws `AnthropicProviderRefusalError` (`code: "refusal"`):
+`streamOpenUIResponse` returns plain text and supports request cancellation. `createAnthropicProvider(apiKey, model?, options?)` takes a server-side API key, an optional `model` (defaults to `DEFAULT_ANTHROPIC_MODEL`, `"claude-haiku-5-5"`), and optional `options.maxTokens` (defaults to `DEFAULT_ANTHROPIC_MAX_TOKENS`, `8192`, a limit and not a target) and `options.effort` (`"low"` by default, up to `"max"`). A `maxTokens` that is not a positive integer throws `AnthropicProviderConfigError` (`code: "invalid_max_tokens"`) before any request. The provider turns thinking off only for `claude-haiku-5-5` at `high` effort or below; other models, such as `claude-sonnet-5-6` and `claude-opus-5-6`, do not accept that setting. It asks the API to cache the fixed part of the system text. A refusal, also after some text, throws `AnthropicProviderRefusalError` (`code: "refusal"`):
 
 ```ts
 const provider = createAnthropicProvider(apiKey, "claude-sonnet-5-6", { effort: "medium" });
@@ -565,7 +567,7 @@ interface OpenUIStreamProvider {
 - `input.turns` is the validated `OpenUIRequestTurn[]` array from `readOpenUIRequest`, where each turn is `{ role: "user" | "assistant"; content: string }` (any `ChatActionTurn` has already been converted into a `"user"` turn).
 - `input.signal` is the optional `AbortSignal` forwarded from `streamOpenUIResponse` (for example `request.signal`).
 - Each yielded `string` is a text chunk of the reply: raw OpenUI Lang in `"ui"` mode, or Markdown prose with fenced ```` ```openui ```` blocks in `"chat"` mode. `streamOpenUIResponse` encodes each chunk as UTF-8 into the `text/plain` response body.
-- `abort` cancels the upstream request or stream. After the first iterator read completes, `streamOpenUIResponse` listens for `signal` aborts and calls only `stream.abort?.()`. The provider must check `signal.aborted` and watch `signal` while starting the request and awaiting the first chunk. A provider without an `abort` hook must watch `signal` throughout generation. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
+- `abort` cancels the upstream request or stream. `streamOpenUIResponse` listens for `signal` aborts before it reads the first chunk and calls `stream.abort?.()`. An abort before the first chunk rejects with the reason of the signal, and the helper does not wait for the provider. With a signal that is already aborted, it does not call `stream()`. The provider must check `signal.aborted` and watch `signal` while starting the request and awaiting the first chunk. A provider without an `abort` hook must watch `signal` throughout generation. When the client cancels the response stream or an iterator read fails, the helper calls `stream.abort?.()` and then `iterator.return?.()` to close the iterator.
 - **Error handling:** `streamOpenUIResponse` awaits the first chunk before returning the `Response`. If `stream()` throws, the helper rejects its promise. If the first `next()` rejects, the helper closes the stream and rejects its promise. The route handler can return an HTTP error status in either case. If a later chunk rejects after streaming begins, `streamOpenUIResponse` closes the stream and errors the `ReadableStream` controller.
 
 Example provider wrapping `fetch`:

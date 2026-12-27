@@ -8,6 +8,7 @@ export async function streamOpenUIResponse({
 	turns,
 	signal,
 }: OpenUIStreamInput): Promise<Response> {
+	signal?.throwIfAborted();
 	const stream = provider.stream({ system, systemPrefix, turns, signal });
 	const iterator = stream[Symbol.asyncIterator]();
 	let closing: Promise<void> | undefined;
@@ -19,16 +20,38 @@ export async function streamOpenUIResponse({
 				await iterator.return?.();
 			}
 		})());
+	// Set only while the first chunk is awaited: a provider can ignore the signal and never answer.
+	let cancelWait: ((reason: unknown) => void) | undefined;
+	const cancelled = new Promise<never>((_, reject) => {
+		cancelWait = reject;
+	});
+	const abort = () => {
+		try {
+			stream.abort?.();
+		} finally {
+			cancelWait?.(signal?.reason);
+		}
+	};
+	const unlisten = () => signal?.removeEventListener("abort", abort);
+	signal?.addEventListener("abort", abort, { once: true });
+	if (signal?.aborted) abort();
+	const readFirst = async () => {
+		let next = await iterator.next();
+		while (!next.done && next.value === "" && !signal?.aborted) next = await iterator.next();
+		return next;
+	};
 	let first: IteratorResult<string>;
 	try {
-		first = await iterator.next();
+		first = await Promise.race([readFirst(), cancelled]);
 	} catch (error) {
-		await close();
+		unlisten();
+		// The iterator of a pending read can return only after that read, so an abort does not wait.
+		if (signal?.aborted) void iterator.return?.().catch(() => {});
+		else await close();
 		throw error;
 	}
+	cancelWait = undefined;
 	const encoder = new TextEncoder();
-	const abort = () => stream.abort?.();
-	signal?.addEventListener("abort", abort, { once: true });
 	const body = new ReadableStream<Uint8Array>({
 		async start(controller) {
 			try {
@@ -45,11 +68,11 @@ export async function streamOpenUIResponse({
 					controller.error(error);
 				}
 			} finally {
-				signal?.removeEventListener("abort", abort);
+				unlisten();
 			}
 		},
 		cancel() {
-			signal?.removeEventListener("abort", abort);
+			unlisten();
 			return close();
 		},
 	});

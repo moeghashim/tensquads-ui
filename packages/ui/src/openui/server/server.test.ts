@@ -167,6 +167,69 @@ describe("OpenUI server helpers", () => {
 		expect(receivedSystem).toBe("prompt");
 	});
 
+	it("skips empty chunks before the response, and keeps an empty stream empty", async () => {
+		const failure = new Error("down");
+		const broken = {
+			async *stream() {
+				yield "";
+				throw failure;
+			},
+		};
+		await expect(streamOpenUIResponse({ provider: broken, system: "s", turns: [] })).rejects.toBe(failure);
+		const empty = {
+			async *stream() {
+				yield "";
+			},
+		};
+		const response = await streamOpenUIResponse({ provider: empty, system: "s", turns: [] });
+		expect(response.status).toBe(200);
+		await expect(response.text()).resolves.toBe("");
+	});
+
+	it.each([true, false])("stops waiting for a first chunk that never arrives (abort hook: %s)", async (hook) => {
+		const controller = new AbortController();
+		const added = vi.spyOn(controller.signal, "addEventListener");
+		const removed = vi.spyOn(controller.signal, "removeEventListener");
+		const abort = vi.fn();
+		const close = vi.fn(() => new Promise<never>(() => {}));
+		const provider: OpenUIStreamProvider = {
+			stream: () =>
+				Object.assign(
+					{ [Symbol.asyncIterator]: () => ({ next: () => new Promise<never>(() => {}), return: close }) },
+					hook ? { abort } : {},
+				),
+		};
+		const response = streamOpenUIResponse({ provider, system: "s", turns: [], signal: controller.signal });
+		controller.abort();
+		await expect(response).rejects.toMatchObject({ name: "AbortError" });
+		expect(abort).toHaveBeenCalledTimes(hook ? 1 : 0);
+		expect(close).toHaveBeenCalledOnce();
+		expect(removed).toHaveBeenCalledWith("abort", added.mock.calls[0]?.[1]);
+	});
+
+	it("does not start a provider for a signal that is already aborted", async () => {
+		const stream = vi.fn();
+		await expect(
+			streamOpenUIResponse({ provider: { stream }, system: "s", turns: [], signal: AbortSignal.abort() }),
+		).rejects.toMatchObject({ name: "AbortError" });
+		expect(stream).not.toHaveBeenCalled();
+	});
+
+	it.each(["done", "failed", "cancelled"])("removes the abort listener when the stream is %s", async (end) => {
+		const controller = new AbortController();
+		const removed = vi.spyOn(controller.signal, "removeEventListener");
+		const provider = {
+			async *stream() {
+				yield "a";
+				if (end === "failed") throw new Error("down");
+			},
+		};
+		const response = await streamOpenUIResponse({ provider, system: "s", turns: [], signal: controller.signal });
+		if (end === "cancelled") await response.body?.cancel();
+		else await response.text().catch(() => {});
+		expect(removed).toHaveBeenCalledWith("abort", expect.any(Function));
+	});
+
 	it("calls only the provider abort hook when the signal aborts", async () => {
 		const signal = new AbortController();
 		const pending = waitPoint();

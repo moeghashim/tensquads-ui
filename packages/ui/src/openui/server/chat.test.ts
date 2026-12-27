@@ -119,6 +119,7 @@ describe("createChatHandler", () => {
 	it.each([
 		["{", 400, "invalid_json"],
 		[{ turns: [] }, 400, "missing_user_turn"],
+		[{ turns: [{ role: "user", content: " \n " }] }, 400, "missing_user_turn"],
 		[{ turns: [{ role: "assistant", content: "Hi" }] }, 400, "missing_user_turn"],
 		[{ turns: Array(MAX_TURNS + 1).fill({ role: "user", content: "x" }) }, 400, "too_many_turns"],
 		[{ turns: [{ role: "user", content: "x".repeat(MAX_BODY_BYTES) }] }, 413, "body_too_large"],
@@ -153,5 +154,54 @@ describe("createChatHandler", () => {
 		const response = await handler(ask());
 		expect(response.status).toBe(500);
 		expect(await response.json()).toEqual({ error: "server_error" });
+	});
+
+	it.each([[[]], [["", ""]], [[" ", "\n"]]])("answers a reply without visible text as JSON (%j)", async (chunks) => {
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const provider: OpenUIStreamProvider = {
+			async *stream() {
+				yield* chunks;
+			},
+		};
+		const response = await createChatHandler({ provider })(ask());
+		expect(response.status).toBe(502);
+		expect(await response.json()).toEqual({ error: "provider_error" });
+	});
+
+	it("keeps the leading space of a reply that has text", async () => {
+		const provider: OpenUIStreamProvider = {
+			async *stream() {
+				yield* ["", "\n", "Hi", " there"];
+			},
+		};
+		await expect((await createChatHandler({ provider })(ask())).text()).resolves.toBe("\nHi there");
+	});
+
+	it("answers an error after an empty chunk as JSON", async () => {
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const provider: OpenUIStreamProvider = {
+			async *stream() {
+				yield "";
+				throw new Error("down");
+			},
+		};
+		const response = await createChatHandler({ provider })(ask());
+		expect(response.status).toBe(502);
+		expect(await response.json()).toEqual({ error: "provider_error" });
+	});
+
+	it.each([Symbol("data"), () => "data"])("answers data that JSON cannot write as a failure (%s)", async (value) => {
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const { provider, inputs } = recorder();
+		const response = await createChatHandler({ provider, data: () => value })(ask());
+		expect(response.status).toBe(500);
+		expect(await response.json()).toEqual({ error: "server_error" });
+		expect(inputs).toEqual([]);
+	});
+
+	it("takes an undefined result of data as no data", async () => {
+		const { provider, inputs } = recorder();
+		await (await createChatHandler({ provider, data: () => undefined })(ask())).text();
+		expect(inputs[0]?.system).toBe(inputs[0]?.systemPrefix);
 	});
 });
