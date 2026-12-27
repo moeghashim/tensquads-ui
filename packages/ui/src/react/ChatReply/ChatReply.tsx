@@ -131,14 +131,14 @@ function OpenUIBlock({
 	finished: boolean;
 }) {
 	const ref = useRef<HTMLDivElement>(null);
-	// A block that drew something once is not at fault when the reader dismisses it.
+	// A finished block that drew something is not at fault when the reader then dismisses it.
 	const drew = useRef(false);
 	const [faulty, setFaulty] = useState(false);
 	useEffect(() => {
 		const block = ref.current;
 		if (!block) return;
 		const check = () => {
-			drew.current ||= !drawsNothing(block);
+			drew.current ||= finished && !drawsNothing(block);
 			setFaulty(finished && !drew.current);
 		};
 		check();
@@ -291,10 +291,12 @@ function tableStart(header: string, delimiter: string): Align[] | undefined {
 
 /** A header line that streams in, before the line of dashes under it is complete. */
 function pendingTable(lines: Lines, index: number): boolean {
-	if (!(lines.at(index) ?? "").trimStart().startsWith("|")) return false;
-	if (index === lines.length - 1) return true;
+	const line = lines.at(index) ?? "";
+	if (!line.includes("|")) return false;
+	// A line without its end is a header only when it starts with a bar.
+	if (index === lines.length - 1) return line.trimStart().startsWith("|");
 	const next = lines.at(index + 1) ?? "";
-	return index === lines.length - 2 && /^[ \t|:-]*$/.test(next) && !tableStart(lines.at(index) ?? "", next);
+	return index === lines.length - 2 && /^[ \t|:-]*$/.test(next) && !tableStart(line, next);
 }
 
 function readListBody(lines: Lines, start: number, item: NonNullable<ReturnType<typeof listItem>>) {
@@ -487,7 +489,8 @@ function renderBlocks(source: string, context: BlockContext, prefix = "", conten
 			index < lines.length &&
 			isParagraphLine(lineAt(index)) &&
 			!pendingFence(index) &&
-			!tableStart(lineAt(index), lineAt(index + 1))
+			!tableStart(lineAt(index), lineAt(index + 1)) &&
+			!(context.streaming && pendingTable({ length: lines.length, at: lineAt }, index))
 		) {
 			paragraph.push(lineAt(index++).trim());
 		}

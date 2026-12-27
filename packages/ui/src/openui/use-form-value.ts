@@ -14,7 +14,6 @@ export function useFormValue<T extends string | boolean>(
 	const setFieldValue = useSetFieldValue();
 	const isStreaming = useIsStreaming();
 	const tracker = useContext(FieldTrackerContext);
-	const previousName = useRef(name);
 	const userChanged = useRef(false);
 	const [value, setValue] = useState<T>(defaultValue);
 	useEffect(() => {
@@ -24,14 +23,8 @@ export function useFormValue<T extends string | boolean>(
 		}
 	}, [formName, componentType, name, defaultValue, preserveUserChanges, setFieldValue]);
 	useEffect(() => {
-		if (!formName || !tracker) return;
-		if (previousName.current !== name) tracker.rename(formName, previousName.current);
-		previousName.current = name;
-		return tracker.show(formName, name);
+		if (formName) return tracker?.show(formName, name);
 	}, [tracker, formName, name]);
-	useEffect(() => {
-		if (formName && !isStreaming) tracker?.settle(formName, name);
-	}, [tracker, formName, name, isStreaming]);
 	const onValueChange = useCallback(
 		(next: T) => {
 			userChanged.current = true;

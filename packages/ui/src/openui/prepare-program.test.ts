@@ -134,3 +134,32 @@ c = BarChart([{label: "الأحد", value: 5}], null, [0, 0], "يومي")`;
 		expect(stats.questions - before).toBeLessThan(12);
 	});
 });
+
+describe("a repair only when the value is proved to fit", () => {
+	const points = '[{label:"Mon",value:1},{label:"Tue",value:2}]';
+
+	it("moves a referenced value to the place of its own type", () => {
+		expect(repair(`root = BarChart(${points}, h)\nh = [0,0]`)).toBe(`root = BarChart(${points}, null, h)\nh = [0,0]`);
+	});
+
+	it.each(["[true]", '[{key:"x"}]', '["a", "b"]', "[1, 2, 3]", "[0]", "[$x, 1]"])(
+		"leaves a call with %s where keys go",
+		(value) => {
+			for (const program of [
+				`root = BarChart(${points}, ${value})`,
+				`root = BarChart(${points}, h)\nh = ${value}`,
+			]) {
+				expect(repair(program)).toBe(program);
+			}
+		},
+	);
+
+	it.each([16, 40])("bounds the work for names that double %i times", (depth) => {
+		const names = Array.from({ length: depth }, (_, i) => `x${i + 1} = [x${i}, x${i}]`);
+		const program = `root = BarChart(x${depth})\nx0 = ["a"]\n${names.join("\n")}`;
+		const counted = preparer(createTensquadsLibrary("en").toJSONSchema());
+		expect(counted.prepare(program)).toBe(program);
+		expect(counted.stats.work).toBeGreaterThan(0);
+		expect(counted.stats.work).toBeLessThan(depth * 20_000);
+	});
+});

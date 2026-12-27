@@ -406,7 +406,9 @@ describe("BarChart", () => {
 			);
 			const onError = vi.fn();
 			const { getByText } = render(<TensquadsRenderer stream={fixture} locale={locale} onError={onError} />);
-			expect(getByText(locale === "en" ? "Revenue" : "الإيرادات")).toBeInTheDocument();
+			expect(
+				getByText(locale === "en" ? "Revenue" : "الإيرادات", { selector: ".ts-titled-chart__title" }),
+			).toBeInTheDocument();
 			expect(onError).toHaveBeenCalledWith([]);
 			cleanup();
 		}

@@ -1,6 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { inTimeOrder } from "../react/BarChart/time-order.js";
 import { TensquadsRenderer } from "./TensquadsRenderer.js";
 
 afterEach(cleanup);
@@ -75,23 +74,9 @@ describe("the bars of a reply", () => {
 		["a number", "0", [true, false, false]],
 		["a label", '"Tue"', [false, true, false]],
 		["a pair", "[1, 2]", [false, true, true]],
-		["nothing over days in order", "null", [false, false, true]],
+		["nothing without a highlight", "null", [false, false, false]],
 	])("highlights by %s", (_, highlight, expected) => {
 		expect(strong(`root = BarChart(${points(["Mon", "Tue", "Wed"])}, [], ${highlight})`)).toEqual(expected);
-	});
-
-	it("highlights no bar by default when the times are not in order", () => {
-		expect(strong(`root = BarChart(${points(["20-23", "17-20", "12-14"])})`)).toEqual([false, false, false]);
-	});
-
-	it("reads the order of days, months, dates, hours and years", () => {
-		expect(inTimeOrder(["Sat", "Sun", "Mon"])).toBe(true);
-		expect(inTimeOrder(["الخميس", "الأربعاء"])).toBe(false);
-		expect(inTimeOrder(["Nov", "Dec", "Jan"])).toBe(true);
-		expect(inTimeOrder(["3 Dec", "11 Dec"])).toBe(true);
-		expect(inTimeOrder(["١٢-١٤", "١٤-١٧"])).toBe(true);
-		expect(inTimeOrder(["2026", "2025"])).toBe(false);
-		expect(inTimeOrder(["Smash", "Fries"])).toBeUndefined();
 	});
 });
 

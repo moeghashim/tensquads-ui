@@ -355,4 +355,5 @@
 			flex-wrap: wrap;
 		}
 	}
+	[data-title-pending] .ts-task-queue__heading { visibility: hidden; }
 }

@@ -1,6 +1,7 @@
-// The text step before the parser: it cuts a program that streams in to its complete parts, and it reads a call with
+// The text step before the parser: it cuts an unfinished program to its complete parts, and it reads a call with
 // skipped optional arguments in the one way that fits. It only drops an unfinished end and inserts `null`.
-// It never changes a value or an order. The parser is the judge of what fits: each question to it is one small program.
+// It never changes a value or an order. The parser says that a call is at fault, and a value moves to another
+// argument only when the schema of that argument proves that it fits. A wrong repair is worse than none.
 
 import {
 	type ASTNode,
@@ -18,8 +19,13 @@ type Param = { name: string; schema: Schema; skippable: boolean };
 type Component = { params: Param[]; control: boolean };
 
 const CACHE_LIMIT = 4000;
+/** The longest argument, with its names written out, that the repair reads. Names that repeat grow without bound. */
+const VALUE_LIMIT = 5000;
 /** A value that is only known when the program runs. The parser does not check it. */
 const RUNTIME = "$__runtime";
+const UNKNOWN: ASTNode = { k: "StateRef", n: RUNTIME };
+/** Components that send what they hold. */
+const SENDS = /\b(?:Form|ApprovalCard)\s*\(/;
 
 function readComponents(schema: LibraryJSONSchema): Map<string, Component> {
 	const components = new Map<string, Component>();
@@ -52,41 +58,68 @@ function stubCall(components: Map<string, Component>): string {
 	return RUNTIME;
 }
 
-function matchesType(option: Schema, value: ASTNode): boolean {
-	const literals = "const" in option ? [option["const"]] : (option["enum"] as unknown[] | undefined);
-	if (literals) return (value.k === "Str" || value.k === "Num" || value.k === "Bool") && literals.includes(value.v);
-	const kinds: Record<string, ASTNode["k"]> = {
-		string: "Str",
-		number: "Num",
-		integer: "Num",
-		boolean: "Bool",
-		array: "Arr",
-		object: "Obj",
-	};
-	const kind = kinds[option["type"] as string];
-	return !kind || kind === value.k;
-}
-
 /** The types of a slot, with nested unions flattened. */
 function options(schema: Schema): Schema[] {
 	const union = (schema["anyOf"] ?? schema["oneOf"]) as Schema[] | undefined;
 	return union ? union.flatMap(options) : [schema];
 }
 
+/** True only when the value certainly has the type of the schema. */
+function proves(value: ASTNode, schema: Schema): boolean {
+	if (schema["anyOf"] ?? schema["oneOf"]) return options(schema).some((option) => proves(value, option));
+	if (typeof schema["$ref"] === "string") return value.k === "Comp" && schema["$ref"].endsWith(`/${value.name}`);
+	const literals = "const" in schema ? [schema["const"]] : (schema["enum"] as unknown[] | undefined);
+	if (literals) return (value.k === "Str" || value.k === "Num" || value.k === "Bool") && literals.includes(value.v);
+	switch (schema["type"]) {
+		case undefined:
+			return true;
+		case "null":
+			return value.k === "Null";
+		case "string":
+			return value.k === "Str";
+		case "number":
+			return value.k === "Num";
+		case "integer":
+			return value.k === "Num" && Number.isInteger(value.v);
+		case "boolean":
+			return value.k === "Bool";
+		case "array": {
+			if (value.k !== "Arr") return false;
+			const { length } = value.els;
+			if (length < Number(schema["minItems"] ?? 0) || length > Number(schema["maxItems"] ?? length)) return false;
+			const prefix = (schema["prefixItems"] ?? []) as Schema[];
+			return value.els.every((element, index) => {
+				const slot = prefix[index] ?? (schema["items"] as Schema | false | undefined);
+				return slot === undefined || (slot !== false && proves(element, slot));
+			});
+		}
+		case "object": {
+			if (value.k !== "Obj") return false;
+			const properties = (schema["properties"] ?? {}) as Record<string, Schema>;
+			const others = schema["additionalProperties"] as Schema | boolean | undefined;
+			const keys = new Set(value.entries.map(([key]) => key));
+			return (
+				((schema["required"] ?? []) as string[]).every((key) => keys.has(key)) &&
+				value.entries.every(([key, entry]) => {
+					const slot = properties[key] ?? others;
+					return typeof slot === "object" ? proves(entry, slot) : slot !== false;
+				})
+			);
+		}
+		default:
+			return false;
+	}
+}
+
 /**
- * The parser does not check a slot with a union of types, so a moved value must have one of its types.
- * When a free text is one of several types, a moved text fits only "maybe".
+ * Whether a value can move to an argument. When a free text is one of several types of the argument, a moved text
+ * fits only "maybe": it says nothing about what the text means.
  */
 function movedFit(schema: Schema, value: ASTNode): boolean | "maybe" {
-	if (!(schema["anyOf"] ?? schema["oneOf"]) || value.k === "StateRef") return true;
+	if (!proves(value, schema)) return false;
 	const typed = options(schema).filter((option) => option["type"] !== "null");
-	if (typed.every((option) => "const" in option)) return typed.some((option) => matchesType(option, value));
-	if (typed.length === 1) return matchesType(typed[0]!, value);
-	const matches = typed.filter((option) => matchesType(option, value));
-	// A free text among several types says nothing about what the text means.
-	return matches.every((option) => option["type"] === "string" && !option["enum"])
-		? matches.length > 0 && "maybe"
-		: true;
+	const freeText = (option: Schema) => option["type"] === "string" && !option["enum"] && !("const" in option);
+	return typed.length > 1 && typed.filter((option) => proves(value, option)).every(freeText) ? "maybe" : true;
 }
 
 function parseSource(source: string): ASTNode | undefined {
@@ -102,17 +135,17 @@ function createPreparer(schema: LibraryJSONSchema) {
 	const stub = stubCall(components);
 	const parser = createStreamingParser(schema);
 	const answers = new Map<string, boolean>();
-	const stats = { questions: 0 };
+	/** For tests: the questions to the parser, and the characters of the values that were written out. */
+	const stats = { questions: 0, work: 0 };
 
-	/** Asks the parser whether a value fits one argument. An open value is one that still streams in. */
-	function ask(component: string, index: number, value: string, open: boolean): boolean {
-		const key = `${component}\n${index}\n${open}\n${value}`;
+	/** Asks the parser whether a value fits one argument. */
+	function ask(component: string, index: number, value: string): boolean {
+		const key = `${component}\n${index}\n${value}`;
 		let answer = answers.get(key);
 		if (answer === undefined) {
 			const path = `/${components.get(component)!.params[index]!.name}`;
-			const program = `root = ${component}(${"null, ".repeat(index)}${value}${open ? "" : ")"}`;
 			stats.questions += 1;
-			const { errors } = parser.set(program, !open).meta;
+			const { errors } = parser.set(`root = ${component}(${"null, ".repeat(index)}${value})`, true).meta;
 			answer = !errors.some(
 				(error) =>
 					error.statementId === "root" &&
@@ -129,6 +162,7 @@ function createPreparer(schema: LibraryJSONSchema) {
 	function place(
 		params: Param[],
 		count: number,
+		/** The call can still get arguments, so a required one can be missing. */
 		open: boolean,
 		fit: (argument: number, param: number) => boolean,
 	): number[] | "none" | "several" {
@@ -167,66 +201,85 @@ function createPreparer(schema: LibraryJSONSchema) {
 	/** Offsets and texts to insert, for all calls of a program. */
 	function repair(source: string, statements: Statement[], cutCall: Node | undefined): [number, number][] {
 		const named = new Map(statements.map((statement) => [statement.name, statement]));
-		const printed = new Map<string, string | undefined>();
+		const resolvedNames = new Map<string, ASTNode | undefined>();
+		const written = new Map<ASTNode, string | undefined>();
 		const insertions: [number, number][] = [];
 
-		function print(node: ASTNode, seen: Set<string>): string | undefined {
+		/** The node with its names replaced by what they point to. The nodes of a name are shared, not copied. */
+		function resolve(node: ASTNode, seen: Set<string>): ASTNode | undefined {
 			switch (node.k) {
 				case "Str":
-					return JSON.stringify(node.v);
 				case "Num":
 				case "Bool":
-					return String(node.v);
 				case "Null":
-					return "null";
+					return node;
 				case "Arr":
-					return `[${node.els.flatMap((element) => print(element, seen) ?? []).join(", ")}]`;
+					return { k: "Arr", els: node.els.flatMap((element) => resolve(element, seen) ?? []) };
 				case "Obj":
-					return `{${node.entries.map(([key, value]) => `${JSON.stringify(key)}: ${print(value, seen) ?? "null"}`).join(", ")}}`;
+					return {
+						k: "Obj",
+						entries: node.entries.map(([key, value]) => [key, resolve(value, seen) ?? { k: "Null" }]),
+					};
 				case "Comp":
-					return node.fn || node.name === "Action" ? RUNTIME : stub;
+					return node.fn || ["Action", "Query", "Mutation"].includes(node.name) ? UNKNOWN : node;
 				case "Ref":
-					return printName(node.n, seen);
+					return resolveName(node.n, seen);
 				default:
-					return RUNTIME;
+					return UNKNOWN;
 			}
 		}
 
 		/** What a name points to, or undefined while nothing defines it. */
-		function printName(name: string, seen: Set<string>): string | undefined {
+		function resolveName(name: string, seen: Set<string>): ASTNode | undefined {
 			const statement = named.get(name);
 			if (!statement || seen.has(name)) return undefined;
-			if (printed.has(name)) return printed.get(name);
+			if (resolvedNames.has(name)) return resolvedNames.get(name);
 			const { start, end } = statement.expression;
 			const node = parseSource(source.slice(start, end));
-			let text: string | undefined;
-			if (node?.k === "Comp" && (node.name === "Query" || node.name === "Mutation")) text = RUNTIME;
-			else if (node) text = print(node, new Set(seen).add(name));
-			printed.set(name, text);
-			return text;
+			const resolved = node && resolve(node, new Set(seen).add(name));
+			resolvedNames.set(name, resolved);
+			return resolved;
+		}
+
+		/** The text of a resolved node for a question to the parser, or undefined when it is too long. */
+		function write(node: ASTNode): string | undefined {
+			if (written.has(node)) return written.get(node);
+			let length = 0;
+			const inner = (child: ASTNode) => {
+				const text = length > VALUE_LIMIT ? undefined : write(child);
+				length += text?.length ?? VALUE_LIMIT + 1;
+				return text;
+			};
+			let text: string;
+			if (node.k === "Str") text = JSON.stringify(node.v);
+			else if (node.k === "Num" || node.k === "Bool") text = String(node.v);
+			else if (node.k === "Null") text = "null";
+			else if (node.k === "Arr") text = `[${node.els.map(inner).join(", ")}]`;
+			else if (node.k === "Obj") {
+				text = `{${node.entries.map(([key, value]) => `${JSON.stringify(key)}: ${inner(value)}`).join(", ")}}`;
+			} else text = node.k === "Comp" ? stub : RUNTIME;
+			const whole = length > VALUE_LIMIT || text.length > VALUE_LIMIT ? undefined : text;
+			stats.work += whole?.length ?? 0;
+			written.set(node, whole);
+			return whole;
 		}
 
 		function visit(call: Node) {
 			const component = components.get(call.name!);
-			const open = call.end === undefined || call === cutCall;
 			if (!component) return;
-			const values: { item: Item; node: ASTNode; text: string; open: boolean }[] = [];
-			for (const [index, item] of call.items.entries()) {
-				const raw = source.slice(item.start, item.end);
-				const streaming = !item.complete && call.end === undefined && index === call.items.length - 1;
-				const node = parseSource(raw);
-				// A half name or number can still become something else.
-				if (streaming && !item.node && !raw.startsWith('"')) continue;
-				if (!node) return;
-				const text = streaming ? raw : print(node, new Set());
-				if (text === undefined) return;
-				values.push({ item, node, text, open: streaming });
+			const values: { item: Item; node: ASTNode; text: string }[] = [];
+			for (const item of call.items) {
+				const parsed = parseSource(source.slice(item.start, item.end));
+				const node = parsed && resolve(parsed, new Set());
+				const text = node && write(node);
+				if (!node || text === undefined) return;
+				values.push({ item, node, text });
 			}
 			const { params } = component;
 			const count = values.length;
 			if (!count || count > params.length) return;
-			const asked = (argument: number, param: number) =>
-				ask(call.name!, param, values[argument]!.text, values[argument]!.open);
+			const open = call.end === undefined || call === cutCall;
+			const asked = (argument: number, param: number) => ask(call.name!, param, values[argument]!.text);
 			const faulty =
 				values.some((_, argument) => !asked(argument, argument)) ||
 				(!open && !params.slice(count).every((param) => param.skippable));
@@ -287,13 +340,20 @@ function createPreparer(schema: LibraryJSONSchema) {
 		return `${head}(${parts.join(", ")})`;
 	}
 
-	function prepare(text: string, { streaming = false }: PrepareOptions = {}): string {
+	function read(text: string, { streaming = false }: PrepareOptions = {}) {
 		let program = text;
 		let source = blankComments(program);
 		let statements = readStatements(source);
 		let cutCall: Node | undefined;
 		const last = statements.at(-1);
-		if (streaming && last && !last.terminated && !last.expression.complete) {
+		// Without the streaming flag, an open bracket or quote still means that the program stopped early. A program
+		// that can send something must not send a half, so it is cut too.
+		const open =
+			!!last &&
+			(streaming || SENDS.test(source)) &&
+			(last.expression.nodes.some((node) => node.end === undefined) ||
+				(!last.expression.complete && /^["']/.test(source.slice(last.expression.start))));
+		if (last && (open || (streaming && !last.terminated && !last.expression.complete))) {
 			const kept = cut(program, last);
 			program = program.slice(0, last.start) + kept;
 			source = blankComments(program);
@@ -306,10 +366,16 @@ function createPreparer(schema: LibraryJSONSchema) {
 			repaired += program.slice(copied, offset) + "null, ".repeat(nulls);
 			copied = offset;
 		}
-		return repaired + program.slice(copied);
+		const prepared = repaired + program.slice(copied);
+		// A program that stopped early: an open end, or a name that nothing defines.
+		const unfinished =
+			!streaming && SENDS.test(source) && (open || parser.set(prepared, true).meta.unresolved.length > 0);
+		return { program: prepared, unfinished };
 	}
 
-	return { prepare, stats };
+	const prepare = (text: string, options?: PrepareOptions) => read(text, options).program;
+
+	return { read, prepare, stats };
 }
 
 const preparers = new WeakMap<LibraryJSONSchema, ReturnType<typeof createPreparer>>();

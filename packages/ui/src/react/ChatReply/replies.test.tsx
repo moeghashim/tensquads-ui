@@ -21,6 +21,48 @@ const replies = ["before", "draft"].flatMap((set) =>
 const programs = (text: string) => [...text.matchAll(/```openui\n([\s\S]*?)\n```/g)].map((match) => match[1]!);
 const schema = createTensquadsLibrary("en").toJSONSchema();
 
+/** Parts that a chart or a list works out from all its items, so they change while the items arrive. */
+const DERIVED =
+	".ts-bar-chart__axis, .ts-visually-hidden, [aria-live], [class*='count'], [class*='__summary'], .ts-live-runs__subtitle, [data-title-pending] .ts-task-queue__heading";
+
+/** Each text, field value and highlighted bar that the OpenUI blocks show. */
+function valuesOf(container: HTMLElement): string[] {
+	return Array.from(container.querySelectorAll(".ts-chat-reply__openui"), (block) => {
+		const values: string[] = [];
+		const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			const value = node.textContent!.trim();
+			if (value && !node.parentElement!.closest(DERIVED)) values.push(value);
+		}
+		for (const field of block.querySelectorAll("input, textarea")) {
+			const { value, placeholder } = field as HTMLInputElement;
+			values.push(...[value, placeholder].filter(Boolean));
+		}
+		for (const bar of block.querySelectorAll(".ts-bar-chart__column:has(.ts-bar-chart__segment--strong)")) {
+			values.push(`highlighted ${bar.getAttribute("aria-label")}`);
+		}
+		return values;
+	}).flat();
+}
+
+/** What the reader has at the end: the text, the values and the elements in order. */
+function shown(container: HTMLElement) {
+	return {
+		values: valuesOf(container),
+		// Without the announcements of what arrived while the reply streamed.
+		text: Array.from(container.querySelectorAll(".ts-chat-reply__openui, .ts-chat-reply__markdown"), (part) => {
+			const copy = part.cloneNode(true) as Element;
+			for (const live of copy.querySelectorAll("[aria-live], .ts-visually-hidden")) live.remove();
+			return copy.textContent;
+		}),
+		elements: Array.from(
+			container.querySelectorAll(".ts-chat-reply__openui *"),
+			(element) =>
+				`${element.tagName} ${element.getAttribute("data-slot") ?? ""} ${element.hasAttribute("disabled")}`,
+		),
+	};
+}
+
 beforeAll(() => {
 	Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [] });
 	Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
@@ -49,13 +91,23 @@ describe("real replies", () => {
 	});
 
 	// Rendering at every character takes minutes, so the reply grows in small steps of changing size.
-	it.each(replies)("renders $id while it streams in", ({ text, locale }) => {
+	it.each(replies)("ends $id as a fresh render does, and shows nothing wrong on the way", async ({ text, locale }) => {
+		const fresh = render(<ChatReply reply={text} locale={locale} isStreaming={false} />);
+		const expected = shown(fresh.container);
+		const values = new Set(valuesOf(fresh.container));
+		fresh.unmount();
+
 		const errors = vi.spyOn(console, "error");
 		const view = render(<ChatReply reply="" locale={locale} isStreaming />);
+		const wrong = new Set<string>();
 		for (let end = 1; end < text.length; end += 1 + (end % 23)) {
 			view.rerender(<ChatReply reply={text.slice(0, end)} locale={locale} isStreaming />);
+			for (const value of valuesOf(view.container)) if (!values.has(value)) wrong.add(value);
 		}
-		act(() => view.rerender(<ChatReply reply={text} locale={locale} isStreaming={false} onError={() => {}} />));
+		// Controls turn on one tick after the stream ends.
+		await act(async () => view.rerender(<ChatReply reply={text} locale={locale} isStreaming={false} />));
+		expect(shown(view.container)).toEqual(expected);
+		expect([...wrong]).toEqual([]);
 		expect(errors).not.toHaveBeenCalled();
 		errors.mockRestore();
 	});

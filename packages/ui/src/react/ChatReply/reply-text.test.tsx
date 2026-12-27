@@ -78,3 +78,27 @@ describe("ChatReply fault line", () => {
 		await vi.waitFor(() => expect(onError.mock.calls.at(-1)?.[0].length).toBeGreaterThan(0));
 	});
 });
+
+describe("a block and a table that stream in", () => {
+	it("says that a block failed when its finished form draws nothing", async () => {
+		const prefix = '```openui\nroot = Card("T", [Badge("B")]';
+		const view = render(<ChatReply reply={prefix} isStreaming />);
+		expect(view.getByText("B")).toBeInTheDocument();
+		view.rerender(<ChatReply reply={`${prefix}, 42)\n\`\`\``} isStreaming={false} />);
+		expect(await view.findByText("This part could not be shown.")).toBeInTheDocument();
+	});
+
+	it.each(["Summary\n| A | B |\n|---|---|\n| 1 | 2 |", "A | B\n--|--\n1 | 2"])(
+		"shows no raw bar after the header line of %j",
+		(reply) => {
+			const view = render(<ChatReply reply="" isStreaming />);
+			for (let end = reply.indexOf("B") + 1; end <= reply.length; end += 1) {
+				const prefix = reply.slice(0, end);
+				if (!prefix.slice(prefix.indexOf("B")).includes("\n")) continue;
+				view.rerender(<ChatReply reply={prefix} isStreaming />);
+				expect(view.container.textContent, JSON.stringify(prefix)).not.toContain("|");
+			}
+			expect(view.getByRole("table")).toBeInTheDocument();
+		},
+	);
+});
