@@ -6,7 +6,7 @@ A full-height chat that draws charts, tables, approvals and forms, with its serv
 
 A header, the message log, the first questions, the composer, Stop, Retry and the error line. A reply holds text and UI. An approval or a form sends the choice as the next turn, and the block locks.
 
-Without a model key the route streams a sample reply for each first question, so you see real UI at once. The samples are replies that Claude gave to these questions with the sample data.
+English and Arabic offer the same four first questions about sales, waiting orders, a refund and adding a product. Without a model key, the route streams Claude’s recorded replies so you can watch the UI appear as each reply arrives.
 
 ## Files
 
@@ -80,7 +80,7 @@ For a Cloudflare Worker, `server/worker.ts` is the whole route. Set `ANTHROPIC_A
 
 ## Layout
 
-The page takes the whole height of the window. Only the log scrolls vertically, so the composer stays visible on a phone. After the first turn, the remaining questions scroll horizontally in one row. The column is at most 48rem.
+The page takes the whole height of the window. Only the log scrolls vertically, so the composer stays visible on a phone. After the first turn, the remaining questions scroll horizontally in one row. A question disappears from the row in both languages when you select it, send its exact text or choose a matching suggestion in a reply. The column is at most 48rem.
 
 ## Motion and reduced motion
 
@@ -92,7 +92,9 @@ The language button changes `locale`. The page sets `lang` and `dir` on `<html>`
 
 ## Accessibility
 
-The log is scrollable with the keyboard and announces new replies. A locked block shows a Sent note.
+On a server-rendered page, the first questions and composer stay disabled until React hydrates the page. The log is scrollable with the keyboard and announces new replies. A locked block shows a Sent note.
+
+Run this check with the English sample at `/` and no model key. The chart name and sales figure come from the recorded reply.
 
 ### Check it with Playwright
 
