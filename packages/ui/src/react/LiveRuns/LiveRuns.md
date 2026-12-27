@@ -76,6 +76,8 @@ Optional `startedAt` and `endedAt` use the same timestamp format as `now`. Runni
 
 ## OpenUI
 
+If the initial filter matches no runs, the adapter hides the empty view while the program streams or if the renderer detects a fault. A filter the reader selects can still show an empty result.
+
 Use `LiveRuns(runs, now?, defaultFilter?, title?, emptyTitle?, emptyDescription?)`. The adapter reads `OpenUILocaleContext` (defaulting to `"en"`). Selecting Open emits an `OpenRun` chat action with `{ runId, title }`.
 
 While streaming or when the containing [ChatReply block is locked](../ChatReply/ChatReply.md), the renderer sets `disabled` as described above and blocks action dispatch.

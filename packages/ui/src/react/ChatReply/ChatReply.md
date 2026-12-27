@@ -1,8 +1,8 @@
 # ChatReply
 
-Import `ChatReply` and `ChatReplyProps` from `@tensquads/ui/react`. Pass a streaming reply string and its active locale. ChatReply renders Markdown text and fenced `openui` blocks in reading order. Each OpenUI block uses `TensquadsRenderer`; renderer props pass through except for the action and locking adaptations described below.
+Import `ChatReply` and `ChatReplyProps` from `@tensquads/ui/react`. Pass a streaming reply string and its active locale. ChatReply renders Markdown text and fenced `openui` blocks in reading order. Each OpenUI block uses the [OpenUI renderer](../../openui/TensquadsRenderer.md); renderer props pass through except for the action and locking adaptations described below.
 
-Text supports paragraphs, headings, ordered and unordered lists, inline code, fenced code, strong text, and safe `http`, `https`, and `mailto` links. Raw HTML is rendered as text. Code blocks always use left-to-right direction. An unfinished OpenUI fence is sent to the renderer as a live stream and its fence markers stay hidden.
+Text supports paragraphs, headings, ordered and unordered lists, inline code, fenced code, strong text, and safe `http`, `https`, and `mailto` links. Code blocks always use left-to-right direction.
 
 Backslash escapes render punctuation as literal text in plain inline text and inside strong text. For example, `A \*\*B\*\*` displays as `A **B**` without making B bold. Escape Markdown punctuation when inserting user values into reply text.
 
@@ -38,20 +38,13 @@ Use [Form](../Form/Form.md) inside an OpenUI block to submit its supported contr
 
 A Markdown table draws with a header row. A colon in the delimiter row sets start, center, or end alignment. Cells keep strong text and links. A wide table scrolls inside its own focusable group, and an Arabic reply draws it right to left. While the reply streams, the header row waits for its delimiter row, so no raw bars show.
 
-A line that holds only `<br>` draws nothing.
+A line containing only `<br>` or `<br />` draws nothing. Other HTML appears as text.
 
-## A reply that holds
+## Incomplete blocks
 
-`TensquadsRenderer` corrects and trims a program before it draws it:
+Pass `isStreaming={true}` while the reply arrives and `false` when it ends. See [Streaming and incomplete programs](../../openui/TensquadsRenderer.md#streaming-and-incomplete-programs) for argument repair, list rendering and action handling.
 
-- An argument that sits right after skipped optional arguments moves to its own place. `Card("Setup", [form])` reads as `Card("Setup", null, null, [form])`. A name counts as what it points to. The renderer does this only when the parser reports a fault in the call and exactly one way, with the fewest inserted `null`s, removes it. It does not change a value, the order, or a call without a fault. `onError` still gets the faults that remain.
-- While a reply streams, a component gets no half text, object, or call. Finished statements show at once, a long list grows by whole items, and a form control appears when its call is complete.
-- Only `isStreaming={true}` trims unfinished statements. With the flag omitted or false, the renderer keeps the unfinished text. A streaming or damaged program cannot send any action. An unmatched bracket or quote, an undefined name, a dropped value or a rejected component holds every action in that program.
-- A field keeps what the reader typed when another field arrives before it.
-- Empty text for an optional text argument counts as absent.
-- A form submits only the fields that are on the page.
-
-A finished OpenUI block that draws nothing shows "This part could not be shown." or "تعذّر عرض هذا الجزء.". The line does not show while the reply streams.
+An unclosed OpenUI fence hides its markers and cannot send actions. If a block draws nothing, ChatReply shows “This part could not be shown.” or “تعذّر عرض هذا الجزء.” after streaming ends. When you omit `isStreaming`, only a closed fence can show this message.
 
 ## Props
 
@@ -59,7 +52,7 @@ A finished OpenUI block that draws nothing shows "This part could not be shown."
 | --- | --- | --- | --- | --- |
 | `reply` | `string` | Yes | — | Full accumulated reply text. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Locale of the OpenUI blocks. |
-| `isStreaming` | `boolean` | No | `false` | Marks a live reply for the renderer and enables stream motion on first render. |
+| `isStreaming` | `boolean` | No | — | Marks a live reply for the renderer and enables stream motion on first render. |
 | `plainText` | `boolean` | No | `false` | Shows Markdown, HTML and fences as literal text. |
 | `onError` | `(errors: OpenUIError[]) => void` | No | — | Renderer errors of each OpenUI block, also empty arrays. |
 | `onAction` | `(event: ActionEvent, blockId: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Action handler. `false` vetoes. |

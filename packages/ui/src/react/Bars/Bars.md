@@ -23,14 +23,12 @@ export function ComparablePricesCard() {
 }
 ```
 
-- `rows` is required. Each row has `label`, numeric `value`, `display`, optional `tone` (`"default" | "info"`), and optional `highlight` (`true` marks the owner's row with `--ts-primary-solid` and a text label, never colour alone). Highlighting takes precedence over `tone`.
+- `rows` is required. Each row has `label`, numeric `value`, `display`, optional `tone` (`"default" | "info"`), and optional `highlight` (`true` marks the owner's row with `--ts-primary-solid` and a badge unless `highlightLabel` is empty). Highlighting takes precedence over `tone`.
 - `style` selects `ranked` or `progress`. `caption` adds supporting context.
 - `highlightLabel` overrides the text label shown on a highlighted row and in the legend. When omitted, it defaults to `"You"` in English or `"أنت"` in Arabic from `locale` or the page `lang`.
 - `target` (`{ value, label }`) draws a `--ts-success-solid` marker line across every track at `value` and adds `label` to the legend. The marker uses `inset-inline-start` so it mirrors in right-to-left layouts.
 - A legend renders only when at least one of the eight visible rows uses `highlight` or when `target` is set. It contains the highlight label and target label when present; ordinary rows have no legend entry.
 - `locale` (`"en" | "ar"`) sets the default highlight label when `highlightLabel` is omitted.
-
-In a reply, a `highlightLabel` that repeats the name of a highlighted row shows no badge and no legend.
 
 ## Props
 
@@ -62,6 +60,6 @@ In a reply, a `highlightLabel` that repeats the name of a highlighted row shows 
 
 ## OpenUI
 
-Use `Bars(rows, style?, caption?, target?, highlightLabel?, locale?)`. Pass `null` for omitted optional arguments before a later argument. Omit trailing optional arguments or pass `null`. When `locale` is omitted or `null`, the adapter uses `OpenUILocaleContext`, then `"en"`. A highlighted row has a badge, and the legend names it, only when the stream gives `highlightLabel`. The React component keeps its `You` / `أنت` default.
+Use `Bars(rows, style?, caption?, target?, highlightLabel?, locale?)`. Pass `null` for omitted optional arguments before a later argument. Omit trailing optional arguments or pass `null`. When `locale` is omitted or `null`, the adapter uses `OpenUILocaleContext`, then `"en"`. Supply a nonblank `highlightLabel` distinct from every highlighted row name to show badges and a highlight legend entry. Otherwise OpenUI omits both. A target keeps its own legend entry.
 
 Motion recipe: Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`, `--ts-stagger`). Fills grow along the inline direction and mirror in RTL the first time the chart enters view. Reduced motion replaces growth with a fade. Motion recipes adapt ideas from UI Stacks.
