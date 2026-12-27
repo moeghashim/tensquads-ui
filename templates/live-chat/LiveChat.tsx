@@ -78,7 +78,7 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 								<ChatReply
 									reply={turn.content}
 									locale={language}
-									isStreaming={chat.busy && turn === last}
+									isStreaming={chat.busy}
 									// An approval or a form becomes the next turn, and its block locks.
 									onAction={(event, block) => chat.act(event, `${id}/${block}`)}
 									locked={(block) => chat.locked.has(`${id}/${block}`)}

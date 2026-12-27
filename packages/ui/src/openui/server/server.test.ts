@@ -482,6 +482,10 @@ for (const prefix of ["", partial + "\\n\\n"]) {
   if (prefix) assert.deepEqual(await stream.next(), { value: "partial", done: false });
   await assert.rejects(stream.next(), /Model unavailable/);
 }
+for (const body of ["", partial + "\\n\\n"]) {
+  globalThis.fetch = async () => new Response(body);
+  await assert.rejects(collect(fetched.stream({ system: "prompt", turns: [] })), /ended before/);
+}
 assert.deepEqual(await collect(scripted.stream({ system: "prompt", turns: [] })), ["first", "second"]);
 const later = new AbortController();
 const iterator = scripted.stream({ system: "prompt", turns: [], signal: later.signal })[Symbol.asyncIterator]();

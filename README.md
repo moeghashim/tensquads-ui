@@ -608,6 +608,7 @@ export function createCompatibleProvider(url: string, apiKey: string, model: str
             if (typeof text === "string") yield text;
           }
         }
+        throw new Error("The stream ended before [DONE].");
       } finally {
         await reader.cancel();
       }

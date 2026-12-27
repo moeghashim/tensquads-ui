@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Route, test } from "@playwright/test";
 import { isRouteSelected } from "./helpers/e2e-filters";
 import { expectAccessible } from "./helpers/preview";
 
@@ -66,6 +66,34 @@ test("the live chat draws UI, locks an approval and a form, and retries after an
 	await page.getByRole("button", { name: "New chat" }).click();
 	await expect(page.getByText("Ask about your store")).toBeVisible();
 	await expect(suggestions.getByRole("button")).toHaveCount(4);
+});
+
+test("a pending reply pauses earlier approvals and forms without losing a draft", async ({ page }) => {
+	test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+	await page.goto(`${route}?locale=en&theme=light&frame=true`);
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const log = page.getByRole("log");
+	const approve = log.getByRole("button", { name: "Approve" });
+	const decline = log.getByRole("button", { name: "Decline" });
+	const areas = log.getByRole("textbox", { name: "Delivery areas" });
+	const submit = log.getByRole("button", { name: "Send delivery details" });
+	await page.getByRole("button", { name: "Can we refund order 1042? Let me decide." }).click();
+	await expect(approve).toBeEnabled();
+	await page.getByRole("button", { name: "Set up delivery for me. Ask me what you need to know." }).click();
+	await areas.fill("Olaya");
+
+	const pending = Promise.withResolvers<Route>();
+	await page.route("**/api/chat", pending.resolve, { times: 1 });
+	await page.getByRole("button", { name: "How did sales go this week?" }).click();
+	const request = await pending.promise;
+	const controls = [approve, decline, areas, submit];
+	for (const control of controls) await expect(control).toBeDisabled();
+	await expect(log.getByText("Sent", { exact: true })).toHaveCount(0);
+	await request.continue();
+	await expect(log.getByText("Sales by day in SAR").first()).toBeVisible();
+	for (const control of controls) await expect(control).toBeEnabled();
+	await expect(areas).toHaveValue("Olaya");
+	await expectAccessible(page);
 });
 
 test("on a phone the suggestion row starts at its start again after each turn", async ({ page }) => {
