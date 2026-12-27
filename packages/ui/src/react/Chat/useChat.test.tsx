@@ -2,7 +2,9 @@ import type { ActionEvent } from "@openuidev/react-lang";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { type OpenUIRequest, readOpenUIRequest } from "../../openui/server/request.js";
-import { useChat } from "./useChat.js";
+import { MAX_BODY_BYTES, MAX_TURNS } from "../../schemas/chat-limits.js";
+import type { ChatTurn } from "../../schemas/index.js";
+import { type ChatTransport, useChat } from "./useChat.js";
 
 describe("useChat", () => {
 	it("turns an accepted action into a structured user turn and streams the next reply", async () => {
@@ -336,4 +338,67 @@ describe("useChat", () => {
 			expect(result.current.turns.at(-1)).toEqual({ role: "assistant", content: "Reply" });
 		},
 	);
+});
+
+describe("useChat history limits", () => {
+	const reply = "مبيعات اليوم مرتفعة والطلبات تصل في وقتها. ".repeat(200);
+
+	it("sends the newest turns that fit and keeps the whole conversation", async () => {
+		const bodies: string[] = [];
+		const transport: ChatTransport = ({ turns, locale }) => {
+			bodies.push(JSON.stringify({ turns, locale }));
+			return (async function* () {
+				yield reply;
+			})();
+		};
+		const { result } = renderHook(() => useChat({ endpoint: "/chat", locale: "ar", transport }));
+		for (let index = 0; index < 30; index++) {
+			await act(() => result.current.send(`سؤال ${index}`));
+		}
+		expect(result.current.turns).toHaveLength(60);
+		expect(result.current.error).toBeNull();
+		for (const body of bodies) {
+			const { turns } = await readOpenUIRequest(new Request("https://app.test", { method: "POST", body }));
+			expect(turns[0]?.role).toBe("user");
+		}
+		const last = JSON.parse(bodies.at(-1) ?? "{}") as OpenUIRequest;
+		expect(last.turns.at(-1)).toEqual({ role: "user", content: "سؤال 29" });
+		expect(last.turns).toEqual(result.current.turns.slice(59 - last.turns.length, 59));
+		const size = new TextEncoder().encode(bodies.at(-1)).length;
+		expect(size).toBeLessThanOrEqual(MAX_BODY_BYTES);
+		// One more exchange would pass the limit.
+		expect(size + 2 * new TextEncoder().encode(reply).length).toBeGreaterThan(MAX_BODY_BYTES);
+	});
+
+	it("keeps to the number of turns", async () => {
+		const sent: ChatTurn[][] = [];
+		const transport: ChatTransport = ({ turns }) => {
+			sent.push(turns);
+			return (async function* () {
+				yield "ok";
+			})();
+		};
+		const { result } = renderHook(() => useChat({ endpoint: "/chat", transport }));
+		for (let index = 0; index < 30; index++) {
+			await act(() => result.current.send(`q${index}`));
+		}
+		const last = sent.at(-1) ?? [];
+		expect(last).toHaveLength(MAX_TURNS - 1);
+		expect(last[0]).toEqual({ role: "user", content: "q10" });
+		expect(result.current.turns).toHaveLength(60);
+	});
+
+	it("sends a last turn that is too large by itself", async () => {
+		const sent: ChatTurn[][] = [];
+		const transport: ChatTransport = ({ turns }) => {
+			sent.push(turns);
+			return Promise.resolve(Response.json({ error: "body_too_large" }, { status: 413 }));
+		};
+		const { result } = renderHook(() => useChat({ endpoint: "/chat", transport }));
+		await act(() => result.current.send("short"));
+		await act(() => result.current.send("x".repeat(MAX_BODY_BYTES)));
+		expect(sent.at(-1)).toHaveLength(1);
+		expect(result.current.turns).toHaveLength(2);
+		expect(result.current.error?.message).toBe("body_too_large");
+	});
 });

@@ -70,11 +70,29 @@ Set `locale="ar"` on `ChatHeader`, `ChatEmptyState`, `ChatWorking`, `ChatError`,
 
 The chat surface has no OpenUI definition because it hosts replies and inline OpenUI content rather than being streamed as a component. Use [ChatReply](../ChatReply/ChatReply.md) to render a streamed reply inside `ChatAssistantMessage`.
 
-Import `useChat` from `@tensquads/ui/react`. `useChat({ endpoint, locale, transport, onAction })` owns `turns`, `busy`, `error`, and `locked`, and returns `send(text)`, `act(event, elementId)`, `stop()`, `reset()`, and `retry()`. The default transport posts `{ locale, turns }` as JSON to `endpoint` and reads a plain text response stream. A transport can instead return an `AsyncIterable<string>` for deterministic mocks. Each chunk updates the accumulated assistant turn. `stop()` aborts the active operation and keeps text already received. `retry()` resends the last request history and replaces any partial reply. `reset()` cancels pending work and clears the conversation, error, locks, and retry history. See [OpenUI server](../../../../../README.md#openui-server) for endpoint request handling.
+Import `useChat` from `@tensquads/ui/react`. `useChat({ endpoint, locale, transport, onAction })` owns `turns`, `busy`, `error`, and `locked`, and returns `send(text)`, `act(event, elementId)`, `stop()`, `reset()`, and `retry()`. The default transport posts `{ locale, turns }` as JSON to `endpoint` and reads a plain text response stream. A transport can instead return an `AsyncIterable<string>` for deterministic mocks. Each chunk updates the accumulated assistant turn. `stop()` aborts the active operation and keeps text already received. `retry()` resends the last request history, trimmed to the limits, and replaces any partial reply. `reset()` cancels pending work and clears the conversation, error, locks, and retry history. See [OpenUI server](../../../../../README.md#openui-server) for endpoint request handling.
+
+A request holds at most 40 turns and 128 KB (131,072 bytes of UTF-8 JSON). `turns` keeps the whole conversation, and each request sends only the newest turns that fit in both limits. The sent history starts with a user or an action turn. A custom transport receives the same trimmed turns. If the last turn alone is too large, it is sent as it is and the server answers `body_too_large`.
 
 Unmounting aborts the active operation's `AbortSignal` and ignores pending action approvals that resolve later.
 
 `onAction` receives the OpenUI `ActionEvent` and may return a promise; return `false` to veto it. Pending approval sets `busy` and blocks other sends and actions. Accepted actions append a `ChatActionTurn` with its name, source, values, and readable summary, then send it as the next turn. Action values combine action parameters and current form values. Current form values take precedence when keys overlap. Render each action turn's `action.summary` inside `ChatUserMessage` to show its user pill. The hook manages state; the host renders the conversation. Render `chat.error` with `ChatError` and wire `onRetry` to `chat.retry()`. Show `ChatWorking` while `busy` is true and the last assistant turn has no text yet.
+
+### How an action reads to the model
+
+The server turns each action turn into a user message in the locale of the request. The values are JSON with sorted keys. An approval reads:
+
+```text
+The user chose the action “Approve” in the “ApprovalCard” component. Action name: ApprovalDecision. Values: {"approvalId":"refund-881","contentHash":"refund-881","decision":"approve"}
+```
+
+A form reads like this. The values sit under the form name, then under each field name, or the label when the field has no name:
+
+```text
+The user chose the action “Add branch” in the “add-branch” component. Action name: add-branch. Values: {"add-branch":{"Pickup is open":{"componentType":"Switch","value":true},"name":{"componentType":"Field","value":"Olaya"}}}
+```
+
+In Arabic the sentence is Arabic and the values keep the same JSON.
 
 `locked` is a set of consumed element IDs. Give each action a stable ID that includes its reply and OpenUI block. IDs stay locked across text turns and new replies until `reset()`. `ChatReply` supplies the block ID as the second callback argument and accepts a block predicate for `locked`. With this wiring, an accepted action disables its entire OpenUI block, including sibling controls, while keeping the displayed values.
 
