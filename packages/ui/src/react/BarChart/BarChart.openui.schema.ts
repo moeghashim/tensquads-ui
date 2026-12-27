@@ -21,10 +21,10 @@ export const BarChartOpenUISpec = {
 			)
 			.optional(),
 		highlight: z
-			.tuple([z.number(), z.number()])
+			.union([z.tuple([z.number(), z.number()]), z.number(), z.string()])
 			.nullable()
 			.optional()
-			.describe("Inclusive 0-based [startIndex, endIndex] bar range to highlight"),
+			.describe("A bar to highlight: its label or 0-based index, or an inclusive [startIndex, endIndex] range"),
 		label: z.string().optional(),
 		locale: z.enum(["en", "ar"]).optional(),
 	}),

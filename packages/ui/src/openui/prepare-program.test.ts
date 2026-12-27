@@ -1,0 +1,135 @@
+import { createParser } from "@openuidev/lang-core";
+import { describe, expect, it } from "vitest";
+import { createTensquadsLibrary } from "./library.js";
+import { prepareProgram, preparer } from "./prepare-program.js";
+
+const schema = createTensquadsLibrary("en").toJSONSchema();
+const repair = (text: string) => prepareProgram(text, schema);
+const stream = (text: string) => prepareProgram(text, schema, { streaming: true });
+const parse = (text: string) => createParser(schema).parse(text);
+const stat = 'StatTile("Orders", "612")';
+
+describe("skipped optional arguments", () => {
+	it.each([
+		['root = Card("Setup", [form])', 'root = Card("Setup", null, null, [form])'],
+		[`root = Card("Setup", kids)\nkids = [${stat}]`, `root = Card("Setup", null, null, kids)\nkids = [${stat}]`],
+		['root = Card("Setup", [form], "Later")', 'root = Card("Setup", null, null, [form], "Later")'],
+		['root = Card("a", null, null, [Card("b", [x])])', 'root = Card("a", null, null, [Card("b", null, null, [x])])'],
+		[
+			'root = Card("عنوان \\"مقتبس\\"، (أ)", [a, b], "تذييل, ]")',
+			'root = Card("عنوان \\"مقتبس\\"، (أ)", null, null, [a, b], "تذييل, ]")',
+		],
+		['root = Card("Setup", // a note, (\n  [form])', 'root = Card("Setup", // a note, (\n  null, null, [form])'],
+	])("reads %s", (input, output) => {
+		expect(repair(input)).toBe(output);
+	});
+
+	it("repairs two faults in one call", () => {
+		const program = 'root = StageTrack([{id: "a", label: "A"}], "a", "Petra · Planning")';
+		expect(repair(program)).toBe(program);
+		const two = `root = Card("t", [${stat}], "foot")`;
+		expect(parse(repair(two)).meta.errors).toEqual([]);
+		const chart = 'root = BarChart([{label: "a", value: 1}], [4, 5], "Sales")';
+		expect(repair(chart)).toBe('root = BarChart([{label: "a", value: 1}], null, [4, 5], "Sales")');
+	});
+
+	it.each([
+		// A call without a fault.
+		`root = Card("Setup", null, null, [${stat}])`,
+		'root = Card("Setup", "Sub", "3", [a])',
+		// A real wrong type: no position takes it.
+		'root = Card("Setup", null, null, [a], 5)',
+		'root = StatTile({a: 1}, "2")',
+		'root = BarChart([{label: "a", value: "many"}])',
+		// Too many arguments.
+		'root = Badge("a", "success", "b", "c", "d", "e")',
+		// A name that nothing defines yet.
+		'root = Card("Setup", kids)',
+		// Two ways fit: a chart label can be the highlight or the label.
+		'root = BarChart([{label: "a", value: 1}], "Sales")',
+		// Not a program.
+		'Here\'s a list: Card("a", [b])',
+		'root = @Each(items, "x", Card("a"))',
+	])("leaves %s", (program) => {
+		expect(repair(program)).toBe(program);
+	});
+
+	it("repairs the real reply that lost its form", () => {
+		const program = `root = Card("Delivery setup", [form], "You can change any of these later")
+form = Form("delivery", [who], "Send answers", {type: "delivery_setup"})
+who = Radio("Who will deliver?", ["Our own drivers", "Delivery apps"], null, false, "who")`;
+		const repaired = repair(program);
+		expect(repaired.split("\n")[0]).toBe(
+			'root = Card("Delivery setup", null, null, [form], "You can change any of these later")',
+		);
+		expect(parse(repaired).meta.errors).toEqual([]);
+		expect(parse(program).meta.errors).not.toEqual([]);
+	});
+
+	it("keeps the faults that it cannot remove", () => {
+		const program = 'root = Card("Setup", null, null, [a], 5)';
+		expect(parse(repair(program)).meta.errors.length).toBeGreaterThan(0);
+	});
+
+	it("reads fenced programs", () => {
+		expect(repair('```openui\nroot = Card("Setup", [a])\n```')).toBe(
+			'```openui\nroot = Card("Setup", null, null, [a])\n```',
+		);
+	});
+});
+
+describe("a program that streams in", () => {
+	it.each([
+		['root = Card("Sal', ""],
+		['root = Card("Sales", "Last', 'root = Card("Sales")'],
+		['a = {label: "x", value: 1', ""],
+		['a = "half', ""],
+		["a = 12", ""],
+		['rows = [r1, r2, {id: "3", cel', "rows = [r1, r2]"],
+		["rows = [r1, r2", "rows = [r1]"],
+		['chart = BarChart([{label: "Mon", value: 1}, {label: "Tu', 'chart = BarChart([{label: "Mon", value: 1}])'],
+		["chart = BarChart([{lab", ""],
+		['name = Input("Name", "Your na', ""],
+		['who = Radio("Who", ["a", "b"', ""],
+		['s = StatTile("Sales", "40,310", "SA', 's = StatTile("Sales", "40,310")'],
+		['root = Card("a", null, null, [Card("b", null, null, [x', 'root = Card("a", null, null)'],
+		['a = [x]\nb = StatTile("Or', "a = [x]\n"],
+	])("cuts %j to %j", (input, output) => {
+		const result = stream(input);
+		expect(result).toBe(output);
+	});
+
+	it("keeps finished statements and closed calls as they are", () => {
+		for (const program of ['a = StatTile("a", "1")', "a = [x, y]", 'a = "b"', `x = ${stat}\n`]) {
+			expect(stream(program)).toBe(program);
+		}
+	});
+
+	it("shows a repaired list while it streams, and does not move it later", () => {
+		expect(stream('root = Card("Setup", [fo')).toBe('root = Card("Setup")');
+		expect(stream('root = Card("Setup", [form], "You can')).toBe('root = Card("Setup", null, null, [form])');
+		expect(stream('root = Card("Setup", [form], "You can change")\n')).toBe(
+			'root = Card("Setup", null, null, [form], "You can change")\n',
+		);
+	});
+
+	it("does not fail at any point of a program", () => {
+		const program = `root = Card("ملخص", [s, c], "تذييل \\"x\\"")
+s = StatTile("المبيعات", "40,310", null, "ر.س", null, {text: "+9%", tone: "positive"}, [1, 2])
+c = BarChart([{label: "الأحد", value: 5}], null, [0, 0], "يومي")`;
+		for (let end = 0; end <= program.length; end += 1) {
+			expect(() => stream(program.slice(0, end))).not.toThrow();
+			expect(() => repair(program.slice(0, end))).not.toThrow();
+		}
+		expect(parse(stream(program)).meta.errors).toEqual([]);
+	});
+
+	it("asks the parser only about new text when a statement is added", () => {
+		const { stats } = preparer(schema);
+		const lines = Array.from({ length: 40 }, (_, index) => `s${index} = Card("t${index}", [s0])`);
+		repair(lines.slice(0, 39).join("\n"));
+		const before = stats.questions;
+		repair(lines.join("\n"));
+		expect(stats.questions - before).toBeLessThan(12);
+	});
+});
