@@ -31,7 +31,7 @@ import "@tensquads/ui/base.css";
 
 Other apps: `@import` them, in order, in the global stylesheet.
 
-A page sets `lang` and `dir` on `<html>`. Without `data-theme`, the system theme applies. To use Inspect in development, mount `<OpenUIDevtools />` from `@openuidev/devtools` and add `[data-openui-devtools-root] { display: block; }`.
+A page sets `lang` and `dir` on `<html>`. Without `data-theme`, the system theme applies.
 
 ## The owner's screen
 
