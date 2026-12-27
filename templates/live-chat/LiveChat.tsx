@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@tensquads/ui/icons";
 import {
 	Button,
 	Chat,
@@ -53,7 +54,12 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 				</ChatHeader>
 				<ChatLog>
 					{chat.turns.length === 0 && (
-						<ChatEmptyState locale={language} title={words.emptyTitle} description={words.emptyText} />
+						<ChatEmptyState
+							locale={language}
+							glyph={<Icon name="chart" size={28} />}
+							title={words.emptyTitle}
+							description={words.emptyText}
+						/>
 					)}
 					{chat.turns.map((turn, index) => {
 						// A conversation only grows, so the place of a turn is its id.
