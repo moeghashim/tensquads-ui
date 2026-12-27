@@ -15,7 +15,9 @@ export function createFieldTracker() {
 			const field = key(form, name);
 			shown.set(field, (shown.get(field) ?? 0) + 1);
 			return () => {
-				shown.set(field, shown.get(field)! - 1);
+				const remaining = shown.get(field)! - 1;
+				if (remaining) shown.set(field, remaining);
+				else shown.delete(field);
 			};
 		},
 		filter(state: ActionEvent["formState"]): ActionEvent["formState"] {
@@ -24,7 +26,7 @@ export function createFieldTracker() {
 				Object.entries(state).map(([form, fields]) => [
 					form,
 					fields && typeof fields === "object" && !Array.isArray(fields)
-						? Object.fromEntries(Object.entries(fields).filter(([name]) => shown.get(key(form, name)) !== 0))
+						? Object.fromEntries(Object.entries(fields).filter(([name]) => (shown.get(key(form, name)) ?? 0) > 0))
 						: fields,
 				]),
 			);

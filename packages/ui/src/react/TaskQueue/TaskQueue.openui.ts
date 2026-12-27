@@ -64,8 +64,6 @@ export const TaskQueueOpenUI: OpenUIComponentDefinition = defineComponent({
 			if (streaming) return null;
 			throw parsed.error;
 		}
-		// While the tasks arrive, an empty queue would say something false.
-		if (streaming && !parsed.data.tasks.length) return null;
 		return createElement(
 			"div",
 			// The title comes after the tasks. Until then the default title is not shown.

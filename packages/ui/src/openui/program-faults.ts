@@ -1,5 +1,5 @@
-import { type ASTNode, parseExpression, tokenize } from "@openuidev/lang-core";
-import type { Statement } from "./program-text.js";
+import { type ASTNode, walkAST } from "@openuidev/lang-core";
+import { parseSource, type Statement } from "./program-text.js";
 
 const NOT_ELEMENTS = new Set(["Action", "Query", "Mutation"]);
 
@@ -9,20 +9,19 @@ export function inspect(
 	/** For each argument of a component, whether it is required. */
 	required: (component: string) => boolean[],
 ) {
-	const named = new Map(statements.map((statement) => [statement.name, statement]));
-	const parsed = new Map<string, ASTNode | undefined>();
-	function expression(name: string): ASTNode | undefined {
-		if (!parsed.has(name)) {
-			const statement = named.get(name);
-			let node: ASTNode | undefined;
-			try {
-				if (statement) {
-					node = parseExpression(tokenize(source.slice(statement.expression.start, statement.expression.end)));
-				}
-			} catch {}
-			parsed.set(name, node);
+	const parsed = new Map<string, ASTNode>();
+	const names = new Set(statements.map(({ name }) => name));
+	let lost = false;
+	for (const { name, expression } of statements) {
+		const node = parseSource(source.slice(expression.start, expression.end));
+		if (!node) {
+			lost = true;
+			continue;
 		}
-		return parsed.get(name);
+		parsed.set(name, node);
+		walkAST(node, (part) => {
+			if (part.k === "Ref" && !names.has(part.n)) lost = true;
+		});
 	}
 
 	/** The node that a chain of names ends at, or undefined when nothing defines it. */
@@ -31,20 +30,19 @@ export function inspect(
 		let found: ASTNode | undefined = node;
 		while (found?.k === "Ref" && !seen.has(found.n)) {
 			seen.add(found.n);
-			found = expression(found.n);
+			found = parsed.get(found.n);
 		}
 		return found?.k === "Ref" ? undefined : found;
 	}
 
 	const undefinedNames = new Set<string>();
 	const visited = new Set<string>();
-	let lost = false;
 	function visit(node: ASTNode) {
 		switch (node.k) {
 			case "Ref": {
 				if (visited.has(node.n)) return;
 				visited.add(node.n);
-				const target = expression(node.n);
+				const target = parsed.get(node.n);
 				if (target) visit(target);
 				return;
 			}
@@ -74,7 +72,7 @@ export function inspect(
 		}
 	}
 
-	const entry = named.has("root") ? "root" : statements[0]?.name;
+	const entry = parsed.has("root") ? "root" : statements[0]?.name;
 	if (entry) visit({ k: "Ref", n: entry });
 	return { lost, undefinedNames: [...undefinedNames] };
 }

@@ -2,6 +2,17 @@
 // The parser gives no positions for arguments, so this reads them. It knows strings, comments and brackets only;
 // the meaning of an argument comes from the parser.
 
+import { type ASTNode, parseExpression, split, tokenize } from "@openuidev/lang-core";
+
+export function parseSource(source: string): ASTNode | undefined {
+	try {
+		const [statement] = split(tokenize(`value = ${source}`));
+		return statement && parseExpression(statement.tokens);
+	} catch {
+		return undefined;
+	}
+}
+
 export type Item = {
 	start: number;
 	end: number;
@@ -61,6 +72,7 @@ export function blankComments(text: string): string {
 export function readStatements(text: string): Statement[] {
 	const statements: Statement[] = [];
 	let line = 0;
+	let fenced = false;
 	let damaged = false;
 	while (line < text.length) {
 		STATEMENT.lastIndex = line;
@@ -68,7 +80,8 @@ export function readStatements(text: string): Statement[] {
 		if (!match) {
 			const next = text.indexOf("\n", line);
 			const rest = text.slice(line, next < 0 ? text.length : next).trim();
-			if (rest && !/^```(?:openui)?$/i.test(rest)) damaged = true;
+			if (/^```(?:openui)?$/i.test(rest)) fenced = !fenced;
+			else if (rest) damaged = true;
 			line = next < 0 ? text.length : next + 1;
 			continue;
 		}
@@ -78,7 +91,7 @@ export function readStatements(text: string): Statement[] {
 		statements.push({ name: match[1]!, start: line, expression: expression.item, terminated: text[end] === "\n" });
 		line = end + 1;
 	}
-	return { statements, damaged };
+	return { statements, damaged: damaged || fenced };
 }
 
 const WORD = /[$@\w.-]+/y;

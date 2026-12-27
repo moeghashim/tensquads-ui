@@ -7,8 +7,9 @@ import {
 	defineComponent as defineOpenUIComponent,
 	useIsStreaming,
 } from "@openuidev/react-lang";
-import { createElement, useRef } from "react";
+import { createElement, useContext, useRef } from "react";
 import { z } from "zod/v4";
+import { UnsentContext } from "./unfinished.js";
 
 // biome-ignore lint/suspicious/noExplicitAny: OpenUI definitions carry heterogeneous zod prop schemas.
 export type OpenUIComponentDefinition = DefinedComponent<any>;
@@ -55,11 +56,12 @@ export function defineComponent<T extends z.ZodObject>(definition: {
 		...definition,
 		component: function OpenUIComponent({ props, ...context }) {
 			const streaming = useIsStreaming();
+			const damaged = useContext(UnsentContext)?.damaged;
 			const drawn = useRef(false);
 			const normalized = normalize(definition.props, props);
 			// Before the first item of a list arrives, its empty state would say something false.
 			const waiting = lists.some((key) => Array.isArray(normalized[key]) && !(normalized[key] as unknown[]).length);
-			if (streaming && waiting && !drawn.current) return null;
+			if (waiting && (damaged || (streaming && !drawn.current))) return null;
 			drawn.current = true;
 			return createElement(Component, { ...context, props: normalized as z.infer<T> });
 		},

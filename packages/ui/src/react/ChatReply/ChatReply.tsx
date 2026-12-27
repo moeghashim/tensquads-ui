@@ -2,7 +2,7 @@
 
 import type { ActionEvent } from "@openuidev/react-lang";
 import { type ElementType, type ReactNode, useEffect, useRef, useState } from "react";
-import { TensquadsRenderer, type TensquadsRendererProps } from "../../openui/TensquadsRenderer.js";
+import { ProgramRenderer, type TensquadsRendererProps } from "../../openui/TensquadsRenderer.js";
 import type { Locale } from "../../schemas/index.js";
 import { AutoHeight } from "../internal/AutoHeight.js";
 
@@ -68,8 +68,9 @@ export function ChatReply({
 						locked={isLocked}
 						finished={!replyStreams && (closed || replyStreams === false)}
 					>
-						<TensquadsRenderer
+						<ProgramRenderer
 							{...rendererProps}
+							closed={closed}
 							// A locked block is complete: its last line ends it.
 							stream={isLocked && !replyStreams ? `${stream}\n` : stream}
 							locale={locale}

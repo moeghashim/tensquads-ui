@@ -3,15 +3,9 @@
 // It never changes a value or an order. The parser says that a call is at fault, and a value moves to another
 // argument only when the schema of that argument proves that it fits. A wrong repair is worse than none.
 
-import {
-	type ASTNode,
-	createStreamingParser,
-	type LibraryJSONSchema,
-	parseExpression,
-	tokenize,
-} from "@openuidev/lang-core";
+import { type ASTNode, createStreamingParser, type LibraryJSONSchema } from "@openuidev/lang-core";
 import { inspect } from "./program-faults.js";
-import { blankComments, type Item, type Node, readStatements, type Statement } from "./program-text.js";
+import { blankComments, type Item, type Node, parseSource, readStatements, type Statement } from "./program-text.js";
 
 export type PrepareOptions = { streaming?: boolean };
 
@@ -119,14 +113,6 @@ function movedFit(schema: Schema, value: ASTNode): boolean | "maybe" {
 	const typed = options(schema).filter((option) => option["type"] !== "null");
 	const freeText = (option: Schema) => option["type"] === "string" && !option["enum"] && !("const" in option);
 	return typed.length > 1 && typed.filter((option) => proves(value, option)).every(freeText) ? "maybe" : true;
-}
-
-function parseSource(source: string): ASTNode | undefined {
-	try {
-		return parseExpression(tokenize(source));
-	} catch {
-		return undefined;
-	}
 }
 
 function createPreparer(schema: LibraryJSONSchema) {
@@ -286,7 +272,10 @@ function createPreparer(schema: LibraryJSONSchema) {
 			const fit = (maybe: boolean) => (argument: number, param: number) => {
 				if (!asked(argument, param)) return false;
 				if (param === argument) return true;
-				const moved = movedFit(params[param]!.schema, values[argument]!.node);
+				const slot = params[param]!;
+				const value = values[argument]!.node;
+				if (value.k === "Null" && slot.skippable) return true;
+				const moved = movedFit(slot.schema, value);
 				return moved === "maybe" ? maybe : moved;
 			};
 			const sure = place(params, count, open, fit(false));

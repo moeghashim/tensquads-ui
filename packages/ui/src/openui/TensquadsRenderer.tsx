@@ -19,7 +19,17 @@ export type TensquadsRendererProps = Omit<RendererProps, "response" | "library" 
 
 const schemas = new WeakMap<object, ReturnType<ReturnType<typeof createTensquadsLibrary>["toJSONSchema"]>>();
 
-export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }: TensquadsRendererProps): JSX.Element {
+export function TensquadsRenderer(props: TensquadsRendererProps): JSX.Element {
+	return <ProgramRenderer {...props} closed />;
+}
+
+export function ProgramRenderer({
+	stream,
+	locale = "en",
+	onAction,
+	closed,
+	...props
+}: TensquadsRendererProps & { closed: boolean }): JSX.Element {
 	const library = createTensquadsLibrary(locale);
 	const streaming = Boolean(props.isStreaming);
 	const prepared = useMemo(() => {
@@ -35,13 +45,14 @@ export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }:
 			damaged: result.damaged || hasRejectedComponent(result.root, library.components),
 		};
 	}, [stream, library, streaming]);
-	const note = useProgramNote(prepared.damaged);
+	const damaged = prepared.damaged || (!streaming && !closed);
+	const note = useProgramNote(damaged);
 	const [fields] = useState(createFieldTracker);
 	// The one guard: every component sends through this.
 	const send: ActionHandler | undefined =
 		onAction &&
 		((event) => {
-			if (streaming || prepared.damaged) return false;
+			if (streaming || damaged) return false;
 			return onAction({ ...event, formState: fields.filter(event.formState) });
 		});
 	const { undefinedNames } = prepared;

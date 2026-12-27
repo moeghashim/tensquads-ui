@@ -1,11 +1,18 @@
 import { createParser } from "@openuidev/lang-core";
 import { describe, expect, it } from "vitest";
+import { multiline } from "../../test/program-layout.js";
 import { createTensquadsLibrary } from "./library.js";
 import { prepareProgram, preparer } from "./prepare-program.js";
 
 const schema = createTensquadsLibrary("en").toJSONSchema();
-const repair = (text: string) => prepareProgram(text, schema);
-const stream = (text: string) => prepareProgram(text, schema, { streaming: true });
+function prepare(text: string, streaming = false, library = schema) {
+	const output = prepareProgram(text, library, { streaming });
+	const expanded = prepareProgram(multiline(text), library, { streaming });
+	expect(expanded.replaceAll("\n\t", ""), text).toBe(output);
+	return output;
+}
+const repair = (text: string) => prepare(text);
+const stream = (text: string) => prepare(text, true);
 const parse = (text: string) => createParser(schema).parse(text);
 const stat = 'StatTile("Orders", "612")';
 
@@ -22,6 +29,12 @@ describe("skipped optional arguments", () => {
 		['root = Card("Setup", // a note, (\n  [form])', 'root = Card("Setup", // a note, (\n  null, null, [form])'],
 	])("reads %s", (input, output) => {
 		expect(repair(input)).toBe(output);
+	});
+
+	it.each(["null", "footer"])("moves an explicit optional %s along with the children", (value) => {
+		const rest = value === "footer" ? "\nfooter = null" : "";
+		const args = `[form], ${value}, false, "default", "stat-grid")${rest}`;
+		expect(repair(`root = Card("Setup", ${args}`)).toBe(`root = Card("Setup", null, null, ${args}`);
 	});
 
 	it("repairs two faults in one call", () => {
@@ -157,11 +170,11 @@ describe("a repair only when the value is proved to fit", () => {
 	it("does not turn an unknown object entry into a nullable value", () => {
 		const data = { type: "object", properties: { value: { anyOf: [{ type: "number" }, { type: "null" }] } } };
 		const widget = { properties: { label: { type: "string" }, data }, required: ["data"] };
-		const prepare = preparer({ $defs: { Widget: widget } }).prepare;
+		const widgetSchema = { $defs: { Widget: widget } };
 		for (const program of ["root = Widget({value: missing})", "root = Widget(d)\nd = {value: missing}"]) {
-			expect(prepare(program)).toBe(program);
+			expect(prepare(program, false, widgetSchema)).toBe(program);
 		}
-		expect(prepare("root = Widget({value: null})")).toBe("root = Widget(null, {value: null})");
+		expect(prepare("root = Widget({value: null})", false, widgetSchema)).toBe("root = Widget(null, {value: null})");
 	});
 
 	it.each([16, 40])("bounds the work for names that double %i times", (depth) => {
@@ -169,6 +182,7 @@ describe("a repair only when the value is proved to fit", () => {
 		const program = `root = BarChart(x${depth})\nx0 = ["a"]\n${names.join("\n")}`;
 		const counted = preparer(createTensquadsLibrary("en").toJSONSchema());
 		expect(counted.prepare(program)).toBe(program);
+		expect(counted.prepare(multiline(program))).toBe(multiline(program));
 		expect(counted.stats.work).toBeGreaterThan(0);
 		expect(counted.stats.work).toBeLessThan(depth * 20_000);
 	});

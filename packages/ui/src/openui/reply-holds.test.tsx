@@ -36,6 +36,15 @@ describe("a stream that stops in the middle of a field", () => {
 });
 
 describe("the fields of a submitted form", () => {
+	it("omits a restored field that was never on the page", async () => {
+		const onAction = vi.fn();
+		const initialState = {
+			F: { A: { value: "visible", componentType: "Input" }, B: { value: "hidden", componentType: "Input" } },
+		};
+		render(<TensquadsRenderer stream={form('Input("A")')} initialState={initialState} onAction={onAction} />);
+		expect(Object.keys(await press(onAction))).toEqual(["A"]);
+	});
+
 	it("leaves out a field that is gone, without a streaming flag", async () => {
 		const onAction = vi.fn();
 		const program = (names: string) => `${form(names)}a = Input("A", null, "1")\nb = Input("B", null, "2")\n`;

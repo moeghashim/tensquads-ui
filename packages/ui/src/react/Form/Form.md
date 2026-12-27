@@ -4,7 +4,7 @@ Import `Form` and `FormProps` from `@tensquads/ui/react`. Form composes a native
 
 Use `Form(name, children, submitLabel, action, disabled?)`. The OpenUI definition accepts `name`, an array of `children`, `submitLabel`, `action: { type, params? }`, and optional `disabled`. Use a unique form name within each OpenUI block. Children can include the controls below and optional Button actions. Field requires `name`; the other controls below accept an optional name and otherwise use their accessible label. Give each control a distinct name. Nesting forms is not supported.
 
-In an OpenUI form every control has a visible label above it, and controls take the width of the form. React `Form` and `Field` do not change.
+In an OpenUI form, Switch and Checkbox show their labels beside the control. Other controls fill the form width and show their labels above them. React `Form` and `Field` do not change.
 
 The submit button and Enter in a text field use native form submission and emit one OpenUI action. The event includes the form name, action parameters, and current OpenUI form state. Defaults are registered and edits update that state. The supported controls are disabled during streaming and when the reply block is locked. Values remain visible when locked. A host veto leaves the form editable. Wire ChatReply to `useChat().act` as described in [Chat](../Chat/Chat.md) to append the user action pill and send the next turn.
 

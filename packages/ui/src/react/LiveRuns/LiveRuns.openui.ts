@@ -22,8 +22,6 @@ export const LiveRunsOpenUI: OpenUIComponentDefinition = defineComponent({
 			if (streaming) return null;
 			throw parsed.error;
 		}
-		// While the runs arrive, an empty list would say something false.
-		if (streaming && !parsed.data.runs.length) return null;
 		return createElement(LiveRuns, {
 			...parsed.data,
 			locale,
