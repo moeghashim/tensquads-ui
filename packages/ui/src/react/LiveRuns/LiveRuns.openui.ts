@@ -21,7 +21,7 @@ export const LiveRunsOpenUI: OpenUIComponentDefinition = defineComponent({
 		const [selected, onFilterChange] = useState<LiveRunsFilter>();
 		const filter = selected ?? parsed.data?.defaultFilter ?? "all";
 		const visible = filterRuns(parsed.data?.runs ?? [], filter);
-		const hidden = useHideEmpty(!visible.length);
+		const hidden = useHideEmpty(selected === undefined && !visible.length);
 		const unsent = useUnsent(visible.some((run) => run.state === "needs"));
 		if (!parsed.success) {
 			if (streaming) return null;

@@ -24,7 +24,7 @@ export const GenerationQueueOpenUI: OpenUIComponentDefinition = defineComponent(
 		const [selected, onFilterChange] = useState<GenerationFilter>();
 		const filter = selected ?? parsed.data?.defaultFilter ?? "all";
 		const visible = filterJobs(parsed.data?.jobs ?? [], filter);
-		const hidden = useHideEmpty(!visible.length);
+		const hidden = useHideEmpty(selected === undefined && !visible.length);
 		const unsent = useUnsent(visible.length > 0);
 		if (!parsed.success) {
 			if (streaming) return null;

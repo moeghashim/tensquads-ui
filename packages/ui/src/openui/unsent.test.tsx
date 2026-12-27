@@ -174,6 +174,27 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 		const pay = 'Button("Pay", "solid", "md", false, false, {type:"Pay"})';
 		const line = "This part is not complete. Ask for it again.";
 
+		it.each([
+			'Form("F", [Input("Name"), {label:"Fee"}], "Save", {type:"Save"})',
+			'Card("Fees", null, null, [fee])\nfee = {label:"Fee"}',
+			'Card("Fees", null, null, [[{label:"Fee"}]], null, false, "default", "stat-grid")',
+		])("holds actions when a child cannot render in %s", (body) => {
+			const onAction = vi.fn();
+			const stream = `root = Card("Order", null, null, [body, ${pay}])\nbody = ${body}`;
+			render(<TensquadsRenderer stream={stream} onAction={onAction} />);
+			expect(screen.getByRole("button", { name: "Pay" })).toBeDisabled();
+			if (body.startsWith("Form")) expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+			for (const button of screen.getAllByRole("button")) fireEvent.click(button);
+			expect(onAction).not.toHaveBeenCalled();
+		});
+
+		it("accepts text children and action data", () => {
+			const stream = 'root = Form("F", ["Details", Input("Name")], "Save", {type:"Save", params:{label:"Fee"}})';
+			render(<TensquadsRenderer stream={stream} />);
+			expect(screen.getByText("Details")).toBeVisible();
+			expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+		});
+
 		it.each(["fee = missing", 'Input("Fee")', "other"])("holds Pay after ignored text %s", (tail) => {
 			const onAction = vi.fn();
 			render(<TensquadsRenderer stream={`root = ${pay} ${tail}`} onAction={onAction} />);
@@ -310,6 +331,24 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 		expect(container.querySelector(`[data-slot="${slot}"]`)).toBeTruthy();
 		rerender(<TensquadsRenderer stream={stream.replace("[a,b]", "[a]")} />);
 		expect(screen.getByText(empty)).toBeVisible();
+	});
+
+	it.each([
+		['LiveRuns([{id:"a",agent:"zurich",title:"First",state:"running"}])', /Mine/, "No runs right now"],
+		[
+			'GenerationQueue("Studio", [{id:"a",type:"image",prompt:"First",status:"failed"}])',
+			/Video/,
+			"No generations yet",
+		],
+	] as const)("lets the reader return from an empty filter in %s", (call, filter, empty) => {
+		const stream = `root = ${call}\nfee = missing\n`;
+		const { rerender } = render(<TensquadsRenderer stream={stream} isStreaming />);
+		fireEvent.click(screen.getByRole("radio", { name: filter }));
+		expect(screen.getByText(empty)).toBeVisible();
+		rerender(<TensquadsRenderer stream={stream} />);
+		fireEvent.click(screen.getByRole("radio", { name: /All/ }));
+		expect(screen.getByRole("radio", { name: /All/ })).toBeChecked();
+		expect(screen.queryByText(empty)).toBeNull();
 	});
 
 	const LISTS = [

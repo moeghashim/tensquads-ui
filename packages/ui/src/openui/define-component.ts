@@ -28,6 +28,12 @@ function normalize(definition: z.ZodObject, props: Record<string, unknown>) {
 }
 
 export function hasRejectedComponent(root: unknown, components: Record<string, OpenUIComponentDefinition>): boolean {
+	function drawable(child: unknown): boolean {
+		if (Array.isArray(child)) return child.every(drawable);
+		if (isElementNode(child)) return Object.hasOwn(components, child.typeName);
+		return typeof child === "string" || typeof child === "number" || typeof child === "boolean";
+	}
+
 	const seen = new Set<object>();
 	function rejected(value: unknown): boolean {
 		if (!value || typeof value !== "object" || seen.has(value)) return false;
@@ -35,6 +41,8 @@ export function hasRejectedComponent(root: unknown, components: Record<string, O
 		if (isElementNode(value)) {
 			const schema: z.ZodObject | undefined = components[value.typeName]?.props;
 			if (schema && !schema.safeParse(normalize(schema, value.props)).success) return true;
+			const children = value.props["children"];
+			if (Array.isArray(children) && !children.every(drawable)) return true;
 			return rejected(value.props);
 		}
 		return Object.values(value).some(rejected);

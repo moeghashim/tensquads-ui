@@ -60,8 +60,9 @@ function AreaMapOpenUIView({ props }: { props: AreaMapOpenUIProps }) {
 		setSelection({ streamed, id: streamed === undefined ? selection.id : streamed });
 	}
 
-	if (useHideEmpty(places.length === 0)) return null;
-	if (!data || !value || places.length === 0) {
+	const empty = !data || !value || places.length === 0;
+	if (useHideEmpty(empty)) return null;
+	if (empty) {
 		return createElement("p", { "data-slot": "area-map-empty" }, EMPTY[locale]);
 	}
 	return createElement(AreaMap, {
