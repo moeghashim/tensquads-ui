@@ -37,17 +37,21 @@ A first draft of a short prompt (`evidence/draft-prompt-*.txt`) took the input t
 
 ## Targets (same 14 questions, same two models, new replies, `005-accept.md`)
 
-| Measure | Before | Target |
-|---|---|---|
-| Input tokens for a question, with the store data | about 49,000 | 7,000 or less |
-| Replies with a block that has a parse or schema fault after the repair of task 003 | 2 of 28 | 0 |
-| Replies in which a part disappears without a sign | 1 of 28 | 0 |
-| Decisions shown as something else than an approval | 1 of 2 | 0 |
-| Fields without a visible label | all price fields | 0 |
-| Code for a server route of a chat | about 35 lines | 10 or less |
-| Exchanges before a chat with the documented wiring stops | about 6 | no limit |
-| A fresh agent builds a live chat: faults of the library that it works around | 4 | 0 |
-| The same: files that it opens in `node_modules` | 10 | 0 |
+| Measure | Before | Target | Result (2026-12-27) |
+|---|---|---|---|
+| Input tokens for a question, with the store data | about 49,000 | 7,000 or less | about 5,900 |
+| Replies with a block that has a parse or schema fault after the repair of task 003 | 2 of 28 | 0 | 0 |
+| Replies in which a part disappears without a sign | 1 of 28 | 0 | 0 |
+| Decisions shown as something else than an approval | 1 of 2 | 0 | 0 |
+| Fields without a visible label | all price fields | 0 | 0 |
+| Code for a server route of a chat | about 35 lines | 10 or less | 10 or less |
+| Exchanges before a chat with the documented wiring stops | about 6 | no limit | no limit |
+| A fresh agent builds a live chat: faults of the library that it works around | 4 | 0 | 0 |
+| The same: files that it opens in `node_modules` | 10 | 0 | **7, missed.** Claude Haiku 5.5 opened 0 |
+
+The fresh agent (Claude Sonnet 5.6) needed 177 seconds instead of 312, and had its first correct render after about 1:45 instead of 3:15 minutes. Its seven files answered questions that the template README now answers (006). The test was not repeated after 006.
+
+Two weak spots stay. Claude Haiku 5.5 wrote its delivery questions as a text list and not as a form in 1 of 3 runs. One of its Arabic reports had one English sentence. No test called the API through `createAnthropicProvider`, because this machine has no key.
 
 ## Shared rules for every task
 
