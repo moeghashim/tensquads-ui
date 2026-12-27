@@ -13,7 +13,7 @@ export const InputOpenUI: OpenUIComponentDefinition = defineComponent({
 	component: ({ props }) => {
 		const { label, value, name = label, disabled, ...rest } = props;
 		const field = useTextField(name, value ?? "", "Input");
-		const off = disabled || field.isStreaming;
+		const off = disabled || field.disabled;
 		return createElement(
 			Field,
 			{ name, disabled: off },

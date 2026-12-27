@@ -71,12 +71,11 @@ export function ChatReply({
 						<ProgramRenderer
 							{...rendererProps}
 							closed={closed}
-							// A locked block is complete: its last line ends it.
-							stream={isLocked && !replyStreams ? `${stream}\n` : stream}
+							locked={isLocked}
+							stream={stream}
 							locale={locale}
 							onError={onError}
 							onAction={onAction ? (event) => onAction(event, key) : undefined}
-							isStreaming={isLocked || replyStreams}
 						/>
 					</OpenUIBlock>
 				);

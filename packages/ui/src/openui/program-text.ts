@@ -4,10 +4,20 @@
 
 import { type ASTNode, parseExpression, split, tokenize } from "@openuidev/lang-core";
 
-export function parseSource(source: string): ASTNode | undefined {
+function parseSource(source: string): ASTNode | undefined {
 	try {
-		const [statement] = split(tokenize(`value = ${source}`));
-		return statement && parseExpression(statement.tokens);
+		const [statement, extra] = split(tokenize(`value = ${source}`));
+		if (!statement || extra) return undefined;
+		const { tokens } = statement;
+		let reachedEnd = false;
+		Object.defineProperty(tokens, tokens.length, {
+			get() {
+				reachedEnd = true;
+				return undefined;
+			},
+		});
+		const node = parseExpression(tokens);
+		return reachedEnd ? node : undefined;
 	} catch {
 		return undefined;
 	}
@@ -38,6 +48,7 @@ export type Statement = {
 	name: string;
 	start: number;
 	expression: Item;
+	ast: ASTNode | undefined;
 	/** A newline ends the statement. Without one, more text can follow. */
 	terminated: boolean;
 };
@@ -88,7 +99,14 @@ export function readStatements(text: string): Statement[] {
 		const expression = readItem(text, STATEMENT.lastIndex, true);
 		const end = expression.stop;
 		if (expression.item.start === expression.item.end || expression.damaged) damaged = true;
-		statements.push({ name: match[1]!, start: line, expression: expression.item, terminated: text[end] === "\n" });
+		const ast = parseSource(text.slice(expression.item.start, expression.item.end));
+		statements.push({
+			name: match[1]!,
+			start: line,
+			expression: expression.item,
+			ast,
+			terminated: text[end] === "\n",
+		});
 		line = end + 1;
 	}
 	return { statements, damaged: damaged || fenced };

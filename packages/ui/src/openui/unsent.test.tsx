@@ -174,6 +174,15 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 		const pay = 'Button("Pay", "solid", "md", false, false, {type:"Pay"})';
 		const line = "This part is not complete. Ask for it again.";
 
+		it.each(["fee = missing", 'Input("Fee")', "other"])("holds Pay after ignored text %s", (tail) => {
+			const onAction = vi.fn();
+			render(<TensquadsRenderer stream={`root = ${pay} ${tail}`} onAction={onAction} />);
+			const button = screen.getByRole("button", { name: "Pay" });
+			expect(button).toBeDisabled();
+			fireEvent.click(button);
+			expect(onAction).not.toHaveBeenCalled();
+		});
+
 		it.each(["missing", "[missing]", "{fee: missing}", "Input(missing)", "alias\nalias = missing"])(
 			"holds Pay for an unused statement referencing %s",
 			(value) => {
@@ -299,6 +308,19 @@ describe.each(["original", "multiline"])("%s programs", (layout) => {
 				expect(screen.queryByText(/no runs|no tasks/i)).toBeNull();
 			},
 		);
+
+		it.each([{}, { isStreaming: false }])("inspects a locked reply without cutting its content %j", (props) => {
+			const block = (text: string) => ["```openui", format("root = " + text), "```"].join("\n");
+			const reply = [block('Input("Name"'), block("LiveRuns([])"), block("LiveRuns([missing])")].join("\n\n");
+			const onError = vi.fn();
+			render(<ChatReply reply={reply} locked onError={onError} {...props} />);
+			expect(screen.getByRole("textbox", { name: "Name" })).toBeDisabled();
+			expect(screen.getByText(/no runs/i)).toBeInTheDocument();
+			expect(screen.getByText("This part could not be shown.")).toBeInTheDocument();
+			expect(onError).toHaveBeenCalledWith(
+				expect.arrayContaining([expect.objectContaining({ message: expect.stringContaining("missing") })]),
+			);
+		});
 
 		it("keeps the empty state of a list written as empty", () => {
 			render(<TensquadsRenderer stream="root = LiveRuns([])" isStreaming={false} />);

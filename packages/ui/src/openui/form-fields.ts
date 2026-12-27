@@ -23,12 +23,11 @@ export function createFieldTracker() {
 		filter(state: ActionEvent["formState"]): ActionEvent["formState"] {
 			if (!state) return state;
 			return Object.fromEntries(
-				Object.entries(state).map(([form, fields]) => [
-					form,
-					fields && typeof fields === "object" && !Array.isArray(fields)
-						? Object.fromEntries(Object.entries(fields).filter(([name]) => (shown.get(key(form, name)) ?? 0) > 0))
-						: fields,
-				]),
+				Object.entries(state).flatMap(([form, fields]) => {
+					if (!fields || typeof fields !== "object" || Array.isArray(fields)) return [];
+					const mounted = Object.entries(fields).filter(([name]) => shown.has(key(form, name)));
+					return mounted.length ? [[form, Object.fromEntries(mounted)]] : [];
+				}),
 			);
 		},
 	};

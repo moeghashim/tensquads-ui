@@ -1,10 +1,9 @@
 import { type ASTNode, walkAST } from "@openuidev/lang-core";
-import { parseSource, type Statement } from "./program-text.js";
+import type { Statement } from "./program-text.js";
 
 const NOT_ELEMENTS = new Set(["Action", "Query", "Mutation"]);
 
 export function inspect(
-	source: string,
 	statements: Statement[],
 	/** For each argument of a component, whether it is required. */
 	required: (component: string) => boolean[],
@@ -12,8 +11,7 @@ export function inspect(
 	const parsed = new Map<string, ASTNode>();
 	const names = new Set(statements.map(({ name }) => name));
 	let lost = false;
-	for (const { name, expression } of statements) {
-		const node = parseSource(source.slice(expression.start, expression.end));
+	for (const { name, ast: node } of statements) {
 		if (!node) {
 			lost = true;
 			continue;
@@ -24,15 +22,16 @@ export function inspect(
 		});
 	}
 
+	const targets = new Map<string, ASTNode | undefined>();
 	/** The node that a chain of names ends at, or undefined when nothing defines it. */
 	function follow(node: ASTNode): ASTNode | undefined {
-		const seen = new Set<string>();
-		let found: ASTNode | undefined = node;
-		while (found?.k === "Ref" && !seen.has(found.n)) {
-			seen.add(found.n);
-			found = parsed.get(found.n);
-		}
-		return found?.k === "Ref" ? undefined : found;
+		if (node.k !== "Ref") return node;
+		if (targets.has(node.n)) return targets.get(node.n);
+		targets.set(node.n, undefined);
+		const next = parsed.get(node.n);
+		const target = next && follow(next);
+		targets.set(node.n, target);
+		return target;
 	}
 
 	const undefinedNames = new Set<string>();

@@ -12,7 +12,7 @@ export const CheckboxOpenUI: OpenUIComponentDefinition = defineComponent({
 	component: function StreamedCheckbox({ props }) {
 		const name = props.name ?? props.label;
 		const field = useFormValue(name, props.checked ?? false, "Checkbox", true);
-		const disabled = props.disabled || field.isStreaming;
+		const disabled = props.disabled || field.disabled;
 		return createElement(
 			"label",
 			{ className: "ts-checkbox-field" },

@@ -36,6 +36,21 @@ describe("a stream that stops in the middle of a field", () => {
 });
 
 describe("the fields of a submitted form", () => {
+	it.each([form(""), 'root = Button("Save", "solid", "md", false, false, {type:"Save"})'])(
+		"omits store bindings for %s",
+		async (stream) => {
+			const onAction = vi.fn();
+			const initialState = {
+				$draft: "private note",
+				$tags: ["private"],
+				Other: { B: { value: "hidden", componentType: "Input" } },
+			};
+			render(<TensquadsRenderer stream={stream} initialState={initialState} onAction={onAction} />);
+			await press(onAction);
+			expect(onAction).toHaveBeenCalledWith(expect.objectContaining({ formState: {} }));
+		},
+	);
+
 	it("omits a restored field that was never on the page", async () => {
 		const onAction = vi.fn();
 		const initialState = {

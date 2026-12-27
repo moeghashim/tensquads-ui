@@ -25,7 +25,7 @@ function StreamedTokenInput({ props }: { props: z.infer<typeof tokenInputProps> 
 	);
 	const field = useFormValue(name, toText(defaultTokens), "TokenInput", true);
 	const value = useMemo(() => fromText(field.value), [field.value]);
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	return createElement(
 		Field,
 		{ name, disabled },

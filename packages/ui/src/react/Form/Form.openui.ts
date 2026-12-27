@@ -1,12 +1,12 @@
 "use client";
 
-import { FormNameContext, useIsStreaming, useRenderNode, useTriggerAction } from "@openuidev/react-lang";
+import { FormNameContext, useRenderNode, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, type ReactNode, useContext, useId } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { renderKeyed } from "../../openui/render-keyed.js";
-import { UNSENT_LINES, useUnsent } from "../../openui/unfinished.js";
+import { UNSENT_LINES, useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { Button } from "../Button/Button.js";
 import { Form } from "./Form.js";
 import { FormOpenUISpec } from "./Form.openui.schema.js";
@@ -16,11 +16,11 @@ export const FormOpenUI: OpenUIComponentDefinition = defineComponent({
 	component: function OpenUIForm({ props }) {
 		const renderNode = useRenderNode();
 		const triggerAction = useTriggerAction();
-		const isStreaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const unsent = useUnsent("local");
 		const locale = useContext(OpenUILocaleContext);
 		const noteId = useId();
-		const disabled = props.disabled || isStreaming;
+		const disabled = props.disabled || controlsDisabled;
 		return createElement(
 			FormNameContext.Provider,
 			{ value: props.name },

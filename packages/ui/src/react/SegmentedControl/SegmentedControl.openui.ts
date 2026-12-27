@@ -17,7 +17,7 @@ export const SegmentedControlOpenUI: OpenUIComponentDefinition = defineComponent
 		const field = useFormValue(name, initialValue, "SegmentedControl", true);
 		const [userSlot, setUserSlot] = useState<string | null>(null);
 		const [focusedSlot, setFocusedSlot] = useState<string | null>(null);
-		const disabled = props.disabled || field.isStreaming;
+		const disabled = props.disabled || field.disabled;
 		const options = optionSlots.flatMap((id, position) => {
 			const label = props.options?.[position];
 			if (!label) return [];

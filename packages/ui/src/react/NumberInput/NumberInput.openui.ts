@@ -24,7 +24,7 @@ function StreamedNumberInput({ props }: { props: z.infer<typeof numberInputProps
 	const field = useFormValue(name, initial, "NumberInput", true);
 	const parsed = field.value === "" ? null : Number(field.value);
 	const currentValue = parsed !== null && Number.isFinite(parsed) ? parsed : null;
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	return createElement(
 		Field,
 		{ name, disabled },

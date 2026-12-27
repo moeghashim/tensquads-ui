@@ -1,13 +1,12 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useState } from "react";
 import type { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { useUnsent } from "../../openui/unfinished.js";
+import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { RunWaterfall, type RunWaterfallAction, type RunWaterfallStep } from "./RunWaterfall.js";
 import { RunWaterfallOpenUISpec, type runWaterfallPropsSchema, type stepSchema } from "./RunWaterfall.openui.schema.js";
 
@@ -81,7 +80,7 @@ function RunWaterfallOpenUIView({ props }: { props: z.infer<typeof runWaterfallP
 	const rendererLocale = useContext(OpenUILocaleContext);
 	const locale = props.locale ?? rendererLocale;
 	const onAction = useContext(ActionHandlerContext);
-	const streaming = useIsStreaming();
+	const controlsDisabled = useControlsDisabled();
 	const [locked, setLocked] = useState(false);
 	const unsent = useUnsent(
 		Boolean(
@@ -110,10 +109,10 @@ function RunWaterfallOpenUIView({ props }: { props: z.infer<typeof runWaterfallP
 		pauseNote: props.pauseNote ?? undefined,
 		defaultSelectedStepId: props.defaultSelectedStepId ?? null,
 		locale,
-		disabled: streaming || locked || unsent,
+		disabled: controlsDisabled || locked || unsent,
 		onAction: onAction
 			? async (action, payload) => {
-					if (locked || streaming) return;
+					if (locked || controlsDisabled) return;
 					setLocked(true);
 					try {
 						const accepted = await onAction({

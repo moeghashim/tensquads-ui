@@ -13,7 +13,7 @@ export const PhoneInputOpenUI: OpenUIComponentDefinition = defineComponent({
 	component: function OpenUIPhoneInput({ props }) {
 		const { label, value, name = label, disabled, ...rest } = props;
 		const field = useTextField(name, value ?? "", "PhoneInput");
-		const off = disabled || field.isStreaming;
+		const off = disabled || field.disabled;
 		return createElement(
 			Field,
 			{ name, disabled: off },

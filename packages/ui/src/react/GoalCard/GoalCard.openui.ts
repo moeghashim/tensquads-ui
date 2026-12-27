@@ -6,7 +6,7 @@ import { type ActionHandler, ActionHandlerContext } from "../../openui/action-ha
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { useUnsent } from "../../openui/unfinished.js";
+import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { GoalCard } from "./GoalCard.js";
 import { GoalCardOpenUISpec, propsSchema } from "./GoalCard.openui.schema.js";
 
@@ -16,6 +16,7 @@ export const GoalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const lock = useRef(false);
 		const [locked, setLocked] = useState(false);
 		const parsed = propsSchema.safeParse(props);
@@ -29,7 +30,7 @@ export const GoalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 		}
 		const data = parsed.data;
 		const dispatch = async (event: Parameters<ActionHandler>[0]) => {
-			if (streaming || lock.current || !onAction) return false;
+			if (controlsDisabled || lock.current || !onAction) return false;
 			lock.current = true;
 			setLocked(true);
 			try {
@@ -49,7 +50,7 @@ export const GoalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 			blockers: data.blockers,
 			completedText: data.completedText,
 			locale,
-			disabled: streaming || locked || unsent,
+			disabled: controlsDisabled || locked || unsent,
 			onRunNow: canRun
 				? (step) =>
 						dispatch({

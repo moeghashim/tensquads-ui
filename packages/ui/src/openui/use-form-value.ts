@@ -1,8 +1,9 @@
 "use client";
 
-import { useFormName, useIsStreaming, useSetFieldValue } from "@openuidev/react-lang";
+import { useFormName, useSetFieldValue } from "@openuidev/react-lang";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { FieldTrackerContext } from "./form-fields.js";
+import { useControlsDisabled } from "./unfinished.js";
 
 export function useFormValue<T extends string | boolean>(
 	name: string,
@@ -12,7 +13,7 @@ export function useFormValue<T extends string | boolean>(
 ) {
 	const formName = useFormName();
 	const setFieldValue = useSetFieldValue();
-	const isStreaming = useIsStreaming();
+	const disabled = useControlsDisabled();
 	const tracker = useContext(FieldTrackerContext);
 	const userChanged = useRef(false);
 	const [value, setValue] = useState<T>(defaultValue);
@@ -33,5 +34,5 @@ export function useFormValue<T extends string | boolean>(
 		},
 		[formName, componentType, name, setFieldValue],
 	);
-	return { value, onValueChange, isStreaming };
+	return { value, onValueChange, disabled };
 }

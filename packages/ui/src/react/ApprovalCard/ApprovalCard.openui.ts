@@ -1,12 +1,11 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { UNSENT_LINES, useUnsent } from "../../openui/unfinished.js";
+import { UNSENT_LINES, useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { ApprovalCard } from "./ApprovalCard.js";
 import { ApprovalCardOpenUISpec } from "./ApprovalCard.openui.schema.js";
 import { ApprovalNoteContext } from "./note.js";
@@ -17,7 +16,7 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 		const onAction = useContext(ActionHandlerContext);
 		const contextLocale = useContext(OpenUILocaleContext);
 		const locale = props.locale ?? contextLocale ?? "en";
-		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const unsent = useUnsent("local");
 		const upgraded = props.risk !== undefined || props.expiresAt !== undefined || props.allowAlways !== undefined;
 		const card = createElement(ApprovalCard, {
@@ -40,7 +39,7 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 			expiresAt: props.expiresAt,
 			allowAlways: props.allowAlways,
 			alwaysAllowHint: props.alwaysAllowHint,
-			disabled: streaming || unsent,
+			disabled: controlsDisabled || unsent,
 			onDecision: ({ type, approvalId, contentHash, decision }, details) => {
 				const scope = details?.scope;
 				const label =

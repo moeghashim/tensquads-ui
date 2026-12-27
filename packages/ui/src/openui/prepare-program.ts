@@ -3,9 +3,9 @@
 // It never changes a value or an order. The parser says that a call is at fault, and a value moves to another
 // argument only when the schema of that argument proves that it fits. A wrong repair is worse than none.
 
-import { type ASTNode, createStreamingParser, type LibraryJSONSchema } from "@openuidev/lang-core";
+import { type ASTNode, createStreamingParser, type LibraryJSONSchema, walkAST } from "@openuidev/lang-core";
 import { inspect } from "./program-faults.js";
-import { blankComments, type Item, type Node, parseSource, readStatements, type Statement } from "./program-text.js";
+import { blankComments, type Item, type Node, readStatements, type Statement } from "./program-text.js";
 
 export type PrepareOptions = { streaming?: boolean };
 
@@ -58,8 +58,23 @@ function options(schema: Schema): Schema[] {
 }
 
 /** True only when the value certainly has the type of the schema. */
-function proves(value: ASTNode, schema: Schema): boolean {
-	if (schema["anyOf"] ?? schema["oneOf"]) return options(schema).some((option) => proves(value, option));
+function proves(value: ASTNode, schema: Schema, possible = false): boolean {
+	if (!possible && ("pattern" in schema || "format" in schema || "multipleOf" in schema)) return false;
+	if (
+		value.k === "Str" &&
+		(value.v.length < Number(schema["minLength"] ?? 0) || value.v.length > Number(schema["maxLength"] ?? Infinity))
+	)
+		return false;
+	if (
+		value.k === "Num" &&
+		(value.v < Number(schema["minimum"] ?? -Infinity) ||
+			value.v > Number(schema["maximum"] ?? Infinity) ||
+			value.v <= Number(schema["exclusiveMinimum"] ?? -Infinity) ||
+			value.v >= Number(schema["exclusiveMaximum"] ?? Infinity))
+	)
+		return false;
+	const union = (schema["anyOf"] ?? schema["oneOf"]) as Schema[] | undefined;
+	if (union) return union.some((option) => proves(value, option, possible));
 	if (typeof schema["$ref"] === "string") return value.k === "Comp" && schema["$ref"].endsWith(`/${value.name}`);
 	const literals = "const" in schema ? [schema["const"]] : (schema["enum"] as unknown[] | undefined);
 	if (literals) return (value.k === "Str" || value.k === "Num" || value.k === "Bool") && literals.includes(value.v);
@@ -83,7 +98,7 @@ function proves(value: ASTNode, schema: Schema): boolean {
 			const prefix = (schema["prefixItems"] ?? []) as Schema[];
 			return value.els.every((element, index) => {
 				const slot = prefix[index] ?? (schema["items"] as Schema | false | undefined);
-				return slot === undefined || (slot !== false && proves(element, slot));
+				return slot === undefined || (slot !== false && proves(element, slot, possible));
 			});
 		}
 		case "object": {
@@ -95,7 +110,7 @@ function proves(value: ASTNode, schema: Schema): boolean {
 				((schema["required"] ?? []) as string[]).every((key) => keys.has(key)) &&
 				value.entries.every(([key, entry]) => {
 					const slot = properties[key] ?? others;
-					return typeof slot === "object" ? proves(entry, slot) : slot !== false;
+					return typeof slot === "object" ? proves(entry, slot, possible) : slot !== false;
 				})
 			);
 		}
@@ -109,7 +124,7 @@ function proves(value: ASTNode, schema: Schema): boolean {
  * fits only "maybe": it says nothing about what the text means.
  */
 function movedFit(schema: Schema, value: ASTNode): boolean | "maybe" {
-	if (!proves(value, schema)) return false;
+	if (!proves(value, schema)) return proves(value, schema, true) ? "maybe" : false;
 	const typed = options(schema).filter((option) => option["type"] !== "null");
 	const freeText = (option: Schema) => option["type"] === "string" && !option["enum"] && !("const" in option);
 	return typed.length > 1 && typed.filter((option) => proves(value, option)).every(freeText) ? "maybe" : true;
@@ -121,7 +136,7 @@ function createPreparer(schema: LibraryJSONSchema) {
 	const parser = createStreamingParser(schema);
 	const answers = new Map<string, boolean>();
 	/** For tests: the questions to the parser, and the characters of the values that were written out. */
-	const stats = { questions: 0, work: 0 };
+	const stats = { questions: 0, work: 0, resolved: 0 };
 
 	/** Asks the parser whether a value fits one argument. */
 	function ask(component: string, index: number, value: string): boolean {
@@ -184,14 +199,14 @@ function createPreparer(schema: LibraryJSONSchema) {
 	}
 
 	/** Offsets and texts to insert, for all calls of a program. */
-	function repair(source: string, statements: Statement[], cutCall: Node | undefined): [number, number][] {
+	function repair(statements: Statement[], cutCall: Node | undefined): [number, number][] {
 		const named = new Map(statements.map((statement) => [statement.name, statement]));
 		const resolvedNames = new Map<string, ASTNode | undefined>();
 		const written = new Map<ASTNode, string | undefined>();
 		const insertions: [number, number][] = [];
 
 		/** The node with its names replaced by what they point to. The nodes of a name are shared, not copied. */
-		function resolve(node: ASTNode, seen: Set<string>): ASTNode | undefined {
+		function resolve(node: ASTNode): ASTNode | undefined {
 			switch (node.k) {
 				case "Str":
 				case "Num":
@@ -199,29 +214,28 @@ function createPreparer(schema: LibraryJSONSchema) {
 				case "Null":
 					return node;
 				case "Arr":
-					return { k: "Arr", els: node.els.map((element) => resolve(element, seen) ?? UNKNOWN) };
+					return { k: "Arr", els: node.els.map((element) => resolve(element) ?? UNKNOWN) };
 				case "Obj":
 					return {
 						k: "Obj",
-						entries: node.entries.map(([key, value]) => [key, resolve(value, seen) ?? UNKNOWN]),
+						entries: node.entries.map(([key, value]) => [key, resolve(value) ?? UNKNOWN]),
 					};
 				case "Comp":
 					return node.fn || ["Action", "Query", "Mutation"].includes(node.name) ? UNKNOWN : node;
 				case "Ref":
-					return resolveName(node.n, seen);
+					return resolveName(node.n);
 				default:
 					return UNKNOWN;
 			}
 		}
 
 		/** What a name points to, or undefined while nothing defines it. */
-		function resolveName(name: string, seen: Set<string>): ASTNode | undefined {
-			const statement = named.get(name);
-			if (!statement || seen.has(name)) return undefined;
+		function resolveName(name: string): ASTNode | undefined {
 			if (resolvedNames.has(name)) return resolvedNames.get(name);
-			const { start, end } = statement.expression;
-			const node = parseSource(source.slice(start, end));
-			const resolved = node && resolve(node, new Set(seen).add(name));
+			resolvedNames.set(name, undefined);
+			stats.resolved += 1;
+			const node = named.get(name)?.ast;
+			const resolved = node && resolve(node);
 			resolvedNames.set(name, resolved);
 			return resolved;
 		}
@@ -249,13 +263,12 @@ function createPreparer(schema: LibraryJSONSchema) {
 			return whole;
 		}
 
-		function visit(call: Node) {
+		function visit(call: Node, args: ASTNode[]) {
 			const component = components.get(call.name!);
 			if (!component) return;
 			const values: { item: Item; node: ASTNode; text: string }[] = [];
-			for (const item of call.items) {
-				const parsed = parseSource(source.slice(item.start, item.end));
-				const node = parsed && resolve(parsed, new Set());
+			for (const [index, item] of call.items.entries()) {
+				const node = resolve(args[index]!);
 				const text = node && write(node);
 				if (!node || text === undefined) return;
 				values.push({ item, node, text });
@@ -286,14 +299,24 @@ function createPreparer(schema: LibraryJSONSchema) {
 			}
 		}
 
-		function walk(nodes: Node[]) {
+		function collect(nodes: Node[], calls: Node[]) {
 			for (const node of nodes) {
-				for (const item of node.items) walk(item.nodes);
-				if (node.kind === "call") visit(node);
+				if (node.kind === "call") calls.push(node);
+				for (const item of node.items) collect(item.nodes, calls);
 			}
 		}
 
-		for (const statement of statements) walk(statement.expression.nodes);
+		for (const { expression, ast } of statements) {
+			if (!ast) continue;
+			const calls: Node[] = [];
+			collect(expression.nodes, calls);
+			let index = 0;
+			walkAST(ast, (node) => {
+				if (node.k !== "Comp") return;
+				const call = calls[index++];
+				if (call?.name === node.name && call.items.length === node.args.length) visit(call, node.args);
+			});
+		}
 		return insertions.sort((left, right) => left[0] - right[0]);
 	}
 
@@ -349,14 +372,14 @@ function createPreparer(schema: LibraryJSONSchema) {
 		}
 		let repaired = "";
 		let copied = 0;
-		for (const [offset, nulls] of repair(source, statements, cutCall)) {
+		for (const [offset, nulls] of repair(statements, cutCall)) {
 			repaired += program.slice(copied, offset) + "null, ".repeat(nulls);
 			copied = offset;
 		}
 		const prepared = repaired + program.slice(copied);
 		if (streaming) return { program: prepared, damaged: false, undefinedNames: [], root: null };
 		const { root, meta } = parser.set(prepared, true);
-		const { lost, undefinedNames } = inspect(source, statements, (name) =>
+		const { lost, undefinedNames } = inspect(statements, (name) =>
 			(components.get(name)?.params ?? []).map((param) => !param.skippable),
 		);
 		return {

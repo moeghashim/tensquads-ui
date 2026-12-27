@@ -6,7 +6,7 @@ import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { useUnsent } from "../../openui/unfinished.js";
+import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { LiveRuns } from "./LiveRuns.js";
 import { LiveRunsOpenUISpec, propsSchema } from "./LiveRuns.openui.schema.js";
 
@@ -16,6 +16,7 @@ export const LiveRunsOpenUI: OpenUIComponentDefinition = defineComponent({
 		const locale = useContext(OpenUILocaleContext);
 		const onAction = useContext(ActionHandlerContext);
 		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const parsed = propsSchema.safeParse(props);
 		const unsent = useUnsent(parsed.success && parsed.data.runs.some((run) => run.state === "needs"));
 		if (!parsed.success) {
@@ -25,9 +26,9 @@ export const LiveRunsOpenUI: OpenUIComponentDefinition = defineComponent({
 		return createElement(LiveRuns, {
 			...parsed.data,
 			locale,
-			disabled: streaming || unsent,
+			disabled: controlsDisabled || unsent,
 			onOpen: async (run) => {
-				if (streaming) return;
+				if (controlsDisabled) return;
 				try {
 					await onAction?.({
 						type: "OpenRun",

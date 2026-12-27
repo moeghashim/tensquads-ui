@@ -1,22 +1,21 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { UnsentContext, useUnsent } from "../../openui/unfinished.js";
+import { UnsentContext, useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "./Menu.js";
 import { MenuOpenUISpec, menuPropsSchema } from "./Menu.openui.schema.js";
 
 export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
 	...MenuOpenUISpec,
 	component: function OpenUIMenu({ props }) {
-		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const noteId = useContext(UnsentContext)?.noteId;
 		const { label, items: actions } = menuPropsSchema.parse(props);
 		const available = actions.some((item) => !item.disabled);
 		const unsent = useUnsent(available);
-		const disabled = streaming || unsent;
+		const disabled = controlsDisabled || unsent;
 		const dangerItems = actions.filter((item) => item.danger);
 		if (dangerItems.length > 1) throw new Error("Menu supports one destructive item");
 		const dangerItem = dangerItems[0];

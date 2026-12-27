@@ -18,7 +18,7 @@ export const CurrencyInputOpenUI: OpenUIComponentDefinition = defineComponent({
 		const field = useFormValue(name, initial, "CurrencyInput");
 		const parsed = field.value === "" ? null : Number(field.value);
 		const numericValue = parsed !== null && Number.isFinite(parsed) ? parsed : null;
-		const off = disabled || field.isStreaming;
+		const off = disabled || field.disabled;
 		return createElement(
 			Field,
 			{ name, disabled: off },

@@ -6,7 +6,7 @@ import { type ActionHandler, ActionHandlerContext } from "../../openui/action-ha
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { useUnsent } from "../../openui/unfinished.js";
+import { useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { BulkGeneration } from "./BulkGeneration.js";
 import { BulkGenerationOpenUISpec, propsSchema } from "./BulkGeneration.openui.schema.js";
 
@@ -16,6 +16,7 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 		const onAction = useContext(ActionHandlerContext);
 		const contextLocale = useContext(OpenUILocaleContext);
 		const streaming = useIsStreaming();
+		const controlsDisabled = useControlsDisabled();
 		const parsed = propsSchema.safeParse(props);
 		const incomingStatus = parsed.success ? parsed.data.status : "review";
 		const incomingExcluded = parsed.success ? (parsed.data.excludedIds ?? []) : [];
@@ -53,7 +54,7 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 			setLocalExcluded({ signature: excludedSignature, value: incomingExcluded });
 		}
 		const dispatch = async (event: Parameters<ActionHandler>[0]) => {
-			if (streaming || lock.current) return false;
+			if (controlsDisabled || lock.current) return false;
 			lock.current = true;
 			setLocked(true);
 			try {
@@ -79,7 +80,7 @@ export const BulkGenerationOpenUI: OpenUIComponentDefinition = defineComponent({
 			onExcludedIdsChange: (value) => setLocalExcluded({ signature: excludedSignature, value }),
 			applyProgress: data.applyProgress,
 			appliedSummary: data.appliedSummary,
-			disabled: streaming || locked || unsent,
+			disabled: controlsDisabled || locked || unsent,
 			onPause: () =>
 				dispatch({
 					type: "BulkGenerationPause",

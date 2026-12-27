@@ -12,7 +12,7 @@ export const SwitchOpenUI: OpenUIComponentDefinition = defineComponent({
 	component: function StreamedSwitch({ props }) {
 		const name = props.name ?? props.label;
 		const field = useFormValue(name, props.checked ?? false, "Switch", true);
-		const disabled = props.disabled || field.isStreaming;
+		const disabled = props.disabled || field.disabled;
 		return createElement(
 			"div",
 			{ className: "ts-switch-field" },

@@ -17,7 +17,7 @@ function StreamedRating({ props }: { props: z.infer<typeof ratingProps> }) {
 	const field = useFormValue(name, initial, "Rating", true);
 	const parsed = field.value === "" ? null : Number(field.value);
 	const currentValue = parsed !== null && Number.isFinite(parsed) ? parsed : null;
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	const formatNumber = (value: number) =>
 		new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-US").format(value);
 	const getValueLabel = (value: number, total: number) =>

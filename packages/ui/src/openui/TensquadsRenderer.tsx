@@ -28,8 +28,9 @@ export function ProgramRenderer({
 	locale = "en",
 	onAction,
 	closed,
+	locked = false,
 	...props
-}: TensquadsRendererProps & { closed: boolean }): JSX.Element {
+}: TensquadsRendererProps & { closed: boolean; locked?: boolean }): JSX.Element {
 	const library = createTensquadsLibrary(locale);
 	const streaming = Boolean(props.isStreaming);
 	const prepared = useMemo(() => {
@@ -46,13 +47,13 @@ export function ProgramRenderer({
 		};
 	}, [stream, library, streaming]);
 	const damaged = prepared.damaged || (!streaming && !closed);
-	const note = useProgramNote(damaged);
+	const note = useProgramNote(damaged, locked);
 	const [fields] = useState(createFieldTracker);
 	// The one guard: every component sends through this.
 	const send: ActionHandler | undefined =
 		onAction &&
 		((event) => {
-			if (streaming || damaged) return false;
+			if (locked || streaming || damaged) return false;
 			return onAction({ ...event, formState: fields.filter(event.formState) });
 		});
 	const { undefinedNames } = prepared;

@@ -1,13 +1,13 @@
 "use client";
 
-import { useFormName, useGetFieldValue, useIsStreaming, useTriggerAction } from "@openuidev/react-lang";
+import { useFormName, useGetFieldValue, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, useContext, useRef, useState } from "react";
 import type { z } from "zod/v4";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
-import { UnsentContext, useUnsent } from "../../openui/unfinished.js";
+import { UnsentContext, useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { Button } from "../Button/Button.js";
 import { AlertBanner } from "./AlertBanner.js";
 import { AlertBannerOpenUISpec, alertBannerPropsSchema } from "./AlertBanner.openui.schema.js";
@@ -18,7 +18,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 	const triggerAction = useTriggerAction();
 	const formName = useFormName();
 	const getFieldValue = useGetFieldValue();
-	const isStreaming = useIsStreaming();
+	const controlsDisabled = useControlsDisabled();
 	const noteId = useContext(UnsentContext)?.noteId;
 	const [open, setOpen] = useState(true);
 	const pendingRef = useRef(false);
@@ -36,7 +36,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 						size: "sm",
 						type: "button",
 						"aria-describedby": noteId,
-						disabled: isStreaming || unsent,
+						disabled: controlsDisabled || unsent,
 						onClick: () => {
 							triggerAction(label, formName ?? "AlertBanner", {
 								type: "AlertBannerAction",
@@ -48,7 +48,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 				)
 			: undefined,
 		open,
-		dismissible: props.dismissible && !isStreaming && !unsent,
+		dismissible: props.dismissible && !controlsDisabled && !unsent,
 		onDismiss: () => {
 			if (pendingRef.current || !open) return;
 			const event = {

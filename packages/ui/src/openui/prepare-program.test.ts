@@ -151,6 +151,27 @@ c = BarChart([{label: "الأحد", value: 5}], null, [0, 0], "يومي")`;
 describe("a repair only when the value is proved to fit", () => {
 	const points = '[{label:"Mon",value:1},{label:"Tue",value:2}]';
 
+	it("does not guess a minimum time or field name from an invalid granularity", () => {
+		const program = 'root = TimeInput("Cutoff", "12:00", 24, "cutoff")';
+		expect(repair(program)).toBe(program);
+	});
+
+	it.each([
+		[{ type: "string", minLength: 2 }, '"a"'],
+		[{ type: "string", maxLength: 2 }, '"abc"'],
+		[{ type: "string", format: "email" }, '"x"'],
+		[{ type: "integer", minimum: 1 }, "0"],
+		[{ type: "number", maximum: 1 }, "2"],
+		[{ type: "number", exclusiveMinimum: 1 }, "1"],
+		[{ type: "integer", exclusiveMaximum: 1 }, "1"],
+		[{ type: "number", multipleOf: 2 }, "3"],
+	] as const)("requires proof for nested values with %j", (constraint, value) => {
+		const items = { type: "object", properties: { value: constraint } };
+		const widget = { properties: { flag: { type: "boolean" }, data: { type: "array", items } }, required: ["data"] };
+		const program = `root = Widget([{value: ${value}}])`;
+		expect(prepare(program, false, { $defs: { Widget: widget } })).toBe(program);
+	});
+
 	it("moves a referenced value to the place of its own type", () => {
 		expect(repair(`root = BarChart(${points}, h)\nh = [0,0]`)).toBe(`root = BarChart(${points}, null, h)\nh = [0,0]`);
 	});
@@ -175,6 +196,16 @@ describe("a repair only when the value is proved to fit", () => {
 			expect(prepare(program, false, widgetSchema)).toBe(program);
 		}
 		expect(prepare("root = Widget({value: null})", false, widgetSchema)).toBe("root = Widget(null, {value: null})");
+	});
+
+	it.each([16, 64])("resolves each alias once in %i nested cards", (depth) => {
+		const names = Array.from({ length: depth }, (_, i) => `a${i} = a${i + 1}`);
+		const cards = (gap: string) => `Card("T", ${gap}[a0, `.repeat(depth) + stat + "])".repeat(depth);
+		const program = (gap: string) => [`root = ${cards(gap)}`, ...names, `a${depth} = ${stat}`].join("\n");
+		const counted = preparer(schema);
+		const before = counted.stats.resolved;
+		expect(counted.prepare(program(""))).toBe(program("null, null, "));
+		expect(counted.stats.resolved - before).toBe(depth + 1);
 	});
 
 	it.each([16, 40])("bounds the work for names that double %i times", (depth) => {

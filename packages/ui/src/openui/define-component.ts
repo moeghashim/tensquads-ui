@@ -61,7 +61,11 @@ export function defineComponent<T extends z.ZodObject>(definition: {
 			const normalized = normalize(definition.props, props);
 			// Before the first item of a list arrives, its empty state would say something false.
 			const waiting = lists.some((key) => Array.isArray(normalized[key]) && !(normalized[key] as unknown[]).length);
-			if (waiting && (damaged || (streaming && !drawn.current))) return null;
+			if (waiting && streaming && !drawn.current) return null;
+			if (waiting && damaged) {
+				definition.props.parse(normalized);
+				return null;
+			}
 			drawn.current = true;
 			return createElement(Component, { ...context, props: normalized as z.infer<T> });
 		},

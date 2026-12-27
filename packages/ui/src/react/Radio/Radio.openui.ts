@@ -14,7 +14,7 @@ function StreamedRadio({ props }: { props: z.infer<typeof radioProps> }) {
 	const options = props.options;
 	const initial = props.value ?? options[0] ?? "";
 	const field = useFormValue(name, initial, "Radio", true);
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	return createElement(
 		"div",
 		{ className: "ts-radio-field" },

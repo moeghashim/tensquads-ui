@@ -19,7 +19,7 @@ function StreamedSlider({ props }: { props: z.infer<typeof sliderProps> }) {
 	const field = useFormValue(name, String(initial), "Slider", true);
 	const numericValue = Number(field.value);
 	const currentValue = Number.isFinite(numericValue) ? numericValue : initial;
-	const disabled = props.disabled || field.isStreaming;
+	const disabled = props.disabled || field.disabled;
 	return createElement(
 		Slider,
 		{
