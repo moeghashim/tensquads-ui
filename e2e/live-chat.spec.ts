@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test";
+import { isRouteSelected } from "./helpers/e2e-filters";
+import { expectAccessible } from "./helpers/preview";
+
+const route = "/templates/live-chat";
+
+// The preview Worker answers /api/chat with the route of the template and no model, so no test calls one.
+test("the live chat draws UI, locks an approval and a form, and retries after an error", async ({ page }) => {
+	test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+	await page.goto(`${route}?locale=en&theme=light&frame=true`);
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const log = page.getByRole("log");
+	const ask = (question: string) => page.getByRole("button", { name: question, exact: true }).click();
+	const blocks = log.locator(".ts-chat-reply__openui");
+
+	await ask("How did sales go this week?");
+	await expect(log.getByText("Sales by day in SAR").first()).toBeVisible();
+	await expect(log.getByText("These are sample replies.")).toBeVisible();
+
+	await ask("Can we refund order 1042? Let me decide.");
+	await log.getByRole("button", { name: "Approve" }).click();
+	await expect(log.getByText("This is a sample: I noted your approval, but no money moved.")).toBeVisible();
+	const approval = blocks.filter({ hasText: "Refund SAR 142 for order 1042" });
+	await expect(approval).toHaveAttribute("data-locked", "");
+	await expect(approval.getByText("Sent", { exact: true })).toBeVisible();
+	await expect(approval.getByRole("button", { name: "Approve" })).toBeDisabled();
+	await expect(approval.getByRole("button", { name: "Decline" })).toBeDisabled();
+
+	await ask("Set up delivery for me. Ask me what you need to know.");
+	const areas = log.getByRole("textbox", { name: "Delivery areas" });
+	await areas.fill("Olaya and Al Malqa");
+	await log.getByRole("button", { name: "Send delivery details" }).click();
+	await expect(log.getByText("This is a sample: I received your details, but nothing was saved.")).toBeVisible();
+	await expect(areas).toBeDisabled();
+	await expect(areas).toHaveValue("Olaya and Al Malqa");
+
+	await page.route("**/api/chat", (request) => request.fulfill({ status: 500, json: { error: "server_error" } }), {
+		times: 1,
+	});
+	await ask("Which orders are waiting?");
+	const error = page.getByRole("alert").filter({ hasText: "The reply did not load." });
+	await expect(error).toBeVisible();
+	await error.getByRole("button", { name: "Retry" }).click();
+	await expect(log.getByRole("table")).toBeVisible();
+	await expect(error).toHaveCount(0);
+	await expectAccessible(page);
+
+	await page.getByRole("button", { name: "New chat" }).click();
+	await expect(page.getByText("Ask about your store")).toBeVisible();
+});

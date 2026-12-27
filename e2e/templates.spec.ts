@@ -14,6 +14,7 @@ const templates = [
 	["products", "Products.tsx", "Products", "المنتجات"],
 	["settings", "Settings.tsx", "Rules", "القواعد"],
 	["chat", "ChatPage.tsx", "Petra", "بترا"],
+	["live-chat", "LiveChat.tsx", "Petra", "بترا"],
 	["team-board", "TeamBoard.tsx", "Team board", "لوحة الفريق"],
 	["super-admin", "SuperAdmin.tsx", "Stores", "المتاجر"],
 	["onboarding", "OnboardingDemo.tsx", "Getting to know your idea", "التعرّف على فكرة مشروعك"],
@@ -126,6 +127,22 @@ const templateDocs = {
 		en: "Chat",
 		ar: "المحادثة",
 		components: ["Chat", "ChatReply", "Squadmate", "Card", "Button"],
+	},
+	"live-chat": {
+		en: "Live chat",
+		ar: "محادثة حية",
+		components: [
+			"Chat",
+			"ChatReply",
+			"Suggestions",
+			"ThemeToggle",
+			"Button",
+			"StatTile",
+			"BarChart",
+			"DataTable",
+			"ApprovalCard",
+			"Form",
+		],
 	},
 	"team-board": {
 		en: "Team board",
@@ -297,6 +314,7 @@ test("templates index renders featured card and three-column grid", async ({ pag
 			"/templates/dashboard",
 			"/templates/list",
 			"/templates/list-detail",
+			"/templates/live-chat",
 			"/templates/onboarding",
 			"/templates/owner-home",
 			"/templates/products",
@@ -336,12 +354,12 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	const sidebar = page.locator(".sl-sidebar");
 	const allLink = sidebar.getByRole("link", { name: /^All templates/ });
 	await expect(allLink).toHaveAttribute("aria-current", "page");
-	await expect(allLink).toContainText("11");
+	await expect(allLink).toContainText("12");
 
 	for (const [groupId, label, members] of [
 		["workspace", "Workspace", ["app-shell", "owner-home", "settings", "super-admin"]],
 		["data", "Data", ["dashboard", "list", "list-detail", "products"]],
-		["conversation", "Conversation", ["team-board", "chat", "onboarding"]],
+		["conversation", "Conversation", ["team-board", "chat", "live-chat", "onboarding"]],
 	] as const) {
 		const groupLink = sidebar.getByRole("link", { name: new RegExp(`^${label}`) });
 		await expect(groupLink).toContainText(String(members.length));
@@ -363,13 +381,13 @@ test("templates index sidebar groups filter cards, derive counts and sync with t
 	await page.reload();
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	await expect(sidebar.getByRole("link", { name: /^Conversation/ })).toHaveAttribute("aria-current", "page");
-	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(3);
+	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(4);
 
 	await allLink.click();
 	await expect(allLink).toHaveAttribute("aria-current", "page");
 	expect(new URL(page.url()).searchParams.has("group")).toBe(false);
 	await expect(page.locator(".tpl-featured")).toBeVisible();
-	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(10);
+	await expect(page.locator(".tpl-grid .tpl-card")).toHaveCount(11);
 });
 
 for (const [name, file, english] of templates) {
