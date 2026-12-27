@@ -31,7 +31,9 @@ The replies in `evidence/replies-before/` and `evidence/replies-draft/` are real
 - [ ] A Card in a Card and a Form in a Card show one surface, not two borders.
 - [ ] Every control in an OpenUI form has a visible label. In a form all labels sit above the control and all controls have the full width of the form. This is for OpenUI forms; the React `Form` and `Field` do not change.
 - [ ] `Bars` in OpenUI: a highlighted row has a badge only when the stream gives `highlightLabel`. The React default stays.
-- [ ] `BarChart` in OpenUI: `highlight` also takes one number, or the label of one point. Without it, no bar is highlighted when the labels are not in time order; if that cannot be known, keep the rule of today and say so in the report. The axis groups thousands: 10,000 and ١٠٬٠٠٠.
+- [ ] An unfinished or damaged program never sends anything: no form, no approval, no button. It says why in one line.
+- [ ] A finished block whose list came only from undefined names says that the part could not be shown. It never shows an empty state that is false.
+- [ ] `BarChart` in OpenUI: `highlight` also takes one number, or the label of one point. Without it, no bar is highlighted: the default pointed at the last day while the text spoke of another. The label shows as a caption. The axis groups thousands: 10,000 and ١٠٬٠٠٠.
 - [ ] `Suggestions` in a reply start at the start edge.
 - [ ] All replies of the evidence, drawn in one test page, have no page overflow at 390 px in both languages, no console error and no axe violation. Take them as fixtures of one e2e spec that runs in `en` and light, with the Arabic replies in Arabic.
 - [ ] The docs of each changed component say what changed. `pnpm run check` passes.
