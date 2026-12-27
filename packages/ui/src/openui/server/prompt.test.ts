@@ -1,4 +1,15 @@
-import { createLibrary, createParser, defineComponent, type ElementNode, isElementNode } from "@openuidev/lang-core";
+import {
+	action,
+	createLibrary,
+	createParser,
+	defineAction,
+	defineComponent,
+	defineFunction,
+	type ElementNode,
+	isElementNode,
+	markReactive,
+	steps,
+} from "@openuidev/lang-core";
 import { render } from "@testing-library/react";
 import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -119,6 +130,76 @@ describe("the component list", () => {
 		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", library });
 		expect(signatures(prompt)).toEqual([[name, "label: string"]]);
 		expect(prompt).not.toContain("Squad is one of:");
+	});
+
+	it("shortens a reused BarChart signature without replacing the library description or notes", () => {
+		const { props } = specs.get("BarChart")!;
+		const library = createLibrary({
+			components: [defineComponent({ name: "BarChart", description: "Weekly demand.", props, component: null })],
+			componentGroups: [{ name: "Demand", components: ["BarChart"], notes: ["Use complete weeks."] }],
+		});
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", components: ["BarChart"], library });
+		expect(prompt).toContain("label?: string) — Weekly demand.\nUse complete weeks.");
+	});
+
+	it("distinguishes callable functions from ordered button steps in the emitted prompt", () => {
+		const total = defineFunction({
+			name: "PriceTotal",
+			description: "Double the price.",
+			params: z.object({ price: z.number() }),
+			returns: z.number(),
+			fn: ({ price }) => price * 2,
+		});
+		const save = defineAction({ name: "Save", description: "Save the order.", params: z.object({ id: z.string() }) });
+		const button = defineComponent({
+			name: "Order",
+			description: "Order total.",
+			component: null,
+			props: z.object({ total: z.number(), submit: action() }),
+		});
+		const library = createLibrary({ components: [button], functions: [total], actions: [save] });
+		const prompt = buildSystemPrompt({ locale: "en", library });
+		const [functions, actions] = prompt.split("## Action — Button Behavior");
+		expect(functions).toContain("## Built-in Functions");
+		expect(functions).toContain("@PriceTotal(price: number) → number — Double the price.");
+		expect(actions).toContain("- @Save(id: string) — Save the order.");
+		const parser = createParser(library.toJSONSchema());
+		for (const step of ['@Save("42")', 'Action([@Save("42"), @ToAssistant("Done")])']) {
+			const parsed = parser.parse(`root = Order(@PriceTotal(5), ${step})`);
+			expect(parsed.meta.errors).toEqual([]);
+			expect(parsed.meta.unresolved).toEqual([]);
+			expect(parsed.root?.typeName).toBe("Order");
+		}
+		const price = defineComponent({
+			name: "Price",
+			description: "Price.",
+			component: null,
+			props: z.object({ value: z.number() }),
+		});
+		const functionsOnly = createLibrary({ components: [price, button], functions: [total] });
+		const selected = buildSystemPrompt({ locale: "en", library: functionsOnly, components: ["Price"] });
+		expect(selected).toContain("@PriceTotal(");
+		expect(selected).not.toContain("## Action");
+	});
+
+	it("explains restricted steps and two-way bindings for selected custom props", () => {
+		const label = z.string();
+		markReactive(label);
+		const library = createLibrary({
+			components: [
+				defineComponent({
+					name: "Link",
+					description: "A link.",
+					component: null,
+					props: z.object({ label, visit: steps.OpenUrl.ref }),
+				}),
+			],
+		});
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", library });
+		expect(prompt).toContain("label: $binding<string>");
+		expect(prompt).toContain("two-way binding");
+		expect(prompt).toContain("visit: @OpenUrl");
+		expect(prompt).toContain("accept only the steps listed");
 	});
 
 	it("omits built-in advice for unrelated components with the same names", () => {

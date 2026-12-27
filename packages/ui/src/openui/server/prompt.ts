@@ -281,39 +281,71 @@ function componentSections(
 	short: PromptSpec["components"],
 	builtIn: boolean,
 ): string {
-	const groups: (readonly [string, readonly string[]])[] = builtIn
-		? CHAT_GROUPS.map(([title, members]) => [title, members.map(([name]) => name)] as const)
-		: (spec.componentGroups ?? []).map((group) => [group.name, group.components] as const);
+	const groups: NonNullable<PromptSpec["componentGroups"]> = builtIn
+		? CHAT_GROUPS.map(([name, members]) => ({ name, components: members.map(([member]) => member) }))
+		: (spec.componentGroups ?? []);
+	const signatures: string[] = [];
 	const remaining = new Set(names);
 	let usesSquad = false;
-	const catalogue = [...groups, [groups.length > 0 ? "More" : "All", names] as const]
-		.map(([title, members]) => {
-			const lines = members
+	const catalogue = [...groups, { name: groups.length > 0 ? "More" : "All", components: names, notes: [] }]
+		.map(({ name: title, components, notes }) => {
+			const lines = components
 				.filter((name) => remaining.delete(name))
 				.map((name) => {
-					const entry = short[name] ?? spec.components[name];
-					const original = entry?.signature ?? name;
+					const entry = spec.components[name];
+					const original = short[name]?.signature ?? entry?.signature ?? name;
+					signatures.push(original);
 					const signature = original.replaceAll(SQUAD_UNION, "Squad");
 					usesSquad ||= signature !== original;
 					return entry?.description ? `${signature} — ${entry.description}` : signature;
 				});
+			if (notes?.length && components.some((name) => names.includes(name))) lines.push(...notes);
 			return lines.length > 0 ? `### ${title}\n${lines.join("\n")}` : "";
 		})
 		.filter(Boolean)
 		.join("\n\n");
-	return usesSquad ? `Squad is one of: ${SQUAD_UNION.replaceAll(" | ", " ")}.\n\n${catalogue}` : catalogue;
+	const squad = usesSquad ? `Squad is one of: ${SQUAD_UNION.replaceAll(" | ", " ")}.\n\n` : "";
+	return [squad + catalogue, ...callSections(spec, signatures)].join("\n\n");
 }
 
-/** Custom libraries can define actions and functions, which need more syntax. */
-function actionSection(spec: PromptSpec): string | undefined {
-	const calls = [...Object.values(spec.functions ?? {}), ...Object.values(spec.actions ?? {})];
-	const usesActions = Object.values(spec.components).some((entry) => entry.signature.includes("ActionExpression"));
-	if (calls.length === 0 && !usesActions) return undefined;
-	return [
-		"## Actions",
-		'A prop typed ActionExpression takes Action([@step, ...]). The built-in steps are @ToAssistant("message") and @OpenUrl("url").',
-		...calls.map((call) => (call.description ? `${call.signature} — ${call.description}` : call.signature)),
-	].join("\n");
+function callSections(spec: PromptSpec, signatures: string[]): string[] {
+	const sections: string[] = [];
+	const format = (call: PromptSpec["components"][string]) =>
+		call.description ? `@${call.signature} — ${call.description}` : `@${call.signature}`;
+	const functions = Object.values(spec.functions ?? {});
+	const actions = Object.values(spec.actions ?? {});
+	const restricted = signatures.some((signature) => /[:|] @[A-Z]/.test(signature));
+	const usesActions = restricted || signatures.some((signature) => signature.includes("ActionExpression"));
+	if (signatures.some((signature) => signature.includes("$binding<"))) {
+		sections.push("Props marked `$binding<type>` accept a `$variable` reference for two-way binding.");
+	}
+	if (functions.length) {
+		sections.push(
+			[
+				"## Built-in Functions",
+				"Data functions prefixed with `@` to distinguish from components.",
+				...functions.map(format),
+			].join("\n"),
+		);
+	}
+	if (usesActions || actions.length) {
+		const lines = [
+			"## Action — Button Behavior",
+			usesActions
+				? "Props typed `ActionExpression` accept one @step, or Action([@steps...]) for several. Steps execute in order."
+				: "Pass one step, or Action([...]) with several steps, as a button's action.",
+		];
+		if (restricted) lines.push("Props typed like `@OpenUrl | @ToAssistant` accept only the steps listed.");
+		lines.push("Available steps:");
+		if (usesActions)
+			lines.push(
+				"- @ToAssistant(message: string, context?: value) — Send a message to the assistant",
+				"- @OpenUrl(url: string) — Navigate to a URL",
+			);
+		for (const step of actions) lines.push(`- ${format(step)}`);
+		sections.push(lines.join("\n"));
+	}
+	return sections;
 }
 
 /** Build locale-specific model instructions from the server-safe OpenUI registry. */
@@ -407,7 +439,6 @@ export function buildSystemPrompt({
 		syntax.join("\n"),
 		table.join("\n"),
 		`## Components\n${catalogue}`,
-		actionSection(spec),
 		rules.join("\n"),
 		examples.length > 0 ? `## Examples\n${examples.join("\n\n")}` : undefined,
 		extra,
