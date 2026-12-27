@@ -63,7 +63,7 @@ A first draft of a short prompt (`evidence/draft-prompt-*.txt`) took the input t
 
 ## Order
 
-002 and 003 change different files and run at the same time. 004 follows both. 005 (orchestrator) accepts and releases.
+002 and 003 change different files and run at the same time. 004 follows both. 006 corrects what two fresh agents stumbled on. 005 (orchestrator) accepts and releases.
 
 ## Not in scope
 

@@ -1,0 +1,11 @@
+Here's the form to add a new dish. Fill in the details and send it.
+
+```openui
+root = Form("add-product", [name, price, category, description, photo, available], "Add to menu", {type: "add-product"})
+name = Field("Product name", "name", "e.g. Mushroom melt")
+price = CurrencyInput("Price", "SAR")
+category = Select("Category", ["Burgers", "Sides", "Drinks", "Desserts"], null, "Choose a category")
+description = Textarea("Description", "Main ingredients and anything customers should know")
+photo = FileInput("Photo", "Optional", "Choose photo", ["image/*"])
+available = Switch("Available to order now", true)
+```
