@@ -23,7 +23,7 @@ files: ["packages/ui/src/openui/server/**", "packages/ui/src/react/*/*.openui.sc
 ## The provider
 - [ ] `createAnthropicProvider` works with Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6. It sends `thinking: { type: "disabled" }` only for `claude-haiku-5-5`. For every other model it leaves `thinking` out. The effort stays `low`, and a new option `effort` changes it.
 - [ ] The default of `maxTokens` is 8192. It is a limit, not a target.
-- [ ] The system text goes as one text block with `cache_control: { type: "ephemeral" }`.
+- [ ] The fixed system text goes as one text block with `cache_control: { type: "ephemeral" }`. Data that changes per request goes in a second block without it.
 - [ ] A refusal of the model (`stop_reason` is `refusal`) without text ends the stream with a typed error, not with an empty reply.
 
 ## The route
