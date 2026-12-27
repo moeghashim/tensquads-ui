@@ -139,16 +139,25 @@ describe("the component list", () => {
 		expect(prompt).toContain("YYYY-MM-DD");
 	});
 
-	it("shortens only by optional arguments at the end", () => {
-		for (const [, members] of CHAT_GROUPS) {
-			for (const [name, last] of members) {
-				const spec = specs.get(name);
-				expect(spec, name).toBeDefined();
-				const entries = Object.entries(spec?.props.shape ?? {}) as [string, z.ZodType][];
-				if (!last) continue;
-				const index = entries.findIndex(([key]) => key === last);
-				expect(index, `${name}.${last}`).toBeGreaterThanOrEqual(0);
-				for (const [key, schema] of entries.slice(index + 1)) {
+	it.each(locales)("emits schema fields in order and omits only an optional suffix (%s)", (locale) => {
+		for (const options of [
+			{ mode: "chat" },
+			{ mode: "chat", components: chatNames },
+			{ mode: "ui", components: "chat" },
+		] as const) {
+			const emitted = signatures(buildSystemPrompt({ locale, ...options }));
+			expect(emitted.map(([name]) => name)).toEqual(chatNames);
+			for (const [name, signature] of emitted) {
+				const entries = Object.entries(specs.get(name)!.props.shape) as [string, z.ZodType][];
+				const fields: string[] = [];
+				let depth = 0;
+				for (const [token, key] of signature.matchAll(/[{}]|(\w+)\??:/g)) {
+					if (token === "{") depth++;
+					else if (token === "}") depth--;
+					else if (depth === 0 && key) fields.push(key);
+				}
+				expect(fields, name).toEqual(entries.slice(0, fields.length).map(([key]) => key));
+				for (const [key, schema] of entries.slice(fields.length)) {
 					expect(schema.safeParse(undefined).success, `${name}.${key}`).toBe(true);
 				}
 			}
@@ -162,6 +171,20 @@ describe("the component list", () => {
 		expect(prompt).toContain("### Summary\nDashboard(");
 		expect(programs(prompt)).toEqual([]);
 		expect(prompt).toContain("span?: [number, number] | string");
+	});
+
+	it.each(locales)("keeps only examples rooted at the required Card (%s)", (locale) => {
+		const library = createLibrary({
+			root: "Card",
+			components: getServerComponentSpecs()
+				.filter(({ name }) => ["Card", "StatTile", "BarChart"].includes(name))
+				.map(({ name, description, props }) => defineComponent({ name, description, props, component: null })),
+		});
+		const parser = createParser(library.toJSONSchema());
+		for (const mode of modes) {
+			const examples = programs(buildSystemPrompt({ locale, mode, library }));
+			expect(examples.map((code) => parser.parse(code).root?.typeName)).toEqual(["Card"]);
+		}
 	});
 
 	it.each(modes)("requires the custom library root in %s selections", (mode) => {

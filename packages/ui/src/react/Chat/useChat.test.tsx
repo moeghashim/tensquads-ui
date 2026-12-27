@@ -363,11 +363,12 @@ describe("useChat history limits", () => {
 		}
 		const last = JSON.parse(bodies.at(-1) ?? "{}") as OpenUIRequest;
 		expect(last.turns.at(-1)).toEqual({ role: "user", content: "سؤال 29" });
-		expect(last.turns).toEqual(result.current.turns.slice(59 - last.turns.length, 59));
-		const size = new TextEncoder().encode(bodies.at(-1)).length;
-		expect(size).toBeLessThanOrEqual(MAX_BODY_BYTES);
-		// One more exchange would pass the limit.
-		expect(size + 2 * new TextEncoder().encode(reply).length).toBeGreaterThan(MAX_BODY_BYTES);
+		const start = 59 - last.turns.length;
+		expect(last.turns).toEqual(result.current.turns.slice(start, 59));
+		const encoder = new TextEncoder();
+		expect(encoder.encode(bodies.at(-1)).length).toBeLessThanOrEqual(131_072);
+		const longer = JSON.stringify({ turns: result.current.turns.slice(start - 2, 59), locale: last.locale });
+		expect(encoder.encode(longer).length).toBeGreaterThan(131_072);
 	});
 
 	it("keeps to the number of turns", async () => {

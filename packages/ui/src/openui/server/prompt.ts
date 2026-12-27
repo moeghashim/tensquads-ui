@@ -397,7 +397,9 @@ export function buildSystemPrompt({
 	].filter(Boolean);
 	const examples = EXAMPLES.filter(
 		(example) =>
-			!(chat && example.uiOnly) && example.components.every((name) => listed.has(name) && unchanged.has(name)),
+			!(chat && example.uiOnly) &&
+			(!spec.root || example.code[locale][0]?.startsWith(`root = ${spec.root}(`)) &&
+			example.components.every((name) => listed.has(name) && unchanged.has(name)),
 	).map((example) => {
 		const code = example.code[locale].join("\n");
 		return `${example.title}:\n${chat ? `\`\`\`openui\n${code}\n\`\`\`` : code}`;
