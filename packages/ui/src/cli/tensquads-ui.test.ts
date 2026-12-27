@@ -316,6 +316,21 @@ describe("tensquads-ui add", () => {
 		expect(second.out).toContain('export { POST } from "../../../tensquads/live-chat/server/next";');
 	});
 
+	it.each(["ts", "tsx", "js", "jsx", "mjs"])("keeps an existing app route.%s even with a src layout", async (ext) => {
+		const cwd = await makeTempDir();
+		await mkdir(join(cwd, "src/app"), { recursive: true });
+		await writeFile(join(cwd, "src/app/layout.tsx"), "");
+		await mkdir(join(cwd, "app/api/chat"), { recursive: true });
+		const route = `app/api/chat/route.${ext}`;
+		await writeFile(join(cwd, route), "export const POST = mine;");
+		const { code, out } = await run(["add", "live-chat", "--force"], cwd);
+		expect(code).toBe(0);
+		expect(await readFile(join(cwd, route), "utf8")).toBe("export const POST = mine;");
+		expect(existsSync(join(cwd, "src/app/api/chat/route.ts"))).toBe(false);
+		expect(out).toContain(`${route} is yours and stays`);
+		expect(out).toContain('export { POST } from "../../../src/tensquads/live-chat/server/next";');
+	});
+
 	it("tells a Vite app how to serve the chat and what to install", async () => {
 		const cwd = await makeTempDir();
 		const { out } = await run(["add", "live-chat"], cwd);

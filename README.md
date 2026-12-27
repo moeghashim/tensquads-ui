@@ -14,7 +14,7 @@ npx tensquads-ui add dashboard        # writes src/tensquads/dashboard/, then pr
 npx tensquads-ui docs StatTile        # one component page; `docs` alone prints the index
 ```
 
-`npx tensquads-ui add live-chat` adds a chat that draws UI, with its server route: after the command you see sample answers with UI, without a model key.
+`npx tensquads-ui add live-chat` adds a chat that draws UI, with its server route: after the command you see sample answers with UI, without a model key. Before using real data, check who is asking and read only that person's data.
 
 `add <template> [dir]` also writes each sibling folder that the template imports. It never replaces a changed file without `--force`, and `--dry-run` writes nothing.
 

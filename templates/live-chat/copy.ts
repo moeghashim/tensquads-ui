@@ -6,12 +6,12 @@ export const copy = {
 		emptyText: "Answers come with charts, tables, approvals and forms.",
 		error: "The reply did not load.",
 		otherLanguage: "العربية",
-		questions: [
-			"How did sales go this week?",
-			"Which orders are waiting?",
-			"Can we refund order 1042? Let me decide.",
-			"Set up delivery for me. Ask me what you need to know.",
-		],
+		questions: {
+			sales: "How did sales go this week?",
+			orders: "Which orders are waiting?",
+			refund: "Can we refund order 1042? Let me decide.",
+			delivery: "Set up delivery for me. Ask me what you need to know.",
+		},
 	},
 	ar: {
 		title: "بترا",
@@ -19,11 +19,11 @@ export const copy = {
 		emptyText: "تأتي الإجابات مع رسوم بيانية وجداول وموافقات ونماذج.",
 		error: "تعذّر تحميل الرد.",
 		otherLanguage: "English",
-		questions: [
-			"كيف كانت المبيعات هذا الأسبوع؟",
-			"ما الطلبات التي تنتظر؟",
-			"هل نُرجع مبلغ الطلب ١٠٤٢ للعميل؟ دعني أقرر.",
-			"أريد إضافة منتج جديد إلى القائمة. اعرض لي النموذج.",
-		],
+		questions: {
+			sales: "كيف كانت المبيعات هذا الأسبوع؟",
+			orders: "ما الطلبات التي تنتظر؟",
+			refund: "هل نُرجع مبلغ الطلب ١٠٤٢ للعميل؟ دعني أقرر.",
+			product: "أريد إضافة منتج جديد إلى القائمة. اعرض لي النموذج.",
+		},
 	},
 };

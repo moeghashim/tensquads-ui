@@ -6,13 +6,12 @@ import { createChat, providerFor } from "./chat";
 async function answer(request, response, chat) {
 	const stop = new AbortController();
 	response.on("close", () => stop.abort());
-	const chunks = [];
-	for await (const chunk of request) chunks.push(new Uint8Array(chunk));
 	const reply = await chat(
 		new Request("http://localhost/api/chat", {
 			method: "POST",
 			headers: { "content-type": "application/json" },
-			body: new Blob(chunks),
+			body: request.iterator({ destroyOnReturn: false }),
+			duplex: "half",
 			signal: stop.signal,
 		}),
 	);

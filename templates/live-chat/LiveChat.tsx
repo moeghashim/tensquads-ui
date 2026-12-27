@@ -38,7 +38,13 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 	const last = chat.turns.at(-1);
 	// Every first question before the first turn. After it, only those not asked yet, in either language.
 	const asked = new Set(chat.turns.flatMap((turn) => (turn.role === "user" ? [turn.content] : [])));
-	const open = words.questions.filter((_, i) => !Object.values(copy).some((c) => asked.has(c.questions[i] ?? "")));
+	const askedIds = new Set<string>();
+	for (const { questions } of Object.values(copy)) {
+		for (const [id, text] of Object.entries(questions)) {
+			if (asked.has(text)) askedIds.add(id);
+		}
+	}
+	const open = Object.entries(words.questions).flatMap(([id, text]) => (askedIds.has(id) ? [] : [text]));
 
 	useEffect(() => {
 		document.documentElement.lang = language;

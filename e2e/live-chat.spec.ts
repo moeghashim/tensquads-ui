@@ -54,6 +54,11 @@ test("the live chat draws UI, locks an approval and a form, and retries after an
 	await expect(error).toHaveCount(0);
 	await expect(log.getByText("These are sample replies.")).toHaveCount(1);
 	await expect(suggestions).toHaveCount(0);
+	await page.getByRole("button", { name: "العربية", exact: true }).click();
+	await expect(page.getByRole("button", { name: "أريد إضافة منتج جديد إلى القائمة. اعرض لي النموذج." })).toBeVisible();
+	await expect(page.getByRole("button", { name: "كيف كانت المبيعات هذا الأسبوع؟" })).toHaveCount(0);
+	await page.getByRole("button", { name: "English", exact: true }).click();
+	await expect(suggestions).toHaveCount(0);
 	await expectAccessible(page);
 
 	await page.getByRole("button", { name: "New chat" }).click();

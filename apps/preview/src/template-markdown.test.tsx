@@ -58,6 +58,11 @@ describe("template Markdown twins", () => {
 	});
 
 	for (const locale of ["en", "ar"] as const) {
+		test(`live chat publishes the Vite adapter as JavaScript (${locale})`, () => {
+			const twin = files[markdownPath("/templates/live-chat", locale)];
+			expect(twin).toMatch(/### server\/vite\.js\s+```js\n/);
+		});
+
 		for (const name of templateNames) {
 			test(`/templates/${name}.md (${locale}) preserves page headings, template files and README sections`, () => {
 				const twinPath = markdownPath(`/templates/${name}`, locale);

@@ -111,6 +111,7 @@ function templateReadmeBlocks(path: string, locale: Locale, { inlineSource }: { 
 	const rawReadme = source(`${path}/README.md`);
 	const codeFiles = parseTemplateReadmeFiles(rawReadme);
 	const languageFor = (relPath: string) => {
+		if (relPath.endsWith(".js")) return "js";
 		if (relPath.endsWith(".css")) return "css";
 		if (relPath.endsWith(".tsx")) return "tsx";
 		return "ts";

@@ -197,8 +197,9 @@ function dotted(path) {
 }
 
 // Where the printed lines go. A Next.js app imports global styles in its root layout.
+const appFolders = ["app", "src/app"];
 function entryPoint(cwd) {
-	for (const folder of ["app", "src/app"]) {
+	for (const folder of appFolders) {
 		const base = join(cwd, folder);
 		const extensions = ["tsx", "jsx", "js"];
 		const layout = extensions.find((ext) => existsSync(join(base, `layout.${ext}`)));
@@ -291,10 +292,13 @@ async function nextSteps({ template, closure, cwd, target, targetArg, route }) {
 async function nextRoute({ name, cwd, target }) {
 	const entry = entryPoint(cwd);
 	if (!entry.next || !existsSync(join(PACKAGE_ROOT, "templates", name, "server/next.ts"))) return;
-	const destination = join(entry.base, "api/chat/route.ts");
+	const existing = appFolders
+		.flatMap((folder) => ["ts", "tsx", "js", "jsx", "mjs"].map((ext) => join(cwd, folder, `api/chat/route.${ext}`)))
+		.find((file) => existsSync(file));
+	const destination = existing ?? join(entry.base, "api/chat/route.ts");
 	const from = toPosix(relative(dirname(destination), join(target, name, "server/next")));
 	const content = Buffer.from(`export { POST } from "${dotted(from)}";\n`);
-	const state = !existsSync(destination)
+	const state = !existing
 		? "new"
 		: content.equals(await readFile(destination))
 			? "unchanged"
@@ -326,6 +330,7 @@ function routeSteps({ template, closure, cwd, target, entry, route }) {
 		"",
 		"5. Run the dev server. Without a key each first question shows a sample reply with UI.",
 		"For real answers put ANTHROPIC_API_KEY=your-key in .env.local and start the server again.",
+		"Before using real data, check who is asking and read only that person's data.",
 	);
 	return lines;
 }

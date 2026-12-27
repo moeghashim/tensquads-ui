@@ -14,6 +14,8 @@ export const storeData = {
 	],
 	salesPrevious7DaysTotal: 36900,
 	ordersThisWeek: 612,
+	busiestOrderWindow: "Friday 20:00 to 23:00",
+	reviewComplaints: ["Slow delivery after 21:00"],
 	averageOrder: 65.9,
 	ordersWaiting: [
 		{ id: 1042, customer: "Noura", items: 3, total: 142, status: "Refund asked", since: "12 min" },

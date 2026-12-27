@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { PassThrough } from "node:stream";
+import { MAX_BODY_BYTES } from "@tensquads/ui/openui/server";
 import type { Locale } from "@tensquads/ui/schemas";
 import { describe, expect, test, vi } from "vitest";
 import { copy } from "../../../templates/live-chat/copy";
@@ -8,9 +10,16 @@ import { chatRoute } from "../../../templates/live-chat/server/vite";
 import worker from "../../../templates/live-chat/server/worker";
 
 const locales: Locale[] = ["en", "ar"];
-const questions = locales.flatMap((locale) =>
-	copy[locale].questions.map((question, index) => ({ locale, question, index })),
-);
+const questions = [
+	["en", "How did sales go this week?", 'BarChart([{label: "Mon"'],
+	["en", "Which orders are waiting?", 'DataTable("Orders waiting"'],
+	["en", "Can we refund order 1042? Let me decide.", 'ApprovalCard("refund-1042", "Refund SAR 142'],
+	["en", "Set up delivery for me. Ask me what you need to know.", 'Textarea("Delivery areas"'],
+	["ar", "كيف كانت المبيعات هذا الأسبوع؟", 'BarChart([{label: "الاثنين"'],
+	["ar", "ما الطلبات التي تنتظر؟", 'DataTable("الطلبات المفتوحة الآن"'],
+	["ar", "هل نُرجع مبلغ الطلب ١٠٤٢ للعميل؟ دعني أقرر.", 'ApprovalCard("refund-1042", "استرداد'],
+	["ar", "أريد إضافة منتج جديد إلى القائمة. اعرض لي النموذج.", 'Field("اسم المنتج"'],
+] as const;
 const post = (locale: Locale, turns: unknown[]) =>
 	new Request("http://localhost/api/chat", { method: "POST", body: JSON.stringify({ locale, turns }) });
 
@@ -26,20 +35,22 @@ const action = (name: string, values: Record<string, unknown>, summary: string) 
 });
 
 describe("live chat route without a key", () => {
-	test.each(questions)("streams the sample reply of $locale question $index", async ({ locale, question, index }) => {
+	test.each(questions)("streams the expected UI for %s: %s", async (locale, question, block) => {
 		const { status, text } = await ask(locale, [{ role: "user", content: question }]);
 		expect(status).toBe(200);
-		expect(text.startsWith(recorded[locale][index] ?? "-")).toBe(true);
-		expect(text).toContain("ANTHROPIC_API_KEY");
+		expect(text).toContain(block);
+		expect(text.split("ANTHROPIC_API_KEY")).toHaveLength(2);
+		expect(text.indexOf("ANTHROPIC_API_KEY")).toBeGreaterThan(text.lastIndexOf("```"));
 	});
 
 	test.each(locales)("says the line about the key only under the first %s answer", async (locale) => {
 		const { text } = await ask(locale, [
-			{ role: "user", content: copy[locale].questions[0] },
-			{ role: "assistant", content: recorded[locale][0] },
-			{ role: "user", content: copy[locale].questions[1] },
+			{ role: "user", content: copy[locale].questions.sales },
+			{ role: "assistant", content: recorded[locale].sales },
+			{ role: "user", content: copy[locale].questions.orders },
 		]);
-		expect(text).toBe(recorded[locale][1]);
+		expect(text).toContain("DataTable(");
+		expect(text).not.toContain("ANTHROPIC_API_KEY");
 	});
 
 	test.each([
@@ -49,8 +60,8 @@ describe("live chat route without a key", () => {
 		["ar", "reject", "لم يتغير شيء"],
 	] as const)("answers a %s %s turn with one sentence", async (locale, decision, words) => {
 		const { text } = await ask(locale, [
-			{ role: "user", content: copy[locale].questions[2] },
-			{ role: "assistant", content: recorded[locale][2] },
+			{ role: "user", content: copy[locale].questions.refund },
+			{ role: "assistant", content: recorded[locale].refund },
 			action("ApprovalDecision", { approvalId: "refund-1042", contentHash: "refund-1042", decision }, "x"),
 		]);
 		expect(text).toContain(words);
@@ -84,18 +95,22 @@ describe("live chat route without a key", () => {
 	test("the Worker serves only /api/chat", async () => {
 		vi.spyOn(console, "warn").mockImplementation(() => {});
 		expect((await worker.fetch(new Request("http://localhost/other"), {})).status).toBe(404);
-		const reply = await worker.fetch(post("en", [{ role: "user", content: copy.en.questions[0] }]), {});
+		const reply = await worker.fetch(post("en", [{ role: "user", content: copy.en.questions.sales }]), {});
 		expect(await reply.text()).toContain("BarChart");
 	});
 });
 
 describe("live chat route in Vite", () => {
-	test("answers POST /api/chat and passes other methods on", async () => {
+	test.each([
+		["configureServer", 200],
+		["configureServer", 413],
+		["configurePreviewServer", 413],
+	] as const)("%s answers POST with %i and passes other methods on", async (hook, status) => {
 		vi.spyOn(console, "warn").mockImplementation(() => {});
 		vi.stubEnv("ANTHROPIC_API_KEY", "");
 		type Handle = (request: unknown, response: unknown, next: () => void) => void;
 		const routes = new Map<string, Handle>();
-		chatRoute().configureServer({ middlewares: { use: (path: string, handle: Handle) => routes.set(path, handle) } });
+		chatRoute()[hook]({ middlewares: { use: (path: string, handle: Handle) => routes.set(path, handle) } });
 		const next = vi.fn();
 		routes.get("/api/chat")?.({ method: "GET" }, {}, next);
 		expect(next).toHaveBeenCalled();
@@ -115,12 +130,20 @@ describe("live chat route in Vite", () => {
 			end: () => end(),
 			destroy: () => fail(),
 		};
-		const body = JSON.stringify({ locale: "en", turns: [{ role: "user", content: copy.en.questions[0] }] });
-		const request = Object.assign([new TextEncoder().encode(body)], { method: "POST" });
+		const request = Object.assign(new PassThrough(), { method: "POST" });
 		routes.get("/api/chat")?.(request, response, next);
+		if (status === 413) {
+			request.write(Buffer.alloc(MAX_BODY_BYTES));
+			request.write(Buffer.alloc(1));
+		} else {
+			request.end(JSON.stringify({ locale: "en", turns: [{ role: "user", content: copy.en.questions.sales }] }));
+		}
 		await done;
-		expect(response.statusCode).toBe(200);
-		expect(Buffer.concat(sent).toString()).toContain("BarChart");
+		request.destroy();
+		expect(response.statusCode).toBe(status);
+		const text = Buffer.concat(sent).toString();
+		if (status === 413) expect(JSON.parse(text)).toEqual({ error: "body_too_large" });
+		else expect(text).toContain("BarChart");
 		vi.unstubAllEnvs();
 	});
 });
@@ -134,7 +157,11 @@ describe("live chat route with a model", () => {
 				yield "From the model.";
 			},
 		};
-		const { status, text } = await ask("en", [{ role: "user", content: copy.en.questions[0] }], createChat(provider));
+		const { status, text } = await ask(
+			"en",
+			[{ role: "user", content: copy.en.questions.sales }],
+			createChat(provider),
+		);
 		expect(status).toBe(200);
 		expect(text).toBe("From the model.");
 		expect(seen[0]).toContain("You are Petra");

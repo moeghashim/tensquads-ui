@@ -77,7 +77,7 @@ import "../styles/components-index.css";
 import "../styles/templates.css";
 
 const sources = import.meta.glob<string>(
-	["../../../../templates/**/*.{ts,tsx,css}", "!../../../../templates/**/*.test.{ts,tsx}"],
+	["../../../../templates/**/*.{ts,tsx,js,css}", "!../../../../templates/**/*.test.{ts,tsx,js}"],
 	{
 		query: "?raw",
 		import: "default",
