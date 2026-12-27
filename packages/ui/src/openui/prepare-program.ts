@@ -166,20 +166,23 @@ function createPreparer(schema: LibraryJSONSchema) {
 		/** The call can still get arguments, so a required one can be missing. */
 		open: boolean,
 		fit: (argument: number, param: number) => boolean,
+		isNull: (argument: number) => boolean,
 	): number[] | "none" | "several" {
 		let ways: number[] = [];
 		const back: number[][] = [];
 		for (let argument = 0; argument < count; argument += 1) {
 			const next: number[] = params.map(() => 0);
 			const from: number[] = [];
+			// A null that is inserted before an explicit null gives the same call as one after it. Count only the second.
+			const gap = !isNull(argument);
 			for (let param = argument; param < params.length; param += 1) {
 				if (!fit(argument, param)) continue;
 				if (argument === 0) {
-					next[param] = params.slice(0, param).every((skipped) => skipped.skippable) ? 1 : 0;
+					next[param] = (gap || !param) && params.slice(0, param).every((skipped) => skipped.skippable) ? 1 : 0;
 					continue;
 				}
 				for (let previous = param - 1; previous >= argument - 1; previous -= 1) {
-					if (ways[previous]) {
+					if (ways[previous] && (gap || previous === param - 1)) {
 						next[param] = Math.min(2, next[param]! + ways[previous]!);
 						from[param] = previous;
 					}
@@ -299,8 +302,9 @@ function createPreparer(schema: LibraryJSONSchema) {
 				const moved = movedFit(slot.schema, value);
 				return moved === "maybe" ? maybe : moved;
 			};
-			const sure = place(params, count, open, fit(false));
-			const possible = place(params, count, open, fit(true));
+			const isNull = (argument: number) => values[argument]!.node.k === "Null";
+			const sure = place(params, count, open, fit(false), isNull);
+			const possible = place(params, count, open, fit(true), isNull);
 			if (typeof sure === "string" || String(sure) !== String(possible)) return;
 			for (let argument = sure.length - 1; argument >= 0; argument--) {
 				const nulls = sure[argument]!;
