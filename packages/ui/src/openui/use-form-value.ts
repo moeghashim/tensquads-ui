@@ -1,8 +1,8 @@
 "use client";
 
-import { useFormName, useSetFieldValue } from "@openuidev/react-lang";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { FieldTrackerContext } from "./form-fields.js";
+import { useFormName, useSetFieldValue } from "./react-lang.js";
 import { useControlsDisabled } from "./unfinished.js";
 
 export function useFormValue<T extends string | boolean>(

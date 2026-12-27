@@ -6,7 +6,9 @@
 	"type": "module",
 	"sideEffects": [
 		"**/*.css",
-		"**/*.openui.js"
+		"**/*.openui.js",
+		"**/openui/disable-auto-mount.js",
+		"**/openui/react-lang.js"
 	],
 	"files": [
 		"packages/ui/dist/**",

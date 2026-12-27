@@ -1,9 +1,9 @@
 "use client";
 
-import { useFormName, useTriggerAction } from "@openuidev/react-lang";
 import { createElement, useContext } from "react";
 import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
+import { useFormName, useTriggerAction } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { UnsentContext, useControlsDisabled, useUnsent } from "../../openui/unfinished.js";
 import { Button } from "./Button.js";

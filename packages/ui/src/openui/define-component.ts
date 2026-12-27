@@ -1,14 +1,14 @@
 "use client";
 
 import { isElementNode } from "@openuidev/lang-core";
+import { createElement, useContext, useRef } from "react";
+import { z } from "zod/v4";
 import {
 	type ComponentRenderer,
 	type DefinedComponent,
 	defineComponent as defineOpenUIComponent,
 	useIsStreaming,
-} from "@openuidev/react-lang";
-import { createElement, useContext, useRef } from "react";
-import { z } from "zod/v4";
+} from "./react-lang.js";
 import { UnsentContext } from "./unfinished.js";
 
 // biome-ignore lint/suspicious/noExplicitAny: OpenUI definitions carry heterogeneous zod prop schemas.

@@ -153,6 +153,11 @@ export function defineSmokeTests(slice: number, sliceCount: number): void {
 							"true",
 						);
 					}
+					// Check that the first question is available in the hydrated frame.
+					if (entry.route === "/templates/live-chat") {
+						const frame = page.frameLocator(".stage-frame");
+						await expect(frame.getByRole("group").getByRole("button").first()).toBeEnabled();
+					}
 					await waitForAnimationsToSettle(page);
 					expect((await axeBuilder(page).exclude(".reference-viewer iframe").analyze()).violations).toEqual([]);
 					await capturePreviewScreenshots(page, testInfo, screenshotSlug(entry.route, state));

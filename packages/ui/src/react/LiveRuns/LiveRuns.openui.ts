@@ -1,10 +1,10 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createElement, useContext, useState } from "react";
 import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
+import { useIsStreaming } from "../../openui/react-lang.js";
 import { registerComponent } from "../../openui/registration-store.js";
 import { useControlsDisabled, useHideEmpty, useUnsent } from "../../openui/unfinished.js";
 import { filterRuns, LiveRuns, type LiveRunsFilter } from "./LiveRuns.js";

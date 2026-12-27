@@ -28,14 +28,12 @@ If a required list refers to an undefined name or contains only undefined names,
 
 ## The OpenUI Inspect button
 
-`@openuidev/react-lang` 1.1.1 adds its Inspect button in development as soon as its browser entry is imported. It has no public option for this. A development server can load that entry for an app that never renders OpenUI. So `@tensquads/ui/styles.css` hides the button. A production build has no Inspect button.
+The library does not start Inspect in development. To use it, mount `<OpenUIDevtools />` from `@openuidev/devtools` in your app during development.
 
-To turn it on, add this rule to your app's global stylesheet after the imports. Do not put the rule in a cascade layer.
+The library stylesheet hides the Inspect button. Add this rule to your global stylesheet after the imports, outside any cascade layer.
 
 ```css
 [data-openui-devtools-root] {
   display: block;
 }
 ```
-
-The selector matches the devtools root on `document.body`. The rule also controls an `<OpenUIDevtools />` that you mount yourself.

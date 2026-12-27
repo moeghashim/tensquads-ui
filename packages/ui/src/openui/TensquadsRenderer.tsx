@@ -1,6 +1,5 @@
 "use client";
 
-import { Renderer, type RendererProps } from "@openuidev/react-lang";
 import { type JSX, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../schemas/index.js";
 import { type ActionHandler, ActionHandlerContext } from "./action-handler.js";
@@ -9,6 +8,7 @@ import { createFieldTracker, FieldTrackerContext } from "./form-fields.js";
 import { createTensquadsLibrary } from "./library.js";
 import { OpenUILocaleContext } from "./locale.js";
 import { preparer } from "./prepare-program.js";
+import { Renderer, type RendererProps } from "./react-lang.js";
 import { UNSENT_LINES, UnsentContext, useProgramNote } from "./unfinished.js";
 
 export type TensquadsRendererProps = Omit<RendererProps, "response" | "library" | "onAction"> & {

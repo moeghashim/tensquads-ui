@@ -10,8 +10,7 @@ Without a model key the route streams a sample reply for each first question, so
 
 ## Files
 
-- `LiveChat.tsx` — Loads the page during hydration.
-- `LiveChatPage.tsx` — The chat page and its controls.
+- `LiveChat.tsx` — The chat page and its controls.
 - `copy.ts` — The words of the page and the first questions, in English and Arabic.
 - `data.ts` — The store data that the model answers from.
 - `live-chat.css` — Full height.

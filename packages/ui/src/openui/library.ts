@@ -1,5 +1,5 @@
-import { createLibrary } from "@openuidev/react-lang";
 import type { Locale } from "../schemas/index.js";
+import { createLibrary } from "./react-lang.js";
 import { getRegisteredComponents } from "./registry.js";
 
 const libraries = new Map<Locale, ReturnType<typeof createLibrary>>();

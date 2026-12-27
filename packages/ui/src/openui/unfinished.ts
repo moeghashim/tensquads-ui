@@ -1,7 +1,7 @@
 "use client";
 
-import { useIsStreaming } from "@openuidev/react-lang";
 import { createContext, useContext, useId, useLayoutEffect, useState } from "react";
+import { useIsStreaming } from "./react-lang.js";
 
 type Notes = { shared: number; local: number };
 
