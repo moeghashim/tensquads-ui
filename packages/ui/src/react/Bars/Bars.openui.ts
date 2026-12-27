@@ -15,7 +15,8 @@ function BarsOpenUIView({ props }: { props: z.infer<typeof BarsPropsSchema> }) {
 		style: props.style ?? undefined,
 		caption: props.caption ?? undefined,
 		target: props.target ?? undefined,
-		highlightLabel: props.highlightLabel ?? undefined,
+		// No badge unless the stream names one: a highlighted dish is not "You".
+		highlightLabel: props.highlightLabel ?? "",
 		locale: props.locale ?? contextLocale,
 	});
 }

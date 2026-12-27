@@ -14,13 +14,18 @@ export const DateRangePickerOpenUI: OpenUIComponentDefinition = defineComponent(
 		const locale = useContext(OpenUILocaleContext);
 		const isStreaming = useIsStreaming();
 		const initial = props.defaultValue;
-		return createElement(DateRangePicker, {
-			...props,
-			key: initial ? `${initial.start}/${initial.end}` : "empty",
-			disabled: props.disabled || isStreaming,
-			locale,
-			"aria-label": label,
-		});
+		return createElement(
+			"div",
+			{ className: "ts-labelled-control" },
+			createElement("span", { className: "ts-field__label", "aria-hidden": true }, label),
+			createElement(DateRangePicker, {
+				...props,
+				key: initial ? `${initial.start}/${initial.end}` : "empty",
+				disabled: props.disabled || isStreaming,
+				locale,
+				"aria-label": label,
+			}),
+		);
 	},
 });
 

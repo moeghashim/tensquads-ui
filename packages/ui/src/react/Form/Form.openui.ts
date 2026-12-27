@@ -23,6 +23,7 @@ export const FormOpenUI: OpenUIComponentDefinition = defineComponent({
 				{
 					name: props.name,
 					"aria-label": props.name,
+					className: "ts-form--openui",
 					disabled,
 					onSubmit: () => triggerAction(props.submitLabel, props.name, props.action),
 				},

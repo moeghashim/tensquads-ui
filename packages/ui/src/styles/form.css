@@ -1,4 +1,12 @@
 @layer tensquads {
 	.ts-form [data-slot="segmented-control"] { justify-self: start; }
 	.ts-form > [data-slot="field-set"] > [data-slot="button"] { justify-self: start; }
+	/* A control of an OpenUI reply has its label above it, also outside a form. */
+	.ts-labelled-control { display: grid; justify-items: start; gap: var(--ts-space-1-5); min-inline-size: 0; }
+	/* In an OpenUI form every label sits above its control, and the control takes the width of the form. */
+	.ts-form--openui [data-slot="field"] { grid-template-columns: minmax(0, 1fr); }
+	.ts-form--openui [data-slot="field"] :is([data-slot="field-description"], [data-slot="field-error"]) { grid-column: 1; }
+	.ts-form--openui .ts-labelled-control { justify-items: stretch; }
+	.ts-form--openui [data-slot="segmented-control"] { justify-self: stretch; }
+	.ts-form--openui [data-slot="segmented-control-item"] { flex: 1 1 0; }
 }

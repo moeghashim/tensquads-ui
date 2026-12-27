@@ -60,6 +60,6 @@ export function ComparablePricesCard() {
 
 ## OpenUI
 
-Use `Bars(rows, style?, caption?, target?, highlightLabel?, locale?)`. Pass `null` for omitted optional arguments before a later argument. Omit trailing optional arguments or pass `null`. When `locale` is omitted or `null`, the adapter uses `OpenUILocaleContext`, then `"en"`.
+Use `Bars(rows, style?, caption?, target?, highlightLabel?, locale?)`. Pass `null` for omitted optional arguments before a later argument. Omit trailing optional arguments or pass `null`. When `locale` is omitted or `null`, the adapter uses `OpenUILocaleContext`, then `"en"`. A highlighted row has a badge, and the legend names it, only when the stream gives `highlightLabel`. The React component keeps its `You` / `أنت` default.
 
 Motion recipe: Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`, `--ts-stagger`). Fills grow along the inline direction and mirror in RTL the first time the chart enters view. Reduced motion replaces growth with a fade. Motion recipes adapt ideas from UI Stacks.
