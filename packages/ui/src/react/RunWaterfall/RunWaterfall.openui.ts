@@ -7,6 +7,7 @@ import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useUnsent } from "../../openui/unfinished.js";
 import { RunWaterfall, type RunWaterfallAction, type RunWaterfallStep } from "./RunWaterfall.js";
 import { RunWaterfallOpenUISpec, type runWaterfallPropsSchema, type stepSchema } from "./RunWaterfall.openui.schema.js";
 
@@ -81,6 +82,7 @@ function RunWaterfallOpenUIView({ props }: { props: z.infer<typeof runWaterfallP
 	const locale = props.locale ?? rendererLocale;
 	const onAction = useContext(ActionHandlerContext);
 	const streaming = useIsStreaming();
+	const unsent = useUnsent();
 	const [locked, setLocked] = useState(false);
 
 	return createElement(RunWaterfall, {
@@ -96,7 +98,7 @@ function RunWaterfallOpenUIView({ props }: { props: z.infer<typeof runWaterfallP
 		pauseNote: props.pauseNote ?? undefined,
 		defaultSelectedStepId: props.defaultSelectedStepId ?? null,
 		locale,
-		disabled: streaming || locked,
+		disabled: streaming || locked || unsent,
 		onAction: onAction
 			? async (action, payload) => {
 					if (locked || streaming) return;

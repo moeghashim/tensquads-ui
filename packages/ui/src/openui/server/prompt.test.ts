@@ -365,6 +365,7 @@ describe("the prompt text", () => {
 		for (const text of [
 			"```openui",
 			"write null",
+			"Use each name that you define. Define each name that you use. Write the final values at once, never a placeholder.",
 			"| The answer is | Use |",
 			"Never make up a figure",
 			"Card in a Card",

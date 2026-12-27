@@ -6,6 +6,7 @@ import type { z } from "zod/v4";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useUnsent } from "../../openui/unfinished.js";
 import { SplitButton } from "./SplitButton.js";
 import { propsSchema, SplitButtonOpenUISpec } from "./SplitButton.openui.schema.js";
 
@@ -14,6 +15,7 @@ function OpenUISplitButton({ props }: { props: z.infer<typeof propsSchema> }) {
 	const triggerAction = useTriggerAction();
 	const formName = useFormName();
 	const isStreaming = useIsStreaming();
+	const unsent = useUnsent();
 	const { label, items, variant, menuLabel, disabled } = propsSchema.parse(props);
 
 	return createElement(SplitButton, {
@@ -22,7 +24,7 @@ function OpenUISplitButton({ props }: { props: z.infer<typeof propsSchema> }) {
 		variant,
 		menuLabel,
 		locale,
-		disabled: disabled || isStreaming,
+		disabled: disabled || isStreaming || unsent,
 		onPrimaryClick: () => {
 			triggerAction(label, formName ?? "SplitButton", { type: "SplitButtonPrimary", params: { label } });
 		},

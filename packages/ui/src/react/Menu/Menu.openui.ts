@@ -3,12 +3,14 @@
 import { createElement } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useUnsent } from "../../openui/unfinished.js";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "./Menu.js";
 import { MenuOpenUISpec, menuPropsSchema } from "./Menu.openui.schema.js";
 
 export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
 	...MenuOpenUISpec,
-	component: ({ props }) => {
+	component: function OpenUIMenu({ props }) {
+		const unsent = useUnsent();
 		const { label, items: actions } = menuPropsSchema.parse(props);
 		const dangerItems = actions.filter((item) => item.danger);
 		if (dangerItems.length > 1) throw new Error("Menu supports one destructive item");
@@ -39,10 +41,11 @@ export const MenuOpenUI: OpenUIComponentDefinition = defineComponent({
 			Menu,
 			{
 				onAction: (value) => {
+					if (unsent) return;
 					document.dispatchEvent(new CustomEvent("tensquads:menu-action", { detail: { value } }));
 				},
 			},
-			createElement(MenuTrigger, { "aria-label": label }, label),
+			createElement(MenuTrigger, { "aria-label": label, disabled: unsent }, label),
 			createElement(MenuContent, { side: "bottom", align: "start" }, ...children),
 		);
 	},

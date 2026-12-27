@@ -1,14 +1,14 @@
 "use client";
 
 import { Renderer, type RendererProps } from "@openuidev/react-lang";
-import { type JSX, useMemo, useState } from "react";
+import { type JSX, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../schemas/index.js";
 import { type ActionHandler, ActionHandlerContext } from "./action-handler.js";
 import { createFieldTracker, FieldTrackerContext } from "./form-fields.js";
 import { createTensquadsLibrary } from "./library.js";
 import { OpenUILocaleContext } from "./locale.js";
 import { preparer } from "./prepare-program.js";
-import { UnfinishedContext } from "./unfinished.js";
+import { isUnsent, NOTHING_UNSENT, UnsentContext } from "./unfinished.js";
 
 export type TensquadsRendererProps = Omit<RendererProps, "response" | "library" | "onAction"> & {
 	stream: string | null;
@@ -22,7 +22,7 @@ export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }:
 	const library = createTensquadsLibrary(locale);
 	const streaming = Boolean(props.isStreaming);
 	const prepared = useMemo(() => {
-		if (stream === null) return { program: null, unfinished: false };
+		if (stream === null) return { program: null, unsent: NOTHING_UNSENT, undefinedNames: [] };
 		let schema = schemas.get(library);
 		if (!schema) {
 			schema = library.toJSONSchema();
@@ -31,20 +31,35 @@ export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }:
 		return preparer(schema).read(stream, { streaming });
 	}, [stream, library, streaming]);
 	const [fields] = useState(createFieldTracker);
-	const submit: ActionHandler | undefined =
+	// The one guard: every component sends through this.
+	const send: ActionHandler | undefined =
 		onAction &&
 		((event) => {
-			// A form of a program that stopped early can lack fields, so it is not submitted.
-			if (prepared.unfinished && event.formName) return;
+			if (isUnsent(prepared.unsent, event.formName)) return false;
 			return onAction({ ...event, formState: fields.filter(event.formState) });
 		});
+	const { undefinedNames } = prepared;
+	const onError = useRef(props.onError);
+	onError.current = props.onError;
+	useEffect(() => {
+		if (!undefinedNames.length) return;
+		onError.current?.([
+			{
+				source: "parser",
+				code: "parse-failed",
+				message: `Nothing defines ${undefinedNames.join(", ")}.`,
+			},
+		]);
+	}, [undefinedNames]);
+	// A finished program that only names what it needs says nothing true, so it draws nothing.
+	if (undefinedNames.length) return <></>;
 	return (
-		<ActionHandlerContext value={onAction}>
+		<ActionHandlerContext value={send}>
 			<FieldTrackerContext value={fields}>
 				<OpenUILocaleContext value={locale}>
-					<UnfinishedContext value={prepared.unfinished}>
-						<Renderer {...props} onAction={submit} response={prepared.program} library={library} />
-					</UnfinishedContext>
+					<UnsentContext value={prepared.unsent}>
+						<Renderer {...props} onAction={send} response={prepared.program} library={library} />
+					</UnsentContext>
 				</OpenUILocaleContext>
 			</FieldTrackerContext>
 		</ActionHandlerContext>

@@ -410,7 +410,7 @@ export function buildSystemPrompt({
 		`## ${chat ? "Block syntax" : "Syntax"}`,
 		`- One statement on each line: \`name = ComponentName(first, second)\`. The first line is \`root = ...\`${spec.root ? `, and it is a ${spec.root}` : ""}. Later lines define the names that it uses.`,
 		'- Arguments go by position. `?` marks an optional argument. Leave out optional arguments at the end. To skip one in the middle, write null. Never write "" for an empty argument and never write argument names.',
-		'- Values: "text", 12.5, true, null, [list], {key: value}. Use each name that you define.',
+		'- Values: "text", 12.5, true, null, [list], {key: value}. Use each name that you define. Define each name that you use. Write the final values at once, never a placeholder.',
 	];
 	const choices = CHOICES.flatMap(([component, answer, use]) => {
 		const advice = ours.has(component) ? use(ours) : undefined;

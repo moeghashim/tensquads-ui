@@ -6,8 +6,10 @@ import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { UNSENT_LINES, useUnsent } from "../../openui/unfinished.js";
 import { ApprovalCard } from "./ApprovalCard.js";
 import { ApprovalCardOpenUISpec } from "./ApprovalCard.openui.schema.js";
+import { ApprovalNoteContext } from "./note.js";
 
 export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 	...ApprovalCardOpenUISpec,
@@ -16,8 +18,9 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 		const contextLocale = useContext(OpenUILocaleContext);
 		const locale = props.locale ?? contextLocale ?? "en";
 		const streaming = useIsStreaming();
+		const unsent = useUnsent();
 		const upgraded = props.risk !== undefined || props.expiresAt !== undefined || props.allowAlways !== undefined;
-		return createElement(ApprovalCard, {
+		const card = createElement(ApprovalCard, {
 			request: {
 				approvalId: props.approvalId,
 				action: props.action,
@@ -37,7 +40,7 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 			expiresAt: props.expiresAt,
 			allowAlways: props.allowAlways,
 			alwaysAllowHint: props.alwaysAllowHint,
-			disabled: streaming,
+			disabled: streaming || unsent,
 			onDecision: ({ type, approvalId, contentHash, decision }, details) => {
 				const scope = details?.scope;
 				const label =
@@ -64,6 +67,8 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 				});
 			},
 		});
+		const note = unsent ? UNSENT_LINES.request[locale] : undefined;
+		return createElement(ApprovalNoteContext, { value: note }, card);
 	},
 });
 

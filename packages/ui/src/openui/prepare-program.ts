@@ -10,7 +10,9 @@ import {
 	parseExpression,
 	tokenize,
 } from "@openuidev/lang-core";
+import { inspect } from "./program-faults.js";
 import { blankComments, type Item, type Node, readStatements, type Statement } from "./program-text.js";
+import { NOTHING_UNSENT } from "./unfinished.js";
 
 export type PrepareOptions = { streaming?: boolean };
 
@@ -24,8 +26,6 @@ const VALUE_LIMIT = 5000;
 /** A value that is only known when the program runs. The parser does not check it. */
 const RUNTIME = "$__runtime";
 const UNKNOWN: ASTNode = { k: "StateRef", n: RUNTIME };
-/** Components that send what they hold. */
-const SENDS = /\b(?:Form|ApprovalCard)\s*\(/;
 
 function readComponents(schema: LibraryJSONSchema): Map<string, Component> {
 	const components = new Map<string, Component>();
@@ -346,14 +346,12 @@ function createPreparer(schema: LibraryJSONSchema) {
 		let statements = readStatements(source);
 		let cutCall: Node | undefined;
 		const last = statements.at(-1);
-		// Without the streaming flag, an open bracket or quote still means that the program stopped early. A program
-		// that can send something must not send a half, so it is cut too.
+		// An open bracket or quote at the end means that the program stopped early.
 		const open =
 			!!last &&
-			(streaming || SENDS.test(source)) &&
 			(last.expression.nodes.some((node) => node.end === undefined) ||
 				(!last.expression.complete && /^["']/.test(source.slice(last.expression.start))));
-		if (last && (open || (streaming && !last.terminated && !last.expression.complete))) {
+		if (last && streaming && (open || (!last.terminated && !last.expression.complete))) {
 			const kept = cut(program, last);
 			program = program.slice(0, last.start) + kept;
 			source = blankComments(program);
@@ -367,10 +365,18 @@ function createPreparer(schema: LibraryJSONSchema) {
 			copied = offset;
 		}
 		const prepared = repaired + program.slice(copied);
-		// A program that stopped early: an open end, or a name that nothing defines.
-		const unfinished =
-			!streaming && SENDS.test(source) && (open || parser.set(prepared, true).meta.unresolved.length > 0);
-		return { program: prepared, unfinished };
+		let unsent = NOTHING_UNSENT;
+		let undefinedNames: string[] = [];
+		if (!streaming) {
+			const { root, meta } = parser.set(prepared, true);
+			const faults = inspect(source, statements, root, (name) =>
+				(components.get(name)?.params ?? []).map((param) => !param.skippable),
+			);
+			// A program that stopped early has an open end, or a name that nothing defines.
+			unsent = { all: open || meta.unresolved.length > 0, forms: faults.brokenForms };
+			undefinedNames = faults.undefinedNames;
+		}
+		return { program: prepared, unsent, undefinedNames };
 	}
 
 	const prepare = (text: string, options?: PrepareOptions) => read(text, options).program;

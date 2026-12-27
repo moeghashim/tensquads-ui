@@ -5,6 +5,7 @@ import { createElement, useContext } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useUnsent } from "../../openui/unfinished.js";
 import { StarterCards } from "./StarterCards.js";
 import { StarterCardsOpenUISpec } from "./StarterCards.openui.schema.js";
 
@@ -13,12 +14,13 @@ export const StarterCardsOpenUI: OpenUIComponentDefinition = defineComponent({
 	component: function OpenUIStarterCards({ props }) {
 		const locale = useContext(OpenUILocaleContext);
 		const isStreaming = useIsStreaming();
+		const unsent = useUnsent();
 		const triggerAction = useTriggerAction();
 		return createElement(StarterCards, {
 			items: props.items,
 			label: props.label,
 			locale,
-			disabled: isStreaming,
+			disabled: isStreaming || unsent,
 			onSelect: (prompt, item) =>
 				triggerAction(prompt, "StarterCards", {
 					type: "starter",

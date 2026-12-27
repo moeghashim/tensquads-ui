@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useId, useRef, useState } from "react";
 import { ICON_PATHS } from "../../icons/icons.js";
 import { type AgentSlug, AgentSlugSchema, type Locale } from "../../schemas/index.js";
 import type { PlatformApprovalRequest } from "../../schemas/platform.js";
@@ -11,6 +11,7 @@ import { Card } from "../Card/Card.js";
 import { AutoHeight } from "../internal/AutoHeight.js";
 import { isolateCurrency } from "../internal/currency.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
+import { ApprovalNoteContext } from "./note.js";
 
 export type ApprovalCardRisk = "low" | "medium" | "high";
 export type ApprovalCardDecisionScope = "once" | "always";
@@ -114,6 +115,9 @@ export function ApprovalCard({
 	const [localDecision, setLocalDecision] = useState<"approve" | "reject">();
 	const [localScope, setLocalScope] = useState<ApprovalCardDecisionScope>();
 	const [pending, setPending] = useState(false);
+	const note = useContext(ApprovalNoteContext);
+	const noteId = useId();
+	const describedBy = note ? noteId : undefined;
 	const initialDecision = useRef(decision);
 	const selected = decision ?? localDecision;
 	const selectedScope = decision !== undefined ? (decisionScope ?? "once") : (localScope ?? "once");
@@ -383,6 +387,7 @@ export function ApprovalCard({
 								pill
 								size="md"
 								disabled={disabled || pending || locked}
+								aria-describedby={describedBy}
 								data-agent-confirm={confirmApprove}
 								onClick={() => choose("approve", "once")}
 							>
@@ -394,6 +399,7 @@ export function ApprovalCard({
 									size="md"
 									variant="soft"
 									disabled={disabled || pending || locked}
+									aria-describedby={describedBy}
 									data-agent-confirm={confirmAlways}
 									onClick={() => choose("approve", "always")}
 								>
@@ -405,6 +411,7 @@ export function ApprovalCard({
 								size="md"
 								variant="outline"
 								disabled={disabled || pending || locked}
+								aria-describedby={describedBy}
 								data-agent-confirm={confirmReject}
 								onClick={() => choose("reject")}
 							>
@@ -417,6 +424,7 @@ export function ApprovalCard({
 								pill
 								size="md"
 								disabled={disabled || pending || locked}
+								aria-describedby={describedBy}
 								data-agent-confirm={confirmApprove}
 								onClick={() => choose("approve", "once")}
 							>
@@ -427,6 +435,7 @@ export function ApprovalCard({
 								size="md"
 								variant="soft"
 								disabled={disabled || pending || locked}
+								aria-describedby={describedBy}
 								data-agent-confirm={confirmReject}
 								onClick={() => choose("reject")}
 							>
@@ -435,6 +444,11 @@ export function ApprovalCard({
 						</>
 					)}
 				</div>
+				{note && (
+					<p className="ts-approval-card__hint" id={noteId}>
+						{note}
+					</p>
+				)}
 				{alwaysAllowHint && showAlwaysAllow && !locked && (
 					<p className="ts-approval-card__hint">{alwaysAllowHint}</p>
 				)}

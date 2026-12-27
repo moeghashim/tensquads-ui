@@ -7,6 +7,7 @@ import { ActionHandlerContext } from "../../openui/action-handler.js";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { useUnsent } from "../../openui/unfinished.js";
 import { Button } from "../Button/Button.js";
 import { AlertBanner } from "./AlertBanner.js";
 import { AlertBannerOpenUISpec, alertBannerPropsSchema } from "./AlertBanner.openui.schema.js";
@@ -18,6 +19,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 	const formName = useFormName();
 	const getFieldValue = useGetFieldValue();
 	const isStreaming = useIsStreaming();
+	const unsent = useUnsent();
 	const [open, setOpen] = useState(true);
 	const pendingRef = useRef(false);
 	const label = props.actionLabel;
@@ -32,7 +34,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 						variant: "soft",
 						size: "sm",
 						type: "button",
-						disabled: isStreaming,
+						disabled: isStreaming || unsent,
 						onClick: () => {
 							triggerAction(label, formName ?? "AlertBanner", {
 								type: "AlertBannerAction",
@@ -44,7 +46,7 @@ function AlertBannerOpenUIView({ props }: { props: z.infer<typeof alertBannerPro
 				)
 			: undefined,
 		open,
-		dismissible: props.dismissible && !isStreaming,
+		dismissible: props.dismissible && !isStreaming && !unsent,
 		onDismiss: () => {
 			if (pendingRef.current || !open) return;
 			const event = {

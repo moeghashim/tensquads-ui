@@ -4,8 +4,8 @@ import type { ActionEvent } from "@openuidev/react-lang";
 import { createContext } from "react";
 
 /**
- * The form state of the runtime keeps every name that was ever set, so that a field that returns gets its value back.
- * This counts the fields on the page, so that a form submits only those.
+ * The form state of the runtime keeps every name that was ever set. A field that returns does not get its typed value
+ * back: it starts with its default again. This counts the fields on the page, so that a form submits only those.
  */
 export function createFieldTracker() {
 	const shown = new Map<string, number>();
