@@ -178,6 +178,12 @@ const templates = {
 	products: phrases("manage products", "browse inventory", "إدارة المنتجات", "تصفح المخزون"),
 	settings: phrases("change account settings", "update preferences", "تغيير إعدادات الحساب", "تحديث التفضيلات"),
 	chat: phrases("build a chat page", "message an assistant", "بناء صفحة محادثة", "مراسلة مساعد"),
+	"live-chat": phrases(
+		"draw UI in a chat",
+		"connect a model to a chat",
+		"رسم الواجهة في المحادثة",
+		"ربط نموذج بالمحادثة",
+	),
 	onboarding: phrases("research a market", "launch a store", "دراسة السوق", "إطلاق متجر"),
 } satisfies Record<TemplateName, Phrases>;
 

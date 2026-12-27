@@ -1,0 +1,87 @@
+# Live chat
+
+A full-height chat that draws charts, tables, approvals and forms, with its server route.
+
+## What it shows
+
+A header, the message log, the first questions, the composer, Stop, Retry and the error line. A reply holds text and UI. An approval or a form sends the choice as the next turn, and the block locks.
+
+Without a model key the route streams a sample reply for each first question, so you see real UI at once. The samples are replies that Claude gave to these questions with the sample data.
+
+## Files
+
+- `LiveChat.tsx` — The page. `"use client"`.
+- `copy.ts` — The words of the page and the first questions, in English and Arabic.
+- `data.ts` — The store data that the model answers from.
+- `live-chat.css` — Full height.
+- `server/chat.ts` — The route: the persona, the data and the model.
+- `server/samples.ts` — The sample replies.
+- `server/next.ts` — The route for Next.js.
+- `server/vite.ts` — The route for the Vite dev server.
+- `server/worker.ts` — The route for a Cloudflare Worker.
+
+## Copy it
+
+`npx tensquads-ui add live-chat` writes this folder. It also writes `app/api/chat/route.ts` in a Next.js app. After library styles add
+
+```css
+@import "./live-chat.css";
+```
+
+The page:
+
+```tsx
+import { LiveChat } from "./LiveChat";
+
+export default function Page() {
+	return <LiveChat locale="en" />;
+}
+```
+
+The route needs the SDK of the model: `npm install @anthropic-ai/sdk@1.10.0`.
+
+In a Vite app, add `chatRoute()` to the plugins in `vite.config.ts`:
+
+```ts
+import { chatRoute } from "./src/tensquads/live-chat/server/vite";
+```
+
+In Next.js, `app/api/chat/route.ts` is one line:
+
+```ts
+export { POST } from "../../../src/tensquads/live-chat/server/next";
+```
+
+For a Cloudflare Worker, `server/worker.ts` is the whole route. Set `ANTHROPIC_API_KEY` as a secret of the Worker. A Vite app needs this or its own server in production: `server/vite.ts` serves only the dev and preview servers.
+
+## Data
+
+| To change | Edit |
+| --- | --- |
+| What the model knows | `data.ts`. For records of one person, pass a function as `data` in `server/chat.ts`. |
+| Who the model is | `persona` in `server/chat.ts`. |
+| The first questions and words | `copy.ts`. A sample reply belongs to the question at the same place in `server/samples.ts`. |
+| The model key | `ANTHROPIC_API_KEY` in `.env.local`, then start the server again. |
+| Another model | `providerFor` in `server/chat.ts`. See [custom providers](../../README.md#custom-providers-openuistreamprovider). |
+
+`LiveChat` takes `locale`, `endpoint`, `theme` and `onThemeChange`. Check who sends a request before you answer it, and check an approval against your own record before you act on it (see [OpenUI server](../../README.md#openui-server)).
+
+## Components used
+
+`Chat`, `ChatHeader`, `ChatLog`, `ChatReply`, `Suggestions`, `ChatComposer`, `ChatEmptyState`, `ChatWorking`, `ChatError`, `ThemeToggle`, `Button`, `useChat`.
+
+## Layout
+
+The page takes the whole height of the window. Only the log scrolls, so the composer stays on the screen, also on a phone. The column is at most 48rem.
+
+## Motion and reduced motion
+
+New blocks enter and the reply grows smoothly. Under reduced motion they only fade.
+
+## Right to left
+
+The language button changes `locale`. The page sets `lang` and `dir` on `<html>`.
+
+## Accessibility
+
+The log is scrollable with the keyboard and announces new replies. A locked block shows a Sent note.

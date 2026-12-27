@@ -1,0 +1,13 @@
+.live-chat {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	block-size: 100dvh;
+}
+
+.live-chat h1 {
+	margin-block: 0;
+	margin-inline-end: auto;
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+}

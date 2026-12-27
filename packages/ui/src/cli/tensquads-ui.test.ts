@@ -211,7 +211,8 @@ describe("tensquads-ui add", () => {
 		expect(written.filter((file) => file.includes(".test."))).toEqual([]);
 		expect(written).toContain(join(name, "README.md"));
 		for (const [, path] of out.matchAll(/(?:from|import) "(\.\/[^"]+)"/g)) {
-			const full = join(cwd, "src", path ?? "");
+			// A line for vite.config.ts starts at the root of the app, not in src.
+			const full = join(cwd, path?.startsWith("./src/") ? "" : "src", path ?? "");
 			expect([full, `${full}.tsx`, `${full}.ts`].some(existsSync), path).toBe(
 				path?.includes("app-shell/AppShell") ? existsSync(join(cwd, "src/tensquads/app-shell")) : true,
 			);
@@ -292,6 +293,38 @@ describe("tensquads-ui add", () => {
 		expect(out).toContain(`Add these lines to ${folder}/layout.${ext}`);
 		expect(out).toContain(`The page, for ${folder}/page.${ext}:`);
 		expect(out).toContain(`import { Dashboard } from "${path}/dashboard/Dashboard";`);
+	});
+
+	it("writes the route of a chat in a Next.js app and keeps a route of your own", async () => {
+		const cwd = await makeTempDir();
+		await mkdir(join(cwd, "src/app"), { recursive: true });
+		await writeFile(join(cwd, "src/app/layout.tsx"), "");
+		const route = join(cwd, "src/app/api/chat/route.ts");
+
+		const first = await run(["add", "live-chat"], cwd);
+		expect(first.code).toBe(0);
+		expect(await readFile(route, "utf8")).toBe('export { POST } from "../../../tensquads/live-chat/server/next";\n');
+		expect(first.out).toContain("src/app/api/chat/route.ts is ready.");
+		expect((await run(["add", "live-chat"], cwd)).out).toContain("src/app/api/chat/route.ts is ready.");
+
+		await writeFile(route, "export const POST = mine;\n");
+		const second = await run(["add", "live-chat", "--force"], cwd);
+		expect(second.code).toBe(0);
+		expect(await readFile(route, "utf8")).toBe("export const POST = mine;\n");
+		expect(second.out).toContain("is yours and stays");
+		expect(second.out).toContain('export { POST } from "../../../tensquads/live-chat/server/next";');
+	});
+
+	it("tells a Vite app how to serve the chat and what to install", async () => {
+		const cwd = await makeTempDir();
+		const { out } = await run(["add", "live-chat"], cwd);
+		expect(out).toContain('import { chatRoute } from "./src/tensquads/live-chat/server/vite";');
+		const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+		expect(out).toContain(`npm install @anthropic-ai/sdk@${manifest.peerDependencies["@anthropic-ai/sdk"]}`);
+		expect(out).toContain("ANTHROPIC_API_KEY=your-key in .env.local");
+		expect(out).toContain('change locale="en" to locale="ar". The template sets lang and dir');
+		expect(existsSync(join(cwd, "src/app/api/chat/route.ts"))).toBe(false);
+		expect((await run(["add", "dashboard", "--dry-run"], cwd)).out).not.toContain("api/chat");
 	});
 
 	it("counts images instead of naming each one", async () => {
