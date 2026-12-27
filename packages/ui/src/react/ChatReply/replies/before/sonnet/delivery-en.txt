@@ -1,0 +1,15 @@
+Happy to. One thing to plan for: reviews say **delivery is slow after 21:00**, and 20:00–23:00 is your biggest window in the hourly figures (248 orders). Tell me how you want it to work, and I'll draft the setup for you to check.
+
+```openui
+root = Card("Delivery setup", [form], "You can change any of these later")
+form = Form("delivery", [who, radius, fee, minimum, hours, late, notes], "Send answers", {type: "delivery_setup"})
+who = Radio("Who will deliver?", ["Our own drivers", "Delivery apps", "Both", "Not sure yet"], null, false, "who")
+radius = NumberInput("How far should we deliver? (km)", null, 1, 30, 1, false, false, "radius_km")
+fee = CurrencyInput("Delivery fee per order", "SAR", null, "0 for free delivery", 0, 100, false, false, "fee_sar")
+minimum = CurrencyInput("Minimum order", "SAR", null, "0 for no minimum", 0, 500, false, false, "minimum_sar")
+hours = Input("Delivery hours", "For example, 12:00 to 02:00", null, "outline", false, false, "hours")
+late = Radio("If orders pile up after 21:00, what should happen?", ["Show a longer delivery time", "Shrink the delivery area", "Pause new delivery orders", "Ask me each time"], null, false, "late_rule")
+notes = Textarea("Anything else?", "Apps you use, number of drivers, dishes that shouldn't travel", null, 500, 3, false, false, "notes")
+```
+
+If you're not sure about something, leave it blank and I'll suggest an option.

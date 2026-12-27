@@ -1,0 +1,10 @@
+سأعرض لك نموذج إضافة المنتج الجديد. املأ الحقول ثم اضغط «إضافة المنتج».
+
+```openui
+root = Form("new-product", [nameField, priceField, categoryField, descField, availableSwitch], "إضافة المنتج", {type: "add_menu_item"})
+nameField = Field("اسم المنتج", "name", "مثال: برجر تروفل")
+priceField = CurrencyInput("السعر", "SAR", null, "0.00", 0, 1000, false, false, "price")
+categoryField = Select("الفئة", ["برجرات", "وجبات جانبية", "مشروبات", "حلويات"], "", "اختر الفئة", false, "category")
+descField = Textarea("وصف المنتج", "المكونات والتفاصيل", "", 300, 3, false, false, "description")
+availableSwitch = Switch("متاح للبيع الآن", true, false, "available")
+```

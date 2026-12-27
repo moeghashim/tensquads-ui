@@ -160,4 +160,4 @@ Under `prefers-reduced-motion: reduce` or `[data-ts-motion-reduced]` there is no
 
 Use `SearchActivity(state, sources, query?, sourceCount?, status?, findings?)`. Supply at least one source. Every source and finding needs a nonempty `id` and `label`. Optional arguments accept `null` as absent. `sourceCount` is a whole number of zero or more. The adapter reads `OpenUILocaleContext`.
 
-During streaming, invalid partial props keep the last valid snapshot. The adapter holds back the last finding until another finding follows or the stream ends. This keeps partial labels out of the chips and live region. Arguments that arrive late do not replay the animations of sources that are already done.
+During streaming, invalid partial props keep the last valid snapshot. The renderer gives the component whole findings only, so each finding shows when it is complete. This keeps partial labels out of the chips and live region. Arguments that arrive late do not replay the animations of sources that are already done.

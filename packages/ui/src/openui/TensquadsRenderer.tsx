@@ -1,9 +1,10 @@
 "use client";
 
 import { Renderer, type RendererProps } from "@openuidev/react-lang";
-import { type JSX, useMemo } from "react";
+import { type JSX, useMemo, useState } from "react";
 import type { Locale } from "../schemas/index.js";
 import { type ActionHandler, ActionHandlerContext } from "./action-handler.js";
+import { createFieldTracker, FieldTrackerContext } from "./form-fields.js";
 import { createTensquadsLibrary } from "./library.js";
 import { OpenUILocaleContext } from "./locale.js";
 import { prepareProgram } from "./prepare-program.js";
@@ -28,11 +29,16 @@ export function TensquadsRenderer({ stream, locale = "en", onAction, ...props }:
 		}
 		return prepareProgram(stream, schema, { streaming });
 	}, [stream, library, streaming]);
+	const [fields] = useState(createFieldTracker);
+	const submit: ActionHandler | undefined =
+		onAction && ((event) => onAction({ ...event, formState: fields.filter(event.formState) }));
 	return (
 		<ActionHandlerContext value={onAction}>
-			<OpenUILocaleContext value={locale}>
-				<Renderer {...props} onAction={onAction} response={response} library={library} />
-			</OpenUILocaleContext>
+			<FieldTrackerContext value={fields}>
+				<OpenUILocaleContext value={locale}>
+					<Renderer {...props} onAction={submit} response={response} library={library} />
+				</OpenUILocaleContext>
+			</FieldTrackerContext>
 		</ActionHandlerContext>
 	);
 }

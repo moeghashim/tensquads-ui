@@ -449,7 +449,7 @@ describe("ApprovalCard", () => {
 		expect(onAction).toHaveBeenCalledExactlyOnceWith(
 			expect.objectContaining({
 				type: "ApprovalDecision",
-				humanFriendlyMessage: "Always allow",
+				humanFriendlyMessage: "Always allow: Refund",
 				params: { approvalId: "a1", contentHash: "hash-42", decision: "approve", scope: "always" },
 			}),
 		);

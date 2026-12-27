@@ -1,0 +1,21 @@
+Four orders are waiting: order 1042 has a refund request, and the other three are in the kitchen or new.
+
+```openui
+root = DataTable("Waiting orders", [id, customer, items, total, status, since], [r1, r2, r3, r4])
+id = {key: "id", label: "Order", mono: true}
+customer = {key: "customer", label: "Customer"}
+items = {key: "items", label: "Items", align: "end"}
+total = {key: "total", label: "Total", align: "end"}
+status = {key: "status", label: "Status"}
+since = {key: "since", label: "Waiting", align: "end"}
+r1 = {id: "1042", cells: {id: "1042", customer: "Noura", items: "3", total: "SAR 142", status: "Refund asked", since: "12 min"}}
+r2 = {id: "1044", cells: {id: "1044", customer: "Fahad", items: "1", total: "SAR 39", status: "Preparing", since: "6 min"}}
+r3 = {id: "1045", cells: {id: "1045", customer: "Sara", items: "5", total: "SAR 231", status: "Preparing", since: "4 min"}}
+r4 = {id: "1046", cells: {id: "1046", customer: "Omar", items: "2", total: "SAR 88", status: "New", since: "1 min"}}
+```
+
+The refund for order 1042 needs your decision, because refunds above SAR 100 need the owner.
+
+```openui
+root = ApprovalCard("refund-1042", "Refund SAR 142 for order 1042", "Arrived cold, photo attached", "refund-1042", "Refunds above 100 SAR need the owner")
+```

@@ -1,0 +1,14 @@
+هذه باقاتك الثلاث. أنت الآن على **Growth**.
+
+```openui
+root = Card("مقارنة الباقات", "الأسعار بالريال السعودي", "3 باقات", [t])
+t = DataTable("مقارنة الباقات المتاحة", cols, rows)
+cols = [{key: "plan", label: "الباقة"}, {key: "price", label: "السعر (ر.س)", align: "end"}, {key: "bots", label: "البوتات", align: "end"}, {key: "branches", label: "الفروع", align: "end"}, {key: "note", label: "الحالة"}]
+rows = [{id: "starter", cells: {plan: "Starter", price: "199", bots: "3", branches: "1", note: "أقل بـ 300 ر.س من باقتك"}}, {id: "growth", cells: {plan: "Growth", price: "499", bots: "8", branches: "3", note: "باقتك الحالية"}}, {id: "scale", cells: {plan: "Scale", price: "1,199", bots: "13", branches: "10", note: "أعلى بـ 700 ر.س من باقتك"}}]
+```
+
+- **Starter:** توفّر 300 ر.س، لكنك تنزل إلى 3 بوتات وفرع واحد.
+- **Growth:** 8 بوتات وحتى 3 فروع.
+- **Scale:** تضيف 5 بوتات و7 فروع مقابل 700 ر.س إضافية.
+
+**رأيي:** ابقَ على Growth ما لم تكن تخطط لأكثر من 3 فروع أو تحتاج أكثر من 8 بوتات. بيانات المتجر لا توضّح عدد فروعك أو البوتات التي تستخدمها فعلياً، ولا مدة الفوترة لهذه الأسعار، فتأكد منها قبل أي تغيير.

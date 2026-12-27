@@ -1,0 +1,7 @@
+Smash classic leads with 214 sold, about 35% of the five. Halloumi stack is last at 52, a quarter of the leader's count.
+
+```openui
+root = Bars([{label: "Smash classic", value: 214, display: "214 sold", highlight: true}, {label: "Truffle double", value: 131, display: "131 sold"}, {label: "Chicken crisp", value: 118, display: "118 sold"}, {label: "Loaded fries", value: 97, display: "97 sold"}, {label: "Halloumi stack", value: 52, display: "52 sold"}], "ranked", "Units sold, top five dishes")
+```
+
+The data has no per-dish sales in SAR, so I can't compare revenue. Smash classic costs SAR 31, and Truffle double costs SAR 48 since 3 December.

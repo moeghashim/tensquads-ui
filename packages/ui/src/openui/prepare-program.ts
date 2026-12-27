@@ -260,7 +260,9 @@ function createPreparer(schema: LibraryJSONSchema) {
 	function cut(program: string, statement: Statement): string {
 		const { node } = statement.expression;
 		if (!node || (node.kind !== "call" && node.kind !== "list")) return "";
-		const complete = (items: Item[]) => items.filter((item, index) => item.complete || index < items.length - 1);
+		// The last item can still grow, except a closed one and the words that cannot become longer.
+		const whole = (item: Item) => item.complete || /^(?:null|true|false)$/.test(program.slice(item.start, item.end));
+		const complete = (items: Item[]) => items.filter((item, index) => index < items.length - 1 || whole(item));
 		/** A list grows by whole items. */
 		const list = (value: Node) => {
 			const items = complete(value.items);
@@ -278,8 +280,11 @@ function createPreparer(schema: LibraryJSONSchema) {
 		if (last && !items.includes(last) && last.node?.kind === "list") {
 			const open = list(last.node);
 			if (open) parts.push(open);
+			// Without it, a call with no argument could mean "everything", as for the places of a map.
+			else if (!parts.length) parts.push("[]");
 		}
-		return parts.length ? `${head}(${parts.join(", ")})` : "";
+		// A call with no parts yet stays, so that a component that keeps its last good state is not removed.
+		return `${head}(${parts.join(", ")})`;
 	}
 
 	function prepare(text: string, { streaming = false }: PrepareOptions = {}): string {

@@ -80,7 +80,7 @@ who = Radio("Who will deliver?", ["Our own drivers", "Delivery apps"], null, fal
 
 describe("a program that streams in", () => {
 	it.each([
-		['root = Card("Sal', ""],
+		['root = Card("Sal', "root = Card()"],
 		['root = Card("Sales", "Last', 'root = Card("Sales")'],
 		['a = {label: "x", value: 1', ""],
 		['a = "half', ""],
@@ -88,12 +88,13 @@ describe("a program that streams in", () => {
 		['rows = [r1, r2, {id: "3", cel', "rows = [r1, r2]"],
 		["rows = [r1, r2", "rows = [r1]"],
 		['chart = BarChart([{label: "Mon", value: 1}, {label: "Tu', 'chart = BarChart([{label: "Mon", value: 1}])'],
-		["chart = BarChart([{lab", ""],
+		["chart = BarChart([{lab", "chart = BarChart([])"],
 		['name = Input("Name", "Your na', ""],
 		['who = Radio("Who", ["a", "b"', ""],
 		['s = StatTile("Sales", "40,310", "SA', 's = StatTile("Sales", "40,310")'],
 		['root = Card("a", null, null, [Card("b", null, null, [x', 'root = Card("a", null, null)'],
-		['a = [x]\nb = StatTile("Or', "a = [x]\n"],
+		["root = CompetitorMap(places, spot, null", "root = CompetitorMap(places, spot, null)"],
+		['a = [x]\nb = StatTile("Or', "a = [x]\nb = StatTile()"],
 	])("cuts %j to %j", (input, output) => {
 		const result = stream(input);
 		expect(result).toBe(output);

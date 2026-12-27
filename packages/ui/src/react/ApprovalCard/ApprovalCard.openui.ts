@@ -57,7 +57,8 @@ export const ApprovalCardOpenUI: OpenUIComponentDefinition = defineComponent({
 				return onAction?.({
 					type,
 					params,
-					humanFriendlyMessage: label,
+					// The user turn names the subject, not only the button.
+					humanFriendlyMessage: `${label}: ${props.actionLabels?.[props.action] ?? props.action}`,
 					formName: "ApprovalCard",
 					formState: {},
 				});

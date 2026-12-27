@@ -1,0 +1,5 @@
+Four orders are waiting. Order #1042 needs your decision: Noura asked for a refund of 142 SAR because the food arrived cold. Refunds above 100 SAR need the owner.
+
+```openui
+root = DataTable("Orders waiting", [{key:"order", label:"Order", mono:true}, {key:"customer", label:"Customer"}, {key:"items", label:"Items", align:"end"}, {key:"total", label:"Total (SAR)", align:"end"}, {key:"status", label:"Status"}, {key:"since", label:"Waiting", align:"end"}], [{id:"1042", cells:{order:"#1042", customer:"Noura", items:"3", total:"142", status:"Refund asked", since:"12 min"}}, {id:"1044", cells:{order:"#1044", customer:"Fahad", items:"1", total:"39", status:"Preparing", since:"6 min"}}, {id:"1045", cells:{order:"#1045", customer:"Sara", items:"5", total:"231", status:"Preparing", since:"4 min"}}, {id:"1046", cells:{order:"#1046", customer:"Omar", items:"2", total:"88", status:"New", since:"1 min"}}])
+```

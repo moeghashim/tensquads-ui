@@ -22,11 +22,9 @@ export function defineComponent<T extends z.ZodObject>(definition: {
 			const normalized: Record<string, unknown> = { ...props };
 			const shape: z.core.$ZodShape = definition.props.shape;
 			for (const [key, schema] of Object.entries(shape)) {
-				if (
-					normalized[key] === null &&
-					!z.safeParse(schema, null).success &&
-					z.safeParse(schema, undefined).success
-				) {
+				const empty = normalized[key] === "";
+				const skipped = normalized[key] === null && !z.safeParse(schema, null).success;
+				if ((empty || skipped) && z.safeParse(schema, undefined).success) {
 					delete normalized[key];
 				}
 			}

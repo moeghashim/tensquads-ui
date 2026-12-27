@@ -1,0 +1,10 @@
+This month you added one dish, raised one price and removed one item.
+
+```openui
+root = Timeline("Menu changes, December 2026", [a, b, c])
+a = Timeline_item
+```
+
+```openui
+root = Timeline("Menu changes, December 2026", [{id: "m1", title: "Added Truffle double", time: "3 Dec", dateTime: "2026-12-03", description: "Priced at SAR 48", tone: "success"}, {id: "m2", title: "Smash classic price raised", time: "11 Dec", dateTime: "2026-12-11", description: "SAR 29 to SAR 31", tone: "info"}, {id: "m3", title: "Removed Beet burger", time: "20 Dec", dateTime: "2026-12-20", tone: "default"}])
+```

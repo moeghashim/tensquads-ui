@@ -1,0 +1,15 @@
+Two squadmates are working, one has finished, and Giza is waiting for your approval to order buns.
+
+```openui
+root = TaskQueue([rio, kyoto, giza, zurich], null, null, "Squad now")
+rio = {id: "rio", agent: "rio", title: "Answering 3 Google reviews", state: "running", progress: 60}
+kyoto = {id: "kyoto", agent: "kyoto", title: "Photos for 2 new dishes", state: "running", progress: 25}
+giza = {id: "giza", agent: "giza", title: "Order buns from supplier", step: "Waiting for your approval", state: "paused"}
+zurich = {id: "zurich", agent: "zurich", title: "Weekly cost check", state: "done"}
+```
+
+Separately, order 1042 has a SAR 142 refund request that also needs your decision.
+
+```openui
+root = Suggestions([{label: "Review the refund", prompt: "Show me the refund request for order 1042"}, {label: "Orders waiting", prompt: "Which orders are waiting?"}])
+```

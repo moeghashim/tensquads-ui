@@ -1,0 +1,12 @@
+I can set up delivery once I have a few details. Reviews mention slow delivery after 21:00, so check the hours and delivery time with that in mind.
+
+```openui
+root = Form("setup-delivery", [method, area, fee, minimum, start, end, eta], "Set up delivery", {type: "setup-delivery"})
+method = Radio("Who delivers?", ["Our own drivers", "Delivery apps", "Both"])
+area = NumberInput("Delivery radius (km)", null, 1, 30, 1)
+fee = CurrencyInput("Delivery fee", "SAR")
+minimum = CurrencyInput("Minimum order", "SAR")
+start = TimeInput("Delivery starts")
+end = TimeInput("Delivery ends")
+eta = NumberInput("Promised delivery time (minutes)", null, 10, 120, 5)
+```
