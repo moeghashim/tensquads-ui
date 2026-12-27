@@ -25,6 +25,9 @@ const schema = createTensquadsLibrary("en").toJSONSchema();
 const DERIVED =
 	".ts-bar-chart__axis, .ts-visually-hidden, [aria-live], [class*='count'], [class*='__summary'], .ts-live-runs__subtitle, [data-title-pending] .ts-task-queue__heading";
 
+/** Small steps inside an OpenUI block, where values form, and larger ones in the text around it. */
+const step = (text: string, end: number) => 1 + (end % (text.slice(0, end).split("```").length % 2 ? 97 : 23));
+
 /** Each text, field value and highlighted bar that the OpenUI blocks show. */
 function valuesOf(container: HTMLElement): string[] {
 	return Array.from(container.querySelectorAll(".ts-chat-reply__openui"), (block) => {
@@ -38,8 +41,8 @@ function valuesOf(container: HTMLElement): string[] {
 			const { value, placeholder } = field as HTMLInputElement;
 			values.push(...[value, placeholder].filter(Boolean));
 		}
-		for (const bar of block.querySelectorAll(".ts-bar-chart__column:has(.ts-bar-chart__segment--strong)")) {
-			values.push(`highlighted ${bar.getAttribute("aria-label")}`);
+		for (const segment of block.querySelectorAll(".ts-bar-chart__segment--strong")) {
+			values.push(`highlighted ${segment.closest(".ts-bar-chart__column")!.getAttribute("aria-label")}`);
 		}
 		return values;
 	}).flat();
@@ -90,7 +93,7 @@ describe("real replies", () => {
 		expect(faulty.map(({ id }) => id)).toEqual([]);
 	});
 
-	// Rendering at every character takes minutes, so the reply grows in small steps of changing size.
+	// Rendering at every character takes minutes, so the reply grows in steps of changing size.
 	it.each(replies)("ends $id as a fresh render does, and shows nothing wrong on the way", async ({ text, locale }) => {
 		const fresh = render(<ChatReply reply={text} locale={locale} isStreaming={false} />);
 		const expected = shown(fresh.container);
@@ -100,7 +103,7 @@ describe("real replies", () => {
 		const errors = vi.spyOn(console, "error");
 		const view = render(<ChatReply reply="" locale={locale} isStreaming />);
 		const wrong = new Set<string>();
-		for (let end = 1; end < text.length; end += 1 + (end % 23)) {
+		for (let end = 1; end < text.length; end += step(text, end)) {
 			view.rerender(<ChatReply reply={text.slice(0, end)} locale={locale} isStreaming />);
 			for (const value of valuesOf(view.container)) if (!values.has(value)) wrong.add(value);
 		}
