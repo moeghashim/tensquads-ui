@@ -17,7 +17,8 @@ Without a model key the route streams a sample reply for each first question, so
 - `server/chat.ts` — The route: the persona, the data and the model.
 - `server/samples.ts` — The sample replies.
 - `server/next.ts` — The route for Next.js.
-- `server/vite.js` — The route for the Vite dev server. `server/vite.d.ts` holds its type.
+- `server/vite.js` — The route for the Vite dev server. It is JavaScript, so a new Vite app can type-check `vite.config.ts`.
+- `server/vite.d.ts` — The type of `chatRoute()`.
 - `server/worker.ts` — The route for a Cloudflare Worker.
 
 ## Copy it
