@@ -16,14 +16,6 @@ function recorder(reply = "Hello") {
 	return { inputs, provider };
 }
 
-function failing(error: unknown): OpenUIStreamProvider {
-	return {
-		stream: () => ({
-			[Symbol.asyncIterator]: () => ({ next: () => Promise.reject(error) }),
-		}),
-	};
-}
-
 function post(body: unknown) {
 	return new Request("https://app.test/api/chat", {
 		method: "POST",
@@ -136,10 +128,46 @@ describe("createChatHandler", () => {
 		[Object.assign(new Error("no"), { code: "refusal" }), "refusal"],
 	])("answers a provider failure as JSON (%s)", async (failure, error) => {
 		const log = vi.spyOn(console, "error").mockImplementation(() => {});
-		const response = await createChatHandler({ provider: failing(failure) })(ask());
+		const abort = vi.fn();
+		const close = vi.fn().mockResolvedValue({ done: true });
+		const next = vi.fn().mockRejectedValue(failure);
+		const provider = { stream: () => ({ abort, [Symbol.asyncIterator]: () => ({ next, return: close }) }) };
+		const response = await createChatHandler({ provider })(ask());
+		expect(abort).toHaveBeenCalledOnce();
+		expect(close).toHaveBeenCalledOnce();
 		expect(response.status).toBe(502);
 		expect(await response.json()).toEqual({ error });
 		expect(log).toHaveBeenCalledWith(failure);
+	});
+
+	it.each(["cancel", "abort"])("releases a pending provider read on %s", async (end) => {
+		const controller = new AbortController();
+		const abort = vi.fn();
+		let release!: () => void;
+		const pending = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		const close = vi.fn(async () => {
+			release();
+			return { done: true as const, value: undefined };
+		});
+		const next = vi
+			.fn<AsyncIterator<string>["next"]>()
+			.mockResolvedValueOnce({ done: false, value: "Hi" })
+			.mockImplementation(async () => {
+				await pending;
+				return { done: true, value: undefined };
+			});
+		const provider = { stream: () => ({ abort, [Symbol.asyncIterator]: () => ({ next, return: close }) }) };
+		const response = await createChatHandler({ provider })(new Request(ask(), { signal: controller.signal }));
+		const reader = response.body!.getReader();
+		expect(new TextDecoder().decode((await reader.read()).value)).toBe("Hi");
+		expect(next).toHaveBeenCalledTimes(2);
+		const cancelled = end === "cancel" ? reader.cancel() : controller.abort();
+		expect(abort).toHaveBeenCalledOnce();
+		expect(close).toHaveBeenCalledOnce();
+		await cancelled;
+		expect((await reader.read()).done).toBe(true);
 	});
 
 	it("answers a failure of data as JSON", async () => {

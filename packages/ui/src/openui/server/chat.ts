@@ -2,7 +2,7 @@ import type { Locale } from "../../schemas/index.js";
 import { buildSystemPrompt, type PromptComponents, selectComponents } from "./prompt.js";
 import { getServerComponentSpecs } from "./registry.js";
 import { type OpenUIRequestTurn, OpenUIServerError, readOpenUIRequest } from "./request.js";
-import { streamOpenUIResponse } from "./stream.js";
+import { streamResponse } from "./stream.js";
 import type { OpenUIStreamProvider } from "./types.js";
 
 export interface ChatHandlerContext {
@@ -102,8 +102,8 @@ export function createChatHandler({
 			return failure("server_error", 500);
 		}
 		try {
-			return await streamOpenUIResponse({
-				provider: withText(active),
+			return await streamResponse("chat", {
+				provider: active,
 				system,
 				systemPrefix,
 				turns: context.turns,
@@ -114,29 +114,6 @@ export function createChatHandler({
 			const refused = (error as { code?: unknown } | null)?.code === "refusal";
 			return failure(refused ? "refusal" : "provider_error", 502);
 		}
-	};
-}
-
-/** Holds back blank text, and fails a reply that has nothing else, so that the error is still JSON. */
-function withText(provider: OpenUIStreamProvider): OpenUIStreamProvider {
-	return {
-		stream(input) {
-			const source = provider.stream(input);
-			async function* text() {
-				let held = "";
-				let visible = false;
-				for await (const chunk of source) {
-					if (visible) yield chunk;
-					else {
-						held += chunk;
-						visible = held.trim() !== "";
-						if (visible) yield held;
-					}
-				}
-				if (!visible) throw new Error("The provider ended without any text.");
-			}
-			return Object.assign(text(), { abort: () => source.abort?.() });
-		},
 	};
 }
 

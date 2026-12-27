@@ -289,13 +289,11 @@ function componentSections(
 	const groups: (readonly [string, readonly string[]])[] = builtIn
 		? CHAT_GROUPS.map(([title, members]) => [title, members.map(([name]) => name)] as const)
 		: (spec.componentGroups ?? []).map((group) => [group.name, group.components] as const);
-	const grouped = new Set(groups.flatMap(([, members]) => members));
-	const rest = names.filter((name) => !grouped.has(name));
-	const listed = new Set(names);
-	return [...groups, [groups.length > 0 ? "More" : "All", rest] as const]
+	const remaining = new Set(names);
+	return [...groups, [groups.length > 0 ? "More" : "All", names] as const]
 		.map(([title, members]) => {
 			const lines = members
-				.filter((name) => listed.has(name))
+				.filter((name) => remaining.delete(name))
 				.map((name) => {
 					const entry = short[name] ?? spec.components[name];
 					const signature = entry?.signature.replaceAll(SQUAD_UNION, "Squad") ?? name;
@@ -345,6 +343,9 @@ export function buildSystemPrompt({
 	const listed = new Set(names);
 	for (const name of names) nameTypes(activeLibrary.components[name]?.props);
 	const spec = activeLibrary.toSpec();
+	if (spec.root && !listed.has(spec.root)) {
+		throw new Error(`Add the required root "${spec.root}" to components.`);
+	}
 	const short =
 		selection === "chat" || (mode === "chat" && selection !== "all")
 			? shortSignatures(names.filter((name) => unchanged.has(name)))

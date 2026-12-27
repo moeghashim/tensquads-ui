@@ -33,7 +33,13 @@ function elements(value: unknown): ElementNode[] {
 
 function createCustomLibrary() {
 	return createLibrary({
+		root: "Dashboard",
+		componentGroups: [
+			{ name: "Sales", components: ["Price", "Price"] },
+			{ name: "Summary", components: ["Price", "Dashboard"] },
+		],
 		components: [
+			defineComponent({ name: "Dashboard", description: "A dashboard.", props: z.object({}), component: null }),
 			defineComponent({
 				name: "Price",
 				description: "A price or a range of prices.",
@@ -149,11 +155,21 @@ describe("the component list", () => {
 		}
 	});
 
-	it("lists a custom library's own components", () => {
+	it("lists each custom component once in its first group", () => {
 		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", library: createCustomLibrary() });
-		expect(signatures(prompt).map(([name]) => name)).toEqual(["Price"]);
+		expect(signatures(prompt).map(([name]) => name)).toEqual(["Price", "Dashboard"]);
+		expect(prompt).toContain("### Sales\nPrice(");
+		expect(prompt).toContain("### Summary\nDashboard(");
 		expect(programs(prompt)).toEqual([]);
 		expect(prompt).toContain("span?: [number, number] | string");
+	});
+
+	it.each(modes)("requires the custom library root in %s selections", (mode) => {
+		const library = createCustomLibrary();
+		const options = { locale: "en" as const, mode, library };
+		expect(() => buildSystemPrompt({ ...options, components: ["Price"] })).toThrow(/Add .*Dashboard/);
+		const prompt = buildSystemPrompt({ ...options, components: ["Dashboard"] });
+		expect(signatures(prompt).map(([name]) => name)).toEqual(["Dashboard"]);
 	});
 });
 

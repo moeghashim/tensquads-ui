@@ -1,13 +1,14 @@
 import type { OpenUIStreamInput } from "./types.js";
 
 /** Stream raw OpenUI Lang text as a Worker-compatible Response. */
-export async function streamOpenUIResponse({
-	provider,
-	system,
-	systemPrefix,
-	turns,
-	signal,
-}: OpenUIStreamInput): Promise<Response> {
+export function streamOpenUIResponse(input: OpenUIStreamInput): Promise<Response> {
+	return streamResponse("raw", input);
+}
+
+export async function streamResponse(
+	mode: "chat" | "raw",
+	{ provider, system, systemPrefix, turns, signal }: OpenUIStreamInput,
+): Promise<Response> {
 	signal?.throwIfAborted();
 	const stream = provider.stream({ system, systemPrefix, turns, signal });
 	const iterator = stream[Symbol.asyncIterator]();
@@ -26,19 +27,30 @@ export async function streamOpenUIResponse({
 		cancelWait = reject;
 	});
 	const abort = () => {
-		try {
-			stream.abort?.();
-		} finally {
+		if (cancelWait || mode === "chat") {
 			cancelWait?.(signal?.reason);
+			void close().catch(() => {});
+		} else {
+			stream.abort?.();
 		}
 	};
 	const unlisten = () => signal?.removeEventListener("abort", abort);
 	signal?.addEventListener("abort", abort, { once: true });
 	if (signal?.aborted) abort();
 	const readFirst = async () => {
-		let next = await iterator.next();
-		while (!next.done && next.value === "" && !signal?.aborted) next = await iterator.next();
-		return next;
+		let held = "";
+		while (true) {
+			const next = await iterator.next();
+			signal?.throwIfAborted();
+			if (next.done) {
+				if (mode === "chat") throw new Error("The provider ended without any text.");
+				return next;
+			}
+			if (next.value === "") continue;
+			if (mode === "raw") return next;
+			if (next.value.trim()) return { done: false as const, value: held + next.value };
+			held += next.value;
+		}
 	};
 	let first: IteratorResult<string>;
 	try {
@@ -46,8 +58,7 @@ export async function streamOpenUIResponse({
 	} catch (error) {
 		unlisten();
 		// The iterator of a pending read can return only after that read, so an abort does not wait.
-		if (signal?.aborted) void iterator.return?.().catch(() => {});
-		else await close();
+		if (!signal?.aborted) await close();
 		throw error;
 	}
 	cancelWait = undefined;
