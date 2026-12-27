@@ -1,0 +1,252 @@
+[
+  {
+    "id": 1,
+    "abortAfter": null,
+    "duration": 969,
+    "chunks": [
+      {
+        "ms": 1,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 43,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 85,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 128,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 170,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 213,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 255,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 297,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 340,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 382,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 425,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 466,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 509,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 551,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 593,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 636,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 677,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 717,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 759,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 800,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 843,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 885,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 928,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 968,
+        "text": "Sample reply 🛍️ مرحبا"
+      }
+    ],
+    "warningsToDate": [
+      "createChatHandler has no provider, so it streams a sample reply."
+    ]
+  },
+  {
+    "id": 1,
+    "abortAfter": 2,
+    "duration": 43,
+    "chunks": [
+      {
+        "ms": 1,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 42,
+        "text": "Sample reply 🛍️ مرحبا "
+      }
+    ],
+    "warningsToDate": [
+      "createChatHandler has no provider, so it streams a sample reply."
+    ]
+  },
+  {
+    "id": 2,
+    "abortAfter": null,
+    "duration": 963,
+    "chunks": [
+      {
+        "ms": 1,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 42,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 84,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 126,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 168,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 210,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 251,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 293,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 335,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 377,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 419,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 461,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 503,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 544,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 586,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 627,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 669,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 711,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 753,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 795,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 837,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 879,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 920,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 962,
+        "text": "Sample reply 🛍️ مرحبا"
+      }
+    ],
+    "warningsToDate": [
+      "createChatHandler has no provider, so it streams a sample reply.",
+      "createChatHandler has no provider, so it streams a sample reply."
+    ]
+  },
+  {
+    "id": 2,
+    "abortAfter": 2,
+    "duration": 43,
+    "chunks": [
+      {
+        "ms": 1,
+        "text": "Sample reply 🛍️ مرحبا "
+      },
+      {
+        "ms": 43,
+        "text": "Sample reply 🛍️ مرحبا "
+      }
+    ],
+    "warningsToDate": [
+      "createChatHandler has no provider, so it streams a sample reply.",
+      "createChatHandler has no provider, so it streams a sample reply."
+    ]
+  }
+]
