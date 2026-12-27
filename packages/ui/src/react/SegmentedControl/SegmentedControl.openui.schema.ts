@@ -20,6 +20,6 @@ const segmentedProps = z
 export const SegmentedControlOpenUISpec = {
 	name: "SegmentedControl",
 	description:
-		"An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name.",
+		"An accessible exclusive selection control for two or more modes. Inside a Form it submits its selected value by name. 2 to 4 distinct options; value must be one of them.",
 	props: segmentedProps,
 };

@@ -57,6 +57,6 @@ const propsSchema = z.object({
 export const ApprovalCardOpenUISpec = {
 	name: "ApprovalCard",
 	description:
-		"An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions.",
+		"An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions. amount and limit, where listed, are integer millionths of a US dollar (20000000 is $20.00); write another currency in action or content instead.",
 	props: propsSchema,
 };

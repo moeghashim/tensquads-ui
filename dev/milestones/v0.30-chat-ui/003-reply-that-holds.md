@@ -17,6 +17,11 @@ The replies in `evidence/replies-before/` and `evidence/replies-draft/` are real
 - [ ] An empty text for an optional text argument counts as absent. A required one keeps its rule.
 - [ ] When a finished block draws nothing, the reply shows a quiet line: "This part could not be shown." / "تعذّر عرض هذا الجزء." It never shows while the reply streams.
 
+## A reply that streams in
+- [ ] While a reply streams, a component never gets a half text, a half object or a half call (F2, F3). Finished statements show at once, and a long list grows by whole items. No test fixture of the evidence throws or logs an error when it streams one character at a time.
+- [ ] A form submits only the fields that the finished form shows. A name that was there for a moment leaves no value.
+- [ ] The user turn after an approval names the subject (F4): "Approve: Refund SAR 142 for order 1042", in both languages.
+
 ## Text
 - [ ] A Markdown table draws as a table in the look of the library: header row, start and end alignment, bold and links in cells, its own scroll at narrow widths, right to left in Arabic. While it streams, no raw bars flash after the header line is complete.
 - [ ] A line that is only `<br>` draws nothing. Other HTML stays text, as today.

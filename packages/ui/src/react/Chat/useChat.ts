@@ -2,6 +2,7 @@
 
 import type { ActionEvent } from "@openuidev/react-lang";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MAX_BODY_BYTES, MAX_TURNS } from "../../schemas/chat-limits.js";
 import type { ChatActionTurn, ChatTurn, Locale } from "../../schemas/index.js";
 
 export type ChatTransport = (
@@ -36,6 +37,16 @@ const fetchTransport: ChatTransport = ({ endpoint, turns, locale }, { signal }) 
 		signal,
 	});
 
+/** The newest turns that the server accepts. The last turn always goes, so the server can answer. */
+function newestTurns(turns: ChatTurn[], locale: Locale): ChatTurn[] {
+	const encoder = new TextEncoder();
+	const tooLarge = (kept: ChatTurn[]) =>
+		encoder.encode(JSON.stringify({ turns: kept, locale })).length > MAX_BODY_BYTES;
+	let start = Math.max(0, turns.length - MAX_TURNS);
+	while (start < turns.length - 1 && (turns[start]?.role === "assistant" || tooLarge(turns.slice(start)))) start++;
+	return start === 0 ? turns : turns.slice(start);
+}
+
 export function useChat({
 	endpoint,
 	locale = "en",
@@ -48,6 +59,8 @@ export function useChat({
 	const [locked, setLocked] = useState<ReadonlySet<string>>(new Set());
 	const abortRef = useRef<AbortController | null>(null);
 	const retryRef = useRef<ChatTurn[] | null>(null);
+	// Partial replies of failed streams stay on the screen, but the model never reads them.
+	const failedRef = useRef(new WeakSet<ChatTurn>());
 	// Abandoned conversations stop their request and ignore late approvals.
 	useEffect(
 		() => () => {
@@ -63,13 +76,26 @@ export function useChat({
 			setTurns(nextTurns);
 			setBusy(true);
 			setError(null);
+			let partial: ChatTurn | undefined;
 			try {
-				const output = await transport({ endpoint, turns: nextTurns, locale }, { signal: controller.signal });
+				const output = await transport(
+					{
+						endpoint,
+						turns: newestTurns(
+							nextTurns.filter((turn) => !failedRef.current.has(turn)),
+							locale,
+						),
+						locale,
+					},
+					{ signal: controller.signal },
+				);
 				let reply = "";
 				const publish = (chunk: string) => {
 					if (controller.signal.aborted || abortRef.current !== controller) return;
 					reply += chunk;
-					if (reply) setTurns([...nextTurns, { role: "assistant", content: reply }]);
+					if (!reply) return;
+					partial = { role: "assistant", content: reply };
+					setTurns([...nextTurns, partial]);
 				};
 				if (Symbol.asyncIterator in Object(output)) {
 					for await (const chunk of output as AsyncIterable<string>) {
@@ -95,7 +121,9 @@ export function useChat({
 					}
 				}
 			} catch (caught) {
-				if (!controller.signal.aborted) setError(caught instanceof Error ? caught : new Error(String(caught)));
+				if (controller.signal.aborted) return;
+				if (partial) failedRef.current.add(partial);
+				setError(caught instanceof Error ? caught : new Error(String(caught)));
 			} finally {
 				if (abortRef.current === controller) {
 					abortRef.current = null;

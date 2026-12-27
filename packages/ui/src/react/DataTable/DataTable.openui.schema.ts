@@ -2,7 +2,8 @@ import { z } from "zod/v4";
 
 export const DataTableOpenUISpec = {
 	name: "DataTable",
-	description: "A selectable table of records with labelled columns.",
+	description:
+		"A selectable table of records with labelled columns. Each row has its own id, and cells are strings under the column keys.",
 	props: z.object({
 		caption: z.string(),
 		columns: z.array(
