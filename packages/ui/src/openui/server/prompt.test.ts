@@ -383,7 +383,7 @@ describe("the prompt text", () => {
 		expect(prompt).toContain(`null, "${day}", "`);
 		expect(prompt).toContain("| BarChart. Name the bar that your text is about in `highlight` |");
 		expect(prompt).toContain("highlight?: [number, number] | number | string");
-		expect(prompt).toContain('highlightLabel is a word such as "You" or "Best", not the name of the row');
+		expect(prompt).toContain("highlightLabel is a word such as You or Best, not the name of the row");
 	});
 
 	it.each(locales)("keeps the chat prompt at 14 KB or less (%s)", (locale) => {
