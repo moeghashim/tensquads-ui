@@ -47,14 +47,16 @@ test("the live chat draws UI, locks an approval and a form, and retries after an
 		times: 1,
 	});
 	await ask("Which orders are waiting?");
-	const error = page.getByRole("alert").filter({ hasText: "The reply did not load." });
+	const error = page.getByRole("alert").filter({ hasText: /The reply did not load|تعذّر تحميل الرد/ });
 	await expect(error).toBeVisible();
-	await error.getByRole("button", { name: "Retry" }).click();
+	await expect(error).toContainText("The reply did not load.");
+	await page.getByRole("button", { name: "العربية", exact: true }).click();
+	await error.getByRole("button", { name: "إعادة المحاولة" }).click();
+	await expect(log.getByText("أربعة طلبات تنتظر", { exact: false })).toBeVisible();
 	await expect(log.getByRole("table")).toBeVisible();
 	await expect(error).toHaveCount(0);
 	await expect(log.getByText("These are sample replies.")).toHaveCount(1);
-	await expect(suggestions).toHaveCount(0);
-	await page.getByRole("button", { name: "العربية", exact: true }).click();
+
 	await expect(page.getByRole("button", { name: "أريد إضافة منتج جديد إلى القائمة. اعرض لي النموذج." })).toBeVisible();
 	await expect(page.getByRole("button", { name: "كيف كانت المبيعات هذا الأسبوع؟" })).toHaveCount(0);
 	await page.getByRole("button", { name: "English", exact: true }).click();
@@ -79,4 +81,5 @@ test("on a phone the suggestion row starts at its start again after each turn", 
 	await expect(suggestions).toHaveCount(2);
 	await expect(page.getByRole("textbox", { name: "Delivery areas" })).toBeVisible();
 	await expect(suggestions.first()).toBeInViewport({ ratio: 1 });
+	await expectAccessible(page);
 });

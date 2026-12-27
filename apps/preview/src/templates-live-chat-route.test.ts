@@ -5,7 +5,7 @@ import type { Locale } from "@tensquads/ui/schemas";
 import { describe, expect, test, vi } from "vitest";
 import { copy } from "../../../templates/live-chat/copy";
 import { createChat, providerFor } from "../../../templates/live-chat/server/chat";
-import { recorded, sampleReply } from "../../../templates/live-chat/server/samples";
+import { recorded } from "../../../templates/live-chat/server/samples";
 import { chatRoute } from "../../../templates/live-chat/server/vite";
 import worker from "../../../templates/live-chat/server/worker";
 
@@ -71,19 +71,39 @@ describe("live chat route without a key", () => {
 	test.each([
 		["en", "nothing was saved"],
 		["ar", "لم يُحفظ شيء"],
-	] as const)("answers a %s form turn with one sentence", async (locale, words) => {
+	] as const)("adds the notice to a first %s form answer", async (locale, words) => {
 		const { text } = await ask(locale, [
 			action("setup-delivery", { "setup-delivery": { area: { value: "Olaya" } } }, "Send"),
 		]);
 		expect(text).toContain(words);
-		expect(text.split("\n")).toHaveLength(1);
+		expect(text.split("\n\n")[1]).toContain("ANTHROPIC_API_KEY");
 	});
 
-	test("says that other questions need a key", async () => {
-		const { text } = await ask("en", [{ role: "user", content: "Who are you?" }]);
-		expect(text).toContain("only the first questions");
-		expect(text).toContain("ANTHROPIC_API_KEY");
-		expect(sampleReply([{ role: "user", content: "من أنت؟" }], "ar")).toContain("ANTHROPIC_API_KEY");
+	test.each([
+		["en", "Who are you?", "only the first questions"],
+		["ar", "من أنت؟", "الأسئلة الأولى فقط"],
+	] as const)("shows the notice only under the first unknown %s answer", async (locale, content, hint) => {
+		const question = { role: "user", content };
+		const { text } = await ask(locale, [question]);
+		expect(text).toContain(hint);
+		expect(text.split("ANTHROPIC_API_KEY")).toHaveLength(2);
+		expect(text.split("\n\n")[1]).toContain("ANTHROPIC_API_KEY");
+		const history = [question, { role: "assistant", content: text }];
+		const repeated = await ask(locale, [...history, question]);
+		expect(repeated.text).toBe(text.split("\n\n")[0]);
+		const sales = await ask(locale, [...history, { role: "user", content: copy[locale].questions.sales }]);
+		expect(sales.text).toContain("BarChart(");
+		expect(sales.text).not.toContain("ANTHROPIC_API_KEY");
+	});
+
+	test.each([
+		["ar", copy.en.questions.sales, "المبيعات هذا الأسبوع"],
+		["en", copy.ar.questions.orders, "Four orders are waiting"],
+		["ar", copy.en.questions.delivery, "Delivery areas"],
+		["en", copy.ar.questions.product, "اسم المنتج"],
+	] as const)("resolves %s retries of %s", async (locale, content, expected) => {
+		const { text } = await ask(locale, [{ role: "user", content }]);
+		expect(text).toContain(expected);
 	});
 
 	test("has no provider without a key", () => {
@@ -109,11 +129,14 @@ describe("live chat route in Vite", () => {
 		vi.spyOn(console, "warn").mockImplementation(() => {});
 		vi.stubEnv("ANTHROPIC_API_KEY", "");
 		type Handle = (request: unknown, response: unknown, next: () => void) => void;
-		const routes = new Map<string, Handle>();
-		chatRoute()[hook]({ middlewares: { use: (path: string, handle: Handle) => routes.set(path, handle) } });
+		const use = vi.fn<(handle: Handle) => void>();
+		chatRoute()[hook]({ middlewares: { use } });
+		const handle = use.mock.calls[0]?.[0];
 		const next = vi.fn();
-		routes.get("/api/chat")?.({ method: "GET" }, {}, next);
-		expect(next).toHaveBeenCalled();
+		handle?.({ method: "GET", url: "/api/chat" }, {}, next);
+		handle?.({ method: "POST", url: "/api/chat/history" }, {}, next);
+		handle?.({ method: "POST", url: "/api/chat/" }, {}, next);
+		expect(next).toHaveBeenCalledTimes(3);
 
 		const sent: Uint8Array[] = [];
 		let end = () => {};
@@ -130,8 +153,8 @@ describe("live chat route in Vite", () => {
 			end: () => end(),
 			destroy: () => fail(),
 		};
-		const request = Object.assign(new PassThrough(), { method: "POST" });
-		routes.get("/api/chat")?.(request, response, next);
+		const request = Object.assign(new PassThrough(), { method: "POST", url: "/api/chat?source=test" });
+		handle?.(request, response, next);
 		if (status === 413) {
 			request.write(Buffer.alloc(MAX_BODY_BYTES));
 			request.write(Buffer.alloc(1));

@@ -594,16 +594,19 @@ export function createCompatibleProvider(url: string, apiKey: string, model: str
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let rest = "";
-      for (let part = await reader.read(); !part.done; part = await reader.read()) {
-        const lines = (rest + decoder.decode(part.value, { stream: true })).split("\n");
-        rest = lines.pop() ?? "";
-        for (const line of lines) {
-          const data = line.startsWith("data:") ? line.slice(5).trim() : "";
-          if (!data || data === "[DONE]") continue;
-          const text: unknown = JSON.parse(data).choices?.[0]?.delta?.content;
-          if (typeof text === "string") yield text;
+      try {
+        for (let part = await reader.read(); !part.done; part = await reader.read()) {
+          const lines = (rest + decoder.decode(part.value, { stream: true })).split("\n");
+          rest = lines.pop() ?? "";
+          for (const line of lines) {
+            const data = line.startsWith("data:") ? line.slice(5).trim() : "";
+            if (data === "[DONE]") return;
+            if (!data) continue;
+            const text: unknown = JSON.parse(data).choices?.[0]?.delta?.content;
+            if (typeof text === "string") yield text;
+          }
         }
-      }
+      } finally { await reader.cancel(); }
     },
   };
 }

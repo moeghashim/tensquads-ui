@@ -82,30 +82,38 @@ const words = {
 		approved: "This is a sample: I noted your approval, but no money moved.",
 		declined: "This is a sample: I noted your refusal, and nothing changed.",
 		form: "This is a sample: I received your details, but nothing was saved.",
-		other: "This sample knows only the first questions. Set ANTHROPIC_API_KEY on the server to ask anything.",
+		other: "This sample knows only the first questions.",
 	},
 	ar: {
 		note: "هذه ردود تجريبية. اضبط ANTHROPIC_API_KEY على الخادم للحصول على إجابات حقيقية.",
 		approved: "هذا رد تجريبي: سجّلت موافقتك، لكن لم يتحرك أي مبلغ.",
 		declined: "هذا رد تجريبي: سجّلت رفضك، ولم يتغير شيء.",
 		form: "هذا رد تجريبي: استلمت بياناتك، لكن لم يُحفظ شيء.",
-		other: "يعرف هذا المثال الأسئلة الأولى فقط. اضبط ANTHROPIC_API_KEY على الخادم لتسأل ما تشاء.",
+		other: "يعرف هذا المثال الأسئلة الأولى فقط.",
 	},
 };
 
 /** The route gives an approval or a form to the model as a sentence that starts like this. */
 const ACTION = /^(The user chose the action|اختار المستخدم الإجراء) /;
 
-export function sampleReply(turns: readonly { role: string; content: string }[], locale: Locale): string {
-	const said = turns.at(-1)?.content.trim() ?? "";
+function answer(said: string, locale: Locale): string {
+	const replies: Record<Locale, Record<string, string>> = recorded;
+	for (const language of ["en", "ar"] as const) {
+		const question = Object.entries(copy[language].questions).find(([, text]) => text === said);
+		if (question) {
+			const [id] = question;
+			const reply = replies[locale][id] ?? replies[language][id];
+			if (reply) return reply;
+		}
+	}
 	const text = words[locale];
-	const question = Object.entries(copy[locale].questions).find(([, text]) => text === said);
-	const replies: Record<string, string> = recorded[locale];
-	const reply = question && replies[question[0]];
-	// The line about the key shows once, under the first answer of a chat.
-	const first = !turns.some((turn) => turn.role === "assistant");
-	if (reply !== undefined) return first ? `${reply}\n\n${text.note}` : reply;
 	if (!ACTION.test(said)) return text.other;
 	if (said.includes('"decision":"approve"')) return text.approved;
 	return said.includes('"decision":"reject"') ? text.declined : text.form;
+}
+
+export function sampleReply(turns: readonly { role: string; content: string }[], locale: Locale): string {
+	const reply = answer(turns.at(-1)?.content.trim() ?? "", locale);
+	const first = !turns.some((turn) => turn.role === "assistant");
+	return first ? `${reply}\n\n${words[locale].note}` : reply;
 }

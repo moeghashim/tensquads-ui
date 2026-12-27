@@ -219,7 +219,7 @@ async function nextSteps({ template, closure, cwd, target, targetArg, route }) {
 	const readme = await readReadme(PACKAGE_ROOT);
 	const styles = section(readme, "Styles, locale, and theme");
 	const libraryStyles = [...(fences(styles, "css")[0]?.code ?? "").matchAll(/@import "(@tensquads\/ui\/[^"]+)";/g)];
-	const portraits = styles.match(/^\*\*Portraits:\*\*.*$/m)?.[0];
+	const portraits = template.name !== "live-chat" && styles.match(/^\*\*Portraits:\*\*.*$/m)?.[0];
 	const copyIt = section(template.readme, "Copy it");
 	const templateStyles = fences(copyIt, "css")
 		.flatMap(({ code }) => [...code.matchAll(/@import "(\.[^"]+)";/g)])
@@ -242,11 +242,10 @@ async function nextSteps({ template, closure, cwd, target, targetArg, route }) {
 		lines.push("", "Add suppressHydrationWarning to <html> in that file: the theme button sets data-theme on it.");
 	}
 	// The live chat draws no squadmate, so an agent has no portrait step before the first reply.
-	if (template.name === "live-chat") lines.push("", "2. Portraits: this template needs no step.");
-	else if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
+	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
 	const pages = fences(copyIt, "tsx");
 	for (const [index, { code, lead }] of pages.entries()) {
-		let title = index === 0 ? `3. The page, for ${entry.page}:` : lead.replace(/`/g, "");
+		let title = index === 0 ? `${portraits ? 3 : 2}. The page, for ${entry.page}:` : lead.replace(/`/g, "");
 		if (index && targetArg) {
 			const folder = /^[\w./-]+$/.test(targetArg) ? targetArg : `'${targetArg.replaceAll("'", "'\\''")}'`;
 			title = title.replace("add app-shell", (command) => `${command} ${folder}`);
@@ -315,20 +314,20 @@ function routeSteps({ template, closure, cwd, target, entry, route }) {
 		const shown = toPosix(relative(cwd, route.destination));
 		lines.push(
 			route.state === "yours"
-				? `4. Route. ${shown} is yours and stays. For this chat it needs only this line:\n\n${route.content}`
-				: `4. Route. ${shown} is ready.`,
+				? `3. Route. ${shown} is yours and stays. For this chat it needs only this line:\n\n${route.content}`
+				: `3. Route. ${shown} is ready.`,
 		);
 	} else {
 		const from = dotted(toPosix(relative(cwd, join(target, template.name, "server/vite.js"))));
 		lines.push(
-			"4. Route. In vite.config.ts add chatRoute() to the plugins, with this import:",
+			"3. Route. In vite.config.ts add chatRoute() to the plugins, with this import:",
 			"",
 			`import { chatRoute } from "${from}";`,
 		);
 	}
 	lines.push(
 		"",
-		"5. Run the dev server. Without a key each first question shows a sample reply with UI.",
+		"4. Run the dev server. Without a key each first question shows a sample reply with UI.",
 		"For real answers put ANTHROPIC_API_KEY=your-key in .env.local and start the server again.",
 		"Before using real data, check who is asking and read only that person's data.",
 	);

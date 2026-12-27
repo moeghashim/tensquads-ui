@@ -227,7 +227,7 @@ describe("tensquads-ui add", () => {
 			expect(styles).toContain(`./tensquads/${toPosix(file)}`);
 		}
 		expect(out).toContain("export default function Page()");
-		expect(out).toContain("Portraits:");
+		expect(out.includes("Portraits:")).toBe(name !== "live-chat");
 	});
 
 	it("asks for no lang, dir or padding when the template brings them", async () => {
@@ -335,7 +335,7 @@ describe("tensquads-ui add", () => {
 		const cwd = await makeTempDir();
 		const { out } = await run(["add", "live-chat"], cwd);
 		expect(out).toContain('import { chatRoute } from "./src/tensquads/live-chat/server/vite.js";');
-		expect(out).toContain("2. Portraits: this template needs no step.");
+		expect(out.match(/^\d+\. /gm)).toEqual(["1. ", "2. ", "3. ", "4. "]);
 		const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 		expect(out).toContain(`npm install @anthropic-ai/sdk@${manifest.peerDependencies["@anthropic-ai/sdk"]}`);
 		expect(out).toContain("ANTHROPIC_API_KEY=your-key in .env.local");

@@ -35,8 +35,8 @@ export function chatRoute() {
 			// No file: the route streams the sample replies.
 		}
 		const chat = createChat(providerFor(process.env.ANTHROPIC_API_KEY));
-		server.middlewares.use("/api/chat", (request, response, next) => {
-			if (request.method !== "POST") return next();
+		server.middlewares.use((request, response, next) => {
+			if (request.method !== "POST" || request.url.split("?")[0] !== "/api/chat") return next();
 			answer(request, response, chat).catch(() => response.destroy());
 		});
 	};

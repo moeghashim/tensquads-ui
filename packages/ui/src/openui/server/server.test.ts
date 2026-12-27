@@ -421,6 +421,7 @@ describe("OpenUI server helpers", () => {
 						target: "ES2022",
 						module: "ESNext",
 						moduleResolution: "Bundler",
+						jsx: "react-jsx",
 						lib: ["ES2022", "DOM", "DOM.Iterable"],
 						strict: true,
 						noEmit: true,
@@ -450,10 +451,17 @@ async function collect(stream) {
 }
 
 let requests = 0;
+let cancelled = false;
 globalThis.fetch = async () => {
   requests++;
   const event = (content) => "data: " + JSON.stringify({ choices: [{ delta: { content } }] });
-  return new Response([event("re"), "", event("ply"), "data: [DONE]", ""].join("\\r\\n"));
+  return new Response(new ReadableStream({
+    start(controller) {
+      const lines = [event("re"), "", event("ply"), "data: [DONE]", "", event("ignored"), ""];
+      controller.enqueue(new TextEncoder().encode(lines.join("\\r\\n")));
+    },
+    cancel() { cancelled = true; },
+  }));
 };
 const controller = new AbortController();
 controller.abort();
@@ -465,6 +473,7 @@ assert.equal(requests, 0);
 assert.deepEqual(await collect(scripted.stream(input)), []);
 assert.deepEqual(await collect(fetched.stream({ system: "prompt", turns: [] })), ["re", "ply"]);
 assert.equal(requests, 1);
+assert.equal(cancelled, true);
 assert.deepEqual(await collect(scripted.stream({ system: "prompt", turns: [] })), ["first", "second"]);
 const later = new AbortController();
 const iterator = scripted.stream({ system: "prompt", turns: [], signal: later.signal })[Symbol.asyncIterator]();
