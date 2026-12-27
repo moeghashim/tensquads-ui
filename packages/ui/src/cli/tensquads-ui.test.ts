@@ -305,6 +305,7 @@ describe("tensquads-ui add", () => {
 		expect(first.code).toBe(0);
 		expect(await readFile(route, "utf8")).toBe('export { POST } from "../../../tensquads/live-chat/server/next";\n');
 		expect(first.out).toContain("src/app/api/chat/route.ts is ready.");
+		expect(first.out).toContain("Add suppressHydrationWarning to <html>");
 		expect((await run(["add", "live-chat"], cwd)).out).toContain("src/app/api/chat/route.ts is ready.");
 
 		await writeFile(route, "export const POST = mine;\n");
@@ -318,7 +319,8 @@ describe("tensquads-ui add", () => {
 	it("tells a Vite app how to serve the chat and what to install", async () => {
 		const cwd = await makeTempDir();
 		const { out } = await run(["add", "live-chat"], cwd);
-		expect(out).toContain('import { chatRoute } from "./src/tensquads/live-chat/server/vite";');
+		expect(out).toContain('import { chatRoute } from "./src/tensquads/live-chat/server/vite.js";');
+		expect(out).toContain("2. Portraits: this template needs no step.");
 		const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 		expect(out).toContain(`npm install @anthropic-ai/sdk@${manifest.peerDependencies["@anthropic-ai/sdk"]}`);
 		expect(out).toContain("ANTHROPIC_API_KEY=your-key in .env.local");

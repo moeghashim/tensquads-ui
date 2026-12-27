@@ -4,6 +4,7 @@ import { describe, expect, test, vi } from "vitest";
 import { copy } from "../../../templates/live-chat/copy";
 import { createChat, providerFor } from "../../../templates/live-chat/server/chat";
 import { recorded, sampleReply } from "../../../templates/live-chat/server/samples";
+import { chatRoute } from "../../../templates/live-chat/server/vite";
 import worker from "../../../templates/live-chat/server/worker";
 
 const locales: Locale[] = ["en", "ar"];
@@ -76,6 +77,37 @@ describe("live chat route without a key", () => {
 		expect((await worker.fetch(new Request("http://localhost/other"), {})).status).toBe(404);
 		const reply = await worker.fetch(post("en", [{ role: "user", content: copy.en.questions[0] }]), {});
 		expect(await reply.text()).toContain("BarChart");
+	});
+});
+
+describe("live chat route in Vite", () => {
+	test("answers POST /api/chat and passes other methods on", async () => {
+		vi.spyOn(console, "warn").mockImplementation(() => {});
+		vi.stubEnv("ANTHROPIC_API_KEY", "");
+		type Handle = (request: unknown, response: unknown, next: () => void) => void;
+		const routes = new Map<string, Handle>();
+		chatRoute().configureServer({ middlewares: { use: (path: string, handle: Handle) => routes.set(path, handle) } });
+		const next = vi.fn();
+		routes.get("/api/chat")?.({ method: "GET" }, {}, next);
+		expect(next).toHaveBeenCalled();
+
+		const sent: Uint8Array[] = [];
+		const done = Promise.withResolvers<void>();
+		const response = {
+			statusCode: 0,
+			setHeader() {},
+			on() {},
+			write: (chunk: Uint8Array) => sent.push(chunk),
+			end: () => done.resolve(),
+			destroy: () => done.reject(new Error("destroyed")),
+		};
+		const body = JSON.stringify({ locale: "en", turns: [{ role: "user", content: copy.en.questions[0] }] });
+		const request = Object.assign([new TextEncoder().encode(body)], { method: "POST" });
+		routes.get("/api/chat")?.(request, response, next);
+		await done.promise;
+		expect(response.statusCode).toBe(200);
+		expect(Buffer.concat(sent).toString()).toContain("BarChart");
+		vi.unstubAllEnvs();
 	});
 });
 

@@ -17,7 +17,7 @@ Without a model key the route streams a sample reply for each first question, so
 - `server/chat.ts` — The route: the persona, the data and the model.
 - `server/samples.ts` — The sample replies.
 - `server/next.ts` — The route for Next.js.
-- `server/vite.ts` — The route for the Vite dev server.
+- `server/vite.js` — The route for the Vite dev server. `server/vite.d.ts` holds its type.
 - `server/worker.ts` — The route for a Cloudflare Worker.
 
 ## Copy it
@@ -43,16 +43,16 @@ The route needs the SDK of the model: `npm install @anthropic-ai/sdk@1.10.0`.
 In a Vite app, add `chatRoute()` to the plugins in `vite.config.ts`:
 
 ```ts
-import { chatRoute } from "./src/tensquads/live-chat/server/vite";
+import { chatRoute } from "./src/tensquads/live-chat/server/vite.js";
 ```
 
-In Next.js, `app/api/chat/route.ts` is one line:
+In Next.js, add `suppressHydrationWarning` to `<html>` in `app/layout.tsx`: the theme button sets `data-theme` on it. `app/api/chat/route.ts` is one line:
 
 ```ts
 export { POST } from "../../../src/tensquads/live-chat/server/next";
 ```
 
-For a Cloudflare Worker, `server/worker.ts` is the whole route. Set `ANTHROPIC_API_KEY` as a secret of the Worker. A Vite app needs this or its own server in production: `server/vite.ts` serves only the dev and preview servers.
+For a Cloudflare Worker, `server/worker.ts` is the whole route. Set `ANTHROPIC_API_KEY` as a secret of the Worker. A Vite app needs this or its own server in production: `server/vite.js` serves only the dev and preview servers.
 
 ## Data
 

@@ -236,7 +236,13 @@ async function nextSteps({ template, closure, cwd, target, targetArg, route }) {
 			? "In a new app, remove starter rules that override the library styles. Keep your own styles."
 			: `In a new Vite app, put these lines in ${entry.styles} in place of the index.css import. Keep your own styles.`,
 	);
-	if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
+	// The theme button sets data-theme before React starts, and Next.js reports that difference.
+	if (entry.next && template.name === "live-chat") {
+		lines.push("", "Add suppressHydrationWarning to <html> in that file: the theme button sets data-theme on it.");
+	}
+	// The live chat draws no squadmate, so an agent has no portrait step before the first reply.
+	if (template.name === "live-chat") lines.push("", "2. Portraits: this template needs no step.");
+	else if (portraits) lines.push("", `2. ${portraits.replace(/\*\*|`/g, "")}`);
 	const pages = fences(copyIt, "tsx");
 	for (const [index, { code, lead }] of pages.entries()) {
 		let title = index === 0 ? `3. The page, for ${entry.page}:` : lead.replace(/`/g, "");
@@ -309,7 +315,7 @@ function routeSteps({ template, closure, cwd, target, entry, route }) {
 				: `4. Route. ${shown} is ready.`,
 		);
 	} else {
-		const from = dotted(toPosix(relative(cwd, join(target, template.name, "server/vite"))));
+		const from = dotted(toPosix(relative(cwd, join(target, template.name, "server/vite.js"))));
 		lines.push(
 			"4. Route. In vite.config.ts add chatRoute() to the plugins, with this import:",
 			"",
