@@ -1,0 +1,51 @@
+Added live-chat: 12 files written to src/tensquads/live-chat/ and app/api/chat/route.ts.
+  src/tensquads/live-chat/LiveChat.tsx (new)
+  src/tensquads/live-chat/README.md (new)
+  src/tensquads/live-chat/copy.ts (new)
+  src/tensquads/live-chat/data.ts (new)
+  src/tensquads/live-chat/live-chat.css (new)
+  src/tensquads/live-chat/server/chat.ts (new)
+  src/tensquads/live-chat/server/next.ts (new)
+  src/tensquads/live-chat/server/samples.ts (new)
+  src/tensquads/live-chat/server/vite.d.ts (new)
+  src/tensquads/live-chat/server/vite.js (new)
+  src/tensquads/live-chat/server/worker.ts (new)
+  app/api/chat/route.ts (new)
+
+1. Styles. Add these lines to app/layout.jsx, in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "../src/tensquads/live-chat/live-chat.css";
+
+In a new app, remove starter rules that override the library styles. Keep your own styles.
+
+Add suppressHydrationWarning to <html> in that file: the theme button sets data-theme on it.
+
+2. The page, for app/page.jsx:
+
+import { LiveChat } from "../src/tensquads/live-chat/LiveChat";
+
+export default function Page() {
+	return <LiveChat locale="en" />;
+}
+
+Also install: npm install @anthropic-ai/sdk@1.10.0
+
+The template brings its own page padding. Add none.
+
+Arabic: change locale="en" to locale="ar". The template sets lang and dir on <html> itself.
+One screen needs no template page and no Get started.
+Component pages: npx tensquads-ui docs <Component>
+
+3. Route. app/api/chat/route.ts is ready.
+
+4. Run the dev server. Without a key each first question shows a sample reply with UI.
+For real answers put ANTHROPIC_API_KEY=your-key in .env.local and start the server again.
+Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.
+package.json: OK
+app/layout.jsx: OK
+app/page.jsx: OK

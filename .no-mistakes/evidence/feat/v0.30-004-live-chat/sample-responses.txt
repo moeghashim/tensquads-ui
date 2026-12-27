@@ -1,0 +1,66 @@
+5291 /api/chat?source=test 200 text/plain; charset=utf-8
+Four orders are waiting, and **#1042 needs you**: Noura's refund of SAR 142 is above your SAR 100 limit.
+
+```openui
+root = DataTable("Orders waiting", [{key: "order", label: "Order", mono: true}, {key: "customer", label: "Customer"}, {key: "items", label: "Items", align: "end"}, {key: "total", label: "Total", align: "end"}, {key: "status", label: "Status"}, {key: "since", label: "Waiting", align: "end"}], [{id: "1042", cells: {order: "#1042", customer: "Noura", items: "3", total: "SAR 142", status: "Refund asked", since: "12 min"}}, {id: "1044", cells: {order: "#1044", customer: "Fahad", items: "1", total: "SAR 39", status: "Preparing", since: "6 min"}}, {id: "1045", cells: {order: "#1045", customer: "Sara", items: "5", total: "SAR 231", status: "Preparing", since: "4 min"}}, {id: "1046", cells: {order: "#1046", customer: "Omar", items: "2", total: "SAR 88", status: "New", since: "1 min"}}])
+```
+
+These are sample replies. Set ANTHROPIC_API_KEY on the server for real answers.
+Follow-up:
+Sales were up this week: **SAR 40,310**, about 9% more than the week before. Friday and Saturday brought in the most, and 20:00 to 23:00 on Friday was the busiest window.
+
+```openui
+root = Card("Sales this week", "Mon to Sun", null, [sales, orders], null, null, null, "stat-grid")
+sales = StatTile("Sales", "SAR 40,310", null, null, "Week before: SAR 36,900", {text: "+9.2%", tone: "positive"})
+orders = StatTile("Orders", "612", null, null, "Average order SAR 65.90")
+```
+
+```openui
+root = BarChart([{label: "Mon", value: 4210}, {label: "Tue", value: 3980}, {label: "Wed", value: 4550}, {label: "Thu", value: 6120}, {label: "Fri", value: 8240}, {label: "Sat", value: 7900}, {label: "Sun", value: 5310}], null, "Fri", "Sales by day in SAR")
+```
+Empty turns 400
+/api/chat/history 404
+5293 /api/chat?source=test 200 text/plain; charset=utf-8
+Four orders are waiting, and **#1042 needs you**: Noura's refund of SAR 142 is above your SAR 100 limit.
+
+```openui
+root = DataTable("Orders waiting", [{key: "order", label: "Order", mono: true}, {key: "customer", label: "Customer"}, {key: "items", label: "Items", align: "end"}, {key: "total", label: "Total", align: "end"}, {key: "status", label: "Status"}, {key: "since", label: "Waiting", align: "end"}], [{id: "1042", cells: {order: "#1042", customer: "Noura", items: "3", total: "SAR 142", status: "Refund asked", since: "12 min"}}, {id: "1044", cells: {order: "#1044", customer: "Fahad", items: "1", total: "SAR 39", status: "Preparing", since: "6 min"}}, {id: "1045", cells: {order: "#1045", customer: "Sara", items: "5", total: "SAR 231", status: "Preparing", since: "4 min"}}, {id: "1046", cells: {order: "#1046", customer: "Omar", items: "2", total: "SAR 88", status: "New", since: "1 min"}}])
+```
+
+These are sample replies. Set ANTHROPIC_API_KEY on the server for real answers.
+Follow-up:
+Sales were up this week: **SAR 40,310**, about 9% more than the week before. Friday and Saturday brought in the most, and 20:00 to 23:00 on Friday was the busiest window.
+
+```openui
+root = Card("Sales this week", "Mon to Sun", null, [sales, orders], null, null, null, "stat-grid")
+sales = StatTile("Sales", "SAR 40,310", null, null, "Week before: SAR 36,900", {text: "+9.2%", tone: "positive"})
+orders = StatTile("Orders", "612", null, null, "Average order SAR 65.90")
+```
+
+```openui
+root = BarChart([{label: "Mon", value: 4210}, {label: "Tue", value: 3980}, {label: "Wed", value: 4550}, {label: "Thu", value: 6120}, {label: "Fri", value: 8240}, {label: "Sat", value: 7900}, {label: "Sun", value: 5310}], null, "Fri", "Sales by day in SAR")
+```
+Empty turns 400
+/api/chat/history 404
+5294 /api/chat?source=test 200 text/plain; charset=utf-8
+Four orders are waiting, and **#1042 needs you**: Noura's refund of SAR 142 is above your SAR 100 limit.
+
+```openui
+root = DataTable("Orders waiting", [{key: "order", label: "Order", mono: true}, {key: "customer", label: "Customer"}, {key: "items", label: "Items", align: "end"}, {key: "total", label: "Total", align: "end"}, {key: "status", label: "Status"}, {key: "since", label: "Waiting", align: "end"}], [{id: "1042", cells: {order: "#1042", customer: "Noura", items: "3", total: "SAR 142", status: "Refund asked", since: "12 min"}}, {id: "1044", cells: {order: "#1044", customer: "Fahad", items: "1", total: "SAR 39", status: "Preparing", since: "6 min"}}, {id: "1045", cells: {order: "#1045", customer: "Sara", items: "5", total: "SAR 231", status: "Preparing", since: "4 min"}}, {id: "1046", cells: {order: "#1046", customer: "Omar", items: "2", total: "SAR 88", status: "New", since: "1 min"}}])
+```
+
+These are sample replies. Set ANTHROPIC_API_KEY on the server for real answers.
+Follow-up:
+Sales were up this week: **SAR 40,310**, about 9% more than the week before. Friday and Saturday brought in the most, and 20:00 to 23:00 on Friday was the busiest window.
+
+```openui
+root = Card("Sales this week", "Mon to Sun", null, [sales, orders], null, null, null, "stat-grid")
+sales = StatTile("Sales", "SAR 40,310", null, null, "Week before: SAR 36,900", {text: "+9.2%", tone: "positive"})
+orders = StatTile("Orders", "612", null, null, "Average order SAR 65.90")
+```
+
+```openui
+root = BarChart([{label: "Mon", value: 4210}, {label: "Tue", value: 3980}, {label: "Wed", value: 4550}, {label: "Thu", value: 6120}, {label: "Fri", value: 8240}, {label: "Sat", value: 7900}, {label: "Sun", value: 5310}], null, "Fri", "Sales by day in SAR")
+```
+Empty turns 400
+/api/chat/history 404

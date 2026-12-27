@@ -1,0 +1,25 @@
+@tensquads/ui 0.30.0
+/start.md
+```sh
+npx tensquads-ui add live-chat
+```
+
+Charts, tables, approvals and forms in a chat, with its server route. Do what the command prints: it shows samples without a key. Put `ANTHROPIC_API_KEY` in `.env.local` and your data in `live-chat/data.ts`.
+
+llms.txt
+```sh
+npx tensquads-ui add live-chat
+```
+
+Charts, tables, approvals and forms in a chat, with its server route. Do what the command prints: it shows samples without a key. Put `ANTHROPIC_API_KEY` in `.env.local` and your data in `live-chat/data.ts`.
+
+README.md
+`npx tensquads-ui add live-chat` adds a chat that draws UI, with its server route: after the command you see sample answers with UI, without a model key. Put `ANTHROPIC_API_KEY` in `.env.local` and your store data in `live-chat/data.ts`. Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.
+
+.agents/skills/tensquads-ui/SKILL.md
+```sh
+npx tensquads-ui add live-chat
+```
+
+Charts, tables, approvals and forms in a chat, with its server route. Do what the command prints: it shows samples without a key. Put `ANTHROPIC_API_KEY` in `.env.local` and your data in `live-chat/data.ts`.
+

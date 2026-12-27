@@ -1,0 +1,15 @@
+/done [
+  { role: 'system', content: 'Store' },
+  { role: 'user', content: 'Weekly total?' }
+]
+{ text: 'Sales', error: '' }
+/error [
+  { role: 'system', content: 'Store' },
+  { role: 'user', content: 'Weekly total?' }
+]
+{ text: 'Sales', error: 'quota' }
+/eof [
+  { role: 'system', content: 'Store' },
+  { role: 'user', content: 'Weekly total?' }
+]
+{ text: 'Sales', error: 'The stream ended before [DONE].' }

@@ -1,0 +1,29 @@
+[
+  {
+    "anonymousPOST": "/api/chat/history"
+  },
+  {
+    "status": 404,
+    "body": ""
+  },
+  {
+    "anonymousPOST": "/api/chat"
+  },
+  {
+    "upstream": "/v1/messages",
+    "syntheticCredentialHeaders": [
+      "authorization"
+    ],
+    "store": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "How did sales go this week?"
+      }
+    ]
+  },
+  {
+    "status": 502,
+    "body": "{\"error\":\"provider_error\"}"
+  }
+]

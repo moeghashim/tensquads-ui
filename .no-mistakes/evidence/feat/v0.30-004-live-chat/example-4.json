@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "done",
+    "result": "Store answer"
+  },
+  {
+    "mode": "error",
+    "result": "payment refused"
+  },
+  {
+    "mode": "truncated",
+    "result": "The stream ended before [DONE]."
+  }
+]

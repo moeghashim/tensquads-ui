@@ -1,0 +1,13 @@
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:5296
+[wrangler:info] POST /api/chat 200 OK (117ms)
+/api/chat 200 أربعة طلبات تنتظر، و**الطلب ١٠٤٢** يحتاج قرارك.
+
+```openui
+root = DataTable("الطلبات المفتوحة الآن", [{key: "id", label: "الطلب"}, {key: "customer", label: "العميل"}, {key: "items", label: "الأصناف", align: "end"}, {key: "total", label: "المبلغ", align: "end"}, {key: "status", label: "الحالة"}, {key: "since", label: "منذ"}], [{id: "1042", cells: {id: "١٠٤٢", customer: "نورة", items: "٣", total: "١٤٢ ر.س", status: "طلب استرداد", since: "١٢ دقيقة"}}, {id: "1044", cells: {id: "١٠٤٤", customer: "فهد", items: "١", total: "٣٩ ر.س", status: "قيد التحضير", since: "٦ دقائق"}}, {id: "1045", cells: {id: "١٠٤٥", customer: "سارة", items: "٥", total: "٢٣١ ر.س", status: "قيد التحضير", since: "٤ دقائق"}}, {id: "1046", cells: {id: "١٠٤٦", customer: "عمر", items: "٢", total: "٨٨ ر.س", status: "جديد", since: "دقيقة"}}])
+```
+
+هذه ردود تجريبية. اضبط ANTHROPIC_API_KEY على الخادم للحصول على إجابات حقيقية.
+[wrangler:info] POST /api/chat/history 404 Not Found (2ms)
+/api/chat/history 404 Not found
+⎔ Shutting down local server...

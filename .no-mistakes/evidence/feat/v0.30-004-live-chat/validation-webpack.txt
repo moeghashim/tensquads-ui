@@ -1,0 +1,25 @@
+Next.js 16.5.3 webpack with packed @tensquads/ui 0.30.0
+Initial — POST /api/chat 200 — Conversation
+How did sales go this week?
+
+Sales were up this week: SAR 40,310, about 9% more than the week before. Frida
+Reload 1 — POST /api/chat 200 — Conversation
+How did sales go this week?
+
+Sales were up this week: SAR 40,310, about 9% more than the week before. Frida
+Reload 2 — POST /api/chat 200 — Conversation
+How did sales go this week?
+
+Sales were up this week: SAR 40,310, about 9% more than the week before. Frida
+Reload 3 — POST /api/chat 200 — Conversation
+How did sales go this week?
+
+Sales were up this week: SAR 40,310, about 9% more than the week before. Frida
+Reload 4 — POST /api/chat 200 — Conversation
+How did sales go this week?
+
+Sales were up this week: SAR 40,310, about 9% more than the week before. Frida
+Reload 5 — POST /api/chat 200 — Conversation
+How did sales go this week?
+
+Sales were up this week: SAR 40,310, about 9% more than the week before. Frida

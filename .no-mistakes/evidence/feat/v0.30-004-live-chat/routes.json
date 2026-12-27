@@ -1,0 +1,110 @@
+[
+  {
+    "port": 15984,
+    "path": "/api/chat?demo=true",
+    "question": "Which orders are waiting?",
+    "status": 200,
+    "chunks": 1,
+    "answer": "Four orders are waiting, and **#1042 needs you**: Noura's refund of SAR 142 is above your SAR 100 limit.\n\n```openui\nroot = DataTable(\"Orders waiting\", [{key: \"order\", label: \"Order\", mono: t",
+    "tail": "\n```\n\nThese are sample replies. Set ANTHROPIC_API_KEY on the server for real answers."
+  },
+  {
+    "port": 15984,
+    "path": "/api/chat",
+    "question": "كيف كانت المبيعات هذا الأسبوع؟",
+    "status": 200,
+    "chunks": 1,
+    "answer": "المبيعات هذا الأسبوع **٤٠٬٣١٠ ر.س** من ٦١٢ طلباً، بزيادة ٩٫٢٪ عن الأسبوع السابق. أقوى يوم كان الجمعة، وأكثر الطلبات جاءت بين ٨ و١١ مساءً.\n\n```openui\nroot = Card(\"مبيعات هذا الأسبوع\", \"من الا",
+    "tail": "\")\n```\n\nهذه ردود تجريبية. اضبط ANTHROPIC_API_KEY على الخادم للحصول على إجابات حقيقية."
+  },
+  {
+    "port": 15984,
+    "path": "/api/chat/history",
+    "question": "History",
+    "status": 404,
+    "chunks": 1,
+    "answer": "<!DOCTYPE html><html lang=\"en\" dir=\"ltr\"><head><link rel=\"help\" type=\"text/markdown\" href=\"/start.md\" title=\"Start here: instructions for coding agents\"><meta charSet=\"utf-8\"/><meta name=\"vi",
+    "tail": "cript>document.currentScript.remove();/*$tsr-stream-boundary*/</script></body></html>"
+  },
+  {
+    "port": 15985,
+    "path": "/api/chat?demo=true",
+    "question": "Which orders are waiting?",
+    "status": 200,
+    "chunks": 1,
+    "answer": "Four orders are waiting, and **#1042 needs you**: Noura's refund of SAR 142 is above your SAR 100 limit.\n\n```openui\nroot = DataTable(\"Orders waiting\", [{key: \"order\", label: \"Order\", mono: t",
+    "tail": "\n```\n\nThese are sample replies. Set ANTHROPIC_API_KEY on the server for real answers."
+  },
+  {
+    "port": 15985,
+    "path": "/api/chat",
+    "question": "كيف كانت المبيعات هذا الأسبوع؟",
+    "status": 200,
+    "chunks": 1,
+    "answer": "المبيعات هذا الأسبوع **٤٠٬٣١٠ ر.س** من ٦١٢ طلباً، بزيادة ٩٫٢٪ عن الأسبوع السابق. أقوى يوم كان الجمعة، وأكثر الطلبات جاءت بين ٨ و١١ مساءً.\n\n```openui\nroot = Card(\"مبيعات هذا الأسبوع\", \"من الا",
+    "tail": "\")\n```\n\nهذه ردود تجريبية. اضبط ANTHROPIC_API_KEY على الخادم للحصول على إجابات حقيقية."
+  },
+  {
+    "port": 15985,
+    "path": "/api/chat/history",
+    "question": "History",
+    "status": 404,
+    "chunks": 4,
+    "answer": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/app/layout.css",
+    "tail": "\\\",{\\\"children\\\":\\\"Store assistant\\\"},\\\"$3b\\\",\\\"$6f\\\",0]]\\n\"])</script></body></html>"
+  },
+  {
+    "port": 15986,
+    "path": "/api/chat?demo=true",
+    "question": "Which orders are waiting?",
+    "status": 200,
+    "chunks": 1,
+    "answer": "Four orders are waiting, and **#1042 needs you**: Noura's refund of SAR 142 is above your SAR 100 limit.\n\n```openui\nroot = DataTable(\"Orders waiting\", [{key: \"order\", label: \"Order\", mono: t",
+    "tail": "\n```\n\nThese are sample replies. Set ANTHROPIC_API_KEY on the server for real answers."
+  },
+  {
+    "port": 15986,
+    "path": "/api/chat",
+    "question": "كيف كانت المبيعات هذا الأسبوع؟",
+    "status": 200,
+    "chunks": 1,
+    "answer": "المبيعات هذا الأسبوع **٤٠٬٣١٠ ر.س** من ٦١٢ طلباً، بزيادة ٩٫٢٪ عن الأسبوع السابق. أقوى يوم كان الجمعة، وأكثر الطلبات جاءت بين ٨ و١١ مساءً.\n\n```openui\nroot = Card(\"مبيعات هذا الأسبوع\", \"من الا",
+    "tail": "\")\n```\n\nهذه ردود تجريبية. اضبط ANTHROPIC_API_KEY على الخادم للحصول على إجابات حقيقية."
+  },
+  {
+    "port": 15986,
+    "path": "/api/chat/history",
+    "question": "History",
+    "status": 404,
+    "chunks": 0,
+    "answer": "",
+    "tail": ""
+  },
+  {
+    "port": 15987,
+    "path": "/api/chat?demo=true",
+    "question": "Which orders are waiting?",
+    "status": 200,
+    "chunks": 1,
+    "answer": "Four orders are waiting, and **#1042 needs you**: Noura's refund of SAR 142 is above your SAR 100 limit.\n\n```openui\nroot = DataTable(\"Orders waiting\", [{key: \"order\", label: \"Order\", mono: t",
+    "tail": "\n```\n\nThese are sample replies. Set ANTHROPIC_API_KEY on the server for real answers."
+  },
+  {
+    "port": 15987,
+    "path": "/api/chat",
+    "question": "كيف كانت المبيعات هذا الأسبوع؟",
+    "status": 200,
+    "chunks": 1,
+    "answer": "المبيعات هذا الأسبوع **٤٠٬٣١٠ ر.س** من ٦١٢ طلباً، بزيادة ٩٫٢٪ عن الأسبوع السابق. أقوى يوم كان الجمعة، وأكثر الطلبات جاءت بين ٨ و١١ مساءً.\n\n```openui\nroot = Card(\"مبيعات هذا الأسبوع\", \"من الا",
+    "tail": "\")\n```\n\nهذه ردود تجريبية. اضبط ANTHROPIC_API_KEY على الخادم للحصول على إجابات حقيقية."
+  },
+  {
+    "port": 15987,
+    "path": "/api/chat/history",
+    "question": "History",
+    "status": 404,
+    "chunks": 1,
+    "answer": "Not found",
+    "tail": "Not found"
+  }
+]

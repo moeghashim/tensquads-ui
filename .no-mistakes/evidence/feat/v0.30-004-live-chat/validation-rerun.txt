@@ -1,0 +1,50 @@
+Added live-chat: 0 files written to src/tensquads/live-chat/.
+  src/tensquads/live-chat/LiveChat.tsx (unchanged)
+  src/tensquads/live-chat/README.md (unchanged)
+  src/tensquads/live-chat/copy.ts (unchanged)
+  src/tensquads/live-chat/data.ts (unchanged)
+  src/tensquads/live-chat/live-chat.css (unchanged)
+  src/tensquads/live-chat/server/chat.ts (unchanged)
+  src/tensquads/live-chat/server/next.ts (unchanged)
+  src/tensquads/live-chat/server/samples.ts (unchanged)
+  src/tensquads/live-chat/server/vite.d.ts (unchanged)
+  src/tensquads/live-chat/server/vite.js (unchanged)
+  src/tensquads/live-chat/server/worker.ts (unchanged)
+
+1. Styles. Add these lines to app/layout.jsx, in this order:
+
+import "@tensquads/ui/layer.css";
+import "@tensquads/ui/fonts.css";
+import "@tensquads/ui/tokens.css";
+import "@tensquads/ui/styles.css";
+import "@tensquads/ui/base.css";
+import "../src/tensquads/live-chat/live-chat.css";
+
+In a new app, remove starter rules that override the library styles. Keep your own styles.
+
+Add suppressHydrationWarning to <html> in that file: the theme button sets data-theme on it.
+
+2. The page, for app/page.jsx:
+
+import { LiveChat } from "../src/tensquads/live-chat/LiveChat";
+
+export default function Page() {
+	return <LiveChat locale="en" />;
+}
+
+Also install: npm install @anthropic-ai/sdk@1.10.0
+
+The template brings its own page padding. Add none.
+
+Arabic: change locale="en" to locale="ar". The template sets lang and dir on <html> itself.
+One screen needs no template page and no Get started.
+Component pages: npx tensquads-ui docs <Component>
+
+3. Route. app/api/chat/route.ts is yours and stays. For this chat it needs only this line:
+
+export { POST } from "../../../src/tensquads/live-chat/server/next";
+
+
+4. Run the dev server. Without a key each first question shows a sample reply with UI.
+For real answers put ANTHROPIC_API_KEY=your-key in .env.local and start the server again.
+Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.

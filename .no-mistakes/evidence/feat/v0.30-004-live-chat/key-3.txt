@@ -1,0 +1,6 @@
+done local answer 
+error local answer synthetic failure
+eof local answer The stream ended before [DONE].
+Anonymous POST /api/chat/history 404  upstream requests 0
+/v1/messages synthetic key true sample store true [ { role: 'user', content: 'Which orders are waiting?' } ]
+Anonymous POST /api/chat 502 {"error":"provider_error"} upstream requests 1

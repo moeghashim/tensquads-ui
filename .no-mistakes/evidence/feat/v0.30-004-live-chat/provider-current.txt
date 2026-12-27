@@ -1,0 +1,6 @@
+done → local text
+error → synthetic error
+eof → The stream ended before [DONE].
+Anonymous POST /api/chat/history → 404 upstream calls 0
+{"upstream":"/v1/messages","syntheticKey":false,"sampleStore":true,"messages":[{"role":"user","content":"Which orders are waiting?"}]}
+Anonymous POST /api/chat → 502 upstream calls 1

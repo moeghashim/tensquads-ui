@@ -1,0 +1,33 @@
+/api/chat?a=1 200 Sales were up this week: **SAR 40,310**, about 9% more than the week before
+/api/chat/history 404 
+{"role":"user","content":"Can we refund order 1042? Let me decide."}
+{"role":"action","action":{"name":"ApprovalDecision","source":"ApprovalCard","values":{"approvalId":"refund-1042","contentHash":"refund-1042","decision":"approve"},"summary":"Approve: Refund SAR 142 for order 1042"}}
+{"role":"user","content":"Set up delivery for me. Ask me what you need to know."}
+{"role":"action","action":{"name":"setup-delivery","source":"setup-delivery","values":{"setup-delivery":{"Delivery areas":{"value":"Olaya","componentType":"Textarea"},"Delivery fee":{"value":"","componentType":"CurrencyInput"},"Minimum order":{"value":"","componentType":"CurrencyInput"},"Delivery starts":{"value":"","componentType":"TimeInput"},"Delivery ends":{"value":"","componentType":"TimeInput"},"Who delivers":{"value":"","componentType":"Select"},"Anything else":{"value":"","componentType":"Textarea"}}},"summary":"Send delivery details"}}
+Vite preview
+/api/chat?a=1 200 Sales were up this week: **SAR 40,310**, about 9% more than the week before
+/api/chat/history 404 
+/api/chat/history 404 
+SDK /v1/messages synthetic key true [
+  'host',
+  'connection',
+  'accept',
+  'user-agent',
+  'x-stainless-retry-count',
+  'x-stainless-timeout',
+  'x-stainless-lang',
+  'x-stainless-package-version',
+  'x-stainless-os',
+  'x-stainless-arch',
+  'x-stainless-runtime',
+  'x-stainless-runtime-version',
+  'anthropic-version',
+  'authorization',
+  'content-type',
+  'x-stainless-helper-method',
+  'accept-language',
+  'sec-fetch-mode',
+  'accept-encoding',
+  'content-length'
+] sample store true
+/api/chat 200 Local SDK reply

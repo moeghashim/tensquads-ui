@@ -1,0 +1,3 @@
+Nothing was written. These files exist and are different from the template:
+  src/tensquads/live-chat/data.ts
+Move them or choose another folder. To replace them, run the command again with --force.

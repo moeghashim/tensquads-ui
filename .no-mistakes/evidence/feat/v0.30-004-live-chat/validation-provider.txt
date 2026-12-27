@@ -1,0 +1,6 @@
+README provider returned "Local text" at [DONE] with HTTP still open
+README provider after "Local text", error rejected: provider failed
+README provider after "Local text", eof rejected: The stream ended before [DONE].
+/api/chat/history 404  SDK calls=0
+Local SDK request /v1/messages model=claude-haiku-5-5 sample store and synthetic credential verified=true
+/api/chat 200 Local store answer SDK calls=1
