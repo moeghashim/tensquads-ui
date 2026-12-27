@@ -329,7 +329,7 @@ function routeSteps({ template, closure, cwd, target, entry, route }) {
 		"",
 		"4. Run the dev server. Without a key each first question shows a sample reply with UI.",
 		"For real answers put ANTHROPIC_API_KEY=your-key in .env.local and start the server again.",
-		"Before using real data, check who is asking and read only that person's data.",
+		"Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.",
 	);
 	return lines;
 }

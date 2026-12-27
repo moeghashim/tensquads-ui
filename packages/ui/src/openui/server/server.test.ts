@@ -474,6 +474,14 @@ assert.deepEqual(await collect(scripted.stream(input)), []);
 assert.deepEqual(await collect(fetched.stream({ system: "prompt", turns: [] })), ["re", "ply"]);
 assert.equal(requests, 1);
 assert.equal(cancelled, true);
+const failure = 'data: {"error":{"message":"Model unavailable"}}';
+const partial = 'data: {"choices":[{"delta":{"content":"partial"}}]}';
+for (const prefix of ["", partial + "\\n\\n"]) {
+  globalThis.fetch = async () => new Response(prefix + failure + "\\n\\n");
+  const stream = fetched.stream({ system: "prompt", turns: [] })[Symbol.asyncIterator]();
+  if (prefix) assert.deepEqual(await stream.next(), { value: "partial", done: false });
+  await assert.rejects(stream.next(), /Model unavailable/);
+}
 assert.deepEqual(await collect(scripted.stream({ system: "prompt", turns: [] })), ["first", "second"]);
 const later = new AbortController();
 const iterator = scripted.stream({ system: "prompt", turns: [], signal: later.signal })[Symbol.asyncIterator]();

@@ -14,7 +14,7 @@ npx tensquads-ui add dashboard        # writes src/tensquads/dashboard/, then pr
 npx tensquads-ui docs StatTile        # one component page; `docs` alone prints the index
 ```
 
-`npx tensquads-ui add live-chat` adds a chat that draws UI, with its server route: after the command you see sample answers with UI, without a model key. Before using real data, check who is asking and read only that person's data.
+`npx tensquads-ui add live-chat` adds a chat that draws UI, with its server route: after the command you see sample answers with UI, without a model key. Put `ANTHROPIC_API_KEY` in `.env.local` and your store data in `live-chat/data.ts`. Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.
 
 `add <template> [dir]` also writes each sibling folder that the template imports. It never replaces a changed file without `--force`, and `--dry-run` writes nothing.
 
@@ -602,11 +602,15 @@ export function createCompatibleProvider(url: string, apiKey: string, model: str
             const data = line.startsWith("data:") ? line.slice(5).trim() : "";
             if (data === "[DONE]") return;
             if (!data) continue;
-            const text: unknown = JSON.parse(data).choices?.[0]?.delta?.content;
+            const event = JSON.parse(data);
+            if (event.error) throw new Error(event.error.message);
+            const text: unknown = event.choices?.[0]?.delta?.content;
             if (typeof text === "string") yield text;
           }
         }
-      } finally { await reader.cancel(); }
+      } finally {
+        await reader.cancel();
+      }
     },
   };
 }

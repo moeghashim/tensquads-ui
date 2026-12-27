@@ -202,6 +202,9 @@ describe("tensquads-ui list", () => {
 });
 
 describe("tensquads-ui add", () => {
+	const liveChatWarning =
+		"Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.";
+
 	it.each(templateNames)("writes %s with no tests and prints lines that point at real files", async (name) => {
 		const cwd = await makeTempDir();
 		const { code, out, err } = await run(["add", name], cwd);
@@ -305,6 +308,7 @@ describe("tensquads-ui add", () => {
 		expect(first.code).toBe(0);
 		expect(await readFile(route, "utf8")).toBe('export { POST } from "../../../tensquads/live-chat/server/next";\n');
 		expect(first.out).toContain("src/app/api/chat/route.ts is ready.");
+		expect(first.out).toContain(liveChatWarning);
 		expect(first.out).toContain("Add suppressHydrationWarning to <html>");
 		expect((await run(["add", "live-chat"], cwd)).out).toContain("src/app/api/chat/route.ts is ready.");
 
@@ -313,6 +317,7 @@ describe("tensquads-ui add", () => {
 		expect(second.code).toBe(0);
 		expect(await readFile(route, "utf8")).toBe("export const POST = mine;\n");
 		expect(second.out).toContain("is yours and stays");
+		expect(second.out).toContain(liveChatWarning);
 		expect(second.out).toContain('export { POST } from "../../../tensquads/live-chat/server/next";');
 	});
 
@@ -339,6 +344,7 @@ describe("tensquads-ui add", () => {
 		const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 		expect(out).toContain(`npm install @anthropic-ai/sdk@${manifest.peerDependencies["@anthropic-ai/sdk"]}`);
 		expect(out).toContain("ANTHROPIC_API_KEY=your-key in .env.local");
+		expect(out).toContain(liveChatWarning);
 		expect(out).toContain('change locale="en" to locale="ar". The template sets lang and dir');
 		expect(existsSync(join(cwd, "src/app/api/chat/route.ts"))).toBe(false);
 		expect((await run(["add", "dashboard", "--dry-run"], cwd)).out).not.toContain("api/chat");

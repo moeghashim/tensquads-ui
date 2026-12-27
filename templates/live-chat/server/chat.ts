@@ -16,7 +16,7 @@ export function createChat(provider: OpenUIStreamProvider | null) {
 	return createChatHandler({
 		provider,
 		persona,
-		// Before using real data, check who is asking and read only that person's data.
+		// Before you go live, check who is asking: every answer costs you money, and each person may see only their own data.
 		data: storeData,
 		sample: ({ turns, locale }) => sampleReply(turns, locale),
 	});
