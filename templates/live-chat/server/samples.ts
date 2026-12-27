@@ -16,7 +16,7 @@ orders = StatTile("Orders", "612", null, null, "Average order SAR 65.90")
 \`\`\`
 
 \`\`\`openui
-root = BarChart([{label: "Mon", value: 4210}, {label: "Tue", value: 3980}, {label: "Wed", value: 4550}, {label: "Thu", value: 6120}, {label: "Fri", value: 8240}, {label: "Sat", value: 7900}, {label: "Sun", value: 5310}], null, [4, 4], "Sales by day in SAR")
+root = BarChart([{label: "Mon", value: 4210}, {label: "Tue", value: 3980}, {label: "Wed", value: 4550}, {label: "Thu", value: 6120}, {label: "Fri", value: 8240}, {label: "Sat", value: 7900}, {label: "Sun", value: 5310}], null, "Fri", "Sales by day in SAR")
 \`\`\``,
 		`Four orders are waiting, and **#1042 needs you**: Noura's refund of SAR 142 is above your SAR 100 limit.
 
@@ -52,7 +52,7 @@ average = StatTile("متوسط الطلب", "٦٥٫٩ ر.س")
 \`\`\`
 
 \`\`\`openui
-root = BarChart([{label: "الاثنين", value: 4210}, {label: "الثلاثاء", value: 3980}, {label: "الأربعاء", value: 4550}, {label: "الخميس", value: 6120}, {label: "الجمعة", value: 8240}, {label: "السبت", value: 7900}, {label: "الأحد", value: 5310}], null, [4, 4], "المبيعات اليومية بالريال")
+root = BarChart([{label: "الاثنين", value: 4210}, {label: "الثلاثاء", value: 3980}, {label: "الأربعاء", value: 4550}, {label: "الخميس", value: 6120}, {label: "الجمعة", value: 8240}, {label: "السبت", value: 7900}, {label: "الأحد", value: 5310}], null, "الجمعة", "المبيعات اليومية بالريال")
 \`\`\``,
 		`أربعة طلبات تنتظر، و**الطلب ١٠٤٢** يحتاج قرارك.
 
