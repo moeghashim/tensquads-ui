@@ -11,8 +11,23 @@
 .ts-chat-reply__markdown :not(pre) > code { padding-block: 0.1em; padding-inline: 0.35em; border-radius: var(--ts-radius-sm); background: var(--ts-surface-secondary); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); }
 .ts-chat-reply__markdown pre { max-inline-size: 100%; margin-block: var(--ts-space-3); padding: var(--ts-space-4); overflow: auto; border-radius: var(--ts-radius-md); background: var(--ts-surface-secondary); direction: ltr; text-align: start; white-space: pre; }
 .ts-chat-reply__openui { margin-block: var(--ts-space-3); }
+.ts-chat-reply__table { max-inline-size: 100%; margin-block: var(--ts-space-3); overflow-x: auto; overscroll-behavior-inline: contain; }
+.ts-chat-reply__table:focus-visible { outline: 2px solid var(--ts-ring); outline-offset: 2px; }
+.ts-chat-reply__table table { inline-size: 100%; border-collapse: separate; border-spacing: 0; overflow-wrap: normal; }
+.ts-chat-reply__table :is(th, td) { padding-block: var(--ts-space-2); padding-inline: var(--ts-space-3); border-block-end: 1px solid var(--ts-border-subtle); text-align: start; vertical-align: top; }
+.ts-chat-reply__table th { border-block-end-color: var(--ts-border); color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); font-weight: 500; white-space: nowrap; }
+.ts-chat-reply__table td { min-inline-size: 5ch; }
+.ts-chat-reply__table :is(th, td):first-child { padding-inline-start: 0; }
+.ts-chat-reply__table :is(th, td):last-child { padding-inline-end: 0; }
+.ts-chat-reply__table :is(th, td)[data-align="center"] { text-align: center; }
+.ts-chat-reply__table :is(th, td)[data-align="end"] { text-align: end; font-variant-numeric: tabular-nums; }
+.ts-chat-reply__fault { margin-block: 0; color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); }
+/* Follow-up prompts start where the reply starts. */
+.ts-chat-reply__openui .ts-suggestions { justify-content: flex-start; margin-inline: 0; }
 /* A form in a reply is something to act on, not prose: set it apart on its own surface. */
 .ts-chat-reply__openui:has(.ts-form) { box-sizing: border-box; max-inline-size: 30rem; padding: var(--ts-space-4); border: 1px solid var(--ts-border-subtle); border-radius: var(--ts-radius-xl); background: var(--ts-surface); box-shadow: var(--ts-shadow-hairline); }
+/* A card that holds the form is its surface already. */
+.ts-chat-reply__openui:has(.ts-card .ts-form) { padding: 0; border: 0; background: none; box-shadow: none; }
 .ts-chat-reply__openui .ts-form > [data-slot="field-set"] { gap: var(--ts-space-4); }
 .ts-chat-reply__openui .ts-form [data-slot="button"][type="submit"] { margin-block-start: var(--ts-space-1); }
 /* A sent form stays readable as a record: no "not allowed" cursor, values in normal text, and a note that says why it no longer edits. */

@@ -1,12 +1,17 @@
 "use client";
 
 import type { ActionEvent } from "@openuidev/react-lang";
-import { type ElementType, type ReactNode, useState } from "react";
+import { type ElementType, type ReactNode, useEffect, useRef, useState } from "react";
 import { TensquadsRenderer, type TensquadsRendererProps } from "../../openui/TensquadsRenderer.js";
 import type { Locale } from "../../schemas/index.js";
 import { AutoHeight } from "../internal/AutoHeight.js";
 
 type ReplyBlock = { kind: "markdown" | "openui"; value: ReactNode };
+type BlockContext = {
+	locale: Locale;
+	streaming: boolean;
+	openUI: (stream: string, key: string, closed: boolean) => ReactNode;
+};
 
 export type ChatReplyProps = {
 	reply: string;
@@ -49,40 +54,32 @@ export function ChatReply({
 	}
 	const blocks = renderBlocks(
 		reply.replace(/\r\n?/g, "\n"),
-		(stream, key) => {
-			const isLocked = typeof locked === "function" ? locked(key) : locked;
-			return (
-				<div
-					className={streamed ? "ts-chat-reply__openui ts-motion-stream-enter" : "ts-chat-reply__openui"}
-					key={key}
-					data-locked={isLocked ? "" : undefined}
-				>
-					<TensquadsRenderer
-						{...rendererProps}
-						stream={stream}
+		{
+			locale,
+			streaming: Boolean(rendererProps.isStreaming),
+			openUI: (stream, key, closed) => {
+				const isLocked = typeof locked === "function" ? locked(key) : locked;
+				const replyStreams = rendererProps.isStreaming;
+				return (
+					<OpenUIBlock
+						className={streamed ? "ts-chat-reply__openui ts-motion-stream-enter" : "ts-chat-reply__openui"}
+						key={key}
 						locale={locale}
-						onError={onError}
-						onAction={onAction ? (event) => onAction(event, key) : undefined}
-						isStreaming={isLocked || rendererProps.isStreaming}
-					/>
-					{isLocked && (
-						<p className="ts-chat-reply__locked-note">
-							<svg
-								aria-hidden="true"
-								viewBox="0 0 16 16"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="1.6"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-							>
-								<path d="m3.5 8.5 3 3 6-7" />
-							</svg>
-							{locale === "ar" ? "أُرسلت" : "Sent"}
-						</p>
-					)}
-				</div>
-			);
+						locked={isLocked}
+						finished={!replyStreams && (closed || replyStreams === false)}
+					>
+						<TensquadsRenderer
+							{...rendererProps}
+							// A locked block is complete: its last line ends it.
+							stream={isLocked && !replyStreams ? `${stream}\n` : stream}
+							locale={locale}
+							onError={onError}
+							onAction={onAction ? (event) => onAction(event, key) : undefined}
+							isStreaming={isLocked || replyStreams}
+						/>
+					</OpenUIBlock>
+				);
+			},
 		},
 		"",
 		contentAttr,
@@ -105,6 +102,75 @@ export function ChatReply({
 				),
 			)}
 		</div>,
+	);
+}
+
+/** True when the renderer put nothing on the page: no text and nothing but bare wrappers. */
+function drawsNothing(block: Element): boolean {
+	return [...block.childNodes].every((node) => {
+		if (node instanceof Element) {
+			if (node.matches(".ts-chat-reply__locked-note, .ts-chat-reply__fault")) return true;
+			const drawn = "input,textarea,select,button,svg,img,canvas,video,iframe,table,[role],[class],[data-slot]";
+			return !node.textContent?.trim() && !node.matches(drawn) && !node.querySelector(drawn);
+		}
+		return !node.textContent?.trim();
+	});
+}
+
+function OpenUIBlock({
+	children,
+	className,
+	locale,
+	locked,
+	finished,
+}: {
+	children: ReactNode;
+	className: string;
+	locale: Locale;
+	locked: boolean;
+	finished: boolean;
+}) {
+	const ref = useRef<HTMLDivElement>(null);
+	// A block that drew something once is not at fault when the reader dismisses it.
+	const drew = useRef(false);
+	const [faulty, setFaulty] = useState(false);
+	useEffect(() => {
+		const block = ref.current;
+		if (!block) return;
+		const check = () => {
+			drew.current ||= !drawsNothing(block);
+			setFaulty(finished && !drew.current);
+		};
+		check();
+		const observer = new MutationObserver(check);
+		observer.observe(block, { childList: true, subtree: true, characterData: true });
+		return () => observer.disconnect();
+	}, [finished]);
+	return (
+		<div ref={ref} className={className} data-locked={locked ? "" : undefined}>
+			{children}
+			{faulty && (
+				<p className="ts-chat-reply__fault">
+					{locale === "ar" ? "تعذّر عرض هذا الجزء." : "This part could not be shown."}
+				</p>
+			)}
+			{locked && !faulty && (
+				<p className="ts-chat-reply__locked-note">
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="1.6"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+					>
+						<path d="m3.5 8.5 3 3 6-7" />
+					</svg>
+					{locale === "ar" ? "أُرسلت" : "Sent"}
+				</p>
+			)}
+		</div>
 	);
 }
 
@@ -162,6 +228,7 @@ function readFence(lines: Lines, start: number, fence: Fence) {
 	return {
 		value: code.join("\n"),
 		end: Math.min(end + 1, lines.length),
+		closed: end < lines.length,
 	};
 }
 
@@ -195,8 +262,39 @@ function matchHeading(line: string) {
 	return line.match(/^ {0,3}(#{1,6})\s+(.+?)(?:[ \t]+#+)?[ \t]*$/);
 }
 
+function isBreakLine(line: string): boolean {
+	return /^\s*<br\s*\/?>\s*$/i.test(line);
+}
+
 function isParagraphLine(line: string): boolean {
-	return !!line.trim() && !openingFence(line) && !matchHeading(line) && !listItem(line);
+	return !!line.trim() && !openingFence(line) && !matchHeading(line) && !listItem(line) && !isBreakLine(line);
+}
+
+/** The cells of one table line. A bar after a backslash is text. */
+function tableCells(line: string): string[] {
+	const cells = line
+		.trim()
+		.replace(/^\|/, "")
+		.replace(/(?<!\\)\|$/, "")
+		.split(/(?<!\\)\|/);
+	return cells.map((cell) => cell.trim().replace(/\\\|/g, "|"));
+}
+
+type Align = "start" | "center" | "end";
+
+function tableStart(header: string, delimiter: string): Align[] | undefined {
+	if (!header.includes("|") || !delimiter.includes("-")) return undefined;
+	const marks = tableCells(delimiter);
+	if (marks.length !== tableCells(header).length || !marks.every((mark) => /^:?-+:?$/.test(mark))) return undefined;
+	return marks.map((mark) => (mark.endsWith(":") ? (mark.startsWith(":") ? "center" : "end") : "start"));
+}
+
+/** A header line that streams in, before the line of dashes under it is complete. */
+function pendingTable(lines: Lines, index: number): boolean {
+	if (!(lines.at(index) ?? "").trimStart().startsWith("|")) return false;
+	if (index === lines.length - 1) return true;
+	const next = lines.at(index + 1) ?? "";
+	return index === lines.length - 2 && /^[ \t|:-]*$/.test(next) && !tableStart(lines.at(index) ?? "", next);
 }
 
 function readListBody(lines: Lines, start: number, item: NonNullable<ReturnType<typeof listItem>>) {
@@ -246,12 +344,7 @@ function readListBody(lines: Lines, start: number, item: NonNullable<ReturnType<
 	return { lines: Array.from({ length: end }, (_, index) => body.at(index) ?? ""), end: start + end };
 }
 
-function renderBlocks(
-	source: string,
-	renderOpenUI: (stream: string, key: string) => ReactNode,
-	prefix = "",
-	contentAttr?: "",
-): ReplyBlock[] {
+function renderBlocks(source: string, context: BlockContext, prefix = "", contentAttr?: ""): ReplyBlock[] {
 	const lines = source.split("\n");
 	const lineAt = (lineIndex: number) => lines[lineIndex] ?? "";
 	const nodes: ReplyBlock[] = [];
@@ -280,7 +373,7 @@ function renderBlocks(
 					key={itemKey}
 					className={contentAttr !== undefined && items.length > 0 ? "ts-motion-stream-enter" : undefined}
 				>
-					{renderBlocks(body.lines.join("\n"), renderOpenUI, `${itemKey}/`).map((block) => block.value)}
+					{renderBlocks(body.lines.join("\n"), context, `${itemKey}/`).map((block) => block.value)}
 				</li>,
 			);
 		}
@@ -294,9 +387,52 @@ function renderBlocks(
 			</ul>
 		);
 	}
+	function readTable(align: Align[]): ReactNode {
+		const key = `table-${index}`;
+		const row = (cells: string[], Cell: "th" | "td") => (
+			<>
+				{align.map((side, column) => (
+					<Cell key={column} data-align={side} scope={Cell === "th" ? "col" : undefined}>
+						{inline(cells[column] ?? "")}
+					</Cell>
+				))}
+			</>
+		);
+		const header = tableCells(lineAt(index));
+		const rows: string[][] = [];
+		for (index += 2; index < lines.length; index += 1) {
+			const line = lineAt(index);
+			if (!line.includes("|") || !isParagraphLine(line)) break;
+			rows.push(tableCells(line));
+		}
+		return (
+			// biome-ignore lint/a11y/useSemanticElements: A named scroll area, not a set of form controls.
+			<div
+				key={key}
+				role="group"
+				aria-label={context.locale === "ar" ? "جدول" : "Table"}
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users scroll a wide table.
+				tabIndex={0}
+				dir={context.locale === "ar" ? "rtl" : "ltr"}
+				{...entrance()}
+				className={`ts-chat-reply__table${entrance()?.className ? ` ${entrance()!.className}` : ""}`}
+			>
+				<table>
+					<thead>
+						<tr>{row(header, "th")}</tr>
+					</thead>
+					<tbody>
+						{rows.map((cells, at) => (
+							<tr key={at}>{row(cells, "td")}</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		);
+	}
 	while (index < lines.length) {
 		const line = lineAt(index);
-		if (!line.trim() || pendingFence(index)) {
+		if (!line.trim() || isBreakLine(line) || pendingFence(index)) {
 			index += 1;
 			continue;
 		}
@@ -306,7 +442,7 @@ function renderBlocks(
 			const block = readFence(lines, index, fence);
 			index = block.end;
 			if (fence.info === "openui" && fence.marker[0] === "`") {
-				nodes.push({ kind: "openui", value: renderOpenUI(block.value, key) });
+				nodes.push({ kind: "openui", value: context.openUI(block.value, key, block.closed) });
 			} else {
 				nodes.push({
 					kind: "markdown",
@@ -338,10 +474,21 @@ function renderBlocks(
 			nodes.push({ kind: "markdown", value: readList(list) });
 			continue;
 		}
+		if (context.streaming && pendingTable({ length: lines.length, at: lineAt }, index)) break;
+		const align = tableStart(line, lineAt(index + 1));
+		if (align) {
+			nodes.push({ kind: "markdown", value: readTable(align) });
+			continue;
+		}
 		const key = `paragraph-${index}`;
 		const paragraph = [line.trim()];
 		index += 1;
-		while (index < lines.length && isParagraphLine(lineAt(index)) && !pendingFence(index)) {
+		while (
+			index < lines.length &&
+			isParagraphLine(lineAt(index)) &&
+			!pendingFence(index) &&
+			!tableStart(lineAt(index), lineAt(index + 1))
+		) {
 			paragraph.push(lineAt(index++).trim());
 		}
 		nodes.push({
