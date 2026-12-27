@@ -2,19 +2,30 @@
 import { PassThrough } from "node:stream";
 import { MAX_BODY_BYTES } from "@tensquads/ui/openui/server";
 import type { Locale } from "@tensquads/ui/schemas";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { copy } from "../../../templates/live-chat/copy";
 import { createChat, providerFor } from "../../../templates/live-chat/server/chat";
 import { recorded } from "../../../templates/live-chat/server/samples";
 import { chatRoute } from "../../../templates/live-chat/server/vite";
 import worker from "../../../templates/live-chat/server/worker";
 
+// The sample arrives in pieces. Each pause ends at once here, so that no test waits for real time.
+beforeEach(() => {
+	vi.spyOn(globalThis, "setTimeout").mockImplementation((run) => {
+		queueMicrotask(run as () => void);
+		return 0 as unknown as ReturnType<typeof setTimeout>;
+	});
+});
+afterEach(() => {
+	vi.restoreAllMocks();
+});
+
 const locales: Locale[] = ["en", "ar"];
 const questions = [
 	["en", "How did sales go this week?", 'BarChart([{label: "Mon"'],
 	["en", "Which orders are waiting?", 'DataTable("Orders waiting"'],
 	["en", "Can we refund order 1042? Let me decide.", 'ApprovalCard("refund-1042", "Refund SAR 142'],
-	["en", "Set up delivery for me. Ask me what you need to know.", 'Textarea("Delivery areas"'],
+	["en", "I want to add a new product to the menu. Show me the form.", 'Field("Product name"'],
 	["ar", "كيف كانت المبيعات هذا الأسبوع؟", 'BarChart([{label: "الاثنين"'],
 	["ar", "ما الطلبات التي تنتظر؟", 'DataTable("الطلبات المفتوحة الآن"'],
 	["ar", "هل نُرجع مبلغ الطلب ١٠٤٢ للعميل؟ دعني أقرر.", 'ApprovalCard("refund-1042", "استرداد'],
@@ -73,7 +84,7 @@ describe("live chat route without a key", () => {
 		["ar", "لم يُحفظ شيء"],
 	] as const)("adds the notice to a first %s form answer", async (locale, words) => {
 		const { text } = await ask(locale, [
-			action("setup-delivery", { "setup-delivery": { area: { value: "Olaya" } } }, "Send"),
+			action("add-product", { "add-product": { name: { value: "Mushroom melt" } } }, "Send"),
 		]);
 		expect(text).toContain(words);
 		expect(text.split("\n\n")[1]).toContain("ANTHROPIC_API_KEY");
@@ -99,8 +110,8 @@ describe("live chat route without a key", () => {
 	test.each([
 		["ar", copy.en.questions.sales, "المبيعات هذا الأسبوع"],
 		["en", copy.ar.questions.orders, "Four orders are waiting"],
-		["ar", copy.en.questions.delivery, "Delivery areas"],
-		["en", copy.ar.questions.product, "اسم المنتج"],
+		["ar", copy.en.questions.product, "اسم المنتج"],
+		["en", copy.ar.questions.product, "Product name"],
 	] as const)("resolves %s retries of %s", async (locale, content, expected) => {
 		const { text } = await ask(locale, [{ role: "user", content }]);
 		expect(text).toContain(expected);

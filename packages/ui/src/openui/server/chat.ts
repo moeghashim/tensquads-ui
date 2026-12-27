@@ -45,6 +45,37 @@ const SAMPLE: Record<Locale, string> = {
 	].join("\n"),
 };
 
+/** The sample arrives like the reply of a model: in pieces, over about a second. */
+const SAMPLE_PIECES = 25;
+const SAMPLE_PAUSE_MS = 40;
+
+function pause(ms: number, signal?: AbortSignal): Promise<void> {
+	return new Promise((resolve) => {
+		const done = () => {
+			clearTimeout(timer);
+			signal?.removeEventListener("abort", done);
+			resolve();
+		};
+		const timer = setTimeout(done, ms);
+		signal?.addEventListener("abort", done, { once: true });
+	});
+}
+
+function sampleProvider(reply: string): OpenUIStreamProvider {
+	return {
+		async *stream({ signal }) {
+			// Code points, so that no piece cuts a surrogate pair.
+			const points = Array.from(reply);
+			const size = Math.ceil(points.length / SAMPLE_PIECES);
+			for (let at = 0; at < points.length; at += size) {
+				if (at > 0) await pause(SAMPLE_PAUSE_MS, signal);
+				if (signal?.aborted) return;
+				yield points.slice(at, at + size).join("");
+			}
+		},
+	};
+}
+
 /** A chat route for any server with web requests: read, check, build the prompt, and stream. */
 export function createChatHandler({
 	provider,
@@ -65,6 +96,7 @@ export function createChatHandler({
 		: undefined;
 	// Built on the first request: Workers forbid random values at startup, and the library uses one.
 	const prompts: Partial<Record<Locale, string>> = {};
+	let warned = false;
 
 	return async (request) => {
 		let context: ChatHandlerContext;
@@ -88,13 +120,9 @@ export function createChatHandler({
 					system = `${system}\n\n${DATA_LINE[locale]}\n${json}`;
 				}
 			} else {
-				console.warn("createChatHandler has no provider, so it streams a sample reply.");
-				const reply = typeof sample === "function" ? await sample(context) : (sample ?? SAMPLE[locale]);
-				active = {
-					async *stream() {
-						yield reply;
-					},
-				};
+				if (!warned) console.warn("createChatHandler has no provider, so it streams a sample reply.");
+				warned = true;
+				active = sampleProvider(typeof sample === "function" ? await sample(context) : (sample ?? SAMPLE[locale]));
 			}
 		} catch (error) {
 			if (error instanceof OpenUIServerError) return failure(error.code, error.status);

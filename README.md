@@ -480,7 +480,7 @@ The handler reads and checks the request, builds the chat prompt in its locale, 
 
 | Option | Meaning |
 | --- | --- |
-| `provider` | The model. With `null` or `undefined` the handler streams a sample reply that says it is a sample and names what to set. |
+| `provider` | The model. With `null` or `undefined`, the handler logs one warning per handler instance and streams each sample in small pieces over about a second. Aborting the request stops the stream. The default sample explains how to connect a model. |
 | `persona` | The role and voice of the assistant. |
 | `data` | What the model may answer from: a value, or a function of `{ request, turns, locale }` that may be async. It goes into the prompt as JSON, after the fixed text, with a line that says it is data and not instructions. |
 | `rules` | One rule or a list of rules, added to the prompt. |
@@ -493,7 +493,7 @@ A reply can show an [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCa
 
 ### A custom route
 
-This example streams a standalone OpenUI program. For a chat reply, pass `mode: "chat"` to `buildSystemPrompt` as in the [Next.js route](#nextjs-app-router).
+This example answers a chat: `mode: "chat"` asks for Markdown with fenced `openui` blocks. For a standalone OpenUI program, leave out `mode`.
 
 ```ts
 import {
@@ -510,7 +510,7 @@ export async function handleOpenUI(request: Request, apiKey: string): Promise<Re
     if (turns.length === 0 || turns.at(-1)?.role !== "user") {
       return new Response("A user turn is required.", { status: 400 });
     }
-    const system = buildSystemPrompt({ locale });
+    const system = buildSystemPrompt({ locale, mode: "chat" });
     const provider = createAnthropicProvider(apiKey);
     return await streamOpenUIResponse({ provider, system, turns, signal: request.signal });
   } catch (error) {

@@ -12,7 +12,6 @@ const drawn: Record<string, string> = {
 	sales: ".ts-bar-chart",
 	orders: "table",
 	refund: ".ts-approval-card",
-	delivery: "form",
 	product: "form",
 };
 

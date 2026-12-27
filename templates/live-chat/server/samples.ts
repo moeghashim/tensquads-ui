@@ -1,10 +1,12 @@
 import type { Locale } from "@tensquads/ui/schemas";
 import { copy } from "../copy";
 
+type Question = keyof typeof copy.en.questions;
+
 /**
  * Replies that Claude gave to the first questions, with this data. The route streams them when it has no model.
  */
-export const recorded: { [L in Locale]: Record<keyof (typeof copy)[L]["questions"], string> } = {
+export const recorded: Record<Locale, Record<Question, string>> = {
 	en: {
 		sales: `Sales were up this week: **SAR 40,310**, about 9% more than the week before. Friday and Saturday brought in the most, and 20:00 to 23:00 on Friday was the busiest window.
 
@@ -27,17 +29,16 @@ root = DataTable("Orders waiting", [{key: "order", label: "Order", mono: true}, 
 \`\`\`openui
 root = ApprovalCard("refund-1042", "Refund SAR 142 for order 1042", "Noura says the order arrived cold and attached a photo. 3 items, total SAR 142.", "refund-1042", "Refunds above SAR 100 need the owner")
 \`\`\``,
-		delivery: `A few details will let me set up delivery. The one review complaint in the data is slow delivery after 21:00, so choose your hours with that in mind.
+		product: `Here's the form to add a new dish. Fill in the details and send it.
 
 \`\`\`openui
-root = Form("setup-delivery", [area, fee, minimum, from, to, drivers, notes], "Send delivery details", {type: "setup-delivery"})
-area = Textarea("Delivery areas", "Neighbourhoods or a radius from the store")
-fee = CurrencyInput("Delivery fee", "SAR")
-minimum = CurrencyInput("Minimum order", "SAR")
-from = TimeInput("Delivery starts")
-to = TimeInput("Delivery ends")
-drivers = Select("Who delivers", ["Our own drivers", "A delivery company", "Both"], null, "Choose one")
-notes = Textarea("Anything else", "Delivery apps you use, free delivery offers, limits at busy times")
+root = Form("add-product", [name, price, category, description, photo, available], "Add to menu", {type: "add-product"})
+name = Field("Product name", "name", "e.g. Mushroom melt")
+price = CurrencyInput("Price", "SAR")
+category = Select("Category", ["Burgers", "Sides", "Drinks", "Desserts"], null, "Choose a category")
+description = Textarea("Description", "Main ingredients and anything customers should know")
+photo = FileInput("Photo", "Optional", "Choose photo", ["image/*"])
+available = Switch("Available to order now", true)
 \`\`\``,
 	},
 	ar: {
@@ -97,14 +98,10 @@ const words = {
 const ACTION = /^(The user chose the action|اختار المستخدم الإجراء) /;
 
 function answer(said: string, locale: Locale): string {
-	const replies: Record<Locale, Record<string, string>> = recorded;
-	for (const language of ["en", "ar"] as const) {
-		const question = Object.entries(copy[language].questions).find(([, text]) => text === said);
-		if (question) {
-			const [id] = question;
-			const reply = replies[locale][id] ?? replies[language][id];
-			if (reply) return reply;
-		}
+	// A retry can arrive in the other language, so both are read.
+	for (const { questions } of Object.values(copy)) {
+		const id = (Object.keys(questions) as Question[]).find((key) => questions[key] === said);
+		if (id) return recorded[locale][id];
 	}
 	const text = words[locale];
 	if (!ACTION.test(said)) return text.other;

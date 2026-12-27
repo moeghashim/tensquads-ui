@@ -1,8 +1,53 @@
-import { expect, type Route, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Locator, type Route, test } from "@playwright/test";
 import { isRouteSelected } from "./helpers/e2e-filters";
 import { expectAccessible } from "./helpers/preview";
 
 const route = "/templates/live-chat";
+
+// The check that the template README gives to an agent runs here as it is written, so it stays true. It clicks a
+// first question directly after the page opens.
+test("the README check of the live chat passes", async ({ page }, testInfo) => {
+	test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+	const readme = readFileSync(join(process.cwd(), "templates/live-chat/README.md"), "utf8");
+	const code = readme.match(/### Check it with Playwright\n\n```ts\n([\s\S]*?)```/)?.[1]?.trim();
+	if (!code) throw new Error("The live chat README must include a nonempty Playwright example.");
+	expect(code.split("\n").length).toBeLessThanOrEqual(12);
+	const run = code
+		.replace('"/"', JSON.stringify(`${route}?locale=en&theme=light&frame=true`))
+		.replace('"chat.png"', JSON.stringify(testInfo.outputPath("chat.png")));
+	const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
+	await new AsyncFunction("page", "expect", run)(page, expect);
+	await expectAccessible(page);
+});
+
+test("the server page offers no dead button or field", async ({ browser, baseURL }) => {
+	test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+	const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+	const page = await context.newPage();
+	await page.goto(`${route}?locale=en&theme=light&frame=true`);
+	const first = page.getByRole("button", { name: "How did sales go this week?" });
+	await expect(first).toBeDisabled();
+	await expect(page.getByRole("textbox", { name: "Message" })).toBeDisabled();
+	// Its place down the page. The width changes when the web font arrives.
+	const place = async (button: Locator) => {
+		const box = await button.boundingBox();
+		return [box?.y, box?.height];
+	};
+	const before = await place(first);
+	await context.close();
+
+	// Nothing moves when React takes the page over.
+	const live = await browser.newContext({ baseURL });
+	const after = await live.newPage();
+	await after.goto(`${route}?locale=en&theme=light&frame=true`);
+	const ready = after.getByRole("button", { name: "How did sales go this week?" });
+	await expect(ready).toBeEnabled();
+	await expect.poll(() => place(ready)).toEqual(before);
+	await expectAccessible(after);
+	await live.close();
+});
 
 // The preview Worker answers /api/chat with the route of the template and no model, so no test calls one.
 test("the live chat draws UI, locks an approval and a form, and retries after an error", async ({ page }) => {
@@ -35,13 +80,13 @@ test("the live chat draws UI, locks an approval and a form, and retries after an
 	await expect(approval.getByRole("button", { name: "Approve" })).toBeDisabled();
 	await expect(approval.getByRole("button", { name: "Decline" })).toBeDisabled();
 
-	await ask("Set up delivery for me. Ask me what you need to know.");
-	const areas = log.getByRole("textbox", { name: "Delivery areas" });
-	await areas.fill("Olaya and Al Malqa");
-	await log.getByRole("button", { name: "Send delivery details" }).click();
+	await ask("I want to add a new product to the menu. Show me the form.");
+	const name = log.getByRole("textbox", { name: "Product name" });
+	await name.fill("Mushroom melt");
+	await log.getByRole("button", { name: "Add to menu" }).click();
 	await expect(log.getByText("This is a sample: I received your details, but nothing was saved.")).toBeVisible();
-	await expect(areas).toBeDisabled();
-	await expect(areas).toHaveValue("Olaya and Al Malqa");
+	await expect(name).toBeDisabled();
+	await expect(name).toHaveValue("Mushroom melt");
 
 	await page.route("**/api/chat", (request) => request.fulfill({ status: 500, json: { error: "server_error" } }), {
 		times: 1,
@@ -57,7 +102,6 @@ test("the live chat draws UI, locks an approval and a form, and retries after an
 	await expect(error).toHaveCount(0);
 	await expect(log.getByText("These are sample replies.")).toHaveCount(1);
 
-	await expect(page.getByRole("button", { name: "أريد إضافة منتج جديد إلى القائمة. اعرض لي النموذج." })).toBeVisible();
 	await expect(page.getByRole("button", { name: "كيف كانت المبيعات هذا الأسبوع؟" })).toHaveCount(0);
 	await page.getByRole("button", { name: "English", exact: true }).click();
 	await expect(suggestions).toHaveCount(0);
@@ -75,8 +119,8 @@ test("a pending reply pauses earlier approvals and forms without losing a draft"
 	const log = page.getByRole("log");
 	const approve = log.getByRole("button", { name: "Approve" });
 	const decline = log.getByRole("button", { name: "Decline" });
-	const areas = log.getByRole("textbox", { name: "Delivery areas" });
-	const submit = log.getByRole("button", { name: "Send delivery details" });
+	const name = log.getByRole("textbox", { name: "Product name" });
+	const submit = log.getByRole("button", { name: "Add to menu" });
 	await page.route(
 		"**/api/chat",
 		(request) =>
@@ -91,21 +135,44 @@ test("a pending reply pauses earlier approvals and forms without losing a draft"
 	await expect(empty).toBeVisible();
 	await page.getByRole("button", { name: "Can we refund order 1042? Let me decide." }).click();
 	await expect(approve).toBeEnabled();
-	await page.getByRole("button", { name: "Set up delivery for me. Ask me what you need to know." }).click();
-	await areas.fill("Olaya");
+	await page.getByRole("button", { name: "I want to add a new product to the menu. Show me the form." }).click();
+	await name.fill("Mushroom melt");
 
 	const pending = Promise.withResolvers<Route>();
 	await page.route("**/api/chat", pending.resolve, { times: 1 });
 	await page.getByRole("button", { name: "How did sales go this week?" }).click();
 	const request = await pending.promise;
-	const controls = [approve, decline, areas, submit];
+	const controls = [approve, decline, name, submit];
 	for (const control of controls) await expect(control).toBeDisabled();
 	await expect(log.getByText("Sent", { exact: true })).toHaveCount(0);
 	await expect(empty).toBeVisible();
 	await request.continue();
 	await expect(log.getByText("Sales by day in SAR").first()).toBeVisible();
 	for (const control of controls) await expect(control).toBeEnabled();
-	await expect(areas).toHaveValue("Olaya");
+	await expect(name).toHaveValue("Mushroom melt");
+	await expectAccessible(page);
+});
+
+test("a suggestion inside a reply also takes its question out of the row", async ({ page }) => {
+	test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
+	await page.goto(`${route}?locale=en&theme=light&frame=true`);
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await page.route(
+		"**/api/chat",
+		(request) =>
+			request.fulfill({
+				contentType: "text/plain",
+				body: '```openui\nroot = Suggestions([{ label: "Which orders are waiting?" }])\n```',
+			}),
+		{ times: 1 },
+	);
+	await page.getByRole("button", { name: "How did sales go this week?" }).click();
+	const inReply = page.getByRole("log").getByRole("button", { name: "Which orders are waiting?" });
+	const row = page.getByRole("button", { name: "Which orders are waiting?" }).and(page.locator(":enabled"));
+	await inReply.click();
+	// The row holds the two questions that were not asked. The one in the reply stays, locked.
+	await expect(page.getByRole("group", { name: "Suggestions" }).last().getByRole("button")).toHaveCount(2);
+	await expect(row).toHaveCount(0);
 	await expectAccessible(page);
 });
 
@@ -120,7 +187,7 @@ test("on a phone the suggestion row starts at its start again after each turn", 
 	// The last one is off the edge, so choosing it scrolls the row.
 	await suggestions.last().click();
 	await expect(suggestions).toHaveCount(2);
-	await expect(page.getByRole("textbox", { name: "Delivery areas" })).toBeVisible();
+	await expect(page.getByRole("textbox", { name: "Product name" })).toBeVisible();
 	await expect(suggestions.first()).toBeInViewport({ ratio: 1 });
 	await expectAccessible(page);
 });
