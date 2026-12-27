@@ -194,7 +194,7 @@ type ZodDef = {
 	innerType?: unknown;
 	element?: unknown;
 	options?: unknown[];
-	shape?: Record<string, unknown>;
+	shape?: Record<string, z.ZodType>;
 	items?: unknown[];
 	valueType?: unknown;
 	entries?: Record<string, string>;
@@ -234,6 +234,12 @@ function typeName(schema: unknown, ancestors: readonly unknown[] = []): string {
 			.join(" | ");
 	}
 	if (def.type === "null") return "null";
+	if (def.type === "object" && def.shape) {
+		const fields = Object.entries(def.shape).map(
+			([name, field]) => `${name}${field._zod.optin ? "?" : ""}: ${childName(field)}`,
+		);
+		return `{${fields.join(", ")}}`;
+	}
 	if (def.type === "union") return (def.options ?? []).map(childName).join(" | ");
 	if (def.type === "array") return `${childName(def.element)}[]`;
 	if (def.type === "tuple") return `[${(def.items ?? []).map(childName).join(", ")}]`;

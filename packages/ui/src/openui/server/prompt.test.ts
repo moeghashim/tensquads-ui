@@ -254,6 +254,36 @@ describe("the component list", () => {
 		}
 	});
 
+	it.each(locales)("describes the three label and value pairs in the WorkflowCard fixtures (%s)", (locale) => {
+		const stat = "{label: string, value: string}";
+		for (const mode of modes) {
+			const catalogue = new Map(signatures(buildSystemPrompt({ locale, mode, components: "all" })));
+			expect(catalogue.get("WorkflowCard")).toContain(`stats: [${stat}, ${stat}, ${stat}]`);
+		}
+	});
+
+	it("keeps optional fields in nested tuple objects", () => {
+		const props = z.object({
+			point: z.tuple([z.object({ label: z.string(), extra: z.object({ count: z.number() }).optional() })]),
+		});
+		const library = createLibrary({
+			components: [defineComponent({ name: "Point", description: "A point.", props, component: null })],
+		});
+		expect(signatures(buildSystemPrompt({ locale: "en", library }))).toEqual([
+			["Point", "point: [{label: string, extra?: {count: number}}]"],
+		]);
+	});
+
+	it("uses the bare value type only for arbitrary Button and Form action parameters", () => {
+		const catalogue = signatures(buildSystemPrompt({ locale: "en", mode: "ui" }));
+		expect(catalogue).toHaveLength(specs.size);
+		for (const [name, signature] of catalogue) {
+			const typed =
+				name === "Button" || name === "Form" ? signature.replace("params?: {key: value}", "") : signature;
+			expect(typed, name).not.toMatch(/\bvalue\b(?!\??:|")/);
+		}
+	});
+
 	it("types a pair of numbers, names the squad once and keeps limits in the text", () => {
 		const prompt = buildSystemPrompt({ locale: "en", mode: "chat" });
 		expect(prompt).toContain("highlight?: [number, number]");
