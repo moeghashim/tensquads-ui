@@ -87,20 +87,32 @@ test("LineChart cuts no time label when labels of one length differ in width", a
 		.locator('.line-chart-preview [data-slot="line-chart"]')
 		.filter({ has: page.getByRole("slider", { name: "التقييم في نصف سنة" }) });
 	await chart.scrollIntoViewIfNeeded();
-	const times = chart.locator(".ts-line-chart__times > span[data-placed]");
 	await page.evaluate(() => document.fonts.ready);
 	for (const width of [1440, 390]) {
 		await page.setViewportSize({ width, height: 900 });
 		await expect
 			.poll(
 				() =>
-					times.evaluateAll((labels) => ({
-						last: labels.at(-1)?.textContent,
-						cut: labels.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
-					})),
+					chart.evaluate((element) => {
+						const bounds = element.getBoundingClientRect();
+						const labels = [...element.querySelectorAll(".ts-line-chart__times > span[data-placed]")];
+						return {
+							last: labels.at(-1)?.textContent,
+							cut: labels.some((label) => label.scrollWidth > label.clientWidth),
+							inside: labels.every((label) => {
+								const box = label.getBoundingClientRect();
+								return (
+									box.left >= bounds.left - 1 &&
+									box.right <= bounds.right + 1 &&
+									box.top >= bounds.top - 1 &&
+									box.bottom <= bounds.bottom + 1
+								);
+							}),
+						};
+					}),
 				{ message: `${width}px` },
 			)
-			.toEqual({ last: "أ٢٦", cut: [] });
+			.toEqual({ last: "أ٢٦", cut: false, inside: true });
 	}
 	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 });
