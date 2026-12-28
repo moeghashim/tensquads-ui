@@ -35,7 +35,7 @@ export function OrdersByDay() {
 
 ## OpenUI
 
-In OpenUI, `highlight` takes an inclusive zero-based index range, one zero-based index, or a point label. A label selects the first exact match. With no highlight or no match, no bar is highlighted. The chart shows `label` as a caption and announces it once. In a `Card` with the same title, the caption hides and the chart keeps the name. Axis labels group thousands in both locales, as in 10,000 and ١٠٬٠٠٠.
+In OpenUI, `highlight` takes an inclusive zero-based index range, one zero-based index, or a point label. A label selects the first exact match. With no highlight or no match, no bar is highlighted. See [OpenUI chart captions](../Card/Card.md#openui-chart-captions) for how `label` interacts with card titles. Axis labels group thousands in both locales, as in 10,000 and ١٠٬٠٠٠.
 
 ## Props
 

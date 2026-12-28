@@ -37,11 +37,11 @@ export function SalesAgainstLastMonth() {
 
 ## Data
 
-- `labels` holds one label for each place on the time axis, oldest first. Time runs from the inline start: left to right in English, right to left in Arabic.
+- `labels` holds one label for each place on the time axis, oldest first. Time runs from the inline start: left to right in LTR layouts and right to left in RTL layouts. Set the layout direction with `dir` independently of `locale`.
 - `series` holds one or two series. The first is the period in question: a solid line in the chart accent with a light fill. The second is the comparison: a dashed line, so the two differ without colour. A third series is not drawn, and a development build warns one time.
 - A series can be shorter than `labels`: the line stops there, as for a month so far. Values past the last label are ignored.
 - `null` is a missing value: a gap in the line, never a zero. A value with a gap on both sides shows as a dot.
-- `highlight` marks one point on every line. Give its index or its label. A label selects the first exact match.
+- `highlight` marks one point on every line. Give its zero-based index or its label. A label selects the first exact match.
 
 ## Axes
 
@@ -53,13 +53,13 @@ The chart never scrolls sideways. Time labels that do not fit are left out at ev
 
 Move the pointer over the plot, or touch it. A rule, a dot on each line and a box show the label and the value of each series. A series with no value there says "No data" or "لا توجد بيانات". A vertical swipe on a phone still scrolls the page.
 
-The plot is one tab stop with the role `slider`. Its value text gives the label and every value. Left and Right arrow keys follow the layout direction. Up and Down move forward and back. Home, End, Page Up and Page Down work, and Escape hides the box. A text summary gives screen readers the first, last, lowest and highest value of each series.
+When at least one value is present, the plot is one tab stop with the role `slider`. Its value text gives the label and every value. Left and Right arrow keys follow the layout direction. Up and Down move forward and back. Home and End jump to the first and last labels. Page Up moves forward by about a tenth of the labels and Page Down moves back by the same amount. Escape hides the box. A text summary gives screen readers the first, last, lowest and highest value of each series.
 
 Motion recipe: Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`). The lines draw from the inline start the first time the chart enters view. Reduced motion replaces this with a fade. A stream that adds values does not play it again.
 
 ## OpenUI
 
-Use `LineChart(labels, series, highlight?, label?, locale?)`. The schema allows one or two series. `key` is optional. The chart shows `label` as a caption and announces it once. In a `Card` with the same title, the caption hides and the chart keeps the name. Axis labels group thousands in both locales, as in 10,000 and ١٠٬٠٠٠.
+Use `LineChart(labels, series, highlight?, label?, locale?)`. The schema allows one or two series. `key` is optional. If you omit `locale`, the chart uses the OpenUI locale or falls back to `"en"`. See [OpenUI chart captions](../Card/Card.md#openui-chart-captions) for how `label` interacts with card titles. Axis labels group thousands in both locales, as in 10,000 and ١٠٬٠٠٠.
 
 ```text
 root = LineChart(["Mon", "Tue", "Wed"], [{label: "This week", values: [1510, 1820, 2240]}, {label: "Last week", values: [1400, 1650, 1900]}], "Wed", "Sales by day in SAR")
@@ -76,7 +76,7 @@ root = LineChart(["Mon", "Tue", "Wed"], [{label: "This week", values: [1510, 182
 | `locale` | `"en" \| "ar"` | No | `"en"` | Generated copy and digits. |
 | `formatValue` | `(value: number) => string` | No | — | Formats ticks, the box, the value text and the summary. React only. |
 
-`LineChart` also forwards the props and the `ref` of its root `<div>`.
+`LineChart` accepts the props (except `children`) and the `ref` of its root `<div>`.
 
 ### LineChartSeries
 
