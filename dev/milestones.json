@@ -499,7 +499,7 @@
     },
     {
       "id": "v0.31-line-chart",
-      "status": "in-progress",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-line-chart",
