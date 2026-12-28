@@ -14,19 +14,19 @@
 	.ts-card__legend strong { color: var(--ts-text); font-weight: 500; font-variant-numeric: tabular-nums; }
 	.ts-card__body { min-inline-size: 0; padding: var(--ts-space-5); font-size: var(--ts-text-sm-font-size); line-height: var(--ts-text-sm-line-height); }
 	.ts-card__body:has(:is(.ts-card:not([data-variant="inset"]), .ts-stat-tile, .ts-goal-card, .ts-live-runs, .ts-task-queue, .ts-bulk-generation, .ts-workflow-card, .ts-waterfall, .ts-chat)) { background: var(--ts-canvas); }
-	.ts-card--flush .ts-card__body { padding: 0; }
+	.ts-card--flush > .ts-card__body { padding: 0; }
 	.ts-card__footer { padding: var(--ts-space-3) var(--ts-space-5); border-block-start: thin solid var(--ts-border-subtle); color: var(--ts-text-secondary); font-size: var(--ts-text-xs-font-size); }
-	.ts-card[data-variant="inset"] .ts-card__header, .ts-card[data-variant="inset"] .ts-card__body { padding: 0; }
-	.ts-card[data-variant="inset"] .ts-card__body { padding-block-start: var(--ts-space-3); }
-	.ts-card[data-variant="inset"] .ts-card__footer { padding-inline: 0; }
+	.ts-card[data-variant="inset"] > .ts-card__header, .ts-card[data-variant="inset"] > .ts-card__body { padding: 0; }
+	.ts-card[data-variant="inset"] > .ts-card__body { padding-block-start: var(--ts-space-3); }
+	.ts-card[data-variant="inset"] > .ts-card__footer { padding-inline: 0; }
 	@media (max-width: 40rem) { .ts-card__header { flex-direction: column; gap: var(--ts-space-3); } .ts-card__head-end { justify-content: flex-start; } }
 	/* The cards of an OpenUI reply. A card and what it holds are one surface; its tiles are areas inside it. */
 	.ts-card.ts-card--openui > .ts-card__body { background: transparent; }
 	.ts-card--openui:not(.ts-card--group) .ts-stat-tile { border-color: transparent; background: var(--ts-surface-secondary); box-shadow: none; }
 	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > :is(.ts-card__header, .ts-card__body, .ts-card__footer) { padding-inline: 0; }
-	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > :first-child { padding-block-start: 0; }
-	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > .ts-card__body { padding-block-end: 0; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"], :where(.ts-card--openui.ts-card--flush[data-variant="default"] > .ts-card__body > *)) > :is(.ts-card__header, .ts-card__body, .ts-card__footer) { padding-inline: 0; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"], :where(.ts-card--openui.ts-card--flush[data-variant="default"] > .ts-card__body > *)) > :first-child { padding-block-start: 0; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"], :where(.ts-card--openui.ts-card--flush[data-variant="default"] > .ts-card__body > *)) > .ts-card__body { padding-block-end: 0; }
 	.ts-card--openui:not(.ts-card--group) > .ts-card__body > :is(.ts-stat-tile, .ts-card) + *, .ts-card--openui:not(.ts-card--group) > .ts-card__body > * + :is(.ts-stat-tile, .ts-card) { margin-block-start: var(--ts-space-3); }
 	/* The stat-grid layout is a titled group on the page: no surface of its own, and no hole after the last tile. */
 	.ts-card.ts-card--openui.ts-card--group { overflow: visible; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }

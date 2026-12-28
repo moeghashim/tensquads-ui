@@ -83,3 +83,91 @@ describe("Card", () => {
 		}
 	});
 });
+
+describe("a chart in a card with the same title", () => {
+	const line = (label: string) => `LineChart(["a"], [{label: "x", values: [1]}], null, "${label}")`;
+	const bar = (label: string) => `BarChart([{label: "a", value: 1}], null, null, "${label}")`;
+	const titles = (program: string) => {
+		const view = render(<TensquadsRenderer stream={program} />);
+		return [...view.container.querySelectorAll(".ts-card__title, .ts-titled-chart__title")].map(
+			(element) => element.textContent,
+		);
+	};
+
+	it.each([
+		["LineChart", line],
+		["BarChart", bar],
+	])("shows the title of a %s one time, at any depth", (_name, chart) => {
+		expect(titles(`root = Card("Sales", null, null, [${chart(" Sales ")}])`)).toEqual(["Sales"]);
+		cleanup();
+		expect(
+			titles(`root = Card("Sales", null, null, [inner])\ninner = Card("By day", null, null, [${chart("Sales")}])`),
+		).toEqual(["Sales", "By day"]);
+		cleanup();
+		expect(titles(`root = Card("Sales", null, null, [${chart("Orders")}])`)).toEqual(["Sales", "Orders"]);
+	});
+
+	it("keeps the accessible name of the chart", () => {
+		const view = render(<TensquadsRenderer stream={`root = Card("Sales", null, null, [${line("Sales")}])`} />);
+		expect(view.getByRole("slider", { name: "Sales" })).toBeTruthy();
+	});
+
+	it("hides no caption of a chart outside a card", () => {
+		expect(titles(`root = ${bar("Sales")}`)).toEqual(["Sales"]);
+	});
+});
+
+describe("a card inside a card", () => {
+	const css = readFileSync(join(import.meta.dirname, "../../styles/card.css"), "utf8");
+	const padding = (part: Element) => {
+		const style = getComputedStyle(part);
+		return [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft];
+	};
+
+	it.each([
+		["flush", false],
+		["inset", false],
+		["flush", true],
+		["inset", true],
+	] as const)("keeps the spacing of a %s parent and its child (OpenUI %s)", (kind, openUI) => {
+		const flush = kind === "flush";
+		const variant = flush ? "default" : "inset";
+		const { container } = render(
+			<>
+				<style>{`:root { --ts-space-5: 20px; --ts-space-3: 12px; }${css}`}</style>
+				{openUI ? (
+					<TensquadsRenderer
+						stream={`root = Card("Outer", null, null, [inner], null, ${flush}, "${variant}")
+inner = Card("Inner", null, null, ["Body"], "Footer")`}
+					/>
+				) : (
+					<Card title="Outer" flush={flush} variant={variant}>
+						<Card title="Inner" footer="Footer">
+							Body
+						</Card>
+					</Card>
+				)}
+			</>,
+		);
+		const [outer, inner] = container.querySelectorAll('[data-slot="card"]');
+		expect(padding(outer!.querySelector('[data-slot="card-body"]')!)).toEqual([
+			flush ? "0px" : "12px",
+			"0px",
+			"0px",
+			"0px",
+		]);
+		const aligned = openUI && !flush;
+		const edge = aligned ? "0px" : "20px";
+		expect(Array.from(inner!.children, padding)).toEqual([
+			[edge, edge, "0px", edge],
+			["20px", edge, edge, edge],
+			["12px", edge, "12px", edge],
+		]);
+		if (openUI) {
+			const style = getComputedStyle(inner!);
+			expect(style.borderTopStyle).toBe("none");
+			expect(style.boxShadow).toBe("none");
+			expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+		}
+	});
+});

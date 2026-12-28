@@ -222,6 +222,7 @@ const en = {
 			Toast: "Show a short notice with an action and timeout.",
 			StatTile: "Show a metric and its trend.",
 			BarChart: "Compare values over time.",
+			LineChart: "A long period, or this period against the last.",
 			Bars: "Rank values with horizontal bars.",
 			Distribution: "Show the parts of a whole.",
 			ScatterPlot: "Plot values across two numeric axes with an optional owner highlight.",

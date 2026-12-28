@@ -548,6 +548,11 @@ for (const locale of ["en", "ar"] as const) {
 						hasText: locale === "en" ? "Reviews: Reading" : "التقييمات: قيد القراءة",
 					}),
 				).toHaveCount(1);
+			} else if (component.name === "LineChart") {
+				const name = locale === "en" ? "Sales by day in SAR" : "المبيعات اليومية بالريال";
+				await expect(fixtureRegion.getByRole("slider", { name })).toBeVisible();
+				// The card has the same title, so the chart hides its caption.
+				await expect(fixtureRegion.getByText(name, { exact: true }).filter({ visible: true })).toHaveCount(1);
 			} else if (component.name === "VideoPlayer") {
 				await expect(fixtureRegion.locator('[data-slot="video-player"]')).toBeVisible();
 				await expect(

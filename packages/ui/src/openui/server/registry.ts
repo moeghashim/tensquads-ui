@@ -44,6 +44,7 @@ import { HoverCardOpenUISpec } from "../../react/HoverCard/HoverCard.openui.sche
 import { InputOpenUISpec } from "../../react/Input/Input.openui.schema.js";
 import { InsightCardOpenUISpec } from "../../react/InsightCard/InsightCard.openui.schema.js";
 import { KbdOpenUISpec } from "../../react/Kbd/Kbd.openui.schema.js";
+import { LineChartOpenUISpec } from "../../react/LineChart/LineChart.openui.schema.js";
 import { LiveRunsOpenUISpec } from "../../react/LiveRuns/LiveRuns.openui.schema.js";
 import { MenuOpenUISpec } from "../../react/Menu/Menu.openui.schema.js";
 import { MeterOpenUISpec } from "../../react/Meter/Meter.openui.schema.js";
@@ -175,6 +176,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	TimelineOpenUISpec,
 	AgentRunOpenUISpec,
 	GoalCardOpenUISpec,
+	LineChartOpenUISpec,
 	LiveRunsOpenUISpec,
 	TaskQueueOpenUISpec,
 	WebsiteBuildFrameOpenUISpec,
