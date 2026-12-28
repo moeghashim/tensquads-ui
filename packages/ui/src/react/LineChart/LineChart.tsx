@@ -92,13 +92,20 @@ function runs(values: readonly (number | null)[], count: number) {
 	return found;
 }
 
+function isRTL(element: Element) {
+	try {
+		return element.matches(":dir(rtl)");
+	} catch {
+		return getComputedStyle(element).direction === "rtl";
+	}
+}
+
 type TimeLayout = {
 	step: number;
 	width: number;
 	labelWidth: number;
 	startRoom: number;
 	endRoom: number;
-	direction: "rtl" | "ltr";
 };
 
 /** Where a time label starts, from the inline start of the plot. It stays inside the chart. */
@@ -132,28 +139,23 @@ function useTimeLayout(labels: readonly string[]) {
 		if (!plot || !measure) return;
 		let cancelled = false;
 		const update = () => {
-			const plotBox = plot.getBoundingClientRect();
-			const width = plotBox.width;
+			const width = plot.offsetWidth;
 			if (cancelled || width <= 0) return;
-			const measured = Math.ceil(
-				Math.max(0, ...Array.from(measure.children, (element) => element.getBoundingClientRect().width)),
-			);
-			const rootBox = plot.parentElement!.getBoundingClientRect();
-			const rtl = getComputedStyle(plot).direction === "rtl";
-			const startRoom = rtl ? rootBox.right - plotBox.right : plotBox.left - rootBox.left;
-			const endRoom = rtl ? plotBox.left - rootBox.left : rootBox.right - plotBox.right;
+			const measured = Math.max(0, ...Array.from(measure.children, (element) => element.clientWidth)) + 1;
+			const chartWidth = plot.parentElement!.clientWidth;
+			const left = plot.offsetLeft;
+			const right = chartWidth - left - width;
+			const rtl = isRTL(plot);
 			const next: TimeLayout = {
 				step: leastStep(count),
 				width,
-				labelWidth: Math.min(measured, rootBox.width),
-				startRoom,
-				endRoom,
-				direction: rtl ? "rtl" : "ltr",
+				labelWidth: Math.min(measured, chartWidth),
+				startRoom: rtl ? right : left,
+				endRoom: rtl ? left : right,
 			};
 			while (next.step < count && !fits(count, next)) next.step++;
 			setLayout((previous) =>
 				previous &&
-				previous.direction === next.direction &&
 				previous.step === next.step &&
 				previous.width === next.width &&
 				previous.labelWidth === next.labelWidth &&
@@ -304,7 +306,7 @@ export function LineChart({
 	const follow = (event: PointerEvent<HTMLDivElement>) => {
 		const box = event.currentTarget.getBoundingClientRect();
 		if (!interactive || box.width <= 0) return;
-		const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+		const rtl = isRTL(event.currentTarget);
 		const fraction = (rtl ? box.right - event.clientX : event.clientX - box.left) / box.width;
 		setCursor(Math.max(0, Math.min(count - 1, Math.round(fraction * (count - 1)))));
 		setShown(true);
@@ -321,7 +323,7 @@ export function LineChart({
 			setShown(false);
 			return;
 		}
-		const forward = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
+		const forward = isRTL(event.currentTarget) ? -1 : 1;
 		const page = Math.max(1, Math.round(count / 10));
 		const next = {
 			ArrowRight: active + forward,
@@ -413,7 +415,6 @@ export function LineChart({
 					<span
 						ref={revealRef}
 						className="ts-line-chart__lines ts-motion-reveal"
-						data-direction={layout?.direction}
 						data-ts-pending={pending ? "" : undefined}
 						data-ts-play={visible ? "" : undefined}
 						aria-hidden="true"
@@ -452,7 +453,7 @@ export function LineChart({
 								{readout(active).map(({ name, value, text }, order) => (
 									<span className="ts-line-chart__box-row" key={order}>
 										<span className="ts-line-chart__swatch" data-series={order} />
-										<span>{name}</span>
+										<span className="ts-line-chart__box-name">{name}</span>
 										<span className="ts-line-chart__box-value" data-missing={value === null ? "" : undefined}>
 											{isolateCurrency(text)}
 										</span>

@@ -112,5 +112,20 @@ test("LineChart time runs from the right in RTL and the arrow keys follow", asyn
 	await expect(plot).toHaveAttribute("aria-valuenow", "1");
 	await page.keyboard.press("ArrowRight");
 	await expect(plot).toHaveAttribute("aria-valuenow", "0");
+	const chart = chat.locator('[data-slot="line-chart"]');
+	await expect(times.first()).toHaveAttribute("data-placed", "");
+	for (const direction of ["ltr", "rtl"]) {
+		await chart.evaluate((element, dir) => element.setAttribute("dir", dir), direction);
+		const startsOnRight = await plot.evaluate((element) => {
+			const line = element.querySelector<SVGPathElement>(".ts-line-chart__line")!;
+			const start = line.getPointAtLength(0).matrixTransform(line.getScreenCTM()!);
+			const bounds = element.getBoundingClientRect();
+			return start.x > bounds.left + bounds.width / 2;
+		});
+		expect(startsOnRight).toBe(direction === "rtl");
+		await page.keyboard.press(direction === "rtl" ? "ArrowLeft" : "ArrowRight");
+		await expect(plot).toHaveAttribute("aria-valuenow", "1");
+		await page.keyboard.press("Home");
+	}
 	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 });

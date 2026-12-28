@@ -10,7 +10,7 @@
 	.ts-line-chart__rule[data-zero] { border-block-start-color: var(--ts-border-strong); }
 	/* The drawing runs from the left; a right-to-left page shows its mirror image, so time starts at the right. */
 	.ts-line-chart__lines { position: absolute; inset: 0; --motion-reveal-default: ts-line-chart-draw; --motion-reveal-duration: calc(3 * var(--ts-duration-enter)); --motion-reveal-ease: var(--ts-ease-enter); }
-	.ts-line-chart__lines:not([data-direction]):dir(rtl), .ts-line-chart__lines[data-direction="rtl"] { transform: scaleX(-1); }
+	.ts-line-chart__lines:dir(rtl) { transform: scaleX(-1); }
 	@keyframes ts-line-chart-draw { from { clip-path: inset(-0.5rem 100% -0.5rem -0.5rem); } to { clip-path: inset(-0.5rem); } }
 	.ts-line-chart__lines > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
 	.ts-line-chart__lines path { fill: none; stroke: var(--ts-chart-accent); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -22,10 +22,11 @@
 	.ts-line-chart__dot { position: absolute; box-sizing: content-box; inline-size: 0.625rem; block-size: 0.625rem; margin-block-start: -0.4375rem; margin-inline-start: -0.4375rem; border: 2px solid var(--ts-surface); border-radius: var(--ts-radius-full); background: var(--ts-chart-accent); pointer-events: none; }
 	.ts-line-chart__dot[data-series="1"] { box-sizing: border-box; inline-size: 0.875rem; block-size: 0.875rem; border: 2px solid var(--ts-chart-comparison-edge); background: var(--ts-surface); box-shadow: 0 0 0 1px var(--ts-surface); }
 	.ts-line-chart__cursor { position: absolute; inset-block: 0; inline-size: 0; border-inline-start: thin solid var(--ts-border-strong); pointer-events: none; }
-	.ts-line-chart__box { overflow-wrap: anywhere; max-block-size: calc(100% - var(--ts-space-4)); overflow: hidden; position: absolute; z-index: 1; inset-block-end: var(--ts-space-4); inset-inline-start: 0; box-sizing: border-box; display: grid; gap: var(--ts-space-2); inline-size: max-content; max-inline-size: 100%; padding: var(--ts-space-3) var(--ts-space-4); border: thin solid var(--ts-border); border-radius: var(--ts-radius-xl); background: var(--ts-surface); box-shadow: var(--ts-shadow-200); color: var(--ts-text); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); pointer-events: none; }
+	.ts-line-chart__box { position: absolute; z-index: 1; inset-block-end: var(--ts-space-4); inset-inline-start: 0; box-sizing: border-box; display: grid; gap: var(--ts-space-2); inline-size: max-content; max-inline-size: 100%; padding: var(--ts-space-3) var(--ts-space-4); border: thin solid var(--ts-border); border-radius: var(--ts-radius-xl); background: var(--ts-surface); box-shadow: var(--ts-shadow-200); color: var(--ts-text); font-size: var(--ts-text-xs-font-size); line-height: var(--ts-text-xs-line-height); pointer-events: none; }
+	.ts-line-chart__box-label, .ts-line-chart__box-name { min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 	.ts-line-chart__box-label { color: var(--ts-text-secondary); }
 	.ts-line-chart__box-row { display: flex; align-items: center; gap: var(--ts-space-2); min-inline-size: 0; }
-	.ts-line-chart__box-value { margin-inline-start: auto; padding-inline-start: var(--ts-space-3); color: var(--ts-text-emphasis); font-weight: 600; font-variant-numeric: tabular-nums; }
+	.ts-line-chart__box-value { flex: none; white-space: nowrap; margin-inline-start: auto; padding-inline-start: var(--ts-space-3); color: var(--ts-text-emphasis); font-weight: 600; font-variant-numeric: tabular-nums; }
 	.ts-line-chart__box-value[data-missing] { color: var(--ts-text-secondary); font-weight: 400; }
 	.ts-line-chart__swatch { flex: none; inline-size: var(--ts-space-4); block-size: 0; border-block-start: 2px solid var(--ts-chart-accent); }
 	.ts-line-chart__swatch[data-series="1"] { border-block-start-style: dashed; border-block-start-color: var(--ts-chart-comparison-edge); }

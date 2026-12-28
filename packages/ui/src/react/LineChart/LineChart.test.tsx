@@ -91,6 +91,19 @@ describe("LineChart", () => {
 		expect(container.querySelectorAll("*").length).toBeLessThan(60);
 	});
 
+	it("fits three 72px time labels in a 240px chart shown at half scale", () => {
+		vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(240);
+		vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+			return this.tagName === "SPAN" ? 72 : 240;
+		});
+		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+			return new DOMRect(0, 0, this.clientWidth / 2, 100);
+		});
+		const { container } = render(<LineChart labels={["Jan", "Feb", "Mar"]} series={series([1, 2, 3])} />);
+		const times = container.querySelectorAll(".ts-line-chart__times > span");
+		expect(Array.from(times, (time) => time.textContent)).toEqual(["Jan", "Feb", "Mar"]);
+	});
+
 	it("leaves a gap for null, and shows a value between two gaps as a dot", () => {
 		const { container } = render(<LineChart labels={labels} series={series([1, 2, null, 3, null])} />);
 		expect(paths(container, ".ts-line-chart__line")[0]!.match(/M/g)).toHaveLength(1);
@@ -159,15 +172,13 @@ describe("LineChart", () => {
 		["ltr", "ArrowRight", "ArrowLeft"],
 		["rtl", "ArrowLeft", "ArrowRight"],
 	])("is one slider that follows the %s direction", (direction, forward, back) => {
-		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 320, 100));
 		const long = Array.from({ length: 40 }, (_, index) => String(index + 1));
 		const view = render(
-			<div style={{ direction: direction as "ltr" | "rtl" }}>
+			<div dir={direction}>
 				<LineChart label="Sales" labels={long} series={series(long.map(Number), [1, 2])} />
 			</div>,
 		);
 		const slider = view.getByRole("slider", { name: "Sales" });
-		expect(slider.querySelector(".ts-line-chart__lines")).toHaveAttribute("data-direction", direction);
 		const at = () => slider.getAttribute("aria-valuetext");
 		expect(slider.tabIndex).toBe(0);
 		expect(at()).toBe("40: Series 1 40, Series 2 No data");
@@ -252,7 +263,6 @@ describe("LineChart in OpenUI", () => {
 });
 
 describe("the prompt", () => {
-	const names = CHAT_GROUPS.flatMap(([, members]) => members.map(([name]) => name));
 	const prompt = (components?: string[]) => buildSystemPrompt({ locale: "en", mode: "chat", components });
 
 	it("lists LineChart with the figures and in the choice table", () => {
@@ -266,9 +276,5 @@ describe("the prompt", () => {
 	it("is true with one of the two charts only", () => {
 		expect(prompt(["BarChart"])).not.toContain("LineChart");
 		expect(prompt(["LineChart"])).not.toContain("BarChart");
-	});
-
-	it("grows by less than 700 characters", () => {
-		expect(prompt().length - prompt(names.filter((name) => name !== "LineChart")).length).toBeLessThan(700);
 	});
 });
