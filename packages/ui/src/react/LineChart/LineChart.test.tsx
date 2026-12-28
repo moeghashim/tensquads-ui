@@ -34,6 +34,37 @@ describe("the value axis", () => {
 		expect(lineChartTicks(values)).toEqual(ticks);
 	});
 
+	it.each([
+		{ values: [-1e308, 1e308] },
+		{ values: [1e308] },
+		{ values: [Number.MAX_VALUE] },
+		{ values: [5e-324] },
+		{ values: [-5e-324] },
+	])("keeps finite ticks and plot coordinates for $values", ({ values }) => {
+		const ticks = lineChartTicks(values);
+		expect(ticks.length).toBeGreaterThanOrEqual(3);
+		expect(ticks.every(Number.isFinite)).toBe(true);
+		expect(ticks.slice(1).every((tick, index) => tick > ticks[index]!)).toBe(true);
+		expect(ticks[0]!).toBeLessThanOrEqual(Math.min(...values));
+		expect(ticks.at(-1)!).toBeGreaterThanOrEqual(Math.max(...values));
+		const { container } = render(<LineChart labels={labels} series={series(values)} highlight={0} />);
+		const drawing = paths(container, "path");
+		expect(drawing.length).toBeGreaterThan(0);
+		for (const path of drawing) expect(path).not.toMatch(/NaN|Infinity/);
+		for (const mark of container.querySelectorAll<HTMLElement>(".ts-line-chart__rule, .ts-line-chart__dot")) {
+			const position = Number.parseFloat(mark.style.insetBlockStart);
+			expect(position).toBeGreaterThanOrEqual(0);
+			expect(position).toBeLessThanOrEqual(100);
+		}
+	});
+
+	it("keeps zero and the fill at exactly two thirds of the maximum", () => {
+		const values = [0.1, 0.15];
+		expect(lineChartTicks(values)[0]).toBe(0);
+		const { container } = render(<LineChart labels={labels} series={series(values)} />);
+		expect(paths(container, ".ts-line-chart__area")).toHaveLength(1);
+	});
+
 	it("has 3 to 5 round ticks around the data, whole for whole data", () => {
 		for (const high of [1, 2, 3, 5, 7, 9, 11, 14, 23, 99, 101, 1001, 40_310, 7_777_777]) {
 			for (const low of [-high, 0, Math.floor(high / 2), Math.ceil(high * 0.9), high]) {
@@ -45,7 +76,7 @@ describe("the value axis", () => {
 					expect(ticks[0]!, note).toBeLessThanOrEqual(values[0]!);
 					expect(ticks.at(-1)!, note).toBeGreaterThanOrEqual(values[1]!);
 					if (scale === 1) expect(ticks.every(Number.isInteger), note).toBe(true);
-					if (values[0]! <= (values[1]! * 2) / 3) expect(ticks, note).toContain(0);
+					if (low * 3 <= high * 2) expect(ticks, note).toContain(0);
 				}
 			}
 		}
@@ -128,6 +159,7 @@ describe("LineChart", () => {
 		["ltr", "ArrowRight", "ArrowLeft"],
 		["rtl", "ArrowLeft", "ArrowRight"],
 	])("is one slider that follows the %s direction", (direction, forward, back) => {
+		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 320, 100));
 		const long = Array.from({ length: 40 }, (_, index) => String(index + 1));
 		const view = render(
 			<div style={{ direction: direction as "ltr" | "rtl" }}>
@@ -135,6 +167,7 @@ describe("LineChart", () => {
 			</div>,
 		);
 		const slider = view.getByRole("slider", { name: "Sales" });
+		expect(slider.querySelector(".ts-line-chart__lines")).toHaveAttribute("data-direction", direction);
 		const at = () => slider.getAttribute("aria-valuetext");
 		expect(slider.tabIndex).toBe(0);
 		expect(at()).toBe("40: Series 1 40, Series 2 No data");

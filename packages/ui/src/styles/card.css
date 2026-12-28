@@ -24,9 +24,9 @@
 	.ts-card.ts-card--openui > .ts-card__body { background: transparent; }
 	.ts-card--openui:not(.ts-card--group) .ts-stat-tile { border-color: transparent; background: var(--ts-surface-secondary); box-shadow: none; }
 	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > :is(.ts-card__header, .ts-card__body, .ts-card__footer) { padding-inline: 0; }
-	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > :first-child { padding-block-start: 0; }
-	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"]) > .ts-card__body { padding-block-end: 0; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"], :where(.ts-card--openui.ts-card--flush[data-variant="default"] > .ts-card__body > *)) > :is(.ts-card__header, .ts-card__body, .ts-card__footer) { padding-inline: 0; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"], :where(.ts-card--openui.ts-card--flush[data-variant="default"] > .ts-card__body > *)) > :first-child { padding-block-start: 0; }
+	:is(.ts-card--openui:not(.ts-card--group), .ts-card__row[data-surface]) .ts-card--openui:not([data-variant="inset"], :where(.ts-card--openui.ts-card--flush[data-variant="default"] > .ts-card__body > *)) > .ts-card__body { padding-block-end: 0; }
 	.ts-card--openui:not(.ts-card--group) > .ts-card__body > :is(.ts-stat-tile, .ts-card) + *, .ts-card--openui:not(.ts-card--group) > .ts-card__body > * + :is(.ts-stat-tile, .ts-card) { margin-block-start: var(--ts-space-3); }
 	/* The stat-grid layout is a titled group on the page: no surface of its own, and no hole after the last tile. */
 	.ts-card.ts-card--openui.ts-card--group { overflow: visible; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }

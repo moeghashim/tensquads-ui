@@ -118,30 +118,56 @@ describe("a chart in a card with the same title", () => {
 });
 
 describe("a card inside a card", () => {
+	const css = readFileSync(join(import.meta.dirname, "../../styles/card.css"), "utf8");
+	const padding = (part: Element) => {
+		const style = getComputedStyle(part);
+		return [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft];
+	};
+
 	it.each([
-		["flush", { "data-variant": "default", className: "ts-card ts-card--flush" }],
-		["inset", { "data-variant": "inset", className: "ts-card" }],
-	])("keeps its padding inside a %s card", (_name, outer) => {
-		const css = readFileSync(join(import.meta.dirname, "../../styles/card.css"), "utf8");
-		// The selectors that take the padding away from a part of a card.
-		const zero = [...css.matchAll(/^\s*([^{}@/]+?)\s*\{ (?:padding|padding-inline): 0; \}/gm)].map(
-			(rule) => rule[1]!,
-		);
+		["flush", false],
+		["inset", false],
+		["flush", true],
+		["inset", true],
+	] as const)("keeps the spacing of a %s parent and its child (OpenUI %s)", (kind, openUI) => {
+		const flush = kind === "flush";
+		const variant = flush ? "default" : "inset";
 		const { container } = render(
-			<section {...outer}>
-				<div className="ts-card__body">
-					<section className="ts-card">
-						<header className="ts-card__header" />
-						<div className="ts-card__body" />
-						<footer className="ts-card__footer" />
-					</section>
-				</div>
-			</section>,
+			<>
+				<style>{`:root { --ts-space-5: 20px; --ts-space-3: 12px; }${css}`}</style>
+				{openUI ? (
+					<TensquadsRenderer
+						stream={`root = Card("Outer", null, null, [inner], null, ${flush}, "${variant}")
+inner = Card("Inner", null, null, ["Body"], "Footer")`}
+					/>
+				) : (
+					<Card title="Outer" flush={flush} variant={variant}>
+						<Card title="Inner" footer="Footer">
+							Body
+						</Card>
+					</Card>
+				)}
+			</>,
 		);
-		const inner = [...container.querySelectorAll(".ts-card .ts-card > *")];
-		expect(zero.length).toBeGreaterThan(0);
-		for (const part of inner) expect(zero.filter((selector) => part.matches(selector))).toEqual([]);
-		const own = container.querySelector(".ts-card > .ts-card__body")!;
-		expect(zero.some((selector) => own.matches(selector))).toBe(true);
+		const [outer, inner] = container.querySelectorAll('[data-slot="card"]');
+		expect(padding(outer!.querySelector('[data-slot="card-body"]')!)).toEqual([
+			flush ? "0px" : "12px",
+			"0px",
+			"0px",
+			"0px",
+		]);
+		const aligned = openUI && !flush;
+		const edge = aligned ? "0px" : "20px";
+		expect(Array.from(inner!.children, padding)).toEqual([
+			[edge, edge, "0px", edge],
+			["20px", edge, edge, edge],
+			["12px", edge, "12px", edge],
+		]);
+		if (openUI) {
+			const style = getComputedStyle(inner!);
+			expect(style.borderTopStyle).toBe("none");
+			expect(style.boxShadow).toBe("none");
+			expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+		}
 	});
 });

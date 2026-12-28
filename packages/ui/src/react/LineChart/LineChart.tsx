@@ -92,7 +92,14 @@ function runs(values: readonly (number | null)[], count: number) {
 	return found;
 }
 
-type TimeLayout = { step: number; width: number; labelWidth: number; startRoom: number; endRoom: number };
+type TimeLayout = {
+	step: number;
+	width: number;
+	labelWidth: number;
+	startRoom: number;
+	endRoom: number;
+	direction: "rtl" | "ltr";
+};
 
 /** Where a time label starts, from the inline start of the plot. It stays inside the chart. */
 function labelStart(index: number, count: number, layout: TimeLayout) {
@@ -119,27 +126,34 @@ function useTimeLayout(labels: readonly string[]) {
 	const count = labels.length;
 	// Only the longest texts are measured, so a long axis adds no element for each point.
 	const longest = useMemo(() => [...new Set(labels)].sort((a, b) => b.length - a.length).slice(0, 8), [labels]);
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const plot = plotRef.current;
 		const measure = measureRef.current;
-		if (!plot || !measure || typeof ResizeObserver === "undefined") return;
+		if (!plot || !measure) return;
 		let cancelled = false;
 		const update = () => {
-			const width = plot.getBoundingClientRect().width;
+			const plotBox = plot.getBoundingClientRect();
+			const width = plotBox.width;
 			if (cancelled || width <= 0) return;
-			const labelWidth = Math.ceil(
+			const measured = Math.ceil(
 				Math.max(0, ...Array.from(measure.children, (element) => element.getBoundingClientRect().width)),
 			);
-			const root = plot.parentElement!;
-			const rootBox = root.getBoundingClientRect();
-			const plotBox = plot.getBoundingClientRect();
+			const rootBox = plot.parentElement!.getBoundingClientRect();
 			const rtl = getComputedStyle(plot).direction === "rtl";
 			const startRoom = rtl ? rootBox.right - plotBox.right : plotBox.left - rootBox.left;
 			const endRoom = rtl ? plotBox.left - rootBox.left : rootBox.right - plotBox.right;
-			const next: TimeLayout = { step: leastStep(count), width, labelWidth, startRoom, endRoom };
+			const next: TimeLayout = {
+				step: leastStep(count),
+				width,
+				labelWidth: Math.min(measured, rootBox.width),
+				startRoom,
+				endRoom,
+				direction: rtl ? "rtl" : "ltr",
+			};
 			while (next.step < count && !fits(count, next)) next.step++;
 			setLayout((previous) =>
 				previous &&
+				previous.direction === next.direction &&
 				previous.step === next.step &&
 				previous.width === next.width &&
 				previous.labelWidth === next.labelWidth &&
@@ -149,13 +163,13 @@ function useTimeLayout(labels: readonly string[]) {
 					: next,
 			);
 		};
-		const observer = new ResizeObserver(update);
-		observer.observe(plot);
+		const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+		observer?.observe(plot);
 		update();
 		void document.fonts?.ready.then(update);
 		return () => {
 			cancelled = true;
-			observer.disconnect();
+			observer?.disconnect();
 		};
 	}, [count, longest]);
 	return { plotRef, measureRef, longest, layout };
@@ -186,10 +200,12 @@ export function LineChart({
 	const all = drawn.flatMap((item) => item.values.slice(0, count).filter(isValue));
 	const ticks = lineChartTicks(all);
 	const bottom = ticks[0] ?? 0;
-	const span = (ticks.at(-1) ?? 1) - bottom || 1;
+	const top = ticks.at(-1) ?? 1;
+	const scale = Number.isFinite(top - bottom) ? 1 : 2;
+	const span = top / scale - bottom / scale;
 	/** Places as fractions of the plot, from its inline start and its top. */
 	const x = (index: number) => (count > 1 ? index / (count - 1) : 0.5);
-	const y = (value: number) => 1 - (value - bottom) / span;
+	const y = (value: number) => 1 - (value / scale - bottom / scale) / span;
 	const point = (index: number, value: number) => `${round(x(index) * SIZE)} ${round(y(value) * SIZE)}`;
 	const percent = (fraction: number) => `${round(fraction * 100)}%`;
 	const place = (index: number, value: number): CSSProperties => ({
@@ -357,7 +373,7 @@ export function LineChart({
 			}
 		: {};
 
-	const step = layout?.step ?? leastStep(count);
+	const step = layout?.step ?? Math.max(1, count);
 	const times: number[] = [];
 	for (let index = 0; index < count; index += step) times.push(index);
 
@@ -397,6 +413,7 @@ export function LineChart({
 					<span
 						ref={revealRef}
 						className="ts-line-chart__lines ts-motion-reveal"
+						data-direction={layout?.direction}
 						data-ts-pending={pending ? "" : undefined}
 						data-ts-play={visible ? "" : undefined}
 						aria-hidden="true"
@@ -456,7 +473,7 @@ export function LineChart({
 											insetInlineStart: `${labelStart(index, count, layout)}px`,
 											inlineSize: `${layout.labelWidth}px`,
 										}
-									: { insetInlineStart: percent(x(index)) }
+									: undefined
 							}
 						>
 							{labels[index]}

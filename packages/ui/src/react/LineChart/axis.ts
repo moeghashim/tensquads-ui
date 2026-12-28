@@ -14,32 +14,38 @@ export function lineChartTicks(values: readonly number[]): number[] {
 		largest = Math.max(largest, value);
 		whole &&= Number.isInteger(value);
 	}
-	const raised = largest > 0 && smallest > (largest * 2) / 3;
+	const raised = smallest > 0 && clean(smallest / largest) > clean(2 / 3);
 	let low = raised ? smallest : Math.min(0, smallest);
 	let high = raised ? largest : Math.max(0, largest);
-	if (low === high) {
+	if (high - low <= high * 1e-10) {
 		if (raised) {
-			const pad = whole ? Math.max(1, Math.round(largest * 0.1)) : largest * 0.1;
+			const pad = whole ? Math.max(1, Math.round(largest * 0.1)) : Math.max(Number.MIN_VALUE, largest * 0.1);
 			low -= pad;
-			high += pad;
+			high = Math.min(Number.MAX_VALUE, high + pad);
 		} else high = low + 1;
 	}
 	const exponent = Math.floor(Math.log10(high - low));
 	let best: { first: number; intervals: number; step: number; waste: number } | undefined;
-	for (let power = exponent - 2; power <= exponent + 1; power++) {
+	for (let offset = -2; offset <= 1; offset++) {
 		for (const factor of [1, 2, 2.5, 5]) {
-			const step = clean(factor * 10 ** power);
-			if (whole && !Number.isInteger(step)) continue;
+			const step = clean(factor * Math.max(Number.MIN_VALUE, 10 ** (exponent + offset)));
+			if (!Number.isFinite(step) || (whole && !Number.isInteger(step))) continue;
 			const first = Math.floor(clean(low / step));
 			const intervals = Math.max(2, Math.ceil(clean(high / step)) - first);
 			if (intervals > 4) continue;
+			const start = clean(first * step);
+			const end = clean((first + intervals) * step);
+			if (!Number.isFinite(start) || !Number.isFinite(end) || start > low || end < high) continue;
 			const waste = clean(intervals * step - (high - low));
 			if (!best || waste < best.waste || (waste === best.waste && intervals < best.intervals)) {
 				best = { first, intervals, step, waste };
 			}
 		}
 	}
-	if (!best) return [low, clean((low + high) / 2), high];
+	if (!best) {
+		if (low < 0 && high > 0) return [low, 0, high];
+		return [low, low + (high - low) / 2, high];
+	}
 	const { first, intervals, step } = best;
 	return Array.from({ length: intervals + 1 }, (_, index) => clean((first + index) * step));
 }

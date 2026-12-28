@@ -7,6 +7,7 @@ const route = "/components/LineChart";
 /** The smallest space between two time labels of one chart, in pixels. */
 const labelSpace = (chart: Locator) =>
 	chart.locator(".ts-line-chart__times > span[data-placed]").evaluateAll((labels) => {
+		if (labels.length < 2 || labels.some((label) => label.scrollWidth > label.clientWidth)) return 0;
 		const boxes = labels.map((label) => label.getBoundingClientRect()).sort((a, b) => a.left - b.left);
 		return Math.min(...boxes.slice(1).map((box, index) => box.left - boxes[index]!.right));
 	});
@@ -62,6 +63,7 @@ test("LineChart time labels never touch and the page never scrolls sideways", as
 			await expect.poll(() => labelSpace(chart), { message: `${width}px` }).toBeGreaterThan(0);
 		}
 		await expectNoHorizontalScroll(page);
+		expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 	}
 });
 
@@ -76,6 +78,7 @@ test("LineChart shows a tapped value and lets a swipe scroll the page", async ({
 	await page.touchscreen.tap(area.x + 1, area.y + area.height / 2);
 	await expect(plot).toHaveAttribute("aria-valuenow", "0");
 	await expect(chat.locator(".ts-line-chart__box")).toBeVisible();
+	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 	await page.touchscreen.tap(area.x + 1, area.y - 40);
 	await expect(chat.locator(".ts-line-chart__box")).toHaveCount(0);
 
