@@ -129,3 +129,32 @@ test("LineChart time runs from the right in RTL and the arrow keys follow", asyn
 	}
 	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 });
+
+test("LineChart keeps day one at inline start when CSS direction changes", async ({ page }) => {
+	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+	const chat = page.locator(".line-chart-preview__chat");
+	const plot = chat.getByRole("slider", { name: "Sales by day in SAR" });
+	await plot.scrollIntoViewIfNeeded();
+	const first = chat.locator(".ts-line-chart__times > span[data-placed]").first();
+	await expect(first).toHaveText("1");
+	const cursor = plot.locator('.ts-line-chart__dot[data-kind="cursor"][data-series="0"]');
+	for (const direction of ["ltr", "rtl", "ltr"]) {
+		await chat.locator('[data-slot="line-chart"]').evaluate((element, dir) => {
+			element.style.direction = dir;
+		}, direction);
+		const area = (await plot.boundingBox())!;
+		const start = direction === "rtl" ? area.x + area.width : area.x;
+		const label = (await first.boundingBox())!;
+		expect(Math.abs(label.x + label.width / 2 - start)).toBeLessThan(1);
+		await page.mouse.move(start + (direction === "rtl" ? -1 : 1), area.y + area.height / 2);
+		await expect(plot).toHaveAttribute("aria-valuetext", "1: This month 900, Last month 960");
+		const dot = (await cursor.boundingBox())!;
+		expect(Math.abs(dot.x + dot.width / 2 - start)).toBeLessThan(1);
+		const endpoint = await plot.locator(".ts-line-chart__line").first().evaluate((element) => {
+			const line = element as SVGPathElement;
+			return line.getPointAtLength(0).matrixTransform(line.getScreenCTM()!).x;
+		});
+		expect(Math.abs(endpoint - start)).toBeLessThan(1);
+	}
+	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
+});
