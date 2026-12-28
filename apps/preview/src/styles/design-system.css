@@ -545,7 +545,7 @@
 		.foundation-mascot > img { justify-self: center; }
 		.site-footer { margin-block-start: var(--ts-space-10); }
 	}
-	/* Below 360 px only the mark shows: the first 88 of the 112 units of the lockup, which runs left to right. */
+	/* Keep the crop on the left even in RTL. The mark occupies the leftmost 88 units of the 492 × 112 artwork. */
 	@media (width < 360px) {
 		.site-brand img {
 			inline-size: calc(var(--ts-space-5) * 88 / 112);
