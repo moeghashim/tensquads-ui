@@ -145,6 +145,7 @@ import { GenerationQueuePreview } from "../components/generation-queue-preview";
 import { GoalCardExample } from "../components/goal-card-example";
 import { HoursGridPreview } from "../components/hours-grid-preview";
 import { InsightCardPreview } from "../components/insight-card-preview";
+import { LineChartPreview } from "../components/line-chart-preview";
 import {
 	AccordionPreview,
 	BreadcrumbsPreview,
@@ -1403,6 +1404,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "ScatterPlot") {
 		return <ScatterPlotPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
+	if (name === "LineChart") {
+		return <LineChartPreview key={locale} locale={locale} stream={stream ?? null} />;
+	}
 	if (name === "InsightCard") {
 		return <InsightCardPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
@@ -2336,7 +2340,7 @@ ${menuContentsCode}
 	}
 	return (
 		<div className="gallery">
-			{!(["BarChart", "Bars", "Distribution"] as string[]).includes(name) && (
+			{!(["BarChart", "Bars", "Distribution", "LineChart"] as string[]).includes(name) && (
 				<GalleryLink>Back to gallery</GalleryLink>
 			)}
 			<p className="eyebrow">Component preview</p>

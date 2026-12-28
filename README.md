@@ -86,6 +86,7 @@ The library ships these components today. Each row links to its reference and it
 | [InsightCard](packages/ui/src/react/InsightCard/InsightCard.md) | A research finding card with title, evidence sentence, optional neutral metric, optional squadmate attribution, and an optional toggle action. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/InsightCard) |
 | [Inspector](packages/ui/src/react/Inspector/Inspector.md) | `Inspector` is a panel for editing the selected workflow node. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Inspector) |
 | [Kbd](packages/ui/src/react/Kbd/Kbd.md) | A left-to-right isolated keyboard shortcut keycap or key combination. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Kbd) |
+| [LineChart](packages/ui/src/react/LineChart/LineChart.md) | Lines over time. One or two series, never more: the period asked about, then the period it is compared with, drawn dashed. null is a missing value. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/LineChart) |
 | [LiveRuns](packages/ui/src/react/LiveRuns/LiveRuns.md) | A live ticker of squadmate runs happening now, newest first, with All, Mine and Needs you filters, rolling timers and an Open action for runs awaiting approval. Use state needs for a run that waits for the owner. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/LiveRuns) |
 | [Menu](packages/ui/src/react/Menu/Menu.md) | A button menu for actions, radio and checkbox items, and submenus, with solid, soft, and ghost trigger styles (up to six serializable actions in OpenUI). | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Menu) |
 | [Meter](packages/ui/src/react/Meter/Meter.md) | A measurement bar within a known range with threshold-derived or overridden tone. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Meter) |
@@ -143,7 +144,7 @@ The library ships these components today. Each row links to its reference and it
 
 The home page spans the full viewport width inside the site gutters (24 px at 1024 px and above, 16 px below) without a site sidebar. Text blocks keep a readable measure while the component wall, browse grid, and stream demo use the full width. The home page opens with an interactive Palm Café demo. Use “Start from” to switch between Dashboard, Chat, Website and Menu. The demo’s language and theme controls affect only the café screen. The short tour plays once automatically unless you interact first or use reduced motion. The row below the demo shows the install command, package version and component count.
 
-A wall of working components shows the squadmates in action. The stats below it count the catalog components, supported locales, themes and OpenUI components from their source definitions. Use the group tabs under “Browse by what you're building” to see component previews, then select a card to open its reference. Browse `/foundations` for the Design guide, tokens, the Signal logo and the squadmates. The site header shows the Signal lockup, and `/foundations/logo` provides the Signal mark, the lockup, the one-colour versions and the app icon with its favicons. `/foundations/mascots` displays the v2 squadmate portraits, and `Squadmate` renders those v2 portraits across the library with state badges and whole-portrait motion (PLAN.md D56). The [Design guide](https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
+A wall of working components shows the squadmates in action. The stats below it count the catalog components, supported locales, themes and OpenUI components from their source definitions. Use the group tabs under “Browse by what you're building” to see component previews, then select a card to open its reference. Browse `/foundations` for the Design guide, tokens, the doorway logo and the squadmates. The [site header](DESIGN.md#48-gallery-site-shell) shows the doorway mark alone on narrow screens. Otherwise it shows the full lockup. The page at `/foundations/logo` provides the doorway mark, the lockup, the one-colour versions and the app icon with its favicons. `/foundations/mascots` displays the v2 squadmate portraits, and `Squadmate` renders those v2 portraits across the library with state badges and whole-portrait motion (PLAN.md D56). The [Design guide](https://tensquads-ui-preview.moe-678.workers.dev/foundations/guide) serves [DESIGN.md](DESIGN.md) in English in both locales. The token and artwork pages read their values and assets from the synced design source.
 
 The [Motion page](https://tensquads-ui-preview.moe-678.workers.dev/foundations/motion) shows the motion recipes and their tokens in English and Arabic. Use Play on a recipe or Play all to run the examples. The Reduced motion switch previews the alternatives. When the system requests reduced motion, the switch stays on and is disabled. See [DESIGN.md](DESIGN.md#motion) for when to use each recipe.
 
@@ -211,13 +212,13 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 Install the released package. The file is already built, so the install builds nothing:
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz
 ```
 
 With pnpm:
 
 ```sh
-pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz
 ```
 
 The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
@@ -711,7 +712,7 @@ After the version is on `main`, run these commands on a clean checkout of `main`
 
 ```sh
 mise exec -- pnpm run release:pack
-gh release create v0.30.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.30.0 --notes "tensquads UI 0.30.0"
+gh release create v0.31.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.31.0 --notes "tensquads UI 0.31.0"
 ```
 
 `release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.

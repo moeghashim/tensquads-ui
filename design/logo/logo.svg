@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TenSquads Signal" width="64" height="64"><title>TenSquads Signal</title><g transform="translate(0 0)"><g transform="matrix(1 0 -.176327 1 11 0)">
-    <circle cx="36.5" cy="23.5" r="9.5" fill="#E9806A"/>
-    <path d="M18 56 Q18 48 25 45 L39 39 Q47 36 47 44 V89 C47 98 41 104 32.5 104 C24 104 18 98 18 89 Z" fill="#E9806A"/>
-    <path d="M90 32 C106 32 115 43 115 59 V74 C115 93 103 104 85 104 C67 104 56 93 56 77 V64 C56 49 65 41 77 37 L87 33 Q89 32 90 32 Z M85 49 C78 49 74 54 74 61 V74 C74 82 78 87 85 87 C92 87 97 82 97 74 V61 C97 54 92 49 85 49 Z" fill="#151515" fill-rule="evenodd"/>
-  </g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="tensquads doorway" width="64" height="64"><title>tensquads doorway</title><g>
+    <path d="M14 114V62a50 50 0 0 1 100 0V114a4 4 0 0 1-4 4H88V66a24 24 0 0 0-48 0V118H18a4 4 0 0 1-4-4Z" fill="#151515"/>
+    <circle cx="64" cy="66" r="12.5" fill="#E9806A"/>
+    <path d="M49.5 118V99a14.5 14.5 0 0 1 29 0V118Z" fill="#E9806A"/>
+  </g></svg>

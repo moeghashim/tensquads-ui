@@ -18,6 +18,7 @@ export const CHAT_GROUPS: readonly (readonly [string, readonly (readonly [string
 		[
 			["StatTile"],
 			["BarChart", "label"],
+			["LineChart", "label"],
 			["Bars", "highlightLabel"],
 			["Distribution", "label"],
 			["HoursGrid", "gap"],
@@ -79,7 +80,17 @@ const CHOICES: readonly (readonly [
 				? 'StatTile, 2 to 4 in a Card with layout "stat-grid" that holds only the tiles'
 				: "StatTile, 2 to 4",
 	],
-	["BarChart", "A change over days or hours", () => "BarChart. Name the bar that your text is about in `highlight`"],
+	[
+		"BarChart",
+		"A change over days or hours, up to about 14 points",
+		() => "BarChart. Name the bar that your text is about in `highlight`",
+	],
+	[
+		"LineChart",
+		"More than about 14 points over time, or this period against the last",
+		(ours) =>
+			`LineChart${ours.has("StatTile") ? ", below the tiles when you show totals" : ""}. Always draw it when you have the daily or weekly values`,
+	],
 	["Bars", "A ranking or comparison of amounts", () => "Bars"],
 	["Distribution", "Parts of a whole", () => "Distribution"],
 	["DataTable", "Records or options with several facts", () => "DataTable"],

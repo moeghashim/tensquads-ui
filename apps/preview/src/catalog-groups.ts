@@ -54,6 +54,7 @@ export const catalogGroups = {
 		"RollingNumber",
 		"StatusIcon",
 		"BarChart",
+		"LineChart",
 		"Bars",
 		"Distribution",
 		"ScatterPlot",

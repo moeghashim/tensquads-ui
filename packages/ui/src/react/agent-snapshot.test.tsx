@@ -67,6 +67,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	AvatarStack: ["avatar"],
 	Badge: { noControls: "Static status badge" },
 	BarChart: { noControls: "Static chart" },
+	LineChart: { noControls: "Static chart; its plot only reads out values" },
 	Bars: { noControls: "Static chart" },
 	Breadcrumbs: ["breadcrumbs"],
 	BuildStatus: ["build-status"],

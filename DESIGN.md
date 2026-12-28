@@ -19,7 +19,7 @@ Add `locale=ar` to a live page's query string to see Arabic.
 
 Do these five steps in order.
 
-1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
+1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
 
    ```css
    @import "@tensquads/ui/layer.css";
@@ -320,7 +320,7 @@ Sticky full-width bar at `inset-block-start: 0` (`z-index: 30`), `block-size: va
 | Part | Details |
 |---|---|
 | Skip link | `<a className="site-skip" href="#main">` — English `Skip to content`, Arabic `انتقل إلى المحتوى`. Positioned `absolute` (`z-index: 31`, `inset-block-start: var(--ts-space-2)`, `inset-inline-start: var(--site-gutter)`), hidden with `transform: translateY(-140%)`, revealed on `:focus` (`transform: none`); `padding: var(--ts-space-2)`, `--ts-surface` fill, `--ts-text-emphasis` text. |
-| Brand link | `<Link to="/">` keeps the full query on the home page. From other pages it carries only the reader settings (`locale`, `dir`, `theme`). `aria-label` `Design system` (en) / `نظام التصميم` (ar). Renders `wordmark.light` (`design/logo/wordmark.svg`) and `wordmark.dark` (`design/logo/wordmark-dark.svg`, with class `theme-mark-dark`) (`alt=""`) inside `<bdi dir="ltr">` at `block-size: var(--ts-space-6)` (`--ts-space-5` at `<= 45rem`). Swap rule (`design-system.css`): `.theme-mark-dark` is hidden by default so `wordmark.light` shows; under `[data-theme="dark"]` or under `html:not([data-theme])` with `@media (prefers-color-scheme: dark)`, the first image (`wordmark.light`) is hidden (`display: none`) and `.theme-mark-dark` (`wordmark.dark`) shows (`display: block`). |
+| Brand link | `<Link to="/">` keeps the full query on the home page. From other pages it carries only the reader settings (`locale`, `dir`, `theme`). `aria-label` `Design system` (en) / `نظام التصميم` (ar). Renders `wordmark.light` (`design/logo/wordmark.svg`) and `wordmark.dark` (`design/logo/wordmark-dark.svg`, with class `theme-mark-dark`) (`alt=""`) inside `<bdi dir="ltr">` at `block-size: var(--ts-space-6)` (`--ts-space-5` at `<= 45rem`). The lockup is the doorway mark (an arch with a coral figure in it) and the word `tensquads`; the arch, the figure and the letters stand on one line (PLAN.md D85). Each image has `width="492"` and `height="112"`, so the browser reserves the width before the file loads. Below 360 px, only the mark shows: the same images at `block-size: var(--ts-space-5)`, `inline-size: calc(var(--ts-space-5) * 88 / 112)`, `object-fit: cover` and `object-position: left` in both directions; the link's accessible name does not change. Swap rule (`design-system.css`): `.theme-mark-dark` is hidden by default so `wordmark.light` shows; under `[data-theme="dark"]` or under `html:not([data-theme])` with `@media (prefers-color-scheme: dark)`, the first image (`wordmark.light`) is hidden (`display: none`) and `.theme-mark-dark` (`wordmark.dark`) shows (`display: block`). |
 | Primary nav | `<nav aria-label="Primary navigation">` (`التنقل الرئيسي` in Arabic), `gap: var(--ts-space-1)`. Links in `--ts-text-sm-font-size`, `--ts-text-secondary`, padding `--ts-space-2` / `--ts-space-3` (`--ts-space-2` inline at `<= 79.9375rem`), `--ts-radius-md`; hover and `aria-current="page"` use `--ts-primary-soft` and `--ts-text-emphasis`; the current link has weight 500. Hidden below 1024 px. |
 | Search button | `Button` `variant="ghost"` with its own inline search SVG (a rebuild may use the library `search` icon instead; `viewBox="0 0 24 24"`, `<circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" />`, `--ts-space-4`, `stroke-width: 1.6`), label `Search` / `بحث`, and `<kbd>⌘K</kbd>` (`padding-inline: var(--ts-space-1)`, `1px solid var(--ts-border-subtle)`, `--ts-radius-sm`, `--ts-text-secondary`, `--ts-text-xs-font-size`). At `<= 60rem` (960 px), the label and `<kbd>` are visually hidden and the button is square (`aspect-ratio: 1; padding-inline: 0`), showing only the icon. |
 | Language button | `Button` `variant="ghost"` `size="sm"` with `lang={nextLocale}`. Shows the opposite language name (`العربية` on English pages, `English` on Arabic pages). Switches `locale` and sets `dir` (`rtl` for `ar`, `ltr` for `en`). |
@@ -529,10 +529,22 @@ The grid is 4 px (`--ts-space-1`).
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
 | Destructive button | `--ts-danger-solid` |
 | Workflow node families only | `--ts-tint-agent`, `--ts-tint-logic`, `--ts-tint-end`, `--ts-tint-note`, `--ts-tint-tool`, `--ts-tint-data` |
-| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (hover `--ts-chart-accent-hover`) for the primary data series, `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge` for comparison series, and `--ts-chart-dist-*` for stepped distribution parts (`PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.moe-678.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.moe-678.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.moe-678.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.moe-678.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.moe-678.workers.dev/components/StatTile). |
+| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (hover `--ts-chart-accent-hover`) for the primary data series, `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge` for comparison series, and `--ts-chart-dist-*` for stepped distribution parts (`PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.moe-678.workers.dev/components/BarChart), [LineChart](https://tensquads-ui-preview.moe-678.workers.dev/components/LineChart), [Bars](https://tensquads-ui-preview.moe-678.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.moe-678.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.moe-678.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.moe-678.workers.dev/components/StatTile). |
 | Modal backdrop | `--ts-backdrop` |
 
 Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on) for UI. The library uses them inside components. `--ts-pink-*` is unused; keep it unused.
+
+Choose a chart by the question:
+
+| The question | Chart |
+|---|---|
+| How did a few days or hours go (up to about 14 points)? | `BarChart` |
+| How did a long period go? | `LineChart` with one series |
+| Are we ahead of the last period? | `LineChart` with two series: the period asked about, then the comparison, dashed |
+| Who is ahead, or which amount is larger? | `Bars` |
+| What are the parts of a whole? | `Distribution` |
+
+For more than two amounts over time, use a table or two charts.
 
 ### Radius
 
@@ -721,7 +733,7 @@ What does not mirror:
 | Squadmate drawings | They are characters, not arrows |
 | Node text, numbers, code | Text stays upright and reads in its own direction |
 | Keyboard hints (`⌘K`) | Kept LTR and isolated (`templates/workflow-builder/workflow-builder.css` `kbd`) |
-| Logos | Brand artwork |
+| Logos | Brand artwork: the doorway mark and lockup in `design/logo/`; the favicon is a simpler drawing for 16 and 32 px |
 | Play, check and other non-directional icons | No direction |
 
 Arabic `kbd` hints use `--ts-font-sans`, because monospace fallbacks break Arabic letter joining (`templates/workflow-builder/workflow-builder.css`).

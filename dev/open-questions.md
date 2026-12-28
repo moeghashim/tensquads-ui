@@ -206,3 +206,15 @@ Declined gate finding:
 4. Task 006: a custom sample reply that starts with a line break and an indent shows its first visible text after about 200 ms. It is not a real case.
 
 **Status**: answered — the orchestrator decided all of them during the gates.
+
+## Q14 — v0.31 gate decisions
+
+1. The plot of `LineChart` is a slider of its own, not the UI SDK slider. D84 records the exception.
+2. A chart in an OpenUI card is an inset area of the one surface, as D83 decided. It does not get a card of its own.
+3. The direction of the chart follows `dir` on an element, as DESIGN.md says. The chart does not watch for a change that is only in CSS.
+4. The logo rule for the light and the dark picture covers every pair, because the admin dashboard showed two logos in dark mode.
+
+Accepted limit:
+5. An amount of about 20 characters can be wider than the reading box on a screen of 320 px.
+
+**Status**: answered — the orchestrator decided all of them during the gates.

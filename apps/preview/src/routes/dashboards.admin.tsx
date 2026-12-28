@@ -4,7 +4,7 @@ import { useState } from "react";
 import { SuperAdmin } from "../../../../templates/super-admin/SuperAdmin";
 import { siteCopy } from "../copy";
 import { adminViews } from "../dashboard-copy";
-import { signal } from "../design-assets";
+import { mark } from "../design-assets";
 import arImages from "../fixtures/dashboard-images.fixture.ar.json";
 import enImages from "../fixtures/dashboard-images.fixture.en.json";
 import { getPreviewState, readerSearch } from "../state";
@@ -93,8 +93,8 @@ function AdminDashboard() {
 					onLocaleChange={(next) => go({ ...search, locale: next, dir: undefined })}
 					brandMark={
 						<>
-							<img src={signal.light} alt="" />
-							<img className="theme-mark-dark" src={signal.dark} alt="" />
+							<img src={mark.light} alt="" />
+							<img className="theme-mark-dark" src={mark.dark} alt="" />
 						</>
 					}
 					view={view}

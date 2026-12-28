@@ -14,7 +14,7 @@ description: Build frontend interfaces and OpenUI streams with @tensquads/ui tha
 React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.30.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz
 ```
 
 ## Styles
@@ -95,7 +95,7 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 | --- | --- |
 | Page title, headline numbers | `PageHeader`, `StatTile` |
 | Records | `DataTable`; `RecordTable` to edit |
-| Trend, breakdown | `BarChart`; `Bars`, `Distribution` |
+| Trend, breakdown | `BarChart`; `LineChart` for long or two periods; `Bars`, `Distribution` |
 | A decision for the owner | `ApprovalCard` |
 | Tasks with progress | `TaskQueue` |
 | Live squad runs | `LiveRuns` |

@@ -55,6 +55,7 @@
 @import "./page-header.css";
 @import "./stat-tile.css";
 @import "./data-charts.css";
+@import "./line-chart.css";
 @import "./scatter-plot.css";
 @import "./competitor-map.css";
 @import "./area-map.css";

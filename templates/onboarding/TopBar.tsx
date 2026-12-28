@@ -5,22 +5,16 @@ import type { AgentState, Locale } from "@tensquads/ui/schemas";
 import { memo, type RefObject, useLayoutEffect, useRef } from "react";
 import { COMMON_COPY, ONBOARDING_STAGES, type OnboardingStageId } from "./data/onboarding-data";
 
-// Signal brand mark from design/logo/logo.svg; ring adapts via currentColor
-function SignalBrandMark({ size = 20 }: { readonly size?: number }) {
+// The doorway mark: the paths of design/logo/logo.svg and logo-dark.svg. The arch follows the text colour.
+function BrandMark({ size = 20 }: { readonly size?: number }) {
 	return (
 		<svg className="ob-brand-mark" width={size} height={size} viewBox="0 0 128 128" fill="none" aria-hidden="true">
-			<g transform="matrix(1 0 -0.176327 1 11 0)">
-				<circle cx="36.5" cy="23.5" r="9.5" className="ob-brand-mark__accent" />
-				<path
-					d="M18 56 Q18 48 25 45 L39 39 Q47 36 47 44 V89 C47 98 41 104 32.5 104 C24 104 18 98 18 89 Z"
-					className="ob-brand-mark__accent"
-				/>
-				<path
-					d="M90 32 C106 32 115 43 115 59 V74 C115 93 103 104 85 104 C67 104 56 93 56 77 V64 C56 49 65 41 77 37 L87 33 Q89 32 90 32 Z M85 49 C78 49 74 54 74 61 V74 C74 82 78 87 85 87 C92 87 97 82 97 74 V61 C97 54 92 49 85 49 Z"
-					fill="currentColor"
-					fillRule="evenodd"
-				/>
-			</g>
+			<path
+				d="M14 114V62a50 50 0 0 1 100 0V114a4 4 0 0 1-4 4H88V66a24 24 0 0 0-48 0V118H18a4 4 0 0 1-4-4Z"
+				fill="currentColor"
+			/>
+			<circle cx="64" cy="66" r="12.5" className="ob-brand-mark__accent" />
+			<path d="M49.5 118V99a14.5 14.5 0 0 1 29 0V118Z" className="ob-brand-mark__accent" />
 		</svg>
 	);
 }
@@ -76,7 +70,7 @@ export const TopBar = memo(function TopBar({ locale, stage, activeAgentState, on
 		<header hidden={hidden} className="ob-topbar" aria-label={common.brand} data-onboarding-topbar>
 			<div className="ob-topbar__start">
 				<span className="ob-brand">
-					<SignalBrandMark size={20} />
+					<BrandMark size={20} />
 					<span>{common.brand}</span>
 				</span>
 			</div>

@@ -234,8 +234,8 @@ export function SiteShell() {
 						</Drawer>
 						<Link className="site-brand" to="/" search={searchFor("/")} aria-label={design.brand}>
 							<bdi className="site-brand__mark" dir="ltr">
-								<img src={wordmark.light} alt="" />
-								<img className="theme-mark-dark" src={wordmark.dark} alt="" />
+								<img src={wordmark.light} width={492} height={112} alt="" />
+								<img className="theme-mark-dark" src={wordmark.dark} width={492} height={112} alt="" />
 							</bdi>
 						</Link>
 					</div>

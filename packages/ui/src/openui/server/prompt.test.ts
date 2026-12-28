@@ -86,7 +86,7 @@ describe("the component list", () => {
 		const chat = signatures(buildSystemPrompt({ locale: "en", mode: "chat" })).map(([name]) => name);
 		const ui = signatures(buildSystemPrompt({ locale: "en" })).map(([name]) => name);
 		expect(chat).toEqual(chatNames);
-		expect(chat).toHaveLength(30);
+		expect(chat).toHaveLength(31);
 		expect(chat).toContain("LiveRuns");
 		expect(chat).not.toContain("TaskQueue");
 		expect([...ui].sort()).toEqual([...specs.keys()].sort());
@@ -385,6 +385,22 @@ describe("the prompt text", () => {
 		expect(prompt).toContain("| BarChart. Name the bar that your text is about in `highlight` |");
 		expect(prompt).toContain("highlight?: [number, number] | number | string");
 		expect(prompt).toContain("highlightLabel is a word such as You or Best, not the name of the row");
+	});
+
+	it.each(locales)("asks for the line chart below the tiles with the totals (%s)", (locale) => {
+		for (const mode of modes) {
+			expect(buildSystemPrompt({ locale, mode }).split("\n")).toContain(
+				"| More than about 14 points over time, or this period against the last | LineChart, below the tiles when you show totals. Always draw it when you have the daily or weekly values |",
+			);
+		}
+	});
+
+	it("names no tiles when the prompt has a LineChart and no StatTile", () => {
+		const prompt = buildSystemPrompt({ locale: "en", mode: "chat", components: ["LineChart"] });
+		expect(prompt.split("\n")).toContain(
+			"| More than about 14 points over time, or this period against the last | LineChart. Always draw it when you have the daily or weekly values |",
+		);
+		expect(prompt).not.toMatch(/\btiles\b/);
 	});
 
 	it.each(locales)("keeps the chat prompt at 14 KB or less (%s)", (locale) => {

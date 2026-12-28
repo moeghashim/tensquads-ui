@@ -4,10 +4,10 @@ import { createElement, useContext } from "react";
 import { defineComponent, type OpenUIComponentDefinition } from "../../openui/define-component.js";
 import { OpenUILocaleContext } from "../../openui/locale.js";
 import { registerComponent } from "../../openui/registration-store.js";
+import { groupThousands, TitledChart } from "../../openui/titled-chart.js";
 import { BarChart, type BarChartPoint } from "./BarChart.js";
 import { BarChartOpenUISpec } from "./BarChart.openui.schema.js";
 
-const groupThousands = new Intl.NumberFormat("en-US", { maximumFractionDigits: 20 }).format;
 /** A range that holds no bar: without a highlight in the stream, no bar is highlighted. */
 const NONE: [number, number] = [-1, -1];
 
@@ -33,14 +33,7 @@ export const BarChartOpenUI: OpenUIComponentDefinition = defineComponent({
 			locale,
 			formatValue: locale === "ar" ? undefined : groupThousands,
 		});
-		// The chart has the label as its name already, so the caption that shows it is not read again.
-		return createElement(
-			"div",
-			{ className: "ts-titled-chart" },
-			props.label &&
-				createElement("span", { className: "ts-titled-chart__title", "aria-hidden": true }, props.label),
-			chart,
-		);
+		return createElement(TitledChart, { label: props.label }, chart);
 	},
 });
 registerComponent(BarChartOpenUI);

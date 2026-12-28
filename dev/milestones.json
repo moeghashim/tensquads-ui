@@ -496,6 +496,18 @@
         "006-fresh-agent-fixes",
         "005-accept"
       ]
+    },
+    {
+      "id": "v0.31-line-chart",
+      "status": "in-progress",
+      "tasks": [
+        "001-plan",
+        "002-line-chart",
+        "003-sync-logo",
+        "004-doorway-logo",
+        "006-prompt-line-chart",
+        "005-accept"
+      ]
     }
   ]
 }
