@@ -55,12 +55,15 @@ const SIZE = 1000;
 /** The least space between two time labels, in pixels. */
 const LABEL_GAP = 8;
 
+// Bundlers replace `process.env.NODE_ENV`; a consumer need not have the types of Node.
+declare const process: { env: { NODE_ENV?: string } };
+
 let warnedSeries = false;
 
 function warnThirdSeries() {
 	if (warnedSeries) return;
 	try {
-		// Bundlers replace this text; a page without a bundler has no `process`.
+		// A page without a bundler has no `process`.
 		if (process.env.NODE_ENV === "production") return;
 	} catch {
 		return;
