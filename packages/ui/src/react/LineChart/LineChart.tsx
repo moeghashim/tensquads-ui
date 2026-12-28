@@ -340,7 +340,10 @@ export function LineChart({
 				"aria-valuenow": active,
 				"aria-valuetext": valueText,
 				onKeyDown,
-				onFocus: (event) => setShown(keyboardFocus(event.currentTarget)),
+				// A press focuses the plot too, and it has opened the box already.
+				onFocus: (event) => {
+					if (keyboardFocus(event.currentTarget)) setShown(true);
+				},
 				onBlur: () => setShown(false),
 				onPointerDown: follow,
 				onPointerMove: follow,
