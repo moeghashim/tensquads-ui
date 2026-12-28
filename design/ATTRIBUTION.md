@@ -9,9 +9,9 @@ This repository is the reference for how tensquads looks, and the single source 
 | Path | What it holds |
 |---|---|
 | `index.html` | The design system page. It is the same page as <https://10squads.com/design>. |
-| `logo/` | The tensquads Signal logo: light, dark, mono and mono-reversed lockups and marks, the app icon (`app-icon.svg`, `app-icon-512.png`), favicons (`favicon.svg`, `favicon-32.png`, `favicon-16.png`), the Apple touch icon (`apple-touch-icon.png`) and PNG exports (`logo-512.png`, `logo-dark-512.png`, `wordmark-1024.png`, `wordmark-dark-1024.png`). Built from `logo/source/` by `scripts/logo.mjs`. |
-| `logo/source/` | Outlined SVG masters and PNG icon masters for the Signal logo. |
-| `logo/previews/` | Brand preview sheets (`tensquads-signal-preview.jpg` and `signal-ceramic-mockup.jpg`). These are previews, not UI assets. |
+| `logo/` | The tensquads doorway logo: light, dark, mono and mono-reversed lockups and marks, the app icon (`app-icon.svg`, `app-icon-512.png`), favicons (`favicon.svg`, `favicon-32.png`, `favicon-16.png`), the Apple touch icon (`apple-touch-icon.png`) and PNG exports (`logo-512.png`, `logo-dark-512.png`, `wordmark-1024.png`, `wordmark-dark-1024.png`). Built from `logo/source/` by `scripts/logo.mjs`. |
+| `logo/source/` | Outlined SVG masters for the doorway logo, the app icon and the favicon. |
+| `logo/previews/` | The brand preview sheet (`tensquads-doorway-preview.png`). It is a preview, not a UI asset. |
 | `mascots/portraits/` | The 13 v2 squadmate portrait PNG masters and `PROMPTS.txt`. |
 | `mascots/portraits/web/` | Optimized WebP derivatives at 320 px and 640 px wide, with alpha kept. Built by `scripts/portraits.mjs`. |
 | `mascots/portraits/avatar/` | Portrait avatar WebP crops: square bust crops at 64 px and 128 px, and full-body crops at 160 px and 320 px wide, with alpha kept. Built by `scripts/portraits.mjs`. |
@@ -33,7 +33,7 @@ This repository is the reference for how tensquads looks, and the single source 
 | `screens/` | The product screens from the design canvas, file for file: one `.dc.html` per screen, `canvas.json` and `MANIFEST.json`. `support.js` is a small runtime that draws them in a browser. They started as a copy of the canvas. Since 11 November 2026 they are edited here, and `MANIFEST.json` holds the hash of each approved file. |
 | `screens/inventory/` | The texts, styles, handlers and loops of each screen. Built by `scripts/design-inventory.mjs`. |
 | `pages/` | The approved designs for pages outside the app: the homepage and the squadmates sidebar, with screenshots. |
-| `scripts/` | The mascot names and texts (`mascots.mjs`), the logo builder (`logo.mjs`), the WebP portrait builder (`portraits.mjs`), the main build script (`build.mjs`), `design-check.mjs` and `design-inventory.mjs`. |
+| `scripts/` | The mascot names and texts (`mascots.mjs`), the logo builder (`logo.mjs`), the logo preview sheet (`logo-preview.mjs`), the WebP portrait builder (`portraits.mjs`), the main build script (`build.mjs`), `design-check.mjs` and `design-inventory.mjs`. |
 | `scripts/squadmates/` | The app's avatar code: the mascots with the Agent loop states. The app package `@tensquads/squadmates` uses the same code. |
 | `worker/`, `wrangler.jsonc` | The Cloudflare Worker that serves this repository at 10squads.com/design. |
 
@@ -45,9 +45,9 @@ The source face is not shipped. IBM Plex Sans replaces it at the same sizes. Cod
 
 ## Logo
 
-The Signal logo pairs a coral figure and a rounded ring with the lowercase wordmark `tensquads`. The outlined SVG masters in `logo/source/` need no installed fonts. The brand artwork uses charcoal (`#151515`), warm ivory (`#FFF8F1`), coral (`#E9806A`) on light surfaces and light coral (`#F2927D`) on dark surfaces. These colours apply to the logo artwork only. The app palette and theme tokens do not change.
+The doorway logo pairs an arch, with a coral figure standing in it, with the lowercase wordmark `tensquads`. The arch, the figure and the letters stand on one line. The outlined SVG masters in `logo/source/` need no installed fonts. The brand artwork uses charcoal (`#151515`), warm ivory (`#FFF8F1`), coral (`#E9806A`) on light surfaces and light coral (`#F2927D`) on dark surfaces. These colours apply to the logo artwork only. The app palette and theme tokens do not change.
 
-Use `logo/wordmark.svg` on light surfaces and `logo/wordmark-dark.svg` on dark surfaces. Use the standalone Signal mark (`logo/logo.svg`, `logo/logo-dark.svg`) where a compact mark is needed. Use the monochrome files (`*-mono.svg`, `*-mono-reversed.svg`) for single-colour contexts. Use the charcoal rounded-square app icon (`logo/app-icon.svg`, `logo/app-icon-512.png`, `logo/favicon.svg`, `logo/favicon-32.png`, `logo/favicon-16.png`, `logo/apple-touch-icon.png`) for favicons, app icons and avatars.
+Use `logo/wordmark.svg` on light surfaces and `logo/wordmark-dark.svg` on dark surfaces. Use the standalone doorway mark (`logo/logo.svg`, `logo/logo-dark.svg`) where a compact mark is needed. Use the monochrome files (`*-mono.svg`, `*-mono-reversed.svg`) for single-colour contexts. Use the charcoal rounded-square app icon (`logo/app-icon.svg`, `logo/app-icon-512.png`, `logo/favicon.svg`, `logo/favicon-32.png`, `logo/favicon-16.png`, `logo/apple-touch-icon.png`) for favicons, app icons and avatars.
 
 ## Mascots
 
@@ -76,7 +76,7 @@ The exact colours are in `mascots/mascots.json`.
 ## Rules
 
 - Use the files here. Do not redraw a mascot by hand.
-- The logo is the Signal wordmark, not a mascot. Use `logo/wordmark.svg` on light surfaces and `logo/wordmark-dark.svg` on dark ones. Use `logo/logo.svg` and `logo/logo-dark.svg` for the standalone mark, and `logo/app-icon.svg` for favicons, app icons and avatars.
+- The logo is the doorway wordmark, not a mascot. Use `logo/wordmark.svg` on light surfaces and `logo/wordmark-dark.svg` on dark ones. Use `logo/logo.svg` and `logo/logo-dark.svg` for the standalone mark, and `logo/app-icon.svg` for favicons, app icons and avatars.
 - Do not change the shape, the colour or the face of a mascot. The SVG drawings (`mascots/svg/`, `mascots/states/` and `mascots/avatars/`) come from `scripts/squadmates/`. Run `npm run build` to rebuild them. The v2 portraits come from the PNG masters in `mascots/portraits/`. No script draws them. To change a portrait or a crop box, replace its master or update `crops` in `scripts/mascots.mjs`, run `node scripts/portraits.mjs` (needs `cwebp`) to rebuild `mascots/portraits/web/` and `mascots/portraits/avatar/`, then run `npm run build` to rebuild `mascots/png/`, `mascots/jpeg/`, `mascots/cards/`, `mascots/mascots.json`, `index.html` and the line-up.
 - Do not edit `agent-ui/tokens.css`, `agent-ui/previews/` or `index.html` by hand. Change the source, then build again.
 - Show a mascot on a light surface. The PNG has a clear background. The JPEG has a white one.
