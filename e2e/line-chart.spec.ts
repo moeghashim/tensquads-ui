@@ -68,7 +68,7 @@ test("LineChart reads out a value by pointer and keyboard", async ({ page }) => 
 test("LineChart time labels never touch and the page never scrolls sideways", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 	const charts = page.locator('.line-chart-preview [data-slot="line-chart"]');
-	await expect(charts).toHaveCount(5);
+	await expect(charts).toHaveCount(6);
 	for (const width of [1440, 390, 320]) {
 		await page.setViewportSize({ width, height: 900 });
 		for (const chart of await charts.all()) {
@@ -78,6 +78,31 @@ test("LineChart time labels never touch and the page never scrolls sideways", as
 		await expectNoHorizontalScroll(page);
 		expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 	}
+});
+
+// أ١٠ to أ١٧ are as long as أ٢٦ in characters and narrower as drawn.
+test("LineChart cuts no time label when labels of one length differ in width", async ({ page }) => {
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, route);
+	const chart = page
+		.locator('.line-chart-preview [data-slot="line-chart"]')
+		.filter({ has: page.getByRole("slider", { name: "التقييم في نصف سنة" }) });
+	await chart.scrollIntoViewIfNeeded();
+	const times = chart.locator(".ts-line-chart__times > span[data-placed]");
+	await expect(times.last()).toHaveText("أ٢٦");
+	await page.evaluate(() => document.fonts.ready);
+	for (const width of [1440, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		await expect
+			.poll(
+				() =>
+					times.evaluateAll((labels) =>
+						labels.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
+					),
+				{ message: `${width}px` },
+			)
+			.toEqual([]);
+	}
+	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 });
 
 test("LineChart shows a tapped value and lets a swipe scroll the page", async ({ browser, baseURL }) => {

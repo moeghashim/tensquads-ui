@@ -22,6 +22,12 @@ export const QUARTER = [
 /** Average rating of each week, from Monday 2 November 2026. The fourth week had no reviews. */
 export const RATINGS = [4.3, 4.4, 4.2, null, 4.5, 4.6, 4.6, 4.8];
 
+/** Average rating of each of the 26 weeks of half a year. */
+export const HALF_YEAR_RATINGS = [
+	4.1, 4.2, 4.2, 4.3, 4.1, 4.4, 4.3, 4.5, 4.4, 4.4, 4.6, 4.5, 4.3, 4.4, 4.6, 4.7, 4.5, 4.6, 4.8, 4.7, 4.7, 4.9, 4.8, 4.6,
+	4.7, 4.8,
+];
+
 export const monthDays = (locale: Locale) => Array.from({ length: 31 }, (_, index) => digits(locale).format(index + 1));
 
 function dates(locale: Locale, start: number, count: number, step: number) {
@@ -35,3 +41,5 @@ function dates(locale: Locale, start: number, count: number, step: number) {
 
 export const quarterDays = (locale: Locale) => dates(locale, Date.UTC(2026, 8, 29), QUARTER.length, 1);
 export const ratingWeeks = (locale: Locale) => dates(locale, Date.UTC(2026, 10, 2), RATINGS.length, 7);
+export const halfYearWeeks = (locale: Locale) =>
+	HALF_YEAR_RATINGS.map((_, index) => `${locale === "ar" ? "أ" : "W"}${digits(locale).format(index + 1)}`);
