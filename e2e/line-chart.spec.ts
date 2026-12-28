@@ -98,12 +98,14 @@ test("LineChart shows a tapped value and lets a swipe scroll the page", async ({
 	const top = () => plot.evaluate((element) => element.getBoundingClientRect().top);
 	const before = await top();
 	const session = await context.newCDPSession(page);
-	await session.send("Input.synthesizeScrollGesture", {
-		x: Math.round(area.x + area.width / 2),
-		y: Math.round(area.y + area.height / 2),
-		yDistance: -200,
-		gestureSourceType: "touch",
-	});
+	const x = area.x + area.width / 2;
+	const y = before + area.height / 2;
+	await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+	await expect(chat.locator(".ts-line-chart__box")).toBeVisible();
+	for (const distance of [50, 100, 150, 200]) {
+		await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y - distance }] });
+	}
+	await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
 	await expect.poll(top).toBeLessThan(before);
 	await expect(chat.locator(".ts-line-chart__box")).toHaveCount(0);
 	await context.close();
