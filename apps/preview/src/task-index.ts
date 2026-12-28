@@ -83,6 +83,7 @@ const components = {
 	StatTile: phrases("show total sales", "track a metric", "عرض إجمالي المبيعات", "تتبع مؤشر"),
 	RollingNumber: phrases("animate a counter", "update a total", "تحريك عداد", "تحديث المجموع"),
 	StatusIcon: phrases("mark success", "indicate a failure", "تمييز النجاح", "الإشارة إلى فشل"),
+	LineChart: phrases("compare with last month", "show a long trend", "مقارنة بالشهر الماضي", "اتجاه المبيعات"),
 	BarChart: phrases("chart monthly sales", "compare revenue", "رسم المبيعات الشهرية", "مقارنة الإيرادات"),
 	Bars: phrases("rank best sellers", "compare targets", "ترتيب المنتجات الأكثر مبيعًا", "مقارنة الأهداف"),
 	Distribution: phrases("show market share", "break down orders", "عرض الحصة السوقية", "تحليل توزيع الطلبات"),

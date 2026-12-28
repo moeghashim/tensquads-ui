@@ -88,7 +88,7 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 | --- | --- |
 | Page title, headline numbers | `PageHeader`, `StatTile` |
 | Records | `DataTable`; `RecordTable` to edit |
-| Trend, breakdown | `BarChart`; `Bars`, `Distribution` |
+| Trend, breakdown | `BarChart`; `LineChart` for long or two periods; `Bars`, `Distribution` |
 | A decision for the owner | `ApprovalCard` |
 | Tasks with progress | `TaskQueue` |
 | Live squad runs | `LiveRuns` |

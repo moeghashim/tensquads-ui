@@ -41,6 +41,7 @@ import {
 	Input,
 	InsightCard,
 	Inspector,
+	LineChart,
 	LiveRuns,
 	Node,
 	OtpInput,
@@ -83,6 +84,7 @@ import { siteCopy } from "../copy";
 import type { Direction, Locale } from "../state";
 
 import { useCardPlay } from "./catalog-play";
+import { lineChartCopy } from "./line-chart-preview";
 import { MiniMapExample } from "./workflow-examples";
 
 const fixtures = import.meta.glob<string>("../../../../packages/ui/src/react/*/*.fixture.*.txt", {
@@ -98,6 +100,7 @@ const specimenWidths: Partial<Record<ComponentName, string>> = {
 	ActivityFeed: "24rem",
 	ApprovalCard: "22rem",
 	BarChart: "18rem",
+	LineChart: "18rem",
 	Breadcrumbs: "max-content",
 	BulkGeneration: "24rem",
 	Citation: "max-content",
@@ -442,6 +445,21 @@ function Specimen({
 				</div>
 			);
 		}
+		case "LineChart":
+			return (
+				<div className="catalog-chart">
+					<strong>{copy.revenue}</strong>
+					<LineChart
+						label={copy.revenue}
+						locale={locale}
+						labels={copy.days}
+						series={[
+							{ key: "now", label: lineChartCopy[locale].thisMonth, values: [9, 13, 11, 16, 14, 20] },
+							{ key: "before", label: lineChartCopy[locale].lastMonth, values: [8, 10, 12, 11, 13, 15] },
+						]}
+					/>
+				</div>
+			);
 		case "Bars":
 			return (
 				<Bars

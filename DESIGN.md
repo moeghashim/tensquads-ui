@@ -529,10 +529,22 @@ The grid is 4 px (`--ts-space-1`).
 | Status dot or icon | `--ts-success-solid`, `--ts-danger-solid`, `--ts-warning-solid`, `--ts-info-solid` |
 | Destructive button | `--ts-danger-solid` |
 | Workflow node families only | `--ts-tint-agent`, `--ts-tint-logic`, `--ts-tint-end`, `--ts-tint-note`, `--ts-tint-tool`, `--ts-tint-data` |
-| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (hover `--ts-chart-accent-hover`) for the primary data series, `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge` for comparison series, and `--ts-chart-dist-*` for stepped distribution parts (`PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.moe-678.workers.dev/components/BarChart), [Bars](https://tensquads-ui-preview.moe-678.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.moe-678.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.moe-678.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.moe-678.workers.dev/components/StatTile). |
+| Chart series, sparklines and chart progress bars | `--ts-chart-accent` (hover `--ts-chart-accent-hover`) for the primary data series, `--ts-chart-comparison-fill` with `--ts-chart-comparison-edge` for comparison series, and `--ts-chart-dist-*` for stepped distribution parts (`PLAN.md` D43). See the component docs for [BarChart](https://tensquads-ui-preview.moe-678.workers.dev/components/BarChart), [LineChart](https://tensquads-ui-preview.moe-678.workers.dev/components/LineChart), [Bars](https://tensquads-ui-preview.moe-678.workers.dev/components/Bars), [Distribution](https://tensquads-ui-preview.moe-678.workers.dev/components/Distribution), [ScatterPlot](https://tensquads-ui-preview.moe-678.workers.dev/components/ScatterPlot) and [StatTile](https://tensquads-ui-preview.moe-678.workers.dev/components/StatTile). |
 | Modal backdrop | `--ts-backdrop` |
 
 Do not use the raw scales (`--ts-blue-*`, `--ts-gray-*`, `--ts-pink-*` and so on) for UI. The library uses them inside components. `--ts-pink-*` is unused; keep it unused.
+
+Choose a chart by the question:
+
+| The question | Chart |
+|---|---|
+| How did a few days or hours go (up to about 14 points)? | `BarChart` |
+| How did a long period go? | `LineChart` with one series |
+| Are we ahead of the last period? | `LineChart` with two series: the period asked about, then the comparison, dashed |
+| Who is ahead, or which amount is larger? | `Bars` |
+| What are the parts of a whole? | `Distribution` |
+
+For more than two amounts over time, use a table or two charts.
 
 ### Radius
 
