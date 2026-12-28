@@ -1,0 +1,20 @@
+{
+  "id": "@tensquads/ui@0.31.0",
+  "filename": "tensquads-ui-0.31.0.tgz",
+  "cli": "tensquads-ui adds screens and prints component pages from @tensquads/ui. It needs no network.\nInstall it in your app first: npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz\n\n  list [--json]                                Show the templates.\n    npx tensquads-ui list\n  add <template> [dir] [--force] [--dry-run]   Copy a template into your app. The default dir is src/tensquads.\n    npx tensquads-ui add dashboard\n  docs [Component]                             Print one component page, or the index.\n    npx tensquads-ui docs StatTile\n  copy-portraits <dir>                         Copy the squadmate portraits into a public folder.\n    npx tensquads-ui copy-portraits public/squadmates/portraits\n  --help                                       Show this text.\n    npx tensquads-ui --help\n",
+  "docs": {
+    "README.md": [
+      "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz",
+      "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz"
+    ],
+    "DESIGN.md": [
+      "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz"
+    ],
+    "llms.txt": [
+      "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz"
+    ],
+    ".agents/skills/tensquads-ui/SKILL.md": [
+      "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz"
+    ]
+  }
+}
