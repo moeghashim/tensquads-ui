@@ -405,10 +405,14 @@ describe("BarChart", () => {
 				"utf8",
 			);
 			const onError = vi.fn();
-			const { getByText } = render(<TensquadsRenderer stream={fixture} locale={locale} onError={onError} />);
+			const { container, getByText } = render(
+				<TensquadsRenderer stream={fixture} locale={locale} onError={onError} />,
+			);
+			// The card has the title of the chart, so it shows one time (PLAN.md D84).
 			expect(
-				getByText(locale === "en" ? "Revenue" : "الإيرادات", { selector: ".ts-titled-chart__title" }),
+				getByText(locale === "en" ? "Revenue" : "الإيرادات", { selector: ".ts-card__title" }),
 			).toBeInTheDocument();
+			expect(container.querySelector(".ts-titled-chart__title")).toBeNull();
 			expect(onError).toHaveBeenCalledWith([]);
 			cleanup();
 		}

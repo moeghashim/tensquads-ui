@@ -83,3 +83,65 @@ describe("Card", () => {
 		}
 	});
 });
+
+describe("a chart in a card with the same title", () => {
+	const line = (label: string) => `LineChart(["a"], [{label: "x", values: [1]}], null, "${label}")`;
+	const bar = (label: string) => `BarChart([{label: "a", value: 1}], null, null, "${label}")`;
+	const titles = (program: string) => {
+		const view = render(<TensquadsRenderer stream={program} />);
+		return [...view.container.querySelectorAll(".ts-card__title, .ts-titled-chart__title")].map(
+			(element) => element.textContent,
+		);
+	};
+
+	it.each([
+		["LineChart", line],
+		["BarChart", bar],
+	])("shows the title of a %s one time, at any depth", (_name, chart) => {
+		expect(titles(`root = Card("Sales", null, null, [${chart(" Sales ")}])`)).toEqual(["Sales"]);
+		cleanup();
+		expect(
+			titles(`root = Card("Sales", null, null, [inner])\ninner = Card("By day", null, null, [${chart("Sales")}])`),
+		).toEqual(["Sales", "By day"]);
+		cleanup();
+		expect(titles(`root = Card("Sales", null, null, [${chart("Orders")}])`)).toEqual(["Sales", "Orders"]);
+	});
+
+	it("keeps the accessible name of the chart", () => {
+		const view = render(<TensquadsRenderer stream={`root = Card("Sales", null, null, [${line("Sales")}])`} />);
+		expect(view.getByRole("slider", { name: "Sales" })).toBeTruthy();
+	});
+
+	it("hides no caption of a chart outside a card", () => {
+		expect(titles(`root = ${bar("Sales")}`)).toEqual(["Sales"]);
+	});
+});
+
+describe("a card inside a card", () => {
+	it.each([
+		["flush", { "data-variant": "default", className: "ts-card ts-card--flush" }],
+		["inset", { "data-variant": "inset", className: "ts-card" }],
+	])("keeps its padding inside a %s card", (_name, outer) => {
+		const css = readFileSync(join(import.meta.dirname, "../../styles/card.css"), "utf8");
+		// The selectors that take the padding away from a part of a card.
+		const zero = [...css.matchAll(/^\s*([^{}@/]+?)\s*\{ (?:padding|padding-inline): 0; \}/gm)].map(
+			(rule) => rule[1]!,
+		);
+		const { container } = render(
+			<section {...outer}>
+				<div className="ts-card__body">
+					<section className="ts-card">
+						<header className="ts-card__header" />
+						<div className="ts-card__body" />
+						<footer className="ts-card__footer" />
+					</section>
+				</div>
+			</section>,
+		);
+		const inner = [...container.querySelectorAll(".ts-card .ts-card > *")];
+		expect(zero.length).toBeGreaterThan(0);
+		for (const part of inner) expect(zero.filter((selector) => part.matches(selector))).toEqual([]);
+		const own = container.querySelector(".ts-card > .ts-card__body")!;
+		expect(zero.some((selector) => own.matches(selector))).toBe(true);
+	});
+});
