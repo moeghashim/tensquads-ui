@@ -93,12 +93,14 @@ function runs(values: readonly (number | null)[], count: number) {
 }
 
 function isRTL(element: Element) {
-	const direction = getComputedStyle(element).direction || element.closest("[dir]")?.getAttribute("dir");
-	return direction === "rtl";
+	try {
+		return element.matches(":dir(rtl)");
+	} catch {
+		return getComputedStyle(element).direction === "rtl";
+	}
 }
 
 type TimeLayout = {
-	rtl: boolean;
 	step: number;
 	width: number;
 	labelWidth: number;
@@ -145,7 +147,6 @@ function useTimeLayout(labels: readonly string[]) {
 			const right = chartWidth - left - width;
 			const rtl = isRTL(plot);
 			const next: TimeLayout = {
-				rtl,
 				step: leastStep(count),
 				width,
 				labelWidth: Math.min(measured, chartWidth),
@@ -155,7 +156,6 @@ function useTimeLayout(labels: readonly string[]) {
 			while (next.step < count && !fits(count, next)) next.step++;
 			setLayout((previous) =>
 				previous &&
-				previous.rtl === next.rtl &&
 				previous.step === next.step &&
 				previous.width === next.width &&
 				previous.labelWidth === next.labelWidth &&
@@ -167,17 +167,11 @@ function useTimeLayout(labels: readonly string[]) {
 		};
 		const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
 		observer?.observe(plot);
-		// Inherited direction can change without resizing the plot.
-		const directionObserver = new MutationObserver(update);
-		for (let node: HTMLElement | null = plot; node; node = node.parentElement) {
-			directionObserver.observe(node, { attributeFilter: ["dir", "class", "style"] });
-		}
 		update();
 		void document.fonts?.ready.then(update);
 		return () => {
 			cancelled = true;
 			observer?.disconnect();
-			directionObserver.disconnect();
 		};
 	}, [count, longest]);
 	return { plotRef, measureRef, longest, layout };
@@ -420,7 +414,6 @@ export function LineChart({
 					))}
 					<span
 						ref={revealRef}
-						dir={layout ? (layout.rtl ? "rtl" : "ltr") : undefined}
 						className="ts-line-chart__lines ts-motion-reveal"
 						data-ts-pending={pending ? "" : undefined}
 						data-ts-play={visible ? "" : undefined}

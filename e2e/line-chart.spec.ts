@@ -4,6 +4,19 @@ import { expectNoHorizontalScroll, openPreview } from "./helpers/preview";
 
 const route = "/components/LineChart";
 
+async function expectLineStart(plot: Locator, direction: string) {
+	await expect
+		.poll(() =>
+			plot.evaluate((element, dir) => {
+				const line = element.querySelector<SVGPathElement>(".ts-line-chart__line")!;
+				const start = line.getPointAtLength(0).matrixTransform(line.getScreenCTM()!);
+				const bounds = element.getBoundingClientRect();
+				return Math.abs(start.x - (dir === "rtl" ? bounds.right : bounds.left));
+			}, direction),
+		)
+		.toBeLessThan(1);
+}
+
 /** The smallest space between two time labels of one chart, in pixels. */
 const labelSpace = (chart: Locator) =>
 	chart.locator(".ts-line-chart__times > span[data-placed]").evaluateAll((labels) => {
@@ -116,13 +129,7 @@ test("LineChart time runs from the right in RTL and the arrow keys follow", asyn
 	await expect(times.first()).toHaveAttribute("data-placed", "");
 	for (const direction of ["ltr", "rtl"]) {
 		await chart.evaluate((element, dir) => element.setAttribute("dir", dir), direction);
-		const startsOnRight = await plot.evaluate((element) => {
-			const line = element.querySelector<SVGPathElement>(".ts-line-chart__line")!;
-			const start = line.getPointAtLength(0).matrixTransform(line.getScreenCTM()!);
-			const bounds = element.getBoundingClientRect();
-			return start.x > bounds.left + bounds.width / 2;
-		});
-		expect(startsOnRight).toBe(direction === "rtl");
+		await expectLineStart(plot, direction);
 		await page.keyboard.press(direction === "rtl" ? "ArrowLeft" : "ArrowRight");
 		await expect(plot).toHaveAttribute("aria-valuenow", "1");
 		await page.keyboard.press("Home");
@@ -130,7 +137,7 @@ test("LineChart time runs from the right in RTL and the arrow keys follow", asyn
 	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 });
 
-test("LineChart keeps day one at inline start when CSS direction changes", async ({ page }) => {
+test("LineChart keeps day one at inline start when dir changes", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 	const chat = page.locator(".line-chart-preview__chat");
 	const plot = chat.getByRole("slider", { name: "Sales by day in SAR" });
@@ -139,9 +146,10 @@ test("LineChart keeps day one at inline start when CSS direction changes", async
 	await expect(first).toHaveText("1");
 	const cursor = plot.locator('.ts-line-chart__dot[data-kind="cursor"][data-series="0"]');
 	for (const direction of ["ltr", "rtl", "ltr"]) {
-		await chat.locator('[data-slot="line-chart"]').evaluate((element, dir) => {
-			element.style.direction = dir;
+		await chat.locator('[data-slot="line-chart"]').evaluate((element: HTMLElement, dir) => {
+			element.dir = dir;
 		}, direction);
+		await expectLineStart(plot, direction);
 		const area = (await plot.boundingBox())!;
 		const start = direction === "rtl" ? area.x + area.width : area.x;
 		const label = (await first.boundingBox())!;
@@ -150,11 +158,6 @@ test("LineChart keeps day one at inline start when CSS direction changes", async
 		await expect(plot).toHaveAttribute("aria-valuetext", "1: This month 900, Last month 960");
 		const dot = (await cursor.boundingBox())!;
 		expect(Math.abs(dot.x + dot.width / 2 - start)).toBeLessThan(1);
-		const endpoint = await plot.locator(".ts-line-chart__line").first().evaluate((element) => {
-			const line = element as SVGPathElement;
-			return line.getPointAtLength(0).matrixTransform(line.getScreenCTM()!).x;
-		});
-		expect(Math.abs(endpoint - start)).toBeLessThan(1);
 	}
 	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 });
