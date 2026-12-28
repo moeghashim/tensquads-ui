@@ -1,0 +1,171 @@
+{
+  "commit": "4cbe02dd0d4d85874f9110e50758747002b393fd",
+  "verifiedFiles": 422,
+  "changed": [
+    "design/ATTRIBUTION.md",
+    "design/MANIFEST.json",
+    "design/logo/app-icon-512.png",
+    "design/logo/app-icon.svg",
+    "design/logo/apple-touch-icon.png",
+    "design/logo/favicon-16.png",
+    "design/logo/favicon-32.png",
+    "design/logo/favicon.svg",
+    "design/logo/logo-512.png",
+    "design/logo/logo-dark-512.png",
+    "design/logo/logo-dark.svg",
+    "design/logo/logo-mono-reversed.svg",
+    "design/logo/logo-mono.svg",
+    "design/logo/logo.svg",
+    "design/logo/wordmark-dark.svg",
+    "design/logo/wordmark-mono-reversed.svg",
+    "design/logo/wordmark-mono.svg",
+    "design/logo/wordmark.svg"
+  ],
+  "downloads": [
+    {
+      "path": "design/logo/app-icon-512.png",
+      "status": 200,
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "e75ab210d9562c769c1bc8bd0cea113089956018d7ca5b26c9ae1411d3c5146a"
+    },
+    {
+      "path": "design/logo/app-icon.svg",
+      "status": 200,
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "6b44946f52a36c71b5b4b5d4862b07c3effbd38954737ada7ee6936e9c083622"
+    },
+    {
+      "path": "design/logo/apple-touch-icon.png",
+      "status": 200,
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "fb23a0c798b8d8dc15de8275742e6a967ad7ad36cb67009c01be9bfab0d94dec"
+    },
+    {
+      "path": "design/logo/favicon-16.png",
+      "status": 200,
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "1642f8dfe591b21c3e57885186ea6d17581ec2399d0ff1d794f3c033fe7915cc"
+    },
+    {
+      "path": "design/logo/favicon-32.png",
+      "status": 200,
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "130e0a927ae520539694c763d596894aa3bb12e8f7822db46ef3b3a1a062ec7f"
+    },
+    {
+      "path": "design/logo/favicon.svg",
+      "status": 200,
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "1c35b872ad3ec06b36925e9ea8bed87e5fb143e6398e9a7e5b8949f88a802fd1"
+    },
+    {
+      "path": "design/logo/logo-512.png",
+      "status": 200,
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "66026f25f1919541e23eca5d361f9481b8f7797db795e2151a1a3ef72176d8f1"
+    },
+    {
+      "path": "design/logo/logo-dark-512.png",
+      "status": 200,
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d664e3d3e24b701c3a88a000af36e21658b64d35c901f9156ba11ce36b4c8cd6"
+    },
+    {
+      "path": "design/logo/logo-dark.svg",
+      "status": 200,
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "8b6c1b6733633269a431c86c3beec2d8b29bdacd7286c3fcb98a8176b95153b9"
+    },
+    {
+      "path": "design/logo/logo-mono-reversed.svg",
+      "status": 200,
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "15e1541b91a276b1eff3f0b1a24f3f11250833c285ca68f24a5ae1721b637804"
+    },
+    {
+      "path": "design/logo/logo-mono.svg",
+      "status": 200,
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "25bb27e8710f80b3d4027582ffdf9d890695317bb26ec08ea6f5f626c89d8de2"
+    },
+    {
+      "path": "design/logo/logo.svg",
+      "status": 200,
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "709783bc3c9fc0f060113acecbeb5978088f47b4bee4f7abb147ed3aa241b7dc"
+    },
+    {
+      "path": "design/logo/wordmark-dark.svg",
+      "status": 200,
+      "size": [
+        492,
+        112
+      ],
+      "sha256": "578f6e3b335f3e90755ed15d5eb33eace77a46861aa8174762fef99a97b24212"
+    },
+    {
+      "path": "design/logo/wordmark-mono-reversed.svg",
+      "status": 200,
+      "size": [
+        492,
+        112
+      ],
+      "sha256": "7d28833736bea34e212ee2a60aff3b1b787d09f62bd96b614219fb2cb1a530f4"
+    },
+    {
+      "path": "design/logo/wordmark-mono.svg",
+      "status": 200,
+      "size": [
+        492,
+        112
+      ],
+      "sha256": "cab8cd7ecb718cb9280601a68bb02244b3b080911698ec8ac9bafea10bf5bdaa"
+    },
+    {
+      "path": "design/logo/wordmark.svg",
+      "status": 200,
+      "size": [
+        492,
+        112
+      ],
+      "sha256": "74949983bb32b24f424dd7ccef0e3bca685cb9620783098a493e7f3533704e12"
+    }
+  ],
+  "axe": []
+}
