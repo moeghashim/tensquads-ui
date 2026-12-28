@@ -59,6 +59,8 @@ Motion recipe: Reveal once in view (`--ts-duration-enter`, `--ts-ease-enter`). T
 
 ## OpenUI
 
+For long periods or comparisons between periods, `buildSystemPrompt` asks the model to draw the chart whenever daily or weekly values are available. If the prompt includes `StatTile`, it also asks the model to place the chart below any tiles showing totals.
+
 Use `LineChart(labels, series, highlight?, label?, locale?)`. The schema allows one or two series. `key` is optional. If you omit `locale`, the chart uses the OpenUI locale or falls back to `"en"`. See [OpenUI chart captions](../Card/Card.md#openui-chart-captions) for how `label` interacts with card titles. Axis labels group thousands in both locales, as in 10,000 and ١٠٬٠٠٠.
 
 ```text

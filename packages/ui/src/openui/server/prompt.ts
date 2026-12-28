@@ -85,7 +85,12 @@ const CHOICES: readonly (readonly [
 		"A change over days or hours, up to about 14 points",
 		() => "BarChart. Name the bar that your text is about in `highlight`",
 	],
-	["LineChart", "More than about 14 points over time, or this period against the last", () => "LineChart"],
+	[
+		"LineChart",
+		"More than about 14 points over time, or this period against the last",
+		(ours) =>
+			`LineChart${ours.has("StatTile") ? ", below the tiles when you show totals" : ""}. Always draw it when you have the daily or weekly values`,
+	],
 	["Bars", "A ranking or comparison of amounts", () => "Bars"],
 	["Distribution", "Parts of a whole", () => "Distribution"],
 	["DataTable", "Records or options with several facts", () => "DataTable"],
