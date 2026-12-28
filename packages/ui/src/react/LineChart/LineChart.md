@@ -47,7 +47,7 @@ export function SalesAgainstLastMonth() {
 
 The value axis starts at zero. It starts higher only when every value is above two thirds of the largest value, for example ratings, and then the chart has no fill. The ticks are round numbers, whole for whole data, three to five of them. With negative values the axis holds zero, and the rule at zero is stronger.
 
-The chart never scrolls sideways. Time labels that do not fit are left out at even steps. The first label always shows. A time axis of more than 14 points shows about seven labels. With no values, the plot says "No data yet" or "لا توجد بيانات بعد".
+The chart never scrolls sideways. It measures every time label and uses the width of the widest one to decide how many fit. It always shows the first label and skips labels at even intervals when space is tight. With more than 14 points, it shows at most seven labels. With no values, the plot says "No data yet" or "لا توجد بيانات بعد".
 
 ## Reading a value
 

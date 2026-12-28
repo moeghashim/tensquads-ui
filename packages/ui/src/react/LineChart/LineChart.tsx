@@ -131,8 +131,12 @@ function useTimeLayout(labels: readonly string[]) {
 	const measureRef = useRef<HTMLDivElement>(null);
 	const [layout, setLayout] = useState<TimeLayout | null>(null);
 	const count = labels.length;
-	// Only the longest texts are measured, so a long axis adds no element for each point.
-	const longest = useMemo(() => [...new Set(labels)].sort((a, b) => b.length - a.length).slice(0, 8), [labels]);
+	// Texts of one length differ in width, so every distinct label is measured: each on its own line of one
+	// element, which is as wide as the widest line. A time label is drawn on one line, so a break is a space.
+	const texts = useMemo(
+		() => [...new Set(labels)].map((text) => text.replace(/\r\n|[\r\n\u2028\u2029]/g, " ")).join("\n"),
+		[labels],
+	);
 	useLayoutEffect(() => {
 		const plot = plotRef.current;
 		const measure = measureRef.current;
@@ -141,7 +145,7 @@ function useTimeLayout(labels: readonly string[]) {
 		const update = () => {
 			const width = plot.offsetWidth;
 			if (cancelled || width <= 0) return;
-			const measured = Math.max(0, ...Array.from(measure.children, (element) => element.clientWidth)) + 1;
+			const measured = measure.clientWidth + 1;
 			const chartWidth = plot.parentElement!.clientWidth;
 			const left = plot.offsetLeft;
 			const right = chartWidth - left - width;
@@ -173,8 +177,8 @@ function useTimeLayout(labels: readonly string[]) {
 			cancelled = true;
 			observer?.disconnect();
 		};
-	}, [count, longest]);
-	return { plotRef, measureRef, longest, layout };
+	}, [count, texts]);
+	return { plotRef, measureRef, texts, layout };
 }
 
 export function LineChart({
@@ -278,7 +282,7 @@ export function LineChart({
 	);
 	const open = shown && interactive;
 	const boxRef = useRef<HTMLSpanElement>(null);
-	const { plotRef, measureRef, longest, layout } = useTimeLayout(labels);
+	const { plotRef, measureRef, texts, layout } = useTimeLayout(labels);
 	const { ref: revealRef, pending, visible } = useRevealOnce<HTMLSpanElement>();
 
 	useLayoutEffect(() => {
@@ -493,9 +497,7 @@ export function LineChart({
 				</ul>
 			)}
 			<div ref={measureRef} className="ts-line-chart__measure" aria-hidden="true">
-				{longest.map((text) => (
-					<span key={text}>{text}</span>
-				))}
+				{texts}
 			</div>
 		</div>
 	);

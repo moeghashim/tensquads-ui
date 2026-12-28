@@ -68,7 +68,7 @@ test("LineChart reads out a value by pointer and keyboard", async ({ page }) => 
 test("LineChart time labels never touch and the page never scrolls sideways", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 	const charts = page.locator('.line-chart-preview [data-slot="line-chart"]');
-	await expect(charts).toHaveCount(5);
+	await expect(charts).toHaveCount(6);
 	for (const width of [1440, 390, 320]) {
 		await page.setViewportSize({ width, height: 900 });
 		for (const chart of await charts.all()) {
@@ -78,6 +78,43 @@ test("LineChart time labels never touch and the page never scrolls sideways", as
 		await expectNoHorizontalScroll(page);
 		expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 	}
+});
+
+// أ١٠ to أ١٧ are as long as أ٢٦ in characters and narrower as drawn.
+test("LineChart cuts no time label when labels of one length differ in width", async ({ page }) => {
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, route);
+	const chart = page
+		.locator('.line-chart-preview [data-slot="line-chart"]')
+		.filter({ has: page.getByRole("slider", { name: "التقييم في نصف سنة" }) });
+	await chart.scrollIntoViewIfNeeded();
+	await page.evaluate(() => document.fonts.ready);
+	for (const width of [1440, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		await expect
+			.poll(
+				() =>
+					chart.evaluate((element) => {
+						const bounds = element.getBoundingClientRect();
+						const labels = [...element.querySelectorAll(".ts-line-chart__times > span[data-placed]")];
+						return {
+							last: labels.at(-1)?.textContent,
+							cut: labels.some((label) => label.scrollWidth > label.clientWidth),
+							inside: labels.every((label) => {
+								const box = label.getBoundingClientRect();
+								return (
+									box.left >= bounds.left - 1 &&
+									box.right <= bounds.right + 1 &&
+									box.top >= bounds.top - 1 &&
+									box.bottom <= bounds.bottom + 1
+								);
+							}),
+						};
+					}),
+				{ message: `${width}px` },
+			)
+			.toEqual({ last: "أ٢٦", cut: false, inside: true });
+	}
+	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 });
 
 test("LineChart shows a tapped value and lets a swipe scroll the page", async ({ browser, baseURL }) => {

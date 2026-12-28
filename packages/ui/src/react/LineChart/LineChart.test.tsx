@@ -91,10 +91,18 @@ describe("LineChart", () => {
 		expect(container.querySelectorAll("*").length).toBeLessThan(60);
 	});
 
+	it("measures every distinct label on its own line of one element", () => {
+		const weeks = Array.from({ length: 26 }, (_, index) => `W${index + 1}`);
+		const { container } = render(<LineChart labels={[...weeks, "W1", "a\r\nb\nc"]} series={series([1, 2])} />);
+		const measure = container.querySelector(".ts-line-chart__measure")!;
+		expect(measure.children).toHaveLength(0);
+		expect(measure.textContent).toBe([...weeks, "a b c"].join("\n"));
+	});
+
 	it("fits three 72px time labels in a 240px chart shown at half scale", () => {
 		vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(240);
 		vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
-			return this.tagName === "SPAN" ? 72 : 240;
+			return this.classList.contains("ts-line-chart__measure") ? 72 : 240;
 		});
 		vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
 			return new DOMRect(0, 0, this.clientWidth / 2, 100);

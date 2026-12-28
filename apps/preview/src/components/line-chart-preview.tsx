@@ -4,7 +4,17 @@ import { ChatUserMessage } from "../../../../packages/ui/src/react/Chat/Chat";
 import { ChatReply } from "../../../../packages/ui/src/react/ChatReply/ChatReply";
 import { LineChart } from "../../../../packages/ui/src/react/LineChart/LineChart";
 import type { Locale } from "../../../../packages/ui/src/schemas/index";
-import { DECEMBER, monthDays, NOVEMBER, QUARTER, quarterDays, RATINGS, ratingWeeks } from "./line-chart-samples";
+import {
+	DECEMBER,
+	HALF_YEAR_RATINGS,
+	halfYearWeeks,
+	monthDays,
+	NOVEMBER,
+	QUARTER,
+	quarterDays,
+	RATINGS,
+	ratingWeeks,
+} from "./line-chart-samples";
 
 export const lineChartCopy = {
 	en: {
@@ -21,6 +31,8 @@ export const lineChartCopy = {
 		ratings: "Rating by week",
 		ratingsText: "From 4.3 to 4.8 in eight weeks. The week of 23 November had no reviews.",
 		rating: "Rating",
+		halfYear: "Rating over half a year",
+		halfYearText: "From 4.1 to 4.9 in 26 weeks.",
 		soFar: "This month so far",
 		soFarText: "SAR 36,610 in 28 days. December has 3 days left.",
 		fixture: "OpenUI fixture",
@@ -39,6 +51,8 @@ export const lineChartCopy = {
 		ratings: "التقييم الأسبوعي",
 		ratingsText: "من ٤٫٣ إلى ٤٫٨ في ثمانية أسابيع. لم تصل أي مراجعة في أسبوع ٢٣ نوفمبر.",
 		rating: "التقييم",
+		halfYear: "التقييم في نصف سنة",
+		halfYearText: "من ٤٫١ إلى ٤٫٩ في ٢٦ أسبوعًا.",
 		soFar: "هذا الشهر حتى الآن",
 		soFarText: "٣٦٬٦١٠ ر.س في ٢٨ يومًا. بقي من ديسمبر ٣ أيام.",
 		fixture: "عينة OpenUI",
@@ -81,6 +95,15 @@ export function LineChartPreview({ locale, stream }: { locale: Locale; stream: s
 					locale={locale}
 					labels={ratingWeeks(locale)}
 					series={[{ key: "rating", label: copy.rating, values: RATINGS }]}
+					formatValue={number.format}
+				/>
+			</Card>
+			<Card title={copy.halfYear} subtitle={copy.halfYearText}>
+				<LineChart
+					label={copy.halfYear}
+					locale={locale}
+					labels={halfYearWeeks(locale)}
+					series={[{ key: "rating", label: copy.rating, values: HALF_YEAR_RATINGS }]}
 					formatValue={number.format}
 				/>
 			</Card>
