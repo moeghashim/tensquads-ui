@@ -455,6 +455,8 @@ export type { InspectorAction, InspectorField, InspectorProps } from "./Inspecto
 export { Inspector } from "./Inspector/Inspector.js";
 export type { KbdGroupProps, KbdProps } from "./Kbd/Kbd.js";
 export { Kbd, KbdGroup } from "./Kbd/Kbd.js";
+export type { LineChartProps, LineChartSeries } from "./LineChart/LineChart.js";
+export { LineChart } from "./LineChart/LineChart.js";
 export type { LiveRun, LiveRunState, LiveRunsFilter, LiveRunsProps } from "./LiveRuns/LiveRuns.js";
 export { LiveRuns } from "./LiveRuns/LiveRuns.js";
 export type {

@@ -86,7 +86,7 @@ describe("the component list", () => {
 		const chat = signatures(buildSystemPrompt({ locale: "en", mode: "chat" })).map(([name]) => name);
 		const ui = signatures(buildSystemPrompt({ locale: "en" })).map(([name]) => name);
 		expect(chat).toEqual(chatNames);
-		expect(chat).toHaveLength(30);
+		expect(chat).toHaveLength(31);
 		expect(chat).toContain("LiveRuns");
 		expect(chat).not.toContain("TaskQueue");
 		expect([...ui].sort()).toEqual([...specs.keys()].sort());
