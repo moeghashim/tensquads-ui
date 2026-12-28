@@ -503,7 +503,9 @@
       "tasks": [
         "001-plan",
         "002-line-chart",
-        "003-accept"
+        "003-sync-logo",
+        "004-doorway-logo",
+        "005-accept"
       ]
     }
   ]
