@@ -6,7 +6,7 @@ Guided five-stage onboarding demo showing how Petra and the squad research a loc
 
 Stage guides: [Idea](#idea), [Market](#market), [Website](#website), [Menu](#menu), [Launch](#launch).
 
-A five-stage multi-agent onboarding journey with a sticky top bar (brand mark at inline start, a hand-built `nav` of five stage buttons centred, **Demo data** badge at inline end). Under the top bar the screen has two sides (PLAN.md D70):
+A five-stage multi-agent onboarding journey with a sticky top bar (doorway mark and brand name at inline start, a hand-built `nav` of five stage buttons centred, **Demo data** badge at inline end). Under the top bar the screen has two sides (PLAN.md D70):
 
 - **Work view** (inline start): the work of the current stage. From Market on, the **Petra bar** docks at its block end. It is the one place to talk to Petra.
 - **Build status rail** (inline end): a read-only `BuildStatus` panel. It shows "Step n of m", a stage meter, a "Now" card with the working squadmate, a title, a status line, a progress bar and an optional work scene, then the "Done" and "Next" lists. It has no text box and no button. "Full page" mode hides it. At `60rem` (960 px) and below it folds into a one-line status strip that opens the same panel in a `Drawer`.

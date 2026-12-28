@@ -12,7 +12,7 @@ const assets = import.meta.glob<string>(
 	},
 );
 
-export const signal = { light: logoLight, dark: logoDark };
+export const mark = { light: logoLight, dark: logoDark };
 export const wordmark = { light: wordmarkLight, dark: wordmarkDark };
 
 export function designAsset(path: string) {
