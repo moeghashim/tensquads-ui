@@ -88,19 +88,19 @@ test("LineChart cuts no time label when labels of one length differ in width", a
 		.filter({ has: page.getByRole("slider", { name: "التقييم في نصف سنة" }) });
 	await chart.scrollIntoViewIfNeeded();
 	const times = chart.locator(".ts-line-chart__times > span[data-placed]");
-	await expect(times.last()).toHaveText("أ٢٦");
 	await page.evaluate(() => document.fonts.ready);
 	for (const width of [1440, 390]) {
 		await page.setViewportSize({ width, height: 900 });
 		await expect
 			.poll(
 				() =>
-					times.evaluateAll((labels) =>
-						labels.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
-					),
+					times.evaluateAll((labels) => ({
+						last: labels.at(-1)?.textContent,
+						cut: labels.filter((label) => label.scrollWidth > label.clientWidth).map((label) => label.textContent),
+					})),
 				{ message: `${width}px` },
 			)
-			.toEqual([]);
+			.toEqual({ last: "أ٢٦", cut: [] });
 	}
 	expect((await axeBuilder(page).include("main").analyze()).violations).toEqual([]);
 });
