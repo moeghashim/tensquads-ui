@@ -268,7 +268,7 @@ describe("the prompt", () => {
 	it("lists LineChart with the figures and in the choice table", () => {
 		expect(CHAT_GROUPS[0]?.[1].map(([name]) => name)).toContain("LineChart");
 		expect(prompt()).toContain(
-			"| More than about 14 points over time, or this period against the last | LineChart |",
+			"| More than about 14 points over time, or this period against the last | LineChart, below the tiles",
 		);
 		expect(prompt()).toContain("| A change over days or hours, up to about 14 points | BarChart.");
 	});
