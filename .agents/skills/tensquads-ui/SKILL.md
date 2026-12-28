@@ -14,7 +14,7 @@ description: Build frontend interfaces and OpenUI streams with @tensquads/ui tha
 React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz
 ```
 
 ## Styles
