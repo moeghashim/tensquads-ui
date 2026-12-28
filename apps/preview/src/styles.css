@@ -16,6 +16,8 @@
 	.dashboard-component-preview__cards { display: grid; gap: var(--ts-space-4); }
 	.dashboard-component-preview__body { min-block-size: 8rem; display: grid; place-items: center; color: var(--ts-text-secondary); }
 	.dashboard-component-preview .ts-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.line-chart-preview__chat { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ts-space-4); min-inline-size: 0; padding: var(--ts-space-4); }
+	.line-chart-preview__chat > .ts-chat__user-message { justify-self: end; }
 	@media (max-width: 21.1875rem) { .dashboard-component-preview .ts-stat-grid { grid-template-columns: minmax(0, 1fr); } }
 	pre, code { direction: ltr; unicode-bidi: isolate; text-align: start; }
 	.copy-code-control { min-inline-size: 0; display: inline-flex; align-items: center; gap: var(--ts-space-2); }
