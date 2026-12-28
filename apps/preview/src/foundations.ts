@@ -37,7 +37,7 @@ export const colourGroups: { id: string; label: "coreRoles" | "statusColours" | 
 
 export function logoGroups(copy: DesignCopy) {
 	return [
-		{ title: copy.signal, files: ["logo.svg", "logo-dark.svg", "logo-512.png", "logo-dark-512.png"] },
+		{ title: copy.mark, files: ["logo.svg", "logo-dark.svg", "logo-512.png", "logo-dark-512.png"] },
 		{ title: copy.wordmark, files: ["wordmark.svg", "wordmark-dark.svg"] },
 		{
 			title: copy.oneColour,

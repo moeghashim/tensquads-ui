@@ -59,8 +59,19 @@
 	display: block;
 }
 
+/* Logo artwork colours, not theme tokens (PLAN.md D85). */
 .ob-brand-mark__accent {
-	fill: var(--ts-danger-solid);
+	fill: #e9806a;
+}
+
+[data-theme="dark"] .ob-brand-mark__accent {
+	fill: #f2927d;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .ob-brand-mark__accent {
+		fill: #f2927d;
+	}
 }
 
 /* Top bar */

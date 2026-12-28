@@ -335,7 +335,7 @@ test("the nested mascot motion page marks only its own sidebar link current", as
 	await expect(sidebar.getByRole("link", { name: "Mascots", exact: true })).not.toHaveAttribute("aria-current");
 });
 
-test("site header shows the Signal lockup and document links the app icon favicons", async ({ page, request }) => {
+test("site header shows the doorway lockup and document links the app icon favicons", async ({ page, request }) => {
 	await openPreview(page, enLight, "/");
 	const brand = page.getByRole("banner").getByRole("link", { name: "Design system" });
 	await expect(brand).toBeVisible();
@@ -345,6 +345,10 @@ test("site header shows the Signal lockup and document links the app icon favico
 	await expect(images).toHaveCount(2);
 	await expect(images.first()).toHaveAttribute("alt", "");
 	await expect(images.first()).toHaveAttribute("src", /wordmark/);
+	for (const image of await images.all()) {
+		await expect(image).toHaveAttribute("width", "492");
+		await expect(image).toHaveAttribute("height", "112");
+	}
 	await expect(images.first()).toBeVisible();
 	await expect.poll(() => images.first().evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 	await expect(images.nth(1)).toHaveAttribute("alt", "");
@@ -370,7 +374,7 @@ test("site header shows the Signal lockup and document links the app icon favico
 test("logo foundations page groups brand v2 assets and every download link returns 200", async ({ page, request }) => {
 	await openPreview(page, enLight, "/foundations/logo");
 	await expect(page.locator("main section h2")).toHaveText([
-		"Signal mark",
+		"Doorway mark",
 		"Lockup",
 		"One colour",
 		"App icon and favicons",
