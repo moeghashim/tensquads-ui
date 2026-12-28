@@ -1,0 +1,134 @@
+{
+  "390": {
+    "chartWidth": 288,
+    "labels": [
+      "أ١",
+      "أ٦",
+      "أ١١",
+      "أ١٦",
+      "أ٢١",
+      "أ٢٦"
+    ],
+    "cut": [],
+    "inside": true,
+    "gap": 32.796875,
+    "measureCount": 1,
+    "hidden": true,
+    "children": 0,
+    "lines": 26,
+    "width": 16,
+    "nodes": 22
+  },
+  "1440": {
+    "chartWidth": 778,
+    "labels": [
+      "أ١",
+      "أ٦",
+      "أ١١",
+      "أ١٦",
+      "أ٢١",
+      "أ٢٦"
+    ],
+    "cut": [],
+    "inside": true,
+    "gap": 130.796875,
+    "measureCount": 1,
+    "hidden": true,
+    "children": 0,
+    "lines": 26,
+    "width": 16,
+    "nodes": 22
+  },
+  "before": {
+    "chartWidth": 760,
+    "labels": [
+      "أ١",
+      "أ٦",
+      "أ١١",
+      "أ١٦",
+      "أ٢١",
+      "أ٢٦"
+    ],
+    "cut": [
+      [
+        "أ٢٦",
+        15,
+        14
+      ]
+    ],
+    "inside": true,
+    "gap": 130.796875,
+    "measureCount": 1,
+    "hidden": true,
+    "children": 8,
+    "lines": 1,
+    "width": 0,
+    "nodes": 30
+  },
+  "long": {
+    "chartWidth": 760,
+    "labels": [
+      "i000",
+      "i061",
+      "i122",
+      "WWWW",
+      "i244",
+      "i305"
+    ],
+    "cut": [],
+    "inside": true,
+    "gap": 77.984375,
+    "measureCount": 1,
+    "hidden": true,
+    "children": 0,
+    "lines": 365,
+    "width": 42,
+    "nodes": 25
+  },
+  "plain": {
+    "chartWidth": 760,
+    "labels": [
+      "Jan 1",
+      "Jan 2",
+      "Jan 3",
+      "Jan 4",
+      "Jan 5",
+      "Jan 6",
+      "Jan 7",
+      "Jan 8",
+      "Jan 9"
+    ],
+    "cut": [],
+    "inside": true,
+    "gap": 57.25,
+    "measureCount": 1,
+    "hidden": true,
+    "children": 0,
+    "lines": 9,
+    "width": 29,
+    "nodes": 29
+  },
+  "padded": {
+    "chartWidth": 760,
+    "labels": [
+      "Jan 1",
+      "Jan 2",
+      "Jan 3",
+      "Jan 4",
+      "Jan 5",
+      "Jan 6",
+      "Jan 7",
+      "Jan 8",
+      "Jan 9"
+    ],
+    "cut": [],
+    "inside": true,
+    "gap": 57.25,
+    "measureCount": 1,
+    "hidden": true,
+    "children": 0,
+    "lines": 9,
+    "width": 29,
+    "nodes": 29
+  }
+}

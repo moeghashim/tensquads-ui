@@ -1,0 +1,26 @@
+{
+  "package": "@tensquads/ui",
+  "version": "0.31.1",
+  "links": [
+    {
+      "file": "README.md",
+      "url": "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz"
+    },
+    {
+      "file": "README.md",
+      "url": "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz"
+    },
+    {
+      "file": "DESIGN.md",
+      "url": "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz"
+    },
+    {
+      "file": "llms.txt",
+      "url": "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz"
+    },
+    {
+      "file": ".agents/skills/tensquads-ui/SKILL.md",
+      "url": "https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz"
+    }
+  ]
+}
