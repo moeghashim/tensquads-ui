@@ -15,7 +15,7 @@ The look is in `comp/`: `chat-en-light.png` and `chat-ar-dark-390.png`. The figu
 
 ## Order
 
-002, then 005. 003 and 004 are the doorway logo (D85). They do not touch the files of 002.
+002, then 005. 003 and 004 are the doorway logo (D85). They do not touch the files of 002. 006 corrects the prompt after the check with two real models, and raises the version.
 
 ## Not in scope
 
