@@ -91,13 +91,14 @@ describe("CompetitorReportSchema", () => {
 		const schema = z.toJSONSchema(CompetitorReportWordsSchema) as unknown as { properties: Record<string, unknown> };
 		expect(Object.keys(schema.properties)).toEqual(["title", "summary", "actions", "findings", "gaps"]);
 		const missing: string[] = [];
-		const walk = (node: Record<string, any>, path: string) => {
-			for (const [name, child] of Object.entries<Record<string, any>>(node.properties ?? {})) {
+		type Node = { description?: string; items?: Node; properties?: Record<string, Node> };
+		const walk = (node: Node, path: string) => {
+			for (const [name, child] of Object.entries(node.properties ?? {})) {
 				if (!child.description) missing.push(`${path}${name}`);
 				walk(child.items ?? child, `${path}${name}.`);
 			}
 		};
-		walk(schema as Record<string, any>, "");
+		walk(schema as Node, "");
 		expect(missing).toEqual([]);
 	});
 });

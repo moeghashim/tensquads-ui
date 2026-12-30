@@ -125,11 +125,13 @@ function check(report: Report, context: z.RefinementCtx) {
 	cites(report.actions, "actions");
 	cites(report.findings, "findings");
 
-	const located: [Path, { lat?: number; lng?: number; price?: number }][] = [
-		...(report.owner ? ([[["owner"], report.owner]] as const) : []),
-		...report.places.map((item, index) => [["places", index], item] as const),
-	] as [Path, { lat?: number; lng?: number; price?: number }][];
+	type Located = { lat?: number; lng?: number; price?: number };
+	const located: [Path, Located | undefined][] = [
+		[["owner"], report.owner],
+		...report.places.map((item, index): [Path, Located] => [["places", index], item]),
+	];
 	for (const [path, item] of located) {
+		if (!item) continue;
 		if (item.lat !== undefined && item.lng === undefined) fail([...path, "lng"], "A latitude needs a longitude");
 		if (item.lng !== undefined && item.lat === undefined) fail([...path, "lat"], "A longitude needs a latitude");
 		if (item.price !== undefined && report.currency === undefined) {
