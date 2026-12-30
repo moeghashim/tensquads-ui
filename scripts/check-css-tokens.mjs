@@ -65,12 +65,46 @@ function hasDirectionAncestor(selector) {
 	return false;
 }
 
-export function findDirectionSelectors(css) {
+const directionFile = resolve(import.meta.dirname, "../packages/ui/src/styles/direction.css");
+
+function setsDirection(selector, block) {
+	const scoped = /^@scope \(\[dir="auto" i\]:dir\((ltr|rtl)\)\)$/.test(selector);
+	if (scoped) {
+		const scope = /^\{\s*:scope\s*(\{[^{}]*\})\s*\}/.exec(block);
+		if (!scope) return false;
+		block = scope[1];
+	} else if (
+		selector !== ':root, [dir="ltr" i]' &&
+		selector !== '[dir="rtl" i]' &&
+		!/^:where\(\[dir="auto" i\]\):dir\((ltr|rtl)\)$/.test(selector)
+	) {
+		return false;
+	}
+	return /^\{\s*(?:--ts-(?:dir|mirror|mirror-ltr|mirror-scale)\s*:[^;{}]+;\s*)+\}/.test(block);
+}
+
+function selectors(css, path) {
 	const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
+	const result = [];
+	for (const match of source.matchAll(/(?:^|[{};])([^{};]+)(?=\{)/g)) {
+		const selector = match[1].trim().replace(/\s+/g, " ");
+		if (path === directionFile && setsDirection(selector, source.slice(match.index + match[0].length))) continue;
+		result.push(selector);
+	}
+	return result;
+}
+
+export function findDirectionSelectors(css, path) {
 	const attribute = /\[\s*dir\s*(?:\]|[~|^$*]?=)/i;
-	return Array.from(source.matchAll(/(?:^|[{};])([^{};]+)(?=\{)/g), ([, selector]) =>
-		selector.trim().replace(/\s+/g, " "),
-	).filter((selector) => attribute.test(selector) || hasDirectionAncestor(selector));
+	return selectors(css, path).filter((selector) => attribute.test(selector) || hasDirectionAncestor(selector));
+}
+
+/**
+ * A rule of the library, a template or the gallery must not pick a side with `:dir()`: an app's CSS build can rewrite it into a list of languages.
+ * `direction.css` is the one file that reads the direction, and other rules use its values.
+ */
+export function findDirRules(css, path) {
+	return selectors(css, path).filter((selector) => /:(?:-moz-)?dir\s*\(/i.test(selector));
 }
 
 export async function checkDirectory(directory, find = findRawColors) {
@@ -80,7 +114,7 @@ export async function checkDirectory(directory, find = findRawColors) {
 		const path = join(directory, entry.name);
 		if (entry.isDirectory()) failures.push(...(await checkDirectory(path, find)));
 		else if (entry.isFile() && entry.name.endsWith(".css")) {
-			const violations = find(await readFile(path, "utf8"));
+			const violations = find(await readFile(path, "utf8"), path);
 			for (const violation of violations) failures.push(`${path}: ${violation}`);
 		}
 	}
@@ -105,11 +139,26 @@ async function run() {
 		...(await checkDirectory(galleryDirectory, findDirectionSelectors)),
 	];
 	if (directionFailures.length) {
-		console.error("Ancestor direction selectors found. Use :dir(rtl) on the element or a logical property:");
+		console.error(
+			"Ancestor direction selectors found. Use logical properties or var(--ts-dir) and var(--ts-mirror) from direction.css.",
+		);
 		for (const failure of directionFailures) console.error(`- ${failure}`);
 		process.exitCode = 1;
 	} else {
 		console.log("Styles use no ancestor direction selectors.");
+	}
+	const previewSource = fileURLToPath(new URL("../apps/preview/src/", import.meta.url));
+	const dirFailures = [
+		...(await checkDirectory(stylesDirectory, findDirRules)),
+		...(await checkDirectory(templatesDirectory, findDirRules)),
+		...(await checkDirectory(previewSource, findDirRules)),
+	];
+	if (dirFailures.length) {
+		console.error(":dir() found in styles. Use var(--ts-dir) or var(--ts-mirror) from direction.css:");
+		for (const failure of dirFailures) console.error(`- ${failure}`);
+		process.exitCode = 1;
+	} else {
+		console.log("Library, template and gallery styles pick no side with :dir().");
 	}
 }
 

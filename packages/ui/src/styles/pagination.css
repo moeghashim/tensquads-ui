@@ -84,8 +84,8 @@
 		block-size: var(--ts-icon-sm);
 	}
 
-	.ts-pagination__icon:dir(rtl) {
-		transform: scaleX(-1);
+	.ts-pagination__icon {
+		transform: var(--ts-mirror, none);
 	}
 
 	[data-slot="pagination-ellipsis"].ts-pagination__ellipsis {

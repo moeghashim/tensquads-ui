@@ -134,8 +134,8 @@
 		block-size: 100%;
 	}
 
-	.ts-citation-popover__link-icon > svg:dir(rtl) {
-		transform: scaleX(-1);
+	.ts-citation-popover__link-icon > svg {
+		transform: var(--ts-mirror, none);
 	}
 
 	.ts-citation-list {

@@ -68,6 +68,7 @@
 		inline-size: var(--ts-icon-xs);
 		block-size: var(--ts-icon-xs);
 		color: var(--ts-text-tertiary);
+		transform: var(--ts-mirror, none);
 		flex: none;
 		transition: transform var(--ts-duration-basic) var(--ts-ease-enter);
 	}
@@ -80,17 +81,7 @@
 	[data-slot="tree-item"].ts-tree__item[data-expanded]
 		> [data-slot="tree-label"].ts-tree__label
 		[data-slot="tree-indicator"].ts-tree__indicator {
-		transform: rotate(90deg);
-	}
-
-	[data-slot="tree-indicator"].ts-tree__indicator:dir(rtl) {
-		transform: scaleX(-1);
-	}
-
-	[data-slot="tree-item"].ts-tree__item[data-expanded]
-		> [data-slot="tree-label"].ts-tree__label
-		[data-slot="tree-indicator"].ts-tree__indicator:dir(rtl) {
-		transform: scaleX(-1) rotate(90deg);
+		transform: var(--ts-mirror,) rotate(90deg);
 	}
 
 	[data-slot="tree-checkbox"].ts-tree__checkbox {

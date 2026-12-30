@@ -580,11 +580,7 @@
 
 	.ts-rt-table[data-scrolled-inline] .ts-rt-pin-first {
 		border-inline-end: 1px solid var(--ts-border);
-		box-shadow: 4px 0 8px -4px var(--ts-alpha-10);
-	}
-
-	.ts-rt-table[data-scrolled-inline] .ts-rt-pin-first:dir(rtl) {
-		box-shadow: -4px 0 8px -4px var(--ts-alpha-10);
+		box-shadow: calc(4px * var(--ts-dir, 1)) 0 8px -4px var(--ts-alpha-10);
 	}
 
 	/* Column header sort button */
@@ -647,11 +643,7 @@
 	}
 
 	.ts-rt-icon--forward {
-		transform: scaleX(-1);
-	}
-
-	.ts-rt-icon--forward:dir(rtl) {
-		transform: none;
+		transform: var(--ts-mirror-ltr, none);
 	}
 
 	.ts-rt-menu-sub {

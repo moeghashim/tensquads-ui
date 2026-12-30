@@ -82,6 +82,8 @@
 	}
 
 	[data-slot="slider-thumb"] {
+		/* UI SDK picks this side with :dir(), which a build can rewrite. It is used with `thumbAlignment="edge"`. */
+		--slider-thumb-sign: calc(-1 * var(--ts-dir, 1));
 		box-sizing: border-box;
 		position: absolute;
 		inset-block-start: 50%;

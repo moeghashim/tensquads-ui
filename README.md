@@ -259,6 +259,8 @@ Set the document language and direction on `<html>`. Choose `data-theme="light"`
 <html lang="ar" dir="rtl" data-theme="dark">
 ```
 
+**Direction:** Library and template styles follow the nearest `dir`. Vite’s default rewrite of `:dir()` leaves explicit `ltr` and `rtl` values intact but can make your own `:dir()` rules and UI SDK’s `[data-mirror][aria-hidden]` rule follow the language. In browsers without `@scope`, the rewrite can also make charts in `dir="auto"` blocks follow the language instead of the text direction. To preserve `:dir()`, set `css: { lightningcss: { exclude: 4 } }` (Lightning CSS `Features.DirSelector`) in `vite.config.ts`.
+
 **Portraits:** Vite and webpack need no step for squadmate portraits. In Next.js, run `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the children of your root layout in `<SquadmatePortraits baseUrl="/squadmates/portraits">` from `@tensquads/ui/squadmates`.
 
 The font stylesheet bundles IBM Plex Sans, IBM Plex Sans Arabic, and JetBrains Mono. All three use the SIL Open Font License 1.1. See [font details](packages/ui/src/fonts/README.md).

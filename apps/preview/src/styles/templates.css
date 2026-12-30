@@ -130,8 +130,8 @@
 		stroke-linejoin: round;
 	}
 
-	.tpl-flip-rtl:dir(rtl) {
-		transform: scaleX(-1);
+	.tpl-flip-rtl {
+		transform: var(--ts-mirror, none);
 	}
 
 	.tpl-grid {
@@ -2186,10 +2186,6 @@
 
 	[data-play] :is(.mini-hbar, .mini-prog__fill, .mini-wf__bar, .mini-ob__track .is-active) {
 		animation: catalog-wipe var(--ts-duration-spring-smooth) var(--ts-ease-enter) both;
-	}
-
-	[data-play] :is(.mini-hbar, .mini-prog__fill, .mini-wf__bar, .mini-ob__track .is-active):dir(rtl) {
-		animation-name: catalog-wipe-rtl;
 	}
 
 	[data-play] :is(.mini-card-block, .mini-tbl__row, .mini-ld__pane, .mini-sheet__row, .mini-bubble, .mini-turn) {

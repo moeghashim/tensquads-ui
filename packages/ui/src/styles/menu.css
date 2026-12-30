@@ -14,10 +14,9 @@
 		color: var(--ts-text);
 		opacity: 1;
 		transform: none;
-		transform-origin: var(--transform-origin, var(--motion-popup-origin, 0%) 0%);
+		transform-origin: var(--transform-origin, var(--motion-popup-origin, calc(50% - 50% * var(--ts-dir, 1))) 0%);
 		transition: var(--motion-popup-transition, opacity var(--ts-duration-enter) var(--ts-ease-enter), transform var(--ts-duration-spring-snappy) var(--ts-spring-snappy));
 	}
-	:is([data-slot="menu-content"], [data-slot="menu-sub-content"]):dir(rtl) { --motion-popup-origin: 100%; }
 
 	:is([data-slot="menu-content"], [data-slot="menu-sub-content"]):is([data-starting-style], [data-ending-style]) {
 		opacity: 0;
@@ -108,7 +107,7 @@
 	}
 
 	[data-slot="menu-item-icon"] > svg { inline-size: 100%; block-size: 100%; }
-	[data-slot="menu-item-icon"][data-mirror]:dir(rtl) { scale: -1 1; }
+	[data-slot="menu-item-icon"][data-mirror] { scale: var(--ts-mirror-scale, none); }
 	[data-slot="menu-item"][data-has-icon] { gap: var(--ts-space-2); }
 	[data-slot="menu-content"][data-has-icons] :is([data-slot="menu-item"], [data-slot="menu-sub-trigger"], [data-slot="menu-trigger"]):not([data-has-icon])::before { content: ""; flex: 0 0 var(--ts-icon-sm); }
 

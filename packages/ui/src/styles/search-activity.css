@@ -110,11 +110,7 @@
 		inline-size: max(100%, 280px);
 		block-size: max(100%, 129.5px);
 		scale: var(--search-activity-scale);
-		transform-origin: 0 0;
-	}
-
-	.ts-search-activity__stage:dir(rtl) {
-		transform-origin: 100% 0;
+		transform-origin: calc(50% - 50% * var(--ts-dir, 1)) 0;
 	}
 
 	.ts-search-activity__lines {
@@ -125,8 +121,8 @@
 		overflow: visible;
 	}
 
-	.ts-search-activity__lines:dir(rtl) {
-		transform: scaleX(-1);
+	.ts-search-activity__lines {
+		transform: var(--ts-mirror, none);
 	}
 
 	/* An HTML ring, not an SVG circle: scaling a circle lays the drawing out again in every frame. */
@@ -172,15 +168,11 @@
 	 * source to the hub, so the path is a share of the stage and needs no layout.
 	 */
 	.ts-search-activity__packet {
-		--search-activity-sign: 1;
+		--search-activity-sign: var(--ts-dir, 1);
 		position: absolute;
 		inset: 0;
 		opacity: 0;
 		pointer-events: none;
-	}
-
-	.ts-search-activity__packet:dir(rtl) {
-		--search-activity-sign: -1;
 	}
 
 	.ts-search-activity__packet::before {
@@ -241,7 +233,7 @@
 	}
 
 	.ts-search-activity__pill {
-		--search-activity-shift: -50%;
+		--search-activity-shift: calc(-50% * var(--ts-dir, 1));
 		inset-inline-start: var(--search-activity-x);
 		inset-block-start: var(--search-activity-y);
 		position: absolute;
@@ -266,10 +258,6 @@
 		transition-property: border-color, box-shadow, color;
 		transition-duration: 180ms;
 		transition-timing-function: var(--ts-ease-basic);
-	}
-
-	.ts-search-activity__pill:dir(rtl) {
-		--search-activity-shift: 50%;
 	}
 
 	.ts-search-activity__pill[data-state="reading"] {
@@ -478,17 +466,8 @@
 	}
 
 	@keyframes ts-search-activity-type {
-		from { clip-path: inset(0 100% 0 0); }
+		from { clip-path: inset(0 calc(50% + 50% * var(--ts-dir, 1)) 0 calc(50% - 50% * var(--ts-dir, 1))); }
 		to { clip-path: inset(0); }
-	}
-
-	@keyframes ts-search-activity-type-rtl {
-		from { clip-path: inset(0 0 0 100%); }
-		to { clip-path: inset(0); }
-	}
-
-	.ts-search-activity__query-text[data-typing]:dir(rtl) {
-		animation-name: ts-search-activity-type-rtl;
 	}
 
 	@keyframes ts-search-activity-caret-run {
