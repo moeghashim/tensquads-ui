@@ -128,7 +128,7 @@ From the UI SDK skill, applied to every component:
 - Style only from `data-slot`, state attributes and CSS variables. No inline styles for state. No generated IDs in CSS.
 - Text contrast 4.5:1; control edges, focus rings and state fills 3:1. Focus ring 2px in the `ring` token (`#0169cc` light, `#0285ff` dark), offset 2px. A chat box shows focus on its text field with a dark edge and no ring (D71).
 - Lists are keyed by value or ID, never by index.
-- RTL needs no provider. Use logical CSS properties only (`inline-start`, never `left`).
+- RTL needs no provider. Use logical CSS properties only (`inline-start`, never `left`). One exception: a position that the browser or UI SDK measures or names as a physical side (`--active-tab-left`, `data-side="left"`, map and canvas coordinates) uses `left` or `right`, with a short comment. Never pick a side with `:dir()`: an app build can rewrite it into a list of languages. Use `--ts-dir` and `--ts-mirror` from `direction.css` (D86, task 005).
 - No hand-rolled `role=` for anything UI SDK ships.
 - Wrap, do not fork (D14): compose UI SDK roots and parts. Keep their part names, `data-slot` values, `render` prop and `value`/`onValueChange(value, details)` shape, and forward every other UI SDK prop, so the UI SDK docs stay true for our components and new upstream props reach consumers with no change here. Never copy UI SDK source.
 - A component UI SDK does not ship is built from `@ui-sdk/core` (`definePrimitive`, `createParts`), not hand-rolled.
