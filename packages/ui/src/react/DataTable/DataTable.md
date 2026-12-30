@@ -92,8 +92,6 @@ Sorting and pinning are React only: OpenUI tables are read-only.
 
 ## Print
 
-Each header and body cell exposes its column key in the `data-column` attribute.
-
 A printed table does not scroll: its cells wrap, a row stays on one page, the head repeats on the next page and no row shows a selection.
 
 ## OpenUI
@@ -147,6 +145,8 @@ Motion recipe: Reorder (`--ts-duration-enter`, `--ts-ease-move`) via the interna
 | `tone` | `"default" \| "success" \| "warning" \| "danger" \| "info" \| "caution"` | No | `"default"` | See [Badge tones](../Badge/Badge.md#props). |
 
 ### DataTableColumn
+
+Each header and body cell exposes its column key in the `data-column` attribute.
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |

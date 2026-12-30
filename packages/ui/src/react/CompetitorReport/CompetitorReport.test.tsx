@@ -199,6 +199,14 @@ describe("CompetitorReport", () => {
 		expect(document.querySelector(".ts-scatter-plot__detail-values")?.textContent).toBe(`${price} · 4.6`);
 	});
 
+	it("shows compact ticks for fractional dinar prices", () => {
+		const places = [1.2, 1.25, 1.3].map((price, index) => ({ ...full.places[index]!, price }));
+		draw({ ...full, places, owner: undefined, currency: "KWD" });
+		const ticks = document.querySelectorAll(".ts-scatter-plot__x-tick");
+		expect(ticks.length).toBeGreaterThan(1);
+		for (const tick of ticks) expect(tick.textContent).toMatch(/^1\.\d{1,3}$/);
+	});
+
 	it("fits all places and describes the gap without an invalid search radius", () => {
 		draw({ ...full, radiusKm: 0.1 });
 		expect(screen.getByText(/Machu compared 3 places/)).not.toHaveTextContent("within");
@@ -236,6 +244,23 @@ describe("CompetitorReport", () => {
 		unmount();
 		draw({ ...full, places: [full.places[0]!, unknown] });
 		expect(region("When they are open")).toBeNull();
+	});
+
+	it.each([
+		["en", "Thursday", "When they are open", "Hours, Thursday"],
+		["ar", "الخميس", "متى يفتحون", "ساعات العمل، الخميس"],
+	] as const)("labels the %s hours even without a common closing time", (locale, hoursDay, title, column) => {
+		const places = [
+			{ id: "a", name: "A", hours: hours(0, 24) },
+			{ id: "b", name: "B", hours: hours(9, 17) },
+		];
+		const report = { ...full, hoursDay, places };
+		const { rerender } = draw(report, { locale });
+		expect(within(screen.getByRole("region", { name: title })).getByText(hoursDay)).toBeInTheDocument();
+		expect(columns()).toContain(column);
+		rerender(<CompetitorReport locale={locale} report={{ ...report, places: places.slice(1) }} />);
+		expect(region(title)).toBeNull();
+		expect(columns()).toContain(column);
 	});
 
 	it("says nothing about closed hours when one place never closes", () => {

@@ -276,6 +276,12 @@ describe("findUnsupportedFigures", () => {
 
 	it.each([
 		["en", "Checked on 28 December 2026, December 28, 28th of Dec, 2026-12-28 and 28/12/2026. It is 2026.", []],
+		["en", "On 28 December. December 28.", []],
+		["en", "In December 28% of guests complained. December 28.5 and December 28 %.", ["28%", "28.5", "28 %"]],
+		["ar", "في ٢٨ ديسمبر. ديسمبر ٢٨.", []],
+		["ar", "في ديسمبر ٢٨٪ من الزبائن. ديسمبر ٢٨٫٥ وديسمبر ٢٨ ٪.", ["٢٨٪", "٢٨٫٥", "٢٨ ٪"]],
+		["en", "2026-12-28%", ["12", "28%"]],
+		["ar", "٢٠٢٦-١٢-٢٨٫٥", ["١٢", "٢٨٫٥"]],
 		["en", "28 guests came to 12 shops.", ["28", "12"]],
 		["en", "Checked on 28 November 2026 or 28 December 2025.", ["28", "28", "2025"]],
 		["ar", "تم التحقق في ٢٨ ديسمبر ٢٠٢٦ و٢٨/١٢/٢٠٢٦ و٢٨ من ديسمبر.", []],

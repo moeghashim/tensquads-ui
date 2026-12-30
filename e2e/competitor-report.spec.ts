@@ -120,6 +120,7 @@ test("the report prints on at most four A4 pages with no control and no cut text
 	});
 	expect(labelLines).toBeGreaterThan(1);
 	const table = report.getByRole("table", { name: "All places" });
+	await expect(table.getByRole("columnheader", { name: "Hours, Thursday" })).toBeVisible();
 	const numbers = table.locator("td.is-end");
 	await expect(numbers).toHaveCount(30);
 	const wrappedNumbers = () =>

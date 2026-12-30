@@ -183,7 +183,7 @@ function ReportView({
 		...(owner?.hours ? [{ id: ownerRow, label: text.yourShop, spans: owner.hours }] : []),
 	];
 	const closed = hoursShow ? closedTimes(timed.map((item) => item.hours)) : [];
-	const closedText =
+	const hoursSubtitle =
 		closed.length > 0
 			? closedSentence(locale, {
 					times:
@@ -197,7 +197,7 @@ function ReportView({
 					count: number(timed.length),
 					day: report.hoursDay,
 				})
-			: undefined;
+			: report.hoursDay;
 	const marked = gridGap(closed);
 
 	const missing = <span className="ts-competitor-report__missing">{text.notFound}</span>;
@@ -262,7 +262,7 @@ function ReportView({
 		},
 		{
 			key: "hours",
-			label: text.hoursColumn,
+			label: report.hoursDay ? [text.hoursColumn, report.hoursDay].join(text.list) : text.hoursColumn,
 			has: (item) => item.hours !== undefined,
 			cell: (item) => spans(item.hours!),
 		},
@@ -435,7 +435,7 @@ function ReportView({
 							<ScatterPlot
 								locale={locale}
 								xLabel={priceAxis(locale, report.priceItem, symbol)}
-								formatX={(value) => number(value, { maximumFractionDigits: 20 })}
+								formatX={(value) => number(value, { maximumSignificantDigits: 12 })}
 								yLabel={text.ratingAxis}
 								yDomain={[Math.max(0, Math.floor((lowest - 0.2) * 2) / 2), 5]}
 								highlight={you}
@@ -473,7 +473,7 @@ function ReportView({
 			)}
 
 			{hoursShow && (
-				<Card title={text.hours} aria-label={text.hours} subtitle={closedText}>
+				<Card title={text.hours} aria-label={text.hours} subtitle={hoursSubtitle}>
 					<HoursGrid
 						locale={locale}
 						caption={text.hours}
