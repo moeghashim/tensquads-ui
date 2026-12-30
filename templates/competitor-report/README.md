@@ -58,11 +58,11 @@ export default function Page() {
 
 `CompetitorReportPage` keeps the sent questions and the applied actions in memory. In your app, send the question to your agent in `onAsk`, start the work in `onAction` and return `false` when it fails, and keep `appliedActionIds` on your server.
 
-Until the library has its own report card, the card in the chat is a `Card` with a `Button`.
+The reply names the report by its id, and `ReportCard` reads its title, summary and date from `ReportDataProvider`.
 
 ## Components used
 
-`Chat`, `ChatHeader`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatComposer`, `Squadmate`, `Card`, `Button`, `CompetitorReport`.
+`Chat`, `ChatHeader`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatComposer`, `Squadmate`, `ReportCard`, `ReportDataProvider`, `CompetitorReport`.
 
 ## Layout
 

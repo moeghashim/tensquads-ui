@@ -163,7 +163,7 @@ Follow [Next.js App Router](../../../README.md#nextjs-app-router): import the fi
 ## OpenUI
 
 - Browser: `TensquadsRenderer` from `@tensquads/ui/openui` renders OpenUI Lang. Pass the chat locale ([renderer](../../../packages/ui/src/openui/TensquadsRenderer.md)). `onError` also gets `[]`, so check `errors.length > 0`. Calls take positional arguments in the order of the signature on the component page or in `/components.json`. Pass `null` to skip a non-nullable optional argument.
-- Server: `createChatHandler` from `@tensquads/ui/openui/server` is a chat route in one call. For a custom route use `readOpenUIRequest`, `buildSystemPrompt({ locale, mode: "chat" })` and `streamOpenUIResponse`, with `createAnthropicProvider` from `@tensquads/ui/openui/server/anthropic`. Install `@anthropic-ai/sdk@1.10.0` yourself. Keep keys on the server. See [OpenUI server](../../../README.md#openui-server).
+- Server: `createChatHandler` from `@tensquads/ui/openui/server` is a chat route in one call. For a custom route use `readOpenUIRequest`, `buildSystemPrompt({ locale, mode: "chat" })` and `streamOpenUIResponse`, with `createAnthropicProvider` from `@tensquads/ui/openui/server/anthropic`. Install `@anthropic-ai/sdk@1.10.0` yourself. For a component outside the chat set, pass `components: ["chat", "ReportCard"]`. Keep keys on the server. See [OpenUI server](../../../README.md#openui-server).
 - Another provider implements `OpenUIStreamProvider` ([Custom providers](../../../README.md#custom-providers-openuistreamprovider)). A test double:
 
 ```ts

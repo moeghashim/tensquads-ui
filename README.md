@@ -490,7 +490,7 @@ The handler reads and checks the request, builds the chat prompt in its locale, 
 | `persona` | The role and voice of the assistant. |
 | `data` | What the model may answer from: a value, or a function of `{ request, turns, locale }` that may be async. It goes into the prompt as JSON, after the fixed text, with a line that says it is data and not instructions. |
 | `rules` | One rule or a list of rules, added to the prompt. |
-| `components` | `"chat"` (default), `"all"`, or a list of names. An unknown name throws when the handler is created. |
+| `components` | `"chat"` (default), `"all"`, or a list of names, where `"chat"` stands for the chat set: `["chat", "ReportCard"]`. An unknown name throws when the handler is created. |
 | `sample` | Replaces the sample reply: a string, or a function of `{ request, turns, locale }`. Say in it that it is a sample. |
 
 Check who sends a request before you call the handler, and read `data` for that person only.
@@ -537,7 +537,7 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 
 - `locale` (`"en" | "ar"`, required): the language of the reply, the figures and the examples. The rules of the prompt are in English in both locales. For Arabic, pass `locale: "ar"` and send Arabic user content.
 - `mode` (`"ui" | "chat"`, default `"ui"`): `"ui"` returns OpenUI Lang only; `"chat"` teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md) (Markdown prose with fenced ```` ```openui ```` blocks).
-- `components` (`"chat" | "all" | readonly string[]`): the components that the prompt lists. With the built-in registry, the default is `"chat"` in `mode: "chat"` and `"all"` in `mode: "ui"`. `"chat"` is a set of 30 components that answer questions. In it, a long signature stops after the arguments that a chat needs; the arguments that it leaves out are optional. A list of names lists those components (with the same short signatures in chat mode), and an unknown name throws an error that says which names exist. Every component still works in a reply, also one that the prompt does not list.
+- `components` (`"chat" | "all" | readonly string[]`): the components that the prompt lists. With the built-in registry, the default is `"chat"` in `mode: "chat"` and `"all"` in `mode: "ui"`. `"chat"` is a set of 31 components that answer questions. In it, a long signature stops after the arguments that a chat needs; the arguments that it leaves out are optional. A list of names lists those components (with the same short signatures in chat mode). The entry `"chat"` in a list stands for the chat set, so `["chat", "ReportCard"]` adds one component to it. An unknown name throws an error that says which names exist. Every component still works in a reply, also one that the prompt does not list.
 - `library` (optional): custom OpenUI library. Supply `components` and `toSpec()`, as every lang-core library does. If the component names or prop schemas differ from the built-in registry, both modes default to `"all"`. If the library requires a root component, any selection must include it. Omit `library` to use the built-in server-safe component registry (no React required).
 - `persona` (optional): preamble placed before the rules to set the assistant's role and voice.
 - `extra` (optional): text appended at the end. Use it to add domain rules or steer the model toward named components:

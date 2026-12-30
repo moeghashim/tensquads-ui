@@ -417,6 +417,21 @@ describe("the prompt text", () => {
 		},
 	);
 
+	it.each(locales)('reads "chat" in a list as the chat set (%s)', (locale) => {
+		for (const mode of modes) {
+			const build = (components: "chat" | readonly string[]) => buildSystemPrompt({ locale, mode, components });
+			expect(build(["chat"])).toBe(build("chat"));
+			const added = build(["chat", "ReportCard"]);
+			expect(build(["ReportCard", "BarChart", "chat", "chat", "ReportCard"])).toBe(added);
+			expect(signatures(added).map(([name]) => name)).toEqual([...chatNames, "ReportCard"]);
+			expect(added.replace(/^.*ReportCard.*\n/gm, "").replace("\n\n### More", "")).toBe(build("chat"));
+		}
+		expect(() => buildSystemPrompt({ locale, components: ["chat", "Nothing"] })).toThrow(
+			'Unknown component "Nothing"',
+		);
+		expect(() => buildSystemPrompt({ locale, components: ["all"] })).toThrow('Unknown component "all"');
+	});
+
 	it.each(locales)("keeps the chat prompt at 14 KB or less (%s)", (locale) => {
 		expect(new TextEncoder().encode(buildSystemPrompt({ locale, mode: "chat" })).length).toBeLessThanOrEqual(
 			14 * 1024,

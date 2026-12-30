@@ -8,6 +8,7 @@ test("a report card opens from the keyboard, also in a locked reply", async ({ p
 	const old = page.getByRole("region", { name: "An old, locked reply" });
 	const open = old.getByRole("button", { name, exact: true });
 	await expect(old.getByText("Sent", { exact: true })).toBeVisible();
+	await expect(old.getByRole("button", { name: "Approve", exact: true })).toBeDisabled();
 	await expect(open).toBeEnabled();
 	await open.focus();
 	await page.keyboard.press("Enter");

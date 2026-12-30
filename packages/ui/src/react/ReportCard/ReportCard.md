@@ -51,7 +51,7 @@ The OpenUI call is `ReportCard(reportId)`:
 root = ReportCard("olaya-burgers")
 ```
 
-- To let a model use it, put `"ReportCard"` in `components` of `buildSystemPrompt` or `createChatHandler`, and list the ids in your instructions. The chat set of components does not include it.
+- To let a model use it, pass `components: ["chat", "ReportCard"]` to `createChatHandler` or `buildSystemPrompt`, and list the ids in your instructions. The chat set alone does not include it.
 - An id that the app does not have draws nothing while the reply streams. After the reply, one line says that the report is not available. The same line shows without a `ReportDataProvider`.
 - Opening a report is not an answer of the owner. It sends no turn and calls no `onAction`. It works in an old reply and in a locked reply.
 
