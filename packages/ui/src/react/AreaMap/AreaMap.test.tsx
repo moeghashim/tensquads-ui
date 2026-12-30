@@ -266,17 +266,26 @@ describe("AreaMap", () => {
 		vi.spyOn(maplibre, "loadMapLibre").mockResolvedValue({
 			Map: StreetMap,
 		} as unknown as Awaited<ReturnType<typeof maplibre.loadMapLibre>>);
-		try {
-			render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
-			await waitFor(() => expect(screen.getByRole("region")).toHaveAttribute("data-streets", "ready"));
-			// Without the kept drawing buffer a printed canvas is blank.
-			expect(options[0]?.canvasContextAttributes).toEqual({ preserveDrawingBuffer: true });
-			const stage = document.querySelector<HTMLElement>(".ts-area-map__stage")!;
-			stage.style.setProperty("--ts-map-print-width", width);
-			stage.style.setProperty("--ts-map-print-aspect", aspect);
+		// The browser can print as soon as the page says "ready". An observer runs right after that change of the DOM,
+		// before React runs passive effects, so the listener must be there already.
+		let printed = false;
+		const readiness = new MutationObserver(() => {
+			if (!document.querySelector('[data-streets="ready"]')) return;
+			readiness.disconnect();
 			setStyle.mockClear();
 			redraw.mockClear();
 			window.dispatchEvent(new Event("beforeprint"));
+			printed = true;
+		});
+		try {
+			readiness.observe(document.body, { subtree: true, attributeFilter: ["data-streets"] });
+			render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
+			const stage = document.querySelector<HTMLElement>(".ts-area-map__stage")!;
+			stage.style.setProperty("--ts-map-print-width", width);
+			stage.style.setProperty("--ts-map-print-aspect", aspect);
+			await waitFor(() => expect(printed).toBe(true));
+			// Without the kept drawing buffer a printed canvas is blank.
+			expect(options[0]?.canvasContextAttributes).toEqual({ preserveDrawingBuffer: true });
 			expect(stage.style.inlineSize).toBe(expectedWidth);
 			expect(stage.style.blockSize).toBe(expectedHeight);
 			expect(setStyle).toHaveBeenCalledOnce();
@@ -285,6 +294,7 @@ describe("AreaMap", () => {
 			expect(stage.style.inlineSize).toBe("");
 			expect(stage.style.blockSize).toBe("");
 		} finally {
+			readiness.disconnect();
 			vi.restoreAllMocks();
 			vi.unstubAllGlobals();
 		}

@@ -165,7 +165,8 @@ export function useStreets({
 
 	// Paper has another width than the screen, and no observer runs before the browser prints. So the map takes its
 	// size on paper and draws itself, with the colors that the page has for print, while the event runs.
-	useEffect(() => {
+	// A layout effect, so that the listeners are there when the page says "ready".
+	useLayoutEffect(() => {
 		const stage = host.current?.parentElement;
 		if (!created || !stage || status !== "ready") return;
 		const draw = (printing: boolean) => {
