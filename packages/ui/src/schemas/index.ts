@@ -3,6 +3,8 @@ import { WORKFLOW_KIND_FAMILY, WORKFLOW_KIND_ICON, WorkflowGraphSchema, Workflow
 
 export type { ChatAction, ChatActionTurn, ChatTurn } from "./chat.js";
 export * from "./platform.js";
+export type { CompetitorReportData } from "./report.js";
+export { CompetitorReportSchema, CompetitorReportWordsSchema, findUnsupportedFigures } from "./report.js";
 export type { WorkflowEdge, WorkflowGraph, WorkflowNode, WorkflowNodeFamily, WorkflowNodeKind } from "./workflow.js";
 export { WORKFLOW_KIND_FAMILY, WORKFLOW_KIND_ICON, WorkflowGraphSchema, WorkflowNodeKindSchema };
 

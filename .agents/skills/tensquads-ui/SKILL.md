@@ -14,7 +14,7 @@ description: Build frontend interfaces and OpenUI streams with @tensquads/ui tha
 React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.32.0/tensquads-ui.tgz
 ```
 
 ## Styles
@@ -101,7 +101,9 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 | Live squad runs | `LiveRuns` |
 | Steps of one run, stages | `AgentRun`, `ActivityFeed`, `BuildStatus` |
 | Chat | `add live-chat`; `Chat`, `ChatReply` |
+| A question from a page you read | `AskBar` |
 | Places on a map | `AreaMap` |
+| Rival study | `CompetitorReport` |
 | Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
 | Navigation in the app shell | `Sidebar` |
 
@@ -161,7 +163,7 @@ Follow [Next.js App Router](../../../README.md#nextjs-app-router): import the fi
 ## OpenUI
 
 - Browser: `TensquadsRenderer` from `@tensquads/ui/openui` renders OpenUI Lang. Pass the chat locale ([renderer](../../../packages/ui/src/openui/TensquadsRenderer.md)). `onError` also gets `[]`, so check `errors.length > 0`. Calls take positional arguments in the order of the signature on the component page or in `/components.json`. Pass `null` to skip a non-nullable optional argument.
-- Server: `createChatHandler` from `@tensquads/ui/openui/server` is a chat route in one call. For a custom route use `readOpenUIRequest`, `buildSystemPrompt({ locale, mode: "chat" })` and `streamOpenUIResponse`, with `createAnthropicProvider` from `@tensquads/ui/openui/server/anthropic`. Install `@anthropic-ai/sdk@1.10.0` yourself. Keep keys on the server. See [OpenUI server](../../../README.md#openui-server).
+- Server: `createChatHandler` from `@tensquads/ui/openui/server` is a chat route in one call. For a custom route use `readOpenUIRequest`, `buildSystemPrompt({ locale, mode: "chat" })` and `streamOpenUIResponse`, with `createAnthropicProvider` from `@tensquads/ui/openui/server/anthropic`. Install `@anthropic-ai/sdk@1.10.0` yourself. For a component outside the chat set, pass `components: ["chat", "ReportCard"]`. Keep keys on the server. See [OpenUI server](../../../README.md#openui-server).
 - Another provider implements `OpenUIStreamProvider` ([Custom providers](../../../README.md#custom-providers-openuistreamprovider)). A test double:
 
 ```ts

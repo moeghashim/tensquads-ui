@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 import { AgentSlugSchema, type Locale } from "../../schemas/index.js";
 import { createServerLibrary, getServerComponentSpecs } from "./registry.js";
 
+/** A list can hold "chat", which stands for the chat set: `["chat", "ReportCard"]`. */
 export type PromptComponents = "chat" | "all" | readonly string[];
 
 /** The parts of an OpenUI library that the prompt reads. */
@@ -70,7 +71,7 @@ const INPUTS = CHAT_GROUPS.flatMap(([title, members]) =>
 const CHOICES: readonly (readonly [
 	component: string,
 	answer: string,
-	use: (ours: ReadonlySet<string>) => string | undefined,
+	use: (ours: ReadonlySet<string>, chat: boolean) => string | undefined,
 ])[] = [
 	[
 		"StatTile",
@@ -95,6 +96,11 @@ const CHOICES: readonly (readonly [
 	["Distribution", "Parts of a whole", () => "Distribution"],
 	["DataTable", "Records or options with several facts", () => "DataTable"],
 	["Timeline", "What happened, by date", () => "Timeline"],
+	[
+		"ReportCard",
+		"A full report of the host",
+		(_, chat) => (chat ? "One or two sentences, then ReportCard" : "ReportCard"),
+	],
 	["LiveRuns", "What the squad is doing now", () => "LiveRuns"],
 	[
 		"ApprovalCard",
@@ -266,14 +272,13 @@ export function selectComponents(components: PromptComponents, available: readon
 		present.has(name),
 	);
 	if (components === "chat") return grouped;
-	if (components !== "all") {
-		for (const name of components) {
-			if (!present.has(name)) {
-				throw new Error(`Unknown component "${name}". The components are: ${available.join(", ")}.`);
-			}
+	const listed = components === "all" ? available : components.flatMap((name) => (name === "chat" ? grouped : [name]));
+	for (const name of listed) {
+		if (!present.has(name)) {
+			throw new Error(`Unknown component "${name}". The components are: ${available.join(", ")}.`);
 		}
 	}
-	const wanted = components === "all" ? present : new Set(components);
+	const wanted = new Set(listed);
 	return [...grouped, ...available.filter((name) => !CHAT_MEMBERS.has(name))].filter((name) => wanted.has(name));
 }
 
@@ -395,7 +400,8 @@ export function buildSystemPrompt({
 	if (spec.root && !names.includes(spec.root)) {
 		throw new Error(`Add the required root "${spec.root}" to components.`);
 	}
-	const short = selection === "chat" || (mode === "chat" && selection !== "all") ? shortSignatures([...ours]) : {};
+	const chatSet = selection === "chat" || (selection !== "all" && selection.includes("chat"));
+	const short = chatSet || (mode === "chat" && selection !== "all") ? shortSignatures([...ours]) : {};
 	const catalogue = componentSections(spec, names, short, unchanged.size > 0 && !spec.componentGroups?.length);
 	const chat = mode === "chat";
 	const { name: language, figures } = LANGUAGE[locale];
@@ -424,7 +430,7 @@ export function buildSystemPrompt({
 		'- Values: "text", 12.5, true, null, [list], {key: value}. Use each name that you define. Define each name that you use. Write the final values at once, never a placeholder.',
 	];
 	const choices = CHOICES.flatMap(([component, answer, use]) => {
-		const advice = ours.has(component) ? use(ours) : undefined;
+		const advice = ours.has(component) ? use(ours, chat) : undefined;
 		return advice ? [`| ${answer} | ${advice} |`] : [];
 	});
 	const table = choices.length > 0 ? ["## Choose", "| The answer is | Use |", "| --- | --- |", ...choices] : [];

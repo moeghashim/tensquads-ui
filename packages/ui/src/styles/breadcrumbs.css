@@ -52,8 +52,8 @@
 		block-size: 100%;
 	}
 
-	[data-slot="breadcrumbs-separator"].ts-breadcrumbs__separator svg:dir(rtl) {
-		transform: scaleX(-1);
+	[data-slot="breadcrumbs-separator"].ts-breadcrumbs__separator svg {
+		transform: var(--ts-mirror, none);
 	}
 
 	[data-slot="breadcrumbs-page"].ts-breadcrumbs__page {

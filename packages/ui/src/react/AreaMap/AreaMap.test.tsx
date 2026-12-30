@@ -127,6 +127,17 @@ describe("AreaMap", () => {
 		}
 	});
 
+	it("separates pins 11 m apart inside a 40 m search ring", () => {
+		const places = [
+			{ ...PLACES[1]!, ...at(90, 0.011) },
+			{ ...PLACES[2]!, ...at(90, 0.022) },
+		];
+		render(<AreaMap spot={SPOT} places={places} radiusKm={0.04} />);
+		const x = (name: string) => Number(pin(name).style.getPropertyValue("--ts-map-fx"));
+		// On a 280 px map span the two 28 px pins must not overlap.
+		expect(x("2, Olaya Smash House, dimmed") - x("1, Griddle & Co.")).toBeGreaterThanOrEqual(28 / 280);
+	});
+
 	// Math differs in the last digits between a server and a browser. Long decimals would not hydrate.
 	it("draws the ring with rounded positions", () => {
 		render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
@@ -211,6 +222,79 @@ describe("AreaMap", () => {
 			expect(remove).toHaveBeenCalledOnce();
 			expect(jumpTo).not.toHaveBeenCalled();
 		} finally {
+			vi.restoreAllMocks();
+			vi.unstubAllGlobals();
+		}
+	});
+
+	it.each([
+		["", "", "", ""],
+		["600px", "", "", ""],
+		["", "3", "", ""],
+		["600px", "3", "600px", "200px"],
+	])("redraws for print with width '%s' and aspect '%s'", async (width, aspect, expectedWidth, expectedHeight) => {
+		const redraw = vi.fn();
+		const setStyle = vi.fn();
+		const resize = vi.fn();
+		const options: Record<string, unknown>[] = [];
+		class StreetMap {
+			constructor(given: Record<string, unknown>) {
+				options.push(given);
+			}
+			jumpTo = vi.fn();
+			remove = vi.fn();
+			redraw = redraw;
+			resize = resize;
+			setStyle = setStyle;
+			setMissingStyleImageResolver = vi.fn();
+			on(event: string, listener: (data: unknown) => void) {
+				if (event === "sourcedata") listener({ sourceId: "streets", tile: { latestRawTileData: true } });
+				return { unsubscribe: vi.fn() };
+			}
+			once(event: string, listener: () => void) {
+				if (event === "load" || event === "style.load") listener();
+			}
+		}
+		vi.stubGlobal("WebGL2RenderingContext", class {});
+		vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+			getExtension: () => null,
+		} as unknown as WebGL2RenderingContext);
+		vi.spyOn(Element.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+			return Number.parseFloat(this.style.inlineSize) || 700;
+		});
+		vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(440);
+		vi.spyOn(maplibre, "loadMapLibre").mockResolvedValue({
+			Map: StreetMap,
+		} as unknown as Awaited<ReturnType<typeof maplibre.loadMapLibre>>);
+		// The browser can print as soon as the page says "ready". An observer runs right after that change of the DOM,
+		// before React runs passive effects, so the listener must be there already.
+		let printed = false;
+		const readiness = new MutationObserver(() => {
+			if (!document.querySelector('[data-streets="ready"]')) return;
+			readiness.disconnect();
+			setStyle.mockClear();
+			redraw.mockClear();
+			window.dispatchEvent(new Event("beforeprint"));
+			printed = true;
+		});
+		try {
+			readiness.observe(document.body, { subtree: true, attributeFilter: ["data-streets"] });
+			render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
+			const stage = document.querySelector<HTMLElement>(".ts-area-map__stage")!;
+			stage.style.setProperty("--ts-map-print-width", width);
+			stage.style.setProperty("--ts-map-print-aspect", aspect);
+			await waitFor(() => expect(printed).toBe(true));
+			// Without the kept drawing buffer a printed canvas is blank.
+			expect(options[0]?.canvasContextAttributes).toEqual({ preserveDrawingBuffer: true });
+			expect(stage.style.inlineSize).toBe(expectedWidth);
+			expect(stage.style.blockSize).toBe(expectedHeight);
+			expect(setStyle).toHaveBeenCalledOnce();
+			expect(redraw).toHaveBeenCalled();
+			window.dispatchEvent(new Event("afterprint"));
+			expect(stage.style.inlineSize).toBe("");
+			expect(stage.style.blockSize).toBe("");
+		} finally {
+			readiness.disconnect();
 			vi.restoreAllMocks();
 			vi.unstubAllGlobals();
 		}

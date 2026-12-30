@@ -473,4 +473,56 @@
 			scale: none;
 		}
 	}
+
+	/* In a flush card the map runs to the edges of the card, and the card is the frame. */
+	.ts-card--flush:has(> .ts-card__body > .ts-area-map) > .ts-card__header { padding-block-end: var(--ts-space-4); }
+
+	.ts-card--flush > .ts-card__body > [data-slot="area-map"].ts-area-map { gap: 0; }
+
+	.ts-card--flush > .ts-card__body > .ts-area-map [data-slot="area-map-canvas"].ts-area-map__stage {
+		border-inline: 0;
+		border-block-end: 0;
+		border-radius: 0;
+	}
+
+	.ts-card--flush > .ts-card__body > .ts-area-map [data-slot="area-map-details"].ts-area-map__details {
+		border: 0;
+		border-block-start: 1px solid var(--ts-border);
+		border-radius: 0;
+		background: transparent;
+		padding: var(--ts-space-4) var(--ts-space-5);
+	}
+
+	@media screen and (min-width: 48.01rem) {
+		.ts-card--flush > .ts-card__body > .ts-area-map [data-slot="area-map-canvas"].ts-area-map__stage {
+			aspect-ratio: 2 / 1;
+		}
+	}
+
+	/* Paper has no controls, no selection and no motion. */
+	@media print {
+		.ts-area-map:not([data-streets="ready"]) .ts-area-map__streets,
+		.ts-area-map .ts-area-map__zoom,
+		.ts-area-map .ts-area-map__hint,
+		.ts-area-map .ts-area-map__status { display: none; }
+
+		[data-slot="area-map-canvas"].ts-area-map__stage {
+			break-inside: avoid;
+			print-color-adjust: exact;
+			-webkit-print-color-adjust: exact;
+		}
+
+		.ts-area-map[data-motion] :is(.ts-area-map__pin, .ts-area-map__ring, .ts-area-map__gap, .ts-area-map__gap-label) {
+			animation: none;
+			opacity: 1;
+		}
+
+		.ts-area-map[data-motion] .ts-area-map__pin::before { content: none; }
+
+		[data-slot="area-map-pin"].ts-area-map__pin[data-selected] {
+			background: var(--ts-surface);
+			color: var(--ts-text-emphasis);
+			border-color: var(--ts-text-emphasis);
+		}
+	}
 }

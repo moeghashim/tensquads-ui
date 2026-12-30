@@ -508,6 +508,18 @@
         "006-prompt-line-chart",
         "005-accept"
       ]
+    },
+    {
+      "id": "v0.32-report-page",
+      "status": "in-progress",
+      "tasks": [
+        "001-plan",
+        "002-ask-bar",
+        "003-report-page",
+        "004-report-in-chat",
+        "005-direction-and-stars",
+        "006-accept"
+      ]
     }
   ]
 }

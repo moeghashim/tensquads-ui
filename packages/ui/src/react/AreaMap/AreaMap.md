@@ -267,6 +267,10 @@ Mouse and touch gestures, the hint and the zoom controls become available when t
 
 When the places or the radius change what the map must show, the view eases to the new start view in 400 ms. A reader who has moved the map keeps the same ground in view.
 
+## Print
+
+A printed map has no buttons, hint, status or selected pin. In a flush `Card` the map runs to the edges of the card. A standalone map keeps its size. `CompetitorReport` sets both the print width and aspect ratio. The map redraws loaded streets before the browser prints. Until the streets are ready, the map prints on plain ground. The credit of the map data prints.
+
 ## Keyboard and accessibility
 
 - The map is a named `region`.

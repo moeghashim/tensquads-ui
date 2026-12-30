@@ -109,6 +109,8 @@ export function useStreets({
 				let hasStreets = false;
 				made = new lib.Map({
 					container: node,
+					// Without this a printed page has no streets.
+					canvasContextAttributes: { preserveDrawingBuffer: true },
 					...camera.camera(),
 					interactive: false,
 					attributionControl: false,
@@ -160,6 +162,35 @@ export function useStreets({
 		created.setStyle(current.current.style(host.current), { diff: true });
 		camera.apply();
 	}, [created, styleKey, host, map, camera]);
+
+	// A caller can print as soon as it observes data-streets="ready". Attach both listeners in that same commit.
+	// ResizeObserver may run too late, so redraw with the paper size and print colors during beforeprint.
+	useLayoutEffect(() => {
+		const stage = host.current?.parentElement;
+		if (!created || !stage || status !== "ready") return;
+		const draw = (printing: boolean) => {
+			const styles = getComputedStyle(stage);
+			const width = Number.parseFloat(styles.getPropertyValue("--ts-map-print-width"));
+			const aspect = Number.parseFloat(styles.getPropertyValue("--ts-map-print-aspect"));
+			if (width > 0 && aspect > 0) {
+				stage.style.inlineSize = printing ? `${width}px` : "";
+				stage.style.blockSize = printing ? `${width / aspect}px` : "";
+				stage.style.minBlockSize = printing ? "0" : "";
+			}
+			camera.measure();
+			if (map.current !== created || !host.current) return;
+			created.setStyle(current.current.style(host.current), { diff: true });
+			camera.apply();
+		};
+		const before = () => draw(true);
+		const after = () => draw(false);
+		window.addEventListener("beforeprint", before);
+		window.addEventListener("afterprint", after);
+		return () => {
+			window.removeEventListener("beforeprint", before);
+			window.removeEventListener("afterprint", after);
+		};
+	}, [created, status, host, map, camera]);
 
 	return tiles ? status : "plain";
 }

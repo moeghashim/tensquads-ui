@@ -106,6 +106,7 @@ import { ActivityFeedPreview } from "../components/activity-feed-preview";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
 import { AreaMapPreview } from "../components/area-map-preview";
+import { AskBarPreview } from "../components/ask-bar-preview";
 import { BarsPreview } from "../components/bars-preview";
 import { BuildStatusPreview } from "../components/build-status-preview";
 import { BulkGenerationPreview } from "../components/bulk-generation-preview";
@@ -133,6 +134,7 @@ import {
 	SplitButtonPreview,
 } from "../components/code-and-copy-preview";
 import { CompetitorMapPreview } from "../components/competitor-map-preview";
+import { CompetitorReportPreview } from "../components/competitor-report-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { extractMarkdownCode, MarkdownDocument } from "../components/docs/markdown-document";
@@ -161,6 +163,7 @@ import {
 } from "../components/numbers-and-inputs-preview";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RecordTablePreview } from "../components/record-table-preview";
+import { ReportCardPreview } from "../components/report-card-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import { ScatterPlotPreview } from "../components/scatter-plot-preview";
 import { SearchActivityPreview } from "../components/search-activity-preview";
@@ -213,6 +216,8 @@ const documents = import.meta.glob<string>("../../../../packages/ui/src/react/*/
 const componentOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
 	"AccessBar",
+	"AskBar",
+	"CompetitorReport",
 	"OtpInput",
 	"PasswordInput",
 	"OwnerMessageView",
@@ -1365,6 +1370,8 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "SearchActivity") return <SearchActivityPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "AccessBar") return <AccessBarPreview key={locale} locale={locale} />;
+	if (name === "AskBar") return <AskBarPreview key={locale} locale={locale} />;
+	if (name === "CompetitorReport") return <CompetitorReportPreview key={locale} locale={locale} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle")
 		return <ThemeTogglePreview locale={locale} theme={theme} onThemeChange={onThemeChange} />;
@@ -1380,6 +1387,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	}
 	if (name === "EmptyState") {
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty />;
+	}
+	if (name === "ReportCard") {
+		return <ReportCardPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "AreaMap") {
 		return <AreaMapPreview locale={locale} stream={stream ?? null} />;

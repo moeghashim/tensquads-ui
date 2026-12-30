@@ -1,0 +1,1 @@
+CompetitorReport has no OpenUI definition. It is a whole page from the facts of your app, not part of a reply.

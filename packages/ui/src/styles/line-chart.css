@@ -10,7 +10,7 @@
 	.ts-line-chart__rule[data-zero] { border-block-start-color: var(--ts-border-strong); }
 	/* The drawing runs from the left; a right-to-left page shows its mirror image, so time starts at the right. */
 	.ts-line-chart__lines { position: absolute; inset: 0; --motion-reveal-default: ts-line-chart-draw; --motion-reveal-duration: calc(3 * var(--ts-duration-enter)); --motion-reveal-ease: var(--ts-ease-enter); }
-	.ts-line-chart__lines:dir(rtl) { transform: scaleX(-1); }
+	.ts-line-chart__lines { transform: var(--ts-mirror, none); }
 	@keyframes ts-line-chart-draw { from { clip-path: inset(-0.5rem 100% -0.5rem -0.5rem); } to { clip-path: inset(-0.5rem); } }
 	.ts-line-chart__lines > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
 	.ts-line-chart__lines path { fill: none; stroke: var(--ts-chart-accent); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }

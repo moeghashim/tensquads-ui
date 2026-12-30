@@ -97,29 +97,23 @@
 	[data-slot="tabs-indicator"].ts-tabs__indicator {
 		position: absolute;
 		inset-block-start: calc(var(--active-tab-top) + var(--active-tab-height) - 1px);
-		inset-inline-start: calc(var(--active-tab-left) + var(--ts-space-2));
+		/* The measured left is physical. */
+		left: calc(var(--active-tab-left) + var(--ts-space-2));
 		inline-size: calc(var(--active-tab-width) - var(--ts-space-4));
 		block-size: 2px;
 		border-radius: var(--ts-radius-full);
 		background: var(--ts-primary-solid);
 		pointer-events: none;
 		transition:
-			inset-inline-start var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
-			inset-inline-end var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
+			left var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
 			inline-size var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
 			inset-block-start var(--ts-duration-spring-snappy) var(--ts-spring-snappy),
 			block-size var(--ts-duration-spring-snappy) var(--ts-spring-snappy);
 	}
 
-	/* The measured left, on both directions. The measured right counts the indicator's own old position after a direction change. */
-	[data-slot="tabs-indicator"].ts-tabs__indicator:dir(rtl) {
-		inset-inline-start: auto;
-		inset-inline-end: calc(var(--active-tab-left) + var(--ts-space-2));
-	}
-
 	[data-slot="tabs-indicator"].ts-tabs__indicator[data-orientation="vertical"] {
 		inset-block-start: calc(var(--active-tab-top) + var(--ts-space-2));
-		inset-inline-start: auto;
+		left: auto;
 		inset-inline-end: -1px;
 		inline-size: 2px;
 		block-size: calc(var(--active-tab-height) - var(--ts-space-4));

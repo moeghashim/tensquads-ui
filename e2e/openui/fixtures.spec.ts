@@ -291,6 +291,15 @@ for (const locale of ["en", "ar"] as const) {
 				await expect(fixtureRegion.locator(`[data-slot="${slot}"]`)).toBeVisible();
 			} else if (component.name === "DataTable" || component.name === "HoursGrid") {
 				await expect(fixtureRegion.getByRole("table")).toBeVisible();
+			} else if (component.name === "ReportCard") {
+				await expect(
+					fixtureRegion.getByRole("button", {
+						name:
+							locale === "en"
+								? "Open full report: Burger places near you"
+								: "افتح التقرير الكامل: مطاعم البرجر القريبة منك",
+					}),
+				).toBeVisible();
 			} else if (component.name === "InsightCard") {
 				await expect(fixtureRegion.locator('[data-slot="insight-card"]')).toBeVisible();
 				await expect(

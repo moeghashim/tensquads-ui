@@ -25,6 +25,7 @@ const tempDirs: string[] = [];
 const templateRoutes = [
 	"/templates/app-shell",
 	"/templates/chat",
+	"/templates/competitor-report",
 	"/templates/dashboard",
 	"/templates/list",
 	"/templates/list-detail",

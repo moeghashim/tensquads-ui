@@ -57,6 +57,7 @@ import { ProgressOpenUISpec } from "../../react/Progress/Progress.openui.schema.
 import { RadioOpenUISpec } from "../../react/Radio/Radio.openui.schema.js";
 import { RatingOpenUISpec } from "../../react/Rating/Rating.openui.schema.js";
 import { RecordTableOpenUISpec } from "../../react/RecordTable/RecordTable.openui.schema.js";
+import { ReportCardOpenUISpec } from "../../react/ReportCard/ReportCard.openui.schema.js";
 import { RollingNumberOpenUISpec } from "../../react/RollingNumber/RollingNumber.openui.schema.js";
 import { RunWaterfallOpenUISpec } from "../../react/RunWaterfall/RunWaterfall.openui.schema.js";
 import { ScatterPlotOpenUISpec } from "../../react/ScatterPlot/ScatterPlot.openui.schema.js";
@@ -143,6 +144,7 @@ const SERVER_COMPONENT_SPECS: readonly OpenUIServerComponentSpec[] = [
 	PopoverOpenUISpec,
 	RadioOpenUISpec,
 	RatingOpenUISpec,
+	ReportCardOpenUISpec,
 	RecordTableOpenUISpec,
 	RollingNumberOpenUISpec,
 	ScatterPlotOpenUISpec,

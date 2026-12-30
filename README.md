@@ -41,6 +41,7 @@ The library ships these components today. Each row links to its reference and it
 | [AlertDialog](packages/ui/src/react/AlertDialog/AlertDialog.md) | A modal confirmation dialog that waits for an explicit answer before continuing. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AlertDialog) |
 | [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) | An approval request with optional risk level, expiry countdown, Allow once, Always allow, and Deny actions. amount and limit, where listed, are integer millionths of a US dollar (20000000 is $20.00); write another currency in action or content instead. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ApprovalCard) |
 | [AreaMap](packages/ui/src/react/AreaMap/AreaMap.md) | A map of real places around the owner's spot, with a distance ring, highlights and the gap. The host already has every coordinate: use only the place ids listed in your instructions, and never state a latitude, a longitude or an address. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AreaMap) |
+| [AskBar](packages/ui/src/react/AskBar/AskBar.md) | It is a chat box that floats at the bottom of a page, with the face of a squadmate in it. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AskBar) |
 | [Autocomplete](packages/ui/src/react/Autocomplete/Autocomplete.md) | A free-text input with inline typeahead suggestions. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Autocomplete) |
 | [Avatar](packages/ui/src/react/Avatar/Avatar.md) | An image, squadmate, or initials badge for a person or agent, with optional presence. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Avatar) |
 | [AvatarStack](packages/ui/src/react/AvatarStack/AvatarStack.md) | An overlapping row of avatars with presence dots and an overflow count. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/AvatarStack) |
@@ -64,6 +65,7 @@ The library ships these components today. Each row links to its reference and it
 | [Combobox](packages/ui/src/react/Combobox/Combobox.md) | A filterable combobox for searching and selecting an option from a list. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Combobox) |
 | [CommandPalette](packages/ui/src/react/CommandPalette/CommandPalette.md) | Provide flat groups, labels and an `onSelect` callback for each item. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CommandPalette) |
 | [CompetitorMap](packages/ui/src/react/CompetitorMap/CompetitorMap.md) | A stylised SVG district map with numbered competitor pins, a dashed radius, the owner's spot, and an optional selected place detail card. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CompetitorMap) |
+| [CompetitorReport](packages/ui/src/react/CompetitorReport/CompetitorReport.md) | It is the page of a study of the places near a store. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CompetitorReport) |
 | [CopyButton](packages/ui/src/react/CopyButton/CopyButton.md) | A button that copies a string to the clipboard with a fixed-width icon swap and polite status announcement. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CopyButton) |
 | [CopyField](packages/ui/src/react/CopyField/CopyField.md) | A labeled read-only monospace field with an integrated CopyButton for endpoints, secrets, and IDs. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CopyField) |
 | [CurrencyInput](packages/ui/src/react/CurrencyInput/CurrencyInput.md) | A locale-formatted currency input defaulting to SAR, with Arabic-Indic digits in Arabic. value is a number in the main unit: 10 is SAR 10. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/CurrencyInput) |
@@ -105,6 +107,7 @@ The library ships these components today. Each row links to its reference and it
 | [Radio](packages/ui/src/react/Radio/Radio.md) | An accessible single-choice radio group. Inside a Form it submits the selected option by name. 2 to 6 distinct options; value must be one of them. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Radio) |
 | [Rating](packages/ui/src/react/Rating/Rating.md) | An accessible star rating control with neutral stars for collecting or displaying a score. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/Rating) |
 | [RecordTable](packages/ui/src/react/RecordTable/RecordTable.md) | An editable Calm-styled record grid with comfortable or compact density, typed columns, inline editing, filters, sorting, selection, optional totals, and an agent column (read-only in OpenUI). | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/RecordTable) |
+| [ReportCard](packages/ui/src/react/ReportCard/ReportCard.md) | A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ReportCard) |
 | [RollingNumber](packages/ui/src/react/RollingNumber/RollingNumber.md) | A tabular number that rolls changed digits vertically when its value updates, formatted for the locale. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/RollingNumber) |
 | [RunWaterfall](packages/ui/src/react/RunWaterfall/RunWaterfall.md) | A time-axis waterfall showing a background job's lanes, nested steps, live playhead, and step details. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/RunWaterfall) |
 | [ScatterPlot](packages/ui/src/react/ScatterPlot/ScatterPlot.md) | A responsive scatter plot with HTML axis titles and tick labels, keyboard-selectable points in the chart data accent, and an optional highlighted owner position. | [open](https://tensquads-ui-preview.moe-678.workers.dev/components/ScatterPlot) |
@@ -212,13 +215,13 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 Install the released package. The file is already built, so the install builds nothing:
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.32.0/tensquads-ui.tgz
 ```
 
 With pnpm:
 
 ```sh
-pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.32.0/tensquads-ui.tgz
 ```
 
 The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
@@ -257,6 +260,8 @@ Set the document language and direction on `<html>`. Choose `data-theme="light"`
 ```html
 <html lang="ar" dir="rtl" data-theme="dark">
 ```
+
+**Direction:** Library and template styles follow the nearest `dir`. Vite’s default rewrite of `:dir()` leaves explicit `ltr` and `rtl` values intact but can make your own `:dir()` rules and UI SDK’s `[data-mirror][aria-hidden]` rule follow the language. In browsers without `@scope`, the rewrite can also make charts in `dir="auto"` blocks follow the language instead of the text direction. To preserve `:dir()`, set `css: { lightningcss: { exclude: 4 } }` (Lightning CSS `Features.DirSelector`) in `vite.config.ts`.
 
 **Portraits:** Vite and webpack need no step for squadmate portraits. In Next.js, run `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the children of your root layout in `<SquadmatePortraits baseUrl="/squadmates/portraits">` from `@tensquads/ui/squadmates`.
 
@@ -485,7 +490,7 @@ The handler reads and checks the request, builds the chat prompt in its locale, 
 | `persona` | The role and voice of the assistant. |
 | `data` | What the model may answer from: a value, or a function of `{ request, turns, locale }` that may be async. It goes into the prompt as JSON, after the fixed text, with a line that says it is data and not instructions. |
 | `rules` | One rule or a list of rules, added to the prompt. |
-| `components` | `"chat"` (default), `"all"`, or a list of names. An unknown name throws when the handler is created. |
+| `components` | Defaults to `"chat"`. See the [component options for `buildSystemPrompt`](#a-custom-route). An unknown name throws when the handler is created. |
 | `sample` | Replaces the sample reply: a string, or a function of `{ request, turns, locale }`. Say in it that it is a sample. |
 
 Check who sends a request before you call the handler, and read `data` for that person only.
@@ -532,7 +537,7 @@ The SDK is an optional peer dependency. Apps that only render UI or use another 
 
 - `locale` (`"en" | "ar"`, required): the language of the reply, the figures and the examples. The rules of the prompt are in English in both locales. For Arabic, pass `locale: "ar"` and send Arabic user content.
 - `mode` (`"ui" | "chat"`, default `"ui"`): `"ui"` returns OpenUI Lang only; `"chat"` teaches the [ChatReply format](packages/ui/src/react/ChatReply/ChatReply.md) (Markdown prose with fenced ```` ```openui ```` blocks).
-- `components` (`"chat" | "all" | readonly string[]`): the components that the prompt lists. With the built-in registry, the default is `"chat"` in `mode: "chat"` and `"all"` in `mode: "ui"`. `"chat"` is a set of 30 components that answer questions. In it, a long signature stops after the arguments that a chat needs; the arguments that it leaves out are optional. A list of names lists those components (with the same short signatures in chat mode), and an unknown name throws an error that says which names exist. Every component still works in a reply, also one that the prompt does not list.
+- `components` (`"chat" | "all" | readonly string[]`): the components that the prompt lists. With the built-in registry, the default is `"chat"` in `mode: "chat"` and `"all"` in `mode: "ui"`. `"chat"` is a set of 31 components that answer questions. In it, a long signature stops after the arguments that a chat needs; the arguments that it leaves out are optional. A list selects components by name. Include `"chat"` to add the chat set, as in `["chat", "ReportCard"]`. Lists use short signatures in chat mode and also in UI mode when they include `"chat"`. An unknown name throws an error that says which names exist. Every component still works in a reply, also one that the prompt does not list.
 - `library` (optional): custom OpenUI library. Supply `components` and `toSpec()`, as every lang-core library does. If the component names or prop schemas differ from the built-in registry, both modes default to `"all"`. If the library requires a root component, any selection must include it. Omit `library` to use the built-in server-safe component registry (no React required).
 - `persona` (optional): preamble placed before the rules to set the assistant's role and voice.
 - `extra` (optional): text appended at the end. Use it to add domain rules or steer the model toward named components:
@@ -712,7 +717,7 @@ After the version is on `main`, run these commands on a clean checkout of `main`
 
 ```sh
 mise exec -- pnpm run release:pack
-gh release create v0.31.1 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.31.1 --notes "tensquads UI 0.31.1"
+gh release create v0.32.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.32.0 --notes "tensquads UI 0.32.0"
 ```
 
 `release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.

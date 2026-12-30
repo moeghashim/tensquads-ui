@@ -3,7 +3,7 @@
 		--ts-squadmate-size: 64px;
 		--ts-squadmate-cutout: var(--ts-surface);
 		--ts-squadmate-badge-ink: var(--ts-gray-0);
-		--ts-squadmate-direction: 1;
+		--ts-squadmate-direction: var(--ts-dir, 1);
 		position: relative;
 		display: inline-flex;
 		align-items: center;
@@ -23,10 +23,6 @@
 		:root:not([data-theme="light"]) .ts-squadmate {
 			--ts-squadmate-badge-ink: var(--ts-gray-1000);
 		}
-	}
-
-	.ts-squadmate:dir(rtl) {
-		--ts-squadmate-direction: -1;
 	}
 
 	.ts-squadmate__motion {

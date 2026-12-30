@@ -206,6 +206,7 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect, sor
 							return (
 								<th
 									key={column.key}
+									data-column={column.key}
 									scope="col"
 									className={cellClass(column, false) || undefined}
 									style={column.width ? { inlineSize: column.width } : undefined}
@@ -267,7 +268,7 @@ export function DataTable({ caption, columns, rows, selectedId, onRowSelect, sor
 							}
 						>
 							{columns.map((column) => (
-								<td key={column.key} className={cellClass(column, true)}>
+								<td key={column.key} data-column={column.key} className={cellClass(column, true)}>
 									{isolateCurrency(row.cells[column.key] ?? "")}
 								</td>
 							))}

@@ -79,6 +79,8 @@ export type {
 	AreaMapSource,
 	AreaMapSpot,
 } from "./AreaMap/types.js";
+export type { AskBarProps } from "./AskBar/AskBar.js";
+export { AskBar } from "./AskBar/AskBar.js";
 export type {
 	AutocompleteArrowProps,
 	AutocompleteClearProps,
@@ -306,6 +308,8 @@ export type {
 	CompetitorMapSpot,
 } from "./CompetitorMap/CompetitorMap.js";
 export { CompetitorMap } from "./CompetitorMap/CompetitorMap.js";
+export type { CompetitorReportProps } from "./CompetitorReport/CompetitorReport.js";
+export { CompetitorReport } from "./CompetitorReport/CompetitorReport.js";
 export type { CopyButtonLabels, CopyButtonProps } from "./CopyButton/CopyButton.js";
 export { CopyButton } from "./CopyButton/CopyButton.js";
 export type { CopyFieldProps } from "./CopyField/CopyField.js";
@@ -648,6 +652,10 @@ export type {
 	SortState,
 } from "./RecordTable/RecordTable.js";
 export { RecordTable, type RecordTableComponent } from "./RecordTable/RecordTable.js";
+export type { ReportDataProviderProps, ReportSummary } from "./ReportCard/context.js";
+export { ReportDataProvider } from "./ReportCard/context.js";
+export type { ReportCardProps } from "./ReportCard/ReportCard.js";
+export { ReportCard } from "./ReportCard/ReportCard.js";
 export type { RollingNumberProps } from "./RollingNumber/RollingNumber.js";
 export { RollingNumber } from "./RollingNumber/RollingNumber.js";
 export type {

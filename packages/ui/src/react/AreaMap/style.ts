@@ -133,6 +133,8 @@ export function streetStyle({
 	];
 	return {
 		version: 8,
+		// A new theme shows at once, also on a page that is about to print.
+		transition: { duration: 0, delay: 0 },
 		glyphs: source.glyphs,
 		sources: {
 			streets: vector,

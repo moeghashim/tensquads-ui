@@ -31,11 +31,10 @@
 	.ts-motion-popup.ts-motion-popup {
 		opacity: 1;
 		transform: none;
-		transform-origin: var(--transform-origin, var(--motion-popup-origin, 0%) 0%);
+		transform-origin: var(--transform-origin, var(--motion-popup-origin, calc(50% - 50% * var(--ts-dir, 1))) 0%);
 		transition: var(--motion-popup-transition, opacity var(--ts-duration-enter) var(--ts-ease-enter),
 			transform var(--ts-duration-spring-snappy) var(--ts-spring-snappy));
 	}
-	.ts-motion-popup:dir(rtl) { --motion-popup-origin: 100%; }
 	.ts-motion-popup.ts-motion-popup:is([data-starting-style], [data-ending-style]) {
 		opacity: 0;
 		transform: var(--motion-popup-offset, scale(0.96) translateY(calc(-1 * var(--ts-space-1))));
@@ -102,10 +101,9 @@
 
 	.ts-motion-reveal { transform-origin: 50% 100%; }
 	.ts-motion-reveal--inline {
-		transform-origin: 0% 50%;
+		transform-origin: calc(50% - 50% * var(--ts-dir, 1)) 50%;
 		--motion-reveal-default: ts-motion-grow-inline;
 	}
-	.ts-motion-reveal--inline:dir(rtl) { transform-origin: 100% 50%; }
 	.ts-motion-reveal[data-ts-pending] { opacity: var(--motion-pending-opacity, 0); }
 	.ts-motion-reveal[data-ts-play] {
 		animation: var(--motion-reveal-animation, var(--motion-reveal-default, ts-motion-grow))
@@ -231,5 +229,11 @@
 			--motion-loading-animation: ts-motion-pulse;
 		}
 		:root[data-ts-layout-transition]::view-transition-group(*) { animation: none; }
+	}
+
+	/* A part that was never scrolled into view still prints. */
+	@media print {
+		.ts-motion-reveal[data-ts-pending] { opacity: 1; }
+		.ts-motion-reveal[data-ts-play] { animation: none; }
 	}
 }

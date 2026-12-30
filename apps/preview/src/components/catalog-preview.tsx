@@ -4,6 +4,7 @@ import {
 	ActivityFeed,
 	AgentRun,
 	AreaMap,
+	AskBar,
 	Avatar,
 	AvatarStack,
 	Badge,
@@ -56,6 +57,7 @@ import {
 	PasswordInputToggle,
 	Progress,
 	RecordTable,
+	ReportCard,
 	RunWaterfall,
 	ScatterPlot,
 	Sidebar,
@@ -79,6 +81,7 @@ import {
 } from "@tensquads/ui/react";
 import type { WorkflowGraph } from "@tensquads/ui/schemas";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { sampleReport } from "../../../../templates/competitor-report/data";
 import type { ComponentName } from "../catalog";
 import { siteCopy } from "../copy";
 import type { Direction, Locale } from "../state";
@@ -850,6 +853,34 @@ function Specimen({
 			);
 		case "AccessBar":
 			return <AccessBarSpecimen locale={locale} playing={playing} />;
+		case "CompetitorReport":
+			// The page is too large for a card. This is one of its parts, with the same sample.
+			return (
+				<InsightCard
+					locale={locale}
+					title={sampleReport(locale).actions[1]!.title}
+					finding={sampleReport(locale).title}
+					metric={sampleReport(locale).actions[1]!.metric}
+				/>
+			);
+		case "ReportCard":
+			return (
+				<ReportCard
+					locale={locale}
+					title={sampleReport(locale).title}
+					date={sampleReport(locale).checkedAt}
+					onOpen={() => undefined}
+				/>
+			);
+		case "AskBar":
+			return (
+				<AskBar
+					floating={false}
+					locale={locale}
+					value={playing ? (locale === "ar" ? "من يفتح متأخرًا؟" : "Who is open late?") : ""}
+					onSend={() => undefined}
+				/>
+			);
 		case "Sidebar":
 			return (
 				<Sidebar label={copy.overview}>

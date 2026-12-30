@@ -19,13 +19,11 @@
 		margin: 0;
 		color: var(--ts-text-emphasis);
 		font-size: clamp(2rem, 3.4vw, 2.75rem);
-		line-height: 1.1;
+		/* 1.1, and 1.3 in right to left. */
+		line-height: calc(1.2 - 0.1 * var(--ts-dir, 1));
 		font-weight: var(--ts-heading-4xl-font-weight);
 		letter-spacing: var(--ts-heading-4xl-letter-spacing);
 		text-wrap: balance;
-	}
-	.hx-hero h1:dir(rtl) {
-		line-height: 1.3;
 	}
 	.hx-hero p {
 		margin: var(--ts-space-2) 0 0;
@@ -106,8 +104,8 @@
 		display: grid;
 		gap: var(--ts-space-1);
 	}
-	.hx-nav :is([data-view="chat"], [data-view="menu"]) svg:dir(rtl) {
-		transform: scaleX(-1);
+	.hx-nav :is([data-view="chat"], [data-view="menu"]) svg {
+		transform: var(--ts-mirror, none);
 	}
 
 	.hx-head .ts-page-header__actions {

@@ -19,6 +19,7 @@ import { OwnerMessageView } from "./OwnerMessage/OwnerMessage.js";
 import { DEFAULT_PALETTE_SECTIONS, Palette } from "./Palette/Palette.js";
 import { PasswordInput, PasswordInputControl, PasswordInputToggle } from "./PasswordInput/PasswordInput.js";
 import { RecordTable } from "./RecordTable/RecordTable.js";
+import { ReportDataProvider } from "./ReportCard/context.js";
 import { Sidebar, SidebarBrand, SidebarItem, SidebarSection } from "./Sidebar/Sidebar.js";
 import { ThemeToggle } from "./ThemeToggle/ThemeToggle.js";
 import { Toolbar } from "./Toolbar/Toolbar.js";
@@ -113,6 +114,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 	Radio: ["radio"],
 	Rating: ["rating"],
 	RecordTable: ["record-table-grid"],
+	ReportCard: ["button"],
 	RollingNumber: { noControls: "Static animated value" },
 	RunWaterfall: ["run-waterfall"],
 	ScatterPlot: ["scatter-plot"],
@@ -145,9 +147,11 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 
 const reactFixtures = new Set([
 	"AccessBar",
+	"AskBar",
 	"Canvas",
 	"Chat",
 	"CommandPalette",
+	"CompetitorReport",
 	"Inspector",
 	"MiniMap",
 	"Node",
@@ -215,6 +219,13 @@ describe("Agent snapshot readability across OpenUI fixtures", () => {
 					<AreaMapDataProvider spot={{ lat: 24.6935, lng: 46.685, label: "Your spot" }} places={AREA_PLACES}>
 						<TensquadsRenderer stream={stream} locale={locale} onError={onError} />
 					</AreaMapDataProvider>
+				) : name === "ReportCard" ? (
+					<ReportDataProvider
+						reports={[{ id: "olaya-burgers", title: "Burger places near you" }]}
+						onOpen={() => {}}
+					>
+						<TensquadsRenderer stream={stream} locale={locale} onError={onError} />
+					</ReportDataProvider>
 				) : name === "ChatReply" ? (
 					<ChatReply reply={stream} locale={locale} onError={onError} />
 				) : (

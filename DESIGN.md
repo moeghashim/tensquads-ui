@@ -19,7 +19,7 @@ Add `locale=ar` to a live page's query string to see Arabic.
 
 Do these five steps in order.
 
-1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.31.1/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
+1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.32.0/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
 
    ```css
    @import "@tensquads/ui/layer.css";
@@ -113,6 +113,16 @@ From top to bottom:
 | Inside a card | `--ts-space-5` |
 
 For the Nodes header and canvas, see section 4.6.
+
+### Ask bar or chat launcher
+
+Use `AskBar` when the page is something to read, such as a report, and the owner may ask about it: a chat box floats at the bottom centre, and the host opens the chat with the question. Put it last in the content that scrolls; it leaves its own room there. Use `ChatLauncher` on a screen where the owner works, such as a dashboard, and only sometimes opens the chat. Do not use both on one page.
+
+### Report page
+
+A report that the owner reads is one column, at most `68rem` wide, with `AskBar` last. `CompetitorReport` is this page for a study of nearby places: the answer first, then what to do, then the facts, then what was not found and how the report was made. A part without enough facts is not drawn. It prints on A4 and always light. Template: `npx tensquads-ui add competitor-report`.
+
+A chat shows a long report as `ReportCard`: one or two sentences, then the card, which opens the page. The host fills its title, date and text, and a model names the report by its id only. Do not repeat the report in the chat.
 
 ### Chat launcher
 
@@ -709,9 +719,10 @@ export function OrderAmounts({ amount, total }: { amount: number; total: number 
 
 ## 8. Right to left
 
-- Use logical properties only: `margin-inline-start`, `padding-inline`, `inset-inline-end`, `border-start-start-radius`, `text-align: start`. Never `left` or `right`.
+- Use logical properties only: `margin-inline-start`, `padding-inline`, `inset-inline-end`, `border-start-start-radius`, `text-align: start`. Never `left` or `right`. The one exception is a position that the browser or UI SDK measures or names as a physical side, such as `--active-tab-left` or `data-side="left"`.
+- Never pick a side with `:dir()`. An app build can rewrite it into a list of languages.
 - Set `dir="rtl"` and `lang="ar"` on `<html>`. Components need no direction provider.
-- Set `dir` on any block whose direction differs from its surroundings. Use logical properties or apply `:dir(rtl)` to the styled element itself so an ancestor's direction cannot override the block's direction.
+- Set `dir` on any block whose direction differs from its surroundings. For transforms, use `var(--ts-dir)` to sign a horizontal offset or `var(--ts-mirror, none)` to mirror an element. Both values follow the nearest `dir`.
 
 What mirrors:
 
