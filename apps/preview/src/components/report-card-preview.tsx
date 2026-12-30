@@ -1,12 +1,12 @@
 import { useRouter, useRouterState } from "@tanstack/react-router";
-import { ChatReply, ReportCard, ReportDataProvider, type ReportSummary } from "@tensquads/ui/react";
+import { ChatReply, ReportCard, ReportDataProvider } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { useState } from "react";
+import { sampleReport } from "../../../../templates/competitor-report/data";
 import { useReaderSearch } from "./use-reader-search";
 
 const copy = {
 	en: {
-		title: "Burger places near you",
 		description: "Your price is right. Your biggest chance is late at night.",
 		answer: "Machu finished the study of the places near you.",
 		old: "An old, locked reply",
@@ -18,7 +18,6 @@ const copy = {
 		opened: "Opened:",
 	},
 	ar: {
-		title: "مطاعم البرجر القريبة منك",
 		description: "سعرك مناسب. فرصتك الأكبر في آخر الليل.",
 		answer: "أنهى ماتشو دراسة المطاعم القريبة منك.",
 		old: "رد قديم ومقفل",
@@ -51,13 +50,18 @@ export function ReportCardPreview({ locale, stream }: { locale: Locale; stream: 
 	}).href;
 	const t = copy[locale];
 	const [opened, setOpened] = useState("");
-	const reports: ReportSummary[] = [
-		{ id: "olaya-burgers", title: t.title, description: t.description, date: "2026-12-28" },
-	];
+	const { title, checkedAt } = sampleReport(locale);
+	const summary = { title, date: checkedAt, description: t.description };
 	return (
-		<ReportDataProvider reports={reports} onOpen={setOpened}>
-			<div className="gallery dashboard-component-preview">
-				<ReportCard locale={locale} title={t.title} description={t.description} date="2026-12-28" href={href} />
+		<ReportDataProvider reports={[{ id: "olaya-burgers", ...summary }]} onOpen={setOpened}>
+			<div
+				className="gallery dashboard-component-preview"
+				ref={(gallery) => {
+					const link = gallery?.querySelector<HTMLAnchorElement>(':scope > [data-slot="report-card"] a');
+					if (link) link.target = search.frame === true ? "_top" : "_self";
+				}}
+			>
+				<ReportCard locale={locale} {...summary} href={href} />
 				<section className="component-list" aria-label={t.old}>
 					<ChatReply locale={locale} reply={`${t.answer}\n\n${answered(t)}`} locked />
 				</section>
