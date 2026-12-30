@@ -168,27 +168,22 @@ export function useStreets({
 	useEffect(() => {
 		const stage = host.current?.parentElement;
 		if (!created || !stage || status !== "ready") return;
-		const draw = () => {
+		const draw = (printing: boolean) => {
+			const styles = getComputedStyle(stage);
+			const width = Number.parseFloat(styles.getPropertyValue("--ts-map-print-width"));
+			const aspect = Number.parseFloat(styles.getPropertyValue("--ts-map-print-aspect"));
+			if (width > 0 && aspect > 0) {
+				stage.style.inlineSize = printing ? `${width}px` : "";
+				stage.style.blockSize = printing ? `${width / aspect}px` : "";
+				stage.style.minBlockSize = printing ? "0" : "";
+			}
 			camera.measure();
 			if (map.current !== created || !host.current) return;
 			created.setStyle(current.current.style(host.current), { diff: true });
 			camera.apply();
 		};
-		const before = () => {
-			const styles = getComputedStyle(stage);
-			const width = Number.parseFloat(styles.getPropertyValue("--ts-map-print-width")) || 640;
-			const aspect = Number.parseFloat(styles.getPropertyValue("--ts-map-print-aspect")) || 2;
-			stage.style.inlineSize = `${width}px`;
-			stage.style.blockSize = `${width / aspect}px`;
-			stage.style.minBlockSize = "0";
-			draw();
-		};
-		const after = () => {
-			stage.style.inlineSize = "";
-			stage.style.blockSize = "";
-			stage.style.minBlockSize = "";
-			draw();
-		};
+		const before = () => draw(true);
+		const after = () => draw(false);
 		window.addEventListener("beforeprint", before);
 		window.addEventListener("afterprint", after);
 		return () => {

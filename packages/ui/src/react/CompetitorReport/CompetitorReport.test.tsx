@@ -153,6 +153,17 @@ describe("CompetitorReport", () => {
 		expect(screen.queryByText(gap)).toBeNull();
 	});
 
+	it.each([1.24, 0.04])("keeps the search radius of %s km in both descriptions", (radiusKm) => {
+		const places = [
+			{ id: "a", name: "A", lat: 24.6936, lng: 46.685 },
+			{ id: "b", name: "B", lat: 24.6937, lng: 46.685 },
+		];
+		draw({ ...full, radiusKm, places });
+		expect(screen.getByText(/Machu compared 2 places/)).toHaveTextContent(`within ${radiusKm} km`);
+		expect(screen.getByText(/Machu found no place to the/)).toHaveTextContent(`within ${radiusKm} km`);
+		expect(document.querySelector(".ts-area-map__ring")).toBeInTheDocument();
+	});
+
 	it("fits all places and describes the gap without an invalid search radius", () => {
 		draw({ ...full, radiusKm: 0.1 });
 		expect(screen.getByText(/Machu compared 3 places/)).not.toHaveTextContent("within");

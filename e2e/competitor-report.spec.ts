@@ -62,8 +62,33 @@ test("the report opens from the chat, selects a place, applies an action and tak
 });
 
 test("the report prints on at most four A4 pages with no control and no cut text", async ({ page }) => {
+	const release = Promise.withResolvers<void>();
+	await page.route("https://tiles.openfreemap.org/planet", async (route) => {
+		await release.promise;
+		await route.fallback();
+	});
 	await openReport(page);
-	await expect(page.locator('[data-slot="area-map"]')).toHaveAttribute("data-streets", "ready");
+	const map = page.locator('[data-slot="area-map"]');
+	const streets = map.locator(".ts-area-map__streets");
+	try {
+		await expect(streets.locator("canvas")).toBeAttached();
+		await expect(map).toHaveAttribute("data-streets", "loading");
+		await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
+		await expect(streets).toBeHidden();
+		await expect(map.locator('[data-slot="area-map-pin"]').first()).toBeVisible();
+		await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
+	} finally {
+		release.resolve();
+	}
+	await expect(map).toHaveAttribute("data-streets", "ready");
+	await expect(streets).toBeVisible();
+
+	const tooltip = page.locator('[data-slot="tooltip-content"]');
+	await page.getByRole("region", { name: "What guests complain about" }).getByRole("button").first().hover();
+	await expect(tooltip).toBeVisible();
+	await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
+	await expect(tooltip).toBeHidden();
+	await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
 
 	const findings = page.getByRole("region", { name: "Also found" });
 	await findings.getByRole("button", { name: "Source 3" }).click();

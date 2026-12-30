@@ -65,24 +65,27 @@ const factShape = {
 	sources: z.array(source),
 };
 
+const timeFormat = "Write a time with its minutes, such as 21:00, or as 9 pm.";
+const supportingSources = z.array(id).describe("Ids from `sources`, never ids of places").optional();
+
 const action = z.object({
 	id: id.describe("A short identifier of the action, unique in the report"),
 	title: text.describe("What the owner should do, in a few words"),
-	finding: text.describe("Why, in one to three sentences. Use only figures that are in the facts"),
+	finding: text.describe(`Why, in one to three sentences. Use only figures that are in the facts. ${timeFormat}`),
 	metric: z
 		.object({
-			value: text.describe("One figure from the facts, as the reader should see it"),
+			value: text.describe(`One figure from the facts, as the reader should see it. ${timeFormat}`),
 			label: text.describe("What the figure counts, in a few words"),
 		})
 		.describe("The figure that supports the action")
 		.optional(),
 	actionLabel: text.describe("The text of the button that starts the action, in a few words").optional(),
-	sourceIds: z.array(id).describe("The ids of the sources that support the action").optional(),
+	sourceIds: supportingSources,
 });
 
 const finding = z.object({
-	text: text.describe("One finding in one or two sentences. Use only figures that are in the facts"),
-	sourceIds: z.array(id).describe("The ids of the sources that support the finding").optional(),
+	text: text.describe(`One finding in one or two sentences. Use only figures that are in the facts. ${timeFormat}`),
+	sourceIds: supportingSources,
 });
 
 const wordShape = {
@@ -149,11 +152,12 @@ const ARABIC_DIGITS = /[\u0660-\u0669\u06f0-\u06f9]/g;
 /** Arabic digits and separators as Latin ones, without the marks that hide inside formatted numbers. */
 function normalize(value: string): string {
 	return value
+		.replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "")
 		.replace(ARABIC_DIGITS, (digit) => String(digit.charCodeAt(0) & 0x0f))
+		.replace(/(?<=[\p{L}\p{M}])[:.](?=\d)/gu, " ")
 		.replace(/\u066b/g, ".")
 		.replace(/\u066c/g, ",")
-		.replace(/\u066a/g, "%")
-		.replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "");
+		.replace(/\u066a/g, "%");
 }
 
 const half = (name: string) =>
@@ -165,7 +169,7 @@ const FIGURE = new RegExp(
 	[
 		`(?<time>(?<![\\d:])(?<hour>\\d+):(?<minute>\\d{2})(?![\\d:])(?:\\s*${half("half")})?)`,
 		`(?<oclock>(?<![\\d:])(?<!\\d[.,])(?<only>\\d+)\\s*${half("end")})`,
-		`(?<number>${sign}(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?|(?<![\\p{L}\\p{M}\\d])\\.\\d+))(?<percent>\\s?%)?`,
+		`(?<number>${sign}(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?|\\.\\d+))(?<percent>\\s?%)?`,
 	].join("|"),
 	"giu",
 );

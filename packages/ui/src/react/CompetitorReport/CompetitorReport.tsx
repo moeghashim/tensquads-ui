@@ -140,6 +140,7 @@ function ReportView({
 	const radius =
 		radiusKm !== undefined && places.some((item) => (distance(item) ?? 0) > radiusKm) ? undefined : radiusKm;
 
+	const radiusLabel = radius === undefined ? undefined : radius < 0.005 ? `<${number(0.01)}` : number(radius);
 	const onMap: AreaMapPlace[] = places.flatMap((item, index) => {
 		const at = point(item);
 		return at ? [{ id: item.id, number: index + 1, name: item.name, ...at }] : [];
@@ -325,7 +326,7 @@ function ReportView({
 							? subtitle(locale, {
 									places: places.length,
 									count: number(places.length),
-									radius: radius !== undefined ? km(radius) : undefined,
+									radius: radiusLabel,
 									owner: owner !== undefined,
 									area: report.area,
 								})
@@ -407,9 +408,7 @@ function ReportView({
 					className="ts-competitor-report__map"
 					title={text.where}
 					aria-label={text.where}
-					subtitle={
-						gap ? gapSentence(locale, gap.direction, radius === undefined ? undefined : km(radius)) : undefined
-					}
+					subtitle={gap ? gapSentence(locale, gap.direction, radiusLabel) : undefined}
 				>
 					<AreaMap
 						locale={locale}

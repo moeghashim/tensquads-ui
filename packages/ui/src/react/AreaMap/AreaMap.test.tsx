@@ -216,7 +216,12 @@ describe("AreaMap", () => {
 		}
 	});
 
-	it("takes its size on paper and draws itself while the print event runs", async () => {
+	it.each([
+		["", "", "", ""],
+		["600px", "", "", ""],
+		["", "3", "", ""],
+		["600px", "3", "600px", "200px"],
+	])("redraws for print with width '%s' and aspect '%s'", async (width, aspect, expectedWidth, expectedHeight) => {
 		const redraw = vi.fn();
 		const setStyle = vi.fn();
 		const resize = vi.fn();
@@ -256,11 +261,13 @@ describe("AreaMap", () => {
 			// Without the kept drawing buffer a printed canvas is blank.
 			expect(options[0]?.canvasContextAttributes).toEqual({ preserveDrawingBuffer: true });
 			const stage = document.querySelector<HTMLElement>(".ts-area-map__stage")!;
+			stage.style.setProperty("--ts-map-print-width", width);
+			stage.style.setProperty("--ts-map-print-aspect", aspect);
 			setStyle.mockClear();
 			redraw.mockClear();
 			window.dispatchEvent(new Event("beforeprint"));
-			expect(stage.style.inlineSize).toBe("640px");
-			expect(stage.style.blockSize).toBe("320px");
+			expect(stage.style.inlineSize).toBe(expectedWidth);
+			expect(stage.style.blockSize).toBe(expectedHeight);
 			expect(setStyle).toHaveBeenCalledOnce();
 			expect(redraw).toHaveBeenCalled();
 			window.dispatchEvent(new Event("afterprint"));

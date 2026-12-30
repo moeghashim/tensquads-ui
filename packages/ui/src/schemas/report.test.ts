@@ -229,6 +229,31 @@ describe("findUnsupportedFigures", () => {
 		expect(check(4.1)).toEqual([]);
 	});
 
+	it("reads clocks immediately after a label in words and quoted facts", () => {
+		const summary = "Closing:2 pm, Closing:12:00, الإغلاق:١٢:٠٠";
+		const data = {
+			...report,
+			owner: undefined,
+			places: [
+				{ id: "a", name: "A" },
+				{ id: "b", name: "B" },
+			],
+			summary,
+		};
+		expect(findUnsupportedFigures(data).map((item) => item.figure)).toEqual(["2 pm", "12:00", "١٢:٠٠"]);
+		const sources = [{ id: "s", title: "Hours", quote: "Closing:2 pm, الإغلاق:١٢:٠٠" }];
+		expect(findUnsupportedFigures({ ...data, sources, summary: "14:00, 12 pm" })).toEqual([]);
+		expect(figuresIn("12:00:30")).toEqual(["12", "00", "30"]);
+	});
+
+	it("reads Arabic decimals attached to words in both directions", () => {
+		const summary = "و٫٥٪ وبـ٫٥";
+		const sources = [{ id: "s", title: "Menu", quote: "5%, 5" }];
+		expect(findUnsupportedFigures({ ...report, sources, summary }).map((item) => item.figure)).toEqual(["٫٥٪", "٫٥"]);
+		const quoted = [{ id: "s", title: "Menu", quote: summary }];
+		expect(findUnsupportedFigures({ ...report, sources: quoted, summary: ".5%, 0.5" })).toEqual([]);
+	});
+
 	it("does not take one kind of figure for another", () => {
 		// 2 is the number of places. It is not 2 percent, and 1 is not the closing time.
 		expect(figuresIn("2% of guests, 1 more")).toEqual(["2%", "1"]);

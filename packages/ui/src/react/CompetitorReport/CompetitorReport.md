@@ -138,7 +138,7 @@ The words, which `CompetitorReportWordsSchema` describes for a model:
 | `findings` | up to 6 | `{ text, sourceIds? }`. They show under **Also found**. |
 | `gaps` | `string[]`, up to 5 | They show under **What Machu could not find**. |
 
-The page shows source numbers only at the findings under **Also found**. The schema accepts `sourceIds` of an action and of a place, and checks them, but the page does not show them. Each source still shows under **How Machu made this**.
+For every `sourceIds` field, use IDs from `sources`, never IDs of places. The page shows source numbers only at the findings under **Also found**. The schema accepts `sourceIds` of an action and of a place, and checks them, but the page does not show them. Each source still shows under **How Machu made this**.
 
 ## When a part is drawn
 
@@ -158,7 +158,7 @@ The page computes only from the facts: the number of places, their distances, th
 
 ## Check the words
 
-`findUnsupportedFigures(report)` from `@tensquads/ui/schemas` returns `{ field, figure }[]`: each number in the words that is not in the facts. It reads Latin and Arabic digits, separators, percent and times. An hour with am or pm is a time, also without minutes: `11 pm`, `1 a.m.`, `١ صباحًا`, `١١:٣٠ م`. A time is supported when it is a start or an end of hours in the facts, or is written in a fact text. The day and the month of `checkedAt` are accepted only inside a written date: with the name of the month in English or Arabic, such as `28 December` or `٢٨ ديسمبر`, or in digits with the year, such as `2026-12-28` or `28/12/2026`. The year is also accepted alone. `priceLevel` is not accepted as a number, because the page shows it as signs. It accepts the numbers in the quotes of the sources, the number of places, and the lowest, highest and average price and rating. Distances that the page computes are not accepted.
+`findUnsupportedFigures(report)` from `@tensquads/ui/schemas` returns `{ field, figure }[]`: each number in the words that is not in the facts. It reads Latin and Arabic digits, separators, percent and times. Write times with minutes, such as `21:00`, or as `9 pm`. A bare hour is read as a plain number. An hour with am or pm is a time, also without minutes: `11 pm`, `1 a.m.`, `١ صباحًا`, `١١:٣٠ م`. A time is supported when it is a start or an end of hours in the facts, or is written in a fact text. The day and the month of `checkedAt` are accepted only inside a written date: with the name of the month in English or Arabic, such as `28 December` or `٢٨ ديسمبر`, or in digits with the year, such as `2026-12-28` or `28/12/2026`. The year is also accepted alone. `priceLevel` is not accepted as a number, because the page shows it as signs. It accepts the numbers in the quotes of the sources, the number of places, and the lowest, highest and average price and rating. Distances that the page computes are not accepted.
 
 It cannot see a number that is written as a word, and it cannot see a right number in a wrong sentence. It does not replace a person who reads the report.
 
