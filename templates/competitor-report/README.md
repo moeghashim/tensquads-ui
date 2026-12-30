@@ -12,7 +12,7 @@ The data is invented: the store, the places, the prices and the reviews do not e
 
 - `CompetitorReportPage.tsx` — `"use client"`. The two views and what moves between them.
 - `data.ts` — `sampleReport("en" | "ar")`, the invented report in English and Arabic.
-- `competitor-report.css` — Layout of the chat and the card.
+- `competitor-report.css` — Chat layout and focus styling for the report page.
 
 ## Copy it
 
