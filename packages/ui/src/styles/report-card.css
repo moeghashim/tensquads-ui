@@ -15,9 +15,12 @@
 		overflow-wrap: anywhere;
 	}
 
-	/* A card in an OpenUI card is an area of it, as a tile is. */
+	/* A card in an OpenUI card is an area of it: full width, shaped as an inset card. */
 	.ts-card--openui .ts-report-card {
-		border-color: transparent;
+		max-inline-size: none;
+		padding: var(--ts-space-4);
+		border: 0;
+		border-radius: var(--ts-radius-xl);
 		background: var(--ts-surface-secondary);
 		box-shadow: none;
 	}
