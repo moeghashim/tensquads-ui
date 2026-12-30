@@ -1,0 +1,204 @@
+{
+  "model": {
+    "title": "Cafes",
+    "summary": "2 places, average 15 and 4.5. ٢٥٪ at ٢١:٠٠. ١٬٢٤٠ reviews on December 28, 2026.",
+    "actions": [],
+    "findings": [],
+    "gaps": []
+  },
+  "supported": [],
+  "invalid": {
+    "places.1.id": [
+      [
+        "places.1.id",
+        "Repeated id \"a\""
+      ]
+    ],
+    "places.0.lng": [
+      [
+        "places.0.lng",
+        "A latitude needs a longitude"
+      ]
+    ],
+    "places.0.rating": [
+      [
+        "places.0.rating",
+        "Too big: expected number to be <=5"
+      ]
+    ],
+    "places.0.price": [
+      [
+        "places.0.price",
+        "A price needs the currency of the report"
+      ],
+      [
+        "places.1.price",
+        "A price needs the currency of the report"
+      ]
+    ],
+    "findings.0.sourceIds.0": [
+      [
+        "findings.0.sourceIds.0",
+        "No source has the id \"missing\""
+      ]
+    ],
+    "sources.0.url": [
+      [
+        "sources.0.url",
+        "Invalid URL"
+      ]
+    ],
+    "places": [
+      [
+        "places",
+        "Too big: expected array to have <=20 items"
+      ]
+    ]
+  },
+  "unsupported": {
+    "In December 28% of guests": [
+      {
+        "field": "summary",
+        "figure": "28%"
+      },
+      {
+        "field": "actions.0.finding",
+        "figure": "98.7"
+      },
+      {
+        "field": "findings.0.text",
+        "figure": "23:30"
+      },
+      {
+        "field": "gaps.0",
+        "figure": "٨٧"
+      }
+    ],
+    "في ديسمبر ٢٨٪": [
+      {
+        "field": "summary",
+        "figure": "٢٨٪"
+      },
+      {
+        "field": "actions.0.finding",
+        "figure": "98.7"
+      },
+      {
+        "field": "findings.0.text",
+        "figure": "23:30"
+      },
+      {
+        "field": "gaps.0",
+        "figure": "٨٧"
+      }
+    ],
+    "In December 28,148 guests": [
+      {
+        "field": "summary",
+        "figure": "28,148"
+      },
+      {
+        "field": "actions.0.finding",
+        "figure": "98.7"
+      },
+      {
+        "field": "findings.0.text",
+        "figure": "23:30"
+      },
+      {
+        "field": "gaps.0",
+        "figure": "٨٧"
+      }
+    ],
+    "ديسمبر ٢٨٬١٤٨": [
+      {
+        "field": "summary",
+        "figure": "٢٨٬١٤٨"
+      },
+      {
+        "field": "actions.0.finding",
+        "figure": "98.7"
+      },
+      {
+        "field": "findings.0.text",
+        "figure": "23:30"
+      },
+      {
+        "field": "gaps.0",
+        "figure": "٨٧"
+      }
+    ],
+    "In December 9 pm": [
+      {
+        "field": "summary",
+        "figure": "9 pm"
+      },
+      {
+        "field": "actions.0.finding",
+        "figure": "98.7"
+      },
+      {
+        "field": "findings.0.text",
+        "figure": "23:30"
+      },
+      {
+        "field": "gaps.0",
+        "figure": "٨٧"
+      }
+    ],
+    "ديسمبر ٩ مساءً": [
+      {
+        "field": "summary",
+        "figure": "٩ مساءً"
+      },
+      {
+        "field": "actions.0.finding",
+        "figure": "98.7"
+      },
+      {
+        "field": "findings.0.text",
+        "figure": "23:30"
+      },
+      {
+        "field": "gaps.0",
+        "figure": "٨٧"
+      }
+    ],
+    "2   % of guests": [
+      {
+        "field": "summary",
+        "figure": "2   %"
+      },
+      {
+        "field": "actions.0.finding",
+        "figure": "98.7"
+      },
+      {
+        "field": "findings.0.text",
+        "figure": "23:30"
+      },
+      {
+        "field": "gaps.0",
+        "figure": "٨٧"
+      }
+    ],
+    "٢   ٪ من الزبائن": [
+      {
+        "field": "summary",
+        "figure": "٢   ٪"
+      },
+      {
+        "field": "actions.0.finding",
+        "figure": "98.7"
+      },
+      {
+        "field": "findings.0.text",
+        "figure": "23:30"
+      },
+      {
+        "field": "gaps.0",
+        "figure": "٨٧"
+      }
+    ]
+  }
+}

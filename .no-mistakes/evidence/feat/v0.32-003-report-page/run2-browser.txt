@@ -1,0 +1,257 @@
+sample-en How do I compare with the places near me?
+
+Machu finished the study of the places near you.
+
+Burger places near you
+
+Your price is right. Your biggest chance is late at night: all six places near you are closed after 01:00, and guests complain about it. Start with Thursday and Friday nights.
+
+Open full report
+sample-en [
+  'Burger places near you',
+  'What to do',
+  'Also found',
+  'Where they are',
+  'Price against rating',
+  'What guests complain about',
+  'What guests love',
+  'When they are open',
+  'All places',
+  'What Machu could not find',
+  'How Machu made this'
+] Back to chat
+Burger places near you
+
+Machu compared 6 places within 2 km of your shop in Olaya
+
+Save as PDF
+28 December 2026
+1,240 reviews read
+
+Your price is right. Your biggest chance is late at nig
+axe []
+print and restore [ [ 'Burger places near you', 'light', 0 ], 'dark', 'Study' ]
+sample-ar كيف يبدو أدائي مقارنةً بالمنافسين القريبين مني؟
+
+أنهى ماتشو دراسة المنافسين القريبين منك.
+
+مطاعم البرجر القريبة منك
+
+سعرك مناسب. فرصتك الأكبر في آخر الليل: المطاعم الستة القريبة منك كلها مغلقة بعد ٠١:٠٠، والزبائن يشتكون من ذلك. ابدأ بليلتي الخميس والجمعة.
+
+افتح التقرير الكامل
+sample-ar [
+  'مطاعم البرجر القريبة منك',
+  'ماذا تفعل',
+  'وجد ماتشو أيضًا',
+  'أين هم',
+  'السعر مقابل التقييم',
+  'مم يشتكي الزبائن',
+  'ماذا يحب الزبائن',
+  'متى يفتحون',
+  'كل الأماكن',
+  'ما لم يجده ماتشو',
+  'كيف أعدّ ماتشو هذا التقرير'
+] العودة إلى المحادثة
+مطاعم البرجر القريبة منك
+
+قارن ماتشو ٦ أماكن ضمن ٢ كم من محلك في العليا
+
+حفظ PDF
+٢٨ ديسمبر ٢٠٢٦
+قرأ ماتشو ١٬٢٤٠ مراجعة
+
+سعرك مناسب. فرصتك الأكبر في آخر الليل: المطاعم الستة القريبة
+axe []
+print and restore [ [ 'مطاعم البرجر القريبة منك', 'light', 0 ], 'dark', 'Study' ]
+zero-en [ 'Pharmacies', 'How Machu made this' ] Pharmacies
+Save as PDF
+28 December 2026
+
+<img src=x onerror=alert(1)>
+
+How Machu made this
+
+Checked on 28 December 2026. Prices and hours can change.
+axe []
+one-en [
+  'Pharmacies',
+  'Where they are',
+  'What guests complain about',
+  'All places',
+  'How Machu made this'
+] Pharmacies
+
+Machu compared 1 place within 1.24 km of your shop
+
+Save as PDF
+28 December 2026
+
+<img src=x onerror=alert(1)>
+
+Where they are
+Your shop
+1
+
+Use two fingers to move the map
+
+OpenFreeMap © O
+axe []
+two-en [ 'Pharmacies', 'All places', 'How Machu made this' ] Pharmacies
+
+Machu compared 2 places
+
+Save as PDF
+28 December 2026
+
+<img src=x onerror=alert(1)>
+
+All places
+2
+All places
+#	Place	Rating	Reviews	Price	Hours, Thursday	Note
+1	Central Pharmacy	4.0	100	KW
+axe []
+near-en [
+  'Pharmacies',
+  'Where they are',
+  'Price against rating',
+  'What guests complain about',
+  'When they are open',
+  'All places',
+  'How Machu made this'
+] Pharmacies
+
+Machu compared 3 places within 0.04 km of your shop
+
+Save as PDF
+28 December 2026
+
+<img src=x onerror=alert(1)>
+
+Where they are
+
+Machu found no place to the east within 0.04 km
+
+Gap
+Your s
+axe []
+North Pharmacy, Rating out of 5 4.3, Price (KWD) 1.255
+North Pharmacy
+0.02 km · Rating 4.3 · KWD 1.255 2	North Pharmacy	0.02 km	4.3	101	KWD 1.255	08:00 – 19:00	Locally owned and open on the weekend. Contact the store for availability.
+ticks [
+  [ '1.15', 84.8828125, 109.1171875 ],
+  [ '1.2', 148.40625, 165.59375 ],
+  [ '1.25', 204.8828125, 229.1171875 ],
+  [ '1.3', 268.40625, 285.59375 ],
+  [ '1.35', 324.8828125, 349.1171875 ]
+]
+pins [
+  [ '1, Central Pharmacy', -79.921875 ],
+  [ '2, North Pharmacy', -118.84375 ],
+  [ '3, South Pharmacy', 36.828125 ]
+]
+print and restore [ [ 'Pharmacies', 'light', 505 ], 'dark', 'Study' ]
+ticks [
+  [ '1.15', 68.8828125, 93.1171875 ],
+  [ '1.2', 126.40625, 143.59375 ],
+  [ '1.25', 176.8828125, 201.1171875 ],
+  [ '1.3', 234.40625, 251.59375 ],
+  [ '1.35', 284.8828125, 309.1171875 ]
+]
+near-ar [
+  'الصيدليات',
+  'أين هم',
+  'السعر مقابل التقييم',
+  'مم يشتكي الزبائن',
+  'متى يفتحون',
+  'كل الأماكن',
+  'كيف أعدّ ماتشو هذا التقرير'
+] الصيدليات
+
+قارن ماتشو ٣ أماكن ضمن ٠٫٠٤ كم من محلك
+
+حفظ PDF
+٢٨ ديسمبر ٢٠٢٦
+
+<img src=x onerror=alert(1)>
+
+أين هم
+
+لم يجد ماتشو أي مكان جهة الشرق ضمن ٠٫٠٤ كم
+
+فجوة
+محلك
+١
+٢
+٣
+
+استخدم إصبعين لتحريك الخري
+axe []
+North Pharmacy، التقييم من ٥ ٤٫٣، السعر (د.ك.) ١٫٢٥٥
+North Pharmacy
+٠٫٠٢ كم، التقييم ٤٫٣، ‏١٫٢٥٥ د.ك.‏ ٢	North Pharmacy	٠٫٠٢ كم	٤٫٣	١٠١	‏١٫٢٥٥ د.ك.‏	٠٨:٠٠ – ١٩:٠٠	Locally owned and open on the weekend. Contact the store for availability.
+ticks [
+  [ '١٫٣٥', 42.8515625, 63.1484375 ],
+  [ '١٫٣', 106.0078125, 119.9921875 ],
+  [ '١٫٢٥', 163.71875, 182.28125 ],
+  [ '١٫٢', 226.875, 239.125 ],
+  [ '١٫١٥', 285.0546875, 300.9453125 ]
+]
+pins [
+  [ '١، Central Pharmacy', -79.921875 ],
+  [ '٢، North Pharmacy', -118.84375 ],
+  [ '٣، South Pharmacy', 36.828125 ]
+]
+print and restore [ [ 'الصيدليات', 'light', 505 ], 'dark', 'Study' ]
+ticks [
+  [ '١٫٣٥', 380.8515625, 401.1484375 ],
+  [ '١٫٣', 438.0078125, 451.9921875 ],
+  [ '١٫٢٥', 489.71875, 508.28125 ],
+  [ '١٫٢', 546.875, 559.125 ],
+  [ '١٫١٥', 599.0546875, 614.9453125 ]
+]
+long-en How do I compare with the places near me?
+
+Machu finished the study of the places near you.
+
+Pharmacies
+
+<img src=x onerror=alert(1)>
+
+Open full report
+long-en [
+  'Pharmacies',
+  'Where they are',
+  'Price against rating',
+  'What guests complain about',
+  'When they are open',
+  'All places',
+  'How Machu made this'
+] Back to chat
+Pharmacies
+
+Machu compared 20 places within 0.04 km of your shop
+
+Save as PDF
+28 December 2026
+
+<img src=x onerror=alert(1)>
+
+Where they are
+Your shop
+1
+2
+3
+
+Use two fingers to move the m
+axe []
+print and restore [ [ 'Pharmacies', 'light', 0 ], 'dark', 'Study' ]
+ticks [
+  [ '1.15', 68.8828125, 93.1171875 ],
+  [ '1.2', 126.40625, 143.59375 ],
+  [ '1.25', 176.8828125, 201.1171875 ],
+  [ '1.3', 234.40625, 251.59375 ],
+  [ '1.35', 284.8828125, 309.1171875 ]
+]
+table [ 686, 686, 20 ]

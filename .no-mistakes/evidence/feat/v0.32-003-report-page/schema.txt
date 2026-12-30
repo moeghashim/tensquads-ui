@@ -1,0 +1,37 @@
+Model output after parsing {
+  title: 'Study',
+  summary: 'Study',
+  actions: [],
+  findings: [],
+  gaps: []
+}
+places.1.id Repeated id "a"
+places.0.lng A latitude needs a longitude
+places.0.price A price needs the currency of the report
+places.0.rating Too big: expected number to be <=5
+findings.0.sourceIds.0 No source has the id "missing"
+sources.0.url Invalid URL
+places Too big: expected array to have <=20 items
+checkedAt Invalid ISO date
+actions Too big: expected array to have <=3 items
+In December 28% of guests complained [ { field: 'summary', figure: '28%' } ]
+في ديسمبر ٢٨٪ [ { field: 'summary', figure: '٢٨٪' } ]
+In December 28,148 customers complained [ { field: 'summary', figure: '28,148' } ]
+ديسمبر ٢٨٬١٤٨ [ { field: 'summary', figure: '٢٨٬١٤٨' } ]
+In December 9 pm is busiest [ { field: 'summary', figure: '9 pm' } ]
+ديسمبر ٩ مساءً [ { field: 'summary', figure: '٩ مساءً' } ]
+2    % of guests [ { field: 'summary', figure: '2    %' } ]
+٢    ٪ من الزبائن [ { field: 'summary', figure: '٢    ٪' } ]
+December 28.6 [ { field: 'summary', figure: '28.6' } ]
+ديسمبر ٢٨٫٦ [ { field: 'summary', figure: '٢٨٫٦' } ]
+December 28, 2026. 2 places, prices 10–20, mean 15. Rating ٤٫٥. ٣٠٪ and ١٬٢٣٤ at 9 pm and ٠٩:٠٠. []
+[
+  { field: 'title', figure: '89' },
+  { field: 'actions.0.title', figure: '88' },
+  { field: 'actions.0.finding', figure: '87' },
+  { field: 'actions.0.metric.value', figure: '86' },
+  { field: 'actions.0.metric.label', figure: '85' },
+  { field: 'actions.0.actionLabel', figure: '84' },
+  { field: 'findings.0.text', figure: '83' },
+  { field: 'gaps.0', figure: '٨٢' }
+]
