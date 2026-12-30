@@ -293,4 +293,15 @@
 			transform: none;
 		}
 	}
+
+	/* Paper shows no selection. */
+	@media print {
+		[data-slot="scatter-plot-point"].ts-scatter-plot__point[data-selected] .ts-scatter-plot__dot {
+			inline-size: 14px;
+			block-size: 14px;
+			background: var(--ts-scatter-point-bg);
+			border-color: var(--ts-chart-accent);
+			box-shadow: none;
+		}
+	}
 }

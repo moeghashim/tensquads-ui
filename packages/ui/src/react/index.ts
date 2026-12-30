@@ -308,6 +308,8 @@ export type {
 	CompetitorMapSpot,
 } from "./CompetitorMap/CompetitorMap.js";
 export { CompetitorMap } from "./CompetitorMap/CompetitorMap.js";
+export type { CompetitorReportProps } from "./CompetitorReport/CompetitorReport.js";
+export { CompetitorReport } from "./CompetitorReport/CompetitorReport.js";
 export type { CopyButtonLabels, CopyButtonProps } from "./CopyButton/CopyButton.js";
 export { CopyButton } from "./CopyButton/CopyButton.js";
 export type { CopyFieldProps } from "./CopyField/CopyField.js";
