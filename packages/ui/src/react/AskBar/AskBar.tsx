@@ -62,6 +62,8 @@ export function AskBar({
 		// A browser does not scroll to a focused control that is in view but under a fixed box.
 		const reveal = ({ target }: FocusEvent) => {
 			if (!(target instanceof HTMLElement) || bar.contains(target)) return;
+			// Only for the keyboard: a scroll between press and release would lose a click.
+			if (!target.matches(":focus-visible")) return;
 			const view = bar.ownerDocument.defaultView;
 			const box = target.getBoundingClientRect();
 			const cover = bar.getBoundingClientRect();

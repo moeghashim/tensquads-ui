@@ -28,7 +28,7 @@ Use `AskBar` when the page is something to read and the owner may ask about it. 
 - It is built on [`ChatComposer`](../Chat/Chat.md#chatcomposer). Enter sends and Shift+Enter adds a line. Empty text does not send. The field clears after a send.
 - It has one row at first, also in the server HTML. It grows with the text up to the limit of the composer (200px). The face and Send stay beside the last row.
 - Floating: it is centred, at most 32rem wide, and it respects the safe area. The empty box grows with the bar.
-- When a control gets focus behind the bar, the page scrolls until the control is above it.
+- When a control gets keyboard focus behind the bar, the page scrolls until the control is above it. A pointer click does not scroll the page. A text field also scrolls when clicked, because a browser treats its focus as visible.
 - `floating={false}` puts the bar in the flow of the page. It then leaves no empty box.
 - While the field has focus, the edge is dark and there is no blue ring (PLAN.md D71). Send shows the focus ring for keyboard focus.
 - The face is decoration. A screen reader does not hear it.

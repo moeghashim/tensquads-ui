@@ -12,6 +12,7 @@ const copy = {
 		placeholder: "Ask Petra about this report",
 		region: "Sample report",
 		action: "Plan it",
+		planned: "Added to the plan:",
 		sent: "Sent to the chat:",
 		cards: [
 			["Stay open later", "None of the six sample places is open after 01:00."],
@@ -27,6 +28,7 @@ const copy = {
 		placeholder: "اسأل بترا عن هذا التقرير",
 		region: "تقرير تجريبي",
 		action: "خطّط لها",
+		planned: "أُضيف إلى الخطة:",
 		sent: "أُرسل إلى المحادثة:",
 		cards: [
 			["افتح حتى وقت متأخر", "لا يفتح أي من المطاعم التجريبية الستة بعد ٠١:٠٠."],
@@ -61,7 +63,7 @@ export function AskBarPreview({ locale }: { locale: "en" | "ar" }) {
 	const framed = useRouterState({
 		select: (state) => (state.location.search as Record<string, unknown>).frame === true,
 	});
-	const [sent, setSent] = useState("");
+	const [status, setStatus] = useState("");
 	// The framed preview is a document of its own, so it needs its own landmark.
 	const Page = framed ? "main" : "div";
 	const page = (
@@ -70,13 +72,22 @@ export function AskBarPreview({ locale }: { locale: "en" | "ar" }) {
 			{t.cards.map(([title, body]) => (
 				<Card key={title} title={title}>
 					<p style={{ marginBlockStart: 0 }}>{body}</p>
-					<Button size="sm" variant="soft" aria-label={`${t.action}: ${title}`}>
+					<Button
+						size="sm"
+						variant="soft"
+						aria-label={`${t.action}: ${title}`}
+						onClick={() => setStatus(`${t.planned} ${title}`)}
+					>
 						{t.action}
 					</Button>
 				</Card>
 			))}
-			<output>{sent && `${t.sent} ${sent}`}</output>
-			<AskBar locale={locale} placeholder={t.placeholder} onSend={setSent} />
+			<output>{status}</output>
+			<AskBar
+				locale={locale}
+				placeholder={t.placeholder}
+				onSend={(question) => setStatus(`${t.sent} ${question}`)}
+			/>
 		</Page>
 	);
 	if (framed) return page;

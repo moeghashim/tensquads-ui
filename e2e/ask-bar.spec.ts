@@ -42,6 +42,34 @@ test("AskBar sends from the page and never hides the focused control", async ({ 
 	}
 	await page.keyboard.press("Tab");
 	await expect(field).toBeFocused();
+	await page.keyboard.press("Shift+Tab");
+	await expect(actions.last()).toBeFocused();
+	await expect
+		.poll(async () => {
+			const control = await actions.last().boundingBox();
+			const cover = await bar.boundingBox();
+			return !!control && !!cover && control.y >= 0 && control.y + control.height <= cover.y;
+		})
+		.toBe(true);
+
+	// A pointer click on a half-covered button does not move the page under the pointer.
+	const half = actions.nth(3);
+	const scrolled = await half.evaluate((button) => {
+		(document.activeElement as HTMLElement).blur();
+		const box = button.getBoundingClientRect();
+		const cover = document.querySelector('[data-slot="ask-bar"]')?.getBoundingClientRect();
+		window.scrollBy(0, box.top + box.height / 2 - (cover?.top ?? 0));
+		return window.scrollY;
+	});
+	const control = await half.boundingBox();
+	const cover = await bar.boundingBox();
+	if (!control || !cover) throw new Error("The button and the bar must be on the page.");
+	expect(control.y).toBeLessThan(cover.y);
+	expect(control.y + control.height).toBeGreaterThan(cover.y);
+	await page.mouse.click(control.x + control.width / 2, (control.y + cover.y) / 2);
+	await expect(half).toBeFocused();
+	await expect(page.getByRole("status")).toContainText("What guests like");
+	expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
 
 	// Scrolled to the end, the last content is above the bar, also with three rows of text.
 	await field.fill("One\nTwo\nThree");
@@ -58,6 +86,8 @@ test("AskBar sends from the page and never hides the focused control", async ({ 
 	await expect(bar).toBeHidden();
 	await page.emulateMedia({ media: "screen" });
 	await expect(bar).toBeVisible();
+	// Back from print the bar enters again. Scan it only after that fade.
+	await expect.poll(() => bar.evaluate((element) => element.getAnimations().length)).toBe(0);
 
 	const results = await axeBuilder(page).analyze();
 	await testInfo.attach("axe", { body: JSON.stringify(results.violations), contentType: "application/json" });
