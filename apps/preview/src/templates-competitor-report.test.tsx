@@ -23,6 +23,38 @@ test.each(["en", "ar"] as const)("the %s sample passes the schema and states onl
 	expect(findUnsupportedFigures(report)).toEqual([]);
 });
 
+test.each([
+	[
+		"en",
+		"Nearby pharmacies",
+		"How do I compare with the places near me?",
+		"Machu finished the study of the places near you.",
+	],
+	[
+		"ar",
+		"الصيدليات القريبة",
+		"كيف يبدو أدائي مقارنةً بالمنافسين القريبين مني؟",
+		"أنهى ماتشو دراسة المنافسين القريبين منك.",
+	],
+] as const)("opens a custom %s study without assuming a business category", (locale, title, question, answer) => {
+	const report = {
+		id: "pharmacies",
+		checkedAt: "2026-12-28",
+		title,
+		summary: title,
+		places: [],
+		sources: [],
+		actions: [],
+		findings: [],
+		gaps: [],
+	};
+	render(<CompetitorReportPage locale={locale} report={report} />);
+	const log = screen.getByRole("log");
+	expect(log.textContent).toContain(question);
+	expect(log.textContent).toContain(answer);
+	expect(log.textContent).toContain(title);
+});
+
 test("the card opens the report, and back and a question return to the chat", () => {
 	render(<CompetitorReportPage />);
 	expect(screen.queryByRole("button", { name: "New chat" })).toBeNull();

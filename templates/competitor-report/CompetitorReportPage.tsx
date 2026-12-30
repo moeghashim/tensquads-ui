@@ -20,15 +20,15 @@ import { sampleReport } from "./data";
 const COPY = {
 	en: {
 		log: "Conversation",
-		question: "Who else sells burgers near me?",
+		question: "How do I compare with the places near me?",
 		answer: "Machu finished the study of the places near you.",
 		open: "Open full report",
 		demo: "This is a sample conversation. Connect your agent to answer new questions.",
 	},
 	ar: {
 		log: "المحادثة",
-		question: "من يبيع البرجر غيري بالقرب مني؟",
-		answer: "أنهى ماتشو دراسة المطاعم القريبة منك.",
+		question: "كيف يبدو أدائي مقارنةً بالمنافسين القريبين مني؟",
+		answer: "أنهى ماتشو دراسة المنافسين القريبين منك.",
 		open: "افتح التقرير الكامل",
 		demo: "هذه محادثة تجريبية. اربط وكيلك للإجابة عن الأسئلة الجديدة.",
 	},

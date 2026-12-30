@@ -184,3 +184,8 @@ export function closedSentence(
 export function range(locale: Locale, from: string, to: string): string {
 	return locale === "ar" ? `من ${from} إلى ${to}` : `from ${from} to ${to}`;
 }
+
+export function priceAxis(locale: Locale, item: string | undefined, currency: string): string {
+	if (locale === "ar") return item ? `السعر: ${item} (${currency})` : `السعر (${currency})`;
+	return item ? `Price: ${item} (${currency})` : `Price (${currency})`;
+}

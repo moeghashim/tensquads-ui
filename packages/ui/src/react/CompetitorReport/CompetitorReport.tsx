@@ -20,7 +20,7 @@ import { PageHeader } from "../PageHeader/PageHeader.js";
 import { ScatterPlot } from "../ScatterPlot/ScatterPlot.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
 import { closedTimes, gridGap, gridHours, isAllDay } from "./facts.js";
-import { checkedOn, closedSentence, gapSentence, range, reviewsRead, subtitle, TEXT } from "./text.js";
+import { checkedOn, closedSentence, gapSentence, priceAxis, range, reviewsRead, subtitle, TEXT } from "./text.js";
 
 export type CompetitorReportProps = Omit<ComponentProps<"div">, "children"> & {
 	report: CompetitorReportData;
@@ -116,8 +116,14 @@ function ReportView({
 			style: "currency",
 			currency,
 			minimumFractionDigits: Number.isInteger(value) ? 0 : undefined,
-			maximumFractionDigits: 100,
+			maximumFractionDigits: 20,
 		});
+	const symbol = currency
+		? (new Intl.NumberFormat(tag, { style: "currency", currency })
+				.formatToParts(0)
+				.find((part) => part.type === "currency")
+				?.value.replace(/[\u061c\u200e\u200f]/g, "") ?? currency)
+		: "";
 	const date = new Intl.DateTimeFormat(locale === "ar" ? tag : "en-GB", {
 		day: "numeric",
 		month: "long",
@@ -428,8 +434,8 @@ function ReportView({
 						<Card title={text.value} aria-label={text.value}>
 							<ScatterPlot
 								locale={locale}
-								xLabel={report.priceItem ? `${text.price}: ${report.priceItem}` : text.price}
-								formatX={money}
+								xLabel={priceAxis(locale, report.priceItem, symbol)}
+								formatX={(value) => number(value, { maximumFractionDigits: 20 })}
 								yLabel={text.ratingAxis}
 								yDomain={[Math.max(0, Math.floor((lowest - 0.2) * 2) / 2), 5]}
 								highlight={you}

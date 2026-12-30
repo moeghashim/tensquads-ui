@@ -111,6 +111,14 @@ test("the report prints on at most four A4 pages with no control and no cut text
 	await expect(report.getByRole("textbox")).toHaveCount(0);
 	await expect(report.getByRole("link", { name: "Public reviews of places in Olaya" })).toBeVisible();
 	await expect(report.getByText("https://example.com/olaya/reviews")).toBeVisible();
+	const branch = report.getByRole("rowheader", { name: "Olaya Smash House" });
+	const labelLines = await branch.evaluate((cell) => {
+		cell.textContent = "The Original Burger Kitchen – North";
+		const range = document.createRange();
+		range.selectNodeContents(cell);
+		return new Set([...range.getClientRects()].map((rect) => rect.top)).size;
+	});
+	expect(labelLines).toBeGreaterThan(1);
 	const table = report.getByRole("table", { name: "All places" });
 	const numbers = table.locator("td.is-end");
 	await expect(numbers).toHaveCount(30);

@@ -181,22 +181,22 @@ describe("CompetitorReport", () => {
 	});
 
 	it.each([
-		["KWD", 1.255, "KWD 1.255"],
-		["KWD", 1.2, "KWD 1.200"],
-		["JPY", 1.25, "¥1.25"],
-		["SAR", 1.5, "SAR 1.50"],
-	] as const)("preserves %s price %s in the table, map and chart", (currency, price, expected) => {
+		["KWD", 1.255, "KWD 1.255", "KWD"],
+		["KWD", 1.2, "KWD 1.200", "KWD"],
+		["KWD", 36, "KWD 36", "KWD"],
+		["JPY", 1.25, "¥1.25", "¥"],
+		["SAR", 1.5, "SAR 1.50", "SAR"],
+	] as const)("preserves %s price %s in the table, map and chart", (currency, price, expected, symbol) => {
 		const places = full.places.map((place, index) => (index === 0 ? { ...place, price } : place));
 		draw({ ...full, currency, places });
 		expect(table().getByText(expected)).toBeInTheDocument();
 		expect(document.querySelector(".ts-competitor-report__detail")).toHaveTextContent(expected);
+		const axis = `Price: Classic burger (${symbol})`;
+		expect(document.querySelector(".ts-scatter-plot__x-title")?.textContent).toBe(axis);
 		expect(
-			screen
-				.getByRole("button", { name: /^Griddle, Rating/ })
-				.getAttribute("aria-label")
-				?.replaceAll("\u00a0", " "),
-		).toContain(expected);
-		expect(document.querySelector(".ts-scatter-plot__detail")).toHaveTextContent(expected);
+			screen.getByRole("button", { name: `Griddle, Rating out of 5 4.6, ${axis} ${price}` }),
+		).toBeInTheDocument();
+		expect(document.querySelector(".ts-scatter-plot__detail-values")?.textContent).toBe(`${price} · 4.6`);
 	});
 
 	it("fits all places and describes the gap without an invalid search radius", () => {
