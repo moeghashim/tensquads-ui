@@ -72,6 +72,7 @@ export const catalogGroups = {
 		"ActivityFeed",
 		"AgentRun",
 		"ApprovalCard",
+		"AskBar",
 		"Avatar",
 		"AvatarStack",
 		"BranchSwitcher",
@@ -120,6 +121,7 @@ export function componentGroup(item: ComponentName) {
 
 export const reactOnlyComponents = [
 	"AccessBar",
+	"AskBar",
 	"BranchSwitcher",
 	"Canvas",
 	"Chat",

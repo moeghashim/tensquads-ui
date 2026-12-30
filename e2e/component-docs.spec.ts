@@ -6,6 +6,7 @@ import { openPreview } from "./helpers/preview";
 const registryOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
 	"AccessBar",
+	"AskBar",
 	"OtpInput",
 	"PasswordInput",
 	"OwnerMessageView",

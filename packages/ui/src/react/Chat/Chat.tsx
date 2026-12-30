@@ -323,13 +323,14 @@ export function ChatComposer({
 }: ChatComposerProps) {
 	const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
 	const value = controlledValue ?? uncontrolledValue;
+	const disabled = textareaProps?.disabled;
 	const change = (next: string) => {
 		if (controlledValue === undefined) setUncontrolledValue(next);
 		onValueChange?.(next);
 	};
 	const send = () => {
 		const message = value.trim();
-		if (message && !busy) {
+		if (message && !busy && !disabled) {
 			onSend(message);
 			change("");
 		}
@@ -341,6 +342,8 @@ export function ChatComposer({
 	return (
 		<form {...props} className={["ts-chat__composer", className].filter(Boolean).join(" ")} onSubmit={submit}>
 			<UiTextarea
+				// One row in the server HTML too, so the box has its final height before it grows.
+				rows={1}
 				{...textareaProps}
 				aria-label={textareaProps?.["aria-label"] ?? (locale === "ar" ? "رسالة" : "Message")}
 				className="ts-chat__textarea"
@@ -360,6 +363,7 @@ export function ChatComposer({
 						pill
 						iconOnly
 						aria-label={stopLabel ?? (locale === "ar" ? "إيقاف" : "Stop")}
+						disabled={!onStop}
 						onClick={(event) => {
 							// onStop can turn this button into a submit control before click activation ends.
 							event.preventDefault();
@@ -378,7 +382,7 @@ export function ChatComposer({
 						pill
 						iconOnly
 						aria-label={sendLabel ?? (locale === "ar" ? "إرسال" : "Send")}
-						disabled={!value.trim()}
+						disabled={disabled || !value.trim()}
 						className="ts-chat__send"
 					>
 						<svg
