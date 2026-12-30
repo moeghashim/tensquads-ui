@@ -195,6 +195,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 - CompetitorMap: Map numbered competitors around a planned spot on a stylised grid.
 - AreaMap: Show places on a real map with a distance ring, highlights and the gap.
 - CompetitorReport: Show a study of the places near a store.
+- ReportCard: Open a full report of the app from a chat reply.
 - DataTable: Display labelled columns and records.
 - HoursGrid: Compare hourly coverage across rows and mark an uncovered gap.
 - InsightCard: Present a research finding with neutral evidence, squadmate attribution, and a toggle action.

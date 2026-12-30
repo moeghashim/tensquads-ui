@@ -125,6 +125,12 @@ const components = {
 		"عرض دراسة المنافسين",
 		"حفظ التقرير بصيغة PDF",
 	),
+	ReportCard: phrases(
+		"open a report from the chat",
+		"link to a full report",
+		"افتح تقريرًا من المحادثة",
+		"رابط التقرير الكامل",
+	),
 	AskBar: phrases(
 		"let the owner ask from a page",
 		"ask about this report",

@@ -57,6 +57,7 @@ import {
 	PasswordInputToggle,
 	Progress,
 	RecordTable,
+	ReportCard,
 	RunWaterfall,
 	ScatterPlot,
 	Sidebar,
@@ -860,6 +861,15 @@ function Specimen({
 					title={sampleReport(locale).actions[1]!.title}
 					finding={sampleReport(locale).title}
 					metric={sampleReport(locale).actions[1]!.metric}
+				/>
+			);
+		case "ReportCard":
+			return (
+				<ReportCard
+					locale={locale}
+					title={sampleReport(locale).title}
+					date={sampleReport(locale).checkedAt}
+					onOpen={() => undefined}
 				/>
 			);
 		case "AskBar":

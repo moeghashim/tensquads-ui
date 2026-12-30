@@ -95,6 +95,7 @@ const CHOICES: readonly (readonly [
 	["Distribution", "Parts of a whole", () => "Distribution"],
 	["DataTable", "Records or options with several facts", () => "DataTable"],
 	["Timeline", "What happened, by date", () => "Timeline"],
+	["ReportCard", "A full report of the host", () => "One or two sentences, then ReportCard"],
 	["LiveRuns", "What the squad is doing now", () => "LiveRuns"],
 	[
 		"ApprovalCard",

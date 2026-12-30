@@ -403,6 +403,20 @@ describe("the prompt text", () => {
 		expect(prompt).not.toMatch(/\btiles\b/);
 	});
 
+	it.each(locales)(
+		"adds ReportCard to the chat prompt only when it is listed, in under 400 characters (%s)",
+		(locale) => {
+			const row = "| A full report of the host | One or two sentences, then ReportCard |";
+			const without = buildSystemPrompt({ locale, mode: "chat", components: chatNames });
+			const listed = buildSystemPrompt({ locale, mode: "chat", components: [...chatNames, "ReportCard"] });
+			expect(buildSystemPrompt({ locale, mode: "chat" })).not.toContain("ReportCard");
+			expect(without).not.toContain("ReportCard");
+			expect(listed.split("\n")).toContain(row);
+			expect(listed).toContain("ReportCard(reportId: string)");
+			expect(listed.length - without.length).toBeLessThan(400);
+		},
+	);
+
 	it.each(locales)("keeps the chat prompt at 14 KB or less (%s)", (locale) => {
 		expect(new TextEncoder().encode(buildSystemPrompt({ locale, mode: "chat" })).length).toBeLessThanOrEqual(
 			14 * 1024,

@@ -26,14 +26,16 @@ test.each(["en", "ar"] as const)("the %s sample passes the schema and states onl
 test("the card opens the report, and back and a question return to the chat", () => {
 	render(<CompetitorReportPage />);
 	expect(screen.queryByRole("region", { name: "All places" })).toBeNull();
-	fireEvent.click(screen.getByRole("button", { name: "Open full report" }));
+	fireEvent.click(screen.getByRole("button", { name: "Open full report: Burger places near you" }));
 	expect(screen.getByRole("heading", { level: 1, name: "Burger places near you" })).toBeTruthy();
 	expect(screen.getByRole("region", { name: "All places" })).toBeTruthy();
 
 	fireEvent.click(screen.getByRole("button", { name: "Back to chat" }));
-	expect(document.activeElement).toBe(screen.getByRole("button", { name: "Open full report" }));
+	expect(document.activeElement).toBe(
+		screen.getByRole("button", { name: "Open full report: Burger places near you" }),
+	);
 
-	fireEvent.click(screen.getByRole("button", { name: "Open full report" }));
+	fireEvent.click(screen.getByRole("button", { name: "Open full report: Burger places near you" }));
 	const field = screen.getByRole("textbox", { name: "Ask Petra about this report" });
 	fireEvent.input(field, { target: { value: "Who is open late?" } });
 	fireEvent.keyDown(field, { key: "Enter" });
@@ -44,11 +46,11 @@ test("the card opens the report, and back and a question return to the chat", ()
 
 test("an applied action stays applied after a visit to the chat", () => {
 	render(<CompetitorReportPage />);
-	fireEvent.click(screen.getByRole("button", { name: "Open full report" }));
+	fireEvent.click(screen.getByRole("button", { name: "Open full report: Burger places near you" }));
 	const before = screen.getByRole("region", { name: "What to do" });
 	fireEvent.click(within(before).getByRole("button", { name: "Plan it with Petra" }));
 	fireEvent.click(screen.getByRole("button", { name: "Back to chat" }));
-	fireEvent.click(screen.getByRole("button", { name: "Open full report" }));
+	fireEvent.click(screen.getByRole("button", { name: "Open full report: Burger places near you" }));
 	const after = screen.getByRole("region", { name: "What to do" });
 	expect(within(after).getByRole("button", { name: "Plan it with Petra" }).getAttribute("aria-pressed")).toBe("true");
 });

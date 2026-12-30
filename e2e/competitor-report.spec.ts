@@ -22,7 +22,7 @@ async function openReport(page: Page) {
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto(ROUTE);
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-	await page.getByRole("button", { name: "Open full report" }).click();
+	await page.getByRole("button", { name: "Open full report: Burger places near you" }).click();
 	await expect(page.getByRole("heading", { level: 1, name: "Burger places near you" })).toBeVisible();
 }
 
@@ -50,7 +50,7 @@ test("the report opens from the chat, selects a place, applies an action and tak
 	await expect(todo.getByRole("button", { name: "Plan it with Petra" })).toHaveAttribute("aria-pressed", "true");
 
 	await page.getByRole("button", { name: "Back to chat" }).click();
-	const open = page.getByRole("button", { name: "Open full report" });
+	const open = page.getByRole("button", { name: "Open full report: Burger places near you" });
 	await expect(open).toBeFocused();
 	await scan(page);
 

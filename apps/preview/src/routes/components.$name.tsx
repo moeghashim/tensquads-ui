@@ -163,6 +163,7 @@ import {
 } from "../components/numbers-and-inputs-preview";
 import { AlertDialogPreview, DrawerPreview, HoverCardPreview, PopoverPreview } from "../components/overlay-previews";
 import { RecordTablePreview } from "../components/record-table-preview";
+import { ReportCardPreview } from "../components/report-card-preview";
 import { RunWaterfallPreview } from "../components/run-waterfall-preview";
 import { ScatterPlotPreview } from "../components/scatter-plot-preview";
 import { SearchActivityPreview } from "../components/search-activity-preview";
@@ -1386,6 +1387,9 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	}
 	if (name === "EmptyState") {
 		return <CompaniesPreview key={name} locale={locale} stream={stream ?? null} empty />;
+	}
+	if (name === "ReportCard") {
+		return <ReportCardPreview key={locale} locale={locale} stream={stream ?? null} />;
 	}
 	if (name === "AreaMap") {
 		return <AreaMapPreview locale={locale} stream={stream ?? null} />;

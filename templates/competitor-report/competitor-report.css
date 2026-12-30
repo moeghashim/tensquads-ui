@@ -12,15 +12,6 @@
 	line-height: var(--ts-text-sm-line-height);
 }
 
-.competitor-report-page__card {
-	inline-size: min(100%, 30rem);
-	margin-block-start: var(--ts-space-3);
-}
-
-.competitor-report-page__card p {
-	margin-block: 0 var(--ts-space-4);
-}
-
 /* The report takes the focus when it opens. It is the whole page, so it shows no ring. */
 .competitor-report-page--report:focus {
 	outline: none;

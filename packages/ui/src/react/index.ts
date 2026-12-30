@@ -652,6 +652,10 @@ export type {
 	SortState,
 } from "./RecordTable/RecordTable.js";
 export { RecordTable, type RecordTableComponent } from "./RecordTable/RecordTable.js";
+export type { ReportDataProviderProps, ReportSummary } from "./ReportCard/context.js";
+export { ReportDataProvider } from "./ReportCard/context.js";
+export type { ReportCardProps } from "./ReportCard/ReportCard.js";
+export { ReportCard } from "./ReportCard/ReportCard.js";
 export type { RollingNumberProps } from "./RollingNumber/RollingNumber.js";
 export { RollingNumber } from "./RollingNumber/RollingNumber.js";
 export type {
