@@ -82,7 +82,7 @@ export function AskBarPreview({ locale }: { locale: "en" | "ar" }) {
 					</Button>
 				</Card>
 			))}
-			<output>{status}</output>
+			<output style={{ minInlineSize: 0, overflowWrap: "anywhere" }}>{status}</output>
 			<AskBar
 				locale={locale}
 				placeholder={t.placeholder}

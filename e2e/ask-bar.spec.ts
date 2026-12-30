@@ -85,6 +85,14 @@ test("AskBar sends from the page and never hides the focused control", async ({ 
 		}, initialHeight);
 	await expect.poll(atEnd).toBe(true);
 
+	const question = "A".repeat(200);
+	await field.fill(question);
+	await field.press("Enter");
+	await expect(status).toContainText(question);
+	const report = page.getByRole("main");
+	expect(await report.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
 	await page.emulateMedia({ media: "print" });
 	await expect(bar).toBeHidden();
 	await page.emulateMedia({ media: "screen" });
