@@ -319,10 +319,6 @@
 		animation: catalog-wipe var(--ts-duration-spring-smooth) var(--ts-ease-enter) both;
 	}
 
-	[data-play-card] [data-play] :is(.ts-bars__fill, .ts-distribution__bar, .ts-meter__indicator):dir(rtl) {
-		animation-name: catalog-wipe-rtl;
-	}
-
 	[data-play-card] [data-play] :is(.ts-toast, .catalog-dialog, .catalog-tooltip__bubble, .catalog-chat__turn) {
 		animation: catalog-rise var(--ts-duration-enter) var(--ts-ease-enter) both;
 	}
@@ -339,17 +335,7 @@
 
 	@keyframes catalog-wipe {
 		from {
-			clip-path: inset(0 100% 0 0);
-		}
-
-		to {
-			clip-path: inset(0);
-		}
-	}
-
-	@keyframes catalog-wipe-rtl {
-		from {
-			clip-path: inset(0 0 0 100%);
+			clip-path: inset(0 calc(50% + 50% * var(--ts-dir, 1)) 0 calc(50% - 50% * var(--ts-dir, 1)));
 		}
 
 		to {

@@ -42,16 +42,13 @@
 	vertical-align: middle;
 }
 
-.ob-icon--mirror:dir(rtl) {
-	transform: scaleX(-1);
+.ob-icon--mirror {
+	transform: var(--ts-mirror, none);
 }
 
+/* Mirrored in left to right, also on a page without the library's direction values. */
 .ob-icon--fwd {
-	transform: scaleX(-1);
-}
-
-.ob-icon--fwd:dir(rtl) {
-	transform: none;
+	transform: scaleX(calc(-1 * var(--ts-dir, 1)));
 }
 
 .ob-brand-mark {
@@ -1956,13 +1953,12 @@
 	--ob-arrive-after: calc(var(--ts-duration-exit) / 3);
 }
 
-.ob-shell[data-ob-arrive="back"],
-.ob-shell[data-ob-arrive="forward"]:dir(rtl) {
-	--ob-arrive-x: calc(-1 * var(--ts-space-6));
+.ob-shell[data-ob-arrive="forward"] {
+	--ob-arrive-x: calc(var(--ts-space-6) * var(--ts-dir, 1));
 }
 
-.ob-shell[data-ob-arrive="back"]:dir(rtl) {
-	--ob-arrive-x: var(--ts-space-6);
+.ob-shell[data-ob-arrive="back"] {
+	--ob-arrive-x: calc(-1 * var(--ts-space-6) * var(--ts-dir, 1));
 }
 
 .ob-shell[data-ob-arrive|="report"],

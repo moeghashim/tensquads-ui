@@ -74,7 +74,7 @@ export function findDirectionSelectors(css) {
 }
 
 /**
- * A library rule must not pick a side with `:dir()`: an app's CSS build can rewrite it into a list of languages.
+ * A rule of the library, a template or the gallery must not pick a side with `:dir()`: an app's CSS build can rewrite it into a list of languages.
  * `direction.css` is the one file that reads the direction, and other rules use its values.
  */
 export function findDirRules(css) {
@@ -123,13 +123,18 @@ async function run() {
 	} else {
 		console.log("Styles use no ancestor direction selectors.");
 	}
-	const dirFailures = (await checkDirectory(stylesDirectory, findDirRules)).filter(libraryStyles);
+	const previewSource = fileURLToPath(new URL("../apps/preview/src/", import.meta.url));
+	const dirFailures = [
+		...(await checkDirectory(stylesDirectory, findDirRules)).filter(libraryStyles),
+		...(await checkDirectory(templatesDirectory, findDirRules)),
+		...(await checkDirectory(previewSource, findDirRules)),
+	];
 	if (dirFailures.length) {
-		console.error(":dir() found in library styles. Use var(--ts-dir) or var(--ts-mirror) from direction.css:");
+		console.error(":dir() found in styles. Use var(--ts-dir) or var(--ts-mirror) from direction.css:");
 		for (const failure of dirFailures) console.error(`- ${failure}`);
 		process.exitCode = 1;
 	} else {
-		console.log("Library styles pick no side with :dir().");
+		console.log("Library, template and gallery styles pick no side with :dir().");
 	}
 }
 

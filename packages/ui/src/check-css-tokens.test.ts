@@ -68,7 +68,7 @@ describe("CSS direction selector check", () => {
 	});
 });
 
-describe("library :dir() check", () => {
+describe("style :dir() check", () => {
 	it.each([
 		".sample:dir(rtl)",
 		".sample:hover:dir( ltr )::after",

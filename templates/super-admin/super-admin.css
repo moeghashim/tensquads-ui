@@ -298,8 +298,8 @@
 	color: var(--ts-chart-accent);
 }
 
-.super-admin__spark:dir(rtl) {
-	transform: scaleX(-1);
+.super-admin__spark {
+	transform: var(--ts-mirror, none);
 }
 
 .super-admin__spark polyline {
@@ -455,8 +455,8 @@
 	display: inline-flex;
 }
 
-.super-admin__back:dir(rtl) {
-	transform: scaleX(-1);
+.super-admin__back {
+	transform: var(--ts-mirror, none);
 }
 
 .super-admin__chart-note {
