@@ -1,0 +1,27 @@
+.competitor-report-page--chat {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	block-size: 100dvh;
+}
+
+.competitor-report-page--chat h1 {
+	margin-block: 0;
+	margin-inline-end: auto;
+	font-size: var(--ts-text-sm-font-size);
+	line-height: var(--ts-text-sm-line-height);
+}
+
+.competitor-report-page__card {
+	inline-size: min(100%, 30rem);
+	margin-block-start: var(--ts-space-3);
+}
+
+.competitor-report-page__card p {
+	margin-block: 0 var(--ts-space-4);
+}
+
+/* The report takes the focus when it opens. It is the whole page, so it shows no ring. */
+.competitor-report-page--report:focus {
+	outline: none;
+}
