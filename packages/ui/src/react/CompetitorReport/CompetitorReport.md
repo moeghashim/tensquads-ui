@@ -1,6 +1,6 @@
 # CompetitorReport
 
-Import `CompetitorReport` and the type `CompetitorReportProps` from `@tensquads/ui/react`. It is the page of a study of the places near a store. Your app fills the facts. A model writes the words. The page draws a part only when the facts for it exist, and it writes no claim that the data does not carry.
+Import `CompetitorReport` and the type `CompetitorReportProps` from `@tensquads/ui/react`. It is the page of a study of the places near a store. Your app fills the facts. A model writes the words. The page hides sections that lack enough data. Your app must check the model’s words before rendering the report.
 
 ```tsx
 import { CompetitorReport } from "@tensquads/ui/react";
@@ -97,7 +97,7 @@ The `competitor-report` template adds a chat, the report card and the way back: 
 | `locale` | `"en" \| "ar"` | No | `"en"` | Language of the page copy, digits, dates and direction. |
 | `onBack` | `() => void` | No | — | Draws **Back to chat**. |
 | `onAsk` | `(question: string) => void` | No | — | Draws the `AskBar` and receives the question. |
-| `onAction` | `(actionId: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Draws the buttons of the actions. Return `false`, or a promise of `false`, when it fails. |
+| `onAction` | `(actionId: string) => void \| boolean \| Promise<void \| boolean>` | No | — | Shows a button for each action with an `actionLabel`. Return `false`, or a promise of `false`, when it fails. |
 | `appliedActionIds` | `readonly string[]` | No | — | The actions that are applied. Without it, the cards keep their own state. |
 | `onCheckAgain` | `() => void` | No | — | Draws **Check again**. |
 | `onPrint` | `() => void` | No | Browser print | What **Save as PDF** does. That button always shows. |
@@ -116,17 +116,17 @@ The facts:
 | `id` | `string` | Required. |
 | `checkedAt` | `string` | Required. The day, as `"2026-12-28"`. The page shows the date and never "today" or "2 days ago". |
 | `area` | `string` | The name of the area. |
-| `radiusKm` | `number` | The radius that was searched. |
-| `currency` | `string` | Three letters, such as `"SAR"`. Needed for a price. |
+| `radiusKm` | `number` | Positive search radius in kilometres. The page ignores it if any known distance exceeds it. |
+| `currency` | `string` | Three uppercase letters, such as `"SAR"`. Needed for a price. |
 | `priceItem` | `string` | What the prices are for. |
 | `hoursDay` | `string` | The day of the opening hours, as you write it. |
 | `reviewsRead` | `number` | How many reviews were read. |
 | `owner` | `{ name, lat?, lng?, rating?, price?, hours? }` | The store of the owner. |
-| `places` | array, up to 20 | `{ id, name, lat?, lng?, rating?, reviewCount?, price?, priceLevel?, hours?, note?, sourceIds? }`. `priceLevel` is 1 to 4. |
+| `places` | array, up to 20 | Required. Use `[]` for no places. `{ id, name, lat?, lng?, rating?, reviewCount?, price?, priceLevel?, hours?, note?, sourceIds? }`. `priceLevel` is 1 to 4. |
 | `complaints`, `praise` | `{ label, count }[]` | What guests say, with the number of mentions. |
 | `sources` | `{ id, title, url?, quote? }[]` | Required, can be empty. `url` is `http` or `https`. |
 
-`hours` is a list of `{ start, end }` in hours of the day: `12.5` is 12:30. An end at or before the start passes midnight. `[]` means closed that day. Leave `hours` out when you do not know them.
+`hours` is a list of `{ start, end }` in hours of the day: `12.5` is 12:30. An earlier end means the span crosses midnight. Equal start and end times mean open all day. `[]` means closed that day. Leave `hours` out when you do not know them.
 
 The words, which `CompetitorReportWordsSchema` describes for a model:
 
@@ -154,11 +154,13 @@ For every `sourceIds` field, use IDs from `sources`, never IDs of places. The pa
 | What Machu could not find | One gap. |
 | How Machu made this | Always. |
 
-The page computes only from the facts: the number of places, their distances, the direction with no place, and the hours when all places with known hours are closed. It names a direction with no place only when every place has coordinates. It writes no other sentence about the data.
+The page computes only from the facts: the number of places, their distances, the direction with no place, and the hours when all places with known hours are closed. It looks for a gap only when there are at least two places and all have coordinates. It writes no other sentence about the data.
 
 ## Check the words
 
 `findUnsupportedFigures(report)` from `@tensquads/ui/schemas` returns `{ field, figure }[]`: each number in the words that is not in the facts. It reads Latin and Arabic digits, separators, percent and times. Write times with minutes, such as `21:00`, or as `9 pm`. A bare hour is read as a plain number. An hour with am or pm is a time, also without minutes: `11 pm`, `1 a.m.`, `١ صباحًا`, `١١:٣٠ م`. A time is supported when it is a start or an end of hours in the facts, or is written in a fact text. The day and the month of `checkedAt` are accepted only inside a written date: with the name of the month in English or Arabic, such as `28 December` or `٢٨ ديسمبر`, or in digits with the year, such as `2026-12-28` or `28/12/2026`. The year is also accepted alone. `priceLevel` is not accepted as a number, because the page shows it as signs. It accepts the numbers in the quotes of the sources, the number of places, and the lowest, highest and average price and rating. Distances that the page computes are not accepted.
+
+A percentage needs a matching percentage in the fact text. A count alone cannot support it. Averages use only places with a known value and exclude the owner. Write a non-integer average rating with at least one decimal place.
 
 The checker may flag `28` in “Checked on December 28 in Olaya” because a month-first date needs the matching year, the end of the text, or punctuation followed by a space or the end of the text.
 
@@ -166,14 +168,14 @@ It cannot see a number that is written as a word, and it cannot see a right numb
 
 ## Behavior
 
-- The map, the price chart and the table select the same place. The first place is selected at first.
+- The map, the price chart and the table select the same place. The first place starts selected. A view clears its selection if it lacks the data to show that place. Changing `report.id` resets the selection and locally applied actions.
 - The source links open in a new tab without access to your page. The words of a model are text, never HTML.
 - Names, prices and times in the other script keep their order.
 - Each part is a named region, and the headings are in order.
 
 ## Print
 
-**Save as PDF** prints the page on A4 with 14mm margins. The page is always light, also from a dark page, and the title of the report names the file. Buttons, the ask bar, the map controls and the selection do not print. Each source prints with its address. A card and a table row do not break over two pages, and the head of the table repeats. The map prints with its streets when they have loaded, and on plain ground when they have not. Its credit prints in both cases.
+**Save as PDF** prints the page on A4 with 14mm margins. The page is always light, also from a dark page, and the title of the report names the file. Buttons, the ask bar, the map controls and the selection do not print. Each source with a URL prints its address. The browser tries to keep cards and table rows together. The sources section can span pages. The table header repeats on each page of the table. The map prints with its streets when they have loaded, and on plain ground when they have not. Its credit prints in both cases.
 
 While the page is mounted, it adds an `@page` rule for A4. Do not mount it on a page that you print at another size.
 
