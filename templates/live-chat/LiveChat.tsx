@@ -141,8 +141,7 @@ export function LiveChat({ locale = "en", endpoint = "/api/chat", theme, onTheme
 					busy={chat.busy}
 					onSend={chat.send}
 					onStop={chat.stop}
-					// One row from the start: the server HTML would else draw two, and the page would jump.
-					textareaProps={{ disabled: !hydrated, rows: 1 }}
+					textareaProps={{ disabled: !hydrated }}
 				/>
 			</Chat>
 		</main>

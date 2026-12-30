@@ -1,0 +1,1 @@
+AskBar has no OpenUI definition. It is part of a page, not of a reply.

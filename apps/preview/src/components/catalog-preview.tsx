@@ -4,6 +4,7 @@ import {
 	ActivityFeed,
 	AgentRun,
 	AreaMap,
+	AskBar,
 	Avatar,
 	AvatarStack,
 	Badge,
@@ -850,6 +851,15 @@ function Specimen({
 			);
 		case "AccessBar":
 			return <AccessBarSpecimen locale={locale} playing={playing} />;
+		case "AskBar":
+			return (
+				<AskBar
+					floating={false}
+					locale={locale}
+					value={playing ? (locale === "ar" ? "من يفتح متأخرًا؟" : "Who is open late?") : ""}
+					onSend={() => undefined}
+				/>
+			);
 		case "Sidebar":
 			return (
 				<Sidebar label={copy.overview}>

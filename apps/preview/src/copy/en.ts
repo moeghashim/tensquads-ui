@@ -236,6 +236,7 @@ const en = {
 			Timeline: "List dated events with status tones.",
 			Chat: "Compose a conversation with an agent.",
 			ChatReply: "Render Markdown and inline OpenUI.",
+			AskBar: "Let the owner ask from a page.",
 			ChatLauncher: "Open the assistant conversation.",
 			AgentRun: "Show an agent's steps, elapsed time, state, and action.",
 			ActivityFeed: "Display host-driven live work steps with rolling counts and a matching squadmate.",

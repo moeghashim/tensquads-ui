@@ -119,6 +119,12 @@ const components = {
 		"مراجعة المحتوى المولّد",
 	),
 	Chat: phrases("send a message", "start a conversation", "إرسال رسالة", "بدء محادثة"),
+	AskBar: phrases(
+		"let the owner ask from a page",
+		"ask about this report",
+		"أتح للمالك السؤال من الصفحة",
+		"اسأل عن هذا التقرير",
+	),
 	ChatLauncher: phrases("open support chat", "ask Petra", "فتح محادثة الدعم", "سؤال بترا"),
 	ChatReply: phrases("stream a response", "render markdown", "بث رد", "عرض نص ماركداون"),
 	Citation: phrases("cite a source", "link evidence", "ذكر مصدر", "ربط الأدلة"),

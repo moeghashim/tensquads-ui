@@ -145,6 +145,7 @@ const fixtureControls: Record<string, readonly string[] | { noControls: string }
 
 const reactFixtures = new Set([
 	"AccessBar",
+	"AskBar",
 	"Canvas",
 	"Chat",
 	"CommandPalette",

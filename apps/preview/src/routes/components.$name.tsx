@@ -106,6 +106,7 @@ import { ActivityFeedPreview } from "../components/activity-feed-preview";
 import { LiveRunsPreview, TaskQueuePreview } from "../components/agent-ops-preview";
 import { AgentRunPreview } from "../components/agent-run-preview";
 import { AreaMapPreview } from "../components/area-map-preview";
+import { AskBarPreview } from "../components/ask-bar-preview";
 import { BarsPreview } from "../components/bars-preview";
 import { BuildStatusPreview } from "../components/build-status-preview";
 import { BulkGenerationPreview } from "../components/bulk-generation-preview";
@@ -213,6 +214,7 @@ const documents = import.meta.glob<string>("../../../../packages/ui/src/react/*/
 const componentOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
 	"AccessBar",
+	"AskBar",
 	"OtpInput",
 	"PasswordInput",
 	"OwnerMessageView",
@@ -1365,6 +1367,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "SearchActivity") return <SearchActivityPreview key={locale} locale={locale} stream={stream ?? null} />;
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "AccessBar") return <AccessBarPreview key={locale} locale={locale} />;
+	if (name === "AskBar") return <AskBarPreview key={locale} locale={locale} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle")
 		return <ThemeTogglePreview locale={locale} theme={theme} onThemeChange={onThemeChange} />;

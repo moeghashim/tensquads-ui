@@ -130,7 +130,7 @@ export function PetraPanel({ locale, state, actions }: PetraProps) {
 				<ChatComposer
 					locale={locale}
 					placeholder={copy.composer}
-					textareaProps={{ "aria-label": copy.composer, rows: 1 }}
+					textareaProps={{ "aria-label": copy.composer }}
 					value={state.draft}
 					onValueChange={actions.setDraft}
 					onSend={actions.send}
