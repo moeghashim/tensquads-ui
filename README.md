@@ -259,7 +259,7 @@ Set the document language and direction on `<html>`. Choose `data-theme="light"`
 <html lang="ar" dir="rtl" data-theme="dark">
 ```
 
-**Direction:** library and template styles follow the nearest `dir` in any build. A default Vite build rewrites `:dir()` into a list of languages, so these then follow the language instead: your own `:dir()` rules and UI SDK's `[data-mirror]` icons. To keep them, set `css: { lightningcss: { exclude: 4 } }` (Lightning CSS `Features.DirSelector`) in `vite.config.ts`. Without `@scope`, a `dir="auto"` block follows its text direction unless the build rewrites `:dir()`, in which case it follows the language.
+**Direction:** Library and template styles follow the nearest `dir`. Vite’s default rewrite of `:dir()` leaves explicit `ltr` and `rtl` values intact but can make your own `:dir()` rules and UI SDK’s `[data-mirror][aria-hidden]` rule follow the language. In browsers without `@scope`, the rewrite can also make charts in `dir="auto"` blocks follow the language instead of the text direction. To preserve `:dir()`, set `css: { lightningcss: { exclude: 4 } }` (Lightning CSS `Features.DirSelector`) in `vite.config.ts`.
 
 **Portraits:** Vite and webpack need no step for squadmate portraits. In Next.js, run `npx tensquads-ui copy-portraits public/squadmates/portraits` and wrap the children of your root layout in `<SquadmatePortraits baseUrl="/squadmates/portraits">` from `@tensquads/ui/squadmates`.
 

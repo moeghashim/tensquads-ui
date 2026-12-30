@@ -1,7 +1,7 @@
 /*
- * The direction of the nearest `dir`, as values that other rules read. No library rule uses :dir() to pick a side:
- * an app's CSS build can rewrite it into a list of languages, and a chart then points the wrong way.
- * The later @scope rules keep native auto direction when a build rewrites the plain :dir() fallbacks.
+ * Explicit directions set inherited values directly because a build can rewrite :dir() to match languages.
+ * Only dir="auto" needs :dir() to read the direction the browser derives from the text.
+ * Keep the scoped rules after the fallbacks so they take precedence when Vite rewrites the fallbacks.
  */
 @layer tensquads {
 	:root,
