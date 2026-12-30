@@ -139,7 +139,9 @@ async function run() {
 		...(await checkDirectory(galleryDirectory, findDirectionSelectors)),
 	];
 	if (directionFailures.length) {
-		console.error("Ancestor direction selectors found. Use :dir(rtl) on the element or a logical property:");
+		console.error(
+			"Ancestor direction selectors found. Use logical properties or var(--ts-dir) and var(--ts-mirror) from direction.css.",
+		);
 		for (const failure of directionFailures) console.error(`- ${failure}`);
 		process.exitCode = 1;
 	} else {
