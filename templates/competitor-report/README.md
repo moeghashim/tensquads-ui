@@ -50,13 +50,15 @@ export default function Page() {
 ```
 
 - The **facts** come from your own data: `id`, `area`, `checkedAt` (`"2026-12-28"`), `radiusKm`, `currency`, `priceItem`, `hoursDay`, `reviewsRead`, `owner`, `places`, `complaints`, `praise` and `sources`.
-- The **words** come from a model: `title`, `summary`, `actions` (1 to 3), `findings` and `gaps`. Give the model `CompetitorReportWordsSchema` for its structured output.
+- The **words** come from a model: `title`, `summary`, `actions` (0 to 3), `findings` and `gaps`. Give the model `CompetitorReportWordsSchema` for its structured output.
 - Check the result with `CompetitorReportSchema`. Then run `findUnsupportedFigures(report)` and do not show a report that lists a figure. It cannot see a right number in a wrong sentence.
 - Leave out a fact that you do not have. Never fill it with a guess. A part without enough facts is not drawn.
 
 `id`, `checkedAt`, `title`, `summary` and `places[].id` and `places[].name` are needed. `sources`, `places`, `actions`, `findings` and `gaps` are lists and can be empty. See `npx tensquads-ui docs CompetitorReport` for every field.
 
 `CompetitorReportPage` keeps the sent questions and the applied actions in memory. In your app, send the question to your agent in `onAsk`, start the work in `onAction` and return `false` when it fails, and keep `appliedActionIds` on your server.
+
+`onCheckAgain` of `CompetitorReport` draws **Check again**. Pass it in `CompetitorReportPage.tsx`.
 
 Until the library has its own report card, the card in the chat is a `Card` with a `Button`.
 
