@@ -53,4 +53,4 @@ Motion recipes: Enter and exit (`--ts-duration-enter`, `--ts-ease-enter` on entr
 | `onValueChange` | `(value: string) => void` | No | — | Called when the draft changes. |
 | `floating` | `boolean` | No | `true` | `false` puts the bar in the flow of the page. |
 
-Import `AgentSlug` from `@tensquads/ui/schemas`. See [Squadmate](../Squadmate/Squadmate.md) for the available names. The bar forwards `ref` and other `div` props except `children`, `onChange` and `defaultValue`.
+`AgentSlug` (from `@tensquads/ui/schemas`) is one of `petra`, `pisa`, `kyoto`, `rio`, `zurich`, `giza`, `machu`, `angkor`, `delphi`, `sydney`, `greenwich`, `alexandria` or `venice`. The bar forwards `ref` and other `div` props except `children`, `onChange` and `defaultValue`.
