@@ -1,0 +1,96 @@
+[
+  {
+    "stream": "root = ReportCard(",
+    "isStreaming": true,
+    "kind": "stream",
+    "locale": "en",
+    "text": ""
+  },
+  {
+    "stream": "root = ReportCard(\"north-2",
+    "isStreaming": true,
+    "kind": "stream",
+    "locale": "en",
+    "text": ""
+  },
+  {
+    "stream": "root = ReportCard(\"north-2\")",
+    "isStreaming": true,
+    "kind": "stream",
+    "locale": "en",
+    "text": ""
+  },
+  {
+    "stream": "root = ReportCard(\"north-2\")",
+    "isStreaming": false,
+    "kind": "stream",
+    "locale": "en",
+    "text": "This report is not available."
+  },
+  {
+    "stream": "root = ReportCard(\"north-2\")",
+    "isStreaming": false,
+    "kind": "stream",
+    "locale": "ar",
+    "text": "هذا التقرير غير متاح."
+  },
+  {
+    "stream": "root = ReportCard(\"north-29\")",
+    "isStreaming": true,
+    "kind": "stream",
+    "locale": "en",
+    "text": "North market\n\nHost summary\n\nMachu · 14 March 2026\n\nOpen full report"
+  },
+  {
+    "stream": "root = ReportCard(\"north-29\")",
+    "isStreaming": false,
+    "kind": "old",
+    "locale": "en",
+    "text": "Study ready.\n\nNorth market\n\nHost summary\n\nMachu · 14 March 2026\n\nOpen full report",
+    "events": {
+      "open": [
+        "north-29"
+      ],
+      "turns": []
+    }
+  },
+  {
+    "stream": "root = ReportCard(\"north-29\")",
+    "isStreaming": false,
+    "kind": "locked",
+    "locale": "en",
+    "text": "Study ready.\n\nNorth market\n\nHost summary\n\nMachu · 14 March 2026\n\nOpen full report\n\nSent",
+    "events": {
+      "open": [
+        "north-29"
+      ],
+      "turns": []
+    }
+  },
+  {
+    "stream": "root = ReportCard(\"north-29\")",
+    "isStreaming": false,
+    "kind": "active",
+    "locale": "en",
+    "text": "Study ready.\n\nNorth market\n\nHost summary\n\nMachu · 14 March 2026\n\nOpen full report",
+    "events": {
+      "open": [
+        "north-29"
+      ],
+      "turns": []
+    }
+  },
+  {
+    "stream": "root = ReportCard(\"north-29\", \"FAKE TITLE\", \"999 fake street\")",
+    "isStreaming": false,
+    "kind": "extra",
+    "locale": "en",
+    "text": "North market\n\nHost summary\n\nMachu · 14 March 2026\n\nOpen full report",
+    "events": {
+      "open": [
+        "north-29"
+      ],
+      "turns": []
+    }
+  }
+]

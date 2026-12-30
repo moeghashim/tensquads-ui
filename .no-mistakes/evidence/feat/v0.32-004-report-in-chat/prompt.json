@@ -1,0 +1,78 @@
+[
+  {
+    "locale": "en",
+    "mode": "chat",
+    "selection": "ReportCard",
+    "lines": [
+      "| A full report of the host | One or two sentences, then ReportCard |",
+      "ReportCard(reportId: string) — A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address."
+    ]
+  },
+  {
+    "locale": "en",
+    "mode": "chat",
+    "selection": "chat + ReportCard",
+    "growth": 234,
+    "lines": [
+      "| A full report of the host | One or two sentences, then ReportCard |",
+      "ReportCard(reportId: string) — A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address."
+    ]
+  },
+  {
+    "locale": "en",
+    "mode": "ui",
+    "selection": "ReportCard",
+    "lines": [
+      "| A full report of the host | ReportCard |",
+      "ReportCard(reportId: string) — A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address."
+    ]
+  },
+  {
+    "locale": "en",
+    "mode": "ui",
+    "selection": "chat + ReportCard",
+    "growth": 207,
+    "lines": [
+      "| A full report of the host | ReportCard |",
+      "ReportCard(reportId: string) — A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address."
+    ]
+  },
+  {
+    "locale": "ar",
+    "mode": "chat",
+    "selection": "ReportCard",
+    "lines": [
+      "| A full report of the host | One or two sentences, then ReportCard |",
+      "ReportCard(reportId: string) — A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address."
+    ]
+  },
+  {
+    "locale": "ar",
+    "mode": "chat",
+    "selection": "chat + ReportCard",
+    "growth": 234,
+    "lines": [
+      "| A full report of the host | One or two sentences, then ReportCard |",
+      "ReportCard(reportId: string) — A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address."
+    ]
+  },
+  {
+    "locale": "ar",
+    "mode": "ui",
+    "selection": "ReportCard",
+    "lines": [
+      "| A full report of the host | ReportCard |",
+      "ReportCard(reportId: string) — A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address."
+    ]
+  },
+  {
+    "locale": "ar",
+    "mode": "ui",
+    "selection": "chat + ReportCard",
+    "growth": 207,
+    "lines": [
+      "| A full report of the host | ReportCard |",
+      "ReportCard(reportId: string) — A card that opens a report of the host. Use a report id from your instructions. Never write its title, figures or address."
+    ]
+  }
+]
