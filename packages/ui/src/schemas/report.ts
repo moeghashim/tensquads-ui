@@ -169,7 +169,7 @@ const FIGURE = new RegExp(
 	[
 		`(?<time>(?<![\\d:])(?<hour>\\d+):(?<minute>\\d{2})(?![\\d:])(?:\\s*${half("half")})?)`,
 		`(?<oclock>(?<![\\d:])(?<!\\d[.,])(?<only>\\d+)\\s*${half("end")})`,
-		`(?<number>${sign}(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?|\\.\\d+))(?<percent>\\s?%)?`,
+		`(?<number>${sign}(?:\\d+(?:,\\d{3})*(?:\\.\\d+)?|\\.\\d+))(?<percent>\\s?%)?`,
 	].join("|"),
 	"giu",
 );
@@ -194,20 +194,22 @@ function writtenDate(checkedAt: string): RegExp {
 	const [year, month, day] = checkedAt.split("-").map(Number) as [number, number, number];
 	const [english, arabic] = MONTHS[month - 1]!;
 	const name = `(?:(?:${english}|${english.slice(0, 3)}\\.?)(?![A-Za-z])|${arabic}(?![\\u0621-\\u065f]))`;
-	const end = `(?!\\d|\\.\\d|\\s*%)`;
-	const d = `(?<![\\d:.,/-])0?${day}(?:st|nd|rd|th)?`;
+	const end = `(?!\\d|[.,]\\d|\\s*%)`;
+	const d = `0?${day}(?:st|nd|rd|th)?`;
 	// A year that follows must be the year of the check.
 	// A year that starts another date does not belong to this one.
-	const y = `(?:[,،]?\\s*${year}${end}(?![-/]\\d)|(?![,،]?\\s*\\d{4}(?![-/.]\\d)))`;
+	const checkedYear = `${year}${end}(?![-/]\\d)`;
+	const noYear = `(?![,،]?\\s*\\d{4}(?![-/.]\\d))`;
+	const punctuation = `(?=$|(?!%)\\p{P}(?:\\s|$))`;
 	const m = `0?${month}`;
 	return new RegExp(
 		[
-			`${d}\\s+(?:of\\s+|من\\s+)?${name}${y}`,
-			`${name}\\s+0?${day}(?:st|nd|rd|th)?${end}(?!:)${y}`,
+			`(?<![\\d:.,/-])${d}\\s+(?:of\\s+|من\\s+)?${name}(?:[,،]?\\s*${checkedYear}|${noYear})`,
+			`${name}\\s+${d}(?:[,،]?\\s+${checkedYear}|${noYear}${punctuation})`,
 			`(?<!\\d)${year}([-/.])${m}\\1(?:0)?${day}${end}`,
 			`(?<![\\d/.-])0?${day}([-/.])${m}(?:\\2)${year}${end}`,
 		].join("|"),
-		"g",
+		"gu",
 	);
 }
 

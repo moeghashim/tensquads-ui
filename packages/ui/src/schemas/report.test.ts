@@ -275,8 +275,35 @@ describe("findUnsupportedFigures", () => {
 	});
 
 	it.each([
+		["In December 9 pm is the busiest time", "9 pm"],
+		["In December 9 a.m. is the busiest time", "9 a.m."],
+		["ديسمبر ٩ مساءً", "٩ مساءً"],
+		["ديسمبر ٩ صباحًا", "٩ صباحًا"],
+	])("keeps a clock after a month in %s", (summary, figure) => {
+		expect(findUnsupportedFigures({ ...report, checkedAt: "2026-12-09", summary })).toEqual([
+			{ field: "summary", figure },
+		]);
+	});
+
+	it.each([
 		["en", "Checked on 28 December 2026, December 28, 28th of Dec, 2026-12-28 and 28/12/2026. It is 2026.", []],
 		["en", "On 28 December. December 28.", []],
+		["en", "December 28, 2026 and December 28 2026 in Olaya", []],
+		["en", "December 28, we checked (December 28) and December 28", []],
+		["ar", "ديسمبر ٢٨، ٢٠٢٦ وديسمبر ٢٨ ٢٠٢٦ في العليا", []],
+		["ar", "ديسمبر ٢٨، تحققنا (ديسمبر ٢٨) وديسمبر ٢٨", []],
+		["en", "In December 28 guests complained", ["28"]],
+		["ar", "في ديسمبر ٢٨ زبونًا", ["٢٨"]],
+		["en", "Checked on December 28 in Olaya", ["28"]],
+		["ar", "تم التحقق في ديسمبر ٢٨ في العليا", ["٢٨"]],
+		["en", "In December 28,148 customers complained", ["28,148"]],
+		["ar", "ديسمبر ٢٨٬١٤٨", ["٢٨٬١٤٨"]],
+		["en", "2026-12-28,148", ["12", "28,148"]],
+		["ar", "٢٠٢٦-١٢-٢٨٬١٤٨", ["١٢", "٢٨٬١٤٨"]],
+		["en", "28/12/2026,148", ["28", "12", "2026,148"]],
+		["ar", "٢٨/١٢/٢٠٢٦٬١٤٨", ["٢٨", "١٢", "٢٠٢٦٬١٤٨"]],
+		["en", "28 December 2026,148", ["28", "2026,148"]],
+		["ar", "٢٨ ديسمبر ٢٠٢٦٬١٤٨", ["٢٨", "٢٠٢٦٬١٤٨"]],
 		["en", "In December 28% of guests complained. December 28.5 and December 28 %.", ["28%", "28.5", "28 %"]],
 		["ar", "في ٢٨ ديسمبر. ديسمبر ٢٨.", []],
 		["ar", "في ديسمبر ٢٨٪ من الزبائن. ديسمبر ٢٨٫٥ وديسمبر ٢٨ ٪.", ["٢٨٪", "٢٨٫٥", "٢٨ ٪"]],
