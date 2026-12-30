@@ -713,7 +713,8 @@ export function OrderAmounts({ amount, total }: { amount: number; total: number 
 
 ## 8. Right to left
 
-- Use logical properties only: `margin-inline-start`, `padding-inline`, `inset-inline-end`, `border-start-start-radius`, `text-align: start`. Never `left` or `right`.
+- Use logical properties only: `margin-inline-start`, `padding-inline`, `inset-inline-end`, `border-start-start-radius`, `text-align: start`. Never `left` or `right`. The one exception is a position that the browser or UI SDK measures or names as a physical side, such as `--active-tab-left` or `data-side="left"`.
+- Never pick a side with `:dir()`. An app build can rewrite it into a list of languages.
 - Set `dir="rtl"` and `lang="ar"` on `<html>`. Components need no direction provider.
 - Set `dir` on any block whose direction differs from its surroundings. For transforms, use `var(--ts-dir)` to sign a horizontal offset or `var(--ts-mirror, none)` to mirror an element. Both values follow the nearest `dir`.
 
