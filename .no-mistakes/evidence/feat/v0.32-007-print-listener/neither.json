@@ -1,0 +1,26 @@
+{
+  "mode": "neither",
+  "from": "loading",
+  "to": "ready",
+  "screen": {
+    "canvas": [
+      1054,
+      527
+    ],
+    "webGLCalls": 54
+  },
+  "paper": {
+    "canvas": [
+      1054,
+      527
+    ],
+    "webGLCalls": 72
+  },
+  "restored": {
+    "canvas": [
+      1054,
+      527
+    ],
+    "webGLCalls": 90
+  }
+}
