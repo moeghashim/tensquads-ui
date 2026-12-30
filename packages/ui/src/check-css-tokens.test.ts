@@ -1,5 +1,6 @@
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { findDirectionSelectors, findRawColors } from "../../../scripts/check-css-tokens.mjs";
+import { findDirectionSelectors, findDirRules, findRawColors } from "../../../scripts/check-css-tokens.mjs";
 
 describe("CSS color token check", () => {
 	it.each(["#fff", "rgb(1 2 3)", "hsl(10 20% 30%)", "oklch(50% 0.2 30)", "red"])("rejects raw color %s", (color) => {
@@ -63,6 +64,48 @@ describe("CSS direction selector check", () => {
 				.parent .sample:dir(ltr)::before, .sample:is(:dir(rtl)) { translate: 0; }
 				:where(.sample:dir(rtl), .other:dir(ltr)) { translate: 0; }
 				[data-dir="rtl"] .sample, [data-activation-direction] .sample { translate: 0; }
+			`),
+		).toEqual([]);
+	});
+});
+
+describe("style :dir() check", () => {
+	const directionFile = resolve(import.meta.dirname, "styles/direction.css");
+
+	it("rejects a chart mirror even in direction.css", () => {
+		const css = ".ts-line-chart__lines:dir(rtl) { transform: scaleX(-1); }";
+		expect(findDirRules(css, directionFile)).toEqual([".ts-line-chart__lines:dir(rtl)"]);
+	});
+
+	it.each([':where([dir="auto" i]):dir(ltr)', '@scope ([dir="auto" i]:dir(rtl))'])(
+		"limits %s to direction properties in direction.css",
+		(selector) => {
+			const rule = (body: string) =>
+				selector.startsWith("@scope") ? `${selector} { :scope { ${body} } }` : `${selector} { ${body} }`;
+			for (const check of [findDirRules, findDirectionSelectors]) {
+				expect(check(rule("--ts-dir: 1;"), directionFile)).toEqual([]);
+				expect(check(rule("--ts-dir: 1;"))).toEqual([selector]);
+				expect(check(rule("--ts-dir: 1; transform: scaleX(-1);"), directionFile)).toEqual([selector]);
+			}
+		},
+	);
+
+	it.each([
+		".sample:dir(rtl)",
+		".sample:hover:dir( ltr )::after",
+		":where(.sample:dir(rtl))",
+		".sample:not(:DIR(ltr))",
+		"@layer tensquads { .sample:dir(rtl)",
+	])("rejects %s", (selector) => {
+		expect(findDirRules(`${selector} { transform: scaleX(-1); }`)).toHaveLength(1);
+	});
+
+	it("allows the direction values, logical properties and comments", () => {
+		expect(
+			findDirRules(`
+				/* .sample:dir(rtl) {} */
+				.sample { transform: var(--ts-mirror, none); margin-inline-start: 0; }
+				.other { translate: calc(1px * var(--ts-dir, 1)) 0; }
 			`),
 		).toEqual([]);
 	});

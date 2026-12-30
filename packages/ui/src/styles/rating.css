@@ -5,6 +5,22 @@
 		gap: var(--ts-space-1);
 	}
 
+	/* More than five stars stand closer. Ten that the owner sets fit a chat card at 390 px at their full size. */
+	[data-slot="rating"].ts-rating:has(> :nth-child(6)) {
+		flex-wrap: wrap;
+		gap: 0;
+	}
+
+	/* Read-only stars are no touch target: more than five are drawn at icon size, so ten fit 320 px too. */
+	[data-slot="rating"].ts-rating[data-readonly]:has(> :nth-child(6)) {
+		gap: var(--ts-space-0-5);
+	}
+
+	[data-slot="rating"].ts-rating[data-readonly]:has(> :nth-child(6)) > [data-slot="rating-item"].ts-rating__item {
+		inline-size: var(--ts-icon-md);
+		block-size: var(--ts-icon-md);
+	}
+
 	[data-slot="rating-item"].ts-rating__item {
 		position: relative;
 		display: inline-grid;
@@ -66,11 +82,11 @@
 	}
 
 	.ts-rating__star-fill {
-		clip-path: inset(0 calc((1 - var(--rating-fill, 0)) * 100%) 0 0);
-	}
-
-	.ts-rating__star-fill:dir(rtl) {
-		clip-path: inset(0 0 0 calc((1 - var(--rating-fill, 0)) * 100%));
+		/* The star fills from the inline start: only that side of the clip is 0. */
+		clip-path: inset(
+			0 calc((1 - var(--rating-fill, 0)) * (50% + 50% * var(--ts-dir, 1))) 0
+			calc((1 - var(--rating-fill, 0)) * (50% - 50% * var(--ts-dir, 1)))
+		);
 	}
 
 	.ts-rating-field {

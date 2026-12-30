@@ -109,15 +109,11 @@
 		position: absolute;
 		inset-inline-start: var(--ts-scatter-x, 50%);
 		inset-block-start: var(--ts-scatter-y, 50%);
-		transform: translate(-50%, -50%);
+		transform: translate(calc(-50% * var(--ts-dir, 1)), -50%);
 		display: grid;
 		place-items: center;
 		pointer-events: none;
 		z-index: 2;
-	}
-
-	[data-slot="scatter-plot-highlight"].ts-scatter-plot__highlight:dir(rtl) {
-		transform: translate(50%, -50%);
 	}
 
 	.ts-scatter-plot__highlight-ring {
@@ -143,7 +139,7 @@
 		position: absolute;
 		inset-block-end: calc(100% + var(--ts-space-1));
 		inset-inline-start: 50%;
-		transform: translateX(-50%);
+		transform: translateX(calc(-50% * var(--ts-dir, 1)));
 		font-size: var(--ts-text-xs-font-size);
 		line-height: var(--ts-text-xs-line-height);
 		font-weight: 600;
@@ -151,15 +147,11 @@
 		white-space: nowrap;
 	}
 
-	.ts-scatter-plot__highlight-label:dir(rtl) {
-		transform: translateX(50%);
-	}
-
 	[data-slot="scatter-plot-point"].ts-scatter-plot__point {
 		position: absolute;
 		inset-inline-start: var(--ts-scatter-x, 50%);
 		inset-block-start: var(--ts-scatter-y, 50%);
-		transform: translate(-50%, -50%);
+		transform: translate(calc(-50% * var(--ts-dir, 1)), -50%);
 		inline-size: 24px;
 		block-size: 24px;
 		min-inline-size: 24px;
@@ -172,10 +164,6 @@
 		place-items: center;
 		cursor: pointer;
 		z-index: 3;
-	}
-
-	[data-slot="scatter-plot-point"].ts-scatter-plot__point:dir(rtl) {
-		transform: translate(50%, -50%);
 	}
 
 	.ts-scatter-plot__dot {
@@ -231,16 +219,12 @@
 		position: absolute;
 		inset-inline-start: var(--ts-scatter-x, 0%);
 		inset-block-start: 0;
-		transform: translateX(-50%);
+		transform: translateX(calc(-50% * var(--ts-dir, 1)));
 		font-size: var(--ts-text-xs-font-size);
 		line-height: var(--ts-text-xs-line-height);
 		font-variant-numeric: tabular-nums;
 		color: var(--ts-text-secondary);
 		white-space: nowrap;
-	}
-
-	.ts-scatter-plot__x-tick:dir(rtl) {
-		transform: translateX(50%);
 	}
 
 	.ts-scatter-plot__x-title {

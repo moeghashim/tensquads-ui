@@ -40,10 +40,9 @@
 
 	[data-slot="tooltip-arrow"][data-side="top"] { inset-block-end: calc(-1 * var(--ts-space-1)); inset-inline-start: calc(50% - var(--ts-space-0-5)); }
 	[data-slot="tooltip-arrow"][data-side="bottom"] { inset-block-start: calc(-1 * var(--ts-space-1)); inset-inline-start: calc(50% - var(--ts-space-0-5)); }
-	[data-slot="tooltip-arrow"][data-side="left"] { inset-inline-end: calc(-1 * var(--ts-space-1)); inset-block-start: calc(50% - var(--ts-space-0-5)); }
-	[data-slot="tooltip-arrow"][data-side="right"] { inset-inline-start: calc(-1 * var(--ts-space-1)); inset-block-start: calc(50% - var(--ts-space-0-5)); }
-	[data-slot="tooltip-arrow"][data-side="left"]:dir(rtl) { inset-inline-end: auto; inset-inline-start: calc(-1 * var(--ts-space-1)); }
-	[data-slot="tooltip-arrow"][data-side="right"]:dir(rtl) { inset-inline-start: auto; inset-inline-end: calc(-1 * var(--ts-space-1)); }
+	/* `data-side` is a physical side. */
+	[data-slot="tooltip-arrow"][data-side="left"] { right: calc(-1 * var(--ts-space-1)); inset-block-start: calc(50% - var(--ts-space-0-5)); }
+	[data-slot="tooltip-arrow"][data-side="right"] { left: calc(-1 * var(--ts-space-1)); inset-block-start: calc(50% - var(--ts-space-0-5)); }
 
 	[data-slot="tooltip-shortcut"] {
 		margin-inline-start: var(--ts-space-3);

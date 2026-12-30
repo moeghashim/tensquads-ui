@@ -118,9 +118,8 @@
 .task-jumps a::after {
 	content: "→";
 	float: inline-end;
-}
-.task-jumps a:dir(rtl)::after {
-	content: "←";
+	/* The arrow points to the inline end. */
+	transform: var(--ts-mirror, none);
 }
 .task-search__actions a {
 	text-decoration: none;

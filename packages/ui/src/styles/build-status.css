@@ -8,11 +8,7 @@
 		min-inline-size: 0;
 		font-family: var(--ts-font-sans);
 		color: var(--ts-text);
-		--ts-build-status-sign: 1;
-	}
-
-	[data-slot="build-status"].ts-build-status:dir(rtl) {
-		--ts-build-status-sign: -1;
+		--ts-build-status-sign: var(--ts-dir, 1);
 	}
 
 	.ts-build-status__head {

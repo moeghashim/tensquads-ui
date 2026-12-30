@@ -336,8 +336,8 @@
 		stroke-linejoin: round;
 	}
 
-	.sl-flip-rtl:dir(rtl) {
-		transform: scaleX(-1);
+	.sl-flip-rtl {
+		transform: var(--ts-mirror, none);
 	}
 
 	.sl-sidebar__list {
@@ -525,11 +525,8 @@
 		position: absolute;
 		inset-block-start: 0;
 		inset-inline-start: 0;
-		transform-origin: top left;
-	}
-
-	.sl-scale-inner:dir(rtl) {
-		transform-origin: top right;
+		/* The top corner at the inline start. */
+		transform-origin: calc(50% - 50% * var(--ts-dir, 1)) 0;
 	}
 
 	.sl-scale-outer--unscaled {

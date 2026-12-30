@@ -219,6 +219,7 @@ export async function buildDocs({ checkOnly = false } = {}) {
 	const css = [
 		await readFile(join(root, "packages/ui/src/tokens/tokens.css"), "utf8"),
 		await readFile(join(root, "packages/ui/src/styles/data-charts.css"), "utf8"),
+		await readFile(join(root, "packages/ui/src/styles/direction.css"), "utf8"),
 	].join("\n");
 	const tokens = new Set(Array.from(css.matchAll(/^\s*(--ts-[\w-]+):/gm), ([, name]) => name));
 	const references = new Set(guide.match(/--ts-(?:[\w-]+\*?|\*)/g));
