@@ -27,9 +27,7 @@
 	}
 
 	@keyframes ts-agent-run-check {
-		from {
-			scale: 0.65;
-		}
+		from { scale: 0.65; }
 	}
 
 	.ts-agent-run--failed {

@@ -26,9 +26,7 @@
 		transition-timing-function: var(--ts-ease-exit);
 		pointer-events: none;
 	}
-	.ts-motion-swap--icon > [data-ts-off] {
-		scale: var(--motion-icon-scale, 0.5);
-	}
+	.ts-motion-swap--icon > [data-ts-off] { scale: var(--motion-icon-scale, 0.5); }
 
 	.ts-motion-popup.ts-motion-popup {
 		opacity: 1;

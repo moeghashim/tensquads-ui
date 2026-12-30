@@ -175,30 +175,18 @@
 
 	/* Whole-portrait motion keyframes (PLAN.md D33 + D56) */
 	@keyframes ts-sm-idle {
-		0%, 100% {
-			transform: none;
-		}
-		50% {
-			transform: translateY(-1.5%) scale(1.02, 0.985);
-		}
+		0%, 100% { transform: none; }
+		50% { transform: translateY(-1.5%) scale(1.02, 0.985); }
 	}
 
 	@keyframes ts-sm-waiting {
-		0%, 100% {
-			transform: rotate(calc(-2.2deg * var(--ts-squadmate-direction)));
-		}
-		50% {
-			transform: rotate(calc(2.2deg * var(--ts-squadmate-direction)));
-		}
+		0%, 100% { transform: rotate(calc(-2.2deg * var(--ts-squadmate-direction))); }
+		50% { transform: rotate(calc(2.2deg * var(--ts-squadmate-direction))); }
 	}
 
 	@keyframes ts-sm-planning {
-		0%, 100% {
-			transform: none;
-		}
-		50% {
-			transform: translateY(-2.5%) rotate(calc(-3.5deg * var(--ts-squadmate-direction)));
-		}
+		0%, 100% { transform: none; }
+		50% { transform: translateY(-2.5%) rotate(calc(-3.5deg * var(--ts-squadmate-direction))); }
 	}
 
 	@keyframes ts-sm-dot {
@@ -209,12 +197,8 @@
 	}
 
 	@keyframes ts-sm-running {
-		0%, 100% {
-			transform: none;
-		}
-		50% {
-			transform: translateY(-6%) scale(0.97, 1.03);
-		}
+		0%, 100% { transform: none; }
+		50% { transform: translateY(-6%) scale(0.97, 1.03); }
 	}
 
 	@keyframes ts-sm-checking {
@@ -227,24 +211,12 @@
 	}
 
 	@keyframes ts-sm-done {
-		0% {
-			transform: none;
-		}
-		16% {
-			transform: scale(1.07, 0.92);
-		}
-		42% {
-			transform: translateY(-16%) scale(0.95, 1.06);
-		}
-		68% {
-			transform: scale(1.04, 0.96);
-		}
-		84% {
-			transform: scale(0.99, 1.01);
-		}
-		100% {
-			transform: none;
-		}
+		0% { transform: none; }
+		16% { transform: scale(1.07, 0.92); }
+		42% { transform: translateY(-16%) scale(0.95, 1.06); }
+		68% { transform: scale(1.04, 0.96); }
+		84% { transform: scale(0.99, 1.01); }
+		100% { transform: none; }
 	}
 
 	@keyframes ts-sm-badge-pop {
@@ -254,60 +226,32 @@
 	}
 
 	@keyframes ts-sm-droop {
-		0% {
-			transform: none;
-		}
-		30% {
-			transform: translateY(-2%);
-		}
-		100% {
-			transform: translateY(4%) rotate(calc(-3deg * var(--ts-squadmate-direction))) scale(1.03, 0.96);
-		}
+		0% { transform: none; }
+		30% { transform: translateY(-2%); }
+		100% { transform: translateY(4%) rotate(calc(-3deg * var(--ts-squadmate-direction))) scale(1.03, 0.96); }
 	}
 
 	@keyframes ts-sm-sigh {
-		0%, 70%, 100% {
-			transform: translateY(4%) rotate(calc(-3deg * var(--ts-squadmate-direction))) scale(1.03, 0.96);
-		}
-		82% {
-			transform: translateY(1%) rotate(calc(-1deg * var(--ts-squadmate-direction))) scale(1.01, 0.99);
-		}
+		0%, 70%, 100% { transform: translateY(4%) rotate(calc(-3deg * var(--ts-squadmate-direction))) scale(1.03, 0.96); }
+		82% { transform: translateY(1%) rotate(calc(-1deg * var(--ts-squadmate-direction))) scale(1.01, 0.99); }
 	}
 
 	@keyframes ts-sm-blocked {
-		0%, 65%, 100% {
-			transform: none;
-		}
-		72% {
-			transform: translateY(-2%) rotate(calc(1.5deg * var(--ts-squadmate-direction)));
-		}
-		80% {
-			transform: none;
-		}
-		88% {
-			transform: translateY(-2%) rotate(calc(-1.5deg * var(--ts-squadmate-direction)));
-		}
+		0%, 65%, 100% { transform: none; }
+		72% { transform: translateY(-2%) rotate(calc(1.5deg * var(--ts-squadmate-direction))); }
+		80% { transform: none; }
+		88% { transform: translateY(-2%) rotate(calc(-1.5deg * var(--ts-squadmate-direction))); }
 	}
 
 	@keyframes ts-sm-badge-beat {
-		0%, 60%, 100% {
-			transform: scale(1);
-		}
-		70% {
-			transform: scale(1.22);
-		}
-		80% {
-			transform: scale(0.95);
-		}
-		88% {
-			transform: scale(1.12);
-		}
+		0%, 60%, 100% { transform: scale(1); }
+		70% { transform: scale(1.22); }
+		80% { transform: scale(0.95); }
+		88% { transform: scale(1.12); }
 	}
 
 	@keyframes ts-sm-escalated {
-		0%, 50%, 100% {
-			transform: none;
-		}
+		0%, 50%, 100% { transform: none; }
 		10% {
 			transform: translateX(calc(-5% * var(--ts-squadmate-direction))) rotate(calc(-4deg * var(--ts-squadmate-direction)));
 		}
@@ -320,9 +264,7 @@
 		40% {
 			transform: translateX(calc(3% * var(--ts-squadmate-direction))) rotate(calc(2deg * var(--ts-squadmate-direction)));
 		}
-		65% {
-			transform: translateY(-9%) scale(0.97, 1.04);
-		}
+		65% { transform: translateY(-9%) scale(0.97, 1.04); }
 	}
 
 	@keyframes ts-sm-ring {
@@ -331,18 +273,10 @@
 	}
 
 	@keyframes ts-sm-dropped {
-		0%, 100% {
-			transform: none;
-		}
-		50% {
-			transform: scale(1.03, 0.965) translateY(2%);
-		}
-		78% {
-			transform: translateY(4%) rotate(calc(2.5deg * var(--ts-squadmate-direction)));
-		}
-		86% {
-			transform: translateY(-1%);
-		}
+		0%, 100% { transform: none; }
+		50% { transform: scale(1.03, 0.965) translateY(2%); }
+		78% { transform: translateY(4%) rotate(calc(2.5deg * var(--ts-squadmate-direction))); }
+		86% { transform: translateY(-1%); }
 	}
 
 	@keyframes ts-sm-z {

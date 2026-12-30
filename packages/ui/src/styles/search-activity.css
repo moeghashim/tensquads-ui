@@ -506,12 +506,8 @@
 	}
 
 	@keyframes ts-search-activity-beat {
-		0%, 37.5%, 52.5%, 100% {
-			scale: 1;
-		}
-		45% {
-			scale: 1.1;
-		}
+		0%, 37.5%, 52.5%, 100% { scale: 1; }
+		45% { scale: 1.1; }
 	}
 
 	@keyframes ts-search-activity-pulse {
@@ -520,9 +516,7 @@
 	}
 
 	@keyframes ts-search-activity-pop {
-		50% {
-			scale: 1.07;
-		}
+		50% { scale: 1.07; }
 	}
 
 	@keyframes ts-search-activity-live {

@@ -508,9 +508,7 @@
 	}
 
 	@keyframes ts-wf-finish {
-		from {
-			scale: 1 0.7;
-		}
+		from { scale: 1 0.7; }
 	}
 
 	.ts-wf-bar--child {
