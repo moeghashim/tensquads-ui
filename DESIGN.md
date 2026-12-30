@@ -114,6 +114,10 @@ From top to bottom:
 
 For the Nodes header and canvas, see section 4.6.
 
+### Ask bar or chat launcher
+
+Use `AskBar` when the page is something to read, such as a report, and the owner may ask about it: a chat box floats at the bottom centre, and the host opens the chat with the question. Put it last in the content that scrolls; it leaves its own room there. Use `ChatLauncher` on a screen where the owner works, such as a dashboard, and only sometimes opens the chat. Do not use both on one page.
+
 ### Chat launcher
 
 When present, the workspace ChatLauncher sits at the bottom inline-end corner: a `--ts-primary-solid` pill with a squadmate and a count badge. It opens the chat with the lead agent. Pass `showLauncher={false}` to `AppShell` to hide the launcher. Reference: [Main.dc.html](/design/screens/Main.dc.html) ("CHAT DOCK"). Live: [/dashboards/home](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/home). Leave room for it: the home panel adds `--ts-control-md` + `--ts-space-6` of padding at the bottom (`styles.css` `.dashboard-panel--home`).

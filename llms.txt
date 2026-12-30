@@ -94,6 +94,7 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 | Live squad runs | `LiveRuns` |
 | Steps of one run, stages | `AgentRun`, `ActivityFeed`, `BuildStatus` |
 | Chat | `add live-chat`; `Chat`, `ChatReply` |
+| A question from a page you read | `AskBar` |
 | Places on a map | `AreaMap` |
 | Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
 | Navigation in the app shell | `Sidebar` |
@@ -205,6 +206,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 - ActivityFeed: Display host-driven live work steps with rolling counts and a matching squadmate.
 - AgentRun: Show an agent's steps, elapsed time, state, and action.
 - ApprovalCard: Ask for approval or rejection.
+- AskBar: Let the owner ask from a page.
 - Avatar: Show a person or squadmate with optional presence.
 - AvatarStack: Show overlapping avatars with an overflow count.
 - BranchSwitcher: Switch between reply versions.

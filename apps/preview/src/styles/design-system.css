@@ -472,6 +472,7 @@
 	.component-card__specimen .ts-field { grid-template-columns: minmax(0, 1fr); max-inline-size: 100%; }
 	.component-card__specimen .ts-chip__name { white-space: nowrap; }
 	.component-card__specimen .ts-chat-launcher { position: static; }
+	.component-card__specimen:has(.ts-ask-bar) { inline-size: 18rem; max-inline-size: 18rem; }
 	.component-card__specimen .ts-chat { display: grid; gap: var(--ts-space-2); }
 	.component-card__specimen .ts-chat > * { max-inline-size: 100%; }
 	.component-card__specimen .ts-inspector, .component-card__specimen .ts-palette { inline-size: 14rem; max-inline-size: 100%; }

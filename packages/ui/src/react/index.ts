@@ -79,6 +79,8 @@ export type {
 	AreaMapSource,
 	AreaMapSpot,
 } from "./AreaMap/types.js";
+export type { AskBarProps } from "./AskBar/AskBar.js";
+export { AskBar } from "./AskBar/AskBar.js";
 export type {
 	AutocompleteArrowProps,
 	AutocompleteClearProps,
