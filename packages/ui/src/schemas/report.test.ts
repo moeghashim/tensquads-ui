@@ -1,0 +1,153 @@
+import { describe, expect, it } from "vitest";
+import { z } from "zod/v4";
+import {
+	type CompetitorReportData,
+	CompetitorReportSchema,
+	CompetitorReportWordsSchema,
+	findUnsupportedFigures,
+} from "./index";
+
+const report: CompetitorReportData = {
+	id: "r1",
+	area: "Olaya",
+	checkedAt: "2026-12-28",
+	radiusKm: 2,
+	currency: "SAR",
+	reviewsRead: 1240,
+	owner: { name: "Your shop", lat: 24.69, lng: 46.68, rating: 4.3, price: 36, hours: [{ start: 12, end: 0 }] },
+	places: [
+		{
+			id: "a",
+			name: "Lane 9 Burgers",
+			rating: 4.6,
+			reviewCount: 412,
+			price: 41,
+			hours: [{ start: 12, end: 1 }],
+			sourceIds: ["s"],
+		},
+		{ id: "b", name: "Stack", rating: 4.2, price: 32, hours: [{ start: 11.5, end: 0 }], note: "Slow after 22:00" },
+	],
+	complaints: [{ label: "Delivery took 45 minutes or more", count: 148 }],
+	sources: [{ id: "s", title: "Menu", url: "https://example.com/menu", quote: "Open 7 days, 30% off on 2 burgers" }],
+	title: "Burger places near you",
+	summary: "Your price of SAR 36 is right.",
+	actions: [],
+	findings: [],
+	gaps: [],
+};
+
+const issues = (data: unknown) => {
+	const result = CompetitorReportSchema.safeParse(data);
+	return result.success ? [] : result.error.issues.map((issue) => issue.path.join("."));
+};
+
+describe("CompetitorReportSchema", () => {
+	it("accepts a report, also one with only words", () => {
+		expect(issues(report)).toEqual([]);
+		const words = { title: "T", summary: "S", actions: [], findings: [], gaps: [] };
+		expect(issues({ id: "w", checkedAt: "2026-12-28", places: [], sources: [], ...words })).toEqual([]);
+	});
+
+	it.each([
+		["a repeated place id", { places: [report.places[0], report.places[0]] }, "places.1.id"],
+		[
+			"a repeated action id",
+			{
+				actions: [
+					{ id: "x", title: "a", finding: "b" },
+					{ id: "x", title: "c", finding: "d" },
+				],
+			},
+			"actions.1.id",
+		],
+		[
+			"a source that does not exist",
+			{ findings: [{ text: "x", sourceIds: ["s", "nope"] }] },
+			"findings.0.sourceIds.1",
+		],
+		[
+			"a place with an unknown source",
+			{ places: [{ ...report.places[0], sourceIds: ["no"] }] },
+			"places.0.sourceIds.0",
+		],
+		["a latitude without a longitude", { places: [{ id: "a", name: "A", lat: 1 }] }, "places.0.lng"],
+		["a longitude of the owner without a latitude", { owner: { name: "Me", lng: 1 } }, "owner.lat"],
+		["a rating above 5", { places: [{ id: "a", name: "A", rating: 5.1 }] }, "places.0.rating"],
+		["a rating below 0", { owner: { name: "Me", rating: -1 } }, "owner.rating"],
+		["a price without a currency", { currency: undefined, owner: undefined }, "places.0.price"],
+		["a link that is not http", { sources: [{ id: "s", title: "x", url: "javascript:alert(1)" }] }, "sources.0.url"],
+		["a day that is not a date", { checkedAt: "28 December" }, "checkedAt"],
+		["more than 20 places", { places: Array.from({ length: 21 }, (_, i) => ({ id: `${i}`, name: "A" })) }, "places"],
+		[
+			"more than 3 actions",
+			{ actions: [1, 2, 3, 4].map((i) => ({ id: `${i}`, title: "a", finding: "b" })) },
+			"actions",
+		],
+	])("refuses %s, with its path", (_, change, path) => {
+		expect(issues({ ...report, ...change })).toContain(path);
+	});
+
+	it("gives a model the words only, with a description for each field", () => {
+		const schema = z.toJSONSchema(CompetitorReportWordsSchema) as unknown as { properties: Record<string, unknown> };
+		expect(Object.keys(schema.properties)).toEqual(["title", "summary", "actions", "findings", "gaps"]);
+		const missing: string[] = [];
+		const walk = (node: Record<string, any>, path: string) => {
+			for (const [name, child] of Object.entries<Record<string, any>>(node.properties ?? {})) {
+				if (!child.description) missing.push(`${path}${name}`);
+				walk(child.items ?? child, `${path}${name}.`);
+			}
+		};
+		walk(schema as Record<string, any>, "");
+		expect(missing).toEqual([]);
+	});
+});
+
+const figuresIn = (summary: string) => findUnsupportedFigures({ ...report, summary }).map((item) => item.figure);
+
+describe("findUnsupportedFigures", () => {
+	it("accepts the facts, the counts and the lowest, highest and average price and rating", () => {
+		expect(
+			figuresIn(
+				"2 places within 2 km, 1,240 reviews, 148 about 45 minutes. SAR 32 to 41, 36.5 on average. " +
+					"Ratings 4.2 to 4.6, 4.4 on average. Until 01:00, from 11:30, after 22:00. 30% off.",
+			),
+		).toEqual([]);
+	});
+
+	it("lists a number that the facts do not have, with its field", () => {
+		expect(
+			findUnsupportedFigures({
+				...report,
+				summary: "Stay open until 03:00 with 94 reviews.",
+				actions: [
+					{ id: "x", title: "Try 50", finding: "1,500 guests", metric: { value: "0 of 2", label: "open" } },
+				],
+				gaps: ["7 fees"],
+				findings: [{ text: "About 40% more." }],
+			}),
+		).toEqual([
+			{ field: "summary", figure: "03:00" },
+			{ field: "summary", figure: "94" },
+			{ field: "actions.0.title", figure: "50" },
+			{ field: "actions.0.finding", figure: "1,500" },
+			{ field: "actions.0.metric.value", figure: "0" },
+			{ field: "findings.0.text", figure: "40%" },
+		]);
+	});
+
+	it("reads Arabic digits, separators, times and percent", () => {
+		expect(figuresIn("يغلق ٠١:٠٠ وقرأ ١٬٢٤٠ مراجعة والمتوسط ٣٦٫٥ ر.س. وخصم ٣٠٪ و١٤٨ مراجعة خلال ٢ كم")).toEqual([]);
+		expect(figuresIn("حتى ٠٣:٠٠ و٩٤ مراجعة و٥٠٪")).toEqual(["٠٣:٠٠", "٩٤", "٥٠٪"]);
+	});
+
+	it("does not take one kind of figure for another", () => {
+		// 2 is the number of places. It is not 2 percent, and 1 is not the closing time.
+		expect(figuresIn("2% of guests, 1 more")).toEqual(["2%", "1"]);
+		expect(figuresIn("Open at 1:00 pm")).toEqual(["1:00 pm"]);
+		expect(figuresIn("Closed at 1:00 am")).toEqual([]);
+	});
+
+	it("does not take a whole rating for an average with decimals", () => {
+		expect(figuresIn("Rated 4 on average")).toEqual(["4"]);
+	});
+});
