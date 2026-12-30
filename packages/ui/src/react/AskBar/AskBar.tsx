@@ -53,21 +53,16 @@ export function AskBar({
 		const bar = barRef.current;
 		const space = spaceRef.current;
 		if (!floating || !bar || !space) return;
-		// The spacer follows the bar, so the end of the page stays clear when the text takes more rows.
-		const observer =
-			typeof ResizeObserver === "function"
-				? new ResizeObserver(() => space.style.setProperty("--ts-ask-bar-size", `${bar.offsetHeight}px`))
-				: undefined;
-		observer?.observe(bar);
+		const doc = bar.ownerDocument;
+		const view = doc.defaultView;
 		// A browser does not scroll to a focused control that is in view but under a fixed box.
-		const reveal = ({ target }: FocusEvent) => {
-			if (!(target instanceof HTMLElement) || bar.contains(target)) return;
+		const reveal = (target: EventTarget | null) => {
+			if (!view || !(target instanceof HTMLElement) || bar.contains(target)) return;
 			// Only for the keyboard: a scroll between press and release would lose a click.
 			if (!target.matches(":focus-visible")) return;
-			const view = bar.ownerDocument.defaultView;
 			const box = target.getBoundingClientRect();
 			const cover = bar.getBoundingClientRect();
-			if (!view || box.bottom <= cover.top || box.top >= cover.bottom) return;
+			if (box.bottom <= cover.top || box.top >= cover.bottom) return;
 			if (box.left >= cover.right || box.right <= cover.left) return;
 			// The bottom of the box that scrolls the control: the window, or a scrolling parent that ends above it.
 			let end = view.innerHeight;
@@ -83,10 +78,22 @@ export function AskBar({
 			target.scrollIntoView({ block: "nearest", inline: "nearest" });
 			target.style.scrollMarginBlockEnd = margin;
 		};
-		bar.ownerDocument.addEventListener("focusin", reveal);
+		const onFocus = (event: FocusEvent) => reveal(event.target);
+		const revealActive = () => reveal(doc.activeElement);
+		const observer =
+			typeof ResizeObserver === "function"
+				? new ResizeObserver(() => {
+						space.style.setProperty("--ts-ask-bar-size", `${bar.offsetHeight}px`);
+						revealActive();
+					})
+				: undefined;
+		observer?.observe(bar);
+		doc.addEventListener("focusin", onFocus);
+		view?.addEventListener("resize", revealActive);
 		return () => {
 			observer?.disconnect();
-			bar.ownerDocument.removeEventListener("focusin", reveal);
+			doc.removeEventListener("focusin", onFocus);
+			view?.removeEventListener("resize", revealActive);
 		};
 	}, [floating]);
 

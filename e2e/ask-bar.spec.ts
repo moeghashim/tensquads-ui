@@ -28,11 +28,7 @@ test("AskBar sends from the page and never hides the focused control", async ({ 
 	const actions = page.getByRole("button", { name: /^Plan it: / });
 	const count = await actions.count();
 	expect(count).toBeGreaterThan(3);
-	await actions.first().focus();
-	for (let index = 1; index < count; index++) {
-		await page.keyboard.press("Tab");
-		const action = actions.nth(index);
-		await expect(action).toBeFocused();
+	const expectClear = async (action: typeof actions) => {
 		await expect
 			.poll(async () => {
 				const control = await action.boundingBox();
@@ -40,18 +36,24 @@ test("AskBar sends from the page and never hides the focused control", async ({ 
 				return !!control && !!cover && control.y >= 0 && control.y + control.height <= cover.y;
 			})
 			.toBe(true);
+		await expect(action).toBeFocused();
+	};
+	await actions.first().focus();
+	for (let index = 1; index < count; index++) {
+		await page.keyboard.press("Tab");
+		await expectClear(actions.nth(index));
 	}
 	await page.keyboard.press("Tab");
 	await expect(field).toBeFocused();
 	await page.keyboard.press("Shift+Tab");
-	await expect(actions.last()).toBeFocused();
-	await expect
-		.poll(async () => {
-			const control = await actions.last().boundingBox();
-			const cover = await bar.boundingBox();
-			return !!control && !!cover && control.y >= 0 && control.y + control.height <= cover.y;
-		})
-		.toBe(true);
+	const lastAction = actions.last();
+	await expectClear(lastAction);
+
+	await lastAction.evaluate((button) => window.scrollBy(0, button.getBoundingClientRect().bottom - 512));
+	await expectClear(lastAction);
+	await page.setViewportSize({ width: 390, height: 550 });
+	await expectClear(lastAction);
+	await page.setViewportSize({ width: 390, height: 600 });
 
 	// A pointer click on a half-covered button does not move the page under the pointer.
 	const half = actions.nth(3);
