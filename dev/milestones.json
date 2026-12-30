@@ -511,7 +511,7 @@
     },
     {
       "id": "v0.32-report-page",
-      "status": "in-progress",
+      "status": "done",
       "tasks": [
         "001-plan",
         "002-ask-bar",

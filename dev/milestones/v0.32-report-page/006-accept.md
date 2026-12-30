@@ -12,8 +12,8 @@ files: ["dev/**", "PLAN.md"]
 - [x] Give two real models the facts and quotes of four studies in both languages, two of them with facts missing. Each writes the words with `CompetitorReportWordsSchema`. Count the figures that are not in the facts, by hand and with `findUnsupportedFigures`. The target is 0.
 - [x] Ask two real models for a study in the chat: each shows `ReportCard` and does not repeat the report.
 - [x] Build a default Vite app from the package: charts keep their direction.
-- [ ] Merge the milestone pull request, publish v0.32.0, install it from the real address and deploy the gallery (D79).
-- [ ] Check the live site and record the result.
+- [x] Merge the milestone pull request, publish v0.32.0, install it from the real address and deploy the gallery (D79).
+- [x] Check the live site and record the result.
 
 ## Result of the check (2026-12-30)
 
@@ -31,3 +31,11 @@ files: ["dev/**", "PLAN.md"]
 - A first round gave one invalid report (ids of places in `sourceIds`) and two reports with hours without minutes, which the function lists. The descriptions of the schema now say how to write both. The table shows the second round.
 - **Known limit**: a right figure can stand in a wrong sentence. GPT-6 Luna wrote in one report that the price of a place is missing although the facts have it, and in one chat reply that the shop is open later than most places. No function finds this. CompetitorReport.md says so.
 - Not checked: a real print dialog, Safari, Firefox, a real phone and a screen reader.
+
+## Release (2026-12-30)
+
+- Merged as #395 (`eae2a014`). CI is green on `main`.
+- The first CI run of #395 failed in one unit test. `AreaMap` said "ready" before it listened for print. #396 fixes the component, and the test now prints at that moment.
+- Release v0.32.0, SHA-256 `d308c6a5…c9b6`. The file at the real address is the same. It installs with npm in 3 seconds and with pnpm in 2 seconds.
+- The gallery is live as version `ee989747`. 347 addresses answer 200, and 158 pages answer 200 in Arabic dark. A check in the first minute after the deploy got some 404 answers for new files; they were gone in the next check.
+- The 12 combinations of the check were repeated on the live site. No overflow and no page errors. A question in the ask bar opens the chat with the question, in both languages.
