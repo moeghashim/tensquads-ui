@@ -9,9 +9,10 @@ const origin = "http://built.test";
 
 /**
  * Builds `e2e/fixtures/built-direction/page.jsx` against a packed layout of the library with the default Vite
- * settings, so the CSS is rewritten as an app's build rewrites it. `dist` is the built library.
+ * settings, so the CSS is rewritten as an app's build rewrites it.
  */
-export async function buildDirectionPage(outDir: string, dist = join(root, "packages/ui/dist")) {
+export async function buildDirectionPage(outDir: string) {
+	const dist = join(root, "packages/ui/dist");
 	const vite = createRequire(join(root, "apps/preview/package.json")).resolve("vite");
 	const { build } = await import(pathToFileURL(vite).href);
 	// Inside the repository, so React and UI SDK resolve from its node_modules.

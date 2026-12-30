@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { findDirectionSelectors, findDirRules, findRawColors } from "../../../scripts/check-css-tokens.mjs";
 
@@ -69,6 +70,26 @@ describe("CSS direction selector check", () => {
 });
 
 describe("style :dir() check", () => {
+	const directionFile = resolve(import.meta.dirname, "styles/direction.css");
+
+	it("rejects a chart mirror even in direction.css", () => {
+		const css = ".ts-line-chart__lines:dir(rtl) { transform: scaleX(-1); }";
+		expect(findDirRules(css, directionFile)).toEqual([".ts-line-chart__lines:dir(rtl)"]);
+	});
+
+	it.each([':where([dir="auto" i]):dir(ltr)', '@scope ([dir="auto" i]:dir(rtl))'])(
+		"limits %s to direction properties in direction.css",
+		(selector) => {
+			const rule = (body: string) =>
+				selector.startsWith("@scope") ? `${selector} { :scope { ${body} } }` : `${selector} { ${body} }`;
+			for (const check of [findDirRules, findDirectionSelectors]) {
+				expect(check(rule("--ts-dir: 1;"), directionFile)).toEqual([]);
+				expect(check(rule("--ts-dir: 1;"))).toEqual([selector]);
+				expect(check(rule("--ts-dir: 1; transform: scaleX(-1);"), directionFile)).toEqual([selector]);
+			}
+		},
+	);
+
 	it.each([
 		".sample:dir(rtl)",
 		".sample:hover:dir( ltr )::after",

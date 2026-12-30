@@ -32,8 +32,8 @@ document.documentElement.lang = page;
 document.documentElement.dir = page === "ar" ? "rtl" : "ltr";
 const blockProps = auto ? { dir: "auto" } : { dir: inner === "ar" ? "rtl" : "ltr" };
 
-const stars = (max) =>
-	`\`\`\`openui\nroot = Card("Rating", null, "1", [Rating("Read only", ${max - 1}, ${max}, true), Rating("Yours", ${max - 1}, ${max}, false)])\n\`\`\``;
+const stars =
+	`\`\`\`openui\nroot = Card("Rating", null, "1", [Rating("Read only", 9, 10, true), Rating("Yours", 9, 10, false)])\n\`\`\``;
 
 function Charts() {
 	return (
@@ -111,7 +111,7 @@ function Stars() {
 			<Chat aria-label="Chat">
 				<ChatLog>
 					<ChatAssistantMessage author="Petra">
-						<ChatReply locale={locale} reply={stars(Number(query.get("max") ?? 10))} />
+						<ChatReply locale={locale} reply={stars} />
 					</ChatAssistantMessage>
 				</ChatLog>
 			</Chat>

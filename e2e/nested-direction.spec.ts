@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { openPreview, type PreviewDirection } from "./helpers/preview";
+import { expectAccessible, openPreview, type PreviewDirection } from "./helpers/preview";
 
 // The preview page has one direction. The example block gets the other one.
 async function openNested(page: Page, component: string, outer: PreviewDirection, inner: PreviewDirection) {
@@ -48,6 +48,7 @@ for (const [outer, inner] of [
 				return Math.abs(x - (await center(mark)));
 			})
 			.toBeLessThan(1);
+		await expectAccessible(page);
 
 		const scatter = await openNested(page, "ScatterPlot", outer, inner);
 		const points = scatter.locator(".ts-scatter-plot__point");
@@ -70,6 +71,7 @@ for (const [outer, inner] of [
 				),
 			)
 			.toBeLessThan(1);
+		await expectAccessible(page);
 	});
 
 	test(`a ${inner} block in a ${outer} page keeps its own switch and launcher sides`, async ({ page }) => {

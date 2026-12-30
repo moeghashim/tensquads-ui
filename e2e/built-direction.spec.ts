@@ -43,6 +43,9 @@ for (const width of [390, 320]) {
 		await openBuiltPage(page, built, "page=ar&inner=en&stars");
 		const ratings = page.locator('[data-slot="rating"]');
 		await expect(ratings).toHaveCount(2);
+		for (const rating of await ratings.all()) {
+			await expect(rating.locator('[data-slot="rating-item"]:visible')).toHaveCount(10);
+		}
 		const past = await ratings.evaluateAll((elements) =>
 			elements.map((rating) => {
 				const card = rating.closest(".ts-card")!.getBoundingClientRect();
