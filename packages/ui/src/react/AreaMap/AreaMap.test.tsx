@@ -127,7 +127,6 @@ describe("AreaMap", () => {
 		}
 	});
 
-	// Math differs in the last digits between a server and a browser. Long decimals would not hydrate.
 	it("separates pins 11 m apart inside a 40 m search ring", () => {
 		const places = [
 			{ ...PLACES[1]!, ...at(90, 0.011) },
@@ -139,6 +138,7 @@ describe("AreaMap", () => {
 		expect(x("2, Olaya Smash House, dimmed") - x("1, Griddle & Co.")).toBeGreaterThanOrEqual(28 / 280);
 	});
 
+	// Math differs in the last digits between a server and a browser. Long decimals would not hydrate.
 	it("draws the ring with rounded positions", () => {
 		render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
 		const path = document.querySelector(".ts-area-map__ring")?.getAttribute("d");
