@@ -26,8 +26,8 @@
 		margin-inline-start: calc(-1 * var(--ts-space-3));
 	}
 
-	.ts-competitor-report__back { display: inline-flex; rotate: 90deg; }
-	.ts-competitor-report[dir="rtl"] .ts-competitor-report__back { rotate: -90deg; }
+	.ts-competitor-report__back { display: inline-flex; }
+	.ts-competitor-report__back[data-mirrored] { scale: -1 1; }
 
 	.ts-competitor-report__head {
 		display: flex;

@@ -192,22 +192,18 @@ export function CompetitorReport({
 
 	const missing = <span className="ts-competitor-report__missing">{text.notFound}</span>;
 	const spans = (hours: readonly HoursSpan[]) =>
-		hours.length === 0 ? (
-			text.closed
-		) : hours.some(isAllDay) ? (
-			text.allDay
-		) : (
-			<>
-				{hours.map((span, index) => (
-					<span key={`${span.start}-${span.end}`}>
-						{index > 0 ? text.list : null}
-						<bdi dir="ltr">
-							{time(Math.round(span.start * 60))} – {time(Math.round(span.end * 60) % (24 * 60))}
-						</bdi>
-					</span>
-				))}
-			</>
-		);
+		hours.length === 0
+			? text.closed
+			: hours.some(isAllDay)
+				? text.allDay
+				: hours.map((span, index) => (
+						<span key={`${span.start}-${span.end}`}>
+							{index > 0 ? text.list : null}
+							<bdi dir="ltr">
+								{time(Math.round(span.start * 60))} – {time(Math.round(span.end * 60) % (24 * 60))}
+							</bdi>
+						</span>
+					));
 
 	type Column = DataTableColumn & { has: (item: Place) => boolean; cell: (item: Place, index: number) => ReactNode };
 	const columns: Column[] = [
@@ -305,8 +301,12 @@ export function CompetitorReport({
 			{onBack && (
 				<div className="ts-competitor-report__bar">
 					<Button variant="ghost" size="sm" onClick={onBack}>
-						<span className="ts-competitor-report__back" aria-hidden="true">
-							<Icon name="chevron" size={16} />
+						<span
+							className="ts-competitor-report__back"
+							data-mirrored={locale === "ar" ? "" : undefined}
+							aria-hidden="true"
+						>
+							<Icon name="back" size={16} />
 						</span>
 						{text.back}
 					</Button>
