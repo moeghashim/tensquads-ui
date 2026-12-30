@@ -62,13 +62,13 @@ export function ringPoints(spot: AreaMapPoint, km: number): AreaMapPoint[] {
 }
 
 /** The camera that shows the ring, or without a ring the spot and the places. */
-export function fitPoints(points: readonly AreaMapPoint[]): Fit {
+export function fitPoints(points: readonly AreaMapPoint[], minSpanKm = MIN_SPAN_KM): Fit {
 	const usable = points.filter(isPoint);
 	const origin = usable[0] ?? { lat: 0, lng: 0 };
 	const positions = usable.length > 0 ? usable.map((point) => world(origin, point)) : [[0, 0] as [number, number]];
 	const xs = positions.map(([x]) => x);
 	const ys = positions.map(([, y]) => y);
-	const minSpan = MIN_SPAN_KM / (EARTH_CIRCUMFERENCE_KM * Math.max(0.05, Math.cos((origin.lat * Math.PI) / 180)));
+	const minSpan = minSpanKm / (EARTH_CIRCUMFERENCE_KM * Math.max(0.05, Math.cos((origin.lat * Math.PI) / 180)));
 	const spanX = Math.max(Math.max(...xs) - Math.min(...xs), minSpan);
 	const spanY = Math.max(Math.max(...ys) - Math.min(...ys), minSpan * 0.6);
 	return {

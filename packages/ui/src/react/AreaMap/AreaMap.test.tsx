@@ -128,6 +128,17 @@ describe("AreaMap", () => {
 	});
 
 	// Math differs in the last digits between a server and a browser. Long decimals would not hydrate.
+	it("separates pins 11 m apart inside a 40 m search ring", () => {
+		const places = [
+			{ ...PLACES[1]!, ...at(90, 0.011) },
+			{ ...PLACES[2]!, ...at(90, 0.022) },
+		];
+		render(<AreaMap spot={SPOT} places={places} radiusKm={0.04} />);
+		const x = (name: string) => Number(pin(name).style.getPropertyValue("--ts-map-fx"));
+		// On a 280 px map span the two 28 px pins must not overlap.
+		expect(x("2, Olaya Smash House, dimmed") - x("1, Griddle & Co.")).toBeGreaterThanOrEqual(28 / 280);
+	});
+
 	it("draws the ring with rounded positions", () => {
 		render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
 		const path = document.querySelector(".ts-area-map__ring")?.getAttribute("d");

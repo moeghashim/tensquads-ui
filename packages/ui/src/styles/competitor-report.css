@@ -172,7 +172,14 @@
 			min-block-size: 0;
 		}
 
-		.ts-competitor-report__table td[data-column="name"],
+		/* With a half page of rows or more, keep the preceding card with the start of the table. */
+		.ts-competitor-report__table:has(tbody tr:nth-child(12)) { break-before: avoid; }
+
+		.ts-competitor-report__table td[data-column="name"] {
+			min-inline-size: 7rem;
+			overflow-wrap: anywhere;
+		}
+
 		.ts-competitor-report__table th[data-column="price"],
 		.ts-competitor-report__table th[data-column="hours"],
 		.ts-competitor-report__table td[data-column="note"] { overflow-wrap: anywhere; }
