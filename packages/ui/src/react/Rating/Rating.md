@@ -4,6 +4,8 @@ Import `Rating` and `RatingItem` from `@tensquads/ui/react`. They wrap `@ui-sdk/
 
 Stars use neutral Agent-UI ink tokens (`--ts-text-emphasis` when filled and `--ts-border-strong` when empty), with no yellow colour. Set `readOnly` to display a score such as an average, and pass `getValueLabel` so screen readers hear the full score. Arrow keys move between star values, Space selects or clears when `deselectable` is set, and Tab moves into and out of the group in one stop.
 
+Stars wrap when they do not fit. With more than five they stand closer, and read-only ones are also drawn at icon size, so ten fit a phone.
+
 ```tsx
 import { Rating, RatingItem } from "@tensquads/ui/react";
 

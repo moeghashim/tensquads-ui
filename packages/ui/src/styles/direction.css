@@ -1,0 +1,39 @@
+/*
+ * The direction of the nearest `dir`, as values that other rules read. No library rule uses :dir() to pick a side:
+ * an app's CSS build can rewrite it into a list of languages, and a chart then points the wrong way.
+ * A `dir="auto"` block needs :dir(), which a build keeps inside an @scope prelude.
+ */
+@layer tensquads {
+	:root,
+	[dir="ltr" i] {
+		--ts-dir: 1;
+		--ts-mirror: initial;
+		--ts-mirror-ltr: scaleX(-1);
+		--ts-mirror-scale: initial;
+	}
+
+	[dir="rtl" i] {
+		--ts-dir: -1;
+		--ts-mirror: scaleX(-1);
+		--ts-mirror-ltr: initial;
+		--ts-mirror-scale: -1 1;
+	}
+
+	@scope ([dir="auto" i]:dir(ltr)) {
+		:scope {
+			--ts-dir: 1;
+			--ts-mirror: initial;
+			--ts-mirror-ltr: scaleX(-1);
+			--ts-mirror-scale: initial;
+		}
+	}
+
+	@scope ([dir="auto" i]:dir(rtl)) {
+		:scope {
+			--ts-dir: -1;
+			--ts-mirror: scaleX(-1);
+			--ts-mirror-ltr: initial;
+			--ts-mirror-scale: -1 1;
+		}
+	}
+}

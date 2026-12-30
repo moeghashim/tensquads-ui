@@ -24,6 +24,54 @@ for (const [outer, inner] of [
 	["rtl", "ltr"],
 	["ltr", "rtl"],
 ] as const) {
+	test(`a ${inner} chart in a ${outer} page draws each value above its own place`, async ({ page }) => {
+		const line = await openNested(page, "LineChart", outer, inner);
+		// The marked day has a dot, placed from the inline start. The line must pass through it.
+		const chart = line.locator('[data-slot="line-chart"]').first();
+		const mark = chart.locator('.ts-line-chart__dot[data-series="0"][data-kind="mark"]').first();
+		await expect
+			.poll(async () => {
+				const x = await chart.locator('[data-series="0"] .ts-line-chart__line').evaluate((path: SVGPathElement) => {
+					const dot = path.closest(".ts-line-chart")!.querySelector<HTMLElement>('[data-kind="mark"]')!;
+					const share = Number.parseFloat(dot.style.insetInlineStart) / 100;
+					const points = path
+						.getAttribute("d")!
+						.slice(1)
+						.split("L")
+						.map((point) => point.split(" ").map(Number));
+					const at = share * path.ownerSVGElement!.viewBox.baseVal.width;
+					const [left, top] = points.reduce((best, next) =>
+						Math.abs(next[0]! - at) < Math.abs(best[0]! - at) ? next : best,
+					);
+					return new DOMPoint(left, top).matrixTransform(path.getScreenCTM()!).x;
+				});
+				return Math.abs(x - (await center(mark)));
+			})
+			.toBeLessThan(1);
+
+		const scatter = await openNested(page, "ScatterPlot", outer, inner);
+		const points = scatter.locator(".ts-scatter-plot__point");
+		await expect(points.first()).toBeVisible();
+		await expect
+			.poll(() =>
+				points.evaluateAll(
+					(elements, dir) =>
+						Math.max(
+							...elements.map((element) => {
+								const point = element as HTMLElement;
+								const plot = point.offsetParent!.getBoundingClientRect();
+								const share = Number.parseFloat(point.style.getPropertyValue("--ts-scatter-x")) / 100;
+								const place = dir === "rtl" ? plot.right - share * plot.width : plot.left + share * plot.width;
+								const box = point.getBoundingClientRect();
+								return Math.abs(box.left + box.width / 2 - place);
+							}),
+						),
+					inner,
+				),
+			)
+			.toBeLessThan(1);
+	});
+
 	test(`a ${inner} block in a ${outer} page keeps its own switch and launcher sides`, async ({ page }) => {
 		const block = await openNested(page, "Switch", outer, inner);
 		const track = block.getByRole("switch").first();

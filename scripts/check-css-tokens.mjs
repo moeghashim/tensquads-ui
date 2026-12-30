@@ -73,6 +73,17 @@ export function findDirectionSelectors(css) {
 	).filter((selector) => attribute.test(selector) || hasDirectionAncestor(selector));
 }
 
+/**
+ * A library rule must not pick a side with `:dir()`: an app's CSS build can rewrite it into a list of languages.
+ * `direction.css` is the one file that reads the direction, and other rules use its values.
+ */
+export function findDirRules(css) {
+	const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
+	return Array.from(source.matchAll(/(?:^|[{};])([^{};]+)(?=\{)/g), ([, selector]) =>
+		selector.trim().replace(/\s+/g, " "),
+	).filter((selector) => /:(?:-moz-)?dir\s*\(/i.test(selector));
+}
+
 export async function checkDirectory(directory, find = findRawColors) {
 	const entries = await readdir(directory, { withFileTypes: true });
 	const failures = [];
@@ -99,8 +110,9 @@ async function run() {
 	} else {
 		console.log("UI styles use no raw color literals.");
 	}
+	const libraryStyles = (failure) => !failure.startsWith(join(stylesDirectory, "direction.css:"));
 	const directionFailures = [
-		...(await checkDirectory(stylesDirectory, findDirectionSelectors)),
+		...(await checkDirectory(stylesDirectory, findDirectionSelectors)).filter(libraryStyles),
 		...(await checkDirectory(templatesDirectory, findDirectionSelectors)),
 		...(await checkDirectory(galleryDirectory, findDirectionSelectors)),
 	];
@@ -110,6 +122,14 @@ async function run() {
 		process.exitCode = 1;
 	} else {
 		console.log("Styles use no ancestor direction selectors.");
+	}
+	const dirFailures = (await checkDirectory(stylesDirectory, findDirRules)).filter(libraryStyles);
+	if (dirFailures.length) {
+		console.error(":dir() found in library styles. Use var(--ts-dir) or var(--ts-mirror) from direction.css:");
+		for (const failure of dirFailures) console.error(`- ${failure}`);
+		process.exitCode = 1;
+	} else {
+		console.log("Library styles pick no side with :dir().");
 	}
 }
 

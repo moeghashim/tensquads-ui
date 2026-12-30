@@ -50,8 +50,8 @@
 		display: block;
 	}
 
-	.ts-competitor-map__svg:dir(rtl) {
-		transform: scaleX(-1);
+	.ts-competitor-map__svg {
+		transform: var(--ts-mirror, none);
 	}
 
 	.ts-competitor-map__bg {
@@ -91,7 +91,7 @@
 		position: absolute;
 		inset-inline-start: var(--ts-pin-x, 50%);
 		inset-block-start: var(--ts-pin-y, 50%);
-		transform: translate(-50%, -50%);
+		transform: translate(calc(-50% * var(--ts-dir, 1)), -50%);
 		display: inline-grid;
 		place-items: center;
 		block-size: 28px;
@@ -110,15 +110,11 @@
 		z-index: 2;
 	}
 
-	[data-slot="competitor-map-spot"].ts-competitor-map__spot:dir(rtl) {
-		transform: translate(50%, -50%);
-	}
-
 	[data-slot="competitor-map-pin"].ts-competitor-map__pin {
 		position: absolute;
 		inset-inline-start: var(--ts-pin-x, 50%);
 		inset-block-start: var(--ts-pin-y, 50%);
-		transform: translate(-50%, -50%);
+		transform: translate(calc(-50% * var(--ts-dir, 1)), -50%);
 		inline-size: 28px;
 		block-size: 28px;
 		padding: 0;
@@ -143,24 +139,12 @@
 		z-index: 1;
 	}
 
-	[data-slot="competitor-map-pin"].ts-competitor-map__pin:dir(rtl) {
-		transform: translate(50%, -50%);
-	}
-
 	[data-slot="competitor-map-pin"].ts-competitor-map__pin:hover {
-		transform: translate(-50%, -50%) scale(1.1);
-	}
-
-	[data-slot="competitor-map-pin"].ts-competitor-map__pin:hover:dir(rtl) {
-		transform: translate(50%, -50%) scale(1.1);
+		transform: translate(calc(-50% * var(--ts-dir, 1)), -50%) scale(1.1);
 	}
 
 	[data-slot="competitor-map-pin"].ts-competitor-map__pin:active {
-		transform: translate(-50%, -50%) scale(0.97);
-	}
-
-	[data-slot="competitor-map-pin"].ts-competitor-map__pin:active:dir(rtl) {
-		transform: translate(50%, -50%) scale(0.97);
+		transform: translate(calc(-50% * var(--ts-dir, 1)), -50%) scale(0.97);
 	}
 
 	[data-slot="competitor-map-pin"].ts-competitor-map__pin:focus-visible {
@@ -308,12 +292,7 @@
 
 		[data-slot="competitor-map-pin"].ts-competitor-map__pin:hover,
 		[data-slot="competitor-map-pin"].ts-competitor-map__pin:active {
-			transform: translate(-50%, -50%);
-		}
-
-		[data-slot="competitor-map-pin"].ts-competitor-map__pin:hover:dir(rtl),
-		[data-slot="competitor-map-pin"].ts-competitor-map__pin:active:dir(rtl) {
-			transform: translate(50%, -50%);
+			transform: translate(calc(-50% * var(--ts-dir, 1)), -50%);
 		}
 	}
 }

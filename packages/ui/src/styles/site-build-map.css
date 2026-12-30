@@ -222,18 +222,8 @@
 
 	@keyframes ts-sbm-light {
 		to {
-			translate: calc(100% + 70px) 0;
+			translate: calc((100% + 70px) * var(--ts-dir, 1)) 0;
 		}
-	}
-
-	@keyframes ts-sbm-light-rtl {
-		to {
-			translate: calc(-100% - 70px) 0;
-		}
-	}
-
-	.ts-sbm__slot[data-state="building"] .ts-sbm__light:dir(rtl) {
-		animation-name: ts-sbm-light-rtl;
 	}
 
 	/* Status line */
