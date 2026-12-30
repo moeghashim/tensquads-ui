@@ -114,6 +114,6 @@ export async function chartOffsets(page: Page) {
 		const heads = $('#hours [data-slot="hours-grid-hour"]').map(mid);
 		const bars = $("#hours .ts-hours-grid__bar--open").map(mid);
 		const hours = off((Math.min(...bars) + Math.max(...bars)) / 2, (heads[1]! + heads[2]!) / 2);
-		return { first, last, scatter, run, slider, edgeSlider, halfStar, hours, bars: bars.length };
+		return { first, last, scatter, run, slider, edgeSlider, halfStar, hours };
 	});
 }

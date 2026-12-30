@@ -1,13 +1,13 @@
 @layer tensquads {
 	[data-slot="rating"].ts-rating {
 		display: inline-flex;
-		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--ts-space-1);
 	}
 
 	/* More than five stars stand closer. Ten that the owner sets fit a chat card at 390 px at their full size. */
 	[data-slot="rating"].ts-rating:has(> :nth-child(6)) {
+		flex-wrap: wrap;
 		gap: 0;
 	}
 
