@@ -477,6 +477,8 @@ export function CompetitorReport({
 						caption={text.hours}
 						{...gridHours(gridRows.map((row) => row.spans))}
 						rows={gridRows}
+						// On a phone the names stay in view. The card says the closed hours in words.
+						scrollToGap={false}
 						highlightedRowId={ownerRow}
 						gap={marked ? { ...marked, label: "" } : undefined}
 					/>
