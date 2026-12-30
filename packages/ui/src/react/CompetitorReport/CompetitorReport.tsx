@@ -199,7 +199,7 @@ export function CompetitorReport({
 				: hours.map((span, index) => (
 						<span key={`${span.start}-${span.end}`}>
 							{index > 0 ? text.list : null}
-							<bdi dir="ltr">
+							<bdi dir="ltr" className="ts-competitor-report__range">
 								{time(Math.round(span.start * 60))} – {time(Math.round(span.end * 60) % (24 * 60))}
 							</bdi>
 						</span>
@@ -301,11 +301,7 @@ export function CompetitorReport({
 			{onBack && (
 				<div className="ts-competitor-report__bar">
 					<Button variant="ghost" size="sm" onClick={onBack}>
-						<span
-							className="ts-competitor-report__back"
-							data-mirrored={locale === "ar" ? "" : undefined}
-							aria-hidden="true"
-						>
+						<span className="ts-competitor-report__back" aria-hidden="true">
 							<Icon name="back" size={16} />
 						</span>
 						{text.back}
@@ -376,10 +372,10 @@ export function CompetitorReport({
 			{report.findings.length > 0 && (
 				<Card title={text.also} aria-label={text.also}>
 					<ul className="ts-competitor-report__list">
-						{report.findings.map((finding) => {
+						{report.findings.map((finding, position) => {
 							const sources = cited(finding.sourceIds);
 							return (
-								<li key={finding.text}>
+								<li key={position}>
 									{finding.text}
 									{sources.map(({ index, source }) => (
 										<span key={source.id} className="ts-competitor-report__cite">
@@ -511,8 +507,8 @@ export function CompetitorReport({
 			{report.gaps.length > 0 && (
 				<Card title={text.gaps} aria-label={text.gaps} subtitle={text.gapsSub}>
 					<ul className="ts-competitor-report__list">
-						{report.gaps.map((item) => (
-							<li key={item}>{item}</li>
+						{report.gaps.map((item, position) => (
+							<li key={position}>{item}</li>
 						))}
 					</ul>
 				</Card>
@@ -533,7 +529,7 @@ export function CompetitorReport({
 					)}
 				</div>
 				{report.sources.length > 0 && (
-					<ol className="ts-competitor-report__sources">
+					<ol className="ts-competitor-report__sources" data-digits={locale === "ar" ? "arabic-indic" : undefined}>
 						{report.sources.map((source) => {
 							const url = webLink(source.url);
 							return (

@@ -301,4 +301,26 @@ describe("CompetitorReport", () => {
 		expect(document.documentElement).toHaveAttribute("data-theme", "dark");
 		document.documentElement.removeAttribute("data-theme");
 	});
+
+	it("draws a finding and a gap that a model wrote twice, without a repeated key", () => {
+		const error = vi.spyOn(console, "error");
+		const finding = { text: "Guests praise the bread." };
+		const gap = "No delivery fees.";
+		const report: CompetitorReportData = {
+			id: "twice",
+			checkedAt: "2026-12-28",
+			places: [],
+			sources: [],
+			title: "Twice",
+			summary: "Twice.",
+			actions: [],
+			findings: [finding, finding],
+			gaps: [gap, gap],
+		};
+		render(<CompetitorReport report={report} />);
+		expect(screen.getAllByText(finding.text)).toHaveLength(2);
+		expect(screen.getAllByText(gap)).toHaveLength(2);
+		expect(error).not.toHaveBeenCalled();
+		error.mockRestore();
+	});
 });
