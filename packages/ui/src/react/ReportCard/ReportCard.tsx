@@ -2,6 +2,7 @@
 
 import type { AgentSlug, Locale } from "../../schemas/index.js";
 import { Button } from "../Button/Button.js";
+import { formatDay } from "../internal/day.js";
 import { Squadmate, squadmateCharacterName } from "../Squadmate/Squadmate.js";
 
 export type ReportCardProps = {
@@ -28,12 +29,7 @@ function day(date: string, locale: Locale): string {
 	const time = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
 	// A day that no month has rolls over, so it shows as written.
 	if (!time || Number.isNaN(time.getTime()) || !time.toISOString().startsWith(date)) return date;
-	return new Intl.DateTimeFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en-GB", {
-		day: "numeric",
-		month: "long",
-		year: "numeric",
-		timeZone: "UTC",
-	}).format(time);
+	return formatDay(time, locale);
 }
 
 export function ReportCard({
@@ -60,11 +56,7 @@ export function ReportCard({
 			<h2 className="ts-report-card__title">
 				<bdi>{title}</bdi>
 			</h2>
-			{description ? (
-				<p className="ts-report-card__description">
-					<bdi>{description}</bdi>
-				</p>
-			) : null}
+			{description ? <p className="ts-report-card__description">{description}</p> : null}
 			<p className="ts-report-card__meta">
 				<span className="ts-report-card__face" aria-hidden="true">
 					<Squadmate agent={squadmate} state="done" size={24} locale={locale} />
