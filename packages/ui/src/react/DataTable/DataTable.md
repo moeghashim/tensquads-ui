@@ -90,6 +90,10 @@ export function Stores({ onOpen }: { onOpen: (id: string) => void }) {
 
 Sorting and pinning are React only: OpenUI tables are read-only.
 
+## Print
+
+A printed table does not scroll: its cells wrap, a row stays on one page, the head repeats on the next page and no row shows a selection.
+
 ## OpenUI
 
 Use `DataTable(caption, columns, rows)`. OpenUI accepts `caption`, `columns`, and `rows` with string cells. OpenUI tables are read-only. `StatusCell` has no OpenUI definition because OpenUI table cells are strings. Use React for row selection and cell helpers.

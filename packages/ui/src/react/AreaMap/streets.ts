@@ -109,6 +109,8 @@ export function useStreets({
 				let hasStreets = false;
 				made = new lib.Map({
 					container: node,
+					// Without this a printed page has no streets.
+					canvasContextAttributes: { preserveDrawingBuffer: true },
 					...camera.camera(),
 					interactive: false,
 					attributionControl: false,
@@ -160,6 +162,40 @@ export function useStreets({
 		created.setStyle(current.current.style(host.current), { diff: true });
 		camera.apply();
 	}, [created, styleKey, host, map, camera]);
+
+	// Paper has another width than the screen, and no observer runs before the browser prints. So the map takes its
+	// size on paper and draws itself, with the colors that the page has for print, while the event runs.
+	useEffect(() => {
+		const stage = host.current?.parentElement;
+		if (!created || !stage || status !== "ready") return;
+		const draw = () => {
+			camera.measure();
+			if (map.current !== created || !host.current) return;
+			created.setStyle(current.current.style(host.current), { diff: true });
+			camera.apply();
+		};
+		const before = () => {
+			const styles = getComputedStyle(stage);
+			const width = Number.parseFloat(styles.getPropertyValue("--ts-map-print-width")) || 640;
+			const aspect = Number.parseFloat(styles.getPropertyValue("--ts-map-print-aspect")) || 2;
+			stage.style.inlineSize = `${width}px`;
+			stage.style.blockSize = `${width / aspect}px`;
+			stage.style.minBlockSize = "0";
+			draw();
+		};
+		const after = () => {
+			stage.style.inlineSize = "";
+			stage.style.blockSize = "";
+			stage.style.minBlockSize = "";
+			draw();
+		};
+		window.addEventListener("beforeprint", before);
+		window.addEventListener("afterprint", after);
+		return () => {
+			window.removeEventListener("beforeprint", before);
+			window.removeEventListener("afterprint", after);
+		};
+	}, [created, status, host, map, camera]);
 
 	return tiles ? status : "plain";
 }

@@ -506,8 +506,8 @@
 		.ts-area-map .ts-area-map__status { display: none; }
 
 		[data-slot="area-map-canvas"].ts-area-map__stage {
-			aspect-ratio: 2 / 1;
-			min-block-size: 260px;
+			aspect-ratio: var(--ts-map-print-aspect, 2);
+			min-block-size: 0;
 			break-inside: avoid;
 			print-color-adjust: exact;
 			-webkit-print-color-adjust: exact;

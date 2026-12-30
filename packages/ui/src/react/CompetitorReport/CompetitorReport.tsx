@@ -61,11 +61,13 @@ function usePrintView(title: string, root: { current: HTMLDivElement | null }) {
 			};
 		};
 		const after = () => restore?.();
-		window.addEventListener("beforeprint", before);
-		window.addEventListener("afterprint", after);
+		// Before the parts of the page, so that the map reads the light colors when it draws for print.
+		const first = { capture: true };
+		window.addEventListener("beforeprint", before, first);
+		window.addEventListener("afterprint", after, first);
 		return () => {
-			window.removeEventListener("beforeprint", before);
-			window.removeEventListener("afterprint", after);
+			window.removeEventListener("beforeprint", before, first);
+			window.removeEventListener("afterprint", after, first);
 			restore?.();
 		};
 	}, [title, root]);
@@ -547,8 +549,8 @@ export function CompetitorReport({
 										</q>
 									)}
 									{url && (
-										<span className="ts-competitor-report__url" dir="ltr">
-											{url}
+										<span className="ts-competitor-report__url">
+											<bdi dir="ltr">{url}</bdi>
 										</span>
 									)}
 								</li>

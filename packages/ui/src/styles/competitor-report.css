@@ -12,6 +12,13 @@
 		font-family: var(--ts-font-sans);
 	}
 
+	/* The map on paper is as wide as the A4 page inside its margins, less the edge of its card, and leaves room
+	   for it on the first page. */
+	.ts-competitor-report {
+		--ts-map-print-width: 686px;
+		--ts-map-print-aspect: 2.8;
+	}
+
 	.ts-competitor-report > style { display: none; }
 
 	.ts-competitor-report__bar {
@@ -143,7 +150,9 @@
 			-webkit-print-color-adjust: exact;
 		}
 
-		.ts-competitor-report > * + * { margin-block-start: var(--ts-space-4); }
+		.ts-competitor-report > * + * { margin-block-start: var(--ts-space-3); }
+
+		.ts-competitor-report__todo { gap: var(--ts-space-2); }
 
 		.ts-competitor-report__bar,
 		.ts-competitor-report [data-slot="page-header-actions"],
@@ -156,7 +165,7 @@
 		.ts-competitor-report__cite-print { display: inline; }
 
 		.ts-competitor-report__sources a { color: inherit; text-decoration: none; }
-		.ts-competitor-report__url { display: block; }
+		.ts-competitor-report__url { display: block; text-align: start; }
 
 		.ts-competitor-report__actions {
 			grid-template-columns: repeat(3, minmax(0, 1fr));

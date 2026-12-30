@@ -216,6 +216,62 @@ describe("AreaMap", () => {
 		}
 	});
 
+	it("takes its size on paper and draws itself while the print event runs", async () => {
+		const redraw = vi.fn();
+		const setStyle = vi.fn();
+		const resize = vi.fn();
+		const options: Record<string, unknown>[] = [];
+		class StreetMap {
+			constructor(given: Record<string, unknown>) {
+				options.push(given);
+			}
+			jumpTo = vi.fn();
+			remove = vi.fn();
+			redraw = redraw;
+			resize = resize;
+			setStyle = setStyle;
+			setMissingStyleImageResolver = vi.fn();
+			on(event: string, listener: (data: unknown) => void) {
+				if (event === "sourcedata") listener({ sourceId: "streets", tile: { latestRawTileData: true } });
+				return { unsubscribe: vi.fn() };
+			}
+			once(event: string, listener: () => void) {
+				if (event === "load" || event === "style.load") listener();
+			}
+		}
+		vi.stubGlobal("WebGL2RenderingContext", class {});
+		vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+			getExtension: () => null,
+		} as unknown as WebGL2RenderingContext);
+		vi.spyOn(Element.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+			return Number.parseFloat(this.style.inlineSize) || 700;
+		});
+		vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(440);
+		vi.spyOn(maplibre, "loadMapLibre").mockResolvedValue({
+			Map: StreetMap,
+		} as unknown as Awaited<ReturnType<typeof maplibre.loadMapLibre>>);
+		try {
+			render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
+			await waitFor(() => expect(screen.getByRole("region")).toHaveAttribute("data-streets", "ready"));
+			// Without the kept drawing buffer a printed canvas is blank.
+			expect(options[0]?.canvasContextAttributes).toEqual({ preserveDrawingBuffer: true });
+			const stage = document.querySelector<HTMLElement>(".ts-area-map__stage")!;
+			setStyle.mockClear();
+			redraw.mockClear();
+			window.dispatchEvent(new Event("beforeprint"));
+			expect(stage.style.inlineSize).toBe("640px");
+			expect(stage.style.blockSize).toBe("320px");
+			expect(setStyle).toHaveBeenCalledOnce();
+			expect(redraw).toHaveBeenCalled();
+			window.dispatchEvent(new Event("afterprint"));
+			expect(stage.style.inlineSize).toBe("");
+			expect(stage.style.blockSize).toBe("");
+		} finally {
+			vi.restoreAllMocks();
+			vi.unstubAllGlobals();
+		}
+	});
+
 	it("takes the source from the provider, and the prop wins", () => {
 		const own = { tiles: "/tiles.json", glyphs: "/{fontstack}/{range}.pbf", attribution: "Own streets" };
 		const { rerender } = render(
