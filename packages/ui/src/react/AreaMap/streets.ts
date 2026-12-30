@@ -163,9 +163,8 @@ export function useStreets({
 		camera.apply();
 	}, [created, styleKey, host, map, camera]);
 
-	// Paper has another width than the screen, and no observer runs before the browser prints. So the map takes its
-	// size on paper and draws itself, with the colors that the page has for print, while the event runs.
-	// A layout effect, so that the listeners are there when the page says "ready".
+	// A caller can print as soon as it observes data-streets="ready". Attach both listeners in that same commit.
+	// ResizeObserver may run too late, so redraw with the paper size and print colors during beforeprint.
 	useLayoutEffect(() => {
 		const stage = host.current?.parentElement;
 		if (!created || !stage || status !== "ready") return;
