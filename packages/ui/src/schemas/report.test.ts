@@ -254,6 +254,12 @@ describe("findUnsupportedFigures", () => {
 		expect(findUnsupportedFigures({ ...report, sources: quoted, summary: ".5%, 0.5" })).toEqual([]);
 	});
 
+	it("keeps percentages separate from counts across multiple spaces", () => {
+		expect(figuresIn("2  % of guests, ٢  ٪ من الزبائن")).toEqual(["2  %", "٢  ٪"]);
+		const sources = [{ id: "s", title: "Menu", quote: "30  %, ٤٠  ٪" }];
+		expect(findUnsupportedFigures({ ...report, sources, summary: "٣٠٪, 40%" })).toEqual([]);
+	});
+
 	it("does not take one kind of figure for another", () => {
 		// 2 is the number of places. It is not 2 percent, and 1 is not the closing time.
 		expect(figuresIn("2% of guests, 1 more")).toEqual(["2%", "1"]);

@@ -169,7 +169,7 @@ const FIGURE = new RegExp(
 	[
 		`(?<time>(?<![\\d:])(?<hour>\\d+):(?<minute>\\d{2})(?![\\d:])(?:\\s*${half("half")})?)`,
 		`(?<oclock>(?<![\\d:])(?<!\\d[.,])(?<only>\\d+)\\s*${half("end")})`,
-		`(?<number>${sign}(?:\\d+(?:,\\d{3})*(?:\\.\\d+)?|\\.\\d+))(?<percent>\\s?%)?`,
+		`(?<number>${sign}(?:\\d+(?:,\\d{3})*(?:\\.\\d+)?|\\.\\d+))(?<percent>\\s*%)?`,
 	].join("|"),
 	"giu",
 );
