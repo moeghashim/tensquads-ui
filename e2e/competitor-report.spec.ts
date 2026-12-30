@@ -73,6 +73,7 @@ test("the report prints on at most four A4 pages with no control and no cut text
 	// The page as it prints, at the width of A4 inside its margins.
 	await page.setViewportSize({ width: 688, height: 1000 });
 	await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
+	await scan(page);
 	const report = page.locator('[data-slot="competitor-report"]');
 	await expect(report.getByRole("button", { name: /Back to chat|Save as PDF|Plan it|Zoom/ })).toHaveCount(0);
 	await expect(report.getByRole("textbox")).toHaveCount(0);

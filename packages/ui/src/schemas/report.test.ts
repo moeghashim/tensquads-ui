@@ -141,6 +141,38 @@ describe("findUnsupportedFigures", () => {
 		expect(figuresIn("حتى ٠٣:٠٠ و٩٤ مراجعة و٥٠٪")).toEqual(["٠٣:٠٠", "٩٤", "٥٠٪"]);
 	});
 
+	it.each([
+		["25:00", "00:60", "24:01", "13:00 am", "0 pm", "32 pm"],
+		["٢٥:٠٠", "٠٠:٦٠", "٢٤:٠١", "١٣:٠٠ ص", "٠ م", "٣٢ مساءً"],
+	])("rejects invalid times starting with %s even in quoted facts", (...invalid) => {
+		const summary = invalid.join(", ");
+		const sources = [{ id: "s", title: "Hours", quote: summary }];
+		expect(findUnsupportedFigures({ ...report, sources, summary }).map((item) => item.figure)).toEqual(invalid);
+		expect(figuresIn("24:00, ٢٤:٠٠, 12 am, ١٢ ص")).toEqual([]);
+	});
+
+	it("does not let an invalid quoted time support a valid time", () => {
+		const sources = [{ id: "s", title: "Hours", quote: "27:00, ٠٤:٦٠" }];
+		expect(findUnsupportedFigures({ ...report, sources, summary: "03:00, ٠٥:٠٠" })).toEqual([
+			{ field: "summary", figure: "03:00" },
+			{ field: "summary", figure: "٠٥:٠٠" },
+		]);
+	});
+
+	it("keeps both minus signs on numbers and percentages in words and facts", () => {
+		expect(figuresIn("-32, −٣٦٫٥, -30%, −٣٠٪")).toEqual(["-32", "−٣٦٫٥", "-30%", "−٣٠٪"]);
+		const sources = [{ id: "s", title: "Changes", quote: "−48, -٣٠٪" }];
+		expect(findUnsupportedFigures({ ...report, sources, summary: "-٤٨, −30%, 48, ٣٠٪" })).toEqual([
+			{ field: "summary", figure: "48" },
+			{ field: "summary", figure: "٣٠٪" },
+		]);
+	});
+
+	it("keeps ranges, word hyphens and dates separate from signs", () => {
+		expect(figuresIn("32-41, 32 – 41, ٣٢ -٤١, 12:00-01:00, 30%-30%, top-32, 2026-12-28")).toEqual([]);
+		expect(figuresIn("32-48, 32 – 48, 2026-12-29")).toEqual(["48", "48", "12", "29"]);
+	});
+
 	it("does not take one kind of figure for another", () => {
 		// 2 is the number of places. It is not 2 percent, and 1 is not the closing time.
 		expect(figuresIn("2% of guests, 1 more")).toEqual(["2%", "1"]);

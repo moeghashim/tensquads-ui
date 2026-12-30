@@ -153,6 +153,20 @@ describe("CompetitorReport", () => {
 		expect(screen.queryByText(gap)).toBeNull();
 	});
 
+	it("fits all places and describes the gap without an invalid search radius", () => {
+		draw({ ...full, radiusKm: 0.1 });
+		expect(screen.getByText(/Machu compared 3 places/)).not.toHaveTextContent("within");
+		expect(screen.getByText(/Machu found no place to the/)).not.toHaveTextContent("within");
+		expect(document.querySelector(".ts-area-map__ring")).toBeNull();
+	});
+
+	it("gives both lists the full row when there is no chart", () => {
+		draw({ ...full, places: full.places.slice(0, 2) });
+		expect(region("Price against rating")).toBeNull();
+		expect(document.querySelector(".ts-competitor-report__pair")).toHaveAttribute("data-columns", "1");
+		expect(document.querySelector(".ts-competitor-report__tallies")).toHaveAttribute("data-columns", "2");
+	});
+
 	it("needs three places with a price and a rating for the chart, and two rows for bars", () => {
 		draw({
 			...full,
@@ -241,6 +255,22 @@ describe("CompetitorReport", () => {
 		expect(handlers.onPrint).toHaveBeenCalledOnce();
 		expect(handlers.onAction).toHaveBeenCalledWith("late");
 		expect(handlers.onAsk).toHaveBeenCalledWith("Why?");
+	});
+
+	it("resets selection and local actions only when the report id changes", () => {
+		const onAction = vi.fn(() => true);
+		const { rerender } = draw(full, { onAction });
+		const button = () => screen.getByRole("button", { name: "Plan it" });
+		fireEvent.click(table().getByText("Olaya Smash"));
+		fireEvent.click(button());
+		rerender(<CompetitorReport report={{ ...full }} onAction={onAction} />);
+		expect(button()).toHaveAttribute("aria-pressed", "true");
+		expect(table().getAllByRole("row")[2]).toHaveAttribute("aria-selected", "true");
+		rerender(<CompetitorReport report={{ ...full, id: "r2" }} onAction={onAction} />);
+		expect(table().getAllByRole("row")[1]).toHaveAttribute("aria-selected", "true");
+		expect(button()).toHaveAttribute("aria-pressed", "false");
+		fireEvent.click(button());
+		expect(onAction).toHaveBeenCalledTimes(2);
 	});
 
 	it("applies an action once, after the promise, and not on a refusal", async () => {

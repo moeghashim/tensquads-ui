@@ -334,3 +334,21 @@
 	padding: 0;
 	border: 0;
 }
+
+@media print {
+	:root:has(.competitor-report-preview),
+	body:has(.competitor-report-preview) {
+		block-size: auto !important;
+		overflow: visible !important;
+	}
+
+	body :has(.competitor-report-preview),
+	.competitor-report-preview {
+		display: contents !important;
+	}
+
+	:is(body, body *):has(.competitor-report-preview) > :not(.competitor-report-preview, :has(.competitor-report-preview)),
+	.competitor-report-preview > :not(.ts-competitor-report) {
+		display: none !important;
+	}
+}

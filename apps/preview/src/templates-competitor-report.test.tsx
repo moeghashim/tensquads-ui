@@ -25,6 +25,7 @@ test.each(["en", "ar"] as const)("the %s sample passes the schema and states onl
 
 test("the card opens the report, and back and a question return to the chat", () => {
 	render(<CompetitorReportPage />);
+	expect(screen.queryByRole("button", { name: "New chat" })).toBeNull();
 	expect(screen.queryByRole("region", { name: "All places" })).toBeNull();
 	fireEvent.click(screen.getByRole("button", { name: "Open full report" }));
 	expect(screen.getByRole("heading", { level: 1, name: "Burger places near you" })).toBeTruthy();

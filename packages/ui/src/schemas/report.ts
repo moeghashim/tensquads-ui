@@ -156,19 +156,18 @@ function normalize(value: string): string {
 		.replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "");
 }
 
-// After an hour: am or pm, in English or in Arabic. A lone "م" also means metres, so an hour without minutes
-// is a time only from 1 to 12.
 const half = (name: string) =>
 	`(?:(?<${name}>[ap])\\.?m\\.?(?![a-z])|(?<${name}Ar>صباح(?:\\u064b?\\u0627\\u064b?)?|مساء(?:\\u064b\\u0627?|\\u0627\\u064b?)?|ص|م)(?![\\u0621-\\u065f]))`;
 
 // A time with minutes, an hour with am or pm, a number with thousands, or a plain number with its percent sign.
+const sign = "(?:(?<![\\d%]\\s*)(?:−|(?<![\\p{L}\\p{M}])-))?";
 const FIGURE = new RegExp(
 	[
-		`(?<time>(?<![\\d:])(?<hour>\\d{1,2}):(?<minute>\\d{2})(?![\\d:])(?:\\s*${half("half")})?)`,
-		`(?<oclock>(?<![\\d:])(?<!\\d[.,])(?<only>1[0-2]|0?[1-9])\\s*${half("end")})`,
-		"(?<number>\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)(?<percent>\\s?%)?",
+		`(?<time>(?<![\\d:])(?<hour>\\d+):(?<minute>\\d{2})(?![\\d:])(?:\\s*${half("half")})?)`,
+		`(?<oclock>(?<![\\d:])(?<!\\d[.,])(?<only>\\d+)\\s*${half("end")})`,
+		`(?<number>${sign}(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?))(?<percent>\\s?%)?`,
 	].join("|"),
-	"gi",
+	"giu",
 );
 
 const MONTHS = [
@@ -208,7 +207,7 @@ function writtenDate(checkedAt: string): RegExp {
 }
 
 type Figure =
-	| { kind: "time"; value: number; written: string }
+	| { kind: "time"; value: number | null; written: string }
 	| { kind: "number" | "percent"; value: number; decimals: number; written: string };
 
 /** The figures of a text. A date that matches `date` is one whole and gives none. */
@@ -225,13 +224,16 @@ function figures(value: string, date?: RegExp): Figure[] {
 			let hour = Number(groups.hour ?? groups.only);
 			const english = groups.half ?? groups.end;
 			const arabic = groups.halfAr ?? groups.endAr;
+			const minute = Number(groups.minute ?? 0);
+			const invalidHour = english || arabic ? hour < 1 || hour > 12 : hour > 24 || (hour === 24 && minute !== 0);
+			if (invalidHour || minute > 59) return { kind: "time", value: null, written: source };
 			if (english || arabic) {
 				const later = english ? english.toLowerCase() === "p" : arabic!.startsWith("م");
 				hour = (hour % 12) + (later ? 12 : 0);
 			}
-			return { kind: "time", value: (hour % 24) * 60 + Number(groups.minute ?? 0), written: source };
+			return { kind: "time", value: (hour % 24) * 60 + minute, written: source };
 		}
-		const digits = groups.number!.replace(/,/g, "");
+		const digits = groups.number!.replace(/,/g, "").replace("−", "-");
 		return {
 			kind: groups.percent ? "percent" : "number",
 			value: Number(digits),
@@ -258,6 +260,7 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	const addText = (...values: (string | undefined)[]) => {
 		for (const value of values) {
 			for (const figure of figures(value ?? "")) {
+				if (figure.value === null) continue;
 				if (figure.kind === "time") times.push(figure.value);
 				else if (figure.kind === "percent") percents.push(figure.value);
 				else numbers.push(figure.value);
@@ -298,7 +301,7 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	}
 
 	const supported = (figure: Figure) => {
-		if (figure.kind === "time") return times.includes(figure.value);
+		if (figure.kind === "time") return figure.value !== null && times.includes(figure.value);
 		if (figure.kind === "percent") return percents.some((value) => equal(value, figure.value));
 		if (numbers.some((value) => equal(value, figure.value))) return true;
 		const scale = 10 ** figure.decimals;

@@ -6,7 +6,6 @@ import {
 	Chat,
 	ChatAssistantMessage,
 	ChatComposer,
-	ChatHeader,
 	ChatLog,
 	ChatReply,
 	ChatUserMessage,
@@ -104,10 +103,10 @@ function Screen({ locale, report }: { locale: Locale; report: CompetitorReportDa
 	return (
 		<main ref={main} className="competitor-report-page competitor-report-page--chat">
 			<Chat aria-label={petra}>
-				<ChatHeader locale={locale} onNewChat={() => setTurns([])}>
+				<header className="ts-chat__header">
 					<Squadmate agent="petra" state="idle" size={36} locale={locale} />
 					<h1>{petra}</h1>
-				</ChatHeader>
+				</header>
 				<ChatLog aria-label={copy.log}>
 					<ChatUserMessage>{copy.question}</ChatUserMessage>
 					<ChatAssistantMessage>

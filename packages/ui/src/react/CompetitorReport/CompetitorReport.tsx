@@ -73,7 +73,11 @@ function usePrintView(title: string, root: { current: HTMLDivElement | null }) {
 	}, [title, root]);
 }
 
-export function CompetitorReport({
+export function CompetitorReport(props: CompetitorReportProps) {
+	return <ReportView key={props.report.id} {...props} />;
+}
+
+function ReportView({
 	report,
 	locale = "en",
 	onBack,
@@ -132,8 +136,9 @@ export function CompetitorReport({
 		const at = point(item);
 		return spot && at ? distanceKm(spot, at) : undefined;
 	};
-	const radius = report.radiusKm;
-	const inRadius = radius === undefined || places.every((item) => (distance(item) ?? 0) <= radius);
+	const { radiusKm } = report;
+	const radius =
+		radiusKm !== undefined && places.some((item) => (distance(item) ?? 0) > radiusKm) ? undefined : radiusKm;
 
 	const onMap: AreaMapPlace[] = places.flatMap((item, index) => {
 		const at = point(item);
@@ -320,7 +325,7 @@ export function CompetitorReport({
 							? subtitle(locale, {
 									places: places.length,
 									count: number(places.length),
-									radius: radius !== undefined && inRadius ? km(radius) : undefined,
+									radius: radius !== undefined ? km(radius) : undefined,
 									owner: owner !== undefined,
 									area: report.area,
 								})
@@ -421,10 +426,7 @@ export function CompetitorReport({
 			)}
 
 			{(chartShows || tallies.length > 0) && (
-				<div
-					className="ts-competitor-report__pair"
-					data-columns={chartShows && tallies.length > 0 ? 2 : !chartShows && tallies.length === 2 ? 2 : 1}
-				>
+				<div className="ts-competitor-report__pair" data-columns={chartShows && tallies.length > 0 ? 2 : 1}>
 					{chartShows && (
 						<Card title={text.value} aria-label={text.value}>
 							<ScatterPlot
