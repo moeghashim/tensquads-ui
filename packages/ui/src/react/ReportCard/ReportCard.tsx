@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSX } from "react";
 import type { AgentSlug, Locale } from "../../schemas/index.js";
 import { Button } from "../Button/Button.js";
 import { formatDay } from "../internal/day.js";
@@ -38,7 +39,7 @@ export function ReportCard({
 	onOpen,
 	locale = "en",
 	className,
-}: ReportCardProps) {
+}: ReportCardProps): JSX.Element {
 	const copy = COPY[locale];
 	const action = actionLabel ?? copy.open;
 	// The visible words come first, and the title says which report.
