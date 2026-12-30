@@ -151,4 +151,30 @@ describe("findUnsupportedFigures", () => {
 	it("does not take a whole rating for an average with decimals", () => {
 		expect(figuresIn("Rated 4 on average")).toEqual(["4"]);
 	});
+
+	it.each([
+		["en", "Open until 1 a.m. and after 10 pm, from 11:30 am, at 12 p.m.", []],
+		["en", "Open until 11 pm, or 3am", ["11 pm", "3am"]],
+		["ar", "يغلق ١ صباحًا ويفتح ١١:٣٠ ص، وبعد ١٠ م وعند ١٠:٠٠ مساءً", []],
+		["ar", "يغلق ١١ مساءً أو ١١:٣٠ م أو ٣ صباحاً", ["١١ مساءً", "١١:٣٠ م", "٣ صباحاً"]],
+	])("reads an hour with am or pm as a time (%s: %s)", (_, summary, listed) => {
+		expect(figuresIn(summary)).toEqual(listed);
+	});
+
+	it.each([
+		["en", "Checked on 28 December 2026, December 28, 28th of Dec, 2026-12-28 and 28/12/2026. It is 2026.", []],
+		["en", "28 guests came to 12 shops.", ["28", "12"]],
+		["en", "Checked on 28 November 2026 or 28 December 2025.", ["28", "28", "2025"]],
+		["ar", "تم التحقق في ٢٨ ديسمبر ٢٠٢٦ و٢٨/١٢/٢٠٢٦ و٢٨ من ديسمبر.", []],
+		["ar", "جاء ٢٨ زبونًا إلى ١٢ محلًا.", ["٢٨", "١٢"]],
+	])("accepts the day and the month of the check only in a date (%s: %s)", (_, summary, listed) => {
+		expect(figuresIn(summary)).toEqual(listed);
+	});
+
+	it("does not take the price level for a number, because the page shows signs", () => {
+		const places = [{ id: "a", name: "A", priceLevel: 3 }];
+		expect(findUnsupportedFigures({ ...report, places, summary: "Level 3" })).toEqual([
+			{ field: "summary", figure: "3" },
+		]);
+	});
 });

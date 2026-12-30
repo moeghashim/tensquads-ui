@@ -156,25 +156,80 @@ function normalize(value: string): string {
 		.replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "");
 }
 
-// A time, a number with thousands, or a plain number. Then what says how to read it.
-const FIGURE =
-	/(?<time>(?<![\d:])(?<hour>\d{1,2}):(?<minute>\d{2})(?![\d:])(?:\s*(?<half>[ap])\.?m\.?(?![a-z]))?)|(?<number>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?<percent>\s?%)?/gi;
+// After an hour: am or pm, in English or in Arabic. A lone "م" also means metres, so an hour without minutes
+// is a time only from 1 to 12.
+const half = (name: string) =>
+	`(?:(?<${name}>[ap])\\.?m\\.?(?![a-z])|(?<${name}Ar>صباح(?:\\u064b?\\u0627\\u064b?)?|مساء(?:\\u064b\\u0627?|\\u0627\\u064b?)?|ص|م)(?![\\u0621-\\u065f]))`;
+
+// A time with minutes, an hour with am or pm, a number with thousands, or a plain number with its percent sign.
+const FIGURE = new RegExp(
+	[
+		`(?<time>(?<![\\d:])(?<hour>\\d{1,2}):(?<minute>\\d{2})(?![\\d:])(?:\\s*${half("half")})?)`,
+		`(?<oclock>(?<![\\d:])(?<!\\d[.,])(?<only>1[0-2]|0?[1-9])\\s*${half("end")})`,
+		"(?<number>\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)(?<percent>\\s?%)?",
+	].join("|"),
+	"gi",
+);
+
+const MONTHS = [
+	["January", "يناير"],
+	["February", "فبراير"],
+	["March", "مارس"],
+	["April", "[أا]بريل"],
+	["May", "مايو"],
+	["June", "يونيو"],
+	["July", "يوليو"],
+	["August", "[أا]غسطس"],
+	["September", "سبتمبر"],
+	["October", "[أا]كتوبر"],
+	["November", "نوفمبر"],
+	["December", "ديسمبر"],
+] as const;
+
+/** The day `checkedAt` as people write it: with the name of its month, or in digits with its year. */
+function writtenDate(checkedAt: string): RegExp {
+	const [year, month, day] = checkedAt.split("-").map(Number) as [number, number, number];
+	const [english, arabic] = MONTHS[month - 1]!;
+	const name = `(?:(?:${english}|${english.slice(0, 3)}\\.?)(?![A-Za-z])|${arabic}(?![\\u0621-\\u065f]))`;
+	const d = `(?<![\\d:.,/-])0?${day}(?:st|nd|rd|th)?`;
+	// A year that follows must be the year of the check.
+	// A year that starts another date does not belong to this one.
+	const y = `(?:[,،]?\\s*${year}(?!\\d|[-/.]\\d)|(?![,،]?\\s*\\d{4}(?![-/.]\\d)))`;
+	const m = `0?${month}`;
+	return new RegExp(
+		[
+			`${d}\\s+(?:of\\s+|من\\s+)?${name}${y}`,
+			`${name}\\s+0?${day}(?:st|nd|rd|th)?(?![\\d:])${y}`,
+			`(?<!\\d)${year}([-/.])${m}\\1(?:0)?${day}(?!\\d)`,
+			`(?<![\\d/.-])0?${day}([-/.])${m}(?:\\2)${year}(?!\\d)`,
+		].join("|"),
+		"g",
+	);
+}
 
 type Figure =
 	| { kind: "time"; value: number; written: string }
 	| { kind: "number" | "percent"; value: number; decimals: number; written: string };
 
-function figures(value: string): Figure[] {
-	const normalized = normalize(value);
+/** The figures of a text. A date that matches `date` is one whole and gives none. */
+function figures(value: string, date?: RegExp): Figure[] {
+	let normalized = normalize(value);
+	// Blanks of the same length, so that each figure stays at its place.
+	if (date) normalized = normalized.replace(date, (found) => " ".repeat(found.length));
 	// The reported figure is the one that the writer wrote, with its own digits.
 	const written = value.replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "");
 	return [...normalized.matchAll(FIGURE)].map((match) => {
 		const source = written.slice(match.index, match.index + match[0].length).trim();
 		const groups = match.groups!;
-		if (groups.time) {
-			let hour = Number(groups.hour);
-			if (groups.half) hour = (hour % 12) + (groups.half.toLowerCase() === "p" ? 12 : 0);
-			return { kind: "time", value: (hour % 24) * 60 + Number(groups.minute), written: source };
+		if (groups.time || groups.oclock) {
+			let hour = Number(groups.hour ?? groups.only);
+			const english = groups.half ?? groups.end;
+			const arabic = groups.halfAr ?? groups.endAr;
+			if (english || arabic) {
+				const later = english ? english.toLowerCase() === "p" : arabic!.startsWith("م");
+				hour = (hour % 12) + (later ? 12 : 0);
+			}
+			return { kind: "time", value: (hour % 24) * 60 + Number(groups.minute ?? 0), written: source };
 		}
 		const digits = groups.number!.replace(/,/g, "");
 		return {
@@ -190,8 +245,8 @@ const equal = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 
 /**
  * Each number in the words of a report that is not in its facts, with the field that holds it. It reads Latin and
- * Arabic digits, separators, times and percent. It cannot see a right number in a wrong sentence, or a number that
- * is written as a word.
+ * Arabic digits, separators, percent and times, also "11 pm". It accepts the day and the month of `checkedAt` only
+ * in a written date. It cannot see a right number in a wrong sentence, or a number that is written as a word.
  */
 export function findUnsupportedFigures(report: CompetitorReportData): { field: string; figure: string }[] {
 	const numbers: number[] = [];
@@ -211,15 +266,16 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	};
 
 	addNumber(report.radiusKm, report.reviewsRead, report.places.length);
-	const [year, month, day] = report.checkedAt.split("-").map(Number);
-	addNumber(year, month, day);
+	// The day and the month count only in a written date. The year is also a plain number.
+	addNumber(Number(report.checkedAt.slice(0, 4)));
+	const date = writtenDate(report.checkedAt);
 	addText(report.area, report.priceItem, report.hoursDay, report.owner?.name);
 	addNumber(report.owner?.rating, report.owner?.price);
 	for (const span of [report.owner, ...report.places].flatMap((item) => item?.hours ?? [])) {
 		times.push(...[span.start, span.end].map((hour) => Math.round(hour * 60) % (24 * 60)));
 	}
 	for (const item of report.places) {
-		addNumber(item.rating, item.reviewCount, item.price, item.priceLevel);
+		addNumber(item.rating, item.reviewCount, item.price);
 		addText(item.name, item.note);
 	}
 	for (const item of [...(report.complaints ?? []), ...(report.praise ?? [])]) {
@@ -266,7 +322,7 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 		...report.gaps.map((item, index): [string, string] => [`gaps.${index}`, item]),
 	];
 	return fields.flatMap(([field, value]) =>
-		figures(value ?? "")
+		figures(value ?? "", date)
 			.filter((figure) => !supported(figure))
 			.map((figure) => ({ field, figure: figure.written })),
 	);
