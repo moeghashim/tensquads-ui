@@ -143,7 +143,7 @@ describe("findUnsupportedFigures", () => {
 
 	it.each([
 		["25:00", "00:60", "24:01", "13:00 am", "0 pm", "32 pm"],
-		["٢٥:٠٠", "٠٠:٦٠", "٢٤:٠١", "١٣:٠٠ ص", "٠ م", "٣٢ مساءً"],
+		["٢٥:٠٠", "٠٠:٦٠", "٢٤:٠١", "١٣:٠٠ ص", "٠ صباحًا", "٣٢ مساءً"],
 	])("rejects invalid times starting with %s even in quoted facts", (...invalid) => {
 		const summary = invalid.join(", ");
 		const sources = [{ id: "s", title: "Hours", quote: summary }];
@@ -171,6 +171,62 @@ describe("findUnsupportedFigures", () => {
 	it("keeps ranges, word hyphens and dates separate from signs", () => {
 		expect(figuresIn("32-41, 32 – 41, ٣٢ -٤١, 12:00-01:00, 30%-30%, top-32, 2026-12-28")).toEqual([]);
 		expect(figuresIn("32-48, 32 – 48, 2026-12-29")).toEqual(["48", "48", "12", "29"]);
+	});
+
+	it("reads an isolated م outside the clock range as metres", () => {
+		const summary = "يبعد ١٥٠ م";
+		const sources = [{ id: "s", title: "الموقع", quote: summary }];
+		expect(findUnsupportedFigures({ ...report, summary, sources })).toEqual([]);
+		expect(figuresIn(summary)).toEqual(["١٥٠"]);
+		expect(figuresIn("٠ م، ١٣ م، ١٣:٠٠ م، ١٥٠ ص")).toEqual(["٠", "١٣", "١٣:٠٠ م", "١٥٠ ص"]);
+	});
+
+	it("keeps leading decimals distinct from integers and sentence endings", () => {
+		const sources = [{ id: "s", title: "Menu", quote: "5 and 5%" }];
+		const summary = "SAR .5, ٫٥, -.5, −٫٥, .5%, ٫٥٪, -.5%, −٫٥٪. Done.5%";
+		expect(findUnsupportedFigures({ ...report, sources, summary }).map((item) => item.figure)).toEqual([
+			".5",
+			"٫٥",
+			"-.5",
+			"−٫٥",
+			".5%",
+			"٫٥٪",
+			"-.5%",
+			"−٫٥٪",
+		]);
+	});
+
+	it("accepts the same leading decimals from quotes in either script", () => {
+		const sources = [{ id: "s", title: "Menu", quote: "SAR .5, −٫٥٪" }];
+		const summary = "٠٫٥, -0.5%, .5%, -.5";
+		expect(findUnsupportedFigures({ ...report, sources, summary }).map((item) => item.figure)).toEqual([
+			".5%",
+			"-.5",
+		]);
+	});
+
+	it.each(["rating", "price"])("rounds a %s average of 4.45 up to 4.5", (key) => {
+		const places = [
+			{ id: "a", name: "A", [key]: 4.6 },
+			{ id: "b", name: "B", [key]: 4.3 },
+		];
+		expect(findUnsupportedFigures({ ...report, places, summary: "4.45, 4.5, 4.4" })).toEqual([
+			{ field: "summary", figure: "4.4" },
+		]);
+	});
+
+	it("accepts a whole rating average only when exact", () => {
+		const check = (rating: number) =>
+			findUnsupportedFigures({
+				...report,
+				places: [
+					{ id: "a", name: "A", rating: 3.9 },
+					{ id: "b", name: "B", rating },
+				],
+				summary: "4 or 4.0",
+			});
+		expect(check(4.08)).toEqual([{ field: "summary", figure: "4" }]);
+		expect(check(4.1)).toEqual([]);
 	});
 
 	it("does not take one kind of figure for another", () => {

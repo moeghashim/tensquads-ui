@@ -65,6 +65,11 @@ test("the report prints on at most four A4 pages with no control and no cut text
 	await openReport(page);
 	await expect(page.locator('[data-slot="area-map"]')).toHaveAttribute("data-streets", "ready");
 
+	const findings = page.getByRole("region", { name: "Also found" });
+	await findings.getByRole("button", { name: "Source 3" }).click();
+	const panel = page.locator('[data-slot="citation-popover"]');
+	await expect(panel.getByRole("link", { name: "Open record" })).toBeVisible();
+
 	const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
 	const pages = pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? [];
 	expect(pages.length).toBeGreaterThan(0);
@@ -73,6 +78,8 @@ test("the report prints on at most four A4 pages with no control and no cut text
 	// The page as it prints, at the width of A4 inside its margins.
 	await page.setViewportSize({ width: 688, height: 1000 });
 	await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
+	await expect(panel).toBeHidden();
+	await expect(findings.getByText("[3]", { exact: true })).toBeVisible();
 	await scan(page);
 	const report = page.locator('[data-slot="competitor-report"]');
 	await expect(report.getByRole("button", { name: /Back to chat|Save as PDF|Plan it|Zoom/ })).toHaveCount(0);

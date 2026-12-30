@@ -165,7 +165,7 @@ const FIGURE = new RegExp(
 	[
 		`(?<time>(?<![\\d:])(?<hour>\\d+):(?<minute>\\d{2})(?![\\d:])(?:\\s*${half("half")})?)`,
 		`(?<oclock>(?<![\\d:])(?<!\\d[.,])(?<only>\\d+)\\s*${half("end")})`,
-		`(?<number>${sign}(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?))(?<percent>\\s?%)?`,
+		`(?<number>${sign}(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?|(?<![\\p{L}\\p{M}\\d])\\.\\d+))(?<percent>\\s?%)?`,
 	].join("|"),
 	"giu",
 );
@@ -226,6 +226,9 @@ function figures(value: string, date?: RegExp): Figure[] {
 			const arabic = groups.halfAr ?? groups.endAr;
 			const minute = Number(groups.minute ?? 0);
 			const invalidHour = english || arabic ? hour < 1 || hour > 12 : hour > 24 || (hour === 24 && minute !== 0);
+			if (invalidHour && groups.endAr === "م") {
+				return { kind: "number", value: hour, decimals: 0, written: source.slice(0, groups.only!.length) };
+			}
 			if (invalidHour || minute > 59) return { kind: "time", value: null, written: source };
 			if (english || arabic) {
 				const later = english ? english.toLowerCase() === "p" : arabic!.startsWith("م");
@@ -244,6 +247,24 @@ function figures(value: string, date?: RegExp): Figure[] {
 }
 
 const equal = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+
+function decimalAverage(values: number[], minDecimals: number) {
+	const parts = values.map((value) => {
+		const [digits, exponent] = value.toString().split("e");
+		const decimals = (digits!.split(".")[1]?.length ?? 0) - Number(exponent ?? 0);
+		return { units: BigInt(digits!.replace(".", "")), decimals };
+	});
+	const precision = Math.max(0, ...parts.map((part) => part.decimals));
+	const sum = parts.reduce((total, part) => total + part.units * 10n ** BigInt(precision - part.decimals), 0n);
+	const divisor = BigInt(values.length) * 10n ** BigInt(precision);
+	return (places: number) => {
+		const decimals = Math.min(places, 324);
+		const scaled = sum * 10n ** BigInt(decimals);
+		if (decimals < minDecimals && scaled % divisor !== 0n) return undefined;
+		const rounded = (scaled + divisor / 2n) / divisor;
+		return Number(`${rounded}e-${decimals}`);
+	};
+}
 
 /**
  * Each number in the words of a report that is not in its facts, with the field that holds it. It reads Latin and
@@ -287,7 +308,7 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	}
 	for (const item of report.sources) addText(item.title, item.quote);
 
-	const averages: { value: number; minDecimals: number }[] = [];
+	const averages: ReturnType<typeof decimalAverage>[] = [];
 	for (const [key, minDecimals] of [
 		["price", 0],
 		// A rating of 4 is not the average of 4.4 and 4.1.
@@ -295,20 +316,14 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	] as const) {
 		const values = report.places.map((item) => item[key]).filter((value) => value !== undefined);
 		if (values.length === 0) continue;
-		const average = values.reduce((sum, value) => sum + value, 0) / values.length;
-		addNumber(Math.min(...values), Math.max(...values), average);
-		averages.push({ value: average, minDecimals });
+		averages.push(decimalAverage(values, minDecimals));
 	}
 
 	const supported = (figure: Figure) => {
 		if (figure.kind === "time") return figure.value !== null && times.includes(figure.value);
 		if (figure.kind === "percent") return percents.some((value) => equal(value, figure.value));
 		if (numbers.some((value) => equal(value, figure.value))) return true;
-		const scale = 10 ** figure.decimals;
-		return averages.some(
-			({ value, minDecimals }) =>
-				figure.decimals >= minDecimals && equal(Math.round(value * scale) / scale, figure.value),
-		);
+		return averages.some((rounded) => rounded(figure.decimals) === figure.value);
 	};
 
 	const fields: [string, string | undefined][] = [

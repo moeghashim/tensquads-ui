@@ -162,6 +162,7 @@
 		.ts-competitor-report__actions .ts-insight-card__actions .ts-button,
 		.ts-competitor-report__how-row .ts-button,
 		.ts-competitor-report__cite .ts-citation,
+		:root:has(.ts-competitor-report) .ts-citation-popover,
 		.ts-competitor-report .ts-area-map__details,
 		.ts-competitor-report .ts-scatter-plot__detail { display: none; }
 

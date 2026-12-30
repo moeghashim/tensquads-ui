@@ -64,7 +64,7 @@ Until the library has its own report card, the card in the chat is a `Card` with
 
 ## Components used
 
-`Chat`, `ChatHeader`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatComposer`, `Squadmate`, `Card`, `Button`, `CompetitorReport`.
+`Chat`, a plain HTML `<header>`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatComposer`, `Squadmate`, `Card`, `Button`, `CompetitorReport`.
 
 ## Layout
 
