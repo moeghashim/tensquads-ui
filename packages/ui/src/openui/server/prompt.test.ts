@@ -422,6 +422,11 @@ describe("the prompt text", () => {
 			const build = (components: "chat" | readonly string[]) => buildSystemPrompt({ locale, mode, components });
 			expect(build(["chat"])).toBe(build("chat"));
 			const added = build(["chat", "ReportCard"]);
+			const row =
+				mode === "ui"
+					? "| A full report of the host | ReportCard |"
+					: "| A full report of the host | One or two sentences, then ReportCard |";
+			expect(added.split("\n").filter((line) => line.startsWith("| A full report of the host |"))).toEqual([row]);
 			expect(build(["ReportCard", "BarChart", "chat", "chat", "ReportCard"])).toBe(added);
 			expect(signatures(added).map(([name]) => name)).toEqual([...chatNames, "ReportCard"]);
 			expect(added.replace(/^.*ReportCard.*\n/gm, "").replace("\n\n### More", "")).toBe(build("chat"));

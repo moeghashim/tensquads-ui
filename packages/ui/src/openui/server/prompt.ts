@@ -71,7 +71,7 @@ const INPUTS = CHAT_GROUPS.flatMap(([title, members]) =>
 const CHOICES: readonly (readonly [
 	component: string,
 	answer: string,
-	use: (ours: ReadonlySet<string>) => string | undefined,
+	use: (ours: ReadonlySet<string>, chat: boolean) => string | undefined,
 ])[] = [
 	[
 		"StatTile",
@@ -96,7 +96,11 @@ const CHOICES: readonly (readonly [
 	["Distribution", "Parts of a whole", () => "Distribution"],
 	["DataTable", "Records or options with several facts", () => "DataTable"],
 	["Timeline", "What happened, by date", () => "Timeline"],
-	["ReportCard", "A full report of the host", () => "One or two sentences, then ReportCard"],
+	[
+		"ReportCard",
+		"A full report of the host",
+		(_, chat) => (chat ? "One or two sentences, then ReportCard" : "ReportCard"),
+	],
 	["LiveRuns", "What the squad is doing now", () => "LiveRuns"],
 	[
 		"ApprovalCard",
@@ -426,7 +430,7 @@ export function buildSystemPrompt({
 		'- Values: "text", 12.5, true, null, [list], {key: value}. Use each name that you define. Define each name that you use. Write the final values at once, never a placeholder.',
 	];
 	const choices = CHOICES.flatMap(([component, answer, use]) => {
-		const advice = ours.has(component) ? use(ours) : undefined;
+		const advice = ours.has(component) ? use(ours, chat) : undefined;
 		return advice ? [`| ${answer} | ${advice} |`] : [];
 	});
 	const table = choices.length > 0 ? ["## Choose", "| The answer is | Use |", "| --- | --- |", ...choices] : [];

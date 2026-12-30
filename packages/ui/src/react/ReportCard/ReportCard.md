@@ -20,7 +20,7 @@ export function StudyCard({ open }: { open: () => void }) {
 ## Behavior
 
 - The card has one control. Its accessible name is the label and the title of the report, for example `Open full report: Burger places near you`.
-- With `onOpen` the control is a button. With `href` it is a link, and `onOpen` is not used. Give one of the two; without both the card has no control.
+- Provide `href` for a link or `onOpen` for a button. If you provide both, the card uses only `href`.
 - The face is decoration. A screen reader hears the name of the squadmate in the text.
 - `date` as `"2026-12-28"` shows as a day in the language of the card. Other text shows as written.
 - The card sets its direction from `locale`. In Arabic the digits are Arabic-Indic.
@@ -64,8 +64,8 @@ root = ReportCard("olaya-burgers")
 | `date` | `string` | No | — | Day of the report, `"2026-12-28"`. |
 | `squadmate` | `AgentSlug` | No | `"machu"` | Who made the report. |
 | `actionLabel` | `string` | No | `Open full report` or `افتح التقرير الكامل` | Visible label of the control. |
-| `href` | `string` | No | — | Makes the control a link. |
-| `onOpen` | `() => void` | No | — | Makes the control a button. |
+| `href` | `string` | Unless `onOpen` is set | — | Makes the control a link. |
+| `onOpen` | `() => void` | Unless `href` is set | — | Makes the control a button. |
 | `locale` | `"en" \| "ar"` | No | `"en"` | Language and direction of the card. |
 | `className` | `string` | No | — | Extra class on the card. |
 

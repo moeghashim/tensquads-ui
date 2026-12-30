@@ -1,6 +1,8 @@
+import { useRouter, useRouterState } from "@tanstack/react-router";
 import { ChatReply, ReportCard, ReportDataProvider, type ReportSummary } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
 import { useState } from "react";
+import { useReaderSearch } from "./use-reader-search";
 
 const copy = {
 	en: {
@@ -39,6 +41,14 @@ next = ApprovalCard("check-prices", ${JSON.stringify(t.question)}, ${JSON.string
 \`\`\``;
 
 export function ReportCardPreview({ locale, stream }: { locale: Locale; stream: string | null }) {
+	const router = useRouter();
+	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const settings = useReaderSearch(search);
+	const href = router.buildLocation({
+		to: "/components/$name",
+		params: { name: "CompetitorReport" },
+		search: settings,
+	}).href;
 	const t = copy[locale];
 	const [opened, setOpened] = useState("");
 	const reports: ReportSummary[] = [
@@ -47,7 +57,7 @@ export function ReportCardPreview({ locale, stream }: { locale: Locale; stream: 
 	return (
 		<ReportDataProvider reports={reports} onOpen={setOpened}>
 			<div className="gallery dashboard-component-preview">
-				<ReportCard locale={locale} title={t.title} description={t.description} date="2026-12-28" href="#report" />
+				<ReportCard locale={locale} title={t.title} description={t.description} date="2026-12-28" href={href} />
 				<section className="component-list" aria-label={t.old}>
 					<ChatReply locale={locale} reply={`${t.answer}\n\n${answered(t)}`} locked />
 				</section>

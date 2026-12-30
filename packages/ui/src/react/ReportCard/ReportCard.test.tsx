@@ -51,10 +51,8 @@ describe("ReportCard", () => {
 		expect(document.activeElement).toBe(link);
 	});
 
-	it("has no control without href or onOpen, and shows another date as written", () => {
-		render(<ReportCard title="Burgers" date="2026-02-31" />);
-		expect(screen.queryByRole("button")).toBeNull();
-		expect(screen.queryByRole("link")).toBeNull();
+	it("shows an invalid date as written", () => {
+		render(<ReportCard title="Burgers" date="2026-02-31" href="/reports/1" />);
 		expect(screen.getByText("Machu · 2026-02-31")).toBeTruthy();
 	});
 });
@@ -89,6 +87,7 @@ describe("ReportCard in OpenUI", () => {
 
 	it("draws nothing for half a program or an unknown id while the reply streams", async () => {
 		const view = render(draw('root = ReportCard("olaya-bur', { isStreaming: true }));
+		expect(view.container.textContent).toBe("");
 		for (const stream of ["root = ReportCard(", program("nothing")]) {
 			view.rerender(draw(stream, { isStreaming: true }));
 			expect(view.container.textContent).toBe("");

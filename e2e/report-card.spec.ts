@@ -14,10 +14,19 @@ test("a report card opens from the keyboard, also in a locked reply", async ({ p
 	await page.keyboard.press("Enter");
 	await expect(page.getByRole("status").filter({ hasText: "Opened:" })).toHaveText("Opened: olaya-burgers");
 	await expect(open).toBeFocused();
-	await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", "#report");
 	await expect(page.getByRole("region", { name: "An id that the app does not have" })).toHaveText(
 		"This report is not available.",
 	);
 	await expectNoHorizontalScroll(page);
 	expect((await axeBuilder(page).analyze()).violations).toEqual([]);
+
+	await page.getByRole("link", { name, exact: true }).click();
+	await expect(page).toHaveURL(
+		(url) =>
+			url.pathname === "/components/CompetitorReport" &&
+			url.searchParams.get("locale") === "en" &&
+			url.searchParams.get("dir") === "ltr" &&
+			url.searchParams.get("theme") === "light",
+	);
+	await expect(page.getByRole("heading", { level: 1, name: "Burger places near you" })).toBeVisible();
 });

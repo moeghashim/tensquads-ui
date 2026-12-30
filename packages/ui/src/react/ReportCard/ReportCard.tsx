@@ -12,13 +12,9 @@ export type ReportCardProps = {
 	date?: string;
 	squadmate?: AgentSlug;
 	actionLabel?: string;
-	/** Makes the control a link. It wins over `onOpen`. */
-	href?: string;
-	/** Makes the control a button. */
-	onOpen?: () => void;
 	locale?: Locale;
 	className?: string;
-};
+} & ({ href: string; onOpen?: () => void } | { href?: string; onOpen: () => void });
 
 const COPY = {
 	en: { open: "Open full report", separator: " · " },
@@ -67,7 +63,7 @@ export function ReportCard({
 						.join(copy.separator)}
 				</span>
 			</p>
-			{href ? (
+			{href !== undefined ? (
 				<a
 					className="ts-report-card__open ts-button ts-motion-press ts-button--sm ts-button--solid"
 					data-slot="button"
@@ -76,11 +72,11 @@ export function ReportCard({
 				>
 					{action}
 				</a>
-			) : onOpen ? (
+			) : (
 				<Button className="ts-report-card__open" size="sm" aria-label={name} onClick={onOpen}>
 					{action}
 				</Button>
-			) : null}
+			)}
 		</article>
 	);
 }
