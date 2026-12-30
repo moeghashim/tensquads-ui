@@ -149,6 +149,7 @@ const reactFixtures = new Set([
 	"Canvas",
 	"Chat",
 	"CommandPalette",
+	"CompetitorReport",
 	"Inspector",
 	"MiniMap",
 	"Node",

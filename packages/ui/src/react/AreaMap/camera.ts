@@ -196,23 +196,27 @@ export function useCamera({
 		[stage],
 	);
 
+	/** Takes the size that the stage has now. */
+	const measure = useCallback(() => {
+		const node = stage.current;
+		if (!node) return;
+		const width = node.clientWidth;
+		const height = node.clientHeight;
+		if (!width || !height || (width === size.current.width && height === size.current.height)) return;
+		const before = size.current.width ? scale() : 0;
+		size.current = { width, height };
+		streets.current?.resize();
+		// A new size keeps the same place in the middle.
+		if (before) {
+			const ratio = scale() / before;
+			const { k, x, y } = goal.current;
+			moveTo({ k, x: x * ratio, y: y * ratio });
+		} else apply();
+	}, [apply, moveTo, scale, stage, streets]);
+
 	useLayoutEffect(() => {
 		const node = stage.current;
 		if (!node) return;
-		const measure = () => {
-			const width = node.clientWidth;
-			const height = node.clientHeight;
-			if (!width || !height || (width === size.current.width && height === size.current.height)) return;
-			const before = size.current.width ? scale() : 0;
-			size.current = { width, height };
-			streets.current?.resize();
-			// A new size keeps the same place in the middle.
-			if (before) {
-				const ratio = scale() / before;
-				const { k, x, y } = goal.current;
-				moveTo({ k, x: x * ratio, y: y * ratio });
-			} else apply();
-		};
 		measure();
 		if (typeof ResizeObserver === "undefined") return stop;
 		const observer = new ResizeObserver(measure);
@@ -221,7 +225,7 @@ export function useCamera({
 			observer.disconnect();
 			stop();
 		};
-	}, [apply, moveTo, scale, stage, stop, streets]);
+	}, [measure, stage, stop]);
 
 	/**
 	 * A new fit first shows the same ground at the same pixels. Then it eases to its start view. A reader who has
@@ -246,8 +250,8 @@ export function useCamera({
 	}, [apply, home, moveTo, fit, padding, streets]);
 
 	return useMemo(
-		() => ({ apply, camera, zoom, home, fly, reveal, fromAnchor }),
-		[apply, camera, zoom, home, fly, reveal, fromAnchor],
+		() => ({ apply, camera, measure, zoom, home, fly, reveal, fromAnchor }),
+		[apply, camera, measure, zoom, home, fly, reveal, fromAnchor],
 	);
 }
 

@@ -230,4 +230,10 @@
 		}
 		:root[data-ts-layout-transition]::view-transition-group(*) { animation: none; }
 	}
+
+	/* A part that was never scrolled into view still prints. */
+	@media print {
+		.ts-motion-reveal[data-ts-pending] { opacity: 1; }
+		.ts-motion-reveal[data-ts-play] { animation: none; }
+	}
 }

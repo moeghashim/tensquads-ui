@@ -96,6 +96,7 @@ Give each hand-made page one `main` with these styles and one `PageHeader`. Only
 | Chat | `add live-chat`; `Chat`, `ChatReply` |
 | A question from a page you read | `AskBar` |
 | Places on a map | `AreaMap` |
+| Rival study | `CompetitorReport` |
 | Form | `Form`, `Field`, `Input`, `Select`, `Switch` |
 | Navigation in the app shell | `Sidebar` |
 
@@ -216,6 +217,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 - ChatLauncher: Open the assistant conversation.
 - ChatReply: Render Markdown and inline OpenUI.
 - Citation: Link an inline number to a source popover.
+- CompetitorReport: Show a study of the places near a store.
 - Feedback: Rate a reply with an optional note.
 - GoalCard: Track a squadmate goal with sub-goals, next step, and blockers.
 - GenerationQueue: Track image, video and audio generation jobs.
@@ -259,6 +261,7 @@ The page of a component is `https://tensquads-ui-preview.moe-678.workers.dev/com
 - [Owner home](https://tensquads-ui-preview.moe-678.workers.dev/templates/owner-home.md): The first screen an owner needs: numbers, one decision and the squad's work.
 - [App shell](https://tensquads-ui-preview.moe-678.workers.dev/templates/app-shell.md): Lay out a signed-in workspace with side navigation, a page heading and a content area on the `--ts-canvas` ground.
 - [Chat](https://tensquads-ui-preview.moe-678.workers.dev/templates/chat.md): Show a conversation with Petra, an inline form action and squad hand-offs.
+- [Competitor report](https://tensquads-ui-preview.moe-678.workers.dev/templates/competitor-report.md): The study of the places near a store: a chat with the report card, the report page, and the way back to the chat.
 - [Dashboard](https://tensquads-ui-preview.moe-678.workers.dev/templates/dashboard.md): Show store metrics, a revenue trend, work by squad and recent activity.
 - [List and detail](https://tensquads-ui-preview.moe-678.workers.dev/templates/list-detail.md): Filter an orders table and show the selected order beside the list on desktop or in a bottom sheet on phones.
 - [List and table](https://tensquads-ui-preview.moe-678.workers.dev/templates/list.md): Show a company table with search, a status filter and an empty state.

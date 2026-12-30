@@ -134,6 +134,7 @@ import {
 	SplitButtonPreview,
 } from "../components/code-and-copy-preview";
 import { CompetitorMapPreview } from "../components/competitor-map-preview";
+import { CompetitorReportPreview } from "../components/competitor-report-preview";
 import { CopyCodeButton } from "../components/copy-code-button";
 import { DateRangePreview } from "../components/date-range-preview";
 import { extractMarkdownCode, MarkdownDocument } from "../components/docs/markdown-document";
@@ -215,6 +216,7 @@ const componentOrder = [
 	...getRegisteredComponents().map(({ name }) => name),
 	"AccessBar",
 	"AskBar",
+	"CompetitorReport",
 	"OtpInput",
 	"PasswordInput",
 	"OwnerMessageView",
@@ -1368,6 +1370,7 @@ function ComponentExample({ locale, direction, theme, onThemeChange }: Component
 	if (name === "Inspector") return <InspectorPreview locale={locale} direction={direction} />;
 	if (name === "AccessBar") return <AccessBarPreview key={locale} locale={locale} />;
 	if (name === "AskBar") return <AskBarPreview key={locale} locale={locale} />;
+	if (name === "CompetitorReport") return <CompetitorReportPreview key={locale} locale={locale} />;
 	if (name === "Sidebar") return <SidebarPreview locale={locale} />;
 	if (name === "ThemeToggle")
 		return <ThemeTogglePreview locale={locale} theme={theme} onThemeChange={onThemeChange} />;

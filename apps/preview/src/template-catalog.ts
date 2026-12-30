@@ -49,6 +49,68 @@ export const templateGroupCopy: Record<Locale, Record<TemplateGroupId, string>> 
 };
 
 export const templates = {
+	"competitor-report": {
+		file: "CompetitorReportPage.tsx",
+		group: "data",
+		highlightComponents: ["CompetitorReport", "AreaMap", "DataTable"],
+		components: [
+			{ name: "Chat", role: { en: "The answer of Petra and the composer.", ar: "إجابة بترا ومربع الكتابة." } },
+			{ name: "ChatReply", role: { en: "Draws the text of each reply.", ar: "يرسم نص كل رد." } },
+			{ name: "Squadmate", role: { en: "The face of Petra.", ar: "وجه بترا." } },
+			{ name: "Card", role: { en: "The report card in the chat.", ar: "بطاقة التقرير في المحادثة." } },
+			{ name: "Button", role: { en: "Opens the full report.", ar: "يفتح التقرير الكامل." } },
+			{
+				name: "CompetitorReport",
+				role: { en: "The report page, its ask bar and its PDF.", ar: "صفحة التقرير وشريط السؤال وملف PDF." },
+			},
+		],
+		en: {
+			title: "Competitor report",
+			description: "A chat with a report card, the study of the places nearby, and a question back to the chat.",
+			docs: {
+				whenToUse: [
+					"Showing an owner a study of the places near their store, with a map, prices, hours and sources.",
+					"Giving the owner a report to save as PDF and to ask about.",
+				],
+				whenNotToUse: [
+					{
+						text: "For numbers that change during the day, use Dashboard instead.",
+						alternative: "Dashboard",
+					},
+				],
+				layoutRows: [
+					["All widths", "The chat takes the whole height. The report is one column of at most 68rem."],
+					["Above 48rem", "Price against rating sits beside complaints and praise."],
+					["Right to left (ar)", "The page, the digits and the dates follow the locale."],
+				],
+				motionRows: [["Actions", "--ts-duration-enter", "An applied action changes its card."]],
+				motionNote: "Under prefers-reduced-motion: reduce, nothing moves.",
+			},
+		},
+		ar: {
+			title: "تقرير المنافسين",
+			description: "محادثة مع بطاقة تقرير، ودراسة الأماكن القريبة، وسؤال يعود إلى المحادثة.",
+			docs: {
+				whenToUse: [
+					"لعرض دراسة الأماكن القريبة من المتجر على صاحبه، مع خريطة وأسعار وساعات ومصادر.",
+					"ليحفظ صاحب المتجر التقرير بصيغة PDF ويسأل عنه.",
+				],
+				whenNotToUse: [
+					{
+						text: "للأرقام التي تتغير خلال اليوم، استخدم لوحة المؤشرات.",
+						alternative: "لوحة المؤشرات",
+					},
+				],
+				layoutRows: [
+					["كل المقاسات", "تأخذ المحادثة كامل الارتفاع. التقرير عمود واحد لا يتجاوز 68rem."],
+					["أكبر من 48rem", "يظهر السعر مقابل التقييم بجانب الشكاوى والإشادات."],
+					["من اليمين إلى اليسار (ar)", "تتبع الصفحة والأرقام والتواريخ اللغة."],
+				],
+				motionRows: [["الإجراءات", "--ts-duration-enter", "الإجراء المطبّق يغيّر بطاقته."]],
+				motionNote: "عند تفعيل prefers-reduced-motion: reduce لا يتحرك شيء.",
+			},
+		},
+	},
 	"super-admin": {
 		file: "SuperAdmin.tsx",
 		group: "workspace",

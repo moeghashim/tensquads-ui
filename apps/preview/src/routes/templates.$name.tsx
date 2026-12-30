@@ -17,6 +17,7 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppShell } from "../../../../templates/app-shell/AppShell";
 import { ChatPage } from "../../../../templates/chat/ChatPage";
+import { CompetitorReportPage } from "../../../../templates/competitor-report/CompetitorReportPage";
 import { Dashboard } from "../../../../templates/dashboard/Dashboard";
 import { List, type ListProps } from "../../../../templates/list/List";
 import { ListDetail, type ListDetailProps, type Order } from "../../../../templates/list-detail/ListDetail";
@@ -62,6 +63,7 @@ import {
 } from "../template-readme";
 import "../../../../templates/app-shell/app-shell.css";
 import "../../../../templates/chat/chat.css";
+import "../../../../templates/competitor-report/competitor-report.css";
 import "../../../../templates/dashboard/dashboard.css";
 import "../../../../templates/list/list.css";
 import "../../../../templates/list-detail/list-detail.css";
@@ -562,6 +564,7 @@ function TemplatePage() {
 	};
 	const Page =
 		name === "app-shell" ||
+		name === "competitor-report" ||
 		name === "list-detail" ||
 		name === "products" ||
 		name === "team-board" ||
@@ -686,6 +689,9 @@ function TemplatePage() {
 	if (currentSearch.frame === true) {
 		if (name === "list-detail") {
 			return <ListDetailPreview locale={locale} links={{ ...links, orders: href(name) }} />;
+		}
+		if (name === "competitor-report") {
+			return <CompetitorReportPage locale={locale} />;
 		}
 		if (name === "owner-home") {
 			return <OwnerHomePreview key={locale} locale={locale} theme={previewThemeValue} dir={explicitDir} />;

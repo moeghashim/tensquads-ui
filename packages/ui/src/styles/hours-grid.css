@@ -123,6 +123,15 @@
 		border: 1px dashed var(--ts-success-solid);
 	}
 
+	@media print {
+		.ts-hours-grid__label {
+			white-space: normal;
+			overflow-wrap: anywhere;
+			overflow: visible;
+			text-overflow: clip;
+		}
+	}
+
 	@media (max-width: 30rem) {
 		.ts-hours-grid__header {
 			justify-content: flex-start;
