@@ -164,6 +164,41 @@ describe("CompetitorReport", () => {
 		expect(document.querySelector(".ts-area-map__ring")).toBeInTheDocument();
 	});
 
+	it.each([
+		["en", "0.01 km", "0.02 km", "<0.01 km"],
+		["ar", "٠٫٠١ كم", "٠٫٠٢ كم", "<٠٫٠١ كم"],
+	] as const)("distinguishes nearby places in the %s table and map", (locale, first, second, closest) => {
+		const places = [
+			{ id: "a", name: "First", lat: 24.6936, lng: 46.685 },
+			{ id: "b", name: "Second", lat: 24.6937, lng: 46.685 },
+			{ id: "c", name: "Closest", lat: 24.69355, lng: 46.685 },
+		];
+		draw({ ...full, places }, { locale });
+		for (const label of [first, second, closest]) {
+			fireEvent.click(table().getByText(label));
+			expect(document.querySelector(".ts-competitor-report__detail")).toHaveTextContent(label);
+		}
+	});
+
+	it.each([
+		["KWD", 1.255, "KWD 1.255"],
+		["KWD", 1.2, "KWD 1.200"],
+		["JPY", 1.25, "¥1.25"],
+		["SAR", 1.5, "SAR 1.50"],
+	] as const)("preserves %s price %s in the table, map and chart", (currency, price, expected) => {
+		const places = full.places.map((place, index) => (index === 0 ? { ...place, price } : place));
+		draw({ ...full, currency, places });
+		expect(table().getByText(expected)).toBeInTheDocument();
+		expect(document.querySelector(".ts-competitor-report__detail")).toHaveTextContent(expected);
+		expect(
+			screen
+				.getByRole("button", { name: /^Griddle, Rating/ })
+				.getAttribute("aria-label")
+				?.replaceAll("\u00a0", " "),
+		).toContain(expected);
+		expect(document.querySelector(".ts-scatter-plot__detail")).toHaveTextContent(expected);
+	});
+
 	it("fits all places and describes the gap without an invalid search radius", () => {
 		draw({ ...full, radiusKm: 0.1 });
 		expect(screen.getByText(/Machu compared 3 places/)).not.toHaveTextContent("within");

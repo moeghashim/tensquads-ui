@@ -20,7 +20,7 @@ import { PageHeader } from "../PageHeader/PageHeader.js";
 import { ScatterPlot } from "../ScatterPlot/ScatterPlot.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
 import { closedTimes, gridGap, gridHours, isAllDay } from "./facts.js";
-import { checkedOn, closedSentence, gapSentence, priceAxis, range, reviewsRead, subtitle, TEXT } from "./text.js";
+import { checkedOn, closedSentence, gapSentence, range, reviewsRead, subtitle, TEXT } from "./text.js";
 
 export type CompetitorReportProps = Omit<ComponentProps<"div">, "children"> & {
 	report: CompetitorReportData;
@@ -103,23 +103,21 @@ function ReportView({
 	const number = (value: number, digits: Intl.NumberFormatOptions = { maximumFractionDigits: 2 }) =>
 		new Intl.NumberFormat(tag, digits).format(value);
 	const stars = (value: number) => number(value, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
-	const km = (value: number) => number(value, { maximumFractionDigits: 1 });
+	const distanceLabel = (value: number) => {
+		const amount =
+			value > 0 && value < 0.01 ? `<${number(0.01)}` : number(value, { maximumFractionDigits: value < 1 ? 2 : 1 });
+		return `${amount} ${text.km}`;
+	};
 	const two = (value: number) => number(value, { minimumIntegerDigits: 2, useGrouping: false });
 	const time = (minute: number) => `${two(Math.floor(minute / 60) % 24)}:${two(minute % 60)}`;
 	// Whole amounts show no cents.
 	const money = (value: number) =>
-		new Intl.NumberFormat(tag, {
+		number(value, {
 			style: "currency",
 			currency,
-			minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
-			maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
-		}).format(value);
-	const symbol = currency
-		? (new Intl.NumberFormat(tag, { style: "currency", currency })
-				.formatToParts(0)
-				.find((part) => part.type === "currency")
-				?.value.replace(/[\u061c\u200e\u200f]/g, "") ?? currency)
-		: "";
+			minimumFractionDigits: Number.isInteger(value) ? 0 : undefined,
+			maximumFractionDigits: 100,
+		});
 	const date = new Intl.DateTimeFormat(locale === "ar" ? tag : "en-GB", {
 		day: "numeric",
 		month: "long",
@@ -226,7 +224,7 @@ function ReportView({
 			label: text.distance,
 			align: "end",
 			has: (item) => distance(item) !== undefined,
-			cell: (item) => `${km(distance(item)!)} ${text.km}`,
+			cell: (item) => distanceLabel(distance(item)!),
 		},
 		{
 			key: "rating",
@@ -278,7 +276,7 @@ function ReportView({
 		if (!item) return null;
 		const away = distance(item);
 		const facts = [
-			away === undefined ? null : `${km(away)} ${text.km}`,
+			away === undefined ? null : distanceLabel(away),
 			item.rating === undefined ? null : `${text.rating} ${stars(item.rating)}`,
 			item.price === undefined || currency === undefined ? null : money(item.price),
 		].filter((fact) => fact !== null);
@@ -430,7 +428,8 @@ function ReportView({
 						<Card title={text.value} aria-label={text.value}>
 							<ScatterPlot
 								locale={locale}
-								xLabel={priceAxis(locale, report.priceItem, symbol)}
+								xLabel={report.priceItem ? `${text.price}: ${report.priceItem}` : text.price}
+								formatX={money}
 								yLabel={text.ratingAxis}
 								yDomain={[Math.max(0, Math.floor((lowest - 0.2) * 2) / 2), 5]}
 								highlight={you}

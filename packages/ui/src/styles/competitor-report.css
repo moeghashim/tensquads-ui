@@ -172,6 +172,12 @@
 			min-block-size: 0;
 		}
 
+		.ts-competitor-report__table td[data-column="name"],
+		.ts-competitor-report__table th[data-column="price"],
+		.ts-competitor-report__table td[data-column="note"] { overflow-wrap: anywhere; }
+
+		.ts-competitor-report__table td.is-end { white-space: nowrap; }
+
 		.ts-competitor-report__cite-print { display: inline; }
 
 		.ts-competitor-report__sources a { color: inherit; text-decoration: none; }

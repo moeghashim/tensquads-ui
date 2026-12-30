@@ -111,6 +111,33 @@ test("the report prints on at most four A4 pages with no control and no cut text
 	await expect(report.getByRole("textbox")).toHaveCount(0);
 	await expect(report.getByRole("link", { name: "Public reviews of places in Olaya" })).toBeVisible();
 	await expect(report.getByText("https://example.com/olaya/reviews")).toBeVisible();
+	const table = report.getByRole("table", { name: "All places" });
+	const numbers = table.locator("td.is-end");
+	await expect(numbers).toHaveCount(30);
+	const wrappedNumbers = () =>
+		numbers.evaluateAll((cells) =>
+			cells
+				.filter((cell) => {
+					const range = document.createRange();
+					range.selectNodeContents(cell);
+					const rects = [...range.getClientRects()];
+					return rects.some((rect) => rect.top >= rects[0]!.bottom);
+				})
+				.map((cell) => cell.textContent),
+		);
+	expect(await wrappedNumbers()).toEqual([]);
+	const note = table.getByText("Slow delivery on Thursday nights", { exact: true });
+	const url = `https://example.com/menu/${"a".repeat(240)}`;
+	await note.evaluate((element, value) => {
+		element.textContent = value;
+	}, url);
+	const lines = await table.getByText(url, { exact: true }).evaluate((element) => {
+		const range = document.createRange();
+		range.selectNodeContents(element);
+		return range.getClientRects().length;
+	});
+	expect(lines).toBeGreaterThan(1);
+	expect(await wrappedNumbers()).toEqual([]);
 	const cut = await report.evaluate((root) =>
 		[...root.querySelectorAll<HTMLElement>("*")]
 			.filter((node) => {
