@@ -144,7 +144,9 @@ describe("DataTable sort, pin and row controls", () => {
 		const { container } = render(
 			<DataTable caption="Stores" columns={[{ key: "store", label: "Store" }]} rows={rows} />,
 		);
-		expect(container.querySelector("th")?.outerHTML).toBe('<th scope="col">Store</th>');
+		const header = screen.getByRole("columnheader", { name: "Store" });
+		expect(header).toHaveAttribute("scope", "col");
+		expect(header).not.toHaveAttribute("aria-sort");
 		expect(screen.queryByRole("button")).not.toBeInTheDocument();
 		expect(container.querySelector("[data-overflow], .is-pinned")).toBeNull();
 	});

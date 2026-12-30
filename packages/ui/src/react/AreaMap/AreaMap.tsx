@@ -145,7 +145,8 @@ export function AreaMap({
 	);
 	const gapShape = center && gap && gap.shape.length > 2 && gap.shape.every(isPoint) ? gap.shape : null;
 	const fit = useMemo(
-		() => fitPoints(ring ?? (center ? [center, ...sorted, ...(gapShape ?? [])] : sorted)),
+		// A small search ring already frames the pins. Keep a 50 m floor for the street camera.
+		() => (ring ? fitPoints(ring, 0.05) : fitPoints(center ? [center, ...sorted, ...(gapShape ?? [])] : sorted)),
 		[ring, center, sorted, gapShape],
 	);
 	const padding = ring ? RING_PADDING : PLACES_PADDING;

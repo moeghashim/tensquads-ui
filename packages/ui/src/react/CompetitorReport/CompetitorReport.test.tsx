@@ -153,6 +153,74 @@ describe("CompetitorReport", () => {
 		expect(screen.queryByText(gap)).toBeNull();
 	});
 
+	it.each([1.24, 0.04])("keeps the search radius of %s km in both descriptions", (radiusKm) => {
+		const places = [
+			{ id: "a", name: "A", lat: 24.6936, lng: 46.685 },
+			{ id: "b", name: "B", lat: 24.6937, lng: 46.685 },
+		];
+		draw({ ...full, radiusKm, places });
+		expect(screen.getByText(/Machu compared 2 places/)).toHaveTextContent(`within ${radiusKm} km`);
+		expect(screen.getByText(/Machu found no place to the/)).toHaveTextContent(`within ${radiusKm} km`);
+		expect(document.querySelector(".ts-area-map__ring")).toBeInTheDocument();
+	});
+
+	it.each([
+		["en", "0.01 km", "0.02 km", "<0.01 km"],
+		["ar", "٠٫٠١ كم", "٠٫٠٢ كم", "<٠٫٠١ كم"],
+	] as const)("distinguishes nearby places in the %s table and map", (locale, first, second, closest) => {
+		const places = [
+			{ id: "a", name: "First", lat: 24.6936, lng: 46.685 },
+			{ id: "b", name: "Second", lat: 24.6937, lng: 46.685 },
+			{ id: "c", name: "Closest", lat: 24.69355, lng: 46.685 },
+		];
+		draw({ ...full, places }, { locale });
+		for (const label of [first, second, closest]) {
+			fireEvent.click(table().getByText(label));
+			expect(document.querySelector(".ts-competitor-report__detail")).toHaveTextContent(label);
+		}
+	});
+
+	it.each([
+		["KWD", 1.255, "KWD 1.255", "KWD"],
+		["KWD", 1.2, "KWD 1.200", "KWD"],
+		["KWD", 36, "KWD 36", "KWD"],
+		["JPY", 1.25, "¥1.25", "¥"],
+		["SAR", 1.5, "SAR 1.50", "SAR"],
+	] as const)("preserves %s price %s in the table, map and chart", (currency, price, expected, symbol) => {
+		const places = full.places.map((place, index) => (index === 0 ? { ...place, price } : place));
+		draw({ ...full, currency, places });
+		expect(table().getByText(expected)).toBeInTheDocument();
+		expect(document.querySelector(".ts-competitor-report__detail")).toHaveTextContent(expected);
+		const axis = `Price: Classic burger (${symbol})`;
+		expect(document.querySelector(".ts-scatter-plot__x-title")?.textContent).toBe(axis);
+		expect(
+			screen.getByRole("button", { name: `Griddle, Rating out of 5 4.6, ${axis} ${price}` }),
+		).toBeInTheDocument();
+		expect(document.querySelector(".ts-scatter-plot__detail-values")?.textContent).toBe(`${price} · 4.6`);
+	});
+
+	it("shows compact ticks for fractional dinar prices", () => {
+		const places = [1.2, 1.25, 1.3].map((price, index) => ({ ...full.places[index]!, price }));
+		draw({ ...full, places, owner: undefined, currency: "KWD" });
+		const ticks = document.querySelectorAll(".ts-scatter-plot__x-tick");
+		expect(ticks.length).toBeGreaterThan(1);
+		for (const tick of ticks) expect(tick.textContent).toMatch(/^1\.\d{1,3}$/);
+	});
+
+	it("fits all places and describes the gap without an invalid search radius", () => {
+		draw({ ...full, radiusKm: 0.1 });
+		expect(screen.getByText(/Machu compared 3 places/)).not.toHaveTextContent("within");
+		expect(screen.getByText(/Machu found no place to the/)).not.toHaveTextContent("within");
+		expect(document.querySelector(".ts-area-map__ring")).toBeNull();
+	});
+
+	it("gives both lists the full row when there is no chart", () => {
+		draw({ ...full, places: full.places.slice(0, 2) });
+		expect(region("Price against rating")).toBeNull();
+		expect(document.querySelector(".ts-competitor-report__pair")).toHaveAttribute("data-columns", "1");
+		expect(document.querySelector(".ts-competitor-report__tallies")).toHaveAttribute("data-columns", "2");
+	});
+
 	it("needs three places with a price and a rating for the chart, and two rows for bars", () => {
 		draw({
 			...full,
@@ -176,6 +244,23 @@ describe("CompetitorReport", () => {
 		unmount();
 		draw({ ...full, places: [full.places[0]!, unknown] });
 		expect(region("When they are open")).toBeNull();
+	});
+
+	it.each([
+		["en", "Thursday", "When they are open", "Hours, Thursday"],
+		["ar", "الخميس", "متى يفتحون", "ساعات العمل، الخميس"],
+	] as const)("labels the %s hours even without a common closing time", (locale, hoursDay, title, column) => {
+		const places = [
+			{ id: "a", name: "A", hours: hours(0, 24) },
+			{ id: "b", name: "B", hours: hours(9, 17) },
+		];
+		const report = { ...full, hoursDay, places };
+		const { rerender } = draw(report, { locale });
+		expect(within(screen.getByRole("region", { name: title })).getByText(hoursDay)).toBeInTheDocument();
+		expect(columns()).toContain(column);
+		rerender(<CompetitorReport locale={locale} report={{ ...report, places: places.slice(1) }} />);
+		expect(region(title)).toBeNull();
+		expect(columns()).toContain(column);
 	});
 
 	it("says nothing about closed hours when one place never closes", () => {
@@ -243,6 +328,22 @@ describe("CompetitorReport", () => {
 		expect(handlers.onAsk).toHaveBeenCalledWith("Why?");
 	});
 
+	it("resets selection and local actions only when the report id changes", () => {
+		const onAction = vi.fn(() => true);
+		const { rerender } = draw(full, { onAction });
+		const button = () => screen.getByRole("button", { name: "Plan it" });
+		fireEvent.click(table().getByText("Olaya Smash"));
+		fireEvent.click(button());
+		rerender(<CompetitorReport report={{ ...full }} onAction={onAction} />);
+		expect(button()).toHaveAttribute("aria-pressed", "true");
+		expect(table().getAllByRole("row")[2]).toHaveAttribute("aria-selected", "true");
+		rerender(<CompetitorReport report={{ ...full, id: "r2" }} onAction={onAction} />);
+		expect(table().getAllByRole("row")[1]).toHaveAttribute("aria-selected", "true");
+		expect(button()).toHaveAttribute("aria-pressed", "false");
+		fireEvent.click(button());
+		expect(onAction).toHaveBeenCalledTimes(2);
+	});
+
 	it("applies an action once, after the promise, and not on a refusal", async () => {
 		const accept = vi.fn(() => Promise.resolve());
 		const { unmount } = draw(full, { onAction: accept });
@@ -300,5 +401,27 @@ describe("CompetitorReport", () => {
 		unmount();
 		expect(document.documentElement).toHaveAttribute("data-theme", "dark");
 		document.documentElement.removeAttribute("data-theme");
+	});
+
+	it("draws a finding and a gap that a model wrote twice, without a repeated key", () => {
+		const error = vi.spyOn(console, "error");
+		const finding = { text: "Guests praise the bread." };
+		const gap = "No delivery fees.";
+		const report: CompetitorReportData = {
+			id: "twice",
+			checkedAt: "2026-12-28",
+			places: [],
+			sources: [],
+			title: "Twice",
+			summary: "Twice.",
+			actions: [],
+			findings: [finding, finding],
+			gaps: [gap, gap],
+		};
+		render(<CompetitorReport report={report} />);
+		expect(screen.getAllByText(finding.text)).toHaveLength(2);
+		expect(screen.getAllByText(gap)).toHaveLength(2);
+		expect(error).not.toHaveBeenCalled();
+		error.mockRestore();
 	});
 });

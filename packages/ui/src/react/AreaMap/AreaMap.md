@@ -269,7 +269,7 @@ When the places or the radius change what the map must show, the view eases to t
 
 ## Print
 
-A printed map has no buttons, hint, status or selected pin. In a flush `Card` the map runs to the edges of the card. When the streets are loaded, the map takes its size on paper (640 px wide, or the width that `CompetitorReport` sets) and draws itself before the browser prints. A map that never came into view, or that has no streets, prints on the plain ground. The credit of the map data prints.
+A printed map has no buttons, hint, status or selected pin. In a flush `Card` the map runs to the edges of the card. A standalone map keeps its size. `CompetitorReport` sets both the print width and aspect ratio. The map redraws loaded streets before the browser prints. Until the streets are ready, the map prints on plain ground. The credit of the map data prints.
 
 ## Keyboard and accessibility
 

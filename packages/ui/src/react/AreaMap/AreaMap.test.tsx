@@ -128,6 +128,17 @@ describe("AreaMap", () => {
 	});
 
 	// Math differs in the last digits between a server and a browser. Long decimals would not hydrate.
+	it("separates pins 11 m apart inside a 40 m search ring", () => {
+		const places = [
+			{ ...PLACES[1]!, ...at(90, 0.011) },
+			{ ...PLACES[2]!, ...at(90, 0.022) },
+		];
+		render(<AreaMap spot={SPOT} places={places} radiusKm={0.04} />);
+		const x = (name: string) => Number(pin(name).style.getPropertyValue("--ts-map-fx"));
+		// On a 280 px map span the two 28 px pins must not overlap.
+		expect(x("2, Olaya Smash House, dimmed") - x("1, Griddle & Co.")).toBeGreaterThanOrEqual(28 / 280);
+	});
+
 	it("draws the ring with rounded positions", () => {
 		render(<AreaMap spot={SPOT} places={PLACES} radiusKm={2} />);
 		const path = document.querySelector(".ts-area-map__ring")?.getAttribute("d");
@@ -216,7 +227,12 @@ describe("AreaMap", () => {
 		}
 	});
 
-	it("takes its size on paper and draws itself while the print event runs", async () => {
+	it.each([
+		["", "", "", ""],
+		["600px", "", "", ""],
+		["", "3", "", ""],
+		["600px", "3", "600px", "200px"],
+	])("redraws for print with width '%s' and aspect '%s'", async (width, aspect, expectedWidth, expectedHeight) => {
 		const redraw = vi.fn();
 		const setStyle = vi.fn();
 		const resize = vi.fn();
@@ -256,11 +272,13 @@ describe("AreaMap", () => {
 			// Without the kept drawing buffer a printed canvas is blank.
 			expect(options[0]?.canvasContextAttributes).toEqual({ preserveDrawingBuffer: true });
 			const stage = document.querySelector<HTMLElement>(".ts-area-map__stage")!;
+			stage.style.setProperty("--ts-map-print-width", width);
+			stage.style.setProperty("--ts-map-print-aspect", aspect);
 			setStyle.mockClear();
 			redraw.mockClear();
 			window.dispatchEvent(new Event("beforeprint"));
-			expect(stage.style.inlineSize).toBe("640px");
-			expect(stage.style.blockSize).toBe("320px");
+			expect(stage.style.inlineSize).toBe(expectedWidth);
+			expect(stage.style.blockSize).toBe(expectedHeight);
 			expect(setStyle).toHaveBeenCalledOnce();
 			expect(redraw).toHaveBeenCalled();
 			window.dispatchEvent(new Event("afterprint"));

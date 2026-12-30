@@ -49,24 +49,23 @@ export default function Page() {
 }
 ```
 
-- The **facts** come from your own data: `id`, `area`, `checkedAt` (`"2026-12-28"`), `radiusKm`, `currency`, `priceItem`, `hoursDay`, `reviewsRead`, `owner`, `places`, `complaints`, `praise` and `sources`.
-- The **words** come from a model: `title`, `summary`, `actions` (1 to 3), `findings` and `gaps`. Give the model `CompetitorReportWordsSchema` for its structured output.
-- Check the result with `CompetitorReportSchema`. Then run `findUnsupportedFigures(report)` and do not show a report that lists a figure. It cannot see a right number in a wrong sentence.
-- Leave out a fact that you do not have. Never fill it with a guess. A part without enough facts is not drawn.
+Run `npx tensquads-ui docs CompetitorReport` for the required fields, optional facts and rules for checking figures. Leave out unknown optional facts. Never fill them with guesses.
 
-`id`, `checkedAt`, `title`, `summary` and `places[].id` and `places[].name` are needed. `sources`, `places`, `actions`, `findings` and `gaps` are lists and can be empty. See `npx tensquads-ui docs CompetitorReport` for every field.
+Give the model `CompetitorReportWordsSchema` for its structured output. Combine the parsed words with your facts and validate the result with `CompetitorReportSchema`. Run `findUnsupportedFigures(report)` and resolve any flagged figures before showing the report. Review the claims against the sources even if the check passes.
 
-`CompetitorReportPage` keeps the sent questions and the applied actions in memory. In your app, send the question to your agent in `onAsk`, start the work in `onAction` and return `false` when it fails, and keep `appliedActionIds` on your server.
+`CompetitorReportPage` keeps the sent questions and the applied actions in memory. Changing the report ID or locale clears both and returns to the opening chat. In your app, send the question to your agent in `onAsk`, start the work in `onAction` and return `false` when it fails, and keep `appliedActionIds` on your server.
+
+`onCheckAgain` of `CompetitorReport` draws **Check again**. Pass it in `CompetitorReportPage.tsx`.
 
 The reply names the report by its id, and `ReportCard` reads its title, summary and date from `ReportDataProvider`.
 
 ## Components used
 
-`Chat`, `ChatHeader`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatComposer`, `Squadmate`, `ReportCard`, `ReportDataProvider`, `CompetitorReport`.
+`Chat`, a plain HTML `<header>`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatComposer`, `Squadmate`, `ReportCard`, `ReportDataProvider`, `CompetitorReport`.
 
 ## Layout
 
-The chat takes the whole height, and only its log scrolls. The report is one column of at most `68rem`. Above `48rem`, price against rating sits beside complaints and praise. At `48rem` or less, everything is one column and Machu's face is hidden. The ask bar floats at the bottom.
+The chat takes the whole height, and only its log scrolls. The report is one column of at most `68rem`. Above `48rem`, price against rating sits beside complaints and praise. At `48rem` or less, the chart and lists stack and Machu's face is hidden. The ask bar floats at the bottom.
 
 ## Motion and reduced motion
 

@@ -65,24 +65,27 @@ const factShape = {
 	sources: z.array(source),
 };
 
+const timeFormat = "Write a time with its minutes, such as 21:00, or as 9 pm.";
+const supportingSources = z.array(id).describe("Ids from `sources`, never ids of places").optional();
+
 const action = z.object({
 	id: id.describe("A short identifier of the action, unique in the report"),
 	title: text.describe("What the owner should do, in a few words"),
-	finding: text.describe("Why, in one to three sentences. Use only figures that are in the facts"),
+	finding: text.describe(`Why, in one to three sentences. Use only figures that are in the facts. ${timeFormat}`),
 	metric: z
 		.object({
-			value: text.describe("One figure from the facts, as the reader should see it"),
+			value: text.describe(`One figure from the facts, as the reader should see it. ${timeFormat}`),
 			label: text.describe("What the figure counts, in a few words"),
 		})
 		.describe("The figure that supports the action")
 		.optional(),
 	actionLabel: text.describe("The text of the button that starts the action, in a few words").optional(),
-	sourceIds: z.array(id).describe("The ids of the sources that support the action").optional(),
+	sourceIds: supportingSources,
 });
 
 const finding = z.object({
-	text: text.describe("One finding in one or two sentences. Use only figures that are in the facts"),
-	sourceIds: z.array(id).describe("The ids of the sources that support the finding").optional(),
+	text: text.describe(`One finding in one or two sentences. Use only figures that are in the facts. ${timeFormat}`),
+	sourceIds: supportingSources,
 });
 
 const wordShape = {
@@ -149,34 +152,98 @@ const ARABIC_DIGITS = /[\u0660-\u0669\u06f0-\u06f9]/g;
 /** Arabic digits and separators as Latin ones, without the marks that hide inside formatted numbers. */
 function normalize(value: string): string {
 	return value
+		.replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "")
 		.replace(ARABIC_DIGITS, (digit) => String(digit.charCodeAt(0) & 0x0f))
+		.replace(/(?<=[\p{L}\p{M}])[:.](?=\d)/gu, " ")
 		.replace(/\u066b/g, ".")
 		.replace(/\u066c/g, ",")
-		.replace(/\u066a/g, "%")
-		.replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "");
+		.replace(/\u066a/g, "%");
 }
 
-// A time, a number with thousands, or a plain number. Then what says how to read it.
-const FIGURE =
-	/(?<time>(?<![\d:])(?<hour>\d{1,2}):(?<minute>\d{2})(?![\d:])(?:\s*(?<half>[ap])\.?m\.?(?![a-z]))?)|(?<number>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?<percent>\s?%)?/gi;
+const half = (name: string) =>
+	`(?:(?<${name}>[ap])\\.?m\\.?(?![a-z])|(?<${name}Ar>صباح(?:\\u064b?\\u0627\\u064b?)?|مساء(?:\\u064b\\u0627?|\\u0627\\u064b?)?|ص|م)(?![\\u0621-\\u065f]))`;
+
+// A time with minutes, an hour with am or pm, a number with thousands, or a plain number with its percent sign.
+const sign = "(?:(?<![\\d%]\\s*)(?:−|(?<![\\p{L}\\p{M}])-))?";
+const FIGURE = new RegExp(
+	[
+		`(?<time>(?<![\\d:])(?<hour>\\d+):(?<minute>\\d{2})(?![\\d:])(?:\\s*${half("half")})?)`,
+		`(?<oclock>(?<![\\d:])(?<!\\d[.,])(?<only>\\d+)\\s*${half("end")})`,
+		`(?<number>${sign}(?:\\d+(?:,\\d{3})*(?:\\.\\d+)?|\\.\\d+))(?<percent>\\s*%)?`,
+	].join("|"),
+	"giu",
+);
+
+const MONTHS = [
+	["January", "يناير"],
+	["February", "فبراير"],
+	["March", "مارس"],
+	["April", "[أا]بريل"],
+	["May", "مايو"],
+	["June", "يونيو"],
+	["July", "يوليو"],
+	["August", "[أا]غسطس"],
+	["September", "سبتمبر"],
+	["October", "[أا]كتوبر"],
+	["November", "نوفمبر"],
+	["December", "ديسمبر"],
+] as const;
+
+/** The day `checkedAt` as people write it: with the name of its month, or in digits with its year. */
+function writtenDate(checkedAt: string): RegExp {
+	const [year, month, day] = checkedAt.split("-").map(Number) as [number, number, number];
+	const [english, arabic] = MONTHS[month - 1]!;
+	const name = `(?:(?:${english}|${english.slice(0, 3)}\\.?)(?![A-Za-z])|${arabic}(?![\\u0621-\\u065f]))`;
+	const end = `(?!\\d|[.,]\\d|\\s*%)`;
+	const d = `0?${day}(?:st|nd|rd|th)?`;
+	// A year that follows must be the year of the check.
+	// A year that starts another date does not belong to this one.
+	const checkedYear = `${year}${end}(?![-/]\\d)`;
+	const noYear = `(?![,،]?\\s*\\d{4}(?![-/.]\\d))`;
+	const punctuation = `(?=$|(?!%)\\p{P}(?:\\s|$))`;
+	const m = `0?${month}`;
+	return new RegExp(
+		[
+			`(?<![\\d:.,/-])${d}\\s+(?:of\\s+|من\\s+)?${name}(?:[,،]?\\s*${checkedYear}|${noYear})`,
+			`${name}\\s+${d}(?:[,،]?\\s+${checkedYear}|${noYear}${punctuation})`,
+			`(?<!\\d)${year}([-/.])${m}\\1(?:0)?${day}${end}`,
+			`(?<![\\d/.-])0?${day}([-/.])${m}(?:\\2)${year}${end}`,
+		].join("|"),
+		"gu",
+	);
+}
 
 type Figure =
-	| { kind: "time"; value: number; written: string }
+	| { kind: "time"; value: number | null; written: string }
 	| { kind: "number" | "percent"; value: number; decimals: number; written: string };
 
-function figures(value: string): Figure[] {
-	const normalized = normalize(value);
+/** The figures of a text. A date that matches `date` is one whole and gives none. */
+function figures(value: string, date?: RegExp): Figure[] {
+	let normalized = normalize(value);
+	// Blanks of the same length, so that each figure stays at its place.
+	if (date) normalized = normalized.replace(date, (found) => " ".repeat(found.length));
 	// The reported figure is the one that the writer wrote, with its own digits.
 	const written = value.replace(/[\u061c\u200e\u200f\u2066-\u2069]/g, "");
 	return [...normalized.matchAll(FIGURE)].map((match) => {
 		const source = written.slice(match.index, match.index + match[0].length).trim();
 		const groups = match.groups!;
-		if (groups.time) {
-			let hour = Number(groups.hour);
-			if (groups.half) hour = (hour % 12) + (groups.half.toLowerCase() === "p" ? 12 : 0);
-			return { kind: "time", value: (hour % 24) * 60 + Number(groups.minute), written: source };
+		if (groups.time || groups.oclock) {
+			let hour = Number(groups.hour ?? groups.only);
+			const english = groups.half ?? groups.end;
+			const arabic = groups.halfAr ?? groups.endAr;
+			const minute = Number(groups.minute ?? 0);
+			const invalidHour = english || arabic ? hour < 1 || hour > 12 : hour > 24 || (hour === 24 && minute !== 0);
+			if (invalidHour && groups.endAr === "م") {
+				return { kind: "number", value: hour, decimals: 0, written: source.slice(0, groups.only!.length) };
+			}
+			if (invalidHour || minute > 59) return { kind: "time", value: null, written: source };
+			if (english || arabic) {
+				const later = english ? english.toLowerCase() === "p" : arabic!.startsWith("م");
+				hour = (hour % 12) + (later ? 12 : 0);
+			}
+			return { kind: "time", value: (hour % 24) * 60 + minute, written: source };
 		}
-		const digits = groups.number!.replace(/,/g, "");
+		const digits = groups.number!.replace(/,/g, "").replace("−", "-");
 		return {
 			kind: groups.percent ? "percent" : "number",
 			value: Number(digits),
@@ -188,10 +255,28 @@ function figures(value: string): Figure[] {
 
 const equal = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 
+function decimalAverage(values: number[], minDecimals: number) {
+	const parts = values.map((value) => {
+		const [digits, exponent] = value.toString().split("e");
+		const decimals = (digits!.split(".")[1]?.length ?? 0) - Number(exponent ?? 0);
+		return { units: BigInt(digits!.replace(".", "")), decimals };
+	});
+	const precision = Math.max(0, ...parts.map((part) => part.decimals));
+	const sum = parts.reduce((total, part) => total + part.units * 10n ** BigInt(precision - part.decimals), 0n);
+	const divisor = BigInt(values.length) * 10n ** BigInt(precision);
+	return (places: number) => {
+		const decimals = Math.min(places, 324);
+		const scaled = sum * 10n ** BigInt(decimals);
+		if (decimals < minDecimals && scaled % divisor !== 0n) return undefined;
+		const rounded = (scaled + divisor / 2n) / divisor;
+		return Number(`${rounded}e-${decimals}`);
+	};
+}
+
 /**
  * Each number in the words of a report that is not in its facts, with the field that holds it. It reads Latin and
- * Arabic digits, separators, times and percent. It cannot see a right number in a wrong sentence, or a number that
- * is written as a word.
+ * Arabic digits, separators, percent and times, also "11 pm". It accepts the day and the month of `checkedAt` only
+ * in a written date. It cannot see a right number in a wrong sentence, or a number that is written as a word.
  */
 export function findUnsupportedFigures(report: CompetitorReportData): { field: string; figure: string }[] {
 	const numbers: number[] = [];
@@ -203,6 +288,7 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	const addText = (...values: (string | undefined)[]) => {
 		for (const value of values) {
 			for (const figure of figures(value ?? "")) {
+				if (figure.value === null) continue;
 				if (figure.kind === "time") times.push(figure.value);
 				else if (figure.kind === "percent") percents.push(figure.value);
 				else numbers.push(figure.value);
@@ -211,15 +297,16 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	};
 
 	addNumber(report.radiusKm, report.reviewsRead, report.places.length);
-	const [year, month, day] = report.checkedAt.split("-").map(Number);
-	addNumber(year, month, day);
+	// The day and the month count only in a written date. The year is also a plain number.
+	addNumber(Number(report.checkedAt.slice(0, 4)));
+	const date = writtenDate(report.checkedAt);
 	addText(report.area, report.priceItem, report.hoursDay, report.owner?.name);
 	addNumber(report.owner?.rating, report.owner?.price);
 	for (const span of [report.owner, ...report.places].flatMap((item) => item?.hours ?? [])) {
 		times.push(...[span.start, span.end].map((hour) => Math.round(hour * 60) % (24 * 60)));
 	}
 	for (const item of report.places) {
-		addNumber(item.rating, item.reviewCount, item.price, item.priceLevel);
+		addNumber(item.rating, item.reviewCount, item.price);
 		addText(item.name, item.note);
 	}
 	for (const item of [...(report.complaints ?? []), ...(report.praise ?? [])]) {
@@ -228,7 +315,7 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	}
 	for (const item of report.sources) addText(item.title, item.quote);
 
-	const averages: { value: number; minDecimals: number }[] = [];
+	const averages: ReturnType<typeof decimalAverage>[] = [];
 	for (const [key, minDecimals] of [
 		["price", 0],
 		// A rating of 4 is not the average of 4.4 and 4.1.
@@ -236,20 +323,14 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 	] as const) {
 		const values = report.places.map((item) => item[key]).filter((value) => value !== undefined);
 		if (values.length === 0) continue;
-		const average = values.reduce((sum, value) => sum + value, 0) / values.length;
-		addNumber(Math.min(...values), Math.max(...values), average);
-		averages.push({ value: average, minDecimals });
+		averages.push(decimalAverage(values, minDecimals));
 	}
 
 	const supported = (figure: Figure) => {
-		if (figure.kind === "time") return times.includes(figure.value);
+		if (figure.kind === "time") return figure.value !== null && times.includes(figure.value);
 		if (figure.kind === "percent") return percents.some((value) => equal(value, figure.value));
 		if (numbers.some((value) => equal(value, figure.value))) return true;
-		const scale = 10 ** figure.decimals;
-		return averages.some(
-			({ value, minDecimals }) =>
-				figure.decimals >= minDecimals && equal(Math.round(value * scale) / scale, figure.value),
-		);
+		return averages.some((rounded) => rounded(figure.decimals) === figure.value);
 	};
 
 	const fields: [string, string | undefined][] = [
@@ -266,7 +347,7 @@ export function findUnsupportedFigures(report: CompetitorReportData): { field: s
 		...report.gaps.map((item, index): [string, string] => [`gaps.${index}`, item]),
 	];
 	return fields.flatMap(([field, value]) =>
-		figures(value ?? "")
+		figures(value ?? "", date)
 			.filter((figure) => !supported(figure))
 			.map((figure) => ({ field, figure: figure.written })),
 	);

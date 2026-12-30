@@ -73,7 +73,11 @@ function usePrintView(title: string, root: { current: HTMLDivElement | null }) {
 	}, [title, root]);
 }
 
-export function CompetitorReport({
+export function CompetitorReport(props: CompetitorReportProps) {
+	return <ReportView key={props.report.id} {...props} />;
+}
+
+function ReportView({
 	report,
 	locale = "en",
 	onBack,
@@ -99,17 +103,21 @@ export function CompetitorReport({
 	const number = (value: number, digits: Intl.NumberFormatOptions = { maximumFractionDigits: 2 }) =>
 		new Intl.NumberFormat(tag, digits).format(value);
 	const stars = (value: number) => number(value, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
-	const km = (value: number) => number(value, { maximumFractionDigits: 1 });
+	const distanceLabel = (value: number) => {
+		const amount =
+			value > 0 && value < 0.01 ? `<${number(0.01)}` : number(value, { maximumFractionDigits: value < 1 ? 2 : 1 });
+		return `${amount} ${text.km}`;
+	};
 	const two = (value: number) => number(value, { minimumIntegerDigits: 2, useGrouping: false });
 	const time = (minute: number) => `${two(Math.floor(minute / 60) % 24)}:${two(minute % 60)}`;
 	// Whole amounts show no cents.
 	const money = (value: number) =>
-		new Intl.NumberFormat(tag, {
+		number(value, {
 			style: "currency",
 			currency,
-			minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
-			maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
-		}).format(value);
+			minimumFractionDigits: Number.isInteger(value) ? 0 : undefined,
+			maximumFractionDigits: 20,
+		});
 	const symbol = currency
 		? (new Intl.NumberFormat(tag, { style: "currency", currency })
 				.formatToParts(0)
@@ -132,9 +140,11 @@ export function CompetitorReport({
 		const at = point(item);
 		return spot && at ? distanceKm(spot, at) : undefined;
 	};
-	const radius = report.radiusKm;
-	const inRadius = radius === undefined || places.every((item) => (distance(item) ?? 0) <= radius);
+	const { radiusKm } = report;
+	const radius =
+		radiusKm !== undefined && places.some((item) => (distance(item) ?? 0) > radiusKm) ? undefined : radiusKm;
 
+	const radiusLabel = radius === undefined ? undefined : radius < 0.005 ? `<${number(0.01)}` : number(radius);
 	const onMap: AreaMapPlace[] = places.flatMap((item, index) => {
 		const at = point(item);
 		return at ? [{ id: item.id, number: index + 1, name: item.name, ...at }] : [];
@@ -173,7 +183,7 @@ export function CompetitorReport({
 		...(owner?.hours ? [{ id: ownerRow, label: text.yourShop, spans: owner.hours }] : []),
 	];
 	const closed = hoursShow ? closedTimes(timed.map((item) => item.hours)) : [];
-	const closedText =
+	const hoursSubtitle =
 		closed.length > 0
 			? closedSentence(locale, {
 					times:
@@ -187,7 +197,7 @@ export function CompetitorReport({
 					count: number(timed.length),
 					day: report.hoursDay,
 				})
-			: undefined;
+			: report.hoursDay;
 	const marked = gridGap(closed);
 
 	const missing = <span className="ts-competitor-report__missing">{text.notFound}</span>;
@@ -199,7 +209,7 @@ export function CompetitorReport({
 				: hours.map((span, index) => (
 						<span key={`${span.start}-${span.end}`}>
 							{index > 0 ? text.list : null}
-							<bdi dir="ltr">
+							<bdi dir="ltr" className="ts-competitor-report__range">
 								{time(Math.round(span.start * 60))} – {time(Math.round(span.end * 60) % (24 * 60))}
 							</bdi>
 						</span>
@@ -220,7 +230,7 @@ export function CompetitorReport({
 			label: text.distance,
 			align: "end",
 			has: (item) => distance(item) !== undefined,
-			cell: (item) => `${km(distance(item)!)} ${text.km}`,
+			cell: (item) => distanceLabel(distance(item)!),
 		},
 		{
 			key: "rating",
@@ -252,7 +262,7 @@ export function CompetitorReport({
 		},
 		{
 			key: "hours",
-			label: text.hoursColumn,
+			label: report.hoursDay ? [text.hoursColumn, report.hoursDay].join(text.list) : text.hoursColumn,
 			has: (item) => item.hours !== undefined,
 			cell: (item) => spans(item.hours!),
 		},
@@ -272,7 +282,7 @@ export function CompetitorReport({
 		if (!item) return null;
 		const away = distance(item);
 		const facts = [
-			away === undefined ? null : `${km(away)} ${text.km}`,
+			away === undefined ? null : distanceLabel(away),
 			item.rating === undefined ? null : `${text.rating} ${stars(item.rating)}`,
 			item.price === undefined || currency === undefined ? null : money(item.price),
 		].filter((fact) => fact !== null);
@@ -301,11 +311,7 @@ export function CompetitorReport({
 			{onBack && (
 				<div className="ts-competitor-report__bar">
 					<Button variant="ghost" size="sm" onClick={onBack}>
-						<span
-							className="ts-competitor-report__back"
-							data-mirrored={locale === "ar" ? "" : undefined}
-							aria-hidden="true"
-						>
+						<span className="ts-competitor-report__back" aria-hidden="true">
 							<Icon name="back" size={16} />
 						</span>
 						{text.back}
@@ -324,7 +330,7 @@ export function CompetitorReport({
 							? subtitle(locale, {
 									places: places.length,
 									count: number(places.length),
-									radius: radius !== undefined && inRadius ? km(radius) : undefined,
+									radius: radiusLabel,
 									owner: owner !== undefined,
 									area: report.area,
 								})
@@ -376,10 +382,10 @@ export function CompetitorReport({
 			{report.findings.length > 0 && (
 				<Card title={text.also} aria-label={text.also}>
 					<ul className="ts-competitor-report__list">
-						{report.findings.map((finding) => {
+						{report.findings.map((finding, position) => {
 							const sources = cited(finding.sourceIds);
 							return (
-								<li key={finding.text}>
+								<li key={position}>
 									{finding.text}
 									{sources.map(({ index, source }) => (
 										<span key={source.id} className="ts-competitor-report__cite">
@@ -406,9 +412,7 @@ export function CompetitorReport({
 					className="ts-competitor-report__map"
 					title={text.where}
 					aria-label={text.where}
-					subtitle={
-						gap ? gapSentence(locale, gap.direction, radius === undefined ? undefined : km(radius)) : undefined
-					}
+					subtitle={gap ? gapSentence(locale, gap.direction, radiusLabel) : undefined}
 				>
 					<AreaMap
 						locale={locale}
@@ -425,15 +429,13 @@ export function CompetitorReport({
 			)}
 
 			{(chartShows || tallies.length > 0) && (
-				<div
-					className="ts-competitor-report__pair"
-					data-columns={chartShows && tallies.length > 0 ? 2 : !chartShows && tallies.length === 2 ? 2 : 1}
-				>
+				<div className="ts-competitor-report__pair" data-columns={chartShows && tallies.length > 0 ? 2 : 1}>
 					{chartShows && (
 						<Card title={text.value} aria-label={text.value}>
 							<ScatterPlot
 								locale={locale}
 								xLabel={priceAxis(locale, report.priceItem, symbol)}
+								formatX={(value) => number(value, { maximumSignificantDigits: 12 })}
 								yLabel={text.ratingAxis}
 								yDomain={[Math.max(0, Math.floor((lowest - 0.2) * 2) / 2), 5]}
 								highlight={you}
@@ -471,7 +473,7 @@ export function CompetitorReport({
 			)}
 
 			{hoursShow && (
-				<Card title={text.hours} aria-label={text.hours} subtitle={closedText}>
+				<Card title={text.hours} aria-label={text.hours} subtitle={hoursSubtitle}>
 					<HoursGrid
 						locale={locale}
 						caption={text.hours}
@@ -511,8 +513,8 @@ export function CompetitorReport({
 			{report.gaps.length > 0 && (
 				<Card title={text.gaps} aria-label={text.gaps} subtitle={text.gapsSub}>
 					<ul className="ts-competitor-report__list">
-						{report.gaps.map((item) => (
-							<li key={item}>{item}</li>
+						{report.gaps.map((item, position) => (
+							<li key={position}>{item}</li>
 						))}
 					</ul>
 				</Card>
@@ -533,7 +535,7 @@ export function CompetitorReport({
 					)}
 				</div>
 				{report.sources.length > 0 && (
-					<ol className="ts-competitor-report__sources">
+					<ol className="ts-competitor-report__sources" data-digits={locale === "ar" ? "arabic-indic" : undefined}>
 						{report.sources.map((source) => {
 							const url = webLink(source.url);
 							return (

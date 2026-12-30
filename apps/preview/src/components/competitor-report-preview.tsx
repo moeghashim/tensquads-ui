@@ -74,7 +74,7 @@ export function CompetitorReportPreview({ locale }: { locale: "en" | "ar" }) {
 	// The framed preview is a document of its own, so it needs its own landmark.
 	const Page = framed ? "main" : "div";
 	const page = (
-		<Page>
+		<Page className="competitor-report-preview">
 			<div style={controls}>
 				<SegmentedControl
 					aria-label={t.data}
@@ -90,7 +90,6 @@ export function CompetitorReportPreview({ locale }: { locale: "en" | "ar" }) {
 				<output style={{ minInlineSize: 0, overflowWrap: "anywhere" }}>{status}</output>
 			</div>
 			<CompetitorReport
-				key={example}
 				locale={locale}
 				report={example === "complete" ? sampleReport(locale) : littleData(locale)}
 				onBack={() => setStatus(t.back)}

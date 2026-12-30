@@ -26,8 +26,7 @@
 		margin-inline-start: calc(-1 * var(--ts-space-3));
 	}
 
-	.ts-competitor-report__back { display: inline-flex; }
-	.ts-competitor-report__back[data-mirrored] { scale: -1 1; }
+	.ts-competitor-report__back { display: inline-flex; transform: var(--ts-mirror, none); }
 
 	.ts-competitor-report__head {
 		display: flex;
@@ -126,6 +125,10 @@
 		overflow-wrap: anywhere;
 	}
 
+	/* The list counts with the digits of the citations. */
+	.ts-competitor-report__sources[data-digits="arabic-indic"] { list-style-type: arabic-indic; }
+	/* "12:00 – 01:00" is one value. */
+	.ts-competitor-report__range { white-space: nowrap; }
 	.ts-competitor-report__sources a { color: var(--ts-link); }
 	.ts-competitor-report__sources q { display: block; }
 	.ts-competitor-report__url { display: none; }
@@ -159,8 +162,29 @@
 		.ts-competitor-report__actions .ts-insight-card__actions .ts-button,
 		.ts-competitor-report__how-row .ts-button,
 		.ts-competitor-report__cite .ts-citation,
+		:root:has(.ts-competitor-report) .ts-citation-popover,
+		:root:has(.ts-competitor-report) [data-slot="tooltip-content"],
 		.ts-competitor-report .ts-area-map__details,
 		.ts-competitor-report .ts-scatter-plot__detail { display: none; }
+
+		.ts-competitor-report [data-slot="area-map-canvas"].ts-area-map__stage {
+			aspect-ratio: var(--ts-map-print-aspect);
+			min-block-size: 0;
+		}
+
+		/* With a half page of rows or more, keep the preceding card with the start of the table. */
+		.ts-competitor-report__table:has(tbody tr:nth-child(12)) { break-before: avoid; }
+
+		.ts-competitor-report__table td[data-column="name"] {
+			min-inline-size: 7rem;
+			overflow-wrap: anywhere;
+		}
+
+		.ts-competitor-report__table th[data-column="price"],
+		.ts-competitor-report__table th[data-column="hours"],
+		.ts-competitor-report__table td[data-column="note"] { overflow-wrap: anywhere; }
+
+		.ts-competitor-report__table td.is-end { white-space: nowrap; }
 
 		.ts-competitor-report__cite-print { display: inline; }
 

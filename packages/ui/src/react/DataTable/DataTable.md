@@ -146,6 +146,8 @@ Motion recipe: Reorder (`--ts-duration-enter`, `--ts-ease-move`) via the interna
 
 ### DataTableColumn
 
+Each header and body cell exposes its column key in the `data-column` attribute.
+
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `key` | `string` | Yes | Key of the cell in each row. |

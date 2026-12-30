@@ -4,7 +4,6 @@ import {
 	Chat,
 	ChatAssistantMessage,
 	ChatComposer,
-	ChatHeader,
 	ChatLog,
 	ChatReply,
 	ChatUserMessage,
@@ -20,14 +19,14 @@ import { sampleReport } from "./data";
 const COPY = {
 	en: {
 		log: "Conversation",
-		question: "Who else sells burgers near me?",
+		question: "How do I compare with the places near me?",
 		answer: "Machu finished the study of the places near you.",
 		demo: "This is a sample conversation. Connect your agent to answer new questions.",
 	},
 	ar: {
 		log: "المحادثة",
-		question: "من يبيع البرجر غيري بالقرب مني؟",
-		answer: "أنهى ماتشو دراسة المطاعم القريبة منك.",
+		question: "كيف يبدو أدائي مقارنةً بالمنافسين القريبين مني؟",
+		answer: "أنهى ماتشو دراسة المنافسين القريبين منك.",
 		demo: "هذه محادثة تجريبية. اربط وكيلك للإجابة عن الأسئلة الجديدة.",
 	},
 };
@@ -103,10 +102,10 @@ function Screen({ locale, report }: { locale: Locale; report: CompetitorReportDa
 	return (
 		<main ref={main} className="competitor-report-page competitor-report-page--chat">
 			<Chat aria-label={petra}>
-				<ChatHeader locale={locale} onNewChat={() => setTurns([])}>
+				<header className="ts-chat__header">
 					<Squadmate agent="petra" state="idle" size={36} locale={locale} />
 					<h1>{petra}</h1>
-				</ChatHeader>
+				</header>
 				<ChatLog aria-label={copy.log}>
 					<ChatUserMessage>{copy.question}</ChatUserMessage>
 					<ChatAssistantMessage>
