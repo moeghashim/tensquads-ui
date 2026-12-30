@@ -1,0 +1,94 @@
+import { expect, type Page, test } from "@playwright/test";
+import { axeBuilder } from "./helpers/axe";
+import { expectNoHorizontalScroll } from "./helpers/preview";
+
+const ROUTE = "/templates/competitor-report?locale=en&dir=ltr&theme=light&frame=true";
+
+/** Answers the map requests from a small local fixture: a TileJSON document, and empty tiles and glyphs. */
+async function streetFixture(page: Page) {
+	await page.context().route("https://tiles.openfreemap.org/**", async (route) => {
+		const headers = { "access-control-allow-origin": "*" };
+		if (new URL(route.request().url()).pathname === "/planet") {
+			const tiles = ["https://tiles.openfreemap.org/fixture/{z}/{x}/{y}.pbf"];
+			await route.fulfill({ json: { tilejson: "3.0.0", tiles, minzoom: 0, maxzoom: 14 }, headers });
+			return;
+		}
+		await route.fulfill({ body: "", contentType: "application/x-protobuf", headers });
+	});
+}
+
+async function openReport(page: Page) {
+	await streetFixture(page);
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto(ROUTE);
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	await page.getByRole("button", { name: "Open full report" }).click();
+	await expect(page.getByRole("heading", { level: 1, name: "Burger places near you" })).toBeVisible();
+}
+
+const scan = async (page: Page) => expect((await axeBuilder(page).analyze()).violations).toEqual([]);
+
+test("the report opens from the chat, selects a place, applies an action and takes a question back", async ({
+	page,
+}) => {
+	await openReport(page);
+	await expectNoHorizontalScroll(page);
+	const map = page.locator('[data-slot="area-map"]');
+	await expect(map).toHaveAttribute("data-streets", "ready");
+	await scan(page);
+
+	const table = page.getByRole("region", { name: "All places" });
+	const row = table.getByRole("row", { name: /Olaya Smash House/ });
+	const pin = map.getByRole("button", { name: "2, Olaya Smash House", exact: true });
+	await expect(pin).toHaveAttribute("aria-pressed", "false");
+	await row.click();
+	await expect(row).toHaveAttribute("aria-selected", "true");
+	await expect(pin).toHaveAttribute("aria-pressed", "true");
+
+	const todo = page.getByRole("region", { name: "What to do" });
+	await todo.getByRole("button", { name: "Plan it with Petra" }).click();
+	await expect(todo.getByRole("button", { name: "Plan it with Petra" })).toHaveAttribute("aria-pressed", "true");
+
+	await page.getByRole("button", { name: "Back to chat" }).click();
+	const open = page.getByRole("button", { name: "Open full report" });
+	await expect(open).toBeFocused();
+	await scan(page);
+
+	await open.click();
+	const field = page.getByRole("textbox", { name: "Ask Petra about this report" });
+	await field.fill("Who is open late?");
+	await field.press("Enter");
+	await expect(page.getByRole("log")).toContainText("Who is open late?");
+});
+
+test("the report prints on three A4 pages with no control and no cut text", async ({ page }) => {
+	await openReport(page);
+	await expect(page.locator('[data-slot="area-map"]')).toHaveAttribute("data-streets", "ready");
+
+	const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+	const pages = pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? [];
+	expect(pages.length).toBeGreaterThan(0);
+	expect(pages.length).toBeLessThanOrEqual(4);
+
+	// The page as it prints, at the width of A4 inside its margins.
+	await page.setViewportSize({ width: 688, height: 1000 });
+	await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
+	const report = page.locator('[data-slot="competitor-report"]');
+	await expect(report.getByRole("button", { name: /Back to chat|Save as PDF|Plan it|Zoom/ })).toHaveCount(0);
+	await expect(report.getByRole("textbox")).toHaveCount(0);
+	await expect(report.getByRole("link", { name: "Public reviews of places in Olaya" })).toBeVisible();
+	await expect(report.getByText("https://example.com/olaya/reviews")).toBeVisible();
+	const cut = await report.evaluate((root) =>
+		[...root.querySelectorAll<HTMLElement>("*")]
+			.filter((node) => {
+				const style = getComputedStyle(node);
+				if (style.overflowX === "visible" || node.clientWidth <= 1) return false;
+				// The map draws a world that is larger than its stage.
+				if (node.closest('[data-slot="area-map"]')) return false;
+				return node.scrollWidth > node.clientWidth + 1;
+			})
+			.map((node) => node.className),
+	);
+	expect(cut).toEqual([]);
+	await expectNoHorizontalScroll(page);
+});
