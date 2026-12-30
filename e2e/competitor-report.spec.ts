@@ -61,7 +61,7 @@ test("the report opens from the chat, selects a place, applies an action and tak
 	await expect(page.getByRole("log")).toContainText("Who is open late?");
 });
 
-test("the report prints on three A4 pages with no control and no cut text", async ({ page }) => {
+test("the report prints on at most four A4 pages with no control and no cut text", async ({ page }) => {
 	await openReport(page);
 	await expect(page.locator('[data-slot="area-map"]')).toHaveAttribute("data-streets", "ready");
 
