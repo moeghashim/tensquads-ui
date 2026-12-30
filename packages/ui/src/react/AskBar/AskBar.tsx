@@ -67,7 +67,8 @@ export function AskBar({
 			const view = bar.ownerDocument.defaultView;
 			const box = target.getBoundingClientRect();
 			const cover = bar.getBoundingClientRect();
-			if (!view || box.bottom <= cover.top || box.left >= cover.right || box.right <= cover.left) return;
+			if (!view || box.bottom <= cover.top || box.top >= cover.bottom) return;
+			if (box.left >= cover.right || box.right <= cover.left) return;
 			// The bottom of the box that scrolls the control: the window, or a scrolling parent that ends above it.
 			let end = view.innerHeight;
 			for (let parent = target.parentElement; parent; parent = parent.parentElement) {

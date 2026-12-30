@@ -8,6 +8,7 @@ test("AskBar sends from the page and never hides the focused control", async ({ 
 	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 	const field = page.getByRole("textbox", { name: "Ask Petra" });
 	const bar = page.locator('[data-slot="ask-bar"]');
+	const status = page.getByRole("status");
 	await expect(bar).toBeInViewport({ ratio: 1 });
 	await expect(page.locator("[data-starting-style], [data-ending-style]")).toHaveCount(0);
 
@@ -17,7 +18,7 @@ test("AskBar sends from the page and never hides the focused control", async ({ 
 	await expect(field).toHaveValue("Who is open late?\nAnd what do they charge?");
 	await field.press("Enter");
 	await expect(field).toHaveValue("");
-	await expect(page.getByRole("status")).toContainText("Who is open late?");
+	await expect(status).toContainText("Who is open late?");
 
 	// Tab through the page. No control ends under the bar.
 	await page.evaluate(() => {
@@ -68,18 +69,20 @@ test("AskBar sends from the page and never hides the focused control", async ({ 
 	expect(control.y + control.height).toBeGreaterThan(cover.y);
 	await page.mouse.click(control.x + control.width / 2, (control.y + cover.y) / 2);
 	await expect(half).toBeFocused();
-	await expect(page.getByRole("status")).toContainText("What guests like");
+	await expect(status).toContainText("What guests like");
 	expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
 
 	// Scrolled to the end, the last content is above the bar, also with three rows of text.
+	const initialHeight = await page.evaluate(() => document.documentElement.scrollHeight);
 	await field.fill("One\nTwo\nThree");
 	const atEnd = () =>
-		page.evaluate(() => {
-			window.scrollTo(0, document.documentElement.scrollHeight);
-			const last = document.querySelector("output")?.previousElementSibling?.getBoundingClientRect();
+		status.evaluate((output, before) => {
+			const height = document.documentElement.scrollHeight;
+			window.scrollTo(0, height);
+			const last = output.getBoundingClientRect();
 			const cover = document.querySelector('[data-slot="ask-bar"]')?.getBoundingClientRect();
-			return !!last && !!cover && last.bottom <= cover.top;
-		});
+			return height > before && !!cover && last.bottom <= cover.top;
+		}, initialHeight);
 	await expect.poll(atEnd).toBe(true);
 
 	await page.emulateMedia({ media: "print" });

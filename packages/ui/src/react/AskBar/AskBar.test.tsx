@@ -128,6 +128,7 @@ describe("AskBar", () => {
 			<>
 				<button type="button">Behind</button>
 				<button type="button">Above</button>
+				<button type="button">Below</button>
 				<button type="button">Clicked</button>
 				<AskBar onSend={() => {}} />
 			</>,
@@ -135,24 +136,28 @@ describe("AskBar", () => {
 		const rect = (top: number, bottom: number) => () => ({ top, bottom, left: 0, right: 100 }) as DOMRect;
 		(container.querySelector(".ts-ask-bar") as HTMLElement).getBoundingClientRect = rect(600, 660);
 		const behind = getByRole("button", { name: "Behind" });
-		const above = getByRole("button", { name: "Above" });
 		const clicked = getByRole("button", { name: "Clicked" });
 		// jsdom cannot tell keyboard focus from pointer focus.
 		vi.spyOn(behind, "matches").mockReturnValue(true);
-		vi.spyOn(above, "matches").mockReturnValue(true);
 		vi.spyOn(clicked, "matches").mockReturnValue(false);
 		clicked.getBoundingClientRect = rect(610, 640);
 		clicked.scrollIntoView = vi.fn();
 		behind.getBoundingClientRect = rect(610, 640);
-		above.getBoundingClientRect = rect(100, 130);
 		behind.scrollIntoView = vi.fn();
-		above.scrollIntoView = vi.fn();
 		behind.focus();
-		above.focus();
+		for (const [name, top] of Object.entries({ Above: 100, Below: 700 })) {
+			const outside = getByRole("button", { name });
+			vi.spyOn(outside, "matches").mockReturnValue(true);
+			outside.getBoundingClientRect = rect(top, top + 30);
+			outside.scrollIntoView = vi.fn();
+			outside.style.scrollMarginBlockEnd = "8px";
+			outside.focus();
+			expect(outside.scrollIntoView).not.toHaveBeenCalled();
+			expect(outside.style.scrollMarginBlockEnd).toBe("8px");
+		}
 		clicked.focus();
 		expect(clicked.scrollIntoView).not.toHaveBeenCalled();
 		expect(behind.scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest", inline: "nearest" });
-		expect(above.scrollIntoView).not.toHaveBeenCalled();
 		expect(behind.style.scrollMarginBlockEnd).toBe("");
 	});
 });
