@@ -119,6 +119,12 @@ const components = {
 		"مراجعة المحتوى المولّد",
 	),
 	Chat: phrases("send a message", "start a conversation", "إرسال رسالة", "بدء محادثة"),
+	CompetitorReport: phrases(
+		"show a competitor study",
+		"save a report as PDF",
+		"عرض دراسة المنافسين",
+		"حفظ التقرير بصيغة PDF",
+	),
 	AskBar: phrases(
 		"let the owner ask from a page",
 		"ask about this report",
@@ -185,6 +191,12 @@ const templates = {
 	products: phrases("manage products", "browse inventory", "إدارة المنتجات", "تصفح المخزون"),
 	settings: phrases("change account settings", "update preferences", "تغيير إعدادات الحساب", "تحديث التفضيلات"),
 	chat: phrases("build a chat page", "message an assistant", "بناء صفحة محادثة", "مراسلة مساعد"),
+	"competitor-report": phrases(
+		"study the places nearby",
+		"open a report from a chat",
+		"دراسة الأماكن القريبة",
+		"فتح تقرير من المحادثة",
+	),
 	"live-chat": phrases(
 		"draw UI in a chat",
 		"connect a model to a chat",
