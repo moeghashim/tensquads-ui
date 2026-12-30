@@ -1,8 +1,6 @@
 "use client";
 
 import {
-	Button,
-	Card,
 	Chat,
 	ChatAssistantMessage,
 	ChatComposer,
@@ -10,6 +8,7 @@ import {
 	ChatReply,
 	ChatUserMessage,
 	CompetitorReport,
+	ReportDataProvider,
 	Squadmate,
 	squadmateCharacterName,
 } from "@tensquads/ui/react";
@@ -22,14 +21,12 @@ const COPY = {
 		log: "Conversation",
 		question: "How do I compare with the places near me?",
 		answer: "Machu finished the study of the places near you.",
-		open: "Open full report",
 		demo: "This is a sample conversation. Connect your agent to answer new questions.",
 	},
 	ar: {
 		log: "المحادثة",
 		question: "كيف يبدو أدائي مقارنةً بالمنافسين القريبين مني؟",
 		answer: "أنهى ماتشو دراسة المنافسين القريبين منك.",
-		open: "افتح التقرير الكامل",
 		demo: "هذه محادثة تجريبية. اربط وكيلك للإجابة عن الأسئلة الجديدة.",
 	},
 };
@@ -56,7 +53,6 @@ function Screen({ locale, report }: { locale: Locale; report: CompetitorReportDa
 	const [turns, setTurns] = useState<Turn[]>([]);
 	const [applied, setApplied] = useState<string[]>([]);
 	const main = useRef<HTMLElement>(null);
-	const open = useRef<HTMLButtonElement>(null);
 	// Where the focus goes after the next change of view. Nothing moves it on the first screen.
 	const focus = useRef<"report" | "card" | "composer" | null>(null);
 
@@ -67,7 +63,7 @@ function Screen({ locale, report }: { locale: Locale; report: CompetitorReportDa
 		if (next === "report") {
 			window.scrollTo(0, 0);
 			main.current?.focus({ preventScroll: true });
-		} else if (next === "card") open.current?.focus();
+		} else if (next === "card") main.current?.querySelector<HTMLElement>('[data-slot="report-card"] button')?.focus();
 		else main.current?.querySelector("textarea")?.focus();
 	});
 
@@ -77,6 +73,9 @@ function Screen({ locale, report }: { locale: Locale; report: CompetitorReportDa
 	};
 	const send = (question: string) =>
 		setTurns((all) => [...all, { role: "owner", text: question }, { role: "petra", text: copy.demo }]);
+
+	// The reply names the report by its id. ReportCard reads the rest from ReportDataProvider.
+	const reply = `${copy.answer}\n\n\`\`\`openui\nroot = ReportCard(${JSON.stringify(report.id)})\n\`\`\``;
 
 	if (view === "report") {
 		return (
@@ -110,13 +109,14 @@ function Screen({ locale, report }: { locale: Locale; report: CompetitorReportDa
 				<ChatLog aria-label={copy.log}>
 					<ChatUserMessage>{copy.question}</ChatUserMessage>
 					<ChatAssistantMessage>
-						<ChatReply reply={copy.answer} locale={locale} />
-						<Card className="competitor-report-page__card" title={<bdi>{report.title}</bdi>}>
-							<p>{report.summary}</p>
-							<Button ref={open} onClick={() => show("report", "report")}>
-								{copy.open}
-							</Button>
-						</Card>
+						<ReportDataProvider
+							reports={[
+								{ id: report.id, title: report.title, description: report.summary, date: report.checkedAt },
+							]}
+							onOpen={() => show("report", "report")}
+						>
+							<ChatReply reply={reply} locale={locale} />
+						</ReportDataProvider>
 					</ChatAssistantMessage>
 					{turns.map((turn, index) =>
 						// A conversation only grows, so the place of a turn is its key.

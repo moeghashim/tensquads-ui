@@ -25,7 +25,7 @@ const templateDocs = {
 	"competitor-report": {
 		en: "Competitor report",
 		ar: "تقرير المنافسين",
-		components: ["Chat", "ChatReply", "Squadmate", "Card", "Button", "CompetitorReport"],
+		components: ["Chat", "ChatReply", "Squadmate", "ReportCard", "CompetitorReport"],
 	},
 	"super-admin": {
 		en: "Super admin",

@@ -403,6 +403,40 @@ describe("the prompt text", () => {
 		expect(prompt).not.toMatch(/\btiles\b/);
 	});
 
+	it.each(locales)(
+		"adds ReportCard to the chat prompt only when it is listed, in under 400 characters (%s)",
+		(locale) => {
+			const row = "| A full report of the host | One or two sentences, then ReportCard |";
+			const without = buildSystemPrompt({ locale, mode: "chat", components: chatNames });
+			const listed = buildSystemPrompt({ locale, mode: "chat", components: [...chatNames, "ReportCard"] });
+			expect(buildSystemPrompt({ locale, mode: "chat" })).not.toContain("ReportCard");
+			expect(without).not.toContain("ReportCard");
+			expect(listed.split("\n")).toContain(row);
+			expect(listed).toContain("ReportCard(reportId: string)");
+			expect(listed.length - without.length).toBeLessThan(400);
+		},
+	);
+
+	it.each(locales)('reads "chat" in a list as the chat set (%s)', (locale) => {
+		for (const mode of modes) {
+			const build = (components: "chat" | readonly string[]) => buildSystemPrompt({ locale, mode, components });
+			expect(build(["chat"])).toBe(build("chat"));
+			const added = build(["chat", "ReportCard"]);
+			const row =
+				mode === "ui"
+					? "| A full report of the host | ReportCard |"
+					: "| A full report of the host | One or two sentences, then ReportCard |";
+			expect(added.split("\n").filter((line) => line.startsWith("| A full report of the host |"))).toEqual([row]);
+			expect(build(["ReportCard", "BarChart", "chat", "chat", "ReportCard"])).toBe(added);
+			expect(signatures(added).map(([name]) => name)).toEqual([...chatNames, "ReportCard"]);
+			expect(added.replace(/^.*ReportCard.*\n/gm, "").replace("\n\n### More", "")).toBe(build("chat"));
+		}
+		expect(() => buildSystemPrompt({ locale, components: ["chat", "Nothing"] })).toThrow(
+			'Unknown component "Nothing"',
+		);
+		expect(() => buildSystemPrompt({ locale, components: ["all"] })).toThrow('Unknown component "all"');
+	});
+
 	it.each(locales)("keeps the chat prompt at 14 KB or less (%s)", (locale) => {
 		expect(new TextEncoder().encode(buildSystemPrompt({ locale, mode: "chat" })).length).toBeLessThanOrEqual(
 			14 * 1024,

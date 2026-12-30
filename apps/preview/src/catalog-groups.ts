@@ -87,6 +87,7 @@ export const catalogGroups = {
 		"GoalCard",
 		"GenerationQueue",
 		"OwnerMessageView",
+		"ReportCard",
 		"RunWaterfall",
 		"SearchActivity",
 		"SiteBuildMap",

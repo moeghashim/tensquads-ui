@@ -237,6 +237,7 @@ const en = {
 			Chat: "Compose a conversation with an agent.",
 			ChatReply: "Render Markdown and inline OpenUI.",
 			AskBar: "Let the owner ask from a page.",
+			ReportCard: "Open a full report of the app from a chat reply.",
 			CompetitorReport: "Show a study of the places near a store.",
 			ChatLauncher: "Open the assistant conversation.",
 			AgentRun: "Show an agent's steps, elapsed time, state, and action.",

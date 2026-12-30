@@ -16,6 +16,7 @@ import { Citation } from "../Citation/Citation.js";
 import { DataTable, type DataTableColumn } from "../DataTable/DataTable.js";
 import { HoursGrid, type HoursSpan } from "../HoursGrid/HoursGrid.js";
 import { InsightCard } from "../InsightCard/InsightCard.js";
+import { formatDay } from "../internal/day.js";
 import { PageHeader } from "../PageHeader/PageHeader.js";
 import { ScatterPlot } from "../ScatterPlot/ScatterPlot.js";
 import { Squadmate } from "../Squadmate/Squadmate.js";
@@ -124,12 +125,7 @@ function ReportView({
 				.find((part) => part.type === "currency")
 				?.value.replace(/[\u061c\u200e\u200f]/g, "") ?? currency)
 		: "";
-	const date = new Intl.DateTimeFormat(locale === "ar" ? tag : "en-GB", {
-		day: "numeric",
-		month: "long",
-		year: "numeric",
-		timeZone: "UTC",
-	}).format(new Date(`${report.checkedAt}T00:00:00Z`));
+	const date = formatDay(new Date(`${report.checkedAt}T00:00:00Z`), locale);
 
 	const point = (item: { lat?: number; lng?: number } | undefined) => {
 		const at = { lat: item?.lat ?? Number.NaN, lng: item?.lng ?? Number.NaN };

@@ -57,8 +57,7 @@ export const templates = {
 			{ name: "Chat", role: { en: "The answer of Petra and the composer.", ar: "إجابة بترا ومربع الكتابة." } },
 			{ name: "ChatReply", role: { en: "Draws the text of each reply.", ar: "يرسم نص كل رد." } },
 			{ name: "Squadmate", role: { en: "The face of Petra.", ar: "وجه بترا." } },
-			{ name: "Card", role: { en: "The report card in the chat.", ar: "بطاقة التقرير في المحادثة." } },
-			{ name: "Button", role: { en: "Opens the full report.", ar: "يفتح التقرير الكامل." } },
+			{ name: "ReportCard", role: { en: "Opens the report from the chat.", ar: "تفتح التقرير من المحادثة." } },
 			{
 				name: "CompetitorReport",
 				role: { en: "The report page, its ask bar and its PDF.", ar: "صفحة التقرير وشريط السؤال وملف PDF." },

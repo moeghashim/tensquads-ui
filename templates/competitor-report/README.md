@@ -12,7 +12,7 @@ The data is invented: the store, the places, the prices and the reviews do not e
 
 - `CompetitorReportPage.tsx` — `"use client"`. The two views and what moves between them.
 - `data.ts` — `sampleReport("en" | "ar")`, the invented report in English and Arabic.
-- `competitor-report.css` — Layout of the chat and the card.
+- `competitor-report.css` — Chat layout and focus styling for the report page.
 
 ## Copy it
 
@@ -57,11 +57,11 @@ Give the model `CompetitorReportWordsSchema` for its structured output. Combine 
 
 `onCheckAgain` of `CompetitorReport` draws **Check again**. Pass it in `CompetitorReportPage.tsx`.
 
-Until the library has its own report card, the card in the chat is a `Card` with a `Button`.
+The reply names the report by its id, and `ReportCard` reads its title, summary and date from `ReportDataProvider`.
 
 ## Components used
 
-`Chat`, a plain HTML `<header>`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatComposer`, `Squadmate`, `Card`, `Button`, `CompetitorReport`.
+`Chat`, a plain HTML `<header>`, `ChatLog`, `ChatUserMessage`, `ChatAssistantMessage`, `ChatReply`, `ChatComposer`, `Squadmate`, `ReportCard`, `ReportDataProvider`, `CompetitorReport`.
 
 ## Layout
 
