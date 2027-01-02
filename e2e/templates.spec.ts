@@ -655,6 +655,7 @@ for (const name of ["app-shell", "dashboard", "list", "settings", "products"] as
 		await expect(question).toBeVisible();
 		await expect(question).toHaveCount(1);
 		await expect(conversation.getByText("This is a sample conversation.", { exact: false })).toBeVisible();
+		expect(await page.evaluate(() => sessionStorage.getItem("tensquads-question"))).toBeNull();
 		await expect(chat.locator(".site-header")).toHaveCount(0);
 		await expect(chat.locator("iframe")).toHaveCount(0);
 		await expect(chat.locator(".ts-ask-bar")).toHaveCount(0);
@@ -662,6 +663,7 @@ for (const name of ["app-shell", "dashboard", "list", "settings", "products"] as
 
 		// A second visit does not send it again.
 		await page.reload();
+		await expect(chat.owner()).toHaveAttribute("data-settled", "true");
 		await expect(chat.locator("html")).toHaveAttribute("data-hydrated", "true");
 		await expect(conversation.getByText("Any refunds waiting?")).toBeVisible();
 		await expect(conversation.getByText("Who is open late?")).toHaveCount(0);
