@@ -397,7 +397,7 @@ for (const locale of ["en", "ar"] as const) {
 			} else if (component.name === "ChatLauncher") {
 				await expect(
 					fixtureRegion.getByRole("button", {
-						name: locale === "en" ? /Ask Petra.*4 waiting/ : /اسأل بيترا.*٤ بانتظارك/,
+						name: locale === "en" ? /Ask Petra.*4 waiting/ : /اسأل بترا.*٤ بانتظارك/,
 					}),
 				).toBeVisible();
 			} else if (component.name === "Avatar") {

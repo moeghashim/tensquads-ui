@@ -15,7 +15,7 @@ export type ChatLauncherProps = Omit<ComponentProps<typeof Button>, "children" |
 };
 
 export function ChatLauncher({ label, waiting, locale = "en", className, children, ...props }: ChatLauncherProps) {
-	const title = label ?? (locale === "ar" ? "اسأل بيترا" : "Ask Petra");
+	const title = label ?? (locale === "ar" ? "اسأل بترا" : "Ask Petra");
 	const countLabel = locale === "ar" ? "بانتظارك" : "waiting";
 	const count =
 		waiting === undefined

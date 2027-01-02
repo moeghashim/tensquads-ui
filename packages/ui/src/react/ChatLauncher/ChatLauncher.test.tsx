@@ -47,7 +47,7 @@ describe("ChatLauncher", () => {
 
 	it("localizes its default accessible name", () => {
 		render(<ChatLauncher locale="ar" />);
-		expect(screen.getByRole("button", { name: "اسأل بيترا" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "اسأل بترا" })).toBeInTheDocument();
 	});
 
 	it("shows its count badge only for a positive count", () => {
