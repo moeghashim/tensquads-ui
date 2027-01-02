@@ -4,7 +4,7 @@ title: The ask bar on every screen that has the dark button
 milestone: v0.33-ask-bar-everywhere
 category: component
 priority: high
-files: ["templates/**", "apps/preview/**", "packages/ui/src/react/AskBar/**", "packages/ui/src/react/ChatLauncher/*.md", "packages/ui/src/styles/**", "README.md", "DESIGN.md", "llms.txt", ".agents/skills/tensquads-ui/**", "e2e/**", "package.json"]
+files: ["templates/**", "apps/preview/**", "packages/ui/src/react/AskBar/**", "packages/ui/src/react/ChatLauncher/**", "packages/ui/src/openui/**", "packages/ui/src/styles/**", "README.md", "DESIGN.md", "llms.txt", ".agents/skills/tensquads-ui/**", "e2e/**", "package.json"]
 ---
 
 PLAN.md D87. Moe, 2027-01-02: "Yes" to the ask bar in place of the dark "Ask Petra" button on the other screens. The owner types the question where they are, and the chat opens with it. No new public API in the package. One branch and one pull request on `main`.
@@ -26,6 +26,9 @@ PLAN.md D87. Moe, 2027-01-02: "Yes" to the ask bar in place of the dark "Ask Pet
 - [ ] `/dashboards/home`: `AskBar` in place of the button, centred in the content panel. The number of waiting approvals stays in the title of its card. Remove the padding that was for the button.
 - [ ] `owner-home`: `AskBar` in place of the header button and its dialog. A question still becomes a task for Petra at the end of the queue. The owner sees it: the new row scrolls into view above the bar, with reduced motion respected, and a screen reader hears one short status. Remove the data fields that are not used.
 
+## Petra's Arabic name
+- [ ] The name is بترا everywhere (Moe, 2027-01-02: "Yes"). Change the default label, the docs, the Arabic fixture and the tests of `ChatLauncher`, and each other place that says بيترا. Kept as they are: the recorded model replies in `ChatReply/replies/before/**` and in `dev/**`, because they are evidence.
+
 ## Docs
 - [ ] DESIGN.md: one rule. `AskBar` is how an owner asks Petra on a page. A page with its own chat has no bar. `ChatLauncher` stays in the package for apps that use it; our screens do not use it. Correct the section "Chat launcher" and the squadmate size table.
 - [ ] `AskBar.md` and `ChatLauncher.md` say the same. `AskBar.md` shows how to centre the bar beside a side navigation.
@@ -40,4 +43,4 @@ PLAN.md D87. Moe, 2027-01-02: "Yes" to the ask bar in place of the dark "Ask Pet
 
 ## Not in scope
 - The TenSquads app. It needs its own approval.
-- The look of `AskBar` and of `ChatLauncher`, and the Arabic label of `ChatLauncher`.
+- The look of `AskBar` and of `ChatLauncher`.
