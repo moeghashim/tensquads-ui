@@ -120,6 +120,7 @@ test("the store ask bar sits in the content panel in Arabic", async ({ page }) =
 	expect(bar!.x).toBeGreaterThanOrEqual(panel!.x);
 	expect(bar!.x + bar!.width).toBeLessThanOrEqual(panel!.x + panel!.width);
 	expect(bar!.x + bar!.width).toBeLessThanOrEqual(sidebar!.x);
+	await expectAccessible(page);
 });
 
 for (const view of ["home", "stores", "images"] as const) {

@@ -69,7 +69,7 @@ function Home({
 }) {
 	const [tasks, setTasks] = useState<TaskQueueItem[]>(copy.tasks);
 	const [decision, setDecision] = useState<"approve" | "reject">();
-	const [asked, setAsked] = useState<{ id: string; title: string }>();
+	const [asked, setAsked] = useState<{ id: string; announcement: string }>();
 	const home = useRef<HTMLElement>(null);
 
 	useEffect(() => {
@@ -109,7 +109,7 @@ function Home({
 		let id = `ask-${tasks.length}`;
 		while (words.has(id) || tasks.some((task) => task.id === id)) id += "-";
 		setTasks((all) => [...all, { id, agent: "petra", title, state: "queued" }]);
-		setAsked({ id, title });
+		setAsked({ id, announcement: `${request.added}: ${title}` });
 	};
 
 	return (
@@ -205,11 +205,7 @@ function Home({
 
 			<div className="ts-visually-hidden" role="status">
 				{/* A new node for each request, so that the same words are read again. */}
-				{asked && (
-					<span key={asked.id}>
-						{request.added}: {asked.title}
-					</span>
-				)}
+				{asked && <span key={asked.id}>{asked.announcement}</span>}
 			</div>
 			<AskBar locale={shown} onSend={ask} />
 		</section>

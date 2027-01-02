@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectAccessible } from "./helpers/preview";
 
 test.describe("Products template", () => {
 	test("edits a price, adds a filter, uses the selection bar, and runs the scripted agent fill", async ({ page }) => {
@@ -136,6 +137,7 @@ test.describe("Products template", () => {
 				.map((button) => button.textContent);
 		});
 		expect(spilled).toEqual([]);
+		await expectAccessible(page);
 	});
 
 	test("keeps retries owned through bulk completion and replacement", async ({ page }) => {

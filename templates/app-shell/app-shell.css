@@ -14,7 +14,9 @@
 	min-block-size: 100dvb;
 	padding: var(--ts-page-gutter);
 	background: var(--ts-canvas);
-	/* Keeps the ask bar under the drawers, dialogs and menus that open at the end of the page. */
+}
+
+.template-shell:has(.ts-ask-bar[data-floating]) {
 	isolation: isolate;
 }
 

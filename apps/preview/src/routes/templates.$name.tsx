@@ -556,7 +556,7 @@ function TemplatePage() {
 	const previewLocale = stageLocale ?? locale;
 	const explicitDir = currentSearch.dir === "rtl" || currentSearch.dir === "ltr" ? currentSearch.dir : undefined;
 	const previewDir = stageLocale === null ? explicitDir : undefined;
-	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
+	const [systemTheme, setSystemTheme] = useState<"light" | "dark">();
 	useEffect(() => {
 		const media = window.matchMedia("(prefers-color-scheme: dark)");
 		const update = () => setSystemTheme(media.matches ? "dark" : "light");
@@ -564,7 +564,8 @@ function TemplatePage() {
 		media.addEventListener("change", update);
 		return () => media.removeEventListener("change", update);
 	}, []);
-	const previewThemeValue = stageTheme ?? (theme === "system" ? systemTheme : theme);
+	const previewThemeValue = stageTheme ?? (theme === "system" ? (systemTheme ?? "light") : theme);
+	const frameReady = name !== "chat" || systemTheme !== undefined;
 
 	const href = (target: TemplateName) =>
 		router.buildLocation({
@@ -826,7 +827,7 @@ function TemplatePage() {
 						)}
 						<DialogClose render={<Button variant="soft" size="sm" />}>{copy.close}</DialogClose>
 					</div>
-					{expanded && (
+					{expanded && frameReady && (
 						<TemplateFrame
 							key={frameUrl(undefined)}
 							initialUrl={frameUrl(stageId)}
@@ -992,7 +993,7 @@ function TemplatePage() {
 						/>
 					</div>
 				)}
-				{stageTab === "preview" && (
+				{stageTab === "preview" && frameReady && (
 					<div className="stage-canvas--template">
 						<TemplateFrame
 							key={`${frameUrl(undefined)}:${frameRevision}`}

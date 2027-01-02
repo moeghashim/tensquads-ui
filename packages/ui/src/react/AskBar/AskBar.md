@@ -38,7 +38,7 @@ The floating bar centres in the window. To centre it in the content beside a sid
 
 The start inset is the room before the content: the page gutter, the navigation and its 1px divider. The end inset is the room after it. Use logical properties, so that right to left works.
 
-The floating bar has `z-index: 20`. A dialog, drawer or menu without a higher `z-index` would open under it. Put `isolation: isolate` on the element that holds the page, and the popups that open at the end of `<body>` stay above the bar.
+The floating bar has `z-index: 20`. A dialog, drawer or menu without a higher `z-index` would open under it. Use `.template-shell:has(.ts-ask-bar[data-floating]) { isolation: isolate; }` to keep popups at the end of `<body>` above the bar. This leaves pages without a floating bar unchanged.
 
 `AskBar` has no OpenUI definition. It is part of a page, not of a reply.
 

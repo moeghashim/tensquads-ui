@@ -229,6 +229,8 @@ test("owner home controls work", async ({ page }) => {
 	// The request keeps the owner's words. The line about Petra changes.
 	await expect(preview.getByText("Plan a cake", { exact: true })).toBeVisible();
 	await expect(preview.getByText("بترا، قائدة الفريق")).toBeVisible();
+	await expect(preview.getByRole("status").filter({ hasText: "Added to Petra's queue: Plan a cake" })).toHaveCount(1);
+	await expectAccessible(page);
 });
 
 test("owner home respects an explicit preview direction across language changes", async ({ page }) => {
@@ -627,9 +629,15 @@ for (const name of ["app-shell", "dashboard", "list", "settings", "products"] as
 	test(`${name} ask bar opens the chat with the question`, async ({ page }) => {
 		const route = `/templates/${name}`;
 		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
-		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+		if (name === "app-shell") {
+			await page.emulateMedia({ colorScheme: "dark" });
+			await page.goto(`${route}?locale=en`);
+		} else {
+			await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
+		}
 		await expect(page.locator(".sl-scale-outer")).toHaveAttribute("data-stage-ready", "true");
 		const preview = page.frameLocator(".stage-frame");
+		if (name === "app-shell") await expect(preview.locator("html")).toHaveAttribute("data-theme", "dark");
 		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
 		const field = preview.getByRole("textbox", { name: "Ask Petra" });
 		await field.fill("Who is open late?");
@@ -638,12 +646,19 @@ for (const name of ["app-shell", "dashboard", "list", "settings", "products"] as
 		expect(decodeURIComponent(page.url())).not.toContain("Who");
 		await expect(page.locator(".doc-head h1")).toHaveText("Chat");
 		const chat = page.frameLocator(".stage-frame");
+		if (name === "app-shell") {
+			expect(new URL(page.url()).searchParams.has("theme")).toBe(false);
+			await expect(chat.locator("html")).toHaveAttribute("data-theme", "dark");
+		}
 		const conversation = chat.getByRole("log");
-		await expect(conversation.getByText("Who is open late?", { exact: true })).toHaveCount(1);
+		const question = conversation.getByText("Who is open late?", { exact: true });
+		await expect(question).toBeVisible();
+		await expect(question).toHaveCount(1);
 		await expect(conversation.getByText("This is a sample conversation.", { exact: false })).toBeVisible();
 		await expect(chat.locator(".site-header")).toHaveCount(0);
 		await expect(chat.locator("iframe")).toHaveCount(0);
 		await expect(chat.locator(".ts-ask-bar")).toHaveCount(0);
+		await expectAccessible(page);
 
 		// A second visit does not send it again.
 		await page.reload();
@@ -666,6 +681,7 @@ test("app shell ask bar sits in the content panel in Arabic", async ({ page }) =
 	expect(bar!.x).toBeGreaterThanOrEqual(panel!.x);
 	expect(bar!.x + bar!.width).toBeLessThanOrEqual(panel!.x + panel!.width);
 	expect(bar!.x + bar!.width).toBeLessThanOrEqual(sidebar!.x);
+	await expectAccessible(page);
 });
 
 test("only staged templates observe stage attributes", async ({ page }) => {

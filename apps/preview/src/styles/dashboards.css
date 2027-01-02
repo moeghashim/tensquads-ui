@@ -71,7 +71,7 @@
 	}
 
 	/* Keeps the ask bar under the drawers and menus that open at the end of the page. */
-	.sl-demo-page .dashboard-window {
+	.sl-demo-page .dashboard-window:has(.ts-ask-bar[data-floating]) {
 		isolation: isolate;
 	}
 
