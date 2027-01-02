@@ -116,7 +116,7 @@ For the Nodes header and canvas, see section 4.6.
 
 ### Ask bar
 
-`AskBar` is how an owner asks Petra on a page: a chat box floats at the bottom centre of the content, and the host opens the chat with the question. Put it last in the content that scrolls; it leaves its own room there. A page with its own chat has no bar. Beside a side navigation, [centre the bar in the content](packages/ui/src/react/AskBar/AskBar.md#beside-a-side-navigation).
+`AskBar` is how an owner asks Petra on a page: a chat box floats at the bottom centre of the content, and the host opens the chat with the question. Put it last in the content that scrolls; it leaves its own room there. A page with its own chat has no bar. Beside a side navigation, [centre the bar in the content](https://tensquads-ui-preview.moe-678.workers.dev/components/AskBar#beside-a-side-navigation).
 
 ### Report page
 
