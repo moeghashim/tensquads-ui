@@ -18,7 +18,7 @@ export type OwnerHomeData = {
 	sample: string;
 	language: string;
 	petra: { waiting: string; approve: string; reject: string };
-	ask: { button: string; title: string; label: string; send: string; meta: string };
+	ask: { added: string; meta: string };
 	stats: OwnerHomeStat[];
 	chart: { title: string; total: string; sales: number[] };
 	decision: {
@@ -73,10 +73,7 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 			reject: "Petra: declined. Nothing is ordered.",
 		},
 		ask: {
-			button: "Ask Petra",
-			title: "What should the squad do next?",
-			label: "Your request",
-			send: "Send to Petra",
+			added: "Added to Petra's queue",
 			meta: "Petra, squad lead",
 		},
 		stats: stats("vs yesterday", ["Sales today", "Orders", "Average order", "Ready on time"]),
@@ -112,10 +109,7 @@ export const ownerHomeData: Record<Locale, OwnerHomeData> = {
 			reject: "بترا: تم الرفض. لن يُطلب شيء.",
 		},
 		ask: {
-			button: "اسأل بترا",
-			title: "ما المهمة التالية للفريق؟",
-			label: "طلبك",
-			send: "أرسل إلى بترا",
+			added: "أُضيف إلى قائمة بترا",
 			meta: "بترا، قائدة الفريق",
 		},
 		stats: stats("عن أمس", ["مبيعات اليوم", "الطلبات", "متوسط الطلب", "جاهز في موعده"]),

@@ -66,7 +66,9 @@ Props: `data`, `locale`, `onLocaleChange`, `theme` and `onThemeChange`. `data` i
 
 ## Components used
 
-`PageHeader`, `Squadmate`, `Badge`, `Button`, `ThemeToggle`, `Dialog`, `Input`, `StatTile`, `Card`, `ApprovalCard`, `BarChart`, `TaskQueue`.
+`PageHeader`, `Squadmate`, `Badge`, `Button`, `ThemeToggle`, `StatTile`, `Card`, `ApprovalCard`, `BarChart`, `TaskQueue`, `AskBar`.
+
+The owner asks Petra in the `AskBar` at the bottom. The question becomes a task at the end of the queue.
 
 ## Layout
 
@@ -82,4 +84,4 @@ Text, numbers and the chart follow the locale.
 
 ## Accessibility
 
-Petra announces status. Arrow keys reorder tasks.
+Petra announces status. A new request scrolls into view and is read once. Arrow keys reorder tasks.

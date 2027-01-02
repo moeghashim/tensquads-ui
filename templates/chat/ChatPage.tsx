@@ -17,6 +17,7 @@ import {
 	useChat,
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
+import { useEffect, useRef } from "react";
 
 const defaults = {
 	en: {
@@ -67,9 +68,15 @@ const defaults = {
 
 const handoffAgents = ["kyoto", "giza", "pisa"] as const;
 
-export type ChatPageProps = { locale?: Locale; copy?: typeof defaults.en; onReplay?: () => void };
+export type ChatPageProps = {
+	locale?: Locale;
+	copy?: typeof defaults.en;
+	onReplay?: () => void;
+	/** A question that the owner asked on another page. The chat sends it one time. */
+	question?: string;
+};
 
-export function ChatPage({ locale = "en", copy = defaults[locale], onReplay }: ChatPageProps) {
+export function ChatPage({ locale = "en", copy = defaults[locale], onReplay, question }: ChatPageProps) {
 	const petra = squadmateCharacterName("petra", locale);
 	const kyoto = squadmateCharacterName("kyoto", locale);
 	const chat = useChat({
@@ -82,6 +89,22 @@ export function ChatPage({ locale = "en", copy = defaults[locale], onReplay }: C
 	const form = `root = Form(${JSON.stringify(copy.form)}, [Field(${JSON.stringify(copy.note)}, "instructions")], ${JSON.stringify(copy.submit)}, {type: "SendRefundInstructions"})`;
 	const reply = ["```openui", form, "```"].join("\n");
 	const last = chat.turns.at(-1);
+
+	const asked = useRef(false);
+	useEffect(() => {
+		if (!question || asked.current) return;
+		// Strict mode runs the effect, its cleanup and the effect again. `useChat` stops its request in that
+		// cleanup, so the send waits until React is done.
+		let current = true;
+		queueMicrotask(() => {
+			if (!current) return;
+			asked.current = true;
+			void chat.send(question);
+		});
+		return () => {
+			current = false;
+		};
+	}, [question, chat.send]);
 
 	return (
 		<div className="template-chat">

@@ -2,9 +2,9 @@
 
 import { Icon, type IconName } from "@tensquads/ui/icons";
 import {
+	AskBar,
 	Card,
 	type CardProps,
-	ChatLauncher,
 	PageHeader,
 	Sidebar,
 	SidebarAgent,
@@ -97,7 +97,8 @@ export type AppShellProps = {
 	links?: Partial<Record<Destination, string>>;
 	current?: Destination;
 	squad?: readonly Omit<SidebarAgentProps, "locale">[];
-	showLauncher?: boolean;
+	/** Opens your chat with the question. The shell draws the ask bar only with it. */
+	onAsk?: (question: string) => void;
 	/** Use when the page around the shell has the main landmark. */
 	embedded?: boolean;
 	children?: CardProps["children"];
@@ -109,7 +110,7 @@ export function AppShell({
 	links = {},
 	current = "overview",
 	squad,
-	showLauncher = true,
+	onAsk,
 	embedded = false,
 	children,
 }: AppShellProps) {
@@ -177,11 +178,7 @@ export function AppShell({
 						<Card title={copy.section}>{copy.description}</Card>
 					</>
 				)}
-				{showLauncher && current !== "chat" && links.chat && (
-					<div className="template-shell__launcher">
-						<ChatLauncher locale={locale} render={<a href={links.chat} />} />
-					</div>
-				)}
+				{onAsk && current !== "chat" && <AskBar locale={locale} onSend={onAsk} />}
 			</Panel>
 		</div>
 	);

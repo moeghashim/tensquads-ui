@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectAccessible } from "./helpers/preview";
 
 test.describe("Products template", () => {
 	test("edits a price, adds a filter, uses the selection bar, and runs the scripted agent fill", async ({ page }) => {
@@ -117,6 +118,27 @@ test.describe("Products template", () => {
 			await expect(grid.getByRole("button", { name: "Run Arabic description" })).toBeVisible();
 		});
 	}
+
+	test("keeps every selection action inside the bar on a phone", async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto("/templates/products?locale=en&theme=light&frame=true");
+		await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+		await page.getByRole("checkbox", { name: "Select Royal Cambodian Oud 100ml", exact: true }).click();
+		const bar = page.locator('[data-slot="record-table-selection-bar"]');
+		await expect(bar.getByRole("button", { name: "Delete" })).toBeVisible();
+		// No button leaves the bar or spills its own text.
+		const spilled = await bar.evaluate((element) => {
+			const edge = element.getBoundingClientRect();
+			return Array.from(element.querySelectorAll("button"))
+				.filter((button) => {
+					const box = button.getBoundingClientRect();
+					return box.left < edge.left || box.right > edge.right || button.scrollWidth > button.clientWidth;
+				})
+				.map((button) => button.textContent);
+		});
+		expect(spilled).toEqual([]);
+		await expectAccessible(page);
+	});
 
 	test("keeps retries owned through bulk completion and replacement", async ({ page }) => {
 		await page.goto("/templates/products?locale=en&theme=light&frame=true");

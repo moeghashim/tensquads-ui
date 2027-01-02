@@ -96,14 +96,19 @@ try {
 				await expect(html).toHaveAttribute("data-theme", "dark");
 				await expect.poll(() => html.evaluate(() => window.innerWidth)).toBe(390);
 				const back = destination === "/components";
-				const exit = back ? preview.locator("a.route-example") : preview.getByRole("link", { name: "اسأل بيترا" });
+				const link = back ? preview.locator("a.route-example") : preview.locator('nav a[href^="/templates/chat?"]');
 				for (const theme of ["Light", "System"]) {
 					await page.locator(".site-theme").getByRole("radio", { name: theme }).click();
-					await expect(exit).toHaveAttribute("href", new RegExp(`[?&]theme=${theme.toLowerCase()}(&|$)`));
+					await expect(link).toHaveAttribute("href", new RegExp(`[?&]theme=${theme.toLowerCase()}(&|$)`));
 				}
-				if (back) await exit.evaluate((anchor: HTMLAnchorElement) => anchor.click());
-				else await exit.click();
+				if (back) await link.evaluate((anchor: HTMLAnchorElement) => anchor.click());
+				else {
+					const field = preview.getByRole("textbox", { name: "اسأل بترا" });
+					await field.fill("سؤال من الصفحة");
+					await field.press("Enter");
+				}
 				await expect(page).toHaveURL((url) => url.pathname === destination);
+				if (!back) await expect(page).toHaveURL(/[?&]theme=system(&|$)/);
 				await settings();
 			}
 		}

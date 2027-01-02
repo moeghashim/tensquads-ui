@@ -145,7 +145,7 @@ describe("OpenUI locale context fallback", () => {
 		const omitted = "root = ChatLauncher()";
 		const explicit = 'root = ChatLauncher(null, null, "en")';
 		const view = render(<TensquadsRenderer stream={omitted} locale="ar" />);
-		expect(view.getByRole("button", { name: "اسأل بيترا" })).toBeInTheDocument();
+		expect(view.getByRole("button", { name: "اسأل بترا" })).toBeInTheDocument();
 		view.rerender(<TensquadsRenderer stream={explicit} locale="ar" />);
 		expect(view.getByRole("button", { name: "Ask Petra" })).toBeInTheDocument();
 	});

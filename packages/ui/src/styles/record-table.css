@@ -1599,5 +1599,19 @@
 		.ts-rt-selection-bar {
 			margin-inline: var(--ts-space-3);
 		}
+
+		/* The count and Clear share the first row. The actions wrap on full rows below them. */
+		.ts-rt-selection-bar__actions {
+			flex-basis: 100%;
+		}
+
+		/* A long label wraps inside its button. */
+		.ts-rt-selection-bar__actions .ts-button[data-slot] {
+			block-size: auto;
+			min-block-size: var(--ts-control-sm);
+			max-inline-size: 100%;
+			padding-block: var(--ts-space-1);
+			white-space: normal;
+		}
 	}
 }

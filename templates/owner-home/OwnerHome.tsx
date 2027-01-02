@@ -2,16 +2,11 @@
 
 import {
 	ApprovalCard,
+	AskBar,
 	Badge,
 	BarChart,
 	Button,
 	Card,
-	Dialog,
-	DialogBackdrop,
-	DialogContent,
-	DialogTitle,
-	DialogTrigger,
-	Input,
 	PageHeader,
 	Squadmate,
 	StatTile,
@@ -20,7 +15,7 @@ import {
 	ThemeToggle,
 } from "@tensquads/ui/react";
 import type { Locale } from "@tensquads/ui/schemas";
-import { type FormEvent, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type OwnerHomeData, ownerHomeData } from "./data";
 
 export type OwnerHomeProps = {
@@ -74,7 +69,15 @@ function Home({
 }) {
 	const [tasks, setTasks] = useState<TaskQueueItem[]>(copy.tasks);
 	const [decision, setDecision] = useState<"approve" | "reject">();
-	const [asking, setAsking] = useState(false);
+	const [asked, setAsked] = useState<{ id: string; announcement: string }>();
+	const home = useRef<HTMLElement>(null);
+
+	useEffect(() => {
+		if (!asked) return;
+		const row = home.current?.querySelector<HTMLElement>(`[data-ts-layout-key="${asked.id}"]`);
+		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		row?.scrollIntoView?.({ block: "center", behavior: reduced ? "auto" : "smooth" });
+	}, [asked]);
 
 	const tag = shown === "ar" ? "ar-EG-u-nu-arab" : "en-US";
 	const money = (value: number) =>
@@ -99,20 +102,15 @@ function Home({
 		return word ? { ...task, title: word.title, step: word.step, meta: word.meta } : { ...task, meta: request.meta };
 	});
 
-	const ask = (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		const title = String(new FormData(event.currentTarget).get("request")).trim();
-		if (!title) return;
-		setTasks((all) => {
-			let id = `ask-${all.length}`;
-			while (words.has(id) || all.some((task) => task.id === id)) id += "-";
-			return [...all, { id, agent: "petra", title, state: "queued" }];
-		});
-		setAsking(false);
+	const ask = (title: string) => {
+		let id = `ask-${tasks.length}`;
+		while (words.has(id) || tasks.some((task) => task.id === id)) id += "-";
+		setTasks((all) => [...all, { id, agent: "petra", title, state: "queued" }]);
+		setAsked({ id, announcement: `${request.added}: ${title}` });
 	};
 
 	return (
-		<section className="owner-home">
+		<section className="owner-home" ref={home}>
 			<div className="owner-home__head">
 				<Squadmate agent="petra" state={decision ? "running" : "waiting"} size={56} animated locale={shown} />
 				<PageHeader
@@ -130,17 +128,6 @@ function Home({
 								{copy.language}
 							</Button>
 							<ThemeToggle value={theme} onValueChange={onThemeChange} locale={shown} />
-							<Dialog open={asking} onOpenChange={setAsking}>
-								<DialogTrigger render={<Button />}>{request.button}</DialogTrigger>
-								<DialogBackdrop />
-								<DialogContent>
-									<DialogTitle>{request.title}</DialogTitle>
-									<form className="owner-home__ask" onSubmit={ask}>
-										<Input name="request" aria-label={request.label} placeholder={request.label} />
-										<Button type="submit">{request.send}</Button>
-									</form>
-								</DialogContent>
-							</Dialog>
 						</>
 					}
 				/>
@@ -212,6 +199,12 @@ function Home({
 					onTasksChange={setTasks}
 				/>
 			</div>
+
+			<div className="ts-visually-hidden" role="status">
+				{/* A new node for each request, so that the same words are read again. */}
+				{asked && <span key={asked.id}>{asked.announcement}</span>}
+			</div>
+			<AskBar locale={shown} onSend={ask} />
 		</section>
 	);
 }

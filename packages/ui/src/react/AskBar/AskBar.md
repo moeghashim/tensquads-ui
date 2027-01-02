@@ -19,7 +19,26 @@ export function ReportPage({ openChat }: { openChat: (question: string) => void 
 
 Put a floating `AskBar` last in the content that scrolls. It reserves space for the bar, the bottom inset and a gap above the bar.
 
-Use `AskBar` when the page is something to read and the owner may ask about it. Use [ChatLauncher](../ChatLauncher/ChatLauncher.md) on a screen where the owner works and only sometimes opens the chat. Do not use both on one page.
+`AskBar` is how an owner asks Petra on a page. A page with its own chat has no bar. [ChatLauncher](../ChatLauncher/ChatLauncher.md) stays in the package for apps that use it; our screens do not use it. Do not use both on one page.
+
+Your app gives the question to its chat, which sends it one time. Do not put the question in the URL: keep it in `sessionStorage` and remove it after one read.
+
+## Beside a side navigation
+
+The floating bar centres in the window. To centre it in the content beside a side navigation, give its two insets a value in your stylesheet, outside any layer. The `app-shell` template does this:
+
+```css
+@media (min-width: 960px) {
+	.template-shell__panel > .ts-ask-bar[data-floating] {
+		inset-inline-start: calc(var(--ts-page-gutter) + var(--ts-side-nav-width) + 1px + var(--ts-space-4));
+		inset-inline-end: calc(var(--ts-page-gutter) + var(--ts-space-4));
+	}
+}
+```
+
+The start inset is the room before the content: the page gutter, the navigation and its 1px divider. The end inset is the room after it. Use logical properties, so that right to left works.
+
+The floating bar has `z-index: 20`. A dialog, drawer or menu without a higher `z-index` would open under it. Use `.template-shell:has(.ts-ask-bar[data-floating]) { isolation: isolate; }` to keep popups at the end of `<body>` above the bar. This leaves pages without a floating bar unchanged.
 
 `AskBar` has no OpenUI definition. It is part of a page, not of a reply.
 

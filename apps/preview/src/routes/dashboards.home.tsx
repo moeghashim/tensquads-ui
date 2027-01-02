@@ -1,11 +1,11 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import {
 	ApprovalCard,
+	AskBar,
 	Badge,
 	BarChart,
 	Button,
 	Card,
-	ChatLauncher,
 	PageHeader,
 	Sidebar,
 	SidebarAgent,
@@ -19,6 +19,7 @@ import { useState } from "react";
 import { useDashboardAgentTools } from "../../../../templates/dashboard/agent";
 import { siteCopy } from "../copy";
 import { storeHeader } from "../dashboard-copy";
+import { keepQuestion } from "../question";
 import { getPreviewState, readerSearch } from "../state";
 import { DashboardFrame, DemoPill, dashboardData, dashboardNumberLocale, demoCopy, Icon } from "./-dashboards.shared";
 
@@ -223,16 +224,15 @@ function StoreDashboard() {
 							)}
 						</Card>
 					</div>
+					<AskBar
+						locale={locale}
+						onSend={(question) => {
+							keepQuestion(question);
+							window.location.href = `/chat?${new URLSearchParams(search as Record<string, string>).toString()}`;
+						}}
+					/>
 				</section>
 			</DashboardFrame>
-			<ChatLauncher
-				locale={locale}
-				waiting={pending.length}
-				label={ar ? "اسأل بيترا" : "Ask Petra"}
-				onClick={() => {
-					window.location.href = `/chat?${new URLSearchParams(search as Record<string, string>).toString()}`;
-				}}
-			/>
 		</main>
 	);
 }

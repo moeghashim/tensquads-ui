@@ -815,10 +815,12 @@ function nextProductNumber(rows: readonly Product[]): number {
 export type ProductsProps = {
 	locale?: Locale;
 	links?: AppShellProps["links"];
+	/** Opens your chat with the question. The page draws the ask bar only with it. */
+	onAsk?: AppShellProps["onAsk"];
 	initialProducts?: Product[];
 };
 
-export function Products({ locale = "en", links, initialProducts }: ProductsProps) {
+export function Products({ locale = "en", links, initialProducts, onAsk }: ProductsProps) {
 	const t = copy[locale];
 	const ar = locale === "ar";
 	const numberFmt = useMemo(() => new Intl.NumberFormat(ar ? "ar-EG-u-nu-arab" : "en-US"), [ar]);
@@ -1298,7 +1300,7 @@ export function Products({ locale = "en", links, initialProducts }: ProductsProp
 	);
 
 	return (
-		<AppShell current="products" locale={locale} copy={shellCopy} links={links} squad={squad}>
+		<AppShell current="products" locale={locale} copy={shellCopy} links={links} squad={squad} onAsk={onAsk}>
 			<section className="template-products">
 				<PageHeader
 					title={t.title}

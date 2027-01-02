@@ -53,7 +53,8 @@ Sample conversation turns, inline OpenUI form markup, suggestions and squad hand
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
 - `copy`: localized title, subtitle, sample turns, suggestions and hand-off labels.
-- `onReplay`: callback to reset the conversation in place by remounting the component with a new key.
+- `onReplay`: clear `question` and remount `ChatPage` with a new key in this callback. Passing the same question to the new instance sends it again.
+- `question`: a question that the owner asked on another page. The chat sends it one time as the first new turn. Do not put it in the URL: keep it in `sessionStorage` and remove it after one read.
 
 Replace the scripted transport in `useChat` inside `ChatPage.tsx` with your live chat endpoint to stream real replies and handle submitted action turns.
 

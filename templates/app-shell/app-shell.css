@@ -16,13 +16,16 @@
 	background: var(--ts-canvas);
 }
 
+.template-shell:has(.ts-ask-bar[data-floating]) {
+	isolation: isolate;
+}
+
 .template-shell__sidebar {
 	display: grid;
 	border-inline-end: 1px solid var(--ts-border-subtle);
 }
 
 .template-shell__panel {
-	position: relative;
 	flex: 1;
 	min-inline-size: 0;
 	padding: var(--ts-space-8);
@@ -33,18 +36,12 @@
 	margin-block-end: var(--ts-space-6);
 }
 
-.template-shell__panel:has(.template-shell__launcher) {
-	padding-block-end: calc(var(--ts-control-md) + var(--ts-space-6));
-}
-
-.template-shell__launcher .ts-chat-launcher {
-	position: static;
-}
-
-.template-shell__launcher {
-	position: absolute;
-	inset-block-end: var(--ts-space-4);
-	inset-inline-end: var(--ts-space-4);
+/* Beside the side navigation, the bar centres in the content panel and not in the window. */
+@media (min-width: 960px) {
+	.template-shell__panel > .ts-ask-bar[data-floating] {
+		inset-inline-start: calc(var(--ts-page-gutter) + var(--ts-side-nav-width) + 1px + var(--ts-space-4));
+		inset-inline-end: calc(var(--ts-page-gutter) + var(--ts-space-4));
+	}
 }
 
 @media (max-width: 959px) {

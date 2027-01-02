@@ -175,15 +175,14 @@ export const templates = {
 			{ name: "PageHeader", role: { en: "Business name, date and actions.", ar: "اسم النشاط والتاريخ والأزرار." } },
 			{ name: "Squadmate", role: { en: "Petra, who speaks to the owner.", ar: "بترا التي تخاطب المالك." } },
 			{ name: "Badge", role: { en: "Marks sample data.", ar: "تمييز البيانات التجريبية." } },
-			{ name: "Button", role: { en: "Ask Petra and the language switch.", ar: "سؤال بترا وتبديل اللغة." } },
+			{ name: "Button", role: { en: "The language switch.", ar: "تبديل اللغة." } },
 			{ name: "ThemeToggle", role: { en: "Light and dark.", ar: "المظهر الفاتح والداكن." } },
-			{ name: "Dialog", role: { en: "Holds the request to Petra.", ar: "نافذة طلبك إلى بترا." } },
-			{ name: "Input", role: { en: "The request text.", ar: "نص الطلب." } },
 			{ name: "StatTile", role: { en: "Four headline numbers.", ar: "أربعة أرقام رئيسية." } },
 			{ name: "Card", role: { en: "Frames the decision and the chart.", ar: "إطار القرار والمخطط." } },
 			{ name: "ApprovalCard", role: { en: "Approve or decline.", ar: "الموافقة أو الرفض." } },
 			{ name: "BarChart", role: { en: "Sales of seven days.", ar: "مبيعات سبعة أيام." } },
 			{ name: "TaskQueue", role: { en: "The squad's work with progress.", ar: "عمل الفريق مع التقدم." } },
+			{ name: "AskBar", role: { en: "A request to Petra becomes a task.", ar: "طلبك إلى بترا يصبح مهمة." } },
 		],
 		en: {
 			title: "Owner home",
@@ -432,7 +431,7 @@ export const templates = {
 	"app-shell": {
 		file: "AppShell.tsx",
 		group: "workspace",
-		highlightComponents: ["Sidebar", "PageHeader", "ChatLauncher"],
+		highlightComponents: ["Sidebar", "PageHeader", "AskBar"],
 		components: [
 			{
 				name: "Sidebar",
@@ -456,10 +455,10 @@ export const templates = {
 				},
 			},
 			{
-				name: "ChatLauncher",
+				name: "AskBar",
 				role: {
-					en: "Floating Ask Petra trigger anchored at the inline end of the content area.",
-					ar: "زر عائم لفتح محادثة بترا مثبت عند نهاية منطقة المحتوى.",
+					en: "A chat box at the bottom of the content; the question opens the chat.",
+					ar: "مربع سؤال أسفل المحتوى، ويفتح السؤال المحادثة.",
 				},
 			},
 		],
@@ -484,16 +483,20 @@ export const templates = {
 				layoutRows: [
 					[
 						"Desktop (>= 960 px)",
-						"Sidebar sits beside the canvas content area with a subtle end divider and ChatLauncher at the inline end.",
+						"Sidebar sits beside the canvas content area with a subtle end divider and AskBar centred at the bottom of the content.",
 					],
 					[
 						"Phone (< 960 px)",
 						"Sidebar collapses into a top bar with a bottom divider and drawer button; content spans full width.",
 					],
-					["Right to left (ar)", "Sidebar, divider edge and ChatLauncher placement mirror via logical CSS."],
+					["Right to left (ar)", "Sidebar, divider edge and AskBar position mirror via logical CSS."],
 				],
 				motionRows: [
-					["Press", "--ts-duration-press (100ms)", "Navigation items and ChatLauncher scale softly on press."],
+					[
+						"Press",
+						"--ts-duration-press (100ms)",
+						"Navigation items and the Send button of AskBar scale softly on press.",
+					],
 					[
 						"Enter and exit",
 						"--ts-duration-enter (240ms)",
@@ -524,19 +527,19 @@ export const templates = {
 				layoutRows: [
 					[
 						"سطح المكتب (>= ٩٦٠ بكسل)",
-						"تظهر القائمة الجانبية بجانب منطقة المحتوى مع فاصل خفيف وزر بترا العائم في الطرف النهائي.",
+						"تظهر القائمة الجانبية بجانب منطقة المحتوى مع فاصل خفيف وشريط سؤال بترا في وسط أسفل المحتوى.",
 					],
 					[
 						"الهاتف (< ٩٦٠ بكسل)",
 						"تنطوي القائمة الجانبية إلى شريط علوي مع فاصل سفلي وزر قائمة وتمتد المنطقة بعرض الشاشة.",
 					],
-					["من اليمين إلى اليسار (ar)", "تنعكس القائمة الجانبية وحافة الفاصل وموضع ChatLauncher تلقائيًا."],
+					["من اليمين إلى اليسار (ar)", "تنعكس القائمة الجانبية وحافة الفاصل وموضع AskBar تلقائيًا."],
 				],
 				motionRows: [
 					[
 						"الضغط (Press)",
 						"--ts-duration-press (١٠٠ مللي ثانية)",
-						"تتجاوب عناصر التنقل وزر المحادثة بتقليص خفيف عند الضغط.",
+						"تتجاوب عناصر التنقل وزر الإرسال في AskBar بتقليص خفيف عند الضغط.",
 					],
 					["الدخول والخروج", "--ts-duration-enter (٢٤٠ مللي ثانية)", "تنسدل قائمة الجوال من بداية السطر."],
 				],

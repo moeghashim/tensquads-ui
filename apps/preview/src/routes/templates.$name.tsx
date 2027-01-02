@@ -40,6 +40,7 @@ import { useReaderSearch } from "../components/use-reader-search";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath, slugifyHeading } from "../markdown-path";
+import { keepQuestion, takeQuestion } from "../question";
 import { type Direction, getPreviewState, type Locale } from "../state";
 import {
 	formatComponentCount,
@@ -209,7 +210,34 @@ function LiveChatPreview({ locale, theme }: { locale: Locale; theme: "light" | "
 
 function ChatPreview({ locale }: { locale: Locale }) {
 	const [session, setSession] = useState(0);
-	return <ChatPage key={session} locale={locale} onReplay={() => setSession((value) => value + 1)} />;
+	const [question, setQuestion] = useState<string>();
+	useEffect(() => {
+		const frame = window.frameElement;
+		const receive = () => {
+			const kept = takeQuestion();
+			if (kept) setQuestion(kept);
+		};
+		if (!frame || frame.hasAttribute("data-settled")) return receive();
+
+		const observer = new MutationObserver(() => {
+			if (!frame.hasAttribute("data-settled")) return;
+			observer.disconnect();
+			receive();
+		});
+		observer.observe(frame, { attributeFilter: ["data-settled"] });
+		return () => observer.disconnect();
+	}, []);
+	return (
+		<ChatPage
+			key={session}
+			locale={locale}
+			question={question}
+			onReplay={() => {
+				setQuestion(undefined);
+				setSession((value) => value + 1);
+			}}
+		/>
+	);
 }
 
 const pages = { dashboard: Dashboard, list: ListPreview, settings: SettingsPreview, chat: ChatPreview };
@@ -300,29 +328,42 @@ function TemplateFrame({
 	initialUrl,
 	title,
 	mode,
+	settled,
 	observe,
 }: {
 	initialUrl: string;
 	title: string;
 	mode: "native" | "fit" | "phone" | "expanded";
+	settled: boolean;
 	observe?: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
 	const [src] = useState(initialUrl);
 	if (mode === "expanded") {
-		return <iframe ref={observe} title={title} src={src} data-width={mode} className="sl-expand-dialog__frame" />;
+		return (
+			<iframe
+				ref={observe}
+				title={title}
+				src={src}
+				data-width={mode}
+				data-settled={settled || undefined}
+				className="sl-expand-dialog__frame"
+			/>
+		);
 	}
-	return <ScaledStageFrame src={src} title={title} mode={mode} observe={observe} />;
+	return <ScaledStageFrame src={src} title={title} mode={mode} settled={settled} observe={observe} />;
 }
 
 function ScaledStageFrame({
 	src,
 	title,
 	mode,
+	settled,
 	observe,
 }: {
 	src: string;
 	title: string;
 	mode: "native" | "fit" | "phone";
+	settled: boolean;
 	observe?: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
 	const hostRef = useRef<HTMLDivElement | null>(null);
@@ -371,6 +412,7 @@ function ScaledStageFrame({
 					title={title}
 					ref={observe}
 					data-width={mode}
+					data-settled={settled || undefined}
 					className={fit ? "stage-frame" : `stage-frame stage-frame--${mode}`}
 					src={src}
 					style={
@@ -540,7 +582,7 @@ function TemplatePage() {
 	const previewLocale = stageLocale ?? locale;
 	const explicitDir = currentSearch.dir === "rtl" || currentSearch.dir === "ltr" ? currentSearch.dir : undefined;
 	const previewDir = stageLocale === null ? explicitDir : undefined;
-	const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
+	const [systemTheme, setSystemTheme] = useState<"light" | "dark">();
 	useEffect(() => {
 		const media = window.matchMedia("(prefers-color-scheme: dark)");
 		const update = () => setSystemTheme(media.matches ? "dark" : "light");
@@ -548,7 +590,7 @@ function TemplatePage() {
 		media.addEventListener("change", update);
 		return () => media.removeEventListener("change", update);
 	}, []);
-	const previewThemeValue = stageTheme ?? (theme === "system" ? systemTheme : theme);
+	const previewThemeValue = stageTheme ?? (theme === "system" ? (systemTheme ?? "light") : theme);
 
 	const href = (target: TemplateName) =>
 		router.buildLocation({
@@ -561,6 +603,11 @@ function TemplatePage() {
 		accounts: href("list"),
 		rules: href("settings"),
 		chat: href("chat"),
+	};
+	// The frame is a document of its own. The chat opens in the page around it.
+	const ask = (question: string) => {
+		keepQuestion(question);
+		window.top?.location.assign(links.chat);
 	};
 	const Page =
 		name === "app-shell" ||
@@ -703,7 +750,7 @@ function TemplatePage() {
 			return <SuperAdmin key={locale} locale={locale} />;
 		}
 		if (name === "products") {
-			return <Products locale={locale} links={{ ...links, products: href(name) }} />;
+			return <Products locale={locale} links={{ ...links, products: href(name) }} onAsk={ask} />;
 		}
 		if (name === "team-board") {
 			return (
@@ -724,7 +771,7 @@ function TemplatePage() {
 			);
 		}
 		return (
-			<AppShell current={destinations[name]} locale={locale} links={links}>
+			<AppShell current={destinations[name]} locale={locale} links={links} onAsk={ask}>
 				{Page && <Page key={`${name}-${locale}`} locale={locale} />}
 			</AppShell>
 		);
@@ -808,6 +855,7 @@ function TemplatePage() {
 					{expanded && (
 						<TemplateFrame
 							key={frameUrl(undefined)}
+							settled={systemTheme !== undefined}
 							initialUrl={frameUrl(stageId)}
 							title={`${localized.title} — ${copy.expand}`}
 							mode="expanded"
@@ -975,6 +1023,7 @@ function TemplatePage() {
 					<div className="stage-canvas--template">
 						<TemplateFrame
 							key={`${frameUrl(undefined)}:${frameRevision}`}
+							settled={systemTheme !== undefined}
 							initialUrl={frameUrl(stageId, stageWidth === "native")}
 							title={`${localized.title} — ${copy.tabs.preview}`}
 							mode={stageWidth}

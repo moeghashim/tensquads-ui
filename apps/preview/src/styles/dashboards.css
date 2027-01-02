@@ -70,6 +70,11 @@
 		inline-size: 100%;
 	}
 
+	/* Keeps the ask bar under the drawers and menus that open at the end of the page. */
+	.sl-demo-page .dashboard-window:has(.ts-ask-bar[data-floating]) {
+		isolation: isolate;
+	}
+
 	/* The super admin template draws its own shell. `clip` keeps the corners and lets its bar stick. */
 	.sl-demo-page .dashboard-window--admin {
 		display: block;
@@ -113,4 +118,28 @@
 			border-radius: 0;
 		}
 	}
+}
+
+/* Outside the layer, so that it wins over the library. Beside the store navigation (15.5rem), the ask bar centres
+   in the content panel and not in the window. */
+@media (min-width: 960px) {
+	.dashboard-panel--home > .ts-ask-bar[data-floating] {
+		inset-inline-start: calc(var(--ts-space-4) + 15.5rem + var(--ts-space-4));
+		inset-inline-end: calc(2 * var(--ts-space-4));
+	}
+}
+
+@media (min-width: 64rem) {
+	.dashboard-panel--home > .ts-ask-bar[data-floating] {
+		inset-inline-start: calc(var(--ts-space-6) + 15.5rem + var(--ts-space-4));
+		inset-inline-end: calc(var(--ts-space-6) + var(--ts-space-4));
+	}
+}
+
+/* The ask bar of the store dashboard floats over the end of the page, so the site footer leaves room for it. */
+body:has(.dashboard-panel--home) .site-footer {
+	padding-block-end: calc(
+		var(--ts-control-xl) + 2 * var(--ts-space-2) + max(var(--ts-space-5), env(safe-area-inset-bottom)) +
+		var(--ts-space-4)
+	);
 }

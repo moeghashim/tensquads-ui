@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, test, vi } from "vitest";
 import { AppShell, appShellCopy } from "../../../templates/app-shell/AppShell";
 
 afterEach(cleanup);
@@ -18,4 +18,18 @@ test.each([
 	expect(mark()).toBe(letter);
 	rerender(<AppShell locale={locale} copy={{ ...copy, brand, brandMark: "Z" }} />);
 	expect(mark()).toBe("Z");
+});
+
+test("the ask bar needs onAsk and stays off the chat page", () => {
+	const onAsk = vi.fn();
+	const field = () => screen.queryByRole("textbox", { name: "Ask Petra" });
+	const { rerender } = render(<AppShell links={{ chat: "/chat" }} />);
+	expect(field()).toBeNull();
+	expect(screen.getByRole("link", { name: "Chat" })).toBeTruthy();
+	rerender(<AppShell onAsk={onAsk} />);
+	fireEvent.input(field()!, { target: { value: "  Any refunds?  " } });
+	fireEvent.keyDown(field()!, { key: "Enter" });
+	expect(onAsk).toHaveBeenCalledWith("Any refunds?");
+	rerender(<AppShell onAsk={onAsk} current="chat" />);
+	expect(field()).toBeNull();
 });

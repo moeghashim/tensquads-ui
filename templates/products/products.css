@@ -54,3 +54,10 @@
 .template-products__delete-btn {
 	margin-inline-start: auto;
 }
+
+/* On a phone, Delete wraps from the start edge with the other actions. */
+@media (max-width: 40rem) {
+	.template-products__delete-btn {
+		margin-inline-start: 0;
+	}
+}

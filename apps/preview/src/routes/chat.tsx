@@ -26,6 +26,7 @@ import { sampleMapPlaces, sampleMapSpot } from "../area-map-samples";
 import { type MapScripts, mapSuggestions } from "../chat-map";
 import { partPages } from "../chat-parts";
 import { siteCopy } from "../copy";
+import { takeQuestion } from "../question";
 import { getPreviewState, readerSearch, type Theme } from "../state";
 
 type PartId = keyof typeof partPages;
@@ -187,13 +188,19 @@ function ChatExperience({
 		const runKey = `${locale}-${replayNumber}`;
 		if (startedRun.current === runKey) return;
 		startedRun.current = runKey;
-		void chat.send(fixture.request);
+		// A question from another page takes the place of the scripted opening. It is read one time.
+		void chat.send(takeQuestion() ?? fixture.request);
 	}, [chat.send, fixture.request, locale, replayNumber]);
 
-	const firstReply = chat.turns[1];
+	// The work steps and the plan belong to the scripted request only.
+	const scripted = chat.turns[0]?.role === "user" && chat.turns[0].content === fixture.request;
+	const firstReply = scripted ? chat.turns[1] : undefined;
 	const plan = firstReply?.role === "assistant" && firstReply.content ? splitScriptedPlan(firstReply.content) : null;
 
 	const reply = chat.turns.filter((turn) => turn.role === "assistant" && turn.content).at(-1);
+	const guideParts = scripted
+		? partEntries
+		: partEntries.filter(([id]) => id === "composer" || (id === "reply" && reply) || (id === "steps" && waiting));
 	const currentPart: PartId = waiting
 		? "steps"
 		: !reply
@@ -201,7 +208,7 @@ function ChatExperience({
 			: reply === firstReply && plan?.stream
 				? "plan"
 				: "reply";
-	const guidePart = activePart ?? currentPart;
+	const guidePart = guideParts.find(([id]) => id === activePart)?.[0] ?? currentPart;
 	const suggestions = mapSuggestions(chat.turns, fixture.maps, copy.suggestions);
 	const renderPin = (partId: PartId, className?: string) => {
 		const num = formatNumber(partNumbers[partId], locale);
@@ -292,6 +299,7 @@ function ChatExperience({
 			</section>
 
 			<MobileGuideBar
+				parts={guideParts}
 				locale={locale}
 				search={readerSearch(search)}
 				currentPart={currentPart}
@@ -332,7 +340,7 @@ function ChatExperience({
 								}
 								if (!turn.content) return null;
 								const isReplyTarget = turn === reply;
-								if (position === 1) {
+								if (position === 1 && scripted) {
 									return (
 										<ChatAssistantMessage
 											key={turnId}
@@ -485,6 +493,7 @@ function ChatExperience({
 					</div>
 				</Chat>
 				<ChatGuide
+					parts={guideParts}
 					locale={locale}
 					search={readerSearch(search)}
 					direction={direction}
@@ -556,6 +565,7 @@ function RoutedSteps({
 }
 
 function MobileGuideBar({
+	parts,
 	locale,
 	search,
 	currentPart,
@@ -568,6 +578,7 @@ function MobileGuideBar({
 }: {
 	locale: Locale;
 	search: Record<string, unknown>;
+	parts: typeof partEntries;
 	currentPart: PartId;
 	activePart: PartId;
 	lockedPart: PartId | null;
@@ -577,11 +588,11 @@ function MobileGuideBar({
 	onCloseDetail: () => void;
 }) {
 	const copy = siteCopy[locale].chat;
-	const lockedNames = lockedPart ? partPages[lockedPart] : null;
+	const lockedNames = parts.find(([id]) => id === lockedPart)?.[1];
 	return (
 		<section className="chat-guide-mobile" aria-label={copy.mobilePartsLabel}>
 			<ul className="chat-guide-mobile__chips">
-				{partEntries.map(([id], index) => {
+				{parts.map(([id]) => {
 					const isActive = activePart === id;
 					return (
 						<li key={id}>
@@ -606,7 +617,7 @@ function MobileGuideBar({
 								onClick={() => onToggleLock(id)}
 							>
 								<span className="chat-guide-chip__num" aria-hidden="true">
-									{formatNumber(index + 1, locale)}
+									{formatNumber(partNumbers[id], locale)}
 								</span>
 								<span>{copy.parts[id].title}</span>
 							</button>
@@ -648,6 +659,7 @@ function MobileGuideBar({
 }
 
 function ChatGuide({
+	parts,
 	locale,
 	search,
 	direction,
@@ -659,6 +671,7 @@ function ChatGuide({
 	locale: Locale;
 	search: Record<string, unknown>;
 	direction: Direction;
+	parts: typeof partEntries;
 	currentPart: PartId;
 	activePart: PartId;
 	onActivatePart: (partId: PartId, source: ActivationSource) => void;
@@ -672,7 +685,7 @@ function ChatGuide({
 				<span className="chat-guide__hint">{copy.sideHint}</span>
 			</div>
 			<ol className="chat-guide__list">
-				{partEntries.map(([id, names], index) => (
+				{parts.map(([id, names]) => (
 					<li
 						key={id}
 						className="chat-guide__item"
@@ -689,7 +702,7 @@ function ChatGuide({
 						}}
 					>
 						<span className="chat-guide__number" aria-hidden="true">
-							{formatNumber(index + 1, locale)}
+							{formatNumber(partNumbers[id], locale)}
 						</span>
 						<div className="chat-guide__body">
 							<div className="chat-guide__links">
@@ -765,7 +778,7 @@ function scriptedTransport(turns: ChatTurn[], locale: Locale, signal: AbortSigna
 			const reply =
 				last.action.name === "ReviseStorePlan" ? fixture.revision : fillFollowup(fixture.followup, last, locale);
 			yield* streamReply(reply, signal);
-		} else if (turns.filter((turn) => turn.role === "user").length === 1) {
+		} else if (turns.filter((turn) => turn.role === "user").length === 1 && last?.content === fixture.request) {
 			yield* streamReply(fixture.reply, signal);
 		} else {
 			yield fixture.freeReply;
