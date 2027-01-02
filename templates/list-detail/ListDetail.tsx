@@ -476,7 +476,6 @@ export function ListDetail({
 			locale={locale}
 			current="orders"
 			links={links}
-			showLauncher={false}
 			copy={{
 				...shell,
 				workspace: t.workspace,

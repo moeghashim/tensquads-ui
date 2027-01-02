@@ -614,7 +614,7 @@ function routePages(locale: Locale): RoutePages {
 					admin.lastFourteenDays,
 					heading(2, admin.needsApproval),
 					componentItem("ApprovalCard"),
-					componentItem("ChatLauncher"),
+					componentItem("AskBar"),
 				),
 			),
 		],

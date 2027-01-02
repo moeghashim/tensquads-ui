@@ -83,7 +83,7 @@ test("admin image records and reference totals agree in en", async ({ page }) =>
 	]);
 });
 
-test("store approvals send a command and launcher preserves URL state", async ({ page }) => {
+test("store approvals send a command and the ask bar preserves URL state", async ({ page }) => {
 	await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, "/dashboards/home");
 	await expect(page.getByRole("heading", { name: /Moe/ })).toBeVisible();
 	await expect(page.getByRole("button", { name: "Approve" }).first()).toBeEnabled();
@@ -96,9 +96,30 @@ test("store approvals send a command and launcher preserves URL state", async ({
 	await expect(page.locator(".ts-approval-card__agent").first()).toContainText("Rio");
 	await expectAccessible(page);
 	await expectNoHorizontalScroll(page);
-	await expect(page.getByRole("button", { name: /Ask Petra.*3 waiting/ })).toBeVisible();
-	await page.getByRole("button", { name: /Ask Petra.*3 waiting/ }).click();
+	const field = page.getByRole("textbox", { name: "Ask Petra" });
+	await field.fill("What did we sell today?");
+	await field.press("Enter");
 	await expect(page).toHaveURL(/\/chat\?.*locale=en.*dir=ltr.*theme=light/);
+	expect(decodeURIComponent(page.url())).not.toContain("today");
+	const conversation = page.getByRole("log");
+	await expect(conversation.getByText("What did we sell today?", { exact: true })).toHaveCount(1);
+	// The sample does not pretend to know, and it shows no scripted work for this question.
+	await expect(conversation.getByText("This site has no live model.", { exact: false })).toBeVisible();
+	await expect(conversation.getByRole("region", { name: "Work steps" })).toHaveCount(0);
+	await expect(conversation.getByText("Set up a store for me")).toHaveCount(0);
+});
+
+test("the store ask bar sits in the content panel in Arabic", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openPreview(page, { locale: "ar", direction: "rtl", theme: "light" }, "/dashboards/home");
+	const [bar, panel, sidebar] = await Promise.all(
+		[".ts-ask-bar", ".dashboard-panel--home", ".dashboard-window > .ts-sidebar-shell"].map((part) =>
+			page.locator(part).boundingBox(),
+		),
+	);
+	expect(bar!.x).toBeGreaterThanOrEqual(panel!.x);
+	expect(bar!.x + bar!.width).toBeLessThanOrEqual(panel!.x + panel!.width);
+	expect(bar!.x + bar!.width).toBeLessThanOrEqual(sidebar!.x);
 });
 
 for (const view of ["home", "stores", "images"] as const) {
@@ -151,13 +172,16 @@ for (const view of ["home", "stores", "images"] as const) {
 				}
 				if (width === 390) {
 					await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-					const [launcher, lastActions] = await Promise.all([
-						page.getByRole("button", { name: /Ask Petra/ }).boundingBox(),
+					const [bar, lastActions] = await Promise.all([
+						page.locator(".ts-ask-bar").boundingBox(),
 						page.locator(".ts-approval-card__footer").last().boundingBox(),
 					]);
-					expect(launcher).not.toBeNull();
+					expect(bar).not.toBeNull();
 					expect(lastActions).not.toBeNull();
-					expect(lastActions!.y + lastActions!.height).toBeLessThanOrEqual(launcher!.y);
+					expect(lastActions!.y + lastActions!.height).toBeLessThanOrEqual(bar!.y);
+					// The site footer ends the page, and its last link clears the bar too.
+					const lastLink = await page.locator(".site-footer a").last().boundingBox();
+					expect(lastLink!.y + lastLink!.height).toBeLessThanOrEqual(bar!.y);
 				}
 			}
 			const dimensions = await page.evaluate(() => ({

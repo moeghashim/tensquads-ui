@@ -19,11 +19,6 @@
 	flex: 1;
 }
 
-.owner-home__ask {
-	display: grid;
-	gap: var(--ts-space-3);
-}
-
 .owner-home__stats {
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 }

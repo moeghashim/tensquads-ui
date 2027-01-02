@@ -64,16 +64,17 @@ test("approval adds the order to the queue and a decline adds nothing", async ()
 	expect(screen.queryByText("Send the flour order")).toBeNull();
 });
 
-test("a request keeps its title alongside existing and pending order tasks", async () => {
+test("a request becomes a task, keeps the existing ones and is said once", async () => {
 	const data = structuredClone(ownerHomeData);
 	data.en.tasks[1] = { id: "ask-5", agent: "rio", title: "Print menus", state: "queued" };
 	data.en.decision.task.id = "ask-5-";
 	render(<OwnerHome data={data} />);
-	fireEvent.click(screen.getByRole("button", { name: "Ask Petra" }));
-	const input = await screen.findByLabelText("Your request");
-	fireEvent.change(input, { target: { value: "Check stock" } });
-	fireEvent.click(screen.getByText("Send to Petra"));
-	fireEvent.click(await screen.findByRole("button", { name: "Approve" }));
+	expect(screen.queryByRole("button", { name: "Ask Petra" })).toBeNull();
+	const field = screen.getByRole("textbox", { name: "Ask Petra" });
+	fireEvent.input(field, { target: { value: "Check stock" } });
+	fireEvent.keyDown(field, { key: "Enter" });
+	expect(screen.getByText("Added to Petra's queue: Check stock").closest('[role="status"]')).toBeTruthy();
+	fireEvent.click(screen.getByRole("button", { name: "Approve" }));
 	expect(await screen.findByText("Send the flour order")).toBeTruthy();
 	expect(screen.getByText("Check stock")).toBeTruthy();
 	expect(screen.getByText("Print menus")).toBeTruthy();

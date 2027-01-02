@@ -19,7 +19,7 @@ Add `locale=ar` to a live page's query string to see Arabic.
 
 Do these five steps in order.
 
-1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.32.0/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
+1. **Install and import the styles in this order.** Run `npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.33.0/tensquads-ui.tgz`. Set `lang`, `dir` and, if you want, `data-theme` on `<html>`.
 
    ```css
    @import "@tensquads/ui/layer.css";
@@ -114,9 +114,9 @@ From top to bottom:
 
 For the Nodes header and canvas, see section 4.6.
 
-### Ask bar or chat launcher
+### Ask bar
 
-Use `AskBar` when the page is something to read, such as a report, and the owner may ask about it: a chat box floats at the bottom centre, and the host opens the chat with the question. Put it last in the content that scrolls; it leaves its own room there. Use `ChatLauncher` on a screen where the owner works, such as a dashboard, and only sometimes opens the chat. Do not use both on one page.
+`AskBar` is how an owner asks Petra on a page: a chat box floats at the bottom centre of the content, and the host opens the chat with the question. Put it last in the content that scrolls; it leaves its own room there. A page with its own chat has no bar. Beside a side navigation, [centre the bar in the content](packages/ui/src/react/AskBar/AskBar.md#beside-a-side-navigation).
 
 ### Report page
 
@@ -126,7 +126,7 @@ A chat shows a long report as `ReportCard`: one or two sentences, then the card,
 
 ### Chat launcher
 
-When present, the workspace ChatLauncher sits at the bottom inline-end corner: a `--ts-primary-solid` pill with a squadmate and a count badge. It opens the chat with the lead agent. Pass `showLauncher={false}` to `AppShell` to hide the launcher. Reference: [Main.dc.html](/design/screens/Main.dc.html) ("CHAT DOCK"). Live: [/dashboards/home](https://tensquads-ui-preview.moe-678.workers.dev/dashboards/home). Leave room for it: the home panel adds `--ts-control-md` + `--ts-space-6` of padding at the bottom (`styles.css` `.dashboard-panel--home`).
+`ChatLauncher` stays in the package for apps that use it: a `--ts-primary-solid` pill at the bottom inline-end corner, with a squadmate and a count badge. Our screens do not use it; use the [ask bar](#ask-bar). A count of waiting items goes in the card that holds them.
 
 ---
 
@@ -624,7 +624,7 @@ Squadmates are the drawn agents. Petra (`petra`) is the lead. Each squad role ha
 | Chat demo agent turn | 30 px; 24 px at phone widths | `routes/chat.tsx`, `chat-demo.css` |
 | Chat demo step rows | 24 px | `routes/chat.tsx` |
 | Chat "working" row | 24 px | `routes/chat.tsx` |
-| Chat launcher, ApprovalCard meta | small, inside the component | `ChatLauncher`, `ApprovalCard` |
+| `ChatLauncher` (not on our screens), ApprovalCard meta | small, inside the component | `ChatLauncher`, `ApprovalCard` |
 | Agent detail header, before the title | 48 px (measured) | [AgentDetail.dc.html](/design/screens/AgentDetail.dc.html) |
 | Large showcase (foundations pages) | 64 px (default) and larger | `Squadmate.md` |
 
@@ -735,7 +735,7 @@ What mirrors:
 | Direction icons | Back arrows, chevrons, and toolbar icons marked `data-mirror`. Menu and select item icons use the `mirror` prop (`MenuItemIcon mirror`, `SelectItemIcon mirror`), which sets `data-mirror`. |
 | Workflow graphs | Flow runs right to left; inputs on the inline start (D30) |
 | Chat | The user's message sits on the inline end |
-| Floating corners | The chat launcher moves to the bottom left |
+| Floating corners | `ChatLauncher` moves to the bottom left. The ask bar stays centred in the content, which follows the side navigation |
 
 What does not mirror:
 

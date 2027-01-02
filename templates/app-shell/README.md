@@ -9,7 +9,7 @@ A two-column signed-in workspace frame with a persistent `Sidebar` (brand, works
 ## Files
 
 - `AppShell.tsx` — A client component that renders the workspace layout. A server page can pass server components as `children`.
-- `app-shell.css` — Layout grid, responsive sidebar breakpoints and floating launcher positioning; stylesheet, not a client file.
+- `app-shell.css` — Layout grid, responsive sidebar breakpoints and ask bar position; stylesheet, not a client file.
 
 ## Copy it
 
@@ -42,7 +42,7 @@ Sample copy and squad defaults live in `templates/app-shell/AppShell.tsx` (`appS
 - `links`: `Partial<Record<Destination, string>>` mapping `overview`, `board`, `products`, `orders`, `accounts`, `rules` and `chat` to app routes. A destination appears only when its link is set or when it is `current`.
 - `current`: active destination key.
 - `squad`: `readonly Omit<SidebarAgentProps, "locale">[]` replacing the sample squad list. The first entry below is the lead. It sets `featured` and `meta`, which shows in place of `roleLabel`.
-- `showLauncher`: boolean (defaults to `true`; hides `ChatLauncher` when `false` or when `current === "chat"`).
+- `onAsk`: `(question: string) => void`. The shell then draws `AskBar` last in the panel, except when `current === "chat"`. Open your chat with the question and send it one time. Do not put the question in the URL: keep it in `sessionStorage` and remove it after one read.
 - `embedded`: boolean (defaults to `false`; set it when the page around the shell already has the `main` landmark).
 - `children`: page content rendered in the content panel.
 
@@ -63,21 +63,22 @@ For detail pages, follow the [detail layout](../../DESIGN.md#43-detail): place a
 - `Icon` (`@tensquads/ui/icons`) — 16 px navigation icons for each destination.
 - `PageHeader` — default workspace heading and subtitle when `children` is omitted.
 - `Card` — default raised content surface when `children` is omitted.
-- `ChatLauncher` — floating Ask Petra trigger anchored at the inline end of the content area.
+- `AskBar` — with `onAsk`, a chat box that floats at the bottom of the content panel.
 
 ## Layout
 
+- `AskBar` centres in the content panel at `>= 960px`, beside the `Sidebar`, and in the window below that. The shell fills the window; the position counts on it.
 - Desktop (`>= 960px`): a flex row in `templates/app-shell/app-shell.css` places the `Sidebar` beside the fluid `--ts-canvas` content area. `packages/ui/src/styles/sidebar.css` sets its width to `--ts-side-nav-width` (`248px` in `packages/ui/src/tokens/tokens.css`). The template adds a `1px` `--ts-border-subtle` inline-end divider and `--ts-space-8` content padding.
 - At viewport widths `<= 60rem` (`960px` at a 16px root), `templates/app-shell/app-shell.css` tightens content padding to `--ts-space-4`.
 - At viewport widths `<= 959px`, `packages/ui/src/styles/sidebar.css` hides the desktop sidebar and shows a top bar with `min-block-size: 56px` and a menu button that opens a sheet. `templates/app-shell/app-shell.css` switches the outer layout to block and moves the divider to the block end. At `<= 47.5rem` (`760px`), it removes the outer page gutter.
 
 ## Motion and reduced motion
 
-Navigation items and `ChatLauncher` use the press recipe (`--ts-duration-press`, 100 ms). The mobile navigation sheet enters with `--ts-duration-enter` (240 ms) from the inline-start edge. Under `prefers-reduced-motion: reduce`, press scaling stops and the mobile sheet fades in without sliding.
+Navigation items and the Send button of `AskBar` use the press recipe (`--ts-duration-press`, 100 ms). The mobile navigation sheet enters with `--ts-duration-enter` (240 ms) from the inline-start edge. Under `prefers-reduced-motion: reduce`, press scaling stops and the mobile sheet fades in without sliding.
 
 ## Right to left
 
-Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The `Sidebar`, divider edge, padding and `ChatLauncher` placement mirror automatically through logical CSS properties.
+Set `lang="ar" dir="rtl"` on `<html>` and pass `locale="ar"`. The `Sidebar`, divider edge, padding and `AskBar` position mirror automatically through logical CSS properties.
 
 ## Accessibility
 

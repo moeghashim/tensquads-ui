@@ -40,6 +40,7 @@ import { useReaderSearch } from "../components/use-reader-search";
 import { siteCopy } from "../copy";
 import { formatSiteHref, rewriteRepoLink } from "../markdown-links";
 import { markdownPath, slugifyHeading } from "../markdown-path";
+import { keepQuestion, takeQuestion } from "../question";
 import { type Direction, getPreviewState, type Locale } from "../state";
 import {
 	formatComponentCount,
@@ -209,7 +210,22 @@ function LiveChatPreview({ locale, theme }: { locale: Locale; theme: "light" | "
 
 function ChatPreview({ locale }: { locale: Locale }) {
 	const [session, setSession] = useState(0);
-	return <ChatPage key={session} locale={locale} onReplay={() => setSession((value) => value + 1)} />;
+	const [question, setQuestion] = useState<string>();
+	useEffect(() => {
+		const kept = takeQuestion();
+		if (kept) setQuestion(kept);
+	}, []);
+	return (
+		<ChatPage
+			key={session}
+			locale={locale}
+			question={question}
+			onReplay={() => {
+				setQuestion(undefined);
+				setSession((value) => value + 1);
+			}}
+		/>
+	);
 }
 
 const pages = { dashboard: Dashboard, list: ListPreview, settings: SettingsPreview, chat: ChatPreview };
@@ -562,6 +578,11 @@ function TemplatePage() {
 		rules: href("settings"),
 		chat: href("chat"),
 	};
+	// The frame is a document of its own. The chat opens in the page around it.
+	const ask = (question: string) => {
+		keepQuestion(question);
+		window.top?.location.assign(links.chat);
+	};
 	const Page =
 		name === "app-shell" ||
 		name === "competitor-report" ||
@@ -703,7 +724,7 @@ function TemplatePage() {
 			return <SuperAdmin key={locale} locale={locale} />;
 		}
 		if (name === "products") {
-			return <Products locale={locale} links={{ ...links, products: href(name) }} />;
+			return <Products locale={locale} links={{ ...links, products: href(name) }} onAsk={ask} />;
 		}
 		if (name === "team-board") {
 			return (
@@ -724,7 +745,7 @@ function TemplatePage() {
 			);
 		}
 		return (
-			<AppShell current={destinations[name]} locale={locale} links={links}>
+			<AppShell current={destinations[name]} locale={locale} links={links} onAsk={ask}>
 				{Page && <Page key={`${name}-${locale}`} locale={locale} />}
 			</AppShell>
 		);

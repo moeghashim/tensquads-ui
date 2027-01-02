@@ -215,13 +215,13 @@ The full-width preview stage has Preview, Code and OpenUI tabs. On pages with gu
 Install the released package. The file is already built, so the install builds nothing:
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.32.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.33.0/tensquads-ui.tgz
 ```
 
 With pnpm:
 
 ```sh
-pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.32.0/tensquads-ui.tgz
+pnpm add https://github.com/moeghashim/tensquads-ui/releases/download/v0.33.0/tensquads-ui.tgz
 ```
 
 The address names one version, so a lock file stays valid. To upgrade, install the address of the newer [release](https://github.com/moeghashim/tensquads-ui/releases). See [Requirements](#requirements) for supported peer versions.
@@ -694,7 +694,7 @@ Open the [store owner dashboard](https://tensquads-ui-preview.moe-678.workers.de
 
 At `/dashboards/admin`, use Stores to review sales, costs, servers and errors. Access log lists owner visits. Open Squad images with `?view=images`. Image filters narrow the registry table; selecting an image updates its details, bugs, and feature requests. Roll out and View changelog are display-only demo controls.
 
-On the store owner dashboard, the first four metric tiles show weekly comparisons. Tasks done and Hours saved use footnotes without comparison lines; Hours saved is an estimate for this week. Approval cards show the task from each demo request, with refund and discount rule labels in the selected language. One request demonstrates the [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) state without an agent because its bot has no demo squadmate mapping. Approving or declining a request removes it from the list and lowers both the approval count and the Ask Petra waiting count. Expand Sent commands inside the approval panel to inspect the latest command body locally. Changing the site language translates pending requests and preserves those decisions. Ask Petra opens `/chat` with the current URL settings. The page reserves space so the launcher clears the approval controls. See the [dashboard template guide](templates/dashboard/README.md#copy-it) for the implementation notes and the limits on assistant approvals. These dashboards do not send commands to a backend.
+On the store owner dashboard, the first four metric tiles show weekly comparisons. Tasks done and Hours saved use footnotes without comparison lines; Hours saved is an estimate for this week. Approval cards show the task from each demo request, with refund and discount rule labels in the selected language. One request demonstrates the [ApprovalCard](packages/ui/src/react/ApprovalCard/ApprovalCard.md) state without an agent because its bot has no demo squadmate mapping. Approving or declining a request removes it from the list and lowers the approval count. Expand Sent commands inside the approval panel to inspect the latest command body locally. Changing the site language translates pending requests and preserves those decisions. The ask bar at the bottom opens `/chat` with the current URL settings, and the chat sends the question. The question goes through `sessionStorage`, not the URL. The page reserves space so the bar clears the approval controls. See the [dashboard template guide](templates/dashboard/README.md#copy-it) for the implementation notes and the limits on assistant approvals. These dashboards do not send commands to a backend.
 
 ## Deploy
 
@@ -717,7 +717,7 @@ After the version is on `main`, run these commands on a clean checkout of `main`
 
 ```sh
 mise exec -- pnpm run release:pack
-gh release create v0.32.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.32.0 --notes "tensquads UI 0.32.0"
+gh release create v0.33.0 release/tensquads-ui.tgz --target "$(git rev-parse HEAD)" --title v0.33.0 --notes "tensquads UI 0.33.0"
 ```
 
 `release:pack` builds, packs and checks `release/tensquads-ui.tgz`, and prints its size and SHA-256. It does not publish. Publish the release before you deploy the site, because the site names the address. Do not replace the file of a published release, because lock files hold its checksum.

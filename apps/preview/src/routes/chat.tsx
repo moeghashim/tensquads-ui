@@ -26,6 +26,7 @@ import { sampleMapPlaces, sampleMapSpot } from "../area-map-samples";
 import { type MapScripts, mapSuggestions } from "../chat-map";
 import { partPages } from "../chat-parts";
 import { siteCopy } from "../copy";
+import { takeQuestion } from "../question";
 import { getPreviewState, readerSearch, type Theme } from "../state";
 
 type PartId = keyof typeof partPages;
@@ -187,10 +188,13 @@ function ChatExperience({
 		const runKey = `${locale}-${replayNumber}`;
 		if (startedRun.current === runKey) return;
 		startedRun.current = runKey;
-		void chat.send(fixture.request);
+		// A question from another page takes the place of the scripted opening. It is read one time.
+		void chat.send(takeQuestion() ?? fixture.request);
 	}, [chat.send, fixture.request, locale, replayNumber]);
 
-	const firstReply = chat.turns[1];
+	// The work steps and the plan belong to the scripted request only.
+	const scripted = chat.turns[0]?.role === "user" && chat.turns[0].content === fixture.request;
+	const firstReply = scripted ? chat.turns[1] : undefined;
 	const plan = firstReply?.role === "assistant" && firstReply.content ? splitScriptedPlan(firstReply.content) : null;
 
 	const reply = chat.turns.filter((turn) => turn.role === "assistant" && turn.content).at(-1);
@@ -332,7 +336,7 @@ function ChatExperience({
 								}
 								if (!turn.content) return null;
 								const isReplyTarget = turn === reply;
-								if (position === 1) {
+								if (position === 1 && scripted) {
 									return (
 										<ChatAssistantMessage
 											key={turnId}
@@ -765,7 +769,7 @@ function scriptedTransport(turns: ChatTurn[], locale: Locale, signal: AbortSigna
 			const reply =
 				last.action.name === "ReviseStorePlan" ? fixture.revision : fillFollowup(fixture.followup, last, locale);
 			yield* streamReply(reply, signal);
-		} else if (turns.filter((turn) => turn.role === "user").length === 1) {
+		} else if (turns.filter((turn) => turn.role === "user").length === 1 && last?.content === fixture.request) {
 			yield* streamReply(fixture.reply, signal);
 		} else {
 			yield fixture.freeReply;

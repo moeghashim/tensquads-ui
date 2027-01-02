@@ -57,19 +57,18 @@ const templateDocs = {
 			"Badge",
 			"Button",
 			"ThemeToggle",
-			"Dialog",
-			"Input",
 			"StatTile",
 			"Card",
 			"ApprovalCard",
 			"BarChart",
 			"TaskQueue",
+			"AskBar",
 		],
 	},
 	"app-shell": {
 		en: "App shell",
 		ar: "هيكل التطبيق",
-		components: ["Sidebar", "PageHeader", "Card", "ChatLauncher"],
+		components: ["Sidebar", "PageHeader", "Card", "AskBar"],
 	},
 	dashboard: {
 		en: "Dashboard",
@@ -216,11 +215,10 @@ test("owner home controls work", async ({ page }) => {
 	await expect(preview.getByText("Petra: approved. Giza sends the flour order.")).toBeVisible();
 	await expect(preview.getByText("Send the flour order", { exact: true })).toBeVisible();
 
-	await preview.getByRole("button", { name: "Ask Petra" }).click();
-	await preview.getByRole("textbox", { name: "Your request" }).fill("Plan a cake");
-	await preview.getByRole("button", { name: "Send to Petra" }).click();
-	await expect(preview.getByRole("dialog")).toBeHidden();
-	await expect(preview.getByText("Plan a cake", { exact: true })).toBeVisible();
+	await preview.getByRole("textbox", { name: "Ask Petra" }).fill("Plan a cake");
+	await preview.getByRole("textbox", { name: "Ask Petra" }).press("Enter");
+	await expect(preview.getByRole("status").filter({ hasText: "Added to Petra's queue: Plan a cake" })).toHaveCount(1);
+	await expect(preview.getByText("Plan a cake", { exact: true })).toBeInViewport();
 
 	await preview.getByRole("button", { name: "Switch to dark theme" }).click();
 	await expect(preview.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -625,21 +623,50 @@ test("template skip link retains focus across tabs", async ({ page }) => {
 	}
 });
 
-for (const name of ["app-shell", "dashboard", "list", "settings"] as const) {
-	test(`${name} launcher navigates the top page`, async ({ page }) => {
+for (const name of ["app-shell", "dashboard", "list", "settings", "products"] as const) {
+	test(`${name} ask bar opens the chat with the question`, async ({ page }) => {
 		const route = `/templates/${name}`;
 		test.skip(!isRouteSelected(route), `Route ${route} not in E2E_ROUTES`);
 		await openPreview(page, { locale: "en", direction: "ltr", theme: "light" }, route);
 		await expect(page.locator(".sl-scale-outer")).toHaveAttribute("data-stage-ready", "true");
 		const preview = page.frameLocator(".stage-frame");
 		await expect(preview.locator("html")).toHaveAttribute("data-hydrated", "true");
-		await preview.getByRole("link", { name: "Ask Petra" }).click();
+		const field = preview.getByRole("textbox", { name: "Ask Petra" });
+		await field.fill("Who is open late?");
+		await field.press("Enter");
 		await expect(page).toHaveURL(/\/templates\/chat\?/);
+		expect(decodeURIComponent(page.url())).not.toContain("Who");
 		await expect(page.locator(".doc-head h1")).toHaveText("Chat");
-		await expect(page.frameLocator(".stage-frame").locator(".site-header")).toHaveCount(0);
-		await expect(page.frameLocator(".stage-frame").locator("iframe")).toHaveCount(0);
+		const chat = page.frameLocator(".stage-frame");
+		const conversation = chat.getByRole("log");
+		await expect(conversation.getByText("Who is open late?", { exact: true })).toHaveCount(1);
+		await expect(conversation.getByText("This is a sample conversation.", { exact: false })).toBeVisible();
+		await expect(chat.locator(".site-header")).toHaveCount(0);
+		await expect(chat.locator("iframe")).toHaveCount(0);
+		await expect(chat.locator(".ts-ask-bar")).toHaveCount(0);
+
+		// A second visit does not send it again.
+		await page.reload();
+		await expect(chat.locator("html")).toHaveAttribute("data-hydrated", "true");
+		await expect(conversation.getByText("Any refunds waiting?")).toBeVisible();
+		await expect(conversation.getByText("Who is open late?")).toHaveCount(0);
 	});
 }
+
+test("app shell ask bar sits in the content panel in Arabic", async ({ page }) => {
+	test.skip(!isRouteSelected("/templates/app-shell"), "Route /templates/app-shell not in E2E_ROUTES");
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/templates/app-shell?locale=ar&dir=rtl&theme=light&frame=true");
+	await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+	const [bar, panel, sidebar] = await Promise.all(
+		[".ts-ask-bar", ".template-shell__panel", ".template-shell__sidebar"].map((part) =>
+			page.locator(part).boundingBox(),
+		),
+	);
+	expect(bar!.x).toBeGreaterThanOrEqual(panel!.x);
+	expect(bar!.x + bar!.width).toBeLessThanOrEqual(panel!.x + panel!.width);
+	expect(bar!.x + bar!.width).toBeLessThanOrEqual(sidebar!.x);
+});
 
 test("only staged templates observe stage attributes", async ({ page }) => {
 	test.skip(!isRouteSelected("/templates/products"), "Products route not selected");

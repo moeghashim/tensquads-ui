@@ -1275,7 +1275,6 @@ export function TeamBoard({
 			locale={locale}
 			current="board"
 			links={links}
-			showLauncher={false}
 			copy={{
 				...shell,
 				brand: t.workspace,

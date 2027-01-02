@@ -71,7 +71,6 @@ export function OwnerWorkspace({
 			<AppShell
 				locale={locale}
 				current="overview"
-				showLauncher={false}
 				embedded={embedded}
 				copy={{
 					...appShellCopy[locale],

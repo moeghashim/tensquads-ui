@@ -14,7 +14,7 @@ description: Build frontend interfaces and OpenUI streams with @tensquads/ui tha
 React 19.2 or newer, Node 20.20 or newer.
 
 ```sh
-npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.32.0/tensquads-ui.tgz
+npm install https://github.com/moeghashim/tensquads-ui/releases/download/v0.33.0/tensquads-ui.tgz
 ```
 
 ## Styles
@@ -39,7 +39,7 @@ A page sets `lang` and `dir` on `<html>`. Without `data-theme`, the system theme
 npx tensquads-ui add owner-home
 ```
 
-This is enough for an owner's dashboard: a header with Ask Petra, language and theme buttons, four stat tiles, an approval, a 7-day sales chart and a task queue, in English and Arabic. Its README shows how to pass your data: skip the component pages. It has its own page padding and sets `lang` and `dir` from its `locale` prop: pass only that.
+This is enough for an owner's dashboard: a header with language and theme buttons, four stat tiles, an approval, a 7-day sales chart, a task queue and an ask bar, in English and Arabic. Its README shows how to pass your data: skip the component pages. It has its own page padding and sets `lang` and `dir` from its `locale` prop: pass only that.
 
 `npx tensquads-ui list` shows the other templates.
 

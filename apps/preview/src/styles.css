@@ -254,7 +254,6 @@
 	@media (max-width: 60rem) { .dashboard-page { padding-block: var(--ts-space-4); } .dashboard-grid--3-2, .dashboard-grid--2-3 { grid-template-columns: minmax(0, 1fr); } .dashboard-panel { padding: var(--ts-space-4); } .dashboard-window { min-block-size: auto; } }
 	@media (max-width: 959px) { .dashboard-window { display: block; } .dashboard-window > .ts-sidebar-shell { border-inline-end: 0; border-block-end: 1px solid var(--ts-border-subtle); } }
 	@media (max-width: 47.5rem) { .dashboard-page { padding-block: 0; } .dashboard-window { border: 0; border-radius: 0; } .dashboard-panel { padding: var(--ts-space-4); border-radius: 0; } .dashboard-table-tools { inline-size: 100%; } .dashboard-table-tools [data-slot="input"] { flex: 1 1 100%; inline-size: auto; } }
-	.dashboard-panel--home { padding-block-end: calc(var(--ts-control-md) + var(--ts-space-6)); }
 }
 @layer tensquads {
 	.toolbar-preview {
