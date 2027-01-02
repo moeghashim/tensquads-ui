@@ -523,7 +523,7 @@
     },
     {
       "id": "v0.33-ask-bar-everywhere",
-      "status": "in-progress",
+      "status": "done",
       "tasks": [
         "001-ask-bar-everywhere",
         "002-accept"
