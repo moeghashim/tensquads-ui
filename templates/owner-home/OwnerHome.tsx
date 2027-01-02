@@ -74,10 +74,7 @@ function Home({
 
 	useEffect(() => {
 		if (!asked) return;
-		// A queued task is a row. With an empty queue it starts at once, and its buttons carry the ID.
-		const row = home.current?.querySelector<HTMLElement>(
-			`[data-ts-layout-key="${asked.id}"], [data-task-id="${asked.id}"]`,
-		);
+		const row = home.current?.querySelector<HTMLElement>(`[data-ts-layout-key="${asked.id}"]`);
 		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		row?.scrollIntoView?.({ block: "center", behavior: reduced ? "auto" : "smooth" });
 	}, [asked]);
