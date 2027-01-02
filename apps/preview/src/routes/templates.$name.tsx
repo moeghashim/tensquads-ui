@@ -212,8 +212,20 @@ function ChatPreview({ locale }: { locale: Locale }) {
 	const [session, setSession] = useState(0);
 	const [question, setQuestion] = useState<string>();
 	useEffect(() => {
-		const kept = takeQuestion();
-		if (kept) setQuestion(kept);
+		const frame = window.frameElement;
+		const receive = () => {
+			const kept = takeQuestion();
+			if (kept) setQuestion(kept);
+		};
+		if (!frame || frame.hasAttribute("data-settled")) return receive();
+
+		const observer = new MutationObserver(() => {
+			if (!frame.hasAttribute("data-settled")) return;
+			observer.disconnect();
+			receive();
+		});
+		observer.observe(frame, { attributeFilter: ["data-settled"] });
+		return () => observer.disconnect();
 	}, []);
 	return (
 		<ChatPage
@@ -316,29 +328,42 @@ function TemplateFrame({
 	initialUrl,
 	title,
 	mode,
+	settled,
 	observe,
 }: {
 	initialUrl: string;
 	title: string;
 	mode: "native" | "fit" | "phone" | "expanded";
+	settled: boolean;
 	observe?: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
 	const [src] = useState(initialUrl);
 	if (mode === "expanded") {
-		return <iframe ref={observe} title={title} src={src} data-width={mode} className="sl-expand-dialog__frame" />;
+		return (
+			<iframe
+				ref={observe}
+				title={title}
+				src={src}
+				data-width={mode}
+				data-settled={settled || undefined}
+				className="sl-expand-dialog__frame"
+			/>
+		);
 	}
-	return <ScaledStageFrame src={src} title={title} mode={mode} observe={observe} />;
+	return <ScaledStageFrame src={src} title={title} mode={mode} settled={settled} observe={observe} />;
 }
 
 function ScaledStageFrame({
 	src,
 	title,
 	mode,
+	settled,
 	observe,
 }: {
 	src: string;
 	title: string;
 	mode: "native" | "fit" | "phone";
+	settled: boolean;
 	observe?: (frame: HTMLIFrameElement | null) => (() => void) | undefined;
 }) {
 	const hostRef = useRef<HTMLDivElement | null>(null);
@@ -387,6 +412,7 @@ function ScaledStageFrame({
 					title={title}
 					ref={observe}
 					data-width={mode}
+					data-settled={settled || undefined}
 					className={fit ? "stage-frame" : `stage-frame stage-frame--${mode}`}
 					src={src}
 					style={
@@ -565,7 +591,6 @@ function TemplatePage() {
 		return () => media.removeEventListener("change", update);
 	}, []);
 	const previewThemeValue = stageTheme ?? (theme === "system" ? (systemTheme ?? "light") : theme);
-	const frameReady = name !== "chat" || systemTheme !== undefined;
 
 	const href = (target: TemplateName) =>
 		router.buildLocation({
@@ -827,9 +852,10 @@ function TemplatePage() {
 						)}
 						<DialogClose render={<Button variant="soft" size="sm" />}>{copy.close}</DialogClose>
 					</div>
-					{expanded && frameReady && (
+					{expanded && (
 						<TemplateFrame
 							key={frameUrl(undefined)}
+							settled={systemTheme !== undefined}
 							initialUrl={frameUrl(stageId)}
 							title={`${localized.title} — ${copy.expand}`}
 							mode="expanded"
@@ -993,10 +1019,11 @@ function TemplatePage() {
 						/>
 					</div>
 				)}
-				{stageTab === "preview" && frameReady && (
+				{stageTab === "preview" && (
 					<div className="stage-canvas--template">
 						<TemplateFrame
 							key={`${frameUrl(undefined)}:${frameRevision}`}
+							settled={systemTheme !== undefined}
 							initialUrl={frameUrl(stageId, stageWidth === "native")}
 							title={`${localized.title} — ${copy.tabs.preview}`}
 							mode={stageWidth}
