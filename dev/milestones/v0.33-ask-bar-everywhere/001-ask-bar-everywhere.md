@@ -4,7 +4,7 @@ title: The ask bar on every screen that has the dark button
 milestone: v0.33-ask-bar-everywhere
 category: component
 priority: high
-files: ["templates/**", "apps/preview/**", "packages/ui/src/react/AskBar/**", "packages/ui/src/react/ChatLauncher/**", "packages/ui/src/openui/**", "packages/ui/src/styles/**", "README.md", "DESIGN.md", "llms.txt", ".agents/skills/tensquads-ui/**", "e2e/**", "package.json"]
+files: ["templates/**", "apps/preview/**", "packages/ui/src/react/AskBar/**", "packages/ui/src/react/ChatLauncher/**", "packages/ui/src/openui/**", "packages/ui/src/react/RecordTable/**", "packages/ui/src/styles/**", "README.md", "DESIGN.md", "llms.txt", ".agents/skills/tensquads-ui/**", "e2e/**", "package.json"]
 ---
 
 PLAN.md D87. Moe, 2027-01-02: "Yes" to the ask bar in place of the dark "Ask Petra" button on the other screens. The owner types the question where they are, and the chat opens with it. No new public API in the package. One branch and one pull request on `main`.
@@ -28,6 +28,9 @@ PLAN.md D87. Moe, 2027-01-02: "Yes" to the ask bar in place of the dark "Ask Pet
 
 ## Petra's Arabic name
 - [ ] The name is بترا everywhere (Moe, 2027-01-02: "Yes"). Change the default label, the docs, the Arabic fixture and the tests of `ChatLauncher`, and each other place that says بيترا. Kept as they are: the recorded model replies in `ChatReply/replies/before/**` and in `dev/**`, because they are evidence.
+
+## Found in review
+- [ ] The selection bar of `RecordTable` fits a phone: at 390 px the count and **Clear** share the first row, the actions wrap below them from the start edge, and no button is wider than the bar or cuts its text. The long "Ask Alexandria to write descriptions" button spilled out before this change too.
 
 ## Docs
 - [ ] DESIGN.md: one rule. `AskBar` is how an owner asks Petra on a page. A page with its own chat has no bar. `ChatLauncher` stays in the package for apps that use it; our screens do not use it. Correct the section "Chat launcher" and the squadmate size table.
