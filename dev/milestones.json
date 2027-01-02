@@ -520,6 +520,14 @@
         "005-direction-and-stars",
         "006-accept"
       ]
+    },
+    {
+      "id": "v0.33-ask-bar-everywhere",
+      "status": "in-progress",
+      "tasks": [
+        "001-ask-bar-everywhere",
+        "002-accept"
+      ]
     }
   ]
 }
