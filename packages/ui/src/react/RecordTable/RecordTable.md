@@ -267,7 +267,7 @@ Native date editors initialize supported timestamps and ISO date strings as `YYY
 
 ## Selection bar
 
-Pass `selectionBar={({ rowIds }) => ...}` to display a bar above the table whenever rows are selected. The bar renders the localized selected count, a Clear button, and the returned actions. Destructive actions such as Delete should carry `data-agent-confirm` with the number of selected rows so the agent bridge requires confirmation.
+Pass `selectionBar={({ rowIds }) => ...}` to display a bar above the table whenever rows are selected. The bar renders the localized selected count, a Clear button, and the returned actions. At viewport widths up to `40rem`, the count and Clear share the first row. Actions wrap below them, and long labels wrap inside library buttons. Destructive actions such as Delete should carry `data-agent-confirm` with the number of selected rows so the agent bridge requires confirmation.
 
 ## Sorting, column menu, and totals
 
