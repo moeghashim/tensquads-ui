@@ -198,6 +198,9 @@ function ChatExperience({
 	const plan = firstReply?.role === "assistant" && firstReply.content ? splitScriptedPlan(firstReply.content) : null;
 
 	const reply = chat.turns.filter((turn) => turn.role === "assistant" && turn.content).at(-1);
+	const guideParts = scripted
+		? partEntries
+		: partEntries.filter(([id]) => id === "composer" || (id === "reply" && reply) || (id === "steps" && waiting));
 	const currentPart: PartId = waiting
 		? "steps"
 		: !reply
@@ -205,7 +208,7 @@ function ChatExperience({
 			: reply === firstReply && plan?.stream
 				? "plan"
 				: "reply";
-	const guidePart = activePart ?? currentPart;
+	const guidePart = guideParts.find(([id]) => id === activePart)?.[0] ?? currentPart;
 	const suggestions = mapSuggestions(chat.turns, fixture.maps, copy.suggestions);
 	const renderPin = (partId: PartId, className?: string) => {
 		const num = formatNumber(partNumbers[partId], locale);
@@ -296,6 +299,7 @@ function ChatExperience({
 			</section>
 
 			<MobileGuideBar
+				parts={guideParts}
 				locale={locale}
 				search={readerSearch(search)}
 				currentPart={currentPart}
@@ -489,6 +493,7 @@ function ChatExperience({
 					</div>
 				</Chat>
 				<ChatGuide
+					parts={guideParts}
 					locale={locale}
 					search={readerSearch(search)}
 					direction={direction}
@@ -560,6 +565,7 @@ function RoutedSteps({
 }
 
 function MobileGuideBar({
+	parts,
 	locale,
 	search,
 	currentPart,
@@ -572,6 +578,7 @@ function MobileGuideBar({
 }: {
 	locale: Locale;
 	search: Record<string, unknown>;
+	parts: typeof partEntries;
 	currentPart: PartId;
 	activePart: PartId;
 	lockedPart: PartId | null;
@@ -581,11 +588,11 @@ function MobileGuideBar({
 	onCloseDetail: () => void;
 }) {
 	const copy = siteCopy[locale].chat;
-	const lockedNames = lockedPart ? partPages[lockedPart] : null;
+	const lockedNames = parts.find(([id]) => id === lockedPart)?.[1];
 	return (
 		<section className="chat-guide-mobile" aria-label={copy.mobilePartsLabel}>
 			<ul className="chat-guide-mobile__chips">
-				{partEntries.map(([id], index) => {
+				{parts.map(([id]) => {
 					const isActive = activePart === id;
 					return (
 						<li key={id}>
@@ -610,7 +617,7 @@ function MobileGuideBar({
 								onClick={() => onToggleLock(id)}
 							>
 								<span className="chat-guide-chip__num" aria-hidden="true">
-									{formatNumber(index + 1, locale)}
+									{formatNumber(partNumbers[id], locale)}
 								</span>
 								<span>{copy.parts[id].title}</span>
 							</button>
@@ -652,6 +659,7 @@ function MobileGuideBar({
 }
 
 function ChatGuide({
+	parts,
 	locale,
 	search,
 	direction,
@@ -663,6 +671,7 @@ function ChatGuide({
 	locale: Locale;
 	search: Record<string, unknown>;
 	direction: Direction;
+	parts: typeof partEntries;
 	currentPart: PartId;
 	activePart: PartId;
 	onActivatePart: (partId: PartId, source: ActivationSource) => void;
@@ -676,7 +685,7 @@ function ChatGuide({
 				<span className="chat-guide__hint">{copy.sideHint}</span>
 			</div>
 			<ol className="chat-guide__list">
-				{partEntries.map(([id, names], index) => (
+				{parts.map(([id, names]) => (
 					<li
 						key={id}
 						className="chat-guide__item"
@@ -693,7 +702,7 @@ function ChatGuide({
 						}}
 					>
 						<span className="chat-guide__number" aria-hidden="true">
-							{formatNumber(index + 1, locale)}
+							{formatNumber(partNumbers[id], locale)}
 						</span>
 						<div className="chat-guide__body">
 							<div className="chat-guide__links">

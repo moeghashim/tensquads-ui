@@ -38,7 +38,7 @@ Sample catalog records (40 products) live in `templates/products/Products.tsx` (
 
 - `locale`: `"en" | "ar"` (defaults to `"en"`).
 - `links`: `AppShellProps["links"]` for workspace navigation routes.
-- `onAsk`: `(question: string) => void`. The page then draws the [ask bar](../app-shell/README.md#data). Open your chat with the question; keep it in `sessionStorage`, not in the URL.
+- `onAsk`: `(question: string) => void`. The page then draws the [ask bar](../app-shell/README.md#data). Open your chat with the question and send it one time. Do not put the question in the URL: keep it in `sessionStorage` and remove it after one read.
 - `initialProducts`: `Product[]` (mutable array). Each `Product` has:
   - `id`: `string`
   - `sku`: `string`

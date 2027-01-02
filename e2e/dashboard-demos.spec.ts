@@ -107,6 +107,7 @@ test("store approvals send a command and the ask bar preserves URL state", async
 	await expect(conversation.getByText("This site has no live model.", { exact: false })).toBeVisible();
 	await expect(conversation.getByRole("region", { name: "Work steps" })).toHaveCount(0);
 	await expect(conversation.getByText("Set up a store for me")).toHaveCount(0);
+	await expect(page.locator(".chat-guide-chip__num, .chat-guide__number")).toHaveText(["1", "6", "1", "6"]);
 });
 
 test("the store ask bar sits in the content panel in Arabic", async ({ page }) => {
