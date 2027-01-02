@@ -4,7 +4,7 @@ Lay out a signed-in workspace with side navigation, a page heading and a content
 
 ## What it shows
 
-A two-column signed-in workspace frame with a persistent `Sidebar` (brand, workspace navigation, squad list and signed-in user footer), a main content region on `--ts-canvas` and a floating `ChatLauncher`. Follows [Main workspace screen](../../design/screens/Main.dc.html) and the [app shell](../../DESIGN.md#3-app-shell).
+A two-column signed-in workspace frame with a persistent `Sidebar` (brand, workspace navigation, squad list and signed-in user footer), a main content region on `--ts-canvas` and, with `onAsk`, a floating `AskBar`. Follows [Main workspace screen](../../design/screens/Main.dc.html) and the [app shell](../../DESIGN.md#3-app-shell).
 
 ## Files
 
